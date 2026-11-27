@@ -59,8 +59,11 @@ jobs:
             esac
           done
 
-          if [ "$WEEKLY_COUNT" -eq 0 ]; then
-            echo "::error::No published weekly JSON files found on gh-pages"
+          # A freshly bootstrapped gh-pages has an index with no weeks yet; only
+          # an index that lists weeks without their weekly files is inconsistent.
+          INDEXED_WEEKS=$(python -c "import json; print(len(json.load(open('data/index.json')).get('weeks', [])))")
+          if [ "$WEEKLY_COUNT" -eq 0 ] && [ "$INDEXED_WEEKS" -gt 0 ]; then
+            echo "::error::Published index lists ${INDEXED_WEEKS} weeks but no weekly JSON files were found on gh-pages"
             exit 1
           fi
 
