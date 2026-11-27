@@ -1,0 +1,106 @@
+name: Enrich Weekly Data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: github-pages
+  queue: max
+  cancel-in-progress: false
+
+env:
+  ARXIV_USER_AGENT: ${{ secrets.ARXIV_USER_AGENT }}
+  ARXIV_CONTACT: ${{ secrets.ARXIV_CONTACT }}
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: write
+      models: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore published JSON from gh-pages
+        run: |
+          git fetch --no-tags origin gh-pages
+          PUBLISHED_REF=$(git rev-parse --verify origin/gh-pages)
+          git cat-file -e "${PUBLISHED_REF}:data/index.json"
+
+          mapfile -t JSON_FILES < <(git ls-tree -r --name-only "$PUBLISHED_REF" -- data | grep '\.json$')
+          if [ "${#JSON_FILES[@]}" -eq 0 ]; then
+            echo "::error::No published JSON files found on gh-pages"
+            exit 1
+          fi
+
+          WEEKLY_COUNT=0
+          for file in "${JSON_FILES[@]}"; do
+            case "$file" in
+              data/index.json|data/weekly/*.json|data/features/*.json)
+                mkdir -p "$(dirname "$file")"
+                tmp="${file}.published-tmp"
+                git show "${PUBLISHED_REF}:${file}" > "$tmp"
+                python -m json.tool "$tmp" > /dev/null
+                mv "$tmp" "$file"
+                case "$file" in data/weekly/*.json) WEEKLY_COUNT=$((WEEKLY_COUNT + 1));; esac
+                ;;
+            esac
+          done
+
+          if [ "$WEEKLY_COUNT" -eq 0 ]; then
+            echo "::error::No published weekly JSON files found on gh-pages"
+            exit 1
+          fi
+          echo "Restored $WEEKLY_COUNT weekly JSON files."
+
+      - name: Enrich weekly data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/enrich_data.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Copy published JSON
+        run: |
+          mkdir -p web/public/data/weekly web/public/data/features
+          install -m 0644 data/index.json web/public/data/index.json
+          find data/weekly -maxdepth 1 -type f -name '*.json' -exec cp {} web/public/data/weekly/ \;
+          if [ -d data/features ]; then
+            find data/features -maxdepth 1 -type f -name '*.json' -exec cp {} web/public/data/features/ \;
+          fi
+
+      - name: Render static feature pages
+        run: python scripts/render_features.py
+
+      - name: Build frontend
+        working-directory: web
+        run: |
+          npm ci
+          npm test -- --run
+          npm run build
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: web/dist
+          publish_branch: gh-pages
+          commit_message: "deploy: enrich all weekly data with full metadata"

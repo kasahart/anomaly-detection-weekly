@@ -1,0 +1,56 @@
+{
+  "name": "anomaly-detection-weekly",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "containerEnv": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONPATH": "${containerWorkspaceFolder}"
+  },
+  "initializeCommand": "mkdir -p ${localEnv:HOME}/.config/claude",
+  "forwardPorts": [
+    5173
+  ],
+  "postCreateCommand": {
+    "python": "sudo chown -R vscode:vscode /venv && if [ ! -x /venv/bin/python ]; then python3 -m venv /venv; fi && /venv/bin/python -m pip install --quiet -r ${containerWorkspaceFolder}/requirements.txt && echo '✅ Python 依存パッケージをインストールしました'",
+    "node": "sudo chown -R vscode:vscode ${containerWorkspaceFolder}/web && npm --prefix ${containerWorkspaceFolder}/web install --silent && echo '✅ Node.js 依存パッケージをインストールしました'",
+    "claude": "if ! command -v claude >/dev/null 2>&1; then curl -fsSL https://claude.ai/install.sh | bash || echo '⚠️  Claude CLI のインストールをスキップしました（後で手動でインストールできます）'; fi && if command -v claude >/dev/null 2>&1; then echo '✅ Claude CLI をインストールしました'; fi",
+    "github-cli": "echo '🔍 GitHub CLI 認証状態:' && gh auth status 2>&1 || echo '⚠️  gh auth login を実行して認証してください'"
+  },
+  "remoteEnv": {
+    "GITHUB_TOKEN": "${localEnv:GITHUB_TOKEN}"
+  },
+  "mounts": [
+    "source=arxiv-venv,target=/venv,type=volume",
+    "source=${localEnv:HOME}/.config/claude,target=/home/vscode/.config/claude,type=bind,consistency=cached"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.pylint",
+        "charliermarsh.ruff",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "GitHub.copilot",
+        "GitHub.vscode-github-actions",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/venv/bin/python",
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+        "[typescriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        }
+      }
+    }
+  }
+}

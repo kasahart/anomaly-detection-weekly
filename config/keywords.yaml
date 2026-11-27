@@ -1,0 +1,212 @@
+# ============================================================
+# arXiv paper filtering settings (Anomaly Detection Weekly)
+# Edit only this file to add or remove keywords or domains.
+# ============================================================
+
+# Target arXiv categories. Anomaly detection research is spread across
+# vision, machine learning, signal processing, audio, robotics and security.
+categories:
+  - cs.CV
+  - cs.LG
+  - stat.ML
+  - eess.SP
+  - eess.IV
+  - eess.AS
+  - cs.SD
+  - cs.AI
+  - cs.CR
+  - cs.RO
+  - eess.SY
+
+# Server-side arXiv search terms. The arXiv API query becomes
+#   (cat:A OR cat:B ...) AND (abs:"term" OR ti:"term" ...) AND submittedDate:[...]
+# so that only candidate papers are downloaded from these large categories.
+# The local `include` filter below is then applied to the title and abstract.
+query_terms:
+  - anomaly detection
+  - anomalous
+  - anomaly
+  - out of distribution
+  - outlier detection
+  - novelty detection
+  - fault detection
+  - fault diagnosis
+  - defect
+  - condition monitoring
+  - predictive maintenance
+  - ood detection
+  - intrusion detection
+  - fraud detection
+
+# Filtering keywords (OR condition)
+# Include papers whose title or abstract contains any of these terms.
+# Matching is case-insensitive and treats hyphens, dashes and other
+# punctuation as spaces, so "out-of-distribution" matches "out of distribution".
+include:
+  - anomaly detection
+  - anomaly detector
+  - anomaly localization
+  - anomaly segmentation
+  - anomaly score
+  - anomalous sound
+  - anomalous event
+  - anomalous behavior
+  - anomalous behaviour
+  - anomaly sound detection
+  - acoustic anomaly
+  - video anomaly
+  - industrial anomaly
+  - time series anomaly
+  - graph anomaly
+  - log anomaly
+  - anomaly synthesis
+  - anomaly generation
+  - outlier detection
+  - novelty detection
+  - out of distribution detection
+  - ood detection
+  - fault detection
+  - fault diagnosis
+  - defect detection
+  - defect segmentation
+  - surface defect
+  - condition monitoring
+  - predictive maintenance
+  - intrusion detection
+  - fraud detection
+
+# Exclusion keywords override include matches.
+exclude:
+  - retracted
+
+# Domain definitions displayed in the UI.
+# The AI analysis assigns one of these ids as the paper's domain.
+# When the AI result is missing or invalid, the first domain whose keywords
+# appear (at a word start) in the title or abstract is used; papers matching
+# none are shown as "Cross-domain / other".
+# Order matters: earlier domains win keyword ties.
+ui_categories:
+  - id: acoustic
+    label: 音・振動
+    labelEn: Sound & Vibration
+    color: "#38bdf8"
+    description: 異音検知、振動・軸受の故障診断、音響イベント、機械状態監視
+    descriptionEn: Anomalous sound detection, vibration and bearing fault diagnosis, acoustic events, machine condition monitoring
+    keywords:
+      - anomalous sound
+      - anomaly sound
+      - acoustic
+      - audio
+      - machine sound
+      - machine sounds
+      - sound event
+      - sound events
+      - spectrogram
+      - vibration
+      - bearing
+      - bearings
+      - dcase
+      - mimii
+      - toyadmos
+      - ultrasonic
+      - acoustic emission
+
+  - id: video
+    label: 映像
+    labelEn: Video
+    color: "#c084fc"
+    description: 監視映像の異常事象検知、行動異常、時空間異常
+    descriptionEn: Surveillance video anomalies, abnormal actions, spatio-temporal events
+    keywords:
+      - video anomaly
+      - video
+      - videos
+      - surveillance
+      - ucf crime
+      - shanghaitech
+      - xd violence
+      - weakly supervised video
+
+  - id: image
+    label: 画像・外観検査
+    labelEn: Image & Visual Inspection
+    color: "#4ade80"
+    description: 工業製品の外観検査、欠陥検出、医用画像、点群・3D
+    descriptionEn: Industrial visual inspection, defect detection, medical imaging, point clouds and 3D
+    keywords:
+      - industrial anomaly
+      - visual anomaly
+      - image anomaly
+      - visual inspection
+      - surface defect
+      - defect detection
+      - defect segmentation
+      - anomaly segmentation
+      - anomaly localization
+      - mvtec
+      - visa
+      - real iad
+      - image
+      - images
+      - pixel
+      - point cloud
+      - medical imaging
+      - mri
+      - ct scan
+      - x ray
+
+  - id: timeseries
+    label: 時系列・センサ
+    labelEn: Time Series & Sensors
+    color: "#fb923c"
+    description: 多変量時系列、IoT・プラント・設備センサ、テレメトリ、電力
+    descriptionEn: Multivariate time series, IoT and plant sensors, telemetry, power systems
+    keywords:
+      - time series
+      - timeseries
+      - multivariate
+      - sensor
+      - sensors
+      - telemetry
+      - iot
+      - scada
+      - smart grid
+      - power system
+      - predictive maintenance
+      - remaining useful life
+      - smd
+      - swat
+      - wadi
+
+  - id: structured
+    label: グラフ・ログ・表データ
+    labelEn: Graph, Logs & Tabular
+    color: "#f472b6"
+    description: グラフ異常、システムログ、ネットワーク侵入、不正検知、表形式データ
+    descriptionEn: Graph anomalies, system logs, network intrusion, fraud, tabular data
+    keywords:
+      - graph anomaly
+      - graph
+      - graphs
+      - log anomaly
+      - system log
+      - logs
+      - intrusion detection
+      - network traffic
+      - fraud
+      - tabular
+      - transaction
+      - cybersecurity
+
+  - id: general
+    label: 横断・基盤手法
+    labelEn: Cross-domain & Foundations
+    color: "#facc15"
+    description: OOD・新規性検知、理論、評価指標、ドメイン非依存の基盤モデル
+    descriptionEn: OOD and novelty detection, theory, metrics, domain-agnostic foundation models
+    keywords:
+      - out of distribution
+      - ood detection
+      - novelty detection
+      - outlier detection
+      - open set
