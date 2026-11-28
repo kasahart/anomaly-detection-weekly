@@ -14,7 +14,12 @@ from openai import OpenAI
 
 from arxiv_http import arxiv_request_headers, arxiv_ssl_context
 from model_utils import build_chat_kwargs, create_client, get_ai_config
-from analyze_papers import resolve_setting, setting_choices_text, wait_for_next_request
+from analyze_papers import (
+    resolve_setting,
+    sanitize_json_text,
+    setting_choices_text,
+    wait_for_next_request,
+)
 from build_data import generate_trend
 
 ROOT = Path(__file__).parent.parent
@@ -27,8 +32,7 @@ METADATA_SETTINGS = SETTINGS["metadata"]
 NS = {"atom": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 
 AI_FIELDS = ("abstractJa", "task", "taskEn", "proposedMethod", "datasets",
-             "whatEn", "novelEn", "methodEn", "validationEn", "discussionEn",
-             "settingId")
+             "whatEn", "novelEn", "methodEn", "validationEn", "discussionEn")
 
 
 def fetch_arxiv_meta(arxiv_id: str) -> dict:
@@ -89,9 +93,7 @@ def build_batch_prompt(papers: list[dict]) -> str:
     blocks = []
     for p in papers:
         blocks.append(f"ID: {p['id'].split('v')[0]}\nTitle: {p['title']}\nAbstract: {p.get('abstract', '')}")
-    return BATCH_PROMPT_TMPL.replace("{{settings}}", setting_choices_text()).replace(
-        "{{papers}}", "\n\n---\n\n".join(blocks)
-    )
+    return BATCH_PROMPT_TMPL.replace("{{papers}}", "\n\n---\n\n".join(blocks))
 
 
 def fetch_ai_fields_batch(client: OpenAI, papers: list[dict]) -> dict[str, dict]:
@@ -122,6 +124,82 @@ def fetch_ai_fields_batch(client: OpenAI, papers: list[dict]) -> dict[str, dict]
             print(f"  [warn] AI error (attempt {attempt + 1}): {e}")
             time.sleep(cfg["retry_interval"] * (2 ** attempt))
     return fallback
+
+
+SETTINGS_PROMPT_TMPL = (ROOT / "config/prompts/enrich_settings.txt").read_text().strip()
+
+
+def needs_setting(paper: dict) -> bool:
+    """Papers without a settingId were never labeled from the fixed list."""
+    return "settingId" not in paper and bool(paper.get("abstract"))
+
+
+def build_settings_prompt(papers: list[dict]) -> str:
+    blocks = [
+        f"ID: {p['id'].split('v')[0]}\nTitle: {p['title']}\nAbstract: {p.get('abstract', '')}"
+        for p in papers
+    ]
+    return SETTINGS_PROMPT_TMPL.replace("{{settings}}", setting_choices_text()).replace(
+        "{{papers}}", "\n\n---\n\n".join(blocks)
+    )
+
+
+def fetch_settings_batch(
+    client: OpenAI, papers: list[dict], last_request_at: float | None
+) -> tuple[dict[str, object], float | None]:
+    """Ask only for learning-setting ids; return {} on failure so nothing is marked."""
+    _, cfg = get_ai_config(SETTINGS)
+    prompt = build_settings_prompt(papers)
+    paper_ids = {p["id"].split("v")[0] for p in papers}
+    retry_max = int(cfg["retry_max"])
+    for attempt in range(retry_max):
+        # Every attempt, retries included, respects the model's request interval.
+        wait_for_next_request(last_request_at, cfg["min_request_interval"])
+        try:
+            resp = client.chat.completions.create(
+                model=cfg["model"],
+                messages=[{"role": "user", "content": prompt}],
+                response_format={"type": "json_object"},
+                **build_chat_kwargs(
+                    cfg["model"],
+                    int(ANALYSIS_SETTINGS.get("setting_enrichment_max_tokens", 4000)),
+                    temperature=ANALYSIS_SETTINGS["temperature"],
+                    reasoning_effort=ANALYSIS_SETTINGS.get("reasoning_effort"),
+                ),
+            )
+            last_request_at = time.monotonic()
+            result = json.loads(sanitize_json_text(resp.choices[0].message.content or ""))
+            if not isinstance(result, dict):
+                raise ValueError("settings response is not a JSON object")
+            return {
+                pid: value
+                for pid, value in result.items()
+                if pid in paper_ids and (value is None or isinstance(value, str))
+            }, last_request_at
+        except Exception as e:
+            last_request_at = time.monotonic()
+            print(f"  [warn] settings AI error (attempt {attempt + 1}/{retry_max}): {e}")
+    return {}, last_request_at
+
+
+def apply_settings(path: Path, setting_results: dict) -> bool:
+    """Replace free-text or missing settings with configured labels."""
+    data = json.loads(path.read_text())
+    changed = False
+    for cat in data.get("categories", []):
+        for paper in cat.get("papers", []):
+            arxiv_id = paper["id"].split("v")[0]
+            if "settingId" in paper or arxiv_id not in setting_results:
+                continue
+            paper.pop("setting", None)
+            paper.pop("settingEn", None)
+            paper["settingId"] = None
+            paper.update(resolve_setting(setting_results[arxiv_id]) or {})
+            changed = True
+    if changed:
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+        print(f"[enrich] Normalized learning settings -> {path.name}")
+    return changed
 
 
 def enrich_file(path: Path, ai_results: dict) -> bool:
@@ -159,16 +237,7 @@ def enrich_file(path: Path, ai_results: dict) -> bool:
 
             # AI fields from the completed batch.
             if arxiv_id in ai_results:
-                result = dict(ai_results[arxiv_id])
-                model_setting = result.pop("setting", None)
-                if "settingId" not in paper and "setting" in ai_results[arxiv_id]:
-                    # Replace any free-text setting with a configured label.
-                    paper.pop("setting", None)
-                    paper.pop("settingEn", None)
-                    paper["settingId"] = None
-                    paper.update(resolve_setting(model_setting) or {})
-                    paper_changed = True
-                result.pop("settingId", None)
+                result = ai_results[arxiv_id]
                 for k, v in result.items():
                     if k not in paper:
                         paper[k] = v
@@ -237,11 +306,32 @@ def main():
             last_ai_request_at = time.monotonic()
             ai_results.update(result)
 
+    # Label learning settings from the fixed list with a small, separate request.
+    setting_results: dict[str, object] = {}
+    if ai_client:
+        papers_needing_setting = [
+            paper
+            for path in weekly_files
+            for cat in json.loads(path.read_text()).get("categories", [])
+            for paper in cat.get("papers", [])
+            if needs_setting(paper)
+        ]
+        setting_batch_size = int(ANALYSIS_SETTINGS.get("setting_enrichment_batch_size", 15))
+        print(f"[enrich] Papers requiring learning-setting labels: {len(papers_needing_setting)}")
+        for i in range(0, len(papers_needing_setting), setting_batch_size):
+            batch = papers_needing_setting[i:i + setting_batch_size]
+            print(f"[enrich] Settings batch ({i // setting_batch_size + 1}/"
+                  f"{(len(papers_needing_setting) + setting_batch_size - 1) // setting_batch_size})")
+            result, last_ai_request_at = fetch_settings_batch(ai_client, batch, last_ai_request_at)
+            print(f"  [enrich] labeled {len(result)}/{len(batch)}")
+            setting_results.update(result)
+
     # Write metadata back to each file.
     last_trend_request_at = last_ai_request_at
     for path in weekly_files:
         print(f"\n[enrich] --- {path.name} ---")
         enrich_file(path, ai_results)
+        apply_settings(path, setting_results)
         if ai_client:
             data = json.loads(path.read_text())
             papers = [paper for cat in data.get("categories", []) for paper in cat.get("papers", [])]

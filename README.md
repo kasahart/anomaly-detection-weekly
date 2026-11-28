@@ -53,7 +53,8 @@ weakly supervised, supervised, self-supervised, few-shot, zero-shot,
 training-free) or null when the abstract does not say; the published `settingId`,
 `setting` and `settingEn` always come from that list, and anything else is
 dropped. The UI shows the badge only for papers with a `settingId`. Running the
-**Enrich Weekly Data** workflow re-labels older weeks that lack one.
+**Enrich Weekly Data** workflow re-labels older weeks that lack one with a
+separate, settings-only request (`config/prompts/enrich_settings.txt`).
 
 ## Display language and data schema
 

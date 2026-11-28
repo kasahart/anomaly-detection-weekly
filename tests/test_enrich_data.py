@@ -85,7 +85,7 @@ def test_enrichment_replaces_free_text_setting_with_configured_label(tmp_path):
     paper = _complete_paper(setting="few-shotで学習", settingEn="few-shot")
     path.write_text(json.dumps({"categories": [{"papers": [paper]}]}))
 
-    changed = enrich_data.enrich_file(path, {"1234.5678": {"setting": "few_shot"}})
+    changed = enrich_data.apply_settings(path, {"1234.5678": "few_shot"})
 
     saved = json.loads(path.read_text())["categories"][0]["papers"][0]
     assert changed is True
@@ -99,7 +99,7 @@ def test_enrichment_removes_unmatched_free_text_setting(tmp_path):
     paper = _complete_paper(setting="エッジデバイス上での監視・診断", settingEn="Edge monitoring")
     path.write_text(json.dumps({"categories": [{"papers": [paper]}]}))
 
-    enrich_data.enrich_file(path, {"1234.5678": {"setting": None}})
+    enrich_data.apply_settings(path, {"1234.5678": None})
 
     saved = json.loads(path.read_text())["categories"][0]["papers"][0]
     assert saved["settingId"] is None
@@ -111,14 +111,69 @@ def test_enrichment_keeps_existing_normalized_setting(tmp_path):
     paper = _complete_paper(settingId="zero_shot", setting="ゼロショット", settingEn="Zero-shot")
     path.write_text(json.dumps({"categories": [{"papers": [paper]}]}))
 
-    enrich_data.enrich_file(path, {"1234.5678": {"setting": "supervised"}})
+    enrich_data.apply_settings(path, {"1234.5678": "supervised"})
 
     saved = json.loads(path.read_text())["categories"][0]["papers"][0]
     assert saved["settingId"] == "zero_shot"
     assert saved["setting"] == "ゼロショット"
 
 
-def test_enrichment_prompt_lists_learning_settings():
-    prompt = enrich_data.build_batch_prompt([{"id": "1", "title": "T", "abstract": "A"}])
+def test_settings_prompt_lists_learning_settings():
+    prompt = enrich_data.build_settings_prompt([{"id": "1", "title": "T", "abstract": "A"}])
     assert "{{settings}}" not in prompt
     assert "- zero_shot: Zero-shot" in prompt
+
+
+def test_apply_settings_skips_papers_without_a_result(tmp_path):
+    path = tmp_path / "week.json"
+    paper = _complete_paper(setting="自由記述")
+    path.write_text(json.dumps({"categories": [{"papers": [paper]}]}))
+
+    assert enrich_data.apply_settings(path, {}) is False
+
+    saved = json.loads(path.read_text())["categories"][0]["papers"][0]
+    assert "settingId" not in saved and saved["setting"] == "自由記述"
+
+
+class _FakeCompletions:
+    def __init__(self, contents):
+        self.contents = list(contents)
+        self.calls = 0
+
+    def create(self, **kwargs):
+        self.calls += 1
+        content = self.contents.pop(0)
+        message = type("M", (), {"content": content})()
+        return type("R", (), {"choices": [type("C", (), {"message": message})()]})()
+
+
+def _fake_client(contents):
+    completions = _FakeCompletions(contents)
+    chat = type("Chat", (), {"completions": completions})()
+    return type("Client", (), {"chat": chat})(), completions
+
+
+def test_fetch_settings_batch_retries_invalid_json_and_filters_ids(monkeypatch):
+    monkeypatch.setattr(enrich_data, "wait_for_next_request", lambda *a: None)
+    client, completions = _fake_client([
+        '{"1234.5678": "zero_sh',
+        '{"1234.5678": "zero_shot", "9999.0000": "supervised", "1111.2222": 3}',
+    ])
+    papers = [{"id": "1234.5678v1", "title": "T", "abstract": "A"}]
+
+    result, _ = enrich_data.fetch_settings_batch(client, papers, None)
+
+    assert completions.calls == 2
+    assert result == {"1234.5678": "zero_shot"}
+
+
+def test_fetch_settings_batch_waits_before_every_attempt(monkeypatch):
+    waits = []
+    monkeypatch.setattr(enrich_data, "wait_for_next_request", lambda last, interval: waits.append(interval))
+    client, _ = _fake_client(["not json"] * 10)
+
+    result, _ = enrich_data.fetch_settings_batch(client, [{"id": "1", "title": "T", "abstract": "A"}], None)
+
+    assert result == {}
+    _, cfg = enrich_data.get_ai_config(enrich_data.SETTINGS)
+    assert len(waits) == int(cfg["retry_max"])
