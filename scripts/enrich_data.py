@@ -14,7 +14,7 @@ from openai import OpenAI
 
 from arxiv_http import arxiv_request_headers, arxiv_ssl_context
 from model_utils import build_chat_kwargs, create_client, get_ai_config
-from analyze_papers import wait_for_next_request
+from analyze_papers import resolve_setting, setting_choices_text, wait_for_next_request
 from build_data import generate_trend
 
 ROOT = Path(__file__).parent.parent
@@ -27,7 +27,8 @@ METADATA_SETTINGS = SETTINGS["metadata"]
 NS = {"atom": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 
 AI_FIELDS = ("abstractJa", "task", "taskEn", "proposedMethod", "datasets",
-             "whatEn", "novelEn", "methodEn", "validationEn", "discussionEn")
+             "whatEn", "novelEn", "methodEn", "validationEn", "discussionEn",
+             "settingId")
 
 
 def fetch_arxiv_meta(arxiv_id: str) -> dict:
@@ -88,7 +89,9 @@ def build_batch_prompt(papers: list[dict]) -> str:
     blocks = []
     for p in papers:
         blocks.append(f"ID: {p['id'].split('v')[0]}\nTitle: {p['title']}\nAbstract: {p.get('abstract', '')}")
-    return BATCH_PROMPT_TMPL.replace("{{papers}}", "\n\n---\n\n".join(blocks))
+    return BATCH_PROMPT_TMPL.replace("{{settings}}", setting_choices_text()).replace(
+        "{{papers}}", "\n\n---\n\n".join(blocks)
+    )
 
 
 def fetch_ai_fields_batch(client: OpenAI, papers: list[dict]) -> dict[str, dict]:
@@ -156,7 +159,16 @@ def enrich_file(path: Path, ai_results: dict) -> bool:
 
             # AI fields from the completed batch.
             if arxiv_id in ai_results:
-                result = ai_results[arxiv_id]
+                result = dict(ai_results[arxiv_id])
+                model_setting = result.pop("setting", None)
+                if "settingId" not in paper and "setting" in ai_results[arxiv_id]:
+                    # Replace any free-text setting with a configured label.
+                    paper.pop("setting", None)
+                    paper.pop("settingEn", None)
+                    paper["settingId"] = None
+                    paper.update(resolve_setting(model_setting) or {})
+                    paper_changed = True
+                result.pop("settingId", None)
                 for k, v in result.items():
                     if k not in paper:
                         paper[k] = v

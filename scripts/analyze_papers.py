@@ -47,6 +47,51 @@ def resolve_domain(
     return keyword_domain or "other"
 
 
+def setting_choices_text(learning_settings: list[dict] | None = None) -> str:
+    """Describe the selectable learning settings for the analysis prompt."""
+    learning_settings = (
+        KEYWORDS.get("learning_settings", [])
+        if learning_settings is None
+        else learning_settings
+    )
+    lines = [
+        f'- {s["id"]}: {s["labelEn"]} — {s.get("descriptionEn", "")}'.rstrip(" —")
+        for s in learning_settings
+    ]
+    return "\n".join(lines)
+
+
+def _setting_key(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", value.lower()).strip("_")
+
+
+def resolve_setting(
+    model_setting, learning_settings: list[dict] | None = None
+) -> dict | None:
+    """Map the model's learning-setting id to its configured labels.
+
+    Matching tolerates case, hyphens and spaces ("Few-shot" -> few_shot) and
+    the configured English label. Anything else is dropped rather than
+    published as free text.
+    """
+    learning_settings = (
+        KEYWORDS.get("learning_settings", [])
+        if learning_settings is None
+        else learning_settings
+    )
+    if not isinstance(model_setting, str) or not model_setting.strip():
+        return None
+    key = _setting_key(model_setting)
+    for setting in learning_settings:
+        if key in {_setting_key(setting["id"]), _setting_key(setting["labelEn"])}:
+            return {
+                "settingId": setting["id"],
+                "setting": setting["label"],
+                "settingEn": setting["labelEn"],
+            }
+    return None
+
+
 def get_client(provider: str | None = None) -> OpenAI:
     return create_client(SETTINGS, provider=provider)
 
@@ -84,8 +129,10 @@ Abstract:
 {paper["abstract"]}"""
         )
 
-    return BATCH_PROMPT_TEMPLATE.replace("{{domains}}", domain_choices_text()).replace(
-        "{{papers}}", "\n\n---\n\n".join(paper_blocks)
+    return (
+        BATCH_PROMPT_TEMPLATE.replace("{{domains}}", domain_choices_text())
+        .replace("{{settings}}", setting_choices_text())
+        .replace("{{papers}}", "\n\n---\n\n".join(paper_blocks))
     )
 
 
@@ -360,8 +407,6 @@ def main():
                         result.get("domain"), paper.get("category", "other")
                     ),
                     "task": result.get("task"),
-                    "setting": result.get("setting") or None,
-                    "settingEn": result.get("settingEn") or None,
                     "taskEn": result.get("taskEn") or None,
                     "proposedMethod": result.get("proposedMethod"),
                     "datasets": result.get("datasets", []),
@@ -377,9 +422,11 @@ def main():
                     "discussionEn": result.get("discussionEn") or "",
                     "abstractJa": result.get("abstractJa", ""),
                     "nextReads": [],
+                    "settingId": None,
+                    **(resolve_setting(result.get("setting")) or {}),
                 }
             )
-            for field in ("setting", "settingEn", "taskEn", "whatEn", "novelEn", "methodEn", "validationEn", "discussionEn"):
+            for field in ("taskEn", "whatEn", "novelEn", "methodEn", "validationEn", "discussionEn"):
                 if not analyzed[-1].get(field):
                     analyzed[-1].pop(field, None)
 

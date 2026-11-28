@@ -11,12 +11,17 @@ const paper = {
 
 describe('PaperCard localization', () => {
   it('shows the localized learning-setting badge', () => {
-    const withSetting = { ...paper, setting: '正常データのみで学習（教師なし）', settingEn: 'Unsupervised (normal-only)' }
+    const withSetting = { ...paper, settingId: 'unsupervised', setting: '教師なし（正常データのみ）', settingEn: 'Unsupervised (normal-only)' }
     const { unmount } = render(<PaperCard paper={withSetting} cat={cat} lang="ja" />)
-    expect(screen.getByText('正常データのみで学習（教師なし）')).toBeInTheDocument()
+    expect(screen.getByText('教師なし（正常データのみ）')).toBeInTheDocument()
     unmount()
     render(<PaperCard paper={withSetting} cat={cat} lang="en" />)
     expect(screen.getByText('Unsupervised (normal-only)')).toBeInTheDocument()
+  })
+
+  it('hides free-text settings that were not chosen from the configured list', () => {
+    render(<PaperCard paper={{ ...paper, setting: 'エッジデバイス上での監視・診断' }} cat={cat} lang="ja" />)
+    expect(screen.queryByText('エッジデバイス上での監視・診断')).not.toBeInTheDocument()
   })
 
   it('shows the original and translated title in Japanese', () => {

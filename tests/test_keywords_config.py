@@ -59,3 +59,12 @@ def test_domain_keywords_match_only_at_word_start():
 def test_unrelated_paper_is_not_included():
     p = paper("Timestamped Hindi speech transcription using Whisper")
     assert not keyword_match(p, KEYWORDS["include"], KEYWORDS["exclude"])
+
+
+def test_learning_settings_are_unique_and_labeled():
+    settings = KEYWORDS["learning_settings"]
+    ids = [s["id"] for s in settings]
+    assert len(ids) == len(set(ids))
+    for s in settings:
+        for field in ("label", "labelEn", "descriptionEn"):
+            assert s.get(field), (s["id"], field)

@@ -53,7 +53,7 @@ export default function PaperCard({ paper, cat, lang = 'ja', animDelay = 0, cita
           {localized(paper, 'task', lang) && (
             <Badge color='#a78bfa' bg='#a78bfa10'>{localized(paper, 'task', lang)}</Badge>
           )}
-          {localized(paper, 'setting', lang) && (
+          {paper.settingId && localized(paper, 'setting', lang) && (
             <Badge color='#facc15' bg='#facc1510'>{localized(paper, 'setting', lang)}</Badge>
           )}
           {paper.proposedMethod && (

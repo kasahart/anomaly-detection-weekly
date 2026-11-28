@@ -47,9 +47,13 @@ The AI analysis assigns each paper one domain id (`domain` in the model output)
 based on the data the method is evaluated on. If the model output is missing or
 not a configured id, the first domain whose keywords appear at a word start in
 the title or abstract is used; papers matching none are shown under "Other".
-Each paper also gets a short learning-setting badge (`setting` / `settingEn`,
-e.g. 正常データのみで学習（教師なし） / Unsupervised (normal-only), zero-shot,
-few-shot), stated only when the abstract supports it.
+Each paper can also get a learning-setting badge. The AI picks one id from
+`learning_settings` in `config/keywords.yaml` (unsupervised, semi-supervised,
+weakly supervised, supervised, self-supervised, few-shot, zero-shot,
+training-free) or null when the abstract does not say; the published `settingId`,
+`setting` and `settingEn` always come from that list, and anything else is
+dropped. The UI shows the badge only for papers with a `settingId`. Running the
+**Enrich Weekly Data** workflow re-labels older weeks that lack one.
 
 ## Display language and data schema
 
@@ -208,6 +212,8 @@ Everything is configured in `config/keywords.yaml`; no code changes are required
 - `ui_categories`: the domain list shown in the UI and offered to the AI. Each
   entry has `id`, `label`, `labelEn`, `color`, `description`, `descriptionEn`
   and fallback `keywords` (matched at word starts, first domain wins).
+- `learning_settings`: the fixed learning-setting choices (`id`, `label`,
+  `labelEn`, `descriptionEn`) offered to the AI.
 
 ## Repository Structure
 

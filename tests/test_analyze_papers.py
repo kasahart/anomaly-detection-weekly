@@ -364,4 +364,30 @@ def test_batch_prompt_lists_configured_domains():
     assert "{{domains}}" not in prompt
     for cat in KEYWORDS["ui_categories"]:
         assert f"- {cat['id']}: " in prompt
-    assert '"domain"' in prompt and '"settingEn"' in prompt
+    assert '"domain"' in prompt and '"setting"' in prompt
+    assert '{{settings}}' not in prompt
+    for setting in KEYWORDS["learning_settings"]:
+        assert f"- {setting['id']}: " in prompt
+
+
+def test_resolve_setting_maps_ids_and_labels_to_configured_labels():
+    from analyze_papers import resolve_setting
+
+    settings = [
+        {"id": "few_shot", "label": "フューショット", "labelEn": "Few-shot"},
+        {"id": "unsupervised", "label": "教師なし（正常データのみ）", "labelEn": "Unsupervised (normal-only)"},
+    ]
+    expected = {"settingId": "few_shot", "setting": "フューショット", "settingEn": "Few-shot"}
+    assert resolve_setting("few_shot", settings) == expected
+    assert resolve_setting("Few-shot", settings) == expected
+    assert resolve_setting(" FEW SHOT ", settings) == expected
+    assert resolve_setting("Unsupervised (normal-only)", settings)["settingId"] == "unsupervised"
+
+
+def test_resolve_setting_drops_free_text_and_null():
+    from analyze_papers import resolve_setting
+
+    settings = [{"id": "few_shot", "label": "フューショット", "labelEn": "Few-shot"}]
+    assert resolve_setting("エッジデバイス上での監視・診断", settings) is None
+    assert resolve_setting(None, settings) is None
+    assert resolve_setting("", settings) is None
