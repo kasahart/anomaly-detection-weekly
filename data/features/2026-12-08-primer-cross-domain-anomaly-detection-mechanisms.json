@@ -1,0 +1,403 @@
+{
+  "title": "マルチドメイン異常検知における表現学習とスコアリングの統合アプローチ",
+  "titleEn": "Integrated Approaches to Representation Learning and Scoring in Multi-Domain Anomaly Detection",
+  "dek": "画像、時系列、産業用センサーデータなど、ドメイン横断的な異常検知における最近の技術的メカニズム、ドメインシフト、評価戦略の包括的な概要。",
+  "dekEn": "A comprehensive overview of recent technical mechanisms, domain shifts, and evaluation strategies in cross-domain anomaly detection across vision, time series, and industrial sensor data.",
+  "summaryEn": "Anomaly detection spans diverse data modalities, including high-resolution images, multi-variable time series, acoustic streams, and vibration logs. Across these domains, researchers face common challenges: learning robust representations without supervision, managing distribution shifts under varying operational conditions, and mapping continuous anomaly scores to discrete decision thresholds. Recent methodological advancements introduce cross-model anchor sharing for zero-shot visual anomaly detection, posterior-calibrated variance boosting for unsupervised time-series scoring, dual deconvolution filtering for interpretable acoustic and vibration fault diagnosis, and multiscale state-space convolutional models. However, these techniques also reveal persistent trade-offs between reconstruction robustness, computational constraints, and heuristic-dependent thresholding. This review synthesizes these developments into a unified perspective, detailing the underlying mathematical mechanisms, real-world deployment challenges, and evaluation limitations.",
+  "keyPointsEn": [
+    "Cross-modal and multi-decoder architectures mitigate anchor erosion in zero-shot visual anomaly detection by aligning complementary feature spaces.",
+    "Unsupervised time-series frameworks leverage posterior-calibrated variance and state-space duality models to jointly refine anomaly scores and decision thresholds.",
+    "Interpretable fault diagnosis in mechanical systems relies on deconvolution filtering and differentiable metrics like the SoftRank Gini index to capture continuous damage evolution."
+  ],
+  "perspectives": [
+    {
+      "id": "research-mechanism",
+      "label": "研究メカニズム",
+      "description": "多様なデータドメインにわたる特徴抽出、適応、および再構築や残差モデリングの数学的基礎と構造設計を分析する。",
+      "labelEn": "Research Mechanism",
+      "descriptionEn": "Analyzes the mathematical foundations and structural designs of feature extraction, adaptation, and reconstruction or residual modeling across diverse data domains.",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "deployment-constraints",
+      "label": "導入と実践上の制約",
+      "description": "計算リソースの制限、未知の負荷やドメインシフト下でのモデルの安定性、および推論時の効率性を検証する。",
+      "labelEn": "Deployment and Practical Constraints",
+      "descriptionEn": "Examines computational resource limitations, model stability under unknown loads and domain shifts, and inference-time efficiency.",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "evaluation-limits",
+      "label": "評価の限界と社会的影響",
+      "description": "しきい値設定のヒューリスティックな依存性、誤検知がもたらす運用の影響、および評価指標の妥当性の境界線を考察する。",
+      "labelEn": "Evaluation Limits and Social Impact",
+      "descriptionEn": "Considers the heuristic dependence of threshold settings, the operational impact of false positives, and the boundaries of evaluation metric validity.",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-needed",
+      "heading": "具体的研究課題と従来の限界",
+      "headingEn": "Concrete Research Problem and Prior Limitations",
+      "blocks": [
+        {
+          "id": "block-why-needed-1",
+          "text": "高解像度画像、複雑な多変量時系列、産業用振動信号など、複数のデータドメインにわたる異常検知は、確立された正常な挙動から逸脱する稀で不規則なパターンの特定を目指すものである。従来のデータ駆動型モデルは、離散分類や、汚染されたトレーニングデータ内に存在する異常に対して圧縮表現が依然として高い感度を持つ標準的なオートエンコーダーに大きく依存していることが多い。産業界の故障診断や連続的な時系列モニタリングにおいては、複雑な動作環境や変動する作業条件によって、トレーニングセットとテストセットの間で深刻な分布の差異が生じ、診断精度が急激に低下する原因となる。さらに、従来の手法ではスコアリング段階と決定しきい値設定段階が切り離されていることが多く、基礎となるスコアが正常な背景ノイズに対して異常な変動を適切にランク付けできない場合、しきい値の選定がアドホックなヒューリスティックに依存してしまい完全に機能不全に陥る。従来の手法には、広範な手動介入なしに、汚染されたトレーニングセット、ドメインシフト、および較正されていない決定境界を同時に処理するために必要な統合メカニズムが欠けていた。\n\nさらに、スコアの洗練と事後較正された分散ブースティングを結合させることで、教師なしラベルを必要とせずに、較正されていない決定しきい値に対処することが直接可能になる。",
+          "textEn": "Anomaly detection across multiple data domains—such as high-resolution images, complex multivariate time series, and industrial vibration signals—strives to identify rare, irregular patterns that deviate from established normal behaviors. Traditional data-driven models often rely heavily on discrete classifications or standard autoencoders whose compressed representations remain highly sensitive to anomalies present within contaminated training data. In industrial fault diagnosis and continuous time-series monitoring, complex operating environments and variable working conditions introduce severe distribution differences between training and test sets, causing sharp drops in diagnostic accuracy. Furthermore, conventional methods frequently decouple the scoring phase from the decision thresholding phase, leaving threshold selection to ad hoc heuristics that fail completely when underlying scores poorly rank anomalous fluctuations relative to normal background noise. Prior practices lacked the unified mechanisms necessary to simultaneously handle contaminated training sets, domain shifts, and uncalibrated decision boundaries without extensive manual intervention.\n\nFurthermore, coupling score refinement with posterior-calibrated variance boosting directly addresses uncalibrated decision thresholds without requiring supervised labels.",
+          "sourceIds": [
+            "S2",
+            "S5",
+            "S6",
+            "S8"
+          ]
+        },
+        {
+          "id": "block-why-needed-2",
+          "text": "モダリティ間で統一された評価プロトコルが存在しないことは、比較分析をさらに複雑なものにしている。画像ベースのフレームワークではクリーンなターゲットカテゴリが前提とされることが多い一方で、産業用アプリケーションでは、センサーノイズやモデル化されていない運用上のシフトによって破損したストリーミングデータが日常的に処理される。評価指標と不確実性推定を結合させる原理的な方法がなければ、実務者は未観測の環境にモデルをデプロイする際に信頼性の高いパフォーマンスを維持するのに苦労することになる。\n\nゼロショット設定において、視覚的適応は、補完的なデコーダーが分離を維持するための構造的参照を共有しない限り、テキストアンカーを損なう可能性がある。",
+          "textEn": "The absence of unified evaluation protocols across modalities further complicates comparative analysis. While image-based frameworks often assume clean target categories, industrial applications routinely process streaming data corrupted by sensor noise and unmodeled operational shifts. Without principled ways to couple scoring metrics with uncertainty estimation, practitioners struggle to maintain reliable performance when deploying models in unobserved environments.\n\nIn zero-shot settings, visual adaptation can erode text anchors unless complementary decoders share structural references to maintain separation.",
+          "sourceIds": [
+            "S2",
+            "S6",
+            "S1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": "技術的変遷の因果的順序",
+      "headingEn": "Causal Sequence of Technical Shifts",
+      "blocks": [
+        {
+          "id": "block-history-1",
+          "text": "初期の異常検知システムは、主として基本的な類似度マッチング技術や、回転機械における生振動信号に対する高速フーリエ変換などのドメイン専門知識に基づく手動のフィーチャ抽出に依存していた。システムがより複雑になりデータ量が増大するにつれて、研究者たちは圧縮表現からの再構成誤差を利用して異常スコアを生成する教師なしオートエンコーダーへと移行していった。トレーニングデータの汚染に対するオートエンコーダー固有の脆弱性に対処するため、後続の方法論的パラダイムでは、安定した表現を補助的な表現から分離するための分解技術が導入された。同時に、ドメイン適応手法は、最大平均 discrepancyを用いた静的な分布あわせから、高度なマルチ出力分類や周波数層正規化へと進化し、さまざまなモーター速度、変化する負荷条件、部分的にラベル付けされたターゲットドメインのシナリオの下で、より優れた特徴量転移を可能にした。\n\nより最近では、状態空間の二面性と拡張畳み込みを組み合わせたアーキテクチャによって、教師なし時系列モニタリングのためのマルチスケール時間的特徴量融合が進歩している。",
+          "textEn": "Early anomaly detection systems depended primarily on basic similarity matching techniques and manual feature extraction grounded in domain expertise, such as fast Fourier transformation for raw vibration signals in rotating machinery. As systems grew more complex and data volumes expanded, researchers shifted toward unsupervised autoencoders that utilized reconstruction errors from compressed representations to generate anomaly scores. To address the inherent vulnerability of autoencoders to training data contamination, subsequent methodological paradigms introduced decomposition techniques to separate stable representations from auxiliary ones. Simultaneously, domain adaptation methods evolved from static distribution alignment using maximum mean discrepancy toward advanced multi-output classification and frequency layer normalization, enabling better feature transfer under varying motor speeds, changing load conditions, and partially labeled target domain scenarios.\n\nMore recently, architectures combining state-space duality with expanded convolutions have advanced multiscale temporal-feature fusion for unsupervised time-series monitoring.",
+          "sourceIds": [
+            "S5",
+            "S6",
+            "S7",
+            "S8",
+            "S4"
+          ]
+        },
+        {
+          "id": "block-history-2",
+          "text": "基盤モデルの成熟はやがて、ゼロショット学習パラダイムへの移行を促進しました。ここでは、テキストアンカーと視覚エンコーダーがモデル間で共同適応または共有され、ターゲットドメインの訓練サンプルなしで、完全に未知の異常クラスへと一般化が行われます。\n\n例えば、補完的なデコーダー間でテキストアンカーを共有することは、視覚的特徴の適応中におけるアンカーの劣化（エロージョン）を防ぎます。",
+          "textEn": "The maturation of foundation models eventually catalyzed a transition toward zero-shot learning paradigms, where text anchors and vision encoders are jointly adapted or shared across models to generalize to entirely unseen anomaly classes without target-domain training samples.\n\nFor instance, sharing text anchors between complementary decoders prevents anchor erosion during visual feature adaptation.",
+          "sourceIds": [
+            "S1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "approaches",
+      "heading": "ドメイン間のメカニズムとトレードオフ",
+      "headingEn": "Mechanisms and Trade-Offs Across Domains",
+      "blocks": [
+        {
+          "id": "block-approaches-1",
+          "text": "近代的なフレームワークは、ドメイン固有のボトルネックを克服するために、多様なデータモダリティに特化したメカニズムを適応させています。ゼロショット視覚異常検知において、視覚的適応はテキストアンカーを十分な分離なしに進化させる原因となることがあり、この現象はアンカーエロージョンと呼ばれます。これに対抗するため、クロスモデルアンカー共有フレームワークは、DINOデコーダーからの凍結された構造的特徴と、境界付き視覚残差を用いた適応型CLIPデコーダーを組み合わせます。時系列解析においては、CoMambaADのようなハイブリッドアーキテクチャが、状態空間の双対性と拡張畳み込みを統合し、従来のエンコーダー・デコーダー間のスキップバイパスに依存することなく、長期的時間依存性をモデリングしマルチスケール近傍を洗練させます。音響および振動ドメインでは、解釈可能な故障診断において、微分可能なSoftRankジニ係数に誘導された時間周波数二重逆畳み込みフィルタリングを活用し、連続的な損傷の進化を捉えて信頼性の高い故障フィンガープリントマップを構築することで、物理的解釈可能性と診断精度を向上させています。\n\nこれらの設計は、多様な産業用、医療用、および回転機械の評価ベンチマークにおいて最高水準の性能を達成します。",
+          "textEn": "Modern frameworks adapt specialized mechanisms for distinct data modalities to overcome domain-specific bottlenecks. In zero-shot visual anomaly detection, visual adaptation can cause text anchors to evolve without sufficient separation, a phenomenon termed anchor erosion. To counter this, cross-model anchor sharing frameworks combine frozen structural features from DINO decoders with adapted CLIP decoders using bounded visual residuals. For time-series analysis, hybrid architectures like CoMambaAD integrate state-space duality with expanded convolutions to model long-range temporal dependencies and refine multiscale neighborhoods without relying on traditional encoder-decoder skip bypasses. In acoustic and vibration domains, interpretable fault diagnosis utilizes time-frequency dual deconvolution filtering guided by a differentiable SoftRank Gini index to capture continuous damage evolution and construct reliable fault fingerprint maps, enhancing physical interpretability and diagnostic accuracy.\n\nThese designs achieve top-tier performance across diverse industrial, medical, and rotating machinery evaluation benchmarks.",
+          "sourceIds": [
+            "S1",
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "id": "block-approaches-2",
+          "text": "代替的な時系列モデルは、反復的なスコア洗練と事後較正された分散ブーストを通じて、未較正のスコアリングに対処します。反復処理における弱学習者の分散を異常のラベルなし指標として扱い、混合ガウスモデルからの異常事後確率によって重み付けを行うことで、これらのアルゴリズムは、閾値非依存および閾値依存の評価指標を大幅に向上させる堅牢なフィードバックループを構築します。\n\nこのようなスコア洗練ループは、標準的なヒューリスティック閾値処理法と比較して、閾値依存のF値を大幅に向上させます。",
+          "textEn": "Alternative time-series models tackle uncalibrated scoring through iterative score refinement and posterior-calibrated variance boosting. By treating the variance of weak learners across iterations as a label-free indicator of abnormality and weighting it by anomaly posteriors from Gaussian mixture models, these algorithms build robust feedback loops that significantly enhance threshold-independent and threshold-dependent evaluation metrics.\n\nSuch score refinement loops substantially boost threshold-dependent F-scores compared to standard heuristic thresholding methods.",
+          "sourceIds": [
+            "S2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perspectives",
+      "heading": "補完的分析視点",
+      "headingEn": "Complementary Analytical Perspectives",
+      "blocks": [
+        {
+          "id": "block-perspectives-1",
+          "text": "異常検知を3つの補完的な視点から分析することで、現在の研究が持つ多面的な性格が明らかになります。研究メカニズムの観点から、研究は特徴抽出の数学的基礎、クロスモーダルアライメント、および反復的なスコア洗練に焦点を当てています。導入と実用上の制約の観点から、研究者は、深刻なドメインシフトや未知の負荷の下での計算コスト、パラメータ数、モデルの安定性を評価します。最後に、評価の限界と社会的影響は、ヒューリスティックに依存した閾値処理と誤検知が現実世界の運用信頼性にどのように影響するかを浮き彫りにし、多様な産業ベンチマーク全体でラベル不要のキャリブレーション戦略とロバストな評価指標の切実な必要性を強調しています。",
+          "textEn": "Analyzing anomaly detection through three complementary lenses reveals the multifaceted nature of current research. From the research mechanism perspective, studies focus on the mathematical foundations of feature extraction, cross-modal alignment, and iterative score refinement. From the deployment and practical constraint standpoint, researchers evaluate computational costs, parameter counts, and model stability under severe domain shifts and unknown loads. Finally, evaluation limits and social implications highlight how heuristic-dependent thresholding and false positives impact real-world operational reliability, underscoring the pressing need for label-free calibration strategies and robust evaluation metrics across diverse industrial benchmarks.",
+          "sourceIds": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "block-perspectives-2",
+          "text": "これらの視点は、異常検知を進展させるためには、理論的な優雅さと運用の実用主義のバランスをとる必要があることを示しています。メカニズムにおける革新は、計算上のオーバーヘッドや、現実世界の導入におけるノイズの多い学習データの不可避的な存在に対する明確な理解によって調整されなければなりません。",
+          "textEn": "These perspectives demonstrate that advancing anomaly detection requires balancing theoretical elegance with operational pragmatism. Mechanistic innovations must be tempered by a clear understanding of computational overhead and the inevitable presence of noisy training data in real-world deployments.",
+          "sourceIds": [
+            "S2",
+            "S4",
+            "S6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "評価の限界と実世界の制約",
+      "headingEn": "Evaluation Limits and Real-World Constraints",
+      "blocks": [
+        {
+          "id": "block-limits-1",
+          "text": "標準化されたベンチマークでの強力なパフォーマンスにもかかわらず、既存の異常検知モデルは、実用上の大きな制限に直面しています。多くのアルゴリズムは、固定シグマ則などのヒューリスティックな閾値処理技術に強く依存しており、初期の検出器スコアマンが異常イベントの順位付けを誤った場合に異常を回収できません。教師なしモデルはまた、計算リソースの制約、マルチスケール状態空間畳み込みに関連するメモリオーバーヘッド、および観測されていない運用環境の下で展開された際にキャリブレーションを維持する課題にも苦しんでいます。さらに、評価指標は、現実世界の産業現場で遭遇する微妙で部分的にラベル付けされた条件を反映していない可能性がある完全なテストアノテーションに依存することが多く、継続的なモニタリング中に高い誤検知率のリスクを生み出し、オペレーターの信頼を損ない、メンテナンスのオーバーヘッドを増加させる可能性があります。",
+          "textEn": "Despite strong performance on standardized benchmarks, existing anomaly detection models encounter substantial practical limitations. Many algorithms depend heavily on heuristic thresholding techniques, such as fixed sigma rules, which fail to recover anomalies when initial detector scores misrank abnormal events. Unsupervised models also struggle with computational resource constraints, memory overheads associated with multiscale state-space convolutions, and the challenge of maintaining calibration when deployed under unobserved operational environments. Furthermore, evaluation metrics often rely on complete test annotations that may not reflect the nuanced, partially labeled conditions encountered in real-world industrial settings, creating potential risks of high false-positive rates during continuous monitoring that can undermine operator trust and increase maintenance overhead.",
+          "sourceIds": [
+            "S2",
+            "S4",
+            "S7"
+          ]
+        },
+        {
+          "id": "block-limits-2",
+          "text": "さらに、ドメイン適応技術は、多くの場合、定常的な周波数特性や境界のある分布シフトを前提としていますが、機械が複合故障やモーターの速度・負荷条件における極端な変動に見舞われた場合、こうした前提は頻繁に破綻します。",
+          "textEn": "Moreover, domain adaptation techniques frequently assume stationary frequency properties or bounded distribution shifts, assumptions that frequently break down when machinery experiences compound faults or extreme shifts in motor speed and load conditions.",
+          "sourceIds": [
+            "S5",
+            "S7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "heading": "研究者および実務者へのインプリケーション",
+      "headingEn": "Implications for Researchers and Practitioners",
+      "blocks": [
+        {
+          "id": "block-outlook-1",
+          "text": "研究者にとって、表現学習と共同スコア改善および閾値校正の統合は、手動での調整なしに汚染されたデータやドメインシフトに対処できる、より頑健で教師なしのアーキテクチャを示唆しています。実務家は、ミッションクリティカルな環境にこれらのシステムを導入する前に、モデルの複雑さ、推論の遅延、および解釈可能性の間のトレードオフを慎重に比較検討する必要があります。実務家は、箱から出してすぐに導入が成功すると仮定するのではなく、異常アラートが背景ノイズやモデル化されていない運用上の変動ではなく、実際の構造的劣化に対応していることを確認するために、頑健なラベル不要の検証ループと事後校正された分散チェックを実装すべきです。",
+          "textEn": "For researchers, the integration of representation learning with joint score refinement and threshold calibration points toward more resilient, unsupervised architectures capable of handling contaminated data and domain shifts without manual tuning. Practitioners must carefully weigh the trade-offs between model complexity, inference latency, and interpretability before deploying these systems in mission-critical environments. Rather than assuming out-of-the-box deployment success, practitioners should implement robust label-free validation loops and posterior-calibrated variance checks to ensure that anomaly alerts correspond to genuine structural degradation rather than background noise or unmodeled operational variations.",
+          "sourceIds": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "block-outlook-2",
+          "text": "今後の研究では、部分的なラベリングと深刻なデータ汚染を組み込んだ標準化されたクロスドメイン評価ベンチマークの作成を最優先し、学術的なシミュレーション環境と産業運用の厳しい要求との間の溝を埋める必要があります。",
+          "textEn": "Future work must prioritize the creation of standardized, cross-domain evaluation benchmarks that incorporate partial labeling and severe contamination, bridging the gap between academic simulation environments and the rigorous demands of industrial operations.",
+          "sourceIds": [
+            "S2",
+            "S6",
+            "S7"
+          ]
+        }
+      ]
+    }
+  ],
+  "translation": {
+    "targetLanguage": "ja",
+    "status": "passed",
+    "revisionCount": 0,
+    "verifiedAt": "2026-12-08T03:18:50.501347+00:00"
+  },
+  "schemaVersion": 1,
+  "sourceLanguage": "en",
+  "slug": "2026-12-08-primer-cross-domain-anomaly-detection-mechanisms",
+  "type": "primer",
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T03:18:50.501347+00:00",
+  "topicKey": "cross-domain-anomaly-detection-mechanisms",
+  "searchTerms": [
+    "Zero-Shot Anomaly Detection",
+    "Time-Series Anomaly Detection",
+    "Fault Diagnosis"
+  ],
+  "sources": [
+    {
+      "arxivId": "2612.05319",
+      "title": "When Visual Adaptation Erodes Text Anchors: Cross-Model Anchor Sharing for Zero-Shot Anomaly Detection",
+      "abstract": "Zero-shot anomaly detection (ZSAD) aims to detect anomalies in unseen categories without target-domain training. CLIP-based methods learn normal and abnormal text anchors, while recent approaches also adapt visual features. We find that visual adaptation changes how these anchors evolve: they continue to move, but their separation barely grows, unlike in prompt-only learning. We call this phenomenon anchor erosion. We propose CoMAS, a Cross-Model Anchor Sharing framework in which two complementary decoders share one pair of text anchors. In Shared-Anchor Co-Reading, a lightweight structural decoder on frozen DINO features reads the same anchors as the adapted CLIP decoder, so that both decoders score patches against a common normal-abnormal reference and both pixel-level losses train the anchors, which keep separating despite visual adaptation. On the CLIP branch, a DINO-Guided Adapter injects structural context into the adapted features, while Cross-Model Residual Generation corrects their normal bias through a bounded, patch-specific visual residual. The two maps are fused into the final anomaly map. Across 15 industrial and medical datasets, CoMAS achieves the best image-level AUROC on all nine detection benchmarks and the best PRO on 11 of 12 localization benchmarks among the compared CLIP-based methods. Controlled comparisons with the same encoders show that shared-anchor learning improves cross-domain transfer beyond simply adding a second encoder or increasing anchor separation. The code will be available at https://github.com/wenyang001/CoMAS.",
+      "authors": [
+        "Wenyang Liu",
+        "Yuanming Zhang",
+        "Tianyi Liu",
+        "Kejun Wu",
+        "Adams Wai-Kin Kong"
+      ],
+      "publishedAt": "2026-12-04",
+      "url": "https://arxiv.org/abs/2612.05319",
+      "origin": "archive",
+      "archiveDate": "2026-12-04",
+      "primaryLinks": [
+        {
+          "label": "Code",
+          "url": "https://github.com/wenyang001/CoMAS"
+        }
+      ],
+      "sourceId": "S1"
+    },
+    {
+      "arxivId": "2612.04721",
+      "title": "PVBoost: Posterior-Calibrated Variance Boosting for Time-Series Anomaly Detection",
+      "abstract": "Time-series anomaly detection (TSAD) is typically performed without supervision in two steps: scoring, which assigns each time step an anomaly score, and thresholding, which converts the scores into binary decisions. Prior work largely focuses on scoring and leaves thresholding to ad hoc heuristics, yet no threshold can recover an anomaly that the scores rank below normal fluctuations. This raises a key question: given anomaly scores from a black-box detector, how can we jointly refine the scores and select a decision threshold without labels? To address this question, we propose PVBoost, an unsupervised, model-agnostic framework that couples score refinement, i.e., correcting the scores of a fixed detector, with threshold selection. PVBoost formulates refinement as iterative boosting and uses the variance of weak-learner predictions across iterations as a label-free indicator of abnormality, since anomalies are intrinsically harder to model. Because noise also produces such variance, PVBoost weights it by each time step's anomaly posterior, the probability of belonging to the anomalous component of a Gaussian mixture fitted to the current scores. Refined scores in turn sharpen the posteriors, forming a posterior-variance feedback loop, and the final posteriors, checked by a test of whether flagged time steps form contiguous segments, determine the threshold. We perform an extensive evaluation using 16 statistical and neural detectors on an established TSAD benchmark comprising 530 time series across nine domains. Score refinement improves average threshold-independent VUS-PR by 6.9% and 15.6% over the original scores in the univariate and multivariate settings, respectively. Coupling refinement with threshold selection yields larger relative gains in average threshold-dependent F-score of 71.9% and 132.1%, respectively, over three-sigma thresholding of the original scores.",
+      "authors": [
+        "Qinghua Liu",
+        "John Paparrizos"
+      ],
+      "publishedAt": "2026-12-04",
+      "url": "https://arxiv.org/abs/2612.04721",
+      "origin": "archive",
+      "archiveDate": "2026-12-04",
+      "primaryLinks": [],
+      "sourceId": "S2"
+    },
+    {
+      "arxivId": "2612.03128",
+      "title": "Dual Deconvolution Filtering-aided Waveform Segmentation for Quantitative Fault Diagnosis",
+      "abstract": "Accurate quantitative fault diagnosis of rolling bearings remains challenging due to the discrete nature of conventional data-driven models, which are unable to capture the continuous evolution of damage and often lack interpretability. To overcome these limitations, this paper proposes an interpretable quantitative fault diagnosis method based on a time-frequency Dual Deconvolution Filtering-aided Waveform Segmentation (D2FWS) using acoustic emission (AE) signals. Inspired by the sensitivity of the Gini index to cyclostationary fault impulses in rotating machinery, a differentiable SoftRank Gini index is theoretically developed to enhance model compatibility and interpretability. Two interpretable modules, including a time-domain deconvolution module maximizing the SoftRank Gini index and a frequency-domain deconvolution module maximizing the envelope spectrum SoftRank Gini index, are designed to achieve adaptive filtering and feature enhancement. Their complementary representations are fused through a dual-branch X-shaped segmentation network, trained under a hybrid constraint combining class-weighted Lovasz-Softmax loss and unsupervised dual-branch consistency difference loss. By extracting and measuring double-impulse intervals, the proposed method constructs a fault fingerprint map that quantitatively reveals the bearing degradation process. Experimental results on both simulated and natural degradation experimental datasets verify the proposed method's superior performance in terms of accuracy, robustness, and interpretability for continuous bearing health monitoring.",
+      "authors": [
+        "Hao Li",
+        "Zongyang Liu",
+        "Meng Liu",
+        "Jinyang Jiao",
+        "Ke Feng"
+      ],
+      "publishedAt": "2026-12-04",
+      "url": "https://arxiv.org/abs/2612.03128",
+      "origin": "archive",
+      "archiveDate": "2026-12-04",
+      "primaryLinks": [],
+      "sourceId": "S3"
+    },
+    {
+      "arxivId": "2612.03532",
+      "title": "CoMambaAD: Expanded Convolutional State Space Duality for Multiscale Time Series Anomaly Detection",
+      "abstract": "Unsupervised time series anomaly detection (TSAD) requires jointly modeling long-range temporal dependencies and fine-grained temporal-feature interactions. Existing state-space and convolutional hybrids typically extract global and local patterns independently or in parallel, leaving local features insufficiently informed by global context. We propose CoMambaAD, a reconstruction-based encoder-decoder that performs progressive global-to-local refinement. Its Multiscale Temporal-Feature Fusion module first contextualizes the sequence using State Space Duality (SSD) and then applies Expanded Convolution (ExConv) to refine multiscale temporal-feature neighborhoods through lightweight multi-branch convolutions. An Anomaly-Enhanced Compression-Reconstruction module further enforces reconstruction through a compact latent bottleneck without an encoder-decoder skip bypass, encouraging the model to retain recurring normal structure so that poorly represented deviations tend to produce larger residuals. We characterize the sequential dependency, derive the parameter and multiply-accumulate costs of Ex-Conv, and analyze the local rank constraint induced by the bottleneck. Against 27 baselines on six univariate and multivariate datasets, CoMambaAD obtains macro-averages of 72.0%, 91.0%, and 72.0% in Best RPA-F1, VUS-ROC, and VUS-PR, respectively, ranking first in Best RPA-F1 and VUS-PR and second in VUS-ROC among methods with complete results.",
+      "authors": [
+        "Rui Wang",
+        "Zexin Wu",
+        "Xudong Mou",
+        "Tiejun Wang",
+        "Yilong Yang"
+      ],
+      "publishedAt": "2026-12-04",
+      "url": "https://arxiv.org/abs/2612.03532",
+      "origin": "archive",
+      "archiveDate": "2026-12-04",
+      "primaryLinks": [],
+      "sourceId": "S4"
+    },
+    {
+      "arxivId": "1806.01512",
+      "title": "Bearing fault diagnosis based on domain adaptation using transferable features under different working conditions",
+      "abstract": "Bearing failure is the most common failure mode in rotating machinery and can result in large financial losses or even casualties. However, complex structures around bearing and actual variable working conditions can lead to large distribution difference of vibration signal between a training set and a test set, which causes the accuracy-dropping problem of fault diagnosis. Thus, how to improve efficiently the performance of bearing fault diagnosis under different working conditions is always a primary challenge. In this paper, a novel bearing fault diagnosis under different working conditions method is proposed based on domain adaptation using transferable features(DATF). The dataset of normal bearing and faulty bearings are obtained through the fast Fourier transformation(FFT) of raw vibration signals under different motor speeds and load conditions. Then we reduce marginal and conditional distributions simultaneously across domains based on maximum mean discrepancy(MMD) in feature space by refining pseudo test labels, which can be obtained by the Nearest-Neighbor(NN) classifier built on training data, and then a robust transferable feature representation for training and test domains is achieved after several iterations. With the help of the NN classifier trained on transferable features, bearing fault categories are identified accurately in final. Extensive experiment results show that the proposed method under different working conditions can identify the bearing faults accurately and outperforms obviously competitive approaches.",
+      "authors": [
+        "Zhe Tong",
+        "Wei Li",
+        "Bo Zhang",
+        "Meng Zhang"
+      ],
+      "publishedAt": "2018-06-05T06:30:19Z",
+      "url": "https://arxiv.org/abs/1806.01512",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S5"
+    },
+    {
+      "arxivId": "2510.18998",
+      "title": "An Encode-then-Decompose Approach to Unsupervised Time Series Anomaly Detection on Contaminated Training Data--Extended Version",
+      "abstract": "Time series anomaly detection is important in modern large-scale systems and is applied in a variety of domains to analyze and monitor the operation of diverse systems. Unsupervised approaches have received widespread interest, as they do not require anomaly labels during training, thus avoiding potentially high costs and having wider applications. Among these, autoencoders have received extensive attention. They use reconstruction errors from compressed representations to define anomaly scores. However, representations learned by autoencoders are sensitive to anomalies in training time series, causing reduced accuracy. We propose a novel encode-then-decompose paradigm, where we decompose the encoded representation into stable and auxiliary representations, thereby enhancing the robustness when training with contaminated time series. In addition, we propose a novel mutual information based metric to replace the reconstruction errors for identifying anomalies. Our proposal demonstrates competitive or state-of-the-art performance on eight commonly used multi- and univariate time series benchmarks and exhibits robustness to time series with different contamination ratios.",
+      "authors": [
+        "Buang Zhang",
+        "Tung Kieu",
+        "Xiangfei Qiu",
+        "Chenjuan Guo",
+        "Jilin Hu",
+        "Aoying Zhou",
+        "Christian S. Jensen",
+        "Bin Yang"
+      ],
+      "publishedAt": "2025-10-21T18:23:20Z",
+      "url": "https://arxiv.org/abs/2510.18998",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S6"
+    },
+    {
+      "arxivId": "2504.11513",
+      "title": "Multi-output Classification Framework and Frequency Layer Normalization for Compound Fault Diagnosis in Motor",
+      "abstract": "This work introduces a multi-output classification (MOC) framework designed for domain adaptation in fault diagnosis, particularly under partially labeled (PL) target domain scenarios and compound fault conditions in rotating machinery. Unlike traditional multi-class classification (MCC) methods that treat each fault combination as a distinct class, the proposed approach independently estimates the severity of each fault type, improving both interpretability and diagnostic accuracy. The model incorporates multi-kernel maximum mean discrepancy (MK-MMD) and entropy minimization (EM) losses to facilitate feature transfer from the source to the target domain. In addition, frequency layer normalization (FLN) is applied to preserve structural properties in the frequency domain, which are strongly influenced by system dynamics and are often stationary with respect to changes in rpm. Evaluations across six domain adaptation cases with PL data demonstrate that MOC outperforms baseline models in macro F1 score. Moreover, MOC consistently achieves better classification performance for individual fault types, and FLN shows superior adaptability compared to other normalization techniques.",
+      "authors": [
+        "Wonjun Yi",
+        "Yong-Hwa Park"
+      ],
+      "publishedAt": "2025-04-15T13:40:16Z",
+      "url": "https://arxiv.org/abs/2504.11513",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S7"
+    },
+    {
+      "arxivId": "0909.2375",
+      "title": "Similarity Matching Techniques for Fault Diagnosis in Automotive Infotainment Electronics",
+      "abstract": "Fault diagnosis has become a very important area of research during the last decade due to the advancement of mechanical and electrical systems in industries. The automobile is a crucial field where fault diagnosis is given a special attention. Due to the increasing complexity and newly added features in vehicles, a comprehensive study has to be performed in order to achieve an appropriate diagnosis model. A diagnosis system is capable of identifying the faults of a system by investigating the observable effects (or symptoms). The system categorizes the fault into a diagnosis class and identifies a probable cause based on the supplied fault symptoms. Fault categorization and identification are done using similarity matching techniques. The development of diagnosis classes is done by making use of previous experience, knowledge or information within an application area. The necessary information used may come from several sources of knowledge, such as from system analysis. In this paper similarity matching techniques for fault diagnosis in automotive infotainment applications are discussed.",
+      "authors": [
+        "Mashud Kabir"
+      ],
+      "publishedAt": "2009-09-12T22:06:05Z",
+      "url": "https://arxiv.org/abs/0909.2375",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S8"
+    }
+  ],
+  "readTimeMinutes": 9,
+  "readTimeMinutesEn": 5,
+  "verification": {
+    "status": "passed",
+    "revisionCount": 1,
+    "verifiedAt": "2026-12-08T03:18:50.501347+00:00",
+    "canonicalLanguage": "en",
+    "translationRevisionCount": 0
+  }
+}
