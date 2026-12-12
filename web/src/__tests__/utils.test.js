@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { stripPrefix, readUrlState, buildUrlSearch } from '../utils.js'
+import { stripPrefix, readUrlState, buildUrlSearch, buildShareText, buildXShareUrl } from '../utils.js'
 import { browserLanguage, resolveLanguage } from '../i18n.js'
 
 describe('language resolution', () => {
@@ -117,5 +117,32 @@ describe('buildUrlSearch', () => {
     expect(restored.search).toBe(original.search)
     expect(restored.sortByCitations).toBe(original.sortByCitations)
     expect(restored.lang).toBe(original.lang)
+  })
+})
+
+describe('share helpers', () => {
+  const p = { title: 'T', titleJa: '訳', url: 'https://arxiv.org/abs/1' }
+  it('builds share text per language', () => {
+    expect(buildShareText(p, 'ja')).toBe('訳\nT\nhttps://arxiv.org/abs/1')
+    expect(buildShareText(p, 'en')).toBe('T\nhttps://arxiv.org/abs/1')
+  })
+  it('appends non-empty analysis sections, verified related papers and the abstract', () => {
+    const full = { ...p, what: '①概要本文', whatEn: 'Overview text', method: '手法本文', abstract: 'Abs', abstractJa: '抄録',
+      nextReads: [{ label: 'Unverified', url: 'u0' }, { label: 'Rel', url: 'https://arxiv.org/abs/2', verified: true }] }
+    expect(buildShareText(full, 'ja')).toBe([
+      '訳\nT\nhttps://arxiv.org/abs/1',
+      '1. 概要（抄録ベース）\n概要本文',
+      '3. 抄録で説明される技術・手法\n手法本文',
+      '6. 検証済みの関連論文候補\n- Rel https://arxiv.org/abs/2',
+      'AIによる抄録和訳（未校閲）\n抄録',
+    ].join('\n\n'))
+    const en = buildShareText(full, 'en')
+    expect(en).toContain('1. Overview (abstract-based)\nOverview text')
+    expect(en).toContain('Original abstract\nAbs')
+  })
+  it('builds an X intent URL', () => {
+    const u = new URL(buildXShareUrl(p, 'en'))
+    expect(u.searchParams.get('text')).toBe('T')
+    expect(u.searchParams.get('url')).toBe('https://arxiv.org/abs/1')
   })
 })
