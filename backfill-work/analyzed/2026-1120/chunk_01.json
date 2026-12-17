@@ -1,0 +1,211 @@
+{
+  "2611.26112v1": {
+    "titleJa": "ZoionNET：セルラー遠隔センシングシステム向け音響深層学習分類器による低消費電力動物侵入検知",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "動物侵入検知",
+    "taskEn": "Animal Intrusion Detection",
+    "proposedMethod": "ZoionNET",
+    "datasets": [],
+    "what": "南インドの森林境界で象や大型ネコ科動物による作物被害や村落への侵入が続いているため、電力制約の厳しい現場でも維持できる音響ベースの侵入検知ノード「ZoionNET」を提案している。カメラに代えて音響で侵入を判定し、軽量モデルが常時待機して必要時のみ種分類器を起動する2状態構成をとる。",
+    "whatEn": "Presents ZoionNET, a battery-powered node that detects animal intrusions acoustically rather than with cameras, for crop raiding and village intrusion by elephants and large felids along forest boundaries in southern India. A lightweight always-on model gates a heavier four-class species classifier in a two-state design.",
+    "novel": "著者らは、カメラを使わず音響で侵入を検知すること、常時待機の軽量モデルが侵入の疑いがあるときだけ重いモデルを起動する2状態設計を採用したこと、さらにローカルゲートウェイを介さずセルラー回線で推論結果をダッシュボードやSMS通知に届ける点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in a camera-free, acoustic intrusion sensing node that uses a two-state design (a lightweight always-on model gating a heavier species classifier) and delivers inferences over cellular connectivity without a local gateway.",
+    "method": "PDMマイクから8kHzで取得した音声をオンデバイスでメルスペクトログラムに変換し、Arm Ethos-U55 microNPU上で動作するint8量子化された2つのYOLOv8モデルを、指数移動平均しきい値で切り替える2状態マシンとして実行する。振動センサーを補助的な地震チャネルとして併用し、推論結果はセルラーNotecard経由でJSON形式により送信される。",
+    "methodEn": "Samples audio from a PDM microphone at 8 kHz, converts it to mel-spectrograms on-device, and runs two int8-quantised YOLOv8 models on an Arm Ethos-U55 microNPU as a two-state machine gated by exponential-moving-average thresholds. A vibration sensor provides a complementary seismic channel, and results are sent as JSON over a cellular Notecard.",
+    "validation": "保留された音声データに対して、2つのモデルはそれぞれ0.974および0.946の精度に達したと報告されている。システムは構築・配備済みとされ、1ノードの部品費用は133.57米ドルと記載されている。一方、2状態設計の動機となるエネルギー挙動は未計測であることを明示している。",
+    "validationEn": "Reports accuracies of 0.974 and 0.946 for the two models on held-out audio and a parts cost of USD 133.57 per node, with the system described as built and deployed. The energy behaviour that motivates the two-state design is explicitly stated as not yet measured.",
+    "discussion": "アブストラクトは、2状態設計の動機となるエネルギー挙動が未計測であることを明示している。現場での長期運用性能、評価に用いた音声データの規模や収集条件、分類対象種の拡張性については記載がない。",
+    "discussionEn": "The abstract explicitly states that the energy behaviour motivating the two-state design has not yet been measured. Long-term field performance, the size and collection conditions of the audio data, and extensibility to more species are not described.",
+    "abstractJa": "南インドの森林境界沿いでは、象や大型ネコ科動物による作物被害や村落への侵入が、地域社会に繰り返し負担を強いている。しかし既存のカメラ方式による監視は、こうした現場で利用可能な電力予算では維持が困難であることが分かっている。本論文では、侵入を視覚ではなく音響によって検知するバッテリー駆動のセンシングノード「ZoionNET」を提案する。搭載されたPDMマイクからの音声を8kHzでサンプリングし、オンデバイスでメルスペクトログラムに変換したうえで、Arm Ethos-U55 microNPU上で、int8量子化された2つのYOLOv8モデルにより分類する。両モデルは2状態マシンとして構成されている。すなわち、休眠状態で常時待機する軽量モデルが指数移動平均しきい値によって4クラスの種分類器を起動するため、侵入の可能性が高い場合にのみ、より重いモデルが動作する。デジタル振動センサーが、補完的な地震チャネルを提供する。推論結果はセルラーNotecardを介してJSON形式でノードから送信され、ローカルゲートウェイを介さずにWebダッシュボードおよび森林監視員へのSMS警報に届く。2つのモデルは保留された音声データに対して、それぞれ0.974および0.946の精度に達したと報告されている。ノード全体の部品費用は133.57米ドルである。本論文は、このシステムを構築・配備したものとして報告するとともに、特に2状態設計の動機となるエネルギー挙動など、まだ測定されていない点を明示している。",
+    "nextReads": [
+      {"label": "YOLOv8: Ultralytics Object Detection Models (2023)", "id": null},
+      {"label": "Acoustic Monitoring of Wildlife for Human-Wildlife Conflict Mitigation (2020)", "id": null},
+      {"label": "Low-Power TinyML Audio Classification on Microcontrollers (2021)", "id": null}
+    ]
+  },
+  "2611.26094v1": {
+    "titleJa": "Phantom of the Masquerade：CANにおけるなりすまし攻撃のグラフニューラルネットワークによる検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "なりすまし攻撃検知",
+    "taskEn": "Masquerade Attack Detection",
+    "proposedMethod": "PhantoMasq",
+    "datasets": [
+      "ROAD"
+    ],
+    "what": "コントローラエリアネットワーク（CAN）の正当な通信パターンを模倣する、なりすまし攻撃を検知するため、CANのメッセージ系列をグラフとしてモデル化し、グラフ畳み込みネットワークでグラフ単位の分類を行う枠組み「PhantoMasq」を提案している。",
+    "whatEn": "Proposes PhantoMasq, a graph neural network framework that models CAN traffic as message sequence graphs enriched with signal-level statistics and classifies them with graph convolutional networks to detect masquerade attacks.",
+    "novel": "著者らは、表現学習と分類を分離する従来のグラフベース侵入検知に対し、構造的依存関係と時間的特徴を同時に学習できる点を新規性として挙げている。また、重複ウィンドウが学習とテストに跨らない評価プロトコルや、比較対象のベースラインに対する優位性も主張している。",
+    "novelEn": "The authors claim novelty over prior graph-based IDS, which decouple embedding from classification, by jointly learning structural dependencies and temporal characteristics. They also highlight an evaluation protocol that prevents overlapping windows from crossing train and test data.",
+    "method": "CANトラフィックを、信号挙動から導出した軽量な統計特徴で拡張したメッセージ系列グラフとして表現し、グラフ畳み込みネットワーク（GCN）によりグラフ単位で分類する。ROADデータセットを用いて5種類のなりすまし攻撃に対して評価している。",
+    "methodEn": "Represents CAN traffic as message sequence graphs enriched with lightweight statistical features derived from signal behaviour, and performs graph-level classification with graph convolutional networks (GCNs) on sliding windows.",
+    "validation": "ROADデータセットでの評価において、5種類の攻撃に対する平均AUC-ROCは0.831から0.999の範囲と報告されている。同条件のグラフ埋め込みベースラインに対しては、全攻撃でAUC-ROCが0.13から0.36高いとされ、CPU上のウィンドウ処理遅延は2.33から5.94ミリ秒と記載されている。",
+    "validationEn": "On the ROAD dataset, reported mean AUC-ROC ranges from 0.831 to 0.999 across five masquerade attack types, and the method is reported to exceed a graph-embedding baseline by 0.13 to 0.36 AUC-ROC under the same sliding-window configurations. CPU window-processing latency is given as 2.33 to 5.94 ms.",
+    "discussion": "アブストラクトは、検知性能が標的IDの送信レートと誘発される信号偏差の大きさに依存することを示している。一方で、どの攻撃ケースで性能が低いかの詳細や、ROAD以外のデータセットでの汎化については記載がない。",
+    "discussionEn": "The abstract indicates that performance depends on the transmission rate of the targeted identifier and the magnitude of the induced signal deviation. Details of weaker cases and generalisation beyond the ROAD dataset are not described in the abstract.",
+    "abstractJa": "制御エリアネットワーク（CAN）には組み込みのセキュリティ機能が乏しいため、現代の車両や産業システムは、安全性と信頼性を損なうおそれのあるなりすまし攻撃にさらされている。これらの攻撃は、正当な通信パターンを模倣する悪意あるメッセージを注入するため、既存の侵入検知システム（IDS）では検出しにくい。従来のグラフベースIDSは、表現学習と分類を切り離す浅い埋め込みに依存することが多く、構造情報と信号レベルの情報を十分に活用しきれない可能性がある。本論文では、CANシステムにおけるなりすまし攻撃の検知のための、グラフニューラルネットワーク（GNN）ベースの枠組みPhantoMasqを提案する。PhantoMasqは、CANトラフィックを、信号挙動から導かれる軽量な統計特徴で拡張したメッセージ系列グラフとしてモデル化し、構造的依存関係と時間的特徴の同時学習を可能にする。検知タスクはグラフレベルの分類問題として定式化され、グラフ畳み込みネットワーク（GCN）によって解かれる。ROADデータセットでの評価は、重複するウィンドウが学習データとテストデータにまたがらないようにするプロトコルの下で行われた。5種類のなりすまし攻撃にわたり、PhantoMasqは平均AUC-ROCとして0.831から0.999を達成し、性能は標的IDの送信レートと誘発される信号偏差の大きさに依存する。同じスライディングウィンドウ設定で評価された最先端のグラフ埋め込みベースラインに対しては、5種類すべての攻撃でAUC-ROCが0.13から0.36高く、ウィンドウ設定への感度も低いと報告されている。ウィンドウ処理の遅延はCPU上で1ウィンドウあたり2.33から5.94ミリ秒であり、これは毎秒168から429ウィンドウのスループットに相当する。著者らは、再現性を支えるために実装と実験成果物を公開している。",
+    "nextReads": [
+      {"label": "Graph-based Intrusion Detection for In-Vehicle CAN Bus Networks (2020)", "id": null},
+      {"label": "ROAD: The Real Open Attack Dataset for CAN Bus Intrusion Detection (2021)", "id": null},
+      {"label": "Semi-Supervised Graph Neural Networks for Anomaly Detection in Vehicular Networks (2022)", "id": null}
+    ]
+  },
+  "2611.25921v1": {
+    "titleJa": "内部機械信号からのフライス加工力再構成のための軽量ハイブリッド手法",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "状態監視",
+    "taskEn": "Condition Monitoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "追加センサーなしで既存機械に力ベースの監視を導入するため、機械内部信号と加工メタデータから平均フライス加工力を教師あり機械学習で推定し、その値を用いて静的な力モデルにより主軸1回転の力挙動を再構成するハイブリッド手法を提案している。",
+    "whatEn": "Proposes a hybrid approach for force-based monitoring on existing machines without extra sensors: a supervised model estimates the average milling force from machine-internal signals and machining parameters, and a static force model reconstructs force behaviour over one spindle revolution.",
+    "novel": "著者らは、高周波の力信号全体を学習する代わりに、低周波の平均力のみを予測し静的モデルに組み込むことで、モデルの複雑さ・データ要件・過学習リスクを抑えた点を主張している。また、既存の機械信号だけでプロセス監視を可能にする点を強調している。",
+    "novelEn": "The authors claim that predicting only the low-frequency average force and parameterising a static milling-force model, instead of learning the full force signal, reduces model complexity, data requirements and overfitting risk, enabling monitoring on brownfield machines.",
+    "method": "機械内部信号の特徴量と加工パラメータから、リッジ回帰などの教師あり機械学習モデルにより平均フライス加工力を予測する。その推定値で静的なフライス力モデルのパラメータを定め、主軸1回転にわたる力の分布と工具の切削関与が大きい角度領域を再構成する。",
+    "methodEn": "A supervised machine-learning model (ridge regression is reported) predicts average milling force from selected machine-signal features and machining parameters. These estimates parameterise a static milling-force model that reconstructs force behaviour over one spindle revolution.",
+    "validation": "1台のフライス盤で、加工パラメータ、切削関与、工具、2種類の被削材を変えて評価したと記載されている。平均力予測のテストデータに対するR²は0.984および0.991、主軸1回転の力の再構成はR²が0.962および0.982と報告されている。動力計による計測は開発・検証時のみ必要とされる。",
+    "validationEn": "Evaluated on one milling machine across varying process parameters, engagement conditions, cutting tools and two workpiece materials. Reported R² is 0.984 and 0.991 for average-force prediction on test data, and 0.962 and 0.982 for the reconstructed force over one spindle revolution, with dynamometer measurements needed only for development and validation.",
+    "discussion": "アブストラクトは、静的モデルが動的効果のすべてを再現するわけではないと明記している。対象が1台の機械であること、評価条件の範囲外での汎化については記載がない。",
+    "discussionEn": "The abstract states that the static model does not reproduce all dynamic effects. The evaluation is on one machine, and generalisation to other machines or conditions outside the tested range is not described.",
+    "abstractJa": "機械データに基づくフライス加工力の監視は、プロセス最適化や状態監視を含む高度な製造サービスを可能にしうる。しかし産業への実装は、高コストで侵襲的なハードウェアや大量の学習データの要件によってしばしば妨げられる。そこで本論文は、機械内部信号と加工メタデータを用い、追加のセンサーなしで既存機械に対して力ベースの監視を可能にするハイブリッド手法を提示する。一般的に利用可能な機械信号のサンプリング率は比較的低く、特に主軸回転数が高い場合には、高周波のフライス加工力の変動を直接表現できない。力信号全体を学習すると、モデルの複雑さ、データ要件、過学習のリスクが増すため、代わりに、選択された機械信号の特徴量と加工パラメータから教師あり機械学習モデルによって平均フライス加工力のみを予測する。この低周波の推定値は、主軸1回転にわたる力の挙動を再構成する静的なフライス力モデルのパラメータとなる。静的モデルはすべての動的効果を再現するわけではないが、力の分布、負荷レベル、工具の切削関与が最も大きい角度領域を捉える。本手法は、1台のフライス盤において、異なる加工パラメータ、切削関与、切削工具、2種類の被削材にわたって評価される。動力計による測定は開発と検証の時にのみ必要とされる。リッジ回帰は、テストデータ上で平均力予測について、F̄xおよびF̄yに対しR²として0.984と0.991を達成する。測定された力特徴に基づく再構成と比較して、主軸1回転にわたる再構成された力の挙動は、FxおよびFyに対しR²として0.962と0.982を達成する。本手法は、既存機械におけるプロセス監視、工具状態評価、プロセス最適化のための、低コストかつ計算効率の高い基盤を提供する。",
+    "nextReads": [
+      {"label": "Milling Force Prediction Using Machine Learning and Machine Signals (2021)", "id": null},
+      {"label": "Tool Condition Monitoring in Milling Using Sensor Fusion (2019)", "id": null},
+      {"label": "Physics-Informed Machine Learning for Manufacturing Process Monitoring (2022)", "id": null}
+    ]
+  },
+  "2611.25304v2": {
+    "titleJa": "無線信号インテリジェンスのための条件付き階層型オープンセット深層学習",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "無線周波数（RF）信号に対して、条件付き階層型の多段階信号分類と分布外（OOD）検知を同時に行うオープンセット型深層学習の枠組みを提案している。生の無線サンプルをSTFTで時間周波数表現に変換し、2つのGMMベースOOD検知器を融合している。",
+    "whatEn": "Proposes an open-set RF deep learning framework that jointly performs conditionally hierarchical multi-level radio signal classification and OOD detection. Raw samples are converted to time-frequency representations via STFT, and two GMM-based OOD detectors are fused.",
+    "novel": "著者らは、条件付き階層的な多タスク分類ヘッドを備えた軽量な新規CNNアーキテクチャと、学習済み特徴空間に適合させた2つのGMM型OOD検知器の融合を提案している。さらに、シミュレーションで学習したモデルを実測無線信号で微調整し、実験装置による概念実証を行った点を挙げている。",
+    "novelEn": "The authors propose a lightweight CNN with conditional hierarchical multi-task heads and a fusion of two GMM-based OOD detectors fitted on learned features. They also highlight simulation-to-measurement fine-tuning and a hardware proof of concept.",
+    "method": "生のRF信号をSTFTで時間周波数表現に変換し、条件付き階層型の多タスク分類ヘッドを持つ軽量CNNで分類する。学習後に重みを固定して学習データの特徴埋め込みとロジットを集め、それらにGMMを適合させた2つのOOD検知器を融合する。2段階の事後設計で学習される。",
+    "methodEn": "Converts raw radio samples to time-frequency representations with STFT, classifies them with a lightweight CNN having conditional hierarchical multi-task heads, and then fits two GMM-based OOD detectors on embeddings and logits from the frozen network before fusing them in a two-stage post-hoc design.",
+    "validation": "提案モデルを、精度と計算量の観点から従来型CNNおよびマルチタスクヘッドを備えたSwin-Tモデルと比較したと記載されている。さらに、USRP-B210を送信機、微調整済みモデルを搭載したDeepwave Air-Tを受信機とする実験装置で概念実証を行ったとされる。数値的な精度は抄録には記載されていない。",
+    "validationEn": "Compared with a conventional CNN and a Swin-T model with multitask heads in terms of accuracy and complexity, and a proof of concept is reported using a USRP-B210 transmitter and a Deepwave Air-T receiver with fine-tuned networks. Numerical accuracy results are not given in the abstract.",
+    "discussion": "アブストラクトには、分類精度やOOD検知の定量値、データセットの名称・規模が記載されていない。また、シミュレーションから実測への微調整の効果の大きさは示されていない。",
+    "discussionEn": "The abstract gives no quantitative classification or OOD detection metrics and does not name the dataset or its size. The magnitude of the benefit from simulation-to-measurement fine-tuning is also not reported.",
+    "abstractJa": "本論文は、条件付き階層的な多段階無線信号分類と分布外（OOD）検知を同時に行う、オープンセット型の高周波（RF）深層学習フレームワークを提案する。画像ベースの分類モデルを活用するため、生の無線サンプルを短時間フーリエ変換（STFT）によって時間周波数表現に変換し、信号の前処理を行う。条件付き階層的な多タスク分類ヘッドを適用する軽量な新規CNNアーキテクチャを導入し、(1) 従来型の畳み込みニューラルネットワーク（CNN）および(2) 多タスク分類ヘッドを備えたSwin-Tモデルの2つのベースラインと、モデル精度と計算量の観点から比較する。さらに、オープンセットの場面に対処するため、多ヘッド分類ネットワークから得られた学習済みの特徴空間（特徴埋め込みやロジットなど）を用いて、それぞれガウス混合モデル（GMM）に適合させた2つのOOD検知器を融合する。全体の学習過程は事後設計に基づく2段階で行われ、まず既知集合内の分類ネットワークを学習し、次にその学習可能パラメータを評価モードで固定して学習データを再度処理し、GMMの適合に用いる埋め込みとロジットを集める。さらに、導入したモデルとアルゴリズムを実用的な場面で検証するため、実験装置を用いた概念実証を実装した。シミュレーションで学習されたモデルは、実測された無線信号を用いて微調整される。実験装置では、送信機としてUSRP-B210を、検出器または受信機として微調整済みのニューラルネットワークを搭載したエッジ向けソフトウェア無線機Deepwave Air-Tを用いる。",
+    "nextReads": [
+      {"label": "Open-Set Recognition: A Good Closed-Set Classifier Is All You Need (2021)", "id": null},
+      {"label": "Deep Learning for Radio Frequency Signal Classification: A Survey (2022)", "id": null},
+      {"label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)", "id": null}
+    ]
+  },
+  "2611.25226v1": {
+    "titleJa": "棄却と報告：生成画像モデルのための偽造が明らかになる検出不能透かし",
+    "domain": "image",
+    "setting": null,
+    "task": "偽造検知",
+    "taskEn": "Forgery Detection",
+    "proposedMethod": "Tripwire-WM",
+    "datasets": [
+      "MS-COCO"
+    ],
+    "what": "生成画像の来歴を追跡する検出不能な透かしに対し、偽造画像を拒否するだけでなく偽造として報告もする枠組み「Tripwire-WM」を提案している。生成画像の意味内容を初期潜在ノイズの大きさにコミットさせる分布保存型の埋め込みにより、偽造を内容との不一致として検出する。",
+    "whatEn": "Proposes Tripwire-WM, a forgery-evident framework for undetectable watermarks on generative image models. It commits image semantics to the magnitudes of the initial latent noise through a distribution-preserving embedding, so that forgeries are both rejected and reported as forged.",
+    "novel": "著者らは、検出不能な透かしのための初の偽造明示型（forgery-evident）フレームワークであり、偽造を拒否するだけでなく報告する点を主張している。符号ベースの透かしが未使用とする初期潜在ノイズの大きさを利用する点も新規性として挙げている。",
+    "novelEn": "The authors claim to present the first forgery-evident framework for undetectable watermarks, one that not only rejects forgeries but reports them, using the magnitudes of initial latent noise that sign-based watermarks leave unused.",
+    "method": "生成画像の意味内容を、分布を保つ埋め込みによって初期潜在ノイズの大きさにコミットさせる。擬似ランダム符号（PRC）透かしとGaussian Shading++の上に構築し、コミットメントが内容と一致しない偽造画像を検出器が拒否かつ報告するようにする。",
+    "methodEn": "Commits the semantics of the generated image to the magnitudes of the initial latent noise through a distribution-preserving embedding, built on the pseudorandom code (PRC) watermark and Gaussian Shading++, so that forged images with mismatched commitments are both rejected and reported.",
+    "validation": "MS-COCOにおいて、所有者自身のモデルを代理として用いた評価が報告されている。刻印偽造は受理されず、SemBindでは最大55.0%が受理されていた。再プロンプト偽造の受理は最大1.8%で、SemBindでは最大46.2%である。10^-6のFPRで正規の透かし入り画像の99%以上を受理し、基盤方式の頑健性に匹敵するとされる。",
+    "validationEn": "On MS-COCO, with the owner's own model as surrogate, the method reportedly accepts no imprinting forgery (versus up to 55.0% for SemBind) and at most 1.8% of reprompting forgeries (versus up to 46.2%), while accepting at least 99% of genuine watermarked images at 10^-6 FPR and matching base-scheme robustness.",
+    "discussion": "アブストラクトは、検出不能性の証明が基盤方式に対して主張されていることを示しているが、その前提条件や証明の範囲は記載されていない。また、所有者のモデル以外を代理とした場合や、他の攻撃形態に対する評価は示されていない。",
+    "discussionEn": "The abstract claims provable undetectability by reference to the base schemes, but the assumptions and scope of that proof are not described. Evaluation with surrogate models other than the owner's, and against other attack types, is not shown in the abstract.",
+    "abstractJa": "生成モデルによる画像を元モデルまで遡って追跡できるよう、コンテンツ透かしなどに基づく来歴（provenance）の仕組みが用いられる。実用的な透かし方式は、低い偽陽性率（FPR）で正確であり、内容を保つ処理の下で頑健であり、検出されにくい（undetectable）必要がある。加えて、偽造に耐性がなければならない。そうでなければ、1枚の透かし入り画像と代理モデルだけから、攻撃者は任意の画像に透かしを刻印したり、その透かしを持つ新しい内容を再生成したりでき、有害なコンテンツをモデルのせいにしたり、真正な写真をAI生成に見せかけたりしうる。本論文は、透かし方式は偽造を拒否するだけでなく報告もすべきだと主張する。すなわち、非透かしとして拒否された偽造は、その試みの痕跡を残さない。SemBindなどの最先端の偽造耐性・検出不能な透かし方式は、この両方の点で不十分である。偽造を報告する外部の異常検知器は、偽造の大半を見逃すか、一般的な処理後に真正な画像を誤って検出してしまう。本論文は、検出不能な透かしのための初の偽造明示型フレームワークであるTripwire-WMを提案する。これは、生成画像の意味内容を、符号ベースの透かしが利用していない初期潜在ノイズの大きさへと、分布を保つ埋め込みによってコミットさせる。偽造画像は有効な透かしを持つが、その内容と一致しないコミットメントを持つため、検出器はそれを拒否し、かつ偽造として報告する。擬似ランダム符号（PRC）透かしとGaussian Shading++の上に構築されたTripwire-WMは、それらの検出不能性を証明可能な形で保つと主張されている。MS-COCOにおいて、所有者自身のモデルを代理として用いた場合、刻印偽造は一切受理せず、SemBindでは最大55.0%であるのに対し、すべての偽造を偽造として報告する。また、再プロンプト偽造は最大1.8%しか受理せず、SemBindでは最大46.2%である。一方で、10^-6のFPRにおいて、正規の透かし入り画像の少なくとも99%を受理し、基盤方式の頑健性に匹敵するとしている。",
+    "nextReads": [
+      {"label": "Undetectable Watermarks for Language Models (2023)", "id": null},
+      {"label": "Gaussian Shading: Provable Performance-Lossless Image Watermarking for Diffusion Models (2024)", "id": null},
+      {"label": "SemBind: Forgery-Resilient Undetectable Watermarking for Generative Image Models (2025)", "id": null}
+    ]
+  },
+  "2611.25194v2": {
+    "titleJa": "MADJEPA：医用異常検知のための多段階拡張型Joint-Embedding予測アーキテクチャ",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MADJEPA",
+    "datasets": [],
+    "what": "健常データのみを用いて医用画像の異常を検知するため、I-JEPAによる自己教師あり学習、ターゲットエンコーダ蒸留、疑似異常分類の3段階からなる学習パイプラインを備えた検知器「MADJEPA」を提案している。",
+    "whatEn": "Proposes MADJEPA, a medical anomaly detector trained only on healthy data, using a three-stage pipeline: I-JEPA self-supervised training, target encoder distillation, and pseudo-anomaly classification to calibrate a boundary around normal data.",
+    "novel": "著者らは、世界モデル系のJEPAを医用異常検知の正常性モデル化に適用した点と、I-JEPA単独では不十分であることを示した上で、蒸留と疑似異常分類を組み合わせた多段階学習を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in adapting a world-model style JEPA to medical anomaly detection and in a multi-stage training design, arguing that I-JEPA alone is not sufficient and that distillation and pseudo-anomaly classification are needed.",
+    "method": "健常な画像に対してI-JEPAにより正常データの表現を学習し、ターゲットエンコーダの蒸留で異常データへの過剰な一般化を抑える。さらに疑似異常分類により正常データ多様体の周りに境界を学習して異常予測を較正する。",
+    "methodEn": "Trains an I-JEPA representation on normal images, applies target encoder distillation to reduce over-generalisation to abnormal data, and uses pseudo-anomaly classification to learn a tight boundary around the normal data manifold for calibrated anomaly predictions.",
+    "validation": "MRI、OCT、X線、病理組織など、6つの医用画像データセットで実験し、多数の最先端手法と比較したと記載されている。3つのデータセットで1位を獲得し、アブレーションにより各学習段階の有用性を確認したと報告されている。",
+    "validationEn": "Experiments on six medical image datasets spanning MRI, OCT, X-ray and histopathology, compared with numerous state-of-the-art methods. The method reportedly ranks first on three datasets, and ablations are said to confirm the utility of each training stage.",
+    "discussion": "アブストラクトは、I-JEPA単独では医用異常検知で競争力のある結果が得られないと述べている。データセットごとの具体的な数値、計算コスト、6データセット中で1位にならなかったケースの詳細は記載されていない。",
+    "discussionEn": "The abstract states that I-JEPA alone is not sufficient for competitive results. Per-dataset numerical scores, computational cost, and details of the datasets where the method did not rank first are not given.",
+    "abstractJa": "医用画像における異常検知は複雑なタスクであり、健常な患者のデータのみを用いて頑健なモデルを開発する必要がある。ラベル付きデータが利用できない場合、現代的な手法は一般に自己教師あり学習によって正常性のモデルを獲得する。世界モデルは環境の強い内部表現を構築することが期待されるため、健常患者の医用検査という医用異常検知の環境に適した候補とみなす。この目的のため、拡張された多段階のJoint-Embedding Predictive Architecture（JEPA）に基づく医用異常検知器MADJEPAを提案する。頑健な検知器を得るため、多段階の学習パイプラインを設計する。(1) 画像ベースのJEPA（I-JEPA）学習により、正常な学習データの強い表現を獲得する。(2) ターゲットエンコーダの蒸留により、異常データに対するI-JEPA表現の過剰な一般化を調整する。(3) 疑似異常分類により、正常データの多様体の周囲に厳密な境界を学習して異常予測を較正する。設計を検証するため、MRI、OCT、X線、病理組織など様々な医用画像領域を網羅する6つのデータセットで包括的な実験を行い、MADJEPAを多数の最先端手法と比較する。結果として、慎重に設計された世界モデルであるMADJEPAは競争力のある結果を達成し、3つのデータセットで1位を獲得している。アブレーション研究は各学習段階の有用性をさらに確認しており、医用異常検知においてI-JEPA単独では競争力のある結果を得るには不十分であることを示している。コードはhttps://github.com/Sabina085/madjepa で公開されている。",
+    "nextReads": [
+      {"label": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (2023)", "id": null},
+      {"label": "Deep Autoencoding Models for Unsupervised Anomaly Segmentation in Brain MR Images (2018)", "id": null},
+      {"label": "Towards Total Online Unsupervised Anomaly Detection and Localization in Medical Images (2023)", "id": null}
+    ]
+  },
+  "2612.06349v1": {
+    "titleJa": "音声ディープフェイク検知器はなぜ分布外で失敗するのか：言語と生成器を横断する機構的分析",
+    "domain": "acoustic",
+    "setting": "zero_shot",
+    "task": "ディープフェイク検知",
+    "taskEn": "Deepfake Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MLAAD"
+    ],
+    "what": "未知の言語や合成条件で音声ディープフェイク検知器が性能を落とす原因を、スパースオートエンコーダで自己教師あり音声エンコーダの内部表現を分析して調べている。偽造の証拠に対応する潜在特徴の活性化が低下する「表現欠損」を特定し、その特徴への介入で偽陰性の一部が回収されることを示している。",
+    "whatEn": "Investigates why audio deepfake detectors degrade on unseen languages and synthesis conditions by applying Top-K sparse autoencoders to self-supervised speech encoders. It identifies a Representation Deficit, reduced activation of spoof-evidence features, and shows that latent interventions recover some false negatives.",
+    "novel": "著者らは、分布外での検知失敗を、偽造証拠を表す潜在特徴の活性化低下という再現可能な欠損として特徴づけた点を主張している。さらに、これらの特徴が検知器の判断に因果的に影響することを、介入と削除の実験で示したとしている。",
+    "novelEn": "The authors characterise out-of-distribution failures as a reproducible Representation Deficit, reduced activation of latent directions tied to spoof evidence, and claim a causal link between the identified features and detector decisions.",
+    "method": "WavLMベースの検知器の中間表現にTop-Kスパースオートエンコーダを適用し、位相、韻律、スペクトルのアーティファクトに対応する4つの特徴を特定する。これらの特徴に対する潜在介入と特徴の削除で、検知結果への影響を評価する。",
+    "methodEn": "Applies Top-K sparse autoencoders to intermediate representations of a WavLM-based detector to identify four features linked to phase, prosodic and spectral artifacts, then uses latent interventions and feature ablation to assess their causal effect on detection decisions.",
+    "validation": "2種類の音声エンコーダ、4言語、3つの合成アーキテクチャにわたるゼロショット実験が報告されている。アラビア語とドイツ語のMLAADベンチマークでは、潜在介入により偽陰性の48.2%から49.5%が回収され、XTTS-v2では77.8%に達したとされる。特徴の削除では、正しく検出された外部ディープフェイクの27.1%から27.4%が誤って実音声とされた。",
+    "validationEn": "Zero-shot experiments across two speech encoders, four languages and three synthesis architectures are reported. On Arabic and German MLAAD benchmarks, targeted latent interventions recover 48.2% to 49.5% of false negatives, reaching 77.8% for XTTS-v2, and ablation causes 27.1% to 27.4% of correctly detected external deepfakes to be misclassified as real.",
+    "discussion": "アブストラクトは、検知器が分布外で失敗する原因を、潜在表現の欠損として説明している。ただし、欠損の一部のみが回収されることや、ベースの学習データや特徴選択の詳細、評価範囲外の言語・合成器への一般化については記載がない。",
+    "discussionEn": "The abstract attributes out-of-distribution failures to a latent representation deficit but reports that only part of the false negatives are recovered. Details on base training data, feature selection, and generalisation to languages or synthesisers outside the evaluated set are not given.",
+    "abstractJa": "音声ディープフェイク検知器は、学習分布内の音声ではよく機能するが、未知の言語や合成条件の下では性能が低下することがしばしばある。これらの失敗が、偽造の証拠の表現が不十分であることによるのか、既存の証拠を利用できないことによるのかは明らかでない。本論文では、自己教師あり音声エンコーダの中間表現に適用したTop-Kスパースオートエンコーダ（SAE）を用いて、この問いを調査する。WavLMベースの検知器において、位相の不規則性、韻律のアーティファクト、スペクトルのアーティファクトに関連する4つのSAE特徴を特定する。英語とウルドゥー語にわたり、これらの特徴は、正しく検出されたディープフェイクにおいて、偽陰性よりも高い活性化を示す。この現象を、偽造の証拠に関連する潜在方向に沿った活性化の低下として、表現欠損（Representation Deficit）と特徴づける。この知見を、2つの音声エンコーダ（WavLMおよびWav2Vec 2.0）、4言語（英語、ウルドゥー語、アラビア語、ドイツ語）、3つの合成アーキテクチャ（Bark、XTTS-v1.1、XTTS-v2）にわたるゼロショット実験で評価する。外部データセットでの再学習や特徴のチューニングを行わずに、標的とする潜在介入は、アラビア語およびドイツ語のMLAADベンチマークにおいて偽陰性の48.2%から49.5%を回収し、XTTS-v2では77.8%に達する。逆に、特徴のアブレーションにより、正しく検出された外部ディープフェイクの27.1%から27.4%が実音声として誤分類される。これらの知見は、分布外検知の失敗を、潜在的な偽造証拠の表現における再現可能な欠損と結びつけ、同定された特徴が検知器の判断に与える因果的影響を明らかにするものである。",
+    "nextReads": [
+      {"label": "Sparse Autoencoders Find Highly Interpretable Features in Language Models (2023)", "id": null},
+      {"label": "WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing (2021)", "id": null},
+      {"label": "MLAAD: The Multi-Language Audio Anti-Spoofing Dataset (2024)", "id": null}
+    ]
+  },
+  "2611.24643v1": {
+    "titleJa": "AggCLIP：ゼロショット・マルチモーダル異常検知のためのCLIPの集約",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AggCLIP",
+    "datasets": [
+      "MVTec 3D-AD",
+      "Eyecandies"
+    ],
+    "what": "対象カテゴリの学習データを使わずに、3D点群とRGBの両方から外観欠陥と形状欠陥を検出するため、凍結したCLIP表現に幾何構造と空間文脈の集約モジュールを加えた枠組み「AggCLIP」を提案している。",
+    "whatEn": "Proposes AggCLIP, which adapts frozen CLIP representations for zero-shot multimodal anomaly detection over point clouds and RGB images by adding geometry-aware and context-aware spatial aggregation modules and a dual-stream prompt contrastive loss.",
+    "novel": "著者らは、3Dから2Dへの点群レンダリングに伴う幾何情報の損失と、CLIPパッチ埋め込みの空間的ノイズという2つの課題に対し、幾何認識と文脈認識の空間集約モジュールを提案した点を主張している。さらに、点群とRGBの間の意味的ドリフトを抑えるDual-Stream Prompt Contrastive損失も新規性として挙げている。",
+    "novelEn": "The authors claim novelty in geometry-aware and context-aware spatial aggregation modules addressing geometric information loss and noisy CLIP patch features, plus a Dual-Stream Prompt Contrastive loss that aligns normality and abnormality concepts across point-cloud and RGB streams.",
+    "method": "凍結したCLIP表現を用い、密度適応的な近傍重み付けで逆投影された3D点特徴を洗練する幾何認識空間集約（GSA）と、軽量な学習可能アダプタで多スケールの2Dパッチ埋め込みを平滑化する文脈認識空間集約（CSA）を組み合わせる。さらにDSPC損失で両ストリームの正常性と異常性の概念を整合させる。",
+    "methodEn": "Adapts frozen CLIP features with a Geometry-Aware Spatial Aggregation module that refines back-projected 3D point features by density-adaptive neighbourhood weighting, a Context-Aware Spatial Aggregation module that smooths multi-scale 2D patch embeddings with a lightweight trainable adapter, and a Dual-Stream Prompt Contrastive loss.",
+    "validation": "MVTec 3D-ADおよびEyecandiesのベンチマークで、one-vs-restおよびクロスデータセットのゼロショット設定の両方で評価したと記載されている。ピクセルレベルのAUPROにおいて、最強の競合手法を最大2.9%上回ったと報告されている。",
+    "validationEn": "Evaluated on the MVTec 3D-AD and Eyecandies benchmarks under both one-vs-rest and cross-dataset zero-shot settings. Reported pixel-level AUPRO exceeds the strongest competing methods by up to 2.9%, and the authors describe state-of-the-art performance.",
+    "discussion": "アブストラクトは、提案手法が2種類のベンチマークで最先端と述べているが、比較対象の詳細や、未知カテゴリでの失敗ケースは記載されていない。計算コストや推論速度についての記述もない。",
+    "discussionEn": "The abstract describes state-of-the-art results on two benchmarks but does not detail the compared methods or failure cases on unseen categories. Computational cost and inference speed are not described.",
+    "abstractJa": "ゼロショット・マルチモーダル異常検知（ZSMAD）は、対象固有の学習データに依存せずに、新規カテゴリにおける外観の欠陥と幾何学的欠陥の両方を特定することを目的とする。データの不足、プライバシー上の懸念、高い注釈コストによって制約される実世界の場面で、特に価値がある。近年の手法は、CLIPのような視覚言語モデルを適応させ、このオープン語彙の汎化を達成することに成功しているが、なお重要な課題に直面している。(i) 3Dから2Dへの点群レンダリング時の幾何情報の深刻な損失、(ii) 生のCLIPパッチ埋め込みに由来する空間的にノイズの多い2D特徴マップと、後期の浅いモダリティ融合、(iii) 分離された処理ストリームに起因する深刻なクロスモーダルな意味的不整合。これらの制約に対処するため、我々はAggCLIPを提案する。これは、局所的な幾何学的構造と視覚的な空間的文脈を明示的に取り込むことで、凍結されたCLIP表現をZSMADに適応させる新規フレームワークである。具体的には、微細な欠陥を正確に局在化するため、密度適応的な近傍重み付けによって逆投影された3D点特徴を洗練する幾何認識空間集約（GSA）モジュールを設計する。さらに、軽量な学習可能アダプタを用いて多スケールの2Dパッチ埋め込みを平滑化する文脈認識空間集約（CSA）モジュールを設計する。また、モダリティ間の意味ドリフトを防ぐため、正常性と異常性という抽象概念を点群ストリームとRGBストリームの間で整合させるDual-Stream Prompt Contrastive（DSPC）損失を導入する。広範な実験により、提案するAggCLIPフレームワークは、one-vs-restおよびクロスデータセットのゼロショット設定の両方において、MVTec 3D-ADおよびEyecandiesのベンチマークで最先端の性能を達成し、ピクセルレベルのAUPROにおいて最強の競合手法を最大2.9%上回ることが示されている。",
+    "nextReads": [
+      {"label": "MVTec 3D-AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2021)", "id": null},
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": null}
+    ]
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "2612.12423v1": {
+    "titleJa": "Vista：ゼロショット多変量時系列異常検知のための検出後検証フレームワーク",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Vista",
+    "datasets": [],
+    "what": "学習を要しない二段構成の枠組みVistaを提案している。第一段階で統計的検知器群による高再現率のスクリーニングを行い、第二段階で局所およびチャネル横断の証拠に基づくLLMによる検証を行う。事象の位置特定とチャネル横断の故障検知の改善を主張している。",
+    "whatEn": "Presents Vista, a training-free detect-then-verify framework that separates high-recall statistical screening from LLM verification grounded in local and cross-channel evidence, for zero-shot multivariate time series anomaly detection.",
+    "novel": "著者らは、LLMに長い系列全体を探索させるのではなく、統計的検知で提案された構造化された異常主張を、有界な局所文脈とチャネル横断の要約で検証する点を主張している。また、統計的な背景フィルタリングと、LLM検証による利得を分離する診断的なSNR分析を導入している。",
+    "novelEn": "The authors claim novelty in verifying structured anomaly claims from a statistical detector bank with bounded local and cross-channel context rather than global LLM search, and in a diagnostic SNR analysis that separates Stage 1 filtering from Stage 2 verification gain.",
+    "method": "第一段階では固定の統計的検知器群が構造化された異常主張を提案し、種類とチャネル集合で関連するトリガーを統合する。第二段階では、互換性のある主張のバッチを有界な局所文脈と、残りのストリームと比較したチャネル横断の要約により検証し、誤警報を棄却するとともに、受理した事象の境界と支持チャネルを精緻化する。",
+    "methodEn": "Stage 1 runs a fixed bank of statistical detectors to propose structured anomaly claims, merged by type and channel set. Stage 2 verifies compatible claim batches using bounded local context and cross-channel summaries compared against the rest of the stream, rejecting false alarms and refining event boundaries and supporting channels.",
+    "validation": "合成および実監視ストリームで、Vistaは事象の位置特定とチャネル横断の故障検知において、ゼロショットのLLMおよびVLM検知器を一貫して上回ったと報告している。個別およびラベル不要の統計ベースラインに対し、評価したすべてのストリームで平均と中央値の精度が第1位であり、実監視ストリームでは課金されるAPIコストを80.2%削減し、長いストリームでの実時間遅延を減らしたとしている。",
+    "validationEn": "Across synthetic and real monitoring streams, Vista reportedly outperforms zero-shot LLM and VLM detectors in event localisation and cross-channel fault detection, ranks first in mean and median accuracy against individual and fused label-free statistical baselines on all evaluated streams, cuts billed API cost by 80.2% on real streams, and reduces wall-clock latency on long streams.",
+    "discussion": "アブストラクトは、チャネルを独立に走査する既存のLLM手法ではLLM呼び出し回数がチャネル数に比例して増えることを問題として挙げている。ただし、評価したストリームの数と種類、使用したLLMやVLMの具体名、誤検知率や検出遅延の詳細は記載されていない。",
+    "discussionEn": "The abstract frames per-channel LLM scanning, whose calls scale with channel count, as a drawback of prior approaches. It does not list the number or types of streams, the specific LLMs or VLMs used, or detailed false-alarm and detection-delay figures.",
+    "abstractJa": "多変量時系列は、クラウド監視や産業用テレメトリの中心にあり、そこでは異常はサービスの劣化や設備の故障を示す一方、展開時には対象領域のラベルがほとんどない。ラベル不要の統計的検知器は長いストリームを素早く走査できるが、その生の異常スコアは未知の故障種別をまたいで確実に校正できず、事象の境界や影響するチャネルを解決できない。最近のLLM検知器はゼロショットの代替手段を提供するが、長く大部分が正常なストリームに対するプロンプトは、まれな事象の大域的な探索を強いる。また、チャネルを独立に走査すると相関の崩れを見逃し、LLM呼び出し回数がチャネル数に比例して増大する。我々はVista（統計的時系列異常の検証可能な点検）を提示する。これは学習を要しない検出後検証フレームワークであり、高再現率の統計的スクリーニングを、局所およびチャネル横断の証拠に基づくLLMによる検証から分離する。第一段階では、固定された統計的検知器群を実行して構造化された異常主張を提案し、種類とチャネル集合によって関連するトリガーを統合する。第二段階では、互換性のある主張のバッチを、有界な局所文脈と、残りのストリームと比較したチャネル横断の要約を用いて検証し、誤警報を棄却するとともに、受理された事象の境界と支持チャネルを精緻化する。統計的な背景フィルタリングを第一段階の、検証利得を第二段階のものとして分離する診断的なSNR分析を導入する。合成および実監視ストリームにおいて、Vistaは事象の位置特定とチャネル横断の故障検知において、ゼロショットのLLMおよびVLM検知器を一貫して上回り、個別およびまとめられたラベル不要の統計ベースラインに対して、評価したすべてのストリームで平均と中央値の精度の両方で第1位となった。また、実監視ストリームにおける課金されるAPIコストを80.2%削減し、長いストリームにおけるエンドツーエンドの実時間遅延を減少させる。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": "2110.02642"
+      },
+      {
+        "label": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models (2023)",
+        "id": "2310.01728"
+      },
+      {
+        "label": "TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data (2022)",
+        "id": "2201.07284"
+      }
+    ]
+  },
+  "2612.19150v1": {
+    "titleJa": "汎化マルチモーダル産業異常検知（GemiAD）",
+    "domain": "image",
+    "setting": null,
+    "task": "マルチモーダル異常検知",
+    "taskEn": "Multimodal Anomaly Detection",
+    "proposedMethod": "GemiAD",
+    "datasets": [
+      "MVTec 3D-AD",
+      "Eyecandies"
+    ],
+    "what": "RGB画像・点群・テキストなど多様な入力構成を単一のアーキテクチャで扱えるマルチモーダル産業異常検知の枠組みGemiADを提案し、MVTec 3D-ADとEyecandiesで最先端手法を一貫して上回ると報告している。",
+    "whatEn": "Introduces GemiAD, a generalised multimodal industrial anomaly detection framework that supports varied input configurations (RGB, point clouds, text) in one architecture, and reports consistent gains over state-of-the-art methods on MVTec 3D-AD and Eyecandies.",
+    "novel": "著者らは、入力モダリティの組み合わせごとに別々に研究されてきた問題を、学習データの利用を最大化し、多様な配備設定で同一モデルを使えるようにする一般化タスクとして定式化した。モダリティごとの表現を学習し、利用可能な入力から異種の照合手がかりを集約する単一アーキテクチャを新規性として主張している。",
+    "novelEn": "The authors formulate a generalised MIAD task that unifies settings studied separately, and claim novelty in a single architecture that learns per-modality representations and aggregates matching cues from whichever inputs are available.",
+    "method": "モダリティごとの表現を学習し、存在する入力から異種の照合手がかりをエンドツーエンドで集約する。最適化を助けるため、学習データの特徴空間で画像と点群の間に空間的に整合した合成異常を生成し、モダリティドロップアウトの方式を導入している。",
+    "methodEn": "Learns per-modality representations and aggregates heterogeneous matching cues end to end from whatever inputs are present. To aid optimisation, it generates synthetic anomalies spatially aligned across images and point clouds in training feature space and applies a modality dropout scheme.",
+    "validation": "MVTec 3D-ADとEyecandiesの二つの標準ベンチマークで、フルショットの単一クラス学習と多クラス学習、ゼロショットのクラス間およびデータセット間の転移を含む様々な入力構成と評価条件において、GemiADが最先端手法を一貫して上回ったと報告している。",
+    "validationEn": "On MVTec 3D-AD and Eyecandies, GemiAD reportedly consistently outperforms state-of-the-art methods across input configurations and evaluation conditions, including full-shot single-class and multiclass learning and zero-shot cross-class and cross-dataset transfer.",
+    "discussion": "アブストラクトは、構成ごとの具体的な数値、比較した手法の名称、性能差の大きさを記載していない。コードとモデルは今後公開すると述べられており、現時点では再現性を判断できない。",
+    "discussionEn": "The abstract gives no per-configuration numbers, does not name the compared methods, and does not state the size of the gains. It says code and models will be released later, so reproducibility cannot be assessed from it.",
+    "abstractJa": "マルチモーダル産業異常検知（MIAD）は、センサ入力（例：RGB画像（R）、点群（P））、および/またはテキスト記述（T）から微細な欠陥を検出し局所化することを目的とする。目覚ましい進歩があったものの、いくつかの限界が残る。(1)個々の問題設定（例えば異なる入力）を別々に研究するため、相互の知識転移と技術的知見の共有が限られている。(2)異なる設定をまとめて扱える汎化可能な検知器の研究が限られている。これに応えて、我々は一般化MIADタスクを提唱する。これは、(1)学習に利用可能なあらゆるデータの共同利用を最大化すること、(2)多様な配備設定にわたって学習済みモデルの有用性と活用性を最大化することによって特徴づけられる統一的な視点である。この課題に対する最初の試みとして、我々は一般化MIADフレームワークGemiADを導入する。これは一つのアーキテクチャで、R、P、R+P、R+T、R+P+Tなど様々な入力構成をサポートする。これは、モダリティごとに表現を学習し、存在するあらゆる入力モダリティから異種の照合の手がかりを、エンドツーエンドで集約することを学習することによって可能になる。最適化を高めるため、学習データの特徴空間において画像と点群の間で空間的に整合した合成異常を生成し、モダリティドロップアウトの方式を導出する。二つの標準ベンチマークであるMVTec 3D-ADとEyecandiesでの大規模な実験により、GemiADは、フルショットの単一クラス学習と多クラス学習、ゼロショットのクラス間およびデータセット間の転移など、様々な入力構成と評価条件において、最先端手法を一貫して上回ることが示された。コードとモデルは公開予定である。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "MVTec 3D-AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection on 3D and RGB (2021)",
+        "id": null
+      },
+      {
+        "label": "Eyecandies: A Synthetic Dataset for Unsupervised Multi-Modal Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2612.12256v1": {
+    "titleJa": "推定器残差系列からのGNSSスプーフィングパラメータ推定",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "スプーフィングパラメータ推定",
+    "taskEn": "Spoofing Parameter Estimation",
+    "proposedMethod": null,
+    "datasets": [
+      "KITTI"
+    ],
+    "what": "GNSSスプーフィング検知に用いられる推定器の残差から、スプーフィング過程を規定するパラメータ（ステップバイアスとランプ率）を逆問題として推定できるかを検討し、モデルベースの逆推定と、教師あり学習（回帰および時系列ニューラルネットワーク）を比較している。",
+    "whatEn": "Formulates recovery of GNSS spoofing parameters (step bias and ramp rate) from Unscented Kalman Filter residual trajectories as an estimator-induced inverse problem, comparing model-based covariance-weighted least squares with supervised regression and temporal neural networks.",
+    "novel": "著者らは、推定器の残差が従来の異常検知を超えて、スプーフィング過程のパラメータを推定するための情報を含むことを示す点を新規性として主張している。その解析には、軌道の大域的な可識別性と、ヤコビアンに基づく局所的な可同定性を用いている。",
+    "novelEn": "The authors claim that estimator residuals carry information for inferring spoofing-process parameters beyond conventional anomaly detection, analysed through global trajectory distinguishability and Jacobian-based local identifiability.",
+    "method": "非線形再帰推定器の有限長の残差軌道から、共分散で重み付けした非線形最小二乗法によるモデルベースの逆推定を行う。同じパラメータを、従来の回帰と時系列ニューラルネットによる教師あり学習でも推定し、残差統計と推定器の共分散情報を加えた場合も検討している。",
+    "methodEn": "Recovers parameters from finite residual trajectories of nonlinear recursive estimators via covariance-weighted nonlinear least squares, and via supervised conventional regression and temporal neural networks, with residual statistics and estimator covariance added as inputs.",
+    "validation": "KITTIから作成したスプーフィング軌道と無香料カルマンフィルタの残差を用いた実験で、ステップバイアスとランプ率のパラメータの回復が示されたと報告している。時系列ニューラルネットワークは一般に従来の回帰より回復を改善し、残差統計と推定器の共分散を加えるとほとんどの学習手法でさらに改善した。測定の不確かさが増すと回復は劣化し、観測窓のずれはスプーフィングの形状に応じて影響したとしている。",
+    "validationEn": "Experiments on KITTI-derived spoofed trajectories with Unscented Kalman Filter residuals show recovery of step-bias and ramp-rate parameters. Temporal neural networks generally outperform conventional regression, and adding residual statistics and estimator covariance further helps most learning methods. Higher measurement uncertainty degrades recovery, and observation-window shifts affect it depending on the spoofing profile.",
+    "discussion": "検証はKITTI由来の軌道と無香料カルマンフィルタに限られており、アブストラクトは他の推定器、実際の受信機、他のスプーフィング形態への一般化には言及していない。回復の効果が観測窓の位置やスプーフィングの形状に依存することも述べられている。",
+    "discussionEn": "The validation uses KITTI-derived trajectories and an Unscented Kalman Filter, and the abstract does not address other estimators, real receivers or other spoofing profiles. Recovery also depends on the observation window and spoofing profile, per the abstract.",
+    "abstractJa": "推定器の残差は、自律走行車や接続車両の位置推定における全球測位衛星システム（GNSS）のスプーフィング検知や健全性監視に広く用いられているが、その残差がスプーフィング過程を支配するパラメータの推定を支えられるかどうかは未検討である。本論文は、非線形の再帰推定器から得られる有限の残差軌道を用いて、パラメータ回復を推定器が誘発する逆問題として定式化する。回復可能性は、大域的な軌道の可識別性と、ヤコビアンに基づく局所的な可同定性および条件数によって検討する。スプーフィングのパラメータは、共分散で重み付けした非線形最小二乗法によるモデルベースの直接的な逆推定と、従来の回帰および時系列ニューラルネットワークによる教師あり学習によって推定する。無香料カルマンフィルタの残差を用いて、KITTIから得たスプーフィング軌道での実験により、ステップバイアスとランプ率のパラメータの回復を示す。時系列ニューラルネットワークは一般に従来の回帰より回復を改善し、残差の統計量と推定器の共分散情報を取り入れると、ほとんどの学習ベースの手法でさらに改善する。感度実験は、測定の不確かさが増すと回復が劣化すること、また、スプーフィング開始に対する観測窓のずれは、スプーフィングの形状と保持される残差軌道の部分に応じて回復に影響することを示す。これらの知見は、従来の異常検知を超えて、スプーフィングパラメータの推論のための情報信号として推定器の残差が有用であることを示している。",
+    "nextReads": [
+      {
+        "label": "Vision meets Robotics: The KITTI Dataset (2013)",
+        "id": null
+      },
+      {
+        "label": "A New Approach for Filtering Nonlinear Systems (Unscented Kalman Filter) (1997)",
+        "id": null
+      },
+      {
+        "label": "GNSS spoofing detection using estimator residuals in autonomous vehicle localization (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2612.12232v1": {
+    "titleJa": "ADiT：視覚異常検知のための異常蒸留型軽量Transformer",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ADiT",
+    "datasets": [],
+    "what": "大規模な事前学習済み視覚モデルから、階層的多アンカー蒸留と異常認識型の教師あり精緻化によって、パラメータ数1000万未満の軽量Transformerバックボーン群（ADiT）を学習する研究。産業用と医療用のベンチマークで大規模モデルに匹敵する性能を主張している。",
+    "whatEn": "Proposes Anomaly-Distilled Transformers (ADiT), lightweight backbones with fewer than 10M parameters, trained by hierarchical multi-anchor distillation and anomaly-aware supervised refinement, and reports matching large pretrained models on industrial and medical benchmarks at over 100 FPS at 512×512.",
+    "novel": "著者らは、大規模事前学習モデルの多尺度の異常表現を低次元の軽量バックボーンへ移すとともに、複数の領域にわたる一般的な異常知識を注入するパイプラインを示し、異常検知の識別能力を保ちつつ計算効率を大きく高める点を主張している。",
+    "novelEn": "The authors claim that transferring multi-scale anomaly representations from large pretrained models into lightweight backbones, while injecting general anomaly knowledge across domains, substantially improves efficiency without losing discriminative power.",
+    "method": "階層的多アンカー蒸留により、大規模事前学習モデルの多尺度の異常表現を低次元の軽量Transformerバックボーンへ移す。続いて異常認識型の教師あり精緻化で、複数ドメインの一般的な異常知識を取り込む。",
+    "methodEn": "Hierarchical Multi-Anchor Distillation transfers multi-scale anomaly representations from large pretrained models into low-dimensional lightweight Transformer backbones, followed by Anomaly-Aware Supervised Refinement that injects general anomaly knowledge across domains.",
+    "validation": "ADiTの各バックボーンはパラメータ数が1000万未満で、512×512の入力で100 FPSを超える高速な推論を達成すると報告している。産業用と医療用のベンチマークで大規模事前学習モデルの異常検知性能に匹敵し、多クラス、単一クラス、フューショットの各設定でも一貫した有効性を示したとしている。",
+    "validationEn": "Each ADiT backbone has fewer than 10M parameters and reportedly runs at over 100 FPS at 512×512, matching large pretrained models on industrial and medical benchmarks across multi-class, single-class and few-shot settings.",
+    "discussion": "アブストラクトは、具体的なベンチマーク名、AUROCなどの指標の数値、比較対象とした大規模モデルの名称を記載していない。100 FPSの測定に用いたハードウェアや、蒸留に用いた学習データの規模も述べられていない。",
+    "discussionEn": "The abstract does not name the benchmarks or metrics, the large teacher models, or the hardware used for the 100 FPS measurement, nor does it specify the distillation training data.",
+    "abstractJa": "既存の視覚異常検知手法は、事前学習済み視覚モデルの強い表現能力に大きく依存する。しかし、これらのモデルの高次元の特徴表現は大きな計算負荷を生み、コスト効率の制約が厳しい実世界の環境での実用的な展開を妨げる。本研究では、視覚異常検知のためのコンパクトな特徴表現学習に焦点を当てる。具体的には、階層的多アンカー蒸留と異常認識型の教師あり精緻化という二つの主要な構成要素からなる異常表現学習パイプラインを提案する。このパイプラインは、大規模事前学習モデルの多尺度の異常表現を低次元の軽量バックボーンへ転移させると同時に、複数の領域にわたる一般的な異常知識を注入し、異常検知の識別能力を保ちつつ計算効率を大きく向上させる。このパイプラインに基づき、軽量な異常蒸留Transformerバックボーンのファミリー、ADiTを開発する。ADiTファミリーの各バックボーンはパラメータ数が1000万未満であり、512×512の入力解像度で100 FPSを超える高速な推論を達成する。ADiTは、産業用と医療用の両方のベンチマークにおいて、大規模事前学習モデルの異常検知性能に匹敵し、多クラス、単一クラス、フューショットの各設定にわたって一貫した有効性を示すため、資源制約のある環境への展開に特に適している。コードはhttps://github.com/cnulab/ADiTで公開されている。",
+    "nextReads": [
+      {
+        "label": "Distilling the Knowledge in a Neural Network (2015)",
+        "id": "1503.02531"
+      },
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2021)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (2020)",
+        "id": "2010.11929"
+      }
+    ]
+  },
+  "2612.12181v1": {
+    "titleJa": "PIDSBench：来歴ベース侵入検知の評価の確かな土台に向けて",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知評価",
+    "taskEn": "Intrusion Detection Evaluation",
+    "proposedMethod": "PIDSBENCH",
+    "datasets": [
+      "DARPA Engagement 3"
+    ],
+    "what": "来歴（プロヴナンス）ベースの侵入検知（PIDS）の評価が誤解を招きうる問題を分析し、層状の攻撃注釈方法、時間重み付きの新しい指標（TW-EDPとTTPDP）、LLMのコンピュータ利用エージェントで良性の活動を生成するベンチマーク構築の枠組みPIDSBENCHを提案している。",
+    "whatEn": "Analyses flaws in provenance-based intrusion detection (PIDS) evaluation and proposes PIDSBENCH, a benchmark-building framework that uses an LLM computer-use agent to simulate benign users, with layered attack annotation and two new metrics (TW-EDP and TTPDP).",
+    "novel": "著者らは、DARPA Engagement 3データセットにおいて単一イベントの文脈を持たない参照表で攻撃と良性の活動が分離でき、攻撃が時間的に集中していることを示した。これを補うため、層状の攻撃注釈方法、早期検知とTTP網羅性を評価する二つの指標、再生・改変可能なシナリオ記録を備えたベンチマーク構築の枠組みを新規性として主張している。",
+    "novelEn": "The authors show that DARPA E3 attacks are separable by a context-free single-event lookup and temporally concentrated, and claim novelty in a layered attack-annotation methodology, two new metrics for early detection and TTP coverage, and a replayable benchmark framework.",
+    "method": "LLMのコンピュータ利用エージェントを用いて、日々変化する多様な良性の活動を生成しつつ攻撃の実行情報を記録するベンチマーク構築枠組みPIDSBENCHを提案する。各シナリオは再生・改変可能な形で記録し、層状の攻撃注釈と時間重み付きエンティティ検知精度（TW-EDP）、TTP検知精度（TTPDP）で評価する。",
+    "methodEn": "PIDSBENCH uses an LLM computer-use agent to generate diverse, day-varying benign activity while recording attack execution, enabling layered ground-truth annotation and evaluation with TW-EDP and TTPDP; every scenario is recorded so it can be replayed and modified.",
+    "validation": "二つの最先端PIDSを用いた実験で、DARPA E3における単一イベントの近道（ショートカット）が、構築したデータセットではほぼ消えることを示した。また、検知器同士の比較結果が良性シナリオに依存することを報告している。",
+    "validationEn": "Experiments with two state-of-the-art PIDSs show that the single-event shortcut in DARPA E3 largely disappears in the new datasets, and that the relative ranking of detectors depends on the benign scenario.",
+    "discussion": "アブストラクトは、使用した二つのPIDSの名称、LLMエージェントの種類、構築したデータセットの規模、生成した良性の活動が実際の利用者の振る舞いをどこまで再現するかについての検証を記載していない。",
+    "discussionEn": "The abstract does not name the two detectors or the LLM agent, state the size of the released dataset, or show how closely the generated benign activity matches real user behaviour.",
+    "abstractJa": "来歴（プロヴナンス）に基づく侵入検知は、高度な持続的脅威（APT）への対応として活発な研究領域となっている。しかし、現在の評価の方法とデータセットは、検知性能について誤解を招く評価をもたらしうる。我々はこれらの問題を体系的に調査し、それらに対処するための新しい評価方法論とベンチマークを開発する。評価面では、正解データの注釈が不透明で一貫性がなく粗い粒度であり、従来の検知指標では攻撃がどれだけ早く検知されたか、どのTTPが網羅されているかを捉えられない。データセット面では、広く使われているDARPA Engagement 3データセットの分析により、二つの限界が明らかになった。第一に、攻撃と良性の活動は、単一イベントに対する文脈を持たない参照表によって分離可能である。第二に、攻撃の活動は時間的に集中している。注釈と指標の問題に対処するため、再現可能な正解データを複数の粒度で提供する層状の攻撃注釈方法論と、早期検知とTTP網羅性を評価するための二つの新しい指標、時間重み付きエンティティ検知精度（TW-EDP）およびTTP検知精度（TTPDP）を導入する。データセットの限界に対処するため、PIDS用ベンチマークを構築するための枠組みPIDSBENCHを提案する。PIDSBENCHはLLMのコンピュータ利用エージェントを用いて通常のユーザを模擬し、日々変化する多様な良性の活動を生成する。また、攻撃の実行情報を詳細に記録し、厳密な正解データの注釈と提案指標を可能にする。さらにPIDSBENCHは全てのシナリオを記録するため、再生や改変が可能であり、静的なデータセットではできない制御された実験を可能にする。我々はPIDSBENCHを用いたデータセットを構築して公開し、二つの最先端のPIDSでの実験により、DARPA E3における単一イベントの近道（ショートカット）が我々のデータセットではほぼ消失すること、また検知器同士の比較結果は良性シナリオに依存することを示す。",
+    "nextReads": [
+      {
+        "label": "Holmes: Real-time APT Detection through Correlation of Suspicious Information Flows (2019)",
+        "id": null
+      },
+      {
+        "label": "Unicorn: Runtime Provenance-Based Detector for Advanced Persistent Threats (2020)",
+        "id": null
+      },
+      {
+        "label": "MITRE ATT&CK for Industrial Control Systems (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2612.12073v1": {
+    "titleJa": "IEC 61850デジタル変電所におけるサイバーセキュリティ評価の現実化に向けたベンチマークデータセット",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IEC 61850準拠のデジタル変電所の実験室規模の試験系から、正常運転、電力系統の故障、MITRE ATT&CK for ICSに沿った偽データ注入・リプレイ・サービス拒否攻撃を含むラベル付きのベンチマークデータセットを提示する。",
+    "whatEn": "Presents a benchmark dataset from a laboratory IEC 61850 digital substation testbed covering normal operation, power faults and cyberattacks (false data injection, replay and DoS against SV) aligned with MITRE ATT&CK for ICS, with more than 10 million labelled SV samples and synchronised GOOSE and MMS traces.",
+    "novel": "著者らは、産業グレードの多ベンダー機器を含む実験室規模の試験系から、SV、GOOSE、MMSのトラフィックを含む現実的で再現可能なサイバー攻撃データを提供する点を主張している。アブストラクトでは、現実的で再現可能なデータセットの不足を解決するものとして位置づけられている。",
+    "novelEn": "The authors claim a realistic benchmark from a multi-vendor, laboratory-scale IEC 61850 testbed with sampled-value, GOOSE and MMS traffic, which the abstract frames as addressing the scarcity of realistic, reproducible datasets.",
+    "method": "プロセス、ベイ、ステーションの各レベルの多ベンダー製IEDを含む試験系で、正常運転、故障、攻撃を発生させ、サンプル値（SV）と同期したGOOSE・MMSのトレースを記録する。その後、Naive Bayes、決定木、XGBoost、MLP、LSTMを六クラス分類で評価している。",
+    "methodEn": "Generates normal operation, power faults and cyberattacks on a testbed with multi-vendor IEDs at process, bay and station levels, recording sampled values and synchronised GOOSE and MMS traces, then benchmarks Naive Bayes, Decision Tree, XGBoost, MLP and LSTM on a six-class task.",
+    "validation": "1000万件を超えるラベル付きのSVサンプルを、同期したGOOSEおよびMMSのトラフィックトレースとともに収集した。Naive Bayes、決定木、XGBoost、MLP、LSTMを六クラス分類で評価し、データセットの有用性を示したと報告しているが、各モデルの得点はアブストラクトには記載されていない。",
+    "validationEn": "More than 10 million labeled SV samples were collected with synchronised GOOSE and MMS traces. Naive Bayes, Decision Tree, XGBoost, MLP and LSTM were evaluated on a six-class classification task to demonstrate utility; the abstract does not report their scores.",
+    "discussion": "アブストラクトは、各モデルの具体的な性能数値、六クラスの内訳、データセットの公開方法とライセンスを記載していない。また、実験室規模の試験系が実際の変電所の運用をどの程度代表するかは示されていない。",
+    "discussionEn": "The abstract does not report per-model scores, the six class definitions, release details, or how well a laboratory-scale testbed represents operational substations.",
+    "abstractJa": "IEC 61850に基づくデジタル変電所の採用が進んだことで、現代の電力系統における相互運用性、自動化、運用効率は向上した。しかし、通信ネットワークやインテリジェント電子機器（IED）の広範な統合により、重要な電力インフラのサイバー攻撃の対象範囲も拡大した。侵入検知やサイバーフィジカルセキュリティの研究は大きく進展しているものの、現実的で公開的に再現可能なデータセットは依然として限られており、有効なサイバーセキュリティ解決策の開発と評価を妨げている。本論文は、プロセス、ベイ、ステーションの各レベルの産業グレードの機器を組み込んだ、実験室規模のIEC 61850デジタル変電所試験系から生成されたベンチマークデータセットを提示する。試験系には、多ベンダーのIED、プロセスレベルのサンプル値通信、GOOSEに基づく保護協調、MMSに基づく監視制御の相互作用が含まれる。このデータセットは、正常な運転状態、電力系統の故障事象、そして産業制御システム向けMITRE ATT&CKの枠組みに沿った複数のサイバー攻撃シナリオを捉える。攻撃シナリオには、SVプロトコルを標的とした偽データ注入、リプレイ、サービス拒否攻撃が含まれる。1000万件を超えるラベル付きのSVサンプルを、同期したGOOSEおよびMMSのトラフィックトレースとともに収集した。データセットの有用性を示すため、Naive Bayes、決定木、XGBoost、MLP、LSTMネットワークを含むいくつかの機械学習および深層学習モデルを、六クラスの分類課題で評価した。提案するデータセットは、IEC 61850環境のサイバーセキュリティ研究に対する現実的なベンチマークを提供し、デジタル変電所のためのデータ駆動型の高度な保護機構の開発と評価を支援する。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": "1603.02754"
+      },
+      {
+        "label": "MITRE ATT&CK for Industrial Control Systems (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2612.11664v2": {
+    "titleJa": "PIC-VAE：リアルタイム異常検知のための物理情報付き因果変分オートエンコーダ",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PIC-VAE",
+    "datasets": [
+      "DAMADICS"
+    ],
+    "what": "変分オートエンコーダと、系の物理関数関係を符号化する状態空間の構造的因果モデル（SCM）を組み合わせ、リアルタイムの異常スコアリング、欠測計測の回復、反事実的な「もしも」分析を行う物理情報付きの因果的生成モデルPIC-VAEを提案している。",
+    "whatEn": "Introduces PIC-VAE, a physics-informed causal generative model combining a variational autoencoder with a state-space structural causal model, for real-time anomaly scoring, missing-measurement recovery and counterfactual what-if diagnosis in complex physical systems.",
+    "novel": "著者らは、ブラックボックスの時系列モデルと異なり、系の物理に由来する因果関係を明示的に符号化することで、力学の変化による期待される不連続と真の異常を区別できると主張している。また、構造を意識したゲート付き伝播により、文脈のみからの再構成を可能にしている。",
+    "novelEn": "The authors claim that explicitly encoding physics-derived causal relations lets the model separate true anomalies from expected discontinuities caused by dynamics changes, and that a structure-aware gated propagation enables context-only reconstruction for scoring.",
+    "method": "物理的な事前知識により潜在状態の依存関係を制約し、学習された非線形メカニズムで未知の因果相互作用と時間発展を捉える。構造を意識したゲート付き伝播により、文脈のみからの再構成を異常スコアリングと欠測計測の回復に用い、反事実的なwhat-if分析も可能としている。",
+    "methodEn": "Physical priors constrain latent-state dependencies while learned nonlinear mechanisms capture unknown causal interactions and temporal evolution. A structure-aware gated propagation supports context-only reconstruction for anomaly scoring, missing-measurement recovery and counterfactual what-if analysis.",
+    "validation": "重量物運搬ドローンのテレメトリとDAMADICS産業用アクチュエータのベンチマークで評価したと報告している。ドローンデータでは、微調整したMoirai Transformerのベースラインより低い正常時の予測誤差を得た。アブレーションでは、ゲート付きの状態伝播が持続的な破損の下でも異常検知を保つのに役立つことが示された。DAMADICSではグラフを適応して再学習し、注釈付きの実アクチュエータ故障を検出したとしている。",
+    "validationEn": "Evaluated on heavy-lift drone telemetry and the DAMADICS actuator benchmark. On drone data, nominal prediction errors are lower than a fine-tuned Moirai transformer baseline, and ablations show gated state propagation helps sustain detection under persistent corruption. On DAMADICS the graph was adapted and the model retrained to detect annotated actuator faults.",
+    "discussion": "アブストラクトは、ドローンデータのデータセット規模や異常の内訳、DAMADICSでの検出精度の定量的な指標を記載していない。また、物理事前知識の作成手順や、グラフの適応方法の詳細は述べられていない。",
+    "discussionEn": "The abstract gives no dataset sizes or anomaly breakdowns for the drone data, no detection metrics for DAMADICS, and does not describe how the physics priors are constructed or how the graph is adapted.",
+    "abstractJa": "疎でノイズが多く、ラベルのないデータは、複雑な物理システムにおける異常検知を困難にする。さらに、ブラックボックスの時系列モデルは、系の物理メカニズムを支配するシステム変数間の因果関係を明示的に捉えないため、系の力学の変化によって生じる期待される不連続と、真の異常とを区別するのに苦労する。この課題に対処するため、我々はPIC-VAEを導入する。これは、リアルタイム異常検知のための物理情報を取り入れた因果的生成モデルであり、変分オートエンコーダと、系の物理の関数関係を符号化する状態空間の構造的因果モデル（SCM）を組み合わせたものである。物理的な事前知識は潜在状態の依存関係を制約し、学習された非線形メカニズムは未知の因果相互作用と時間発展を捉える。構造を考慮したゲート付きの伝播機構により、異常スコアリングと欠測計測の回復のための文脈のみからの再構成が可能になる。PIC-VAEはまた、人を介した診断のための反事実的な「もしも」分析もサポートする。我々はPIC-VAEを、実世界の重量物運搬ドローンのテレメトリとDAMADICS産業用アクチュエータのベンチマークで評価する。ドローンのデータでは、微調整したMoirai Transformerのベースラインよりも低い正常時の予測誤差が得られる。アブレーションは、ゲート付きの状態伝播が持続的な破損のもとでも異常検知を持続させるのに役立つことを示す。DAMADICSでは、グラフを適応させてPIC-VAEを再学習し、注釈付きの実世界のアクチュエータ故障を検出する。これらの結果は、PIC-VAEフレームワークが物理的な因果知識と深層生成学習を統合し、複雑なサイバーフィジカルシステムにわたる頑健な異常検知を実現する可能性を示している。",
+    "nextReads": [
+      {
+        "label": "Auto-Encoding Variational Bayes (2013)",
+        "id": "1312.6114"
+      },
+      {
+        "label": "Moirai: Unified Training of Universal Time Series Forecasting Transformers (2024)",
+        "id": "2402.02592"
+      },
+      {
+        "label": "DAMADICS: Development of Actuator Diagnostics Benchmark (2004)",
+        "id": null
+      }
+    ]
+  },
+  "2612.11303v1": {
+    "titleJa": "分布外検知のための活性化空間学習",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "ASL-OOD",
+    "datasets": [],
+    "what": "ニューラルネットワークの全層にわたる活性化トレースを新しいデータモダリティとして扱う活性化空間学習（ASL）を提案し、層をまたいでトークン化した活性化上のTransformerであるASL-OODにより、学習データにアクセスできない未知のモデルの分布外検知を行う。",
+    "whatEn": "Proposes activation space learning (ASL), treating full activation traces of neural networks as a data modality, and ASL-OOD, a transformer over tokenised cross-layer activations that detects OOD behaviour in unseen models without access to their training data.",
+    "novel": "著者らは、重み空間学習に倣い、ネットワークの完全な活性化トレースにも共通構造があるという仮説から、新しい学習パラダイムとして活性化空間学習を提案している。手作業のヒューリスティックに頼らない分布外検知を主張している。",
+    "novelEn": "Inspired by weight space learning, the authors hypothesise shared structure in full activation traces and propose activation space learning as a new paradigm, replacing hand-crafted heuristics for OOD detection.",
+    "method": "オープンソースのニューラルネットワークの全活性化トレースをデータとして用い、各層の活性化をトークン化してTransformerで処理し、正常な振る舞いと異常な振る舞いを区別する。",
+    "methodEn": "Uses full activation traces of open-source neural networks as data, tokenises activations across layers, and trains a transformer (ASL-OOD) to distinguish normal from abnormal behaviour.",
+    "validation": "未知のランダムシード、学習データセット、アーキテクチャ、タスクにわたって、強力なベースラインと比較して評価し、ASL-OODの強い性能と汎化性を示したと報告している。",
+    "validationEn": "Evaluated against strong baselines on unseen random seeds, training datasets, architectures and tasks, showing reportedly strong performance and generalisation.",
+    "discussion": "アブストラクトは、具体的な精度の数値、ベースラインの名称、学習の計算コスト、対象とするモデルの種類の範囲を記載していない。コードは公開予定とされている。",
+    "discussionEn": "The abstract does not give numerical results, name the baselines, state the training compute cost, or specify the range of model types covered. It states that code will be released.",
+    "abstractJa": "分布外（OOD）サンプルを認識することは、機械学習システムの実世界での展開にとって重要であるが、現在のOOD検知の方法は、見慣れたクラスと見慣れないクラスを分ける手作業のヒューリスティックに大きく依存している。本論文では異なるアプローチをとる。重みの空間学習が、パラメータを解析・活用することでニューラルネットワークの共通構造を研究することに似て、我々はニューラルネットワークが正常および分布外のサンプルの両方について、完全な活性化トレースにおいても共通の構造を示すと仮定する。これを活用するため、オープンソースのニューラルネットワークの完全な活性化トレースをデータモダリティとして用い、その構造をモデル化し理解することを目的とする活性化空間学習（ASL）という新しい学習パラダイムを提案する。これに基づき、層をまたいでトークン化された活性化に作用し、正常な振る舞いと異常な振る舞いを区別するTransformerモデルであるASL-OODを作成する。その結果、学習データへのアクセスなしに、見たことのないモデルに対してもOOD検知を行うことができ、未知のランダムシード、学習データセット、アーキテクチャ、タスクにわたって強力なベースラインと比較して評価し、ASL-OODの強い性能と汎化性を示す。コードは公開予定である。",
+    "nextReads": [
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": "1807.03888"
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": "2010.03759"
+      },
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2018)",
+        "id": "1812.04606"
+      }
+    ]
+  }
+}

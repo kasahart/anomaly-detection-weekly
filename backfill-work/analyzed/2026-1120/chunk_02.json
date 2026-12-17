@@ -1,0 +1,210 @@
+{
+  "2611.24541v1": {
+    "titleJa": "Fuse Before Reconstruct：マルチモーダル産業異常検知のための新しい再構成パラダイム",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "FBR",
+    "datasets": [
+      "MVTec 3D-AD",
+      "Eyecandies"
+    ],
+    "what": "画像と点群の特徴を、再構成の前に融合してから異常検知を行う再構成パラダイム「FBR」を提案している。双方向クロスモーダル注意とピクセル単位のゲート融合により、モーダル内・クロスモーダル再構成の限界を回避するとされる。",
+    "whatEn": "Proposes Fuse Before Reconstruct (FBR), a feature reconstruction paradigm for multimodal industrial anomaly detection that first fuses image and point-cloud features and then reconstructs them, using bidirectional cross-modal attention and a learnable pixel-wise gated fusion.",
+    "novel": "著者らは、特徴を再構成する前に融合するという順序の転換を新規性として挙げている。モーダル内再構成が相補的情報を無視し、クロスモーダル再構成が射影誤差や一対多の曖昧な対応に弱いという既存手法の限界を指摘し、それらを解決するとしている。",
+    "novelEn": "The authors claim novelty in reordering the pipeline to fuse multimodal features before reconstruction, arguing this addresses the neglect of complementary information in intra-modal reconstruction and the projection errors and one-to-many ambiguities of cross-modal reconstruction.",
+    "method": "双方向クロスモーダル注意により画像と点群の特徴の相補性を高め、チャネル整合と動的な空間事前情報で射影バイアスを抑える。学習可能な画素単位のゲート融合で融合表現を作り、二経路の協調再構成で元のモーダル特徴を復元する。",
+    "methodEn": "Uses bidirectional cross-modal attention with channel alignment and dynamic spatial priors to reduce projection bias, a learnable pixel-wise gated fusion to form a fused representation, and dual-path collaborative reconstruction with cross-modal consistency constraints to recover the original modal features.",
+    "validation": "MVTec 3D-ADでI-AUROC 98.3%、Eyecandiesで92.6%を達成し、従来の最先端手法をそれぞれ+2.9%および+4.1%上回ったと報告されている。評価の指標はI-AUROCとして示されている。",
+    "validationEn": "Reports 98.3% I-AUROC on MVTec 3D-AD and 92.6% I-AUROC on Eyecandies, surpassing previous state-of-the-art methods by +2.9% and +4.1% respectively.",
+    "discussion": "アブストラクトには、画素レベルの指標や計算コスト、学習データの条件に関する記載がない。また、比較対象とした先行手法の詳細や、データセット以外の条件での性能は示されていない。",
+    "discussionEn": "The abstract does not report pixel-level metrics, computational cost, or training conditions, and does not detail the compared prior methods or performance beyond the two named datasets.",
+    "abstractJa": "産業異常検知は精密製造において中心的な役割を果たしており、マルチモーダルデータの共同解析は検知精度を高めるための重要な手法となっている。特徴再構成は、このような共同解析の主要なパラダイムであり、主にモーダル内手法とクロスモーダル手法によって実装されるが、いずれも大きな限界を抱えている。モーダル内再構成は補完的なクロスモーダル情報を無視し、一方でそのクロスモーダル版は射影誤差や曖昧な一対多の対応（例えば、同じテクスチャが複数の形状に対応する場合）の影響を受けやすく、検知の失敗につながる。これらの限界に対処するため、我々は新しい特徴再構成パラダイムであるFuse Before Reconstruct（FBR）を提案する。これは、まずマルチモーダル特徴を融合し、その後に異常検知のための再構成を行うものである。第一に、画像と点群の特徴の間の深い特徴の相補性を実現するため、チャネル整合と動的な空間事前情報の統合によって射影バイアスを軽減する双方向クロスモーダル注意機構を提案する。加えて、局所的な特徴の組み合わせを最適化しつつマルチモーダルの構造的一貫性を保つため、学習可能な画素単位のゲート融合戦略を採用する。最後に、融合された表現から元のモーダル特徴を復元するため二経路の協調再構成を実装し、クロスモーダルの一貫性制約によって写像の曖昧さを効果的に排除する。広範な実験により、FBRはMVTec 3D-ADにおいて98.3%のI-AUROC、Eyecandiesにおいて92.6%のI-AUROCを達成し、従来の最先端手法をそれぞれ+2.9%および+4.1%上回ることが示されている。",
+    "nextReads": [
+      {"label": "Multimodal Industrial Anomaly Detection by Crossmodal Feature Mapping (2024)", "id": null},
+      {"label": "Point-Based Anomaly Detection for 3D Point Clouds (2023)", "id": null},
+      {"label": "Learning Multi-Modal Feature Reconstruction for Industrial Anomaly Detection (2023)", "id": null}
+    ]
+  },
+  "2611.23793v1": {
+    "titleJa": "ROBIN++：二領域相乗透かしによる拡散モデルの著作権保護と改ざん局在化の統合",
+    "domain": "image",
+    "setting": null,
+    "task": "改ざん局在化",
+    "taskEn": "Tamper Localization",
+    "proposedMethod": "ROBIN++",
+    "datasets": [],
+    "what": "拡散モデルが生成する画像について、周波数領域の著作権透かしと潜在空間の空間領域の局在化透かしを分離して注入し、検証時に両者を相乗的に組み合わせる「ROBIN++」を提案している。著作権の頑健性と改ざん感度の間のトレードオフ緩和を狙う。",
+    "whatEn": "Proposes ROBIN++, a dual-domain watermarking scheme for diffusion models that injects a frequency-domain copyright watermark and a spatial-domain tamper-localization watermark separately, then recombines them in a synergistic detector for copyright recovery and tamper localization.",
+    "novel": "著者らは、頑健性と脆弱性を注入時に異なるドメインへ割り当てて分離し、検証時に再結合して相互に強化させるという二領域相乗設計を主張している。単一ドメイン内の信号の絡み合いによる従来のトレードオフを解消するとしている。",
+    "novelEn": "The authors claim novelty in a Dual-Domain Synergistic design that decouples robustness and fragility into frequency and spatial domains during injection and recouples them during verification, resolving the copyright-versus-localization trade-off of single-domain methods.",
+    "method": "生成中に敵対的最適化アルゴリズムで周波数領域の著作権透かしを注入する。潜在空間にはコンテンツ認識摂動生成器を組み込み、空間領域の局在化透かしを注入する。検証時には二分岐の検出器で周波数から空間への相乗効果を用い、予測された改ざんマスクで潜在特徴を修正する。",
+    "methodEn": "Injects a frequency-domain copyright watermark during generation via an adversarial optimisation algorithm and a spatial-domain localisation watermark via a content-aware perturbation generator in latent space. A dual-branch detector performs frequency-to-spatial synergy and spatial-to-frequency refinement using predicted tamper masks.",
+    "validation": "広範な実験により、著作権の回復と改ざん局在化の精度の両方で既存手法を大幅に上回ったと報告されている。具体的な数値はアブストラクトには示されていない。",
+    "validationEn": "Extensive experiments are reported to show significant improvements over existing approaches in both copyright recovery and tamper localisation accuracy. Specific numerical results are not given in the abstract.",
+    "discussion": "アブストラクトは、改ざん局在化の精度を示す数値、評価に用いたデータセットや攻撃の種類、生成画像に対する視覚品質の定量評価を記載していない。",
+    "discussionEn": "The abstract gives no numerical tamper-localisation results, does not name the datasets or attack types, and does not report quantitative visual quality measures for the generated images.",
+    "abstractJa": "デジタル透かしは、生成されたコンテンツの来歴と完全性を検証するための有望な解決策を提供する。しかし既存手法は、単一ドメイン内で相反する信号が絡み合うことにより、著作権の頑健性と改ざん局在化の感度との間にトレードオフを抱えることが多い。本論文では、単一ドメインの絡み合いから二領域の相乗的設計へと移行するパラダイムであるROBIN++を提案する。我々の重要な着想は、注入時には頑健性と脆弱性を異なるドメインに割り当てて明示的に分離し、検証時にはそれらを再結合して相互に強化させることである。具体的には、生成中に周波数領域の著作権透かしを注入するための敵対的最適化アルゴリズムを導入し、視覚的アーティファクトを生じさせずに抽出の頑健性を最大化する。これを補完するため、空間領域の局在化透かしを注入するために潜在空間に組み込まれたコンテンツ認識摂動生成器を導入し、著作権透かしへの干渉を最小限に抑えつつ、空間的な改ざんに対する感度を確保する。検証時には、堅牢なスペクトル事前分布を大域的なアンカーとして局所的な異常検知に用いる、周波数から空間への相乗効果を実現する二分岐型の相乗的検出器を提案する。逆に、予測された改ざんマスクを用いて破損した潜在特徴を修正する空間から周波数への精緻化戦略を採用する。広範な実験により、ROBIN++は著作権の回復および改ざん局在化の精度の両方において既存手法を大幅に上回り、両タスク間の長年のトレードオフを効果的に緩和することが示されている。コードはhttps://github.com/Hannah1102/ROBIN で利用可能である。",
+    "nextReads": [
+      {"label": "Tree-Ring Watermarks: Fingerprints for Diffusion Images that are Invisible and Robust (2023)", "id": null},
+      {"label": "Stable Signature: Rooting Watermarks in Latent Diffusion Models (2023)", "id": null},
+      {"label": "Image Forgery Localization via Fine-Grained Analysis of CFA Artifacts (2016)", "id": null}
+    ]
+  },
+  "2611.23761v1": {
+    "titleJa": "正常データのみの更新では不十分な場合：再構成型時系列異常検知におけるテスト時適応",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "展開後に変化する正常条件に対し、再構成型時系列異常検知器をテスト時適応（TTA）で更新する際、正常とラベル付けされたサンプルのみを用いても検知が確実には改善しないことを、制御された介入実験で示している。",
+    "whatEn": "Studies whether test-time adaptation of reconstruction-based time-series anomaly detectors reliably improves detection when updates use only samples labelled normal, using a controlled intervention across nine benchmark families and shows it does not consistently help.",
+    "novel": "著者らは、TTAの課題をサンプル選択の問題に限定せず、正常サンプルのみを用いた場合でも検知が改善するかという基本的な問いを立てた点を主張している。さらに、再構成目的の減少が異常のランキング改善につながらないという知見を示している。",
+    "novelEn": "The authors frame a more basic question than sample selection, namely whether TTA reliably improves detection even when updates use only benchmark-normal samples, and report that reducing the reconstruction objective does not consistently improve anomaly ranking.",
+    "method": "オンライン適応の手順は変えず、更新に用いるサンプルの選択器を、ベンチマークで正常とラベル付けされたサンプルのみを使うルールに置き換える制御された介入を行う。9つのベンチマークファミリー、4種のオプティマイザ設定、5つの乱数シードで検証する。",
+    "methodEn": "Replaces the practical update selector with a rule that uses only benchmark-normal samples while keeping the rest of the online adaptation procedure unchanged, and evaluates across nine benchmark families, four optimiser configurations and five random seeds.",
+    "validation": "180の設定のうち63では明確な検知の改善が回復され、90では依然として明確な改善が見られなかったと報告されている。更新は評価した全設定で再構成目的を減少させたが、異常のランキングの改善には一貫して結びつかなかったとされる。",
+    "validationEn": "Of 180 settings, 63 recover a clear detection gain while 90 still show no clear gain. Updates reduce the immediate reconstruction objective across the evaluated settings, yet these reductions do not consistently lead to better anomaly ranking, and both failure patterns persist under alternative adaptation variants and modest label perturbations.",
+    "discussion": "アブストラクトは、ベースとなる検知器の学習条件や、9つのベンチマークファミリーの具体的な名称とデータ規模を記載していない。また、どのような条件で改善が回復されるのかの要因分析は示されていない。",
+    "discussionEn": "The abstract does not describe the base detector's training condition, name the nine benchmark families or their sizes, or provide an analysis of which factors determine whether gains are recovered.",
+    "abstractJa": "正常な運用条件は展開後に変化しうるため、到来データを用いた時系列異常検知器のテスト時適応（TTA）が動機づけられる。しかし同じストリームには異常が含まれうるため、オンライン更新を伴うTTAは、どのテストサンプルを適応に用いるべきかを決定しなければならない。これは、より基本的な問いを残す。すなわち、更新をベンチマークで正常とラベル付けされたサンプルに限定したとしても、TTAは異常検知を確実に改善するのかという問いである。我々は、この問いを、実用的な更新選択器をベンチマークで正常とラベル付けされたサンプルのみを用いるルールに置き換え、残りのオンライン適応手順は変更しないという、制御された介入によって検討する。9つのベンチマークファミリー、4つのオプティマイザ設定、5つの乱数シードにわたり、3つの主要な知見を得た。(1) ベンチマークで正常とラベル付けされたサンプルのみを用いても、検知は確実には改善しない。(2) 実用的なTTAの失敗は、この介入に対して2種類の異なる反応を示し、180の設定のうち63では明確な検知の改善が回復される一方、90では依然として明確な検知の改善が見られない。(3) 評価されたすべての設定において、更新は直近の再構成目的を減少させるが、この減少は一貫して異常のランキングの向上にはつながらない。両方の失敗パターンは、代替の実用的な適応の変種や、ベンチマークのラベルに対する軽微な摂動の下でも持続する。これらの知見は総合して、サンプル選択を改善するだけでは、再構成ベースの時系列異常検知のTTAの完全な解決策にはならないことを示している。",
+    "nextReads": [
+      {"label": "Test-Time Training for Out-of-Distribution Generalization (2019)", "id": null},
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": null},
+      {"label": "TAB: Temporal Accumulated Batch Normalization in Time Series Anomaly Detection (2023)", "id": null}
+    ]
+  },
+  "2611.23669v1": {
+    "titleJa": "FlowSH：異常なネットワークフローとエンドポイントログの相関によるWeb攻撃検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "Web攻撃検知",
+    "taskEn": "Web Attack Detection",
+    "proposedMethod": "FlowSH",
+    "datasets": [],
+    "what": "HTTPSかHTTPかに依存せずにWeb攻撃を検知するため、NetFlowのメタデータとWebサーバ上の復号済みエンドポイントログを相関させるシステム「FlowSH」を提案している。TLS傍受を用いず、教師なし機械学習と局所性鋭敏型ハッシングによる類似度検索を組み合わせる。",
+    "whatEn": "Presents FlowSH, a system that detects web attacks regardless of whether traffic is encrypted, by correlating NetFlow metadata with endpoint logs that contain decrypted payloads, without TLS interception. It combines unsupervised ML on flows with LSH-based similarity search over server logs.",
+    "novel": "著者らは、通信を復号せずにNetFlowとエンドポイントログを相関させ、暗号化の有無に依存せずにSQLインジェクションを検知する点を主張している。TLS傍受プロキシが引き起こすデータ漏えいやセキュリティ上のリスクを回避する点も強調している。",
+    "novelEn": "The authors claim novelty in correlating NetFlow metadata with endpoint logs to detect web attacks independently of encryption, avoiding TLS-interception proxies and the data-leak risks they introduce.",
+    "method": "教師なし機械学習で異常なNetFlowを検出し、局所性鋭敏型ハッシング（LSH）を用いてサーバ側ログの類似度検索を行い、攻撃を確認する。複数のWebスキャナを用いたテストベッドで実装・評価している。",
+    "methodEn": "Uses unsupervised machine learning to flag anomalous NetFlows, then similarity search over server-side logs with Locality Sensitive Hashing (LSH) to confirm attacks, implemented and evaluated in a testbed with multiple web scanners.",
+    "validation": "テストベッドにおいて、主要なWebアプリケーションファイアウォールであるModSecurityが見逃したSQLインジェクション攻撃の70%を検出したと報告されている。",
+    "validationEn": "In a testbed with multiple web scanners, the system is reported to detect 70% of SQLi attacks that ModSecurity, a leading web application firewall, missed.",
+    "discussion": "アブストラクトは、評価がテストベッドで行われたことのみを示している。実運用トラフィックでの偽陽性率や誤検知の頻度、対象とする攻撃の範囲は記載されていない。",
+    "discussionEn": "The abstract reports evaluation only in a testbed. False-positive rates, operational-traffic performance, and the range of attack types covered are not described.",
+    "abstractJa": "Webアプリケーションはインターネットサービスの中核を成しており、大胆な攻撃者の主要な標的となっている。Web攻撃の中でも、データベースに接続されたWebアプリケーションに対するSQLインジェクション（SQLi）は、依然として持続的で損害の大きい脅威である。HTTPSの広範な採用はオンラインセキュリティにとって重要な進歩であったが、ネットワークペイロードを暗号化するため、平文トラフィックのパケット検査に依存する従来のネットワーク侵入検知システム（NIDS）の有効性を低下させる。暗号化されたペイロードにアクセスするため、一部のNIDSはTLS傍受プロキシに頼るが、これはデータ漏えいとセキュリティリスクにつながる。本論文は、トラフィックが暗号化（HTTPS）されているか否か（HTTP）に依存しない、Web攻撃検知システムFlowSHを提示する。通信中のパケットを復号する代わりに、FlowSHはフローレベルのメタデータ（NetFlow）と、Webサーバに到達した後の復号されたペイロードを本質的に含むエンドポイントログとを相関させる。本システムは、異常なNetFlowを検出するための教師なし機械学習と、攻撃を確認するための局所性鋭敏型ハッシング（LSH）を用いたサーバ側ログの類似度検索を組み合わせる。複数のWebスキャナを用いたテストベッドにおいてFlowSHを実装・評価し、主要なWebアプリケーションファイアウォールであるModSecurityが見逃したSQLi攻撃の70%を検出できることを示した。",
+    "nextReads": [
+      {"label": "Deep Learning for Network Intrusion Detection: A Survey (2021)", "id": null},
+      {"label": "Detecting SQL Injection Attacks Using Machine Learning on Web Server Logs (2019)", "id": null},
+      {"label": "Encrypted Traffic Classification with Deep Learning on NetFlow Features (2020)", "id": null}
+    ]
+  },
+  "2611.23660v1": {
+    "titleJa": "Webアプリケーションの保護：Webインジェクション攻撃を分類するマルチモーダルAIシステム",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "Web攻撃検知",
+    "taskEn": "Web Attack Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "暗号化されたHTTPSトラフィックを扱うため、教師なし機械学習でNetFlowから異常を検出し、NLPベースの枠組みと教師あり学習でWebサーバログを解析してWebインジェクション攻撃を検知・分類するマルチモーダルAIシステムを提案している。",
+    "whatEn": "Introduces a multimodal AI system for web injection attacks: unsupervised ML flags anomalous NetFlows, NLP-based heuristics and supervised ML classify attacks from TLS-terminated web server logs, and an LSH-based similarity search validates the classifications.",
+    "novel": "著者らは、NetFlowのメタデータで異常を検出し、TLS終端後のWebサーバログを解析することで、ネットワーク内での追加のトラフィック復号を行わずに暗号化トラフィック上の攻撃を分類できる点を主張している。アナリストが優先度を判断するための情報提供も目的として挙げている。",
+    "novelEn": "The authors claim that combining NetFlow-level anomaly detection with analysis of TLS-terminated web server logs classifies injection attacks on encrypted traffic without in-network decryption, and that the output supports analyst alert prioritisation.",
+    "method": "教師なし機械学習で異常なNetFlowを検出し、TLS終端後のWebサーバログをNLPに基づくヒューリスティック枠組みと教師あり機械学習で解析して攻撃を検出・分類する。分類結果はLSHに基づく類似度検索エンジンで検証する。",
+    "methodEn": "Flags anomalous NetFlows with unsupervised ML, analyses TLS-terminated web server logs with an NLP-based heuristic framework and supervised ML to detect and classify injection attacks, and validates the classifications with an LSH-based similarity search engine.",
+    "validation": "8種類のWebインジェクション攻撃クラスの分類で評価され、F1スコア91%、精度95%を達成したと報告されている。また、アラートの優先順位付けに有用な知見を提供したとされる。",
+    "validationEn": "Evaluated on the classification of eight web injection attack classes, reporting an F1 score of 91% and an accuracy of 95%, and described as offering insights for alert prioritisation.",
+    "discussion": "アブストラクトは、評価の対象データセットやデータ量、クラス間の不均衡への対応、偽陽性率について記載していない。また、各クラスごとの性能内訳や、実運用環境での検証は示されていない。",
+    "discussionEn": "The abstract does not describe the evaluation dataset or its size, handling of class imbalance, or false-positive rates, and does not give per-class results or operational validation.",
+    "abstractJa": "Webアプリケーションは、オンラインサービスへのアクセスと管理に不可欠なものとなっている。迅速な開発や人為的ミスによって弱点を抱えたまま公開されることが多く、頻繁なWebインジェクション攻撃にさらされている。その結果、セキュリティアナリストは、適切なリスク評価に必要な重要な詳細を欠くことの多い脅威やアラートに圧倒されている。これらの攻撃を検知するには、ネットワークトラフィックパケットのペイロードを検査する必要があるが、HTTPSによって暗号化されると、その内容は隠されてアクセスできなくなる。本論文は、Webアプリケーションのセキュリティに依存するオンラインサービスを保護するため、Webインジェクション攻撃を検知・分類し、攻撃の防止とインシデント対応を支援する情報をセキュリティアナリストに提供する、マルチモーダル人工知能（AI）システムを提示する。本システムは、教師なし機械学習（ML）を用いて、潜在的に異常なネットワークフロー（NetFlow）を検出する。続いて、対応するWebサーバログ（WebLogs）のデータを、自然言語処理（NLP）に基づくヒューリスティックな枠組みと教師あり機械学習を用いて解析し、Webインジェクション攻撃を検出・分類する。最後に、得られた分類結果を、局所性鋭敏型ハッシング（LSH）に基づく類似度検索エンジン（SSE）を用いて精査し、検証する。本ソリューションは、NetFlowとWebLogsを解析することで暗号化トラフィックを扱う。後者は、TLS終端後の自然な非暗号化形式で解析され、NetFlowレベルのメタデータを異常検知に活用し、Webサーバログを解析することで、ネットワーク内での追加のトラフィック復号を回避する。8種類のWebインジェクション攻撃クラスの分類において評価された。結果は、攻撃とその種類を正確に識別する能力を示し、F1スコア91%、精度95%を達成し、アラートの優先順位付けに有用な知見を提供した。",
+    "nextReads": [
+      {"label": "Web Application Attack Classification Using Machine Learning on Server Logs (2020)", "id": null},
+      {"label": "Machine Learning for Web Application Firewalls: A Systematic Review (2022)", "id": null},
+      {"label": "Locality-Sensitive Hashing for Similarity Search (2002)", "id": null}
+    ]
+  },
+  "2611.23362v1": {
+    "titleJa": "TRACE-MAS：マルチエージェントシステムにおける協調障害の診断と修復",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "TRACE-MAS",
+    "datasets": [],
+    "what": "LLMベースのマルチエージェントシステムにおいて、個々のエージェントではなくエージェント間の相互作用に起因する障害を、良性の実行軌跡から学習した正常パターンとの逸脱で検出し、最小限の介入で修復する枠組み「TRACE-MAS」を提案している。",
+    "whatEn": "Proposes TRACE-MAS, which diagnoses and repairs failures arising from interactions among LLM-based agents by learning normal collaborative execution patterns from benign trajectories, detecting deviations in state, messages and task dependencies, and applying minimal interventions.",
+    "novel": "著者らは、エージェント単位の異常検知では真の障害源を特定できないという課題に対し、エージェント間の相互作用に注目した細粒度の診断・修復を提案した点を主張している。ソースを考慮した帰属によって責任のある実行要素を特定する点も挙げている。",
+    "novelEn": "The authors claim novelty in fine-grained diagnosis of failures in agent interactions, rather than agent-level anomaly detection, using source-aware attribution to identify responsible execution elements and minimal interventions to restore collaboration.",
+    "method": "良性の軌跡から正常な協調実行パターンを学習し、エージェントの状態変化、メッセージ遷移、タスク依存関係の変化における逸脱を検出する。ソースを考慮した帰属で責任のある実行要素を特定し、タスクに必要な能力を保ちつつ最小限の介入を選ぶ。",
+    "methodEn": "Learns normal collaborative execution patterns from benign trajectories, detects deviations in agent state changes, message transitions and task dependency evolution, identifies responsible execution elements through source-aware attribution, and selects minimal interventions that preserve task-critical capabilities.",
+    "validation": "5つのMASベンチマークでの実験により、根本原因の局在化精度を60.2%改善し、強力なMAS安全機構と比べてタスク回復において一貫した改善を達成したと報告されている。",
+    "validationEn": "Experiments on five MAS benchmarks are reported to improve root-cause localisation accuracy by 60.2% and to achieve consistent gains in task recovery over strong MAS safeguards.",
+    "discussion": "アブストラクトは、60.2%の改善が何に対する相対値・絶対値かを明記していない。また、5つのベンチマークの名称、比較した安全機構の詳細、正常軌跡の量や質への依存性は記載されていない。",
+    "discussionEn": "The abstract does not specify whether the 60.2% improvement is relative or absolute, does not name the five benchmarks or the baselines, and does not discuss dependence on the amount or quality of benign trajectories.",
+    "abstractJa": "LLMベースのマルチエージェントシステム（MAS）は、個々のエージェントの振る舞いだけでなく、メッセージのやり取りやタスクの依存関係を含む、エージェント同士を結ぶ相互作用にも依存する。既存のMAS安全機構は主にエージェント単位の異常検知を行うが、障害が相互作用から生じる場合には不十分であり、検出された異常が必ずしも真の原因を示すとは限らない。この限界に対処するため、我々はMASの障害を診断・修復するための、より細粒度の枠組みであるTRACE-MASを提案する。TRACE-MASは、良性の軌跡から正常な協調実行パターンを学習し、エージェントの状態変化、メッセージ遷移、タスク依存関係の変化における逸脱を検出する。さらに、ソースを考慮した帰属によって責任のある実行要素を特定し、タスクに不可欠な能力を保持しつつ協調を回復させるための最小限の介入を選択する。5つのMASベンチマークでの実験により、TRACE-MASは根本原因の局在化精度を60.2%大幅に改善し、強力なMAS安全機構と比べてタスク回復において一貫した改善を達成することが示された。",
+    "nextReads": [
+      {"label": "AgentDojo: A Dynamic Environment to Evaluate Attacks and Defenses for LLM Agents (2024)", "id": null},
+      {"label": "Why Do Multi-Agent LLM Systems Fail? (2025)", "id": null},
+      {"label": "Root Cause Analysis of Failures in Microservice Systems via Causal Inference (2022)", "id": null}
+    ]
+  },
+  "2611.22496v1": {
+    "titleJa": "DARWIN：海洋知能のための地理空間基盤モデル",
+    "domain": "general",
+    "setting": "self_supervised",
+    "task": "基盤モデル",
+    "taskEn": "Foundation Model",
+    "proposedMethod": "DARWIN",
+    "datasets": [
+      "Copernicus reanalysis",
+      "GEBCO bathymetry"
+    ],
+    "what": "欠測や多モーダルな物理・生物地球化学変数を含む海洋データに適応させた、マスク付きオートエンコーダ型の地理空間基盤モデル「DARWIN」を提案している。Copernicus再解析とGEBCO水深データで事前学習され、クロロフィルaの予測で評価されている。",
+    "whatEn": "Presents DARWIN, a geospatial foundation model for marine data that adapts a masked-autoencoder backbone with missingness-aware encoding, expanded masking and Fourier-style positional embeddings, pretrained on Copernicus reanalysis and GEBCO bathymetry and evaluated on chlorophyll-a prediction.",
+    "novel": "著者らは、陸域中心の地球観測基盤モデルに対して、海洋特有の欠測、多モーダル変数、疎なラベル、非定常なダイナミクスに適応させた点を主張している。欠測を考慮した符号化とフーリエ様の位置埋め込みを含む設計を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in adapting Earth-observation foundation models, which have focused on terrestrial domains, to marine challenges such as missingness, multimodal physical and biogeochemical variables, and non-stationary dynamics.",
+    "method": "マスク付きオートエンコーダのバックボーンを、欠測を考慮した符号化、拡張された空間・時間マスキング、フーリエ様の位置埋め込みで海洋データに適応させ、26年分のCopernicus再解析とGEBCO水深データで事前学習する。",
+    "methodEn": "Adapts a masked-autoencoder backbone with missingness-aware encoding, expanded spatial and temporal masking, and Fourier-style positional embeddings, and pretrains it on 26 years of Copernicus reanalysis together with GEBCO bathymetry.",
+    "validation": "クロロフィルaの予測において、2022年の各月で最も低い月次相対誤差を達成し、エンコーダなしのベースラインや同じ構造のランダム初期化エンコーダを上回ったと報告されている。教師ありデータの10%で、全データで学習したランダム初期化モデルを上回るとされる。",
+    "validationEn": "On chlorophyll-a prediction, reports the lowest monthly relative error in every month of 2022 against no-encoder baselines and a random-init encoder of identical architecture. With 10% of the supervised data it reportedly surpasses the random-init model trained on 100%.",
+    "discussion": "アブストラクトは、評価がクロロフィルaの予測という一つのタスクに限られることを示している。異常検知は下流応用として挙げられているものの、実際に評価されたわけではない点が記載されていない。",
+    "discussionEn": "The abstract evaluates a single downstream task, chlorophyll-a prediction. Anomaly detection is listed only as a potential downstream application, and it is not evaluated in the abstract.",
+    "abstractJa": "我々は、海洋知能のための地理空間基盤モデルDARWINを提示する。近年の地球観測基盤モデルは、主に陸域に焦点を当ててきた。海洋領域は、欠測、多モーダルな物理変数と生物地球化学変数、疎なラベル、そして時間的に過渡的で、多スケールかつ時間的に非定常なダイナミクスといった、独自の課題を抱えている。DARWINは、マスク付きオートエンコーダのバックボーンを、欠測を考慮した符号化、拡張された空間・時間マスキング、フーリエ様の位置埋め込みによってこれらの特性に適応させ、26年分の全球Copernicus再解析データとGEBCO水深データで事前学習されている。クロロフィルaの予測において、事前学習されたバックボーンは、2022年の各月で最も低い月次相対誤差を達成し、エンコーダなしのベースラインおよび同じ構造のランダム初期化エンコーダの両方を上回る。教師あり学習データの10%のみで、DARWINは既に、全データの100%で学習されたランダム初期化モデルを上回る。埋め込みの解析と定性的な再構成により、DARWINは入力の統計量を暗記するのではなく、首尾一貫した海洋学的構造を捉えていることが示されている。これは、異常検知、生息域分布モデリング、環境モニタリングなどの海洋分野の下流応用に向けた、拡張可能なバックボーンを提供するものである。",
+    "nextReads": [
+      {"label": "Prithvi-EO-2.0: A Versatile Multi-Temporal Foundation Model for Earth Observation (2024)", "id": null},
+      {"label": "Masked Autoencoders Are Scalable Vision Learners (2021)", "id": null},
+      {"label": "Ocean Biogeochemical Foundation Models for Chlorophyll Prediction (2024)", "id": null}
+    ]
+  },
+  "2611.22288v1": {
+    "titleJa": "ConfGuard：予知保全LLMエージェントのための物理に基づく参照モニタ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ConfGuard",
+    "datasets": [
+      "C-MAPSS"
+    ],
+    "what": "予知保全を行うLLMエージェントに対し、センサーの予測残存寿命が劣化物理学に反しないかを共形予測で検査する参照モニタ「ConfGuard」を提案している。センサー摂動によるRUL推定の改ざんや、プロンプト注入による保守判断の乗っ取りを抑えることを狙う。",
+    "whatEn": "Proposes ConfGuard, a reference monitor for LLM agents in predictive maintenance that uses a conformal monitor checking each remaining-useful-life prediction against degradation physics, plus a physics-policy validator for the agent's urgency decisions, to counter sensor perturbation and prompt injection.",
+    "novel": "著者らは、既存のエージェント防御がデータの来歴やツール権限を監視するのに対し、予後量の物理的妥当性を判定する物理に基づく方策を導入した点を主張している。また、軌跡全体で較正される共形しきい値により、誤報率の目標を運用者が設定できる点を挙げている。",
+    "novelEn": "The authors claim novelty in a physics-grounded policy that tests whether prognostic quantities are physically plausible, which existing agent defences that police provenance and tool privilege cannot do, together with a conformal threshold calibrated over whole asset trajectories.",
+    "method": "各予測を、資産の許容履歴に基づき、残存寿命が上昇せず1サイクルあたりの減少が最大1サイクルであるという劣化物理に照らして共形モニタで検査する。物理方策の検証器は、エージェントの保守緊急度の判断を、同じ区間から決定論的方策が導く判断と照合する。",
+    "methodEn": "A conformal monitor tests each prediction, anchored to the asset's admitted history, against degradation physics (remaining life never rises and falls at most one cycle per cycle), with a threshold calibrated over whole trajectories. A physics-policy validator compares the agent's urgency decision with one derived deterministically from the same interval.",
+    "validation": "C-MAPSSの10,196個のテストウィンドウで評価したと報告されている。健全な資産に対する隠密な攻撃者の到達が0.529から0.046に減少し、故障間近の資産に対する抑制は0.151から0になった。Qwen3-14Bプランナーの背後で、緊急度クラスの注入は0.00、普遍的なセンサー攻撃は0.12に抑えられ、防御されたプロンプトでは0.29と0.54であった。",
+    "validationEn": "On all 10,196 C-MAPSS test windows, reported attacker reach on healthy assets drops from 0.529 to 0.046 and suppression of failing assets from 0.151 to 0, with 0.027 of clean windows escalated against a 0.05 target. Behind a Qwen3-14B planner, urgency-class injection is held to 0.00 and the universal sensor attack to 0.12, against 0.29 and 0.54 for a defended prompt.",
+    "discussion": "アブストラクトは、適応型攻撃者が、マハラノビス検知器を窓の0.504で、敵対的学習を0.485で突破すると報告している。また、提案手法が見逃す攻撃クラスがあることを明示している。実運用の資産や実データでの検証は記載されていない。",
+    "discussionEn": "The abstract reports that an adaptive attacker defeats a Mahalanobis detector on 0.504 of windows and adversarial training on 0.485, and explicitly reports an attack class that the projection misses. Validation on real operational assets or data is not described.",
+    "abstractJa": "大規模言語モデル（LLM）エージェントは、センサーのウィンドウを読み、手順を検索し、作業指示を発行することで、産業用の予知保全ループを閉じるようになっている。そこでは二つの攻撃経路が交わる。検索された文書に注入されたテキストが判断を乗っ取りうるし、有界なセンサー摂動が、その背後にある残存有効寿命（RUL）の推定を損なうおそれがある。近年のエージェント防御は、データの来歴やツールの権限を監視するが、予後的な量が物理的に妥当であるかどうかは判断できない。ConfGuardは、物理に基づく方策を備えた参照モニタである。その共形モニタは、各予測を、資産の許容された履歴に紐づけたうえで、劣化物理に照らして検査する。すなわち、上限付きの残存寿命は決して上昇せず、1サイクルごとに最大1サイクルしか減少しない、という制約である。資産の全軌跡にわたってしきい値を較正することで、運用者は、正常な資産のウィンドウのうち稼働中のモニタがエスカレーションする期待割合を設定できる。物理方策の検証器は、エージェントの保守緊急度の判断を、同じ区間から決定論的方策が導く判断と照合する。C-MAPSSの10,196個の全テストウィンドウにおいて、本モニタは、健全な資産に対する隠密攻撃者の到達範囲を0.529から0.046へと削減し、故障間近の資産に対する抑制を閉じ（0.151から0へ）、正常なウィンドウのうち0.027をエスカレーションした（目標は0.05）。一方、置き換えられる固定の物理的範囲では、両攻撃とも開いたままである。Qwen3-14Bプランナーの背後では、合成されたモニタが緊急度クラスの注入を0.00に、普遍的なセンサー攻撃を0.12に抑え、防御されたプロンプトでは0.29と0.54であった。適応型攻撃者は、マハラノビス検知器をウィンドウの0.504で、敵対的学習を0.485で突破する。本論文は、この射影が見逃す攻撃クラスを報告している。",
+    "nextReads": [
+      {"label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (2008)", "id": null},
+      {"label": "Conformal Prediction: A Gentle Introduction (2021)", "id": null},
+      {"label": "Indirect Prompt Injection of LLM-Integrated Applications (2023)", "id": null}
+    ]
+  }
+}

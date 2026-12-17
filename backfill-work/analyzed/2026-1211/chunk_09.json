@@ -1,0 +1,281 @@
+{
+  "2612.09408v1": {
+    "titleJa": "SHIBA：画像と関係データを対象とするデータベース内ML推論のベンチマーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "DB内推論評価",
+    "taskEn": "In-Database Inference Benchmark",
+    "proposedMethod": "SHIBA",
+    "datasets": [
+      "IDNet"
+    ],
+    "what": "身分証明書の不正検知などの応用で求められる、画像データと表形式メタデータを組み合わせたSQLクエリ内でのML推論を評価するベンチマークSHIBAを提案し、5つのデータベースシステムにおけるPythonユーザー定義関数（UDF）による推論の実行方式を比較している。",
+    "whatEn": "Proposes SHIBA, a benchmark for in-database ML inference over image data and relational tables, motivated by identity-document fraud detection, and compares how five database systems execute Python UDF-based inference.",
+    "novel": "著者らは、画像と関係データを組み合わせたSQLクエリ上のML推論について、現実的なマルチモーダルの推論ワークロードで UDF の設計上の選択肢を評価する既存のベンチマークが存在しない点を指摘し、その空白を埋めるものとしてSHIBAを提示している。",
+    "novelEn": "The authors claim that no existing benchmark evaluates UDF design choices on realistic multi-modal inference queries combining images and relational data, and present SHIBA to fill this gap.",
+    "method": "IDNetの身分証明書データセットと合成の通行料監査テーブルを1k・10k・10万文書の規模にスケールさせ、10種のクエリテンプレートから20のクエリを作成する。XGBoost分類器、カスタムCNN、ResNet50、ViTを用い、Spark、PostgreSQL、EvaDB、DuckDB、ClickHouseについて、ナイーブ版と最適化版のPython UDFをCPUとGPU上で評価する。",
+    "methodEn": "Builds on the IDNet identity-document dataset and a synthetic toll-audit table scaled to 1k, 10k, and 100k documents, defines ten query templates instantiated as 20 queries with XGBoost, a custom CNN, ResNet50, and ViT, and evaluates five systems with naive and optimized Python UDFs on CPU and GPU.",
+    "validation": "ほぼすべてのクエリでエンドツーエンドのレイテンシの大部分を推論が占め、性能はリレーショナルエンジンよりもUDFの実行機構で決まることを報告している。Sparkの ORDER BY プランにおけるUDFの重複評価などの落とし穴を特定し、1k・10k規模でCPU/GPU上の全クエリを実行できたのはSparkとPostgreSQLのみであったと述べている。",
+    "validationEn": "The authors report that inference dominates end-to-end latency in nearly all queries, so UDF execution mechanisms determine performance; they identify pitfalls such as duplicate UDF evaluation in Spark's ORDER BY plans, and report that only Spark and PostgreSQL run every query at 1k and 10k scales on CPU and GPU.",
+    "discussion": "アブストラクトでは、ClickHouse以外のシステムでは演算子をまたぐ冗長なUDFを除去できないこと、また EvaDB・DuckDB・ClickHouse は特定のクエリ形状で優れるものの汎用性や拡張性に欠けることが述べられている。10万文書規模の詳細な結果や具体的な計測値は記載されていない。",
+    "discussionEn": "The abstract notes that all systems except ClickHouse cannot eliminate redundant UDFs across operators, and that EvaDB, DuckDB, and ClickHouse win only on specific query shapes while lacking generality or scalability. It does not give detailed 100k-scale results or specific timing figures.",
+    "abstractJa": "身分証明書の不正検知などの新たな応用では、画像データと表形式のメタデータに対する機械学習推論を、SELECT、WHERE、HAVING、ORDER BY句にネストして含むSQLクエリが必要となる。現代のデータベースシステムはPythonのユーザー定義関数（UDF）を通じてこうしたワークロードに対応しているが、推論のバッチ処理、並列化、キャッシュ、そしてクエリエンジンとPythonランタイムの間のデータ移動の方法は、UDFの実行モデルによって大きく異なる。現実的なマルチモーダルAI/ML推論クエリでこれらの設計上の選択肢を評価する既存のベンチマークはない。本論文では、画像と関係データに対するデータベース内推論のベンチマークSHIBAを提示する。SHIBAはIDNetの身分証明書データセットと合成の通行料監査テーブルに基づき、1k、10k、10万の一意な文書の規模にスケールさせ、10種のクエリテンプレートを定義して、XGBoost分類器、カスタムCNN、ResNet50、ViTを含むモデルを用いた20のクエリとして具体化する。5つのシステム（Spark、PostgreSQL、EvaDB、DuckDB、ClickHouse）を、ナイーブ版と最適化版の両方のPython UDF実装で、CPUおよびGPU上で評価する。結果から、ほぼすべてのクエリでエンドツーエンドのレイテンシの大部分を推論が占めており、性能はリレーショナルエンジンではなくUDFの実行機構によって決まることが分かった。軽量モデルではベクトル化された呼び出しが最も重要であり、重いモデルではモデルキャッシュ、並列化、GPUアクセラレーションが重要である。また、Sparkの ORDER BY プランにおけるUDFの重複評価や、ClickHouseを除くすべてのシステムで演算子をまたぐ冗長なUDFを除去できないことなど、具体的な落とし穴も特定した。さらに、単一のシステムが全面的に優れているわけではないことを示した。SparkとPostgreSQLのみが、CPU/GPU上で1kおよび10kの規模の全クエリを実行でき、EvaDB、DuckDB、ClickHouseは特定のクエリ形状で優れるが、汎用性や拡張性に欠ける。すべてのデータセット、モデル、クエリ、およびスクリプトは公開されている。",
+    "nextReads": [
+      {
+        "label": "IDNet: A Novel Dataset for Identity Document Analysis and Fraud Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "Spark SQL: Relational Data Processing in Spark (2015)",
+        "id": null
+      },
+      {
+        "label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (2020)",
+        "id": "2010.11929"
+      }
+    ]
+  },
+  "2612.08801v1": {
+    "titleJa": "RAIL-GAD：マルチプレックスグラフ上のクロスドメイン・ゼロショットノード異常検知のための関係認識型不整合学習",
+    "domain": "structured",
+    "setting": "zero_shot",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "RAIL-GAD",
+    "datasets": [],
+    "what": "複数種類の関係を持つマルチプレックスグラフにおいて、対象ドメインでの再学習や適応を必要とせず未知のグラフへ直接適用できるノード異常検知の枠組みRAIL-GADを提案している。",
+    "whatEn": "Proposes RAIL-GAD, a framework for node anomaly detection on multiplex graphs that performs zero-shot inference on unseen graph domains without retraining or target-domain adaptation.",
+    "novel": "著者らは、既存のマルチプレックスグラフ異常検知手法が対象グラフごとの再学習を必要とし未知ドメインへの汎化が制限される点を指摘し、関係内および関係間の一貫性に関する転移可能な基準を学習すべきだと主張して、その考えに基づくRAIL-GADを提示している。",
+    "novelEn": "The authors argue that existing multiplex graph anomaly detectors need retraining on each target graph, and that a generalizable model should learn a transferable criterion of relational consistency within and across relations, which RAIL-GAD is designed to do.",
+    "method": "関係専門家（関係間の不整合を捉える）と近傍専門家（各関係内でノードと近傍との差異を捉える）からなる相補的な二重専門家構造を用いる。協調的な目的関数により両専門家を異なる異常パターンに特化させ、そのスコアを統合して未知のグラフに直接推論を行う。",
+    "methodEn": "Uses a complementary dual-expert architecture: a relation expert capturing cross-relation inconsistencies and a neighborhood expert capturing node-neighborhood discrepancies within each relation, trained with a collaborative objective and combined at inference.",
+    "validation": "4つのマルチプレックスグラフでの実験により、ゼロショットのクロスドメイン設定で既存のベースラインを一貫して上回ったと報告している。さらに、不整合のモデリングと適応的な二重専門家統合の有効性を裏付ける分析を行ったとしている。",
+    "validationEn": "Experiments on four multiplex graphs reportedly show consistent gains over existing baselines in zero-shot cross-domain settings, with further analyses said to validate the inconsistency modeling and adaptive dual-expert integration.",
+    "discussion": "アブストラクトには、使用した四つのグラフの名称や規模、ベースラインに対する具体的な数値差、計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not name the four multiplex graphs, report specific numerical margins over baselines, or describe computational cost.",
+    "abstractJa": "マルチプレックスグラフは、ノードが複数種類の関係を通じて相互作用する実世界のシステムを表現する。マルチプレックスグラフ異常検知（MGAD）は、個々の関係内で異常な振る舞いを示すノード、あるいは関係間で一貫しない振る舞いを示すノードを特定することを目的とし、金融詐欺検知やサイバーセキュリティなどのリスクに敏感な領域で重要な応用を持つ。しかし、既存のMGAD手法は通常、対象グラフごとに再学習を必要とし、未知のドメインへの汎化が制限されている。我々は、汎化可能なMGADモデルは、個々の関係内および関係間の両方で関係の一貫性に関する転移可能な基準を学習すべきだと主張する。この考えに基づき、マルチプレックスグラフ上のクロスドメイン・ゼロショットノード異常検知のための関係認識型不整合学習フレームワークRAIL-GADを提案する。RAIL-GADは相補的な二重専門家アーキテクチャを採用する。関係専門家は各ノードについて関係間の不整合を捉え、近傍専門家は各関係内でノードとその近傍との差異を捉える。さらに、協調的な目的関数により専門家がそれぞれ異なる異常パターンに特化するよう促し、そのスコアを統合することで、対象ドメインへの適応なしに未知のグラフへ直接推論を行う。4つのマルチプレックスグラフでの実験は、RAIL-GADがゼロショットのクロスドメイン設定において既存のベースラインを一貫して上回ることを示している。さらなる分析は、その不整合モデリングと適応的な二重専門家統合の有効性を検証している。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      },
+      {
+        "label": "Contrastive Self-Supervised Learning for Graph Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "Deep Graph Anomaly Detection: A Survey and New Perspectives (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2612.08669v1": {
+    "titleJa": "動的影響モデルによるアナログ回路の非侵襲な同定と故障診断",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "LDIM",
+    "datasets": [],
+    "what": "外部からの信号注入を用いず、回路の内部デバイスノイズのみを励起源として電圧測定データから回路の構造的接続と各段の伝達特性を推定し、ハード故障とソフト故障を診断する非侵襲フレームワークを提案している。",
+    "whatEn": "Presents a non-invasive framework that infers the structural connectivity and stage transfer functions of analog circuits from voltage measurements, using only intrinsic device noise as excitation, and diagnoses hard and soft faults.",
+    "novel": "著者らは、広範なトランジスタ増幅器が線形動的影響モデル（LDIM）で表現できることを小信号解析により示し、内部ノイズを内蔵の励起として用いることで、帰還ループ内の段を含む個々の段の伝達関数を外部刺激なしに分離できる点を新規性として主張している。",
+    "novelEn": "The authors claim that a broad class of transistor amplifiers admits a Linear Dynamic Influence Model via small-signal analysis, and that intrinsic noise can serve as built-in excitation to separate individual stage transfer functions, including stages inside feedback loops, without injected stimuli.",
+    "method": "電圧測定データから因果探索の手法により回路の相互接続構造を再構成し、同じ受動的な測定から各段の伝達関数を推定する。ハード故障とソフト故障について、故障要素の局在化とパラメータ偏差の推定を行う。",
+    "methodEn": "Reconstructs circuit interconnection structure from voltage data via causal-discovery techniques, identifies per-stage transfer functions from passive measurements, and localizes faulty elements and estimates parameter deviations for hard and soft faults.",
+    "validation": "複数の回路トポロジーに対するCadence Spectreの過渡ノイズシミュレーションによる広範な検証を行い、さらに物理的なハードウェア試作機で確認したと報告している。",
+    "validationEn": "Validated through extensive Cadence Spectre transient-noise simulations across multiple circuit topologies and further verified on a physical hardware prototype.",
+    "discussion": "アブストラクトには、診断精度の定量的な数値、ハードウェア試作機の構成や測定条件、内部ノイズを励起源とする際の信号対雑音比に関する制約は記載されていない。",
+    "discussionEn": "The abstract does not give quantitative diagnostic accuracy, details of the hardware prototype, or limits on the signal-to-noise level of the intrinsic-noise excitation.",
+    "abstractJa": "アナログ回路の特性評価と診断には、通常、外部からの信号注入を用いた侵襲的な試験が必要であり、実用の場面では困難であることが多い。本論文は、回路の固有のデバイスノイズのみを励起源として、電圧測定データから回路の構造的接続と内部の伝達特性を推定する非侵襲的フレームワークを提示する。小信号回路解析を通じて、広範なトランジスタ増幅器が、段間の結合を線形の動的関係で記述する線形動的影響モデル（LDIM）の表現を持つことを示す。LDIM表現により、因果探索技術を用いた回路の相互接続構造のデータ駆動的な再構成が可能となる。さらに、固有ノイズを内蔵の励起として利用することで、注入刺激なしに個々の段の伝達関数を非侵襲的に同定できる。全体の入出力応答のみを回復するのではなく、本フレームワークは基礎となるネットワーク構造を活用して各内部段の伝達関数を分離し、従来の手法では分離が困難であった帰還ループ内に埋め込まれた段も対象とする。これらの能力に基づき、同一の受動的測定から故障要素を局在化し、パラメータ偏差を推定する、ハード故障およびソフト故障の診断手法を開発する。本フレームワークは、複数の回路トポロジーに対する広範なCadence Spectreの過渡ノイズシミュレーションによって検証され、さらに物理的なハードウェア試作機で確認されている。これらの結果は、提案する非侵襲フレームワークが、アナログ回路における構造的接続の推定、パラメータ推定、故障診断への実用的な手段であることを示している。",
+    "nextReads": [
+      {
+        "label": "A Linear Non-Gaussian Acyclic Model for Causal Discovery (2006)",
+        "id": null
+      },
+      {
+        "label": "Causal Discovery with Continuous Additive Noise Models (2014)",
+        "id": null
+      },
+      {
+        "label": "Causal Discovery Toolbox: Uncover causal relationships in Python (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2612.08529v1": {
+    "titleJa": "複数カメラ画像からの鳥瞰図セグメンテーションのためのクロスビュー予測不確実性アライメント",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "CVUA",
+    "datasets": [
+      "CARLA",
+      "NuScenes"
+    ],
+    "what": "複数カメラ画像からの鳥瞰図（BEV）意味セグメンテーションにおいて、カメラ視点で推定した予測不確実性をBEV空間へ幾何学的な写像により変換・整列させ、分布外物体に対する不確実性推定を改善する手法CVUAを提案している。",
+    "whatEn": "Proposes CVUA, which estimates predictive uncertainty in the camera view and aligns it into BEV space via geometry-aware mapping, to improve uncertainty estimates for out-of-distribution objects in multi-camera BEV segmentation.",
+    "novel": "著者らは、既存の不確実性定量化手法がBEV出力空間で直接不確実性を推定し、多カメラの集約や投影に伴う誤差と情報損失を考慮しない点を指摘し、カメラからBEVへの変換の過程で不確実性をモデル化して伝達する手法を新規性として示している。",
+    "novelEn": "The authors point out that existing uncertainty quantification methods estimate uncertainty directly in BEV output space without accounting for multi-camera aggregation and projection errors, and propose modeling and transferring uncertainty during the camera-to-BEV transformation.",
+    "method": "カメラ視点で予測不確実性を定量化し、幾何を考慮した写像によってBEV空間へ写像して整列させる。写像のアーティファクトを抑えるため、写像された高不確実性領域の内部でBEVの不確実性を選択的に整列させる top-k 不確実性正則化損失を用いる。学習には擬似OOD（分布外）サンプルを含むデータを用いる。",
+    "methodEn": "Quantifies predictive uncertainty in the camera view, maps and aligns it into BEV space through geometry-aware mapping, and uses a top-k uncertainty regularization loss that aligns BEV uncertainty within mapped high-uncertainty regions. Training uses pseudo OOD samples without OOD labels.",
+    "validation": "CARLAおよびNuScenes上で、Lift-Splat-Shoot、Cross-View Transformer、CycleBEV、SimpleBEV、GaussianLSSの複数のアーキテクチャを用いて評価し、学習時の擬似OODクラスとは異なる真のOODクラスに対してOOD検知を一貫して改善したと報告している。最も強い非CVUA手法と比べ、AUPRで最大0.15、AUROCで最大0.19の向上を示し、セグメンテーション精度は同程度に保たれたとしている。",
+    "validationEn": "Evaluated on CARLA and NuScenes with five BEV architectures, testing on true OOD classes distinct from the pseudo OOD classes used in training; reportedly consistent OOD detection gains over the strongest non-CVUA result, up to 0.15 AUPR and 0.19 AUROC, with comparable segmentation accuracy.",
+    "discussion": "アブストラクトは、擬似OODサンプルの生成方法の詳細、学習時間や計算コストについては記載していない。また、他のデータセットや実車環境への汎化についても言及していない。",
+    "discussionEn": "The abstract does not detail how pseudo OOD samples are generated, training or compute costs, or generalization to other datasets or real vehicle deployment.",
+    "abstractJa": "複数カメラ画像からの鳥瞰図（BEV）意味セグメンテーションは、自動運転車の計画と制御を支える。信頼性の高いBEVセグメンテーションには、分布シフトの下での正確なセグメンテーションと較正された不確実性推定が必要である。既存の不確実性定量化（UQ）手法、すなわちドロップアウトやディープアンサンブルは、BEV出力空間で直接不確実性を推定している。これらは、多カメラの集約と投影の過程で生じる誤差や情報損失を考慮しない。その結果、分布外（OOD）物体に対する不確実性推定が較正されていない可能性がある。我々は、カメラからBEVへの変換の過程で不確実性をモデル化して伝達する、クロスビュー不確実性アライメント（CVUA）を提案する。CVUAは、幾何学的および空間的構造がより良く保たれるカメラ視点で予測不確実性を定量化する。それを幾何を考慮した写像によってBEV空間へ写像して整列させる。写像のアーティファクトを軽減するため、写像された高不確実性領域の内部でBEVの不確実性を選択的に整列させる top-k 不確実性正則化損失を用いる。学習はOOD擬似サンプルを含むデータを用いる。CVUAは学習中にOODラベルを使用しない。学習時に用いた擬似OODクラスとは異なる真のOODクラスで評価する。CVUAはアーキテクチャに依存しない。Lift-Splat-Shoot（LSS）、Cross-View Transformer（CVT）、CycleBEV、SimpleBEV、GaussianLSSとともに、CARLAおよびNuScenes上で評価する。CVUAはOOD検知を一貫して改善する。各設定で最も強い非CVUA結果と比較すると、利得は適合率-再現率曲線下面積（AUPR）で0.15、受信者動作特性曲線下面積（AUROC）で0.19に達し、セグメンテーション精度は同程度に保たれる。",
+    "nextReads": [
+      {
+        "label": "Lift, Splat, Shoot: Encoding Images from Arbitrary Camera Rigs by Implicitly Unprojecting to 3D (2020)",
+        "id": "2008.05711"
+      },
+      {
+        "label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2016)",
+        "id": "1612.01474"
+      },
+      {
+        "label": "Cross-view Transformers for Real-time Map-view Semantic Segmentation (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2612.08526v1": {
+    "titleJa": "多変量医療時系列データのためのニューロシンボリック時間推論フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MIMIC-IV v3.1"
+    ],
+    "what": "双方向LSTMオートエンコーダによる異常検知、患者ごとの閾値、Integrated Gradientsによる特徴寄与の解析、生理学的規則に基づく記号的推論を統合し、ICUの医療時系列における異常を患者固有の文脈で説明可能に検出する枠組みを提案している。",
+    "whatEn": "Integrates a BiLSTM autoencoder for anomaly detection, patient-specific thresholds, Integrated Gradients for feature attribution, and symbolic physiological rules to characterize ICU time-series anomalies with patient context and explainability.",
+    "novel": "著者らは、患者固有の文脈、説明可能性、明示的な時間推論が欠けている医療時系列の異常検知に対し、ニューラルな検知と生理学的規則に基づく記号推論を組み合わせた統合的な枠組みを提案する点を主張している。",
+    "novelEn": "The authors claim novelty in combining neural anomaly detection with patient-specific thresholds and symbolic physiological and temporal reasoning, addressing the lack of patient context, explainability, and explicit temporal reasoning in healthcare time-series anomaly detection.",
+    "method": "BiLSTMオートエンコーダで異常を検知し、患者ごとの閾値で異常の判定を個々の患者に適応させる。Integrated Gradientsによりニューラルモデルの予測に最も影響する特徴を特定し、生理学的・時間的な記号推論によって異常を規則に基づき特徴づけ、その持続性を評価して、潜在的な医療事象の同定を支援する。",
+    "methodEn": "A BiLSTM autoencoder detects anomalies, patient-specific thresholds adapt decisions to individuals, Integrated Gradients identifies influential features, and symbolic physiological and temporal rules characterize anomaly persistence and support identification of potential medical events.",
+    "validation": "MIMIC-IV v3.1のICUデータで評価し、患者固有の閾値によりニューラルに検出された異常が14.1%減少したこと、ニューラルの特徴寄与が少なくとも96.27%のケースで規則に基づく生理学的根拠と一致したこと、同定されたニューラル異常候補の83.58%が潜在的な医療事象として認定されたことを報告している。",
+    "validationEn": "Evaluated on MIMIC-IV v3.1 ICU data, reporting a 14.1% reduction in neurally detected anomalies from patient-specific thresholds, agreement between neural attributions and rule-based physiological evidence in at least 96.27% of cases, and 83.58% of candidates qualifying as potential medical events.",
+    "discussion": "アブストラクトには、BiLSTMオートエンコーダの学習データや学習設定、使用した生理指標の一覧、ならびに「潜在的な医療事象」の臨床的な妥当性の評価方法は記載されていない。",
+    "discussionEn": "The abstract does not specify the autoencoder's training data or settings, the list of physiological variables used, or how the clinical validity of the potential medical events was assessed.",
+    "abstractJa": "医療時系列データにおける異常検知は、異常なパターンを特定するが、患者固有の文脈、説明可能性、明示的な時間推論を欠くことが多い。これらの課題に対処するため、本研究は、異常を検知する双方向長短期記憶（BiLSTM）オートエンコーダに基づくニューラルネットワークモデル、異常判定を個々の患者に適応させる患者固有の閾値、ニューラルモデルの予測に最も影響する特徴を特定する Integrated Gradients（IG）、そして異常を特徴づけ、その時間的持続性を評価し、潜在的な医療事象の同定を支援する生理学的規則を適用する記号的な生理・時間推論を組み合わせた統合的枠組みを提案する。本フレームワークをMIMIC-IV v3.1のICUデータで評価した。結果は、患者固有の閾値によりニューラルに検出された異常が14.1%減少すること、ニューラルの特徴寄与が規則に基づく生理学的根拠と少なくとも96.27%のケースで一致することを示している。本フレームワークは最終的に、同定されたニューラル異常候補の83.58%を潜在的な医療事象として認定する。",
+    "nextReads": [
+      {
+        "label": "MIMIC-IV, a freely accessible electronic health record dataset (2023)",
+        "id": null
+      },
+      {
+        "label": "Axiomatic Attribution for Deep Networks (2017)",
+        "id": "1703.01365"
+      },
+      {
+        "label": "Long Short Term Memory Networks for Anomaly Detection in Time Series (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2612.08434v2": {
+    "titleJa": "Raspberry Pi 5上での教師なし家庭用電力異常検知器の展開：計測コストと主張のコード監査",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Smart-Lite Insight",
+    "datasets": [],
+    "what": "家庭の分単位の電力データから42の特徴量を作成してIsolation Forestを学習し、Raspberry Pi 5上で認証付きREST APIとして提供するオープンソースシステムについて、機器上の推論コストと合成データによる評価、およびプロジェクト自身の主張のコード監査結果を報告している。",
+    "whatEn": "Reports the on-device cost of an open-source system that trains an Isolation Forest on 42 features from minute-level household electricity readings and serves it via a REST API on a Raspberry Pi 5, along with synthetic-data evaluation and an audit of the project's claims against its code.",
+    "novel": "著者らは、家庭用電力の異常検知システムについてRaspberry Pi 5上での実測コストを示すとともに、プロジェクト自身の主張をコードと照合する監査を実施し、文書と実装の不一致やセキュリティ上の問題を明らかにした点を示している。",
+    "novelEn": "The authors present measured on-device costs for a household energy anomaly detector on a Raspberry Pi 5, together with an audit of the project's own claims against its code, reporting security issues and documentation-code discrepancies.",
+    "method": "分単位の家庭用電力の読み取り値から42の特徴量を作成し、Isolation Forestで異常スコアを算出する。これを Raspberry Pi 5 上で認証付きREST APIとして提供し、下流のスケジューラー向けに30分ごとの48スロットの基底負荷プロファイルを出力する。",
+    "methodEn": "Trains an Isolation Forest on 42 engineered features from minute-level household electricity readings, serves it through an authenticated REST API on a Raspberry Pi 5, and exports a 48-slot half-hourly base-load profile for downstream schedulers.",
+    "validation": "Raspberry Pi 5上で24時間分（1,440件の1分読み取り値）のスコアリングに要した時間は中央値60ms、95パーセンタイルで65msであったと報告している。合成データでは、Isolation Forestの平均適合率は0.54（基底率0.9%）、新規性モードのLocal Outlier Factorは0.05、有効電力の単純なローリングz-scoreは0.91であったとし、これらの合成異常は学習型検知器を正当化しないと結論づけている。さらに、プロジェクトの主張のコード監査で、8件のセキュリティ問題と文書・コード・証拠間の8件の不一致を発見したと報告している。",
+    "validationEn": "Reports median 60 ms and 95th-percentile 65 ms to score a 24-hour batch of 1,440 readings on a Raspberry Pi 5, with 238 MB peak memory. On synthetic data over five seeds, Isolation Forest reached mean average precision 0.54 against a 0.9% base rate, LOF in novelty mode 0.05, and a one-line rolling z-score of active power 0.91, which the authors use to argue learned detectors are not justified. An audit found eight security issues and eight discrepancies between documentation, code, and evidence.",
+    "discussion": "著者らは、機器上の測定に合成データを用いたこと、学習データが2006〜2010年に記録された単一のフランス家庭に由来すること、実データのラベル付き異常に対する検知結果が存在しないことを明記している。また、データの欠損をまたいで計算されるラグ特徴量とローリング特徴量の問題は、監査の過程で発見され未修正であると述べている。",
+    "discussionEn": "The authors state that device measurements used synthetic data, training data come from one French household recorded in 2006–2010, and there is no detection result on labelled real anomalies. They also note that lag and rolling features computed across data gaps were found late and are not yet fixed.",
+    "abstractJa": "Smart-Lite Insightは、分単位の家庭用電力の読み取り値から作成した42の特徴量に対してIsolation Forestを学習し、Raspberry Pi 5上の認証付きREST APIを通じて提供し、下流のスケジューラー向けに30分ごとの48スロットの基底負荷プロファイルを出力するオープンソースシステムである。我々は3種類の証拠を報告する。第一に、機器上のコストである。1日分（1分ごとの読み取り値1,440件、そのうちウォームアップ後にスコアが付与されるのは721件）のバッチのスコアリングに、50回の試行で中央値60ミリ秒、95パーセンタイルで65ミリ秒を要し、ピークの常駐メモリは238 MBであった。第二に、プロジェクトのリプレイヤーから得た合成データでのラベル付き検証である。サンプル外で、既定の設定および5つのシードにおいて、Isolation Forestは基底率0.9%に対して平均適合率0.54に達し、新規性モードのLocal Outlier Factorは0.05に達して、テスト読み取り値の6.6%にフラグを立てた（名目上は1%）。有効電力の単純な1行のローリングz-scoreは0.91に達したため、これらの合成異常は学習型検知器を正当化しない。第三に、プロジェクト自身の主張をそのコードと照合した監査であり、8件のセキュリティ問題と、文書とコードまたは証拠との間の8件の不一致が見つかった。その中には、APIが文書化されたモデルとは異なるモデルを提供していたこと、報告されたLOFのフラグ率がサンプル内スコアリングによるものだったこと、そしてラグ特徴量とローリング特徴量がデータの欠損をまたいで計算されていることが含まれる。最後の問題は本論文の準備中に見つかったもので、まだ修正されていない。我々は証拠が支持しない点を明示する。機器による計測は合成データを用いており、学習データは2006年から2010年に記録された単一のフランス家庭に由来し、実データのラベル付き異常に対する検知結果は存在しない。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "LOF: Identifying Density-Based Local Outliers (2000)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2612.07605v1": {
+    "titleJa": "産業保全・制御訓練のための低次元物理デジタルツイン：HTST殺菌パイロットプラントの実験同定と自動停止を伴う故障検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障検知",
+    "taskEn": "Fault Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "エネルギー収支に基づく低次元の物理モデルにより、産業保全・制御訓練に用いられるHTST殺菌パイロットプラントのデジタルツインを構築し、測定値と予測値を実時間で比較して故障を検知しプラントを自動停止させる手法を提案している。",
+    "whatEn": "Presents a methodology for building reduced-order physical digital twins based on energy balances, applied to an HTST pasteurization pilot plant used for maintenance and control training, which detects faults in real time and triggers automatic shutdown.",
+    "novel": "著者らは、計測機器が限られたプラントに対しても標準的な計測のみを用いて係数を同定した低次元の物理デジタルツインを構築し、リアルタイムの故障検知と停止、ならびに訓練用の仮想プラントでの故障の模擬を可能にする方法論を示している。",
+    "novelEn": "The authors present a methodology for building a reduced-order physical digital twin using only standard instrumentation, enabling real-time fault detection with automatic shutdown and fault training on a virtual plant.",
+    "method": "エネルギー収支に基づくモデルを定式化し、実機での試験により係数を同定する。同定したモデルを実機と並行して実時間で動作させ、測定値と期待値を比較して異常を検知し、プラントを停止させる。異なる運転シナリオにおける期待挙動からの逸脱も解析できる。",
+    "methodEn": "Formulates an energy-balance model, fits its coefficients using tests on the real plant with standard instrumentation, and runs it in real time alongside the plant to compare measurements with expected behavior, detect faults, and shut down the plant.",
+    "validation": "実機の校正試験に対して二乗平均平方根誤差0.44〜1.90℃で再現し、別の速度と出力での70分の検証試験では0.25〜0.26℃で再現したと報告している。いずれの場合も採用した閾値で誤警報はなかったとしている。仮想プラント上では、加熱器と製品ポンプの故障をそれぞれ147秒と5秒で検知したとしている。",
+    "validationEn": "Reports RMSE of 0.44 to 1.90 °C on calibration tests and 0.25 to 0.26 °C on a 70-minute validation at other speeds and powers, with no false alarms at the adopted threshold; on a virtual plant, heater and product pump faults were detected in 147 s and 5 s respectively.",
+    "discussion": "アブストラクトは、この方法論が計測の限られた他のプラントへ移植可能である可能性を述べるにとどまり、実際の移植事例は示していない。また、故障の検知結果は仮想プラント上のものであり、実機で発生した故障事象に対する結果は示されていない。",
+    "discussionEn": "The abstract only states that the methodology is potentially transferable to other plants with limited instrumentation, without a demonstrated transfer. Fault detection results are reported on a virtual plant rather than on real-plant fault events.",
+    "abstractJa": "本論文は、低次元の物理モデルに基づくデジタルツインを構築する方法論を提示し、産業保全および制御訓練に用いられるArmfield PCT23 高温短時間（HTST）殺菌パイロットプラントに適用する。プラントには社内で開発したデータ取得・制御システムを追加し、ウェブインターフェースから操作する。エネルギー収支に基づくモデルを定式化し、その係数を標準的な計測機器のみを用いた実機での試験によりフィッティングした。フィッティングされたモデルは、デジタルツインとしてプラントと並行して実時間で動作する。各時点で、測定値と期待値を比較し、故障を検知してプラントを停止させ、異なる運転シナリオにおいてプラントが期待される挙動からどのように逸脱するかを解析できる。校正試験は二乗平均平方根誤差0.44〜1.90℃で再現され、別の速度と出力での70分の検証試験では0.25〜0.26℃で再現された。いずれの場合も、採用した閾値で誤警報はなかった。仮想プラント上では、加熱器と製品ポンプの故障をそれぞれ147秒と5秒で検知した。この方法論は、計測が限られた他のプラントへも移植できる可能性があり、訓練においては仮想プラント上でリスクなく故障を学習できる。",
+    "nextReads": [
+      {
+        "label": "Digital Twins: State of the Art Theory and Practice, Challenges, and Open Research Questions (2023)",
+        "id": null
+      },
+      {
+        "label": "Model-Based Fault Detection and Isolation: A Review (2000)",
+        "id": null
+      },
+      {
+        "label": "Impedance Spectroscopy: Theory, Experiment, and Applications (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2612.07475v1": {
+    "titleJa": "反復的な外れ値除去によるロバストLSTM予測",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列予測",
+    "taskEn": "Time Series Forecasting",
+    "proposedMethod": "robLSTM",
+    "datasets": [],
+    "what": "中央値ベースの標準化、Huber損失、ワンステップ先予測による系列の反復的なクリーニングを組み合わせたロバストLSTM（robLSTM）を提案し、加法的な外れ値による予測精度の低下を抑える。",
+    "whatEn": "Proposes a robust LSTM (robLSTM) combining median-based standardization, Huber loss, and iterative cleaning of the series with one-step-ahead predictions, to improve forecasts under additive outlier contamination.",
+    "novel": "著者らは、外れ値が標準化・パラメータ推定・予測用の入力ウィンドウを通じて伝播しLSTMの性能を損なう問題に対し、モデル学習と交互に行う反復的な外れ値除去による頑健化を提案し、同じ頑健化がGRUや時間畳み込みネットワークにも適用できると示している点を主張している。",
+    "novelEn": "The authors claim novelty in alternating iterative outlier cleaning with model training to robustify LSTM forecasts against outliers propagating through standardization, parameter estimation, and input windows, and show the same robustification applies to GRUs and temporal convolutional networks.",
+    "method": "中央値ベースの標準化、Huber損失、そして再下降型のHampel関数を用いた観測系列の反復的クリーニングを組み合わせ、クリーニングをモデル学習と交互に実施する。同じ枠組みを外れ値検知にも用いる。",
+    "methodEn": "Combines median-based standardization, Huber loss, and iterative cleaning of the observed series using one-step-ahead predictions with a redescending Hampel function, alternated with model training; the same model is also studied for outlier detection.",
+    "validation": "定常および非定常の系列を用いた大規模なシミュレーションで、加法的な汚染の下で予測精度が大幅に改善されることを示し、特に外れ値が予測起点の近くで生じる場合に顕著だと報告している。汚染のないデータでは標準LSTMと同等である。電力負荷データへの適用で結果が確認され、点外れ値の検知では強い結果が得られた一方、持続的なパターン外れ値では結果があまり良くなかったとしている。",
+    "validationEn": "Simulations on stationary and nonstationary series show substantial accuracy gains under additive contamination, especially when outliers occur near the forecast origin, while matching a standard LSTM on clean data. An electricity load application confirms this and extends the robustification to GRUs and TCNs; outlier detection is strong for point outliers but less favorable for persistent pattern outliers.",
+    "discussion": "アブストラクトは、重い裾を持つ革新過程や突然の水準変化の下では、クリーニングが真の情報を取り除いてしまう可能性があるという限界を述べている。また、持続的なパターン外れ値の検知結果は相対的に好ましくないとしている。",
+    "discussionEn": "The abstract notes limitations under heavy-tailed innovations and sudden level shifts, where cleaning may remove genuine information, and less favorable outlier detection results for persistent pattern outliers.",
+    "abstractJa": "長短期記憶（LSTM）ネットワークは時系列予測に広く用いられるが、外れ値はデータの標準化を歪め、パラメータ推定に影響し、予測に用いる入力ウィンドウを通じて伝播することで、その性能を著しく低下させ得る。本研究では、中央値ベースの標準化、Huber損失、そしてワンステップ先の予測を用いた観測系列の反復的なクリーニングを組み合わせたロバストLSTM（robLSTM）を提案する。クリーニングには再下降型のHampel関数を用い、モデルの学習と交互に行う。定常および非定常の系列を用いた大規模なシミュレーションにより、robLSTMが加法的な汚染の下で予測精度を大幅に改善すること、特に外れ値が予測起点の近くで生じる場合に顕著であること、一方で汚染のないデータでは標準LSTMと同等であることが示される。電力負荷データへの応用はこれらの知見を確認し、同じ頑健化がゲート付き再帰型ユニット（GRU）や時間畳み込みネットワークにも適用できることを示す。また、外れ値検知のためのrobLSTMも検討し、点外れ値については強い結果が得られたが、持続的なパターン外れ値については好ましくない結果であった。シミュレーションと実データへの応用の双方から、重い裾をもつ革新過程や突然の水準変化の下での限界が明らかになった。そこではクリーニングが真の情報を取り除いてしまう可能性がある。全体として、本手法は、加法的な外れ値に対してニューラルな時系列予測を頑健にする、単純で計算上実行可能な方法を提供する。",
+    "nextReads": [
+      {
+        "label": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling (2018)",
+        "id": "1803.01271"
+      },
+      {
+        "label": "Long Short-Term Memory (1997)",
+        "id": null
+      },
+      {
+        "label": "Robust Statistics (2009)",
+        "id": null
+      }
+    ]
+  }
+}
