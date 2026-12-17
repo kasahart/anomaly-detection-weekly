@@ -1,0 +1,208 @@
+{
+  "2610.23322v1": {
+    "titleJa": "競合リスク生存分析では損失関数とアーキテクチャのどちらが重要か",
+    "domain": "general",
+    "setting": null,
+    "task": "生存分析",
+    "taskEn": "Survival Analysis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "医療や予知保全などで複数の競合する原因のどれが先に発生するか、その確率を扱う競合リスク生存分析を対象に、深層学習モデルのアーキテクチャと学習損失を独立に変化させて比較し、性能向上がどちらの軸に由来するかを切り分けて検討している。",
+    "whatEn": "Investigates whether gains in competing-risks survival analysis come from the network architecture or the training loss by varying these two axes independently across tabular and pathology-image data.",
+    "novel": "著者らは、既存研究が新しいアーキテクチャと新しい損失を一組にして提案・評価してきた点を問題視し、両者を分離して評価する枠組みを示したと主張している。その上で、競合リスクでは累積発生率を打ち切り重み付けの下で直接モデル化する損失が決定的であり、バックボーンはデータのモダリティに合わせるべきだとしている。",
+    "novelEn": "The authors argue that prior work bundles new architectures with new losses, and claim that separating the two axes is needed to attribute gains; they report that a cumulative-incidence loss under censoring weighting is decisive for competing risks, while the backbone should match the data modality.",
+    "method": "3種類の損失（うち2つは厳密適合スコアリング則）と4種類のバックボーンを独立に組み合わせ、表形式データ20件と病理画像データ3件の2モダリティで比較する。評価には、C-indexではなく適合スコアリング則（Brierスコアなど）を用いている。",
+    "methodEn": "Crosses three losses (two strictly proper) with four backbones, varying the two axes independently on 20 tabular and 3 pathology-image datasets, and evaluates with proper scoring rules such as the Brier score rather than the C-index alone.",
+    "validation": "表形式20件・病理画像3件のデータセットでの比較の結果、打ち切り重み付けの下で累積発生率を直接モデル化する損失が最も効果を示し、競合リスクでは良いバックボーンの選択の約2倍の寄与があり、単一事象データでは同程度以下だと報告している。また、その損失を用いたRealMLPまたはTabMが本ベンチマークで最良のBrierスコアを得たとしている。",
+    "validationEn": "Across 20 tabular and 3 pathology-image datasets, the authors report that the cumulative-incidence loss under censoring weighting contributes about twice as much as a good backbone choice on competing-risks data and no more on single-event data; a composed model (RealMLP or TabM trained with that loss) reportedly gives the best Brier score in their benchmark.",
+    "discussion": "アブストラクトには個々のデータセット名、統計的有意性、計算コストは記載されていない。結論は表形式と病理画像の2モダリティに基づくものであり、他のモダリティへの一般化はアブストラクトだけからは判断できない（推測）。",
+    "discussionEn": "The abstract does not name the individual datasets, report statistical significance, or give compute costs. Generalization beyond the tabular and pathology-image modalities cannot be judged from the abstract alone (inference).",
+    "abstractJa": "医療や予知保全では、競合する複数の原因のうちどれが最初に発生するか、またその確率がどれほどかが重要となる。これが競合リスクを伴う生存分析である。対応する深層学習手法は、新しいアーキテクチャと新しい学習損失をひとつのまとまりとして開発されることが多く、1〜5件のデータセットと少数のベースラインで検証される。そのため、最先端の結果がアーキテクチャ、損失、評価プロトコルのどれに由来するのかを帰属させることができない。この結合は偶然ではない。原因ごとに1本の発生率曲線を置くと、ネットワークの出力ヘッドは、そのヘッド上で表現できる損失と結びつくことになる。我々は2つの軸を独立に変化させ、3種類の損失（うち2つは厳密適合スコアリング則）を4種類のバックボーンで比較した。両者を切り分けるために、性質の異なる2つのモダリティ、すなわち表形式データ20件と病理画像データ3件を用いた。両方で勝つ損失は1つあり、それは打ち切り重み付けの下で累積発生率を直接モデル化する損失である。この損失は、競合リスクデータでは良いバックボーンの選択がもたらす利得の2倍をもたらし、単一事象データでは同程度以下の利得しかもたらさない。すなわち、競合リスクにおいて損失は決定的である。バックボーンも重要であり、モダリティに合っている必要がある。表形式では表形式向けネットワークが優れ、画像では事前学習済みの視覚エンコーダが優れる。両者の選択は互いに代替するのではなく、相乗的に効く。適合スコアリング則はこれらの挙動を明らかにする。一方、適合スコアリング則ではない一致度指数（C-index）はモデルを区別せず、どちらの軸によっても動かず、それを改善するために作られた損失でチューニングしてさえ動かない。これは進歩の一つの方向性である。両者を組み合わせると、誰も試していないモデル、すなわち累積発生率損失で学習したRealMLPまたはTabMが得られ、本ベンチマークで最良のBrierスコアを得る。",
+    "nextReads": [
+      {
+        "label": "DeepHit: A Deep Learning Approach to Survival Analysis with Competing Risks (2018)",
+        "id": null
+      },
+      {
+        "label": "RealMLP: Better by Default Tabular Deep Learning (2024)",
+        "id": null
+      },
+      {
+        "label": "TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2610.23172v1": {
+    "titleJa": "不確実性を伴う階層的知識誘導型分布プロンプト学習によるゼロショット異常検知",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "ゼロショット異常検知",
+    "taskEn": "Zero-Shot Anomaly Detection",
+    "proposedMethod": "HiDist",
+    "datasets": [],
+    "what": "学習していない未知のクラスの異常を、視覚言語モデルのプロンプト学習で検出するゼロショット異常検知（ZSAD）において、正常を基準とした分布的プロンプトと階層ごとの専門化を組み合わせたHiDistを提案し、画像レベルの検出と画素レベルの局在化の両方を扱う。",
+    "whatEn": "Proposes HiDist, a normality-referenced hierarchical distributional prompt learning framework for zero-shot anomaly detection with vision-language models, targeting both image-level detection and pixel-level localization.",
+    "novel": "著者らは、既存手法が正常性を基準とした分布的モデリングと階層特化のプロンプト専門化を明示的に組み合わせていない点を指摘し、異常のプロンプト分布を正常の基準分布からの偏差として表現することで両者の依存関係を符号化する点を新規性として主張している。",
+    "novelEn": "The authors point out that existing methods do not explicitly combine normality-referenced distributional modeling with hierarchy-specific prompt specialization, and claim novelty in parameterizing anomalous prompt distributions as deviations from learned normal references.",
+    "method": "各プロンプトトークンを対角ガウス分布でモデル化し、モンテカルロサンプリングで確率的なプロンプトの変動を生成する。異常の分布は学習済みの正常の参照からの偏差として表され、得られた分布は大域表現と局所表現に分けられ、それぞれ画像レベル検出と画素レベル局在化に用いられる。",
+    "methodEn": "Models each prompt token as a diagonal Gaussian and generates stochastic prompt variations by Monte Carlo sampling; anomalous prompt distributions are parameterized as deviations from learned normal references and specialized into global and local representations for image-level detection and pixel-level localization.",
+    "validation": "アブストラクトによれば、産業用および医用の計7データセットでの実験により、異常検知と局在化の両タスクでデータセット間の強い性能を示したと報告されている。アブレーション研究と表現分析も実施されたとされる。具体的な数値は記載されていない。",
+    "validationEn": "Experiments on seven industrial and medical datasets reportedly show strong cross-dataset performance on both anomaly detection and localization, supported by ablation and representation analyses. The abstract does not report specific numerical results.",
+    "discussion": "アブストラクトには具体的な数値性能、比較対象の手法、データセット名は記載されていない。また、アブストラクトに明記された制約事項はない。計算コストや未知クラスの多様性への頑健性についても記載がない。",
+    "discussionEn": "The abstract does not give numerical results, named baselines, or dataset names, and it does not explicitly state limitations. Computational cost and robustness to highly diverse unseen categories are not described.",
+    "abstractJa": "ゼロショット異常検知（ZSAD）は、補助的な画像を用いて、未知のクラスにおける異常を検出することを目的とする。産業用外観検査や医用画像などが応用例である。近年の視覚言語モデルに基づく手法は、テキスト表現と視覚表現を整合させることでZSADを改善しており、さらに分布的プロンプティングが未知カテゴリに対するプロンプトの変動をモデル化している。しかし既存手法は、正常性を基準とした分布的モデリングと階層特化のプロンプト専門化を明示的に組み合わせていないため、正常との対比で異常の意味をモデル化する能力や、画像レベルの検出と細粒度の局在化の両方に対応する能力が制限されている。本研究では、ZSADのための正常性基準の階層的な分布プロンプトの枠組みである、階層的知識誘導型分布プロンプト学習（HiDist）を提案する。HiDistは各プロンプトトークンを対角ガウス分布でモデル化し、モンテカルロサンプリングにより確率的なプロンプトの変動を生成する。正常と異常の分布を独立に学習するのではなく、異常のプロンプト分布を学習済みの正常の基準からの偏差としてパラメータ化し、その依存関係を明示的に符号化する。得られた分布は、画像レベルの検出と画素レベルの局在化のためにそれぞれ大域表現と局所表現へ専門化される。また、適応された大域的な視覚表現が階層的な整合を導く。産業用および医用の7つのデータセットでの実験は、異常検知と局在化の各タスクにわたって強いデータセット間性能を示している。さらに、広範なアブレーションと表現分析により、提案する分布モデリングと階層特化の表現学習の有効性が支持される。",
+    "nextReads": [
+      {
+        "label": "CoOp: Learning to Prompt for Vision-Language Models (2022)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2610.23078v1": {
+    "titleJa": "マルチエージェントシステムにおける暗号学的に安全なエージェント間通信",
+    "domain": "structured",
+    "setting": null,
+    "task": "通信セキュリティ",
+    "taskEn": "Communication Security",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "マルチエージェントシステムにおけるエージェント間通信の脅威と暗号上の課題を整理したうえで、分散識別子と検証可能な資格情報に基づくゼロトラストのアーキテクチャを提案し、ID管理、トランスポートの安全性、メッセージの完全性、監視を統合する枠組みを示している。",
+    "whatEn": "Surveys threats and cryptographic challenges in agent-to-agent communication and presents a zero-trust architecture integrating identity, transport security, message integrity, and monitoring for multi-agent systems.",
+    "novel": "著者らは、分散識別子とタスク単位の検証可能な資格情報、耐量子の鍵確立を含むハイブリッドTLS、事前配布された公開鍵を用いるKEMTLSの評価、ゼロ知識証明によるタスク制約の検証などを一体化したアーキテクチャを提示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating decentralized identifiers, task-scoped verifiable credentials, hybrid post-quantum TLS, KEMTLS evaluation with pre-distributed keys, signed CBOR envelopes, and zero-knowledge proofs of task constraints into one architecture.",
+    "method": "分散識別子と許可型台帳に裏付けられたタスク単位の検証可能資格情報で最小権限の認可を行う。トランスポートにはハイブリッド耐量子鍵確立を含む相互認証TLSを用い、KEMTLSのハンドシェイク負荷低減を評価する。署名付きCBORエンベロープでマルチホップのペイロード完全性を保ち、ゼロ知識証明でタスク制約を検証し、通信やツール活動を文脈に応じて監視してリスクに基づく信頼閾値を設定する。",
+    "methodEn": "Establishes agent identities with decentralized identifiers and task-scoped verifiable credentials on a permissioned ledger, uses mutually authenticated crypto-agile TLS with hybrid post-quantum key establishment (evaluating KEMTLS), signed CBOR envelopes for multi-hop integrity, zero-knowledge proofs for task constraints, and context-aware monitoring for risk-based trust thresholds.",
+    "validation": "アブストラクトには、提案アーキテクチャの定量的な実験結果や性能数値は記載されていない。KEMTLSの評価は行うとされているが、その結果は示されていない。本研究は主に脅威の整理とアーキテクチャの提示として記述されている。",
+    "validationEn": "The abstract does not report quantitative experimental results for the proposed architecture. It states that KEMTLS with pre-distributed public keys is evaluated for handshake overhead, but gives no outcome; the work is described mainly as a threat survey and architecture proposal.",
+    "discussion": "アブストラクトに明記された制約事項はない。定量的な検証が示されていないため、実運用での性能や脅威への有効性はアブストラクトだけからは判断できない。他のエージェント型プロトコルや6G意味論的通信への適用可能性は示唆にとどまる（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations. Without reported quantitative validation, operational performance and effectiveness against threats cannot be judged from the abstract; applicability to other agentic protocols and 6G semantic communication is only suggested (inference).",
+    "abstractJa": "マルチエージェントシステム（MAS）は、複雑で分散したタスクを遂行するために協調または競争するAIエージェントから構成される。その動的な相互作用は、脅威となる主体が他のエージェントになりすましたり、メッセージを傍受したり、悪意あるプロンプトを注入したり、機密データを持ち出したりする機会を生む。同時に、従来の監視手法では異常な挙動の検知が難しくなる。本論文は、エージェント間通信における脅威と暗号上の課題を整理し、ID、トランスポートの安全性、メッセージの完全性、監視を統合したゼロトラストのアーキテクチャを提示する。このアーキテクチャは、分散識別子と、許可型台帳に裏付けられたタスク単位の検証可能資格情報によりエージェントの身元を確立し、最小権限の認可を強制する。トランスポートの安全性については、相互認証され暗号アジリティを持つTLSを、ハイブリッド耐量子鍵確立とともに提供し、事前配布された公開鍵を用いるKEMTLSを評価してハンドシェイクの負荷を低減する。署名付きCBORエンベロープは、多段の交換にわたってペイロードの完全性を保ち、ゼロ知識証明は、入力を明かすことなく宣言されたタスク制約を検証する。エージェント間メッセージ、ツールの活動、実行のテレメトリに対する文脈を考慮した監視は、リスクに基づく信頼閾値の設定に役立ち、振る舞いの異常の検知を支援する。これらの仕組みは全体として、エージェント間通信を安全にし監査するための統合的な枠組みを提供し、他のエージェント型プロトコルや将来の6G意味論的通信への示唆を持つ。",
+    "nextReads": [
+      {
+        "label": "KEMTLS: Post-Quantum TLS Without Signatures (2020)",
+        "id": null
+      },
+      {
+        "label": "Decentralized Identifiers (DIDs) v1.0 (2022)",
+        "id": null
+      },
+      {
+        "label": "Security of Multi-Agent Systems: A Survey (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2610.22871v1": {
+    "titleJa": "ShadowFPT：シャドウトリガーによる連合プロンプトチューニングへのバックドア攻撃",
+    "domain": "image",
+    "setting": null,
+    "task": "バックドア攻撃",
+    "taskEn": "Backdoor Attack",
+    "proposedMethod": "ShadowFPT",
+    "datasets": [],
+    "what": "連合プロンプトチューニング（FPT）では事前学習済みのバックボーンが凍結され共有されるため、悪意あるクライアントがプロンプトの更新を正常に近く保ったままバックドア挙動を誘導できるとし、そのための攻撃手法ShadowFPTを提案している。",
+    "whatEn": "Proposes ShadowFPT, a targeted backdoor attack that exploits the frozen shared backbone in federated prompt tuning of vision-language models, keeping uploaded prompt updates close to benign ones.",
+    "novel": "著者らは、凍結バックボーンを狙うバックドアの攻撃面がプロンプト更新の異常検知では見逃されることを示し、学習可能なシャドウトリガーを用いて表現空間で目標クラスへ誘導する新たな攻撃手法を提示したと主張している。",
+    "novelEn": "The authors claim that the frozen-backbone attack surface in federated prompt tuning is overlooked by prompt-update anomaly detection, and present a new attack using a learnable Shadow Trigger that steers representations toward the target class.",
+    "method": "事前学習済みのCLIP視覚エンコーダに対して学習可能なシャドウトリガーを事前学習し、連合プロンプトチューニングの中で現在のグローバルプロンプトに合わせてトリガーを適応させる。その上で、クリーンなサンプルとトリガー付きサンプルの両方でローカルプロンプトを最適化し、プロンプトパラメータのみをサーバに送信する。",
+    "methodEn": "Pretrains a learnable Shadow Trigger against the frozen CLIP visual encoder, adapts it under the current global prompt during federated prompt tuning, and optimizes the local prompt on both clean and triggered samples, uploading only prompt parameters.",
+    "validation": "複数のデータセット、集約規則、非IIDの連合分割の下で、主要設定において攻撃成功率を19.81%から90.36%へ引き上げ、クリーン精度を維持したと報告している。テキスト、視覚、および視覚言語の結合プロンプトチューニングのいずれでも有効だとされる。",
+    "validationEn": "Across multiple datasets, aggregation rules, and non-IID federated partitions, the authors report raising the attack success rate from 19.81% to 90.36% in their main setting while maintaining clean accuracy, and effectiveness across textual, visual, and joint vision-language prompt tuning.",
+    "discussion": "アブストラクトに明記された制約事項はない。防御手法との比較の詳細は記載されていない。アブストラクトは、プロンプト更新の異常検知だけでは防御として不十分であることを示唆しているが、その防御の評価の詳細は示されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Details of evaluated defenses are not given; the abstract suggests that defenses based only on prompt-update anomaly detection are insufficient, without detailing that evaluation.",
+    "abstractJa": "連合プロンプトチューニング（FPT）は、事前学習済みのバックボーンを凍結し、軽量なプロンプトパラメータのみをクライアント間で最適化することで、大規模な視覚言語モデルを適応させる。この設計は通信と学習パラメータの効率を高めるが、見過ごされてきたセキュリティ上のリスクを生む。バックボーンは共有され凍結されているため、悪意あるクライアントは表現空間を通じてバックドア挙動を誘導しつつ、アップロードするプロンプトの更新を正常なものに近く保つことができる。本研究では、この凍結バックボーンの攻撃面を利用する標的型バックドア攻撃であるShadowFPTを提案する。ShadowFPTはまず、凍結されたCLIP視覚エンコーダに対して学習可能な「シャドウトリガー」を事前学習する。これは補助的な公開データまたは悪意あるクライアントのローカルデータを用い、トリガー付きの入力が表現空間で目標クラスへ誘導されるようにする。連合プロンプトチューニングの最中、悪意あるクライアントは現在のグローバルプロンプトの下でトリガーを適応させ、その後、クリーンなサンプルとトリガー付きサンプルの両方でローカルプロンプトを最適化する。アップロードされるのはプロンプトパラメータのみであり、トリガーと凍結されたエンコーダはローカルに残る。攻撃の負担をプロンプトの更新からトリガーによる表現の誘導へ大きく移すことで、ShadowFPTはプロンプト空間での隠密性を保ちながら標的誤分類を達成する。複数のデータセット、集約規則、非IIDの連合分割にわたり、主要設定では攻撃成功率を19.81%から90.36%へ引き上げ、クリーン精度を維持する。テキスト、視覚、および視覚言語の結合プロンプトチューニングのいずれにおいても有効である。これらの結果は、凍結バックボーンが連合プロンプトチューニングにおける隠密で未開拓のバックドアの攻撃面であることを示し、プロンプト更新の異常検知のみに基づく防御は不十分であることを示唆している。",
+    "nextReads": [
+      {
+        "label": "Visual Prompt Tuning (2022)",
+        "id": null
+      },
+      {
+        "label": "Learning to Prompt for Vision-Language Models (CoOp) (2022)",
+        "id": null
+      },
+      {
+        "label": "How To Backdoor Federated Learning (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2610.22705v1": {
+    "titleJa": "クエリテンプレート識別のためのデータ来歴集約と構造記述子",
+    "domain": "structured",
+    "setting": null,
+    "task": "クエリテンプレート識別",
+    "taskEn": "Query-Template Identification",
+    "proposedMethod": "PSD",
+    "datasets": [
+      "TPC-DS"
+    ],
+    "what": "実行時のクエリ類似性を識別するため、SQLの文やプラン、結果値ではなくデータ来歴（provenance）から得たプロファイルを用いる手法を提案している。来歴を集約して得たプロファイルを要約する少数の数値特徴量（PSD）によりクエリテンプレートを識別する。",
+    "whatEn": "Proposes identifying query templates at runtime from data provenance rather than SQL text, plans, or result values, aggregating lineage and why-provenance into query-level profiles summarized by Provenance Structural Descriptors (PSD).",
+    "novel": "著者らは、既存の類似性評価がSQL文、実行プラン、結果値に依存し、入力データや結果の導出過程を考慮していない点を指摘し、データ来歴を用いたクエリテンプレート識別という新たなアプローチを提案したと主張している。",
+    "novelEn": "The authors note that existing query-similarity methods rely on SQL text, execution plans, or result values and ignore input data and derivation, and claim novelty in using data provenance for query-template identification.",
+    "method": "クエリ結果の全体にわたり、タプル単位のLineageとWhy-provenanceを集約して、明示的なデータ依存、出現頻度、構造的性質を捉えるクエリレベルのプロファイルを構築する。さらに、それらを少数の数値特徴量で要約する来歴構造記述子（PSD）を導出する。",
+    "methodEn": "Aggregates tuple-level Lineage and Why-provenance across entire query results into query-level profiles capturing explicit data dependencies, occurrence frequencies, and structural properties, and derives Provenance Structural Descriptors (PSD) summarizing them with a small set of numerical features.",
+    "validation": "パラメータ化されたTPC-DSのクエリテンプレートから生成した12,500件の異なるクエリインスタンスを用いて評価したところ、来歴の痕跡のみからクエリテンプレートを識別できること、履歴データが増えるほど精度が向上することを示したと報告している。また、PSDは限られた学習履歴でも高い分類精度を示し、テスト時の処理コストが低いとされる。",
+    "validationEn": "Evaluated on 12,500 distinct query instances generated from parametrised TPC-DS query templates, the authors report that templates can be identified solely from provenance footprints and that accuracy improves with more historical data; PSD reportedly achieves high classification accuracy with limited training history and low test-processing cost.",
+    "discussion": "アブストラクトには、他の手法との定量的な比較、対象データベースがTPC-DS以外の場合の結果、来歴の計算コストの詳細は記載されていない。アブストラクトに明記された制約事項はない。",
+    "discussionEn": "The abstract does not give quantitative comparisons with other methods, results on databases other than TPC-DS, or the cost of computing provenance. It does not explicitly state limitations.",
+    "abstractJa": "実行時のクエリ類似性の識別は、ワークロード分析、繰り返し発生する振る舞いの特定、監査、デバッグ、異常検知など、いくつかの活動を支える。クエリの類似性を評価する既存手法は、主にSQLの文、実行プラン、結果の値に依存しており、入力データや実行中に結果がどのように導出されるかを考慮していない。本論文は、クエリテンプレートの識別のためにデータ来歴を用いる新しいアプローチを提案する。タプル単位のLineageとWhy-provenanceをクエリ結果全体にわたって集約することで、明示的なデータ依存、出現頻度、構造的性質を捉えるクエリレベルのプロファイルを構築する。また、これらのプロファイルを少数の数値特徴量で要約する来歴構造記述子（PSD）を導出する。パラメータ化されたTPC-DSのクエリテンプレートから生成した12,500件の異なるクエリインスタンスを用いて、これらのプロファイルによるクエリテンプレートの識別を評価する。実験の結果、クエリテンプレートは来歴の痕跡だけから識別でき、利用可能な履歴データが増えるほど精度が向上することが示される。また、PSDは限られた学習履歴でも高い分類精度を達成し、テスト時の処理コストも低いことが示される。",
+    "nextReads": [
+      {
+        "label": "Provenance Semirings (2007)",
+        "id": null
+      },
+      {
+        "label": "The TPC-DS Benchmark (2006)",
+        "id": null
+      },
+      {
+        "label": "Why-Provenance and Lineage in Relational Databases (2010)",
+        "id": null
+      }
+    ]
+  },
+  "2610.22702v1": {
+    "titleJa": "ACE：AIが統括する侵入検知とコンプライアンス対応付けのエンジン",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "ACE",
+    "datasets": [],
+    "what": "侵入検知、規制の統制項目への対応付け、自動的な対策の展開を一つにつなぐAI統括型の枠組みACEを提案し、IDSのアラートを準拠の根拠と防御行動へ変換する過程の作業負荷を減らすことを目指している。",
+    "whatEn": "Proposes ACE, an AI-orchestrated framework linking intrusion detection, regulatory control mapping, and automated countermeasure deployment, aiming to reduce analyst effort in turning IDS alerts into compliance evidence and defensive actions.",
+    "novel": "著者らは、IDSのテレメトリ、RAGに基づく統制項目の対応付け、自動的なルール展開を組み合わせ、検知からコンプライアンス対応、対応行動までを一貫して行うワークフローを示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in an integrated detection-to-compliance-to-response workflow that combines IDS telemetry, RAG-based control mapping, and automated rule deployment.",
+    "method": "Suricata IDS、LangGraphによる5段階のワークフロー、検索拡張生成（RAG）、NIST SP 800-53 Rev. 5の統制項目の検索、大規模言語モデルによる統制項目のランキング、SSH経由のSuricataルール展開を統合する。",
+    "methodEn": "Integrates Suricata IDS, a five-stage LangGraph workflow, retrieval-augmented generation, NIST SP 800-53 Rev. 5 control retrieval, LLM-based control ranking, and SSH-based Suricata rule deployment.",
+    "validation": "2台の仮想マシンからなる実験室環境で、8件の模擬攻撃シナリオと3件の正当なトラフィック試験を用いて評価したと報告されている。8件すべての攻撃アラートを処理し、検知率100%、正当なトラフィックでの誤検知0%、アラートの37.5%について展開可能なAUTOルールを生成し、生成したルールの展開は100%検証された。NIST統制項目の対応付けの平均信頼度スコアは0.87、DeepEvalの回答関連性と忠実性は1.0だったとされる。",
+    "validationEn": "In a two-virtual-machine laboratory with eight simulated attack scenarios and three legitimate traffic tests, the authors report 100% alert detection, 0% false positives on legitimate traffic, deployable AUTO rules for 37.5% of alerts, 100% verified deployment of generated rules, an average NIST control-mapping confidence of 0.87, and DeepEval scores of 1.0 for answer relevancy and faithfulness.",
+    "discussion": "アブストラクトは、評価が管理された環境かつ限定された攻撃セットで行われたことを明記し、企業規模のテレメトリ、複数のIDSセンサ、アナリストが関与するレビューによる追加の検証が必要だとしている。幻覚（hallucination）のスコアはLLM-as-judgeの較正上の限界を反映すると述べている。",
+    "discussionEn": "The abstract states that the evaluation was conducted in a controlled environment with a limited attack set and that further validation is required with enterprise-scale telemetry, multiple IDS sensors, and analyst-in-the-loop review. It notes that the hallucination score reflects known LLM-as-judge calibration limitations.",
+    "abstractJa": "本研究は、AIが統括する枠組みであるAutomated Compliance Engine（ACE）を提案する。ACEは、セキュリティ運用の環境に向けて、侵入検知、規制の統制項目の対応付け、自動的な対策の展開を結びつける。ACEは、Suricata IDS、LangGraphによる5段階のワークフロー、検索拡張生成（RAG）、NIST SP 800-53 Rev. 5の統制項目の検索、大規模言語モデルに基づく統制項目のランキング、SSH経由のSuricataルールの展開を統合する。本枠組みは、2台の仮想マシンからなる実験室環境で、8件の模擬攻撃シナリオと3件の正当なトラフィックの試験を用いて評価された。ACEは8件すべての攻撃アラートを処理し、100%のアラート検知を達成した。正当なトラフィックの試験では誤検知0%であり、アラートの37.5%について展開可能なAUTOルールを生成し、生成されたルールの100%の展開を検証し、NIST統制項目の対応付けの平均信頼度スコア0.87を達成した。DeepEvalによる評価では、回答の関連性と忠実性で1.0のスコアを得た一方、幻覚のスコアは、LLMを評価者とする手法の既知の較正上の限界を反映していた。評価は限定された攻撃セットを用いた管理された環境で行われた。企業規模のテレメトリ、複数のIDSセンサ、およびアナリストが関与するレビューを用いたさらなる検証が必要である。結果は、AIを支援としたセキュリティの自動化が、IDSのアラートを準拠関連の証拠と防御行動へ翻訳する際のアナリストの作業負荷を減らし得ることを示している。ACEは、IDSのテレメトリ、RAGに基づく統制項目の対応付け、自動ルール展開を組み合わせた、検知からコンプライアンス対応、対応行動までを一貫させる統合ワークフローを提供する。",
+    "nextReads": [
+      {
+        "label": "Suricata: Open Source IDS/IPS Engine (2010)",
+        "id": null
+      },
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": null
+      },
+      {
+        "label": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (2023)",
+        "id": null
+      }
+    ]
+  }
+}

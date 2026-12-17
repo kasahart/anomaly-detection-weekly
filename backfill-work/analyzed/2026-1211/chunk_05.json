@@ -1,0 +1,292 @@
+{
+  "2612.13972v1": {
+    "titleJa": "連合型侵入検知はいつ有効か：テストベッド間の異質性下での個人化と頑健な集約",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICIoT2023",
+      "CICIoMT2024",
+      "CIC IIoT 2025"
+    ],
+    "what": "三つの公開IoTテストベッド（CICIoT2023、CICIoMT2024、CIC IIoT 2025）をIoT-PRISMでパケット単位に再構成し、多層パーセプトロンの連合学習クライアントとして扱った研究。単一テストベッドで学習したモデルは他では性能が大きく低下する（カテゴリ別マクロF1 0.28〜0.64）一方、各クライアントの個別モデルは自身のトラフィックでは高い性能を示す。",
+    "whatEn": "Treats three public IoT testbeds (CICIoT2023, CICIoMT2024, CIC IIoT 2025), rebuilt at packet level with IoT-PRISM, as federated clients of a multilayer perceptron intrusion detector and studies when federation helps under cross-testbed heterogeneity. A model trained on one testbed fails on the others (category macro F1 0.28–0.64), while each client's own model performs strongly on its own traffic.",
+    "novel": "著者らは、異質なテストベッド間での連合型侵入検知について、個人化連合（FedPer）やローカル微調整付きFedAvgが平均では個別モデルに匹敵する一方、テストベッドごとには差が生じることを示した。また、Krumなどの頑健な集約手法が、データの少ない正直なクライアントを除外しうることを示し、その原因として過少代表を挙げている点を主張している。",
+    "novelEn": "The authors claim to clarify when federated intrusion detection helps across heterogeneous IoT testbeds: personalised federation and fine-tuned FedAvg match local models on average but not per testbed, and robust aggregators such as Krum can exclude honest under-represented clients, which the authors attribute to under-representation.",
+    "method": "多層パーセプトロンを用い、6クライアントと18の集約設定で、個人化連合（FedPer）、ローカル微調整付きFedAvg、KrumおよびMulti-Krumを比較する。攻撃として符号反転を導入し、ノルムクリッピングやクライアントごとの閾値設定の効果も評価している。",
+    "methodEn": "Compares federated aggregation schemes for an MLP intrusion detector across six clients and eighteen aggregation settings: FedPer, FedAvg with one epoch of local fine-tuning, Krum and Multi-Krum. Sign-flipping attacks, norm clipping and per-client thresholds are also evaluated.",
+    "validation": "時間ブロック分割の試験側で三回の抽出により評価したところ、個人化連合とFedAvgは平均で個別モデルと同等（0.930および0.928対0.929）だが、医療クライアントでは2〜4ポイント低下し、産業クライアントでは1.4〜1.8ポイント向上したと報告している。符号反転攻撃下では、FedAvgの正直なクライアントのスコアが0.909から0.538に低下し、ノルムクリッピングにより攻撃なしの水準に近い値を保てたとしている。",
+    "validationEn": "Evaluated on the test side of a time-block split over three draws: personalised federation and FedAvg with fine-tuning match local models on average (0.930 and 0.928 vs. 0.929), but per testbed the medical client loses 2–4 points and the industrial client gains 1.4–1.8. Under sign flipping, FedAvg's honest-client score drops from 0.909 to 0.538, and norm clipping keeps it near the attack-free level, according to the authors.",
+    "discussion": "アブストラクトは、レコードの5%しか持たない医療サイトや学習後に参加するサイトではほとんど利得が得られないこと、また産業クライアントの誤警報をクライアントごとの閾値で7.9%から1.4%へ減らす代わりに攻撃の0.22%を見逃すことを述べている。過少代表が原因であるという説明は著者らによる示唆であり、三つのテストベッドを超える一般化はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract reports that sites with little data or joining after training gain little, and that a per-client threshold cuts industrial false alarms from 7.9% to 1.4% while missing 0.22% of attacks. Under-representation as the cause of Krum's exclusions is the authors' suggestion, not a verified result, and the abstract does not establish generalisation beyond these three testbeds.",
+    "abstractJa": "インターネット・オブ・シングス（IoT）事業者はネットワークトラフィックをほとんど共有しないため、侵入検知器は他拠点から転移するか、レコードを集約せずに共同で学習させる必要がある。本論文では、パケット単位に再構成されたCICIoT2023（コンシューマ向け）、CICIoMT2024（医療向け）、CIC IIoT 2025（産業向け）の三つの公開IoTテストベッドを、IoT-PRISMを用いて多層パーセプトロンの連合学習クライアントとみなす。評価は時間ブロック分割の試験側で、三回の抽出により行う。あるテストベッドで学習したモデルは他では機能せず（カテゴリ別マクロF1 0.28〜0.64）、各クライアントの個別モデルは自身のトラフィックでは強力である。六クライアントと十八の集約設定で、個人化連合（FedPer）と1エポックのローカル微調整を伴うFedAvgは、平均では各クライアントの個別モデルに一致する（0.930と0.928対0.929）が、テストベッドごとには一致しない。医療クライアントは2〜4ポイント低下し、産業クライアントは1.4〜1.8ポイント向上する。攻撃者がいない場合でも、KrumとMulti-Krumは正直な産業クライアントを除外する（同クライアントで0.43と0.49）。テストベッドごとに二つのクライアントを持たせると、Multi-Krumは全テストベッドを維持し、符号反転を行うクライアントに耐えるため、過少代表が原因であることを示唆している。符号反転はFedAvgを崩壊させる（正直なクライアントで0.909から0.538へ）が、ノルムクリッピングは不均衡な連合において正直なクライアントを攻撃なしの水準付近に保つ。レコードの5%しか持たない医療拠点と、学習後に参加する拠点はほとんど利得がない。前者は個人化または微調整を行った場合にのみ自身のモデルの水準に達し、後者は信頼できる初期優位を得られない。クライアントごとの閾値は、産業クライアントにおけるFedAvgの誤警報を7.9%から1.4%へ減らし、攻撃の0.22%を見逃す。",
+    "nextReads": [
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2016)",
+        "id": "1602.05629"
+      },
+      {
+        "label": "Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent (2017)",
+        "id": "1703.02757"
+      },
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2612.13523v1": {
+    "titleJa": "高解像度異常箇所の局在化における隠れた評価設定",
+    "domain": "image",
+    "setting": null,
+    "task": "異常箇所の局在化",
+    "taskEn": "Anomaly Localization",
+    "proposedMethod": null,
+    "datasets": [
+      "RAW-FABRID",
+      "OLP",
+      "AITEX",
+      "TSFabrics"
+    ],
+    "what": "高解像度の織物検査画像を小さな入力に切り分けるタイル分割や、メモリバンクの構築方法の選択が、欠陥の局在化の測定値を検出器の選択と同程度に変えうることを示し、その影響を低コストで確認する方法を提示する研究。",
+    "whatEn": "Shows that frame cutting into tiles and the memory-bank construction choices in high-resolution fabric inspection can change measured defect localisation by amounts comparable to the choice of detector, and gives cheap checks that expose these effects.",
+    "novel": "著者らは、公開データセットのクロップが欠陥画素の一部を覆わないこと、タイル分割やメモリバンクの構築が性能を大きく左右することを明らかにし、それを検出する低コストの検査、タイル分割の使用指針、報告用チェックリストを示したと主張している。",
+    "novelEn": "The authors claim novelty in showing that crop coverage, tiling and memory-bank choices shift localisation results comparably to detector choice, and in providing a label-only coverage audit, rules for when to tile, and a reporting checklist.",
+    "method": "全ロールのデータセットRAW-FABRIDを用い、元画像・マスク・切り出し位置から公開クロップの欠陥カバレッジを監査する。256画素・512画素のタイル分割と、各パイプラインのレイアウトに基づくメモリバンク構築を比較し、PatchCore系およびDINOv2系の検出器で画素平均適合率（AP）と処理時間を測定する。",
+    "methodEn": "Uses the RAW-FABRID whole-roll dataset to audit crop coverage, then compares 256- and 512-pixel tiling and memory-bank construction across PatchCore-style and DINOv2-based detectors, measuring pixel average precision and runtime.",
+    "validation": "RAW-FABRIDの七つの保留ロールで、クロップのカバレッジを回復すると三つの検出器で画素APが0.022〜0.032向上した。Wide-ResNet-50のPatchCore系検出器では256画素タイルによりAPが0.024低下し（95%区間0.016〜0.035）、21のOLP織物カテゴリでは平均0.011低下した。AITEXとTSFabricsでは効果は小さいか不安定だったと報告している。",
+    "validationEn": "On seven held-out rolls of RAW-FABRID, restoring crop coverage raised pixel AP by 0.022 to 0.032 for three detectors. For a Wide-ResNet-50 PatchCore-style detector, 256-pixel tiling lowered AP by 0.024 (95% interval 0.016–0.035), and across 21 OLP fabric categories tiling lowered AP by 0.011 on average. On AITEX and TSFabrics the effect was small or unstable, as the authors report.",
+    "discussion": "アブストラクトは、タイル分割による損失が、タイルの端と欠陥が交差する箇所に集中し、512画素のタイルでは0.010まで減ることを述べている。タイル分割による時間短縮はDINOv2でのみ見られ、Wide-ResNet-50では同等か10%長かった。主要な根拠は一つのデータセットに基づき、他の検出器や実際の生産ラインへの一般化はアブストラクトからは判断できない。",
+    "discussionEn": "The abstract reports that tiling losses concentrate where tile edges cross defects and fall to 0.010 with 512-pixel tiles, and that tiling saved time only for DINOv2. The main case is a single whole-roll dataset, so generalisation to other detectors or production lines is not established by the abstract.",
+    "abstractJa": "織物検査カメラは数千画素幅のフレームを記録する一方、異常検知器は数百画素の入力を受け取るため、各システムはフレームの切り方と、検知器のメモリバンクに何を格納するかを決める必要がある。これらの選択が、検出器の選択と同程度の大きさで測定される欠陥の局在化を変えることを示し、それらを露わにする低コストの確認方法を提示する。主な事例はRAW-FABRIDであり、これは元のフレーム、マスク、切り出し位置を公開する全ロールのデータセットである。公開された切り出しでは、マークされた欠陥画素の7.39%がどの切り出しにも含まれない。そのカバレッジを回復すると、三つの検出器で画素平均適合率（AP）が0.022〜0.032向上し、七つの保留ロールそれぞれでその効果が得られた。フレームを256画素のタイルに分割すると、Wide-ResNet-50のPatchCore系検出器のAPが0.024低下した（95%区間0.016〜0.035）。この低下は全ロールと五回のメモリバンク再構築で見られ、タイルの端が欠陥と交差する箇所に集中し、512画素のタイルでは0.010まで減少した。21のOLP織物カテゴリでは、タイル分割により平均で0.011低下し、21のうち17の織物でAPが低下した（区間は0を含む）。各パイプラインのメモリバンクをそのレイアウトで構築すると、DINOv2検出器に見られた約0.2APのタイル分割による見かけの利得は消え、残る差はバンクの構築方法によって符号が変わった。タイル分割による時間短縮はDINOv2でのみ見られ、Wide-ResNet-50では同等か10%長くかかった。AITEXとTSFabricsでは効果は小さいか不安定であった。我々は、ラベルのみに基づくカバレッジ監査、タイル分割を行う場合の規則、および切り出し・タイル分割・メモリバンクの選択に関する報告チェックリストを提供する。",
+    "nextReads": [
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2021)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (2020)",
+        "id": "2010.11929"
+      },
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2612.13230v1": {
+    "titleJa": "遊星歯車故障診断のための証拠状態誘導型LLMエージェント",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "遊星歯車の振動特徴を、ギアの運動学や故障機構と関連付けて診断するため、大規模言語モデル（LLM）が信号解析ツールを選択・実行し、数値結果を解釈して仮説を修正するエージェントを提案している。",
+    "whatEn": "Proposes an evidence-state-guided LLM agent that coordinates signal-processing tools for planetary-gear vibration fault diagnosis, selecting further examinations, interpreting numerical results, and revising diagnostic hypotheses from accumulated evidence.",
+    "novel": "著者らは、物理的参照、解析上の観察、候補仮説との関連を保持する進化する証拠状態を導入し、LLMによる信号解析の判断を後から追跡可能にする点を主張している。",
+    "novelEn": "The authors claim that an evolving evidence state, linking physical references, analytical observations and candidate hypotheses, guides subsequent decisions and makes LLM-organised signal analysis traceable.",
+    "method": "決定論的な初期化の後、LLMが追加の検査を選び、数値結果を解釈して仮説を更新する。診断文脈の構築、制御されたツール実行、証拠に基づく仮説評価を組み合わせ、解析セッションからレポートを生成する。",
+    "methodEn": "After deterministic initialisation, the LLM selects further examinations, interprets numerical outputs and revises hypotheses. The framework combines diagnostic context construction, controlled tool execution and evidence-grounded hypothesis assessment, and generates a report from the session.",
+    "validation": "四種類のLLM構成について五つの診断事例で行った過程評価では、エージェントが解析を拡張し、周波数成分を調べ、ツールの結果に応じて行動を調整する様子が示されたと報告している。対象を絞った検査は広い要約で省かれる弱い成分を回復したが、反証の利用や手法の境界の解釈は計画やツール結果への適応ほど一貫しなかったとしている。",
+    "validationEn": "A process assessment of four LLM configurations across five diagnostic cases showed the agent extends analyses, inspects frequency components and adapts to tool feedback. Targeted inspections recovered weak components omitted from broader summaries, while use of counterevidence and interpretation of method boundaries were less consistent than planning and adaptation.",
+    "discussion": "アブストラクトは、数値的な証拠と診断解釈の間により高い一貫性が必要であることを強調している。評価は五事例・四構成の過程評価に基づき、診断精度の定量的な指標は記載されていない。",
+    "discussionEn": "The abstract highlights the need for greater consistency between numerical evidence and diagnostic interpretation. It reports a process assessment on five cases and four LLM configurations and does not report a quantitative diagnostic accuracy metric.",
+    "abstractJa": "遊星歯車の故障診断には、複雑な振動特徴をギアの運動学や故障機構に関連付けるため、複数の信号処理ツールと物理的な解釈が必要である。このような調査は通常、専門家が解析を選び、その結果を診断判断へと統合することに依存している。本研究では、このプロセスを調整する証拠状態誘導型の大規模言語モデル（LLM）エージェントを開発する。決定論的な初期化の後、LLMは追加の検査を選び、数値結果を解釈し、蓄積された証拠を用いて診断仮説を修正する。このフレームワークは、診断文脈の構築、制御されたツール実行、証拠に基づく仮説評価を組み合わせる。進化する証拠状態は、物理的参照、解析上の観察、およびそれらの候補仮説との関連を保持し、後続の判断を導くとともに診断結論を追跡可能にする。記録されたセッションは、初期の信号検査からレポート生成までの流れを示す。四つのLLM構成について五つの診断事例で行った過程評価は、エージェントが解析を拡張し、周波数成分を調べ、ツールの結果に応じて行動を調整する様子を示す。対象を絞った検査は、より広範な要約では省かれた弱い成分を回復する一方、計画とツールの結果への適応は、手法の境界の解釈や反証の利用よりも一貫していた。これらの結果は、遊星歯車の故障診断に対する、LLMによる信号解析と証拠統合の実現可能性を示すとともに、数値的な証拠と診断解釈の間により高い一貫性が必要であることを浮き彫りにしている。コードと代表的な調査レポートはhttps://github.com/AnziiLuo/PlanetGearDiag-Agentで利用可能である。",
+    "nextReads": [
+      {
+        "label": "ReAct: Synergizing Reasoning and Acting in Language Models (2023)",
+        "id": "2210.03629"
+      },
+      {
+        "label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)",
+        "id": "2201.11903"
+      },
+      {
+        "label": "Vibration-based planetary gearbox fault diagnosis: a review (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2612.12931v1": {
+    "titleJa": "flowlint：特徴量表のみから侵入検知データセットを監査する",
+    "domain": "structured",
+    "setting": null,
+    "task": "データセット監査",
+    "taskEn": "Dataset Auditing",
+    "proposedMethod": "flowlint",
+    "datasets": [
+      "CIC-IDS2017",
+      "BCCC-CIC-IDS2017"
+    ],
+    "what": "公開ネットワークフローのデータセットについて、特徴量表だけから、どの抽出器系統で生成されたか、抽出器の欠陥がどれだけの行に影響したか、スプレッドシートでの再保存などの後処理があったかを判定するリンター「flowlint」を提案している。",
+    "whatEn": "Presents flowlint, a linter that infers from the feature table alone which extractor family produced a flow dataset, which capture or extractor faults affected how many rows, and whether the file was later re-saved, for example in a spreadsheet.",
+    "novel": "著者らは、抽出器の欠陥がラベルに従う場合、分類器が攻撃ではなく取得・抽出の痕跡を学習してしまうと論じ、特徴量表だけでそれを検出できる監査手法を示した。この手法は、データセット利用者が修正すべき点を把握するとともに、抽出器やその版・設定の公開を著者に促す根拠になるとしている。",
+    "novelEn": "The authors argue that extractor faults can follow labels, letting classifiers learn capture artefacts rather than attacks, and claim that a feature-table-only linter exposes these faults, helping dataset users and giving authors a reason to publish extractor details.",
+    "method": "既知の欠陥を一つずつ持つ合成フローで抽出器ビルドの判定を検証し、CIC-IDS2017では分割された接続終了数を公開された再抽出と比較する。さらに、七つの公開データセットを対象とする登録された分析で、抽出器の欠陥による行がラベルとどう対応するかを調べる。",
+    "methodEn": "Validates verdicts on synthetic flows with one known fault each, compares split connection endings on CIC-IDS2017 with a published re-extraction, and runs a registered analysis of seven public datasets to check how fault-affected rows follow labels.",
+    "validation": "合成フローでは八種類の抽出器ビルドが112セルすべてで予測どおりの判定を示した。CIC-IDS2017では、数えられた分割終了数が公開された再抽出で除去された行数の0.02%以内であった。七つの公開データセットの登録分析では、抽出器の欠陥による行が17組のうち15組でラベルに従っていたと報告している。",
+    "validationEn": "On synthetic flows with one known fault each, eight extractor builds produced the predicted verdicts in all 112 cells. On CIC-IDS2017 the count of split connection endings was within 0.02% of the rows removed by a published re-extraction. In a registered analysis of seven public datasets, fault-affected rows followed labels in 15 of 17 dataset-flag pairs.",
+    "discussion": "アブストラクトは、抽出器の欠陥が攻撃ではなく取得環境を分類器に学習させる可能性を強調している。ただし、判定の誤り率は示された検査の範囲を超えて記載されておらず、ここで挙げた七つ以外のデータセットや別環境で取得されたトラフィックへの適用性も述べられていない。",
+    "discussionEn": "The abstract does not state the linter's error rate beyond the reported checks, nor its performance on datasets outside the seven analysed or on traffic captured in other environments. The conclusions depend on the columns that the feature table retains.",
+    "abstractJa": "侵入検知の研究は、いくつかの公開フローデータセットに依存しており、その多くはCICFlowMeterの何らかの版によって生成されている。抽出器、その版、設定はほとんど明記されず、各版の欠陥が列の意味を変えてしまう一方で、利用者は通常、公開された特徴量表しか持たない。ある欠陥の行がラベルに従っている場合、分類器は攻撃ではなく、トラフィックの取得と抽出の仕方を学習しうる。本論文ではflowlintを提示する。これは特徴量表だけから、どの抽出器系統がデータセットを生成したか、どの取得・抽出の欠陥が何行に影響したか、そしてスプレッドシートでの再保存など、ファイルがその後どう扱われたかを判定するリンターである。各一つの既知の欠陥を持つ合成フローでは、八種類の抽出器ビルドが112セルすべてで予測された判定を与えた。CIC-IDS2017では、flowlintが数えた接続の分割終了数は、公開された再抽出で除去された行の0.02%以内であった。七つの公開データセットの登録された分析では、抽出器の欠陥による行は17のデータセット・フラグ組のうち15でラベルに従っていた。修正版のCIC-IDS2017では、イーサネットフレームより長いパケットが、DoS HulkおよびDDoSの行の99.98%、良性の行の12.5%に現れ、ひとつの列がそれらの攻撃をほぼ取得設定によって分離する。公開されているNTLFlowLyzerのコードは、一行を有効にすることで、BCCC-CIC-IDS2017の240万行を、二重になったWeb攻撃の接続を含めて再現する。これらの検査は、データセット利用者に修正または除外すべき点を伝え、著者には抽出器・その版・設定を公開する理由を与える。",
+    "nextReads": [
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)",
+        "id": null
+      },
+      {
+        "label": "Machine Learning for Network Intrusion Detection: Dataset Quality and Feature Pitfalls (2021)",
+        "id": null
+      },
+      {
+        "label": "Anomaly-based network intrusion detection: Are we there yet? (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2612.12917v1": {
+    "titleJa": "MatterProbe：ベンダー固有のファームウェアロジックに対する有向グレーボックスファジング",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "MatterProbe",
+    "datasets": [],
+    "what": "Matter準拠IoTファームウェアにおけるベンダー固有のロジックを、既知のSDK/OS関数との分布外検知（OOD検知）問題として識別し、その関数を有向グレーボックスファジングで検査する枠組みを提案している。",
+    "whatEn": "Presents MatterProbe, which identifies vendor-specific functions in Matter-based firmware by treating them as out-of-distribution relative to known SDK/OS functions, then directs greybox fuzzing at them.",
+    "novel": "著者らは、公式SDKで十分に試験されないベンダー固有コードを、OOD検知により切り分ける手法と、ESPおよびnRFプラットフォーム向けのファームウェア再ホスト環境を新規性として主張している。この環境はMatter通信を保ちつつ基本ブロックのカバレッジを観測可能にする。",
+    "novelEn": "The authors claim novelty in isolating vendor-specific code via OOD detection and in a rehosting environment for ESP and nRF firmware that preserves Matter communication while exposing basic-block coverage for greybox fuzzing feedback.",
+    "method": "ファームウェアのバイナリ関数について、既知のSDK/OS関数と未知のベンダー関数を区別する分布外検知器を構築し、後者を有向グレーボックスファジングの対象とする。物理デバイスでは実行の観測が制限されるため、基本ブロックのカバレッジを出力する再ホスト環境でフィードバックを得る。",
+    "methodEn": "An OOD detector separates known SDK/OS functions from unseen vendor functions in firmware, and directed greybox fuzzing targets the latter. Because physical devices give limited execution visibility, a rehosting environment for ESP and nRF platforms supplies basic-block coverage feedback.",
+    "validation": "36の本番ファームウェアイメージの再ホストに成功し、OOD検知器はAUROCで最大96.7%に達したと報告している。",
+    "validationEn": "The system rehosted 36 production firmware images successfully, and the OOD detector reportedly achieves up to 96.7% AUROC.",
+    "discussion": "アブストラクトには、ファジングで発見された脆弱性の件数、検出器の誤りの内訳、ESPおよびnRF以外のプラットフォームへの適用可能性は記載されていない。",
+    "discussionEn": "The abstract does not report vulnerabilities found by fuzzing, per-platform breakdowns of the detector's errors, or applicability beyond the ESP and nRF platforms.",
+    "abstractJa": "Matterは、異種のIoT機器やベンダー間の相互運用性を可能にするために設計されたアプリケーション層のプロトコルである。公式のMatter SDKは広く試験されているが、独自の機能や業務ロジックでそれを拡張するベンダー固有のコードは、標準的なSDKレベルの試験ではカバーされない重要なセキュリティ試験の対象である。組込みファームウェアはアプリケーション、SDK、OS/RTOSのコードを単一のバイナリに静的に組み合わせるため、このようなロジックを試験するのは難しく、ベンダー固有の関数を切り離すことが困難である。さらに、物理デバイスは実行の可視性が限られ、グレーボックスファジングに必要なカバレッジのフィードバックを妨げる。本研究では、Matterベースのファームウェアにおけるベンダー固有ロジックを特定し、選択的にファジングするフレームワークMATTERPROBEを提示する。ベンダーコードの特定を分布外検知（OOD検知）問題として定式化し、既知のSDK/OS関数と、これまで見られなかったベンダー固有関数を区別して、後者を有向グレーボックスファジングの対象とする。実行フィードバックを提供するため、ESPおよびnRFプラットフォーム向けのファームウェア再ホスト環境を開発した。これはMatter通信を保ちつつ基本ブロックのカバレッジを公開する。本システムは36の本番ファームウェアイメージの再ホストに成功し、我々のOOD検知器は最大96.7%のAUROCを達成した。これは、セキュリティ試験の対象としてベンダー固有コードを自動的に切り分けることの実現可能性を示すものである。",
+    "nextReads": [
+      {
+        "label": "Directed Greybox Fuzzing (2017)",
+        "id": null
+      },
+      {
+        "label": "Matter Application Layer Specification (Connectivity Standards Alliance) (2022)",
+        "id": null
+      },
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": "1807.03888"
+      }
+    ]
+  },
+  "2612.13788v1": {
+    "titleJa": "PKET：回転機械故障診断のための光子カーネル自己注意機構付きTransformer",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "PKET",
+    "datasets": [
+      "CWRU",
+      "JNU",
+      "MFPT",
+      "SEU",
+      "UConn"
+    ],
+    "what": "回転機械の故障診断で、雑音や運転条件の違いによる分布シフトに対処するため、光子カーネル自己注意（PKSAM）をTransformerエンコーダに組み込んだPKETを提案し、五つの公開データセットでマクロF1を比較している。",
+    "whatEn": "Proposes PKET, a Transformer encoder whose self-attention is replaced by a photonic kernel self-attention (PKSAM), for rotating-machinery fault diagnosis under noise, speed variation and operating-condition shift, evaluated on five public datasets with macro-F1.",
+    "novel": "著者らは、光子の帰還事象確率をカーネル値として用いる注意機構を示し、そのGram行列が半正定値となることから非負の注意重みが得られる設計を主張している。さらに、故障診断に対する新しい研究的・実用的アプローチを提供すると述べている。",
+    "novelEn": "The authors claim a new photonic kernel self-attention in which return-event probabilities define kernel values whose Gram matrix is positive semidefinite, yielding nonnegative attention weights, and argue that it offers a new research and practical approach to fault diagnosis.",
+    "method": "共有されたクエリ・キー射影と学習可能な光子特徴写像を用い、クエリとキーの光子内積をカーネル値とする自己注意を定義する。カーネルGram行列を行正規化して注意重みを得て、それを値ベクトルに適用して集約する。",
+    "methodEn": "Uses a shared query/key projection and a trainable photonic feature map; the attention score is the photonic query-key inner product, and the kernel Gram matrix is row-normalised to produce attention weights applied to value vectors.",
+    "validation": "CWRU、JNU、MFPT、SEU、UConnでの五つの実験のうち、パラメータを揃えた比較では平均マクロF1が0.9284±0.0689で最高だった。一方、運転条件を保留した評価では量子自己注意のベースラインが0.6433±0.2728を得て、PKETの0.6191±0.3198を上回った。信号対雑音比20dBおよび10dB、ラベル付き学習群の割合10〜100%でも最高のマクロF1を示したと報告している。",
+    "validationEn": "Across five experiments on CWRU, JNU, MFPT, SEU and UConn, PKET achieves the highest average macro-F1 (0.9284±0.0689) in the parameter-matched comparison, but the quantum self-attention baseline scores higher on held-out operating conditions (0.6433±0.2728 vs. 0.6191±0.3198). PKET also reports the highest macro-F1 at 20 dB and 10 dB SNR and across 10–100% labeled proportions.",
+    "discussion": "アブストラクトは、運転条件を保留した評価で量子自己注意のベースラインがPKETを上回ったことを示している。報告された標準偏差は平均の差と同程度の大きさであり、その優位性は限定的である可能性がある（報告値からの推測）。光子デバイスとしての実装や計算コストは記載されていない。",
+    "discussionEn": "The abstract shows the quantum self-attention baseline outperforming PKET on held-out operating conditions. Several reported standard deviations are comparable to the gaps, so the advantage may be limited (an inference from the reported numbers). The abstract does not describe a physical photonic implementation or its compute cost.",
+    "abstractJa": "回転機械の故障診断は、微弱な故障の特徴を覆う干渉と雑音、クラス内の変動を増加させる速度依存の変化、そして学習データと試験データの間の運転条件の違いによる分布シフトによって困難になっている。この問題に対処するため、光子カーネル自己注意機構（PKSAM）を提案し、Transformerエンコーダに組み込んで光子カーネル強化Transformer（PKET）を構築する。PKSAMは共有されたクエリ・キー射影と学習可能な光子特徴写像を用いる。光子カーネル自己注意スコアは光子のクエリ・キー内積であり、各スカラーのカーネル値は帰還事象の確率によって定まる。そのペアごとの値は、正確なカーネル確率のもとで半正定値となるカーネルGram行列を形成する。PKSAMはこのカーネルGram行列を行正規化して非負の注意重みを生成し、それを値ベクトルに適用して集約する。CWRU、JNU、MFPT、SEU、UConnでの五つの実験は、パラメータを揃えた比較、運転条件を保留した評価、加法的な信号雑音と光子位相の摂動下での雑音頑健性評価、ラベル付き学習群の割合の違い、そして構成要素の削除実験からなる。パラメータを揃えた比較では、PKETが平均マクロF1で最高の0.9284±0.0689を達成した。一方、運転条件を保留した評価では、量子自己注意のベースラインが0.6433±0.2728を得て、PKETの0.6191±0.3198より高い。PKETは、信号対雑音比20dBおよび10dBにおいても、ラベル付き学習群の割合10%から100%の範囲においても、最高のマクロF1を達成した。これらの結果は、PKSAMが回転機械の故障診断に対する新しい研究的かつ実用的なアプローチを提供することを示している。",
+    "nextReads": [
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      },
+      {
+        "label": "Quantum Self-Attention Neural Networks for Text Classification (2022)",
+        "id": null
+      },
+      {
+        "label": "Case Western Reserve University Bearing Data Center benchmark (2006)",
+        "id": null
+      }
+    ]
+  },
+  "2612.12686v1": {
+    "titleJa": "グラフニューラルネットワークのためのラプラシアンモーメント特徴量と通信不正検知への応用",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "Finite-power Laplacian moments",
+    "datasets": [],
+    "what": "標準的なメッセージパッシング型GNNが区別しにくい構造を捉えるため、ホッジラプラシアンから導く有限冪ラプラシアンモーメントを多尺度の高次構造特徴として用い、通信不正検知ベンチマークでGNNの性能を向上させたと報告する研究。",
+    "whatEn": "Introduces finite-power Laplacian moments, derived from the Hodge Laplacian, as multiscale higher-order structural features appended to GNN node features, and reports consistent improvements on a telecommunications fraud-detection benchmark.",
+    "novel": "著者らは、ベッチ数（大域的な位相）と異なり中間スケールの構造を捉えられる有限冪ラプラシアンモーメントを提案し、一次元のWeisfeiler-Leman検定で区別できないモチーフに対しても、標準的なメッセージパッシングでは捉えにくい構造情報を与える点を主張している。",
+    "novelEn": "The authors argue that finite-power Laplacian moments, unlike Betti numbers, retain intermediate-scale spectral information and supply structural information that standard message passing cannot readily capture, including motifs indistinguishable by the 1-WL test.",
+    "method": "ノード中心のエゴグラフ上で、ホッジラプラシアンの有限冪モーメントを計算し、従来のノード特徴と連結してGNNを学習させる。単体の次数が観測する構造の次元を決め、冪が観測スケールを制御するとしている。",
+    "methodEn": "Computes finite-power Laplacian moments on node-centred ego-graphs from the Hodge Laplacian, concatenates them with conventional node features, and trains GNNs; the simplicial order sets the structural dimension and the power sets the observation scale.",
+    "validation": "確率的ブロックモデルでは中規模のコミュニティ構造を捉えることが示され、一次元のWeisfeiler-Leman検定で区別できないモチーフを用いた合成実験では、標準的なメッセージパッシングが捉えにくい構造情報を提供することが示された。通信不正検知ベンチマークでは、複数の評価指標で一貫してGNNの性能が改善したと報告している。",
+    "validationEn": "Stochastic block model experiments show that the moments capture mesoscale community structure; synthetic motifs indistinguishable by 1-WL demonstrate extra structural information. On a telecommunications fraud-detection benchmark, adding the moments consistently improves GNN performance across multiple metrics.",
+    "discussion": "アブストラクトは、量子支援による特徴生成については将来の利用の方向性として述べるにとどまる。不正検知ベンチマークの名称、規模、改善幅の数値は記載されていない。",
+    "discussionEn": "The abstract mentions quantum-assisted feature generation only as a future direction. It does not name the fraud benchmark, give its size, or quantify the size of the improvement.",
+    "abstractJa": "グラフニューラルネットワーク（GNN）はグラフ構造データで強い性能を示してきたが、標準的なメッセージパッシング型のアーキテクチャは、局所的な近傍が似ている構造を区別するのに苦労しうる。本研究では、ホッジラプラシアンから導出される有限冪ラプラシアンモーメントを、GNN表現を拡張するための多尺度・高次の構造特徴として導入する。大域的な位相を記述するベッチ数と異なり、有限冪ラプラシアンモーメントは低固有値のスペクトル成分の情報を保持するため、中間スケールの構造的特徴を捉えられる。冪が増すと、正規化されたベッチ数に収束し、有限スケールのスペクトル情報と大域的な位相的不変量を結びつける。拡散的な観点から見ると、単体次数が観測される構造の次元を決め、冪が観測スケールを制御する。これらの特徴は、ノード中心のエゴグラフ上で計算され、GNN学習の前に従来のノード特徴と連結される。確率的ブロックモデルでの実験は、ラプラシアンモーメントが中規模のコミュニティ構造を捉えることを示す。一次元のWeisfeiler-Leman検定では区別できないモチーフを用いた合成実験は、提案特徴が標準的なメッセージパッシングでは容易に捉えられない構造情報を提供することを示す。通信の不正検知ベンチマークでは、ラプラシアンモーメントを加えることで、複数の評価指標にわたってGNNの性能が一貫して向上する。これらの結果は、有限冪ラプラシアンモーメントがグラフに基づく学習のための実用的なスペクトル・位相的特徴であり、高次で多項式的に増大するスケールの問題に対する量子支援の特徴生成へのその将来の利用を動機づけることを示している。",
+    "nextReads": [
+      {
+        "label": "How Powerful are Graph Neural Networks? (2018)",
+        "id": "1810.00826"
+      },
+      {
+        "label": "Simplicial Neural Networks (2020)",
+        "id": null
+      },
+      {
+        "label": "Hodge Laplacians on Graphs (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2612.12513v2": {
+    "titleJa": "捨てずに再利用する：ViTは実はゼロショット視覚異常検知器である",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "GLP-AD",
+    "datasets": [],
+    "what": "学習データを使わず、凍結した事前学習済み視覚エンコーダの内部特徴だけで正常と異常を判別するゼロショット異常検知（ZSAD）手法GLP-ADを提案し、産業用と医療用の計10のベンチマークで効率面の利点を主張している。",
+    "whatEn": "Proposes GLP-AD, a zero-shot anomaly detection framework that uses only a frozen pretrained visual encoder's patch and [CLS] tokens, without text encoders, and claims superior ZSAD performance with better efficiency across six industrial and four medical benchmarks.",
+    "novel": "著者らは、テキストによる事前知識や文章エンコーダに依存せず、視覚特徴空間の中だけで局所（パッチ）と大域（[CLS]）の証拠を統合する点を新規性として主張している。Glocal Refinerで局所・大域のプロトタイプを更新し、Global Voterで多層の[CLS]トークンを画像レベルの異常スコアの証拠として集約する。",
+    "novelEn": "The authors claim novelty in performing zero-shot anomaly discrimination purely in visual feature space, without text priors, using a Glocal Refiner that updates local and global prototypes and a Global Voter that aggregates multi-layer [CLS] tokens into an image-level score.",
+    "method": "凍結した事前学習済み視覚エンコーダの視覚ブロック内にあるパッチトークンと[CLS]トークンを用いる。Glocal Refinerは正常パターンの局所プロトタイプと大域プロトタイプを更新し、Global Voterはマルチレイヤの[CLS]トークンを集約して画像レベルの異常スコアを出す。",
+    "methodEn": "Uses native patch and [CLS] tokens from a frozen pretrained visual encoder. The Glocal Refiner updates local and global normal-pattern prototypes, and the Global Voter aggregates multi-layer [CLS] tokens into an image-level anomaly score.",
+    "validation": "産業用六種と医療用四種のベンチマークでの大規模な実験により、最先端手法に対して優れたZSAD性能と、大幅に優れた効率性を示したと報告している。",
+    "validationEn": "Extensive experiments across six industrial and four medical benchmarks reportedly show superior ZSAD performance against state-of-the-art methods along with considerably better efficiency.",
+    "discussion": "アブストラクトは、使用した事前学習エンコーダの種類、各ベンチマーク名と個々の指標の数値、比較対象の具体的な手法名を記載していない。効率性の改善幅も定量的には示されていない。",
+    "discussionEn": "The abstract does not name the pretrained encoder, the individual benchmarks or metrics, or the specific baseline methods, and does not quantify the efficiency gains.",
+    "abstractJa": "ゼロショット異常検知（ZSAD）は、対象領域の学習データを用いずに異常を検知する有望な道筋を提供する。既存の手法は、テキストと整合した豊富な事前知識を持つ事前学習済みの視覚言語モデルに強く依存し、正常と異常の意味レベルでの識別のためにテキストエンコーダを必要とするため、計算負荷が大きく、対象領域でのクロスモーダルな転移が脆い。本論文では、テキストの事前知識を用いずに、視覚特徴空間のみで動作し、効率的かつ頑健なゼロショット異常判別を実現する新しいフレームワークGLP-ADを提案する。凍結された事前学習済み視覚エンコーダのみに基づき、GLP-ADは視覚ブロック内のネイティブなパッチトークンと[CLS]トークンを十分に活用し、局所的および大域的な証拠を供給する。この目的のため、パッチの残差から局所プロトタイプを、大域的な文脈から大域プロトタイプを更新することを学習する、単純だが効果的なモジュールGlocal Refinerを提案し、局所と大域の両方の方法で正常パターンを包括的に捉える。さらに、画像レベルの異常スコアの証拠として多層の[CLS]トークンを効果的に集約するGlobal Voterを設計する。産業用の6つのベンチマークと医療用の4つのベンチマークにわたる大規模な実験は、GLP-ADが最先端手法に対して優れたZSAD性能を達成し、かつ大幅に優れた効率性を提供することを示す。コード: https://github.com/G0ngYi/GLP-AD",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (2020)",
+        "id": "2010.11929"
+      }
+    ]
+  }
+}

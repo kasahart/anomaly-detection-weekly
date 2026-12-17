@@ -1,0 +1,211 @@
+{
+  "2610.31538v1": {
+    "titleJa": "LACToS：スーパーピクセルの条件付き典型性による局所異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "局所異常検知",
+    "taskEn": "Local Anomaly Detection",
+    "proposedMethod": "LACToS",
+    "datasets": [],
+    "what": "正常画像の中に空間的に限られた異常・OOD領域を特定する局所異常検知について、産業欠陥検出向けに設計された既存手法が、正常分布が多峰性の場合など他の文脈では性能を大きく落としうるという問題意識から、統計的典型性に基づく局所OOD検知手法LACToSを提案している。",
+    "whatEn": "Proposes LACToS, a local OOD detection method based on statistical typicality, motivated by the observation that existing local anomaly detectors designed mainly for industrial defect detection can degrade in other contexts, especially when the inlier distribution is multimodal.",
+    "novel": "著者らは、画素をスーパーピクセルにまとめることと、典型性の推定に計算効率の高い代理指標を用いることという2つの工夫により、統計的に原理的な局所OOD検知を実用的に扱えるようにした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in making statistically principled local OOD detection tractable through two innovations: grouping pixels into superpixels and using a computationally efficient proxy to estimate typicality.",
+    "method": "画素をスーパーピクセルに集約し、計算効率の高い代理量を用いて典型性を推定することで、画像内の局所的な異常・OOD領域を特定する。",
+    "methodEn": "Groups pixels into superpixels and uses an efficient proxy to estimate typicality, enabling localization of anomalous or OOD regions within an in-distribution image.",
+    "validation": "医療画像、人の顔、X線セキュリティ検査という3つの多様な応用分野で評価し、これらのベンチマーク全体で従来手法より頑健に動作したと報告している。",
+    "validationEn": "Evaluated across three diverse applications (medical imaging, human faces, and X-ray security screening), where it reportedly performs more robustly than prior methods.",
+    "discussion": "アブストラクトには具体的な性能数値、比較した既存手法の名称、使用したデータセットの名称、計算コストの定量的な評価は記載されていない。",
+    "discussionEn": "The abstract gives no numerical results, does not name the compared baselines or datasets, and does not quantify computational cost.",
+    "abstractJa": "局所異常検知とは、そうでなければ正常（ID）な画像の中で、空間的に限定された異常またはOOD（分布外）領域を特定するタスクである。既存手法の多くは特定の文脈向けに設計されており、産業欠陥検出に重点が置かれ、確立されたベンチマークでは優れた性能を示す。しかし、特に正常分布（インライア分布）が多峰性である場合には、他の文脈で性能が大きく低下しうることが観察される。このインライアの複雑さを考慮するため、我々は統計的典型性に基づく原理的な局所OOD検知手法LACToSを提案する。これは2つの工夫によって実用的に扱えるようになっている：(i) 画素をスーパーピクセルにまとめること、(ii) 典型性を推定するために計算効率の高い代理指標を用いること。我々は医療画像、人の顔、X線セキュリティ検査にまたがる3つの多様な応用でLACToSを評価する。LACToSはこれらのベンチマーク全体で従来手法よりも頑健に動作する。コードは https://github.com/voilalab/LACToS で公開されている。",
+    "nextReads": [
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null},
+      {"label": "Deep One-Class Classification (2018)", "id": null}
+    ]
+  },
+  "2610.31478v1": {
+    "titleJa": "MoG-VLM：動きに導かれた視覚言語モデルによる効率的な動画異常検知",
+    "domain": "video",
+    "setting": "zero_shot",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "MoG-VLM",
+    "datasets": [
+      "XD-Violence",
+      "UCF-Crime",
+      "MSAD",
+      "ShanghaiTech"
+    ],
+    "what": "視覚言語モデル（VLM）は動画異常検知で高い可能性を示す一方、フレーム単位の密な推論は実時間運用に向かないという課題に対し、動きを軽量な制御信号として用い、VLM推論が必要な時だけ実行する動き適応型フレームワークMoG-VLMを提案している。",
+    "whatEn": "Proposes MoG-VLM, a motion-adaptive video anomaly detection framework that uses motion as a lightweight control signal to decide when expensive VLM inference is needed, addressing the cost of dense frame-level VLM inference.",
+    "novel": "著者らは、一様サンプリングに代えて、時間的勾配の大きさ（TGM）に基づく内容適応型サンプリングを導入した点と、異常の疑いが高いフレームの周辺でのみ多フレームVLM推論を起動する階層的な二系統設計を新規性として主張している。",
+    "novelEn": "The authors claim novelty in Temporal Gradient Magnitude (TGM) for content-aware sampling and a hierarchical dual-stream design that activates multi-frame VLM reasoning only around frames with elevated anomaly likelihood, instead of uniformly densifying frames.",
+    "method": "時間的勾配の大きさ（TGM）によって内容を考慮したサンプリングを行い、異常の疑いが高いアンカーフレームの周辺でのみ文脈窓を拡張して早期終了を伴う多フレームVLM推論を行う。その意味的な手がかりと時間的な動作の動的特性を融合モジュールで統合する。",
+    "methodEn": "Uses Temporal Gradient Magnitude (TGM) for content-aware sampling, expands the VLM context window around anchor frames with elevated anomaly likelihood with early termination, and fuses semantic cues with temporal action dynamics in a fusion module.",
+    "validation": "XD-Violence、UCF-Crime、MSAD、ShanghaiTechでフレームレベルのAUC-ROCを報告し、ゼロショット・学習不要の設定で3つのベンチマークにおいて新たな最高水準を達成したと主張している。AUC-ROCはそれぞれ91.91%、84.30%、87.88%、78.96%で、XD-Violenceでは従来の最良結果より+0.57%、推論が1.31倍高速とされる。",
+    "validationEn": "Reports frame-level AUC-ROC on XD-Violence, UCF-Crime, MSAD and ShanghaiTech (91.91%, 84.30%, 87.88%, 78.96%), claiming new state of the art on three benchmarks under the zero-shot, training-free setting, and on XD-Violence a +0.57% gain over the previous best with a 1.31x inference speedup.",
+    "discussion": "アブストラクトには、推論時間の絶対値、使用したVLMの具体名、時間的な動作特徴の抽出方法の詳細は記載されていない。また、最高水準の主張は4つのベンチマークのうち3つに限られている。",
+    "discussionEn": "The abstract does not report absolute inference times, name the VLM backbone, or detail how temporal action dynamics are extracted. The state-of-the-art claim is limited to three of the four benchmarks.",
+    "abstractJa": "視覚言語モデル（VLM）は動画異常検知において強い可能性を示しているが、フレーム単位の密な推論が実時間運用を非現実的にしている。既存の高速化手法は一般に一様サンプリングに依存しており、これは内容の動的変化を無視するため、静的な区間で計算を浪費するか、局所的な異常を取り逃がすかのいずれかとなる。我々はMoG-VLMを提案する。これは動きを軽量な制御信号としてのみ用い、VLM推論が必要かどうかを判断する動き適応型の異常検知フレームワークである。この目的のため、情報量の多い領域に計算を集中させ冗長な処理を避ける内容適応型サンプリングを行う時間的勾配の大きさ（TGM）を導入する。さらに、異常尤度が高まったフレームの周辺でのみ密な多フレームVLM推論を起動する階層的な二系統設計を導入し、アンカーによって起動される文脈窓の拡張と早期終了を行う。融合モジュールは、これらの瞬時の意味的手がかりと時間的な動作の動的特性を調停する。4つのベンチマークにおいて、本手法はXD-Violence、UCF-Crime、MSAD、ShanghaiTechでそれぞれ91.91%、84.30%、87.88%、78.96%のAUC-ROCを達成し、ゼロショット・学習不要の設定の下で3つのベンチマークにおいて新たな最高水準を確立する。XD-Violenceでは従来の最良結果を+0.57%上回り、同時に1.31倍の推論高速化を実現する。これらの結果は、すべてのフレームを一様に処理するよりも、より少ないフレームをより賢く処理するという、VLMの容量の内容適応的な配分が、フレーム全体でVLM推論を一様に密にするよりも有効な進歩の軸であることを示している。コードは https://github.com/kdawoud91/MoG-VLM で公開されている。",
+    "nextReads": [
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": null},
+      {"label": "Learning Temporal Regularity in Video Sequences (2016)", "id": null},
+      {"label": "Anomaly Detection in Video via Self-Supervised and Multi-Task Learning (2021)", "id": null}
+    ]
+  },
+  "2610.31434v1": {
+    "titleJa": "PerMix：混合サンプルの摂動比率予測による異音検知",
+    "domain": "acoustic",
+    "setting": "self_supervised",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": "PerMix",
+    "datasets": [
+      "DCASE 2020 Task 2"
+    ],
+    "what": "自己教師あり学習に基づく異音検知では、異なるクラスの音を混合し角度マージン損失で目標クラスに分類する一般的な前提課題が、目標音が混合の少数派成分である場合やマージンが混合比率に依存しない場合にずれを生じるという問題に対し、混合サンプルの摂動比率を直接予測する前提課題PerMixを提案している。",
+    "whatEn": "Proposes PerMix, an anomalous sound detection method whose self-supervised pretext task directly predicts the perturbation ratio of mixed samples, addressing the mismatch of the common class-mixing and fixed-angular-margin formulation when the target is the minority component.",
+    "novel": "著者らは、角度マージンを摂動比率によってスケールするようにロジットを再定式化した点と、混合サンプル向けに改良した教師付き対照損失（支配的なクラスに従って正例ペアを構成する）を新規性として主張している。",
+    "novelEn": "The authors claim novelty in reformulating the logit so that the angular margin is scaled by the perturbation ratio, and in a supervised contrastive loss adapted to mixed samples whose positive pairs follow the dominant class.",
+    "method": "混合サンプルの摂動比率を予測する前提課題を構成し、ロジットを再定式化して角度マージンを摂動比率でスケールする。これに、支配的なクラスに基づいて正例ペアを形成する教師付き対照損失を併用する。",
+    "methodEn": "Formulates a pretext task that predicts the perturbation ratio of mixed samples, reformulates the logit so the angular margin is scaled by this ratio, and combines it with a supervised contrastive loss whose positive pairs follow the dominant class.",
+    "validation": "DCASE 2020 Task 2 ベンチマークにおいて最先端の結果を得たと報告している。",
+    "validationEn": "Reports state-of-the-art results on the DCASE 2020 Task 2 benchmark.",
+    "discussion": "アブストラクトには具体的な数値（AUC等）、比較対象の手法名、他のデータセットでの評価、計算コストの記載はない。",
+    "discussionEn": "The abstract gives no numerical scores, names no compared methods, reports no evaluation on other datasets, and does not discuss computational cost.",
+    "abstractJa": "自己教師あり学習に基づく異音検知において、検知モデルの性能は正常データの特徴を学習する前提課題の選択に大きく依存する。一般的な前提課題は、異なるクラスのサンプルを混合し、角度マージン損失を用いて混合サンプルを目標クラスとして分類するというものである。しかし、目標サンプルが混合の少数派成分である場合や、マージンが混合比率にかかわらず固定されている場合には、この教師信号はずれてしまう。これらの問題に対処するため、我々は混合サンプルの摂動比率を直接予測する前提課題を提案する。これは、角度マージンを摂動比率でスケールするようにロジットを再定式化することによって行う。さらに、混合サンプル向けに改変した教師付き対照損失を採用し、その正例ペアは支配的なクラスに従って形成される。実験により、我々の手法がDCASE 2020 Task 2ベンチマークにおいて最先端の結果を達成することが示される。コードは https://github.com/kaistss/PerMix で公開されている。",
+    "nextReads": [
+      {"label": "ToyADMOS: A Dataset of Miniature-Machine Operating Sounds for Anomalous Sound Detection (2019)", "id": null},
+      {"label": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection (2019)", "id": null},
+      {"label": "mixup: Beyond Empirical Risk Minimization (2018)", "id": null}
+    ]
+  },
+  "2610.31093v1": {
+    "titleJa": "HARMONY：多様な音源に対応する機械音異常検知のための多様体上の階層的アンカー検索",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": "HARMONY",
+    "datasets": [
+      "DCASE 2020"
+    ],
+    "what": "機械IDなどのメタデータが不完全または利用できない実環境において、混在する機械の集団を単一モデルで監視するメタデータフリーの異音検知の問題に取り組む。著者らは、主な失敗要因は弱い検出器ではなく表現の絡み合いであると論じ、混在音源の特徴をコンパクトなボロノイ領域に再編成する幾何学的再分割の枠組みHARMONYを提案している。",
+    "whatEn": "Addresses metadata-free machinery anomalous sound detection, where a single model must monitor mixed machine populations without machine IDs, and proposes HARMONY, an anchor-guided geometric repartitioning framework that reorganizes mixed-source features into compact Voronoi regions for hierarchical retrieval.",
+    "novel": "著者らは、主な失敗要因を、凍結された事前学習特徴空間において異なる正常モードが重なることによる表現の絡み合いとして位置づけ、アンカー誘導の幾何学的再分割を階層的検索に再利用する点を新規性として主張している。",
+    "novelEn": "The authors argue that the main failure mode is representation entanglement, where heterogeneous normal modes overlap in frozen feature spaces, and claim novelty in an anchor-guided geometric repartitioning into Voronoi regions that is reused for hierarchical retrieval.",
+    "method": "混在音源の特徴をアンカーに基づいてコンパクトなボロノイ領域に再編成し、その構造を階層的な近似検索に再利用することで、異常スコアリングと検索の信頼性を高める。",
+    "methodEn": "Reorganizes mixed-source features into compact Voronoi regions using anchor-guided geometric partitioning and reuses this structure for hierarchical approximate retrieval to support anomaly scoring and search.",
+    "validation": "DCASE 2020において、最も強い統合ベースラインに対して平均AUCを75.40%から90.00%へ（14.60ポイント）、強力な基盤特徴ベースラインに対して83.90%から90.00%へ改善したと報告している。単一CPUでの階層的検索は全探索に比べ7.8倍の高速化を達成し、AUCの低下は0.20ポイントにとどまったとされる。",
+    "validationEn": "On DCASE 2020, reportedly raises mean AUC from 75.40% to 90.00% over the strongest unified baseline and from 83.90% to 90.00% over a strong foundation-feature baseline; hierarchical retrieval on a single CPU is 7.8x faster than exhaustive search with a 0.20-point AUC drop.",
+    "discussion": "アブストラクトは、DCASE 2020以外のデータセットでの評価、統合ベースラインおよび基盤特徴ベースラインの名称、アンカーの選択方法や再分割のパラメータの詳細には触れていない。",
+    "discussionEn": "The abstract reports results only on DCASE 2020, does not name the unified or foundation-feature baselines, and gives no detail on anchor selection or partitioning parameters.",
+    "abstractJa": "標準的な音響異常検知（ASD）では、通常、明示的なメタデータを用いて機械やドメインごとにモデルを個別に学習する。しかし、現実の運用では機械IDが不完全、信頼できない、あるいは単に利用できないことが多い。そのため、メタデータフリーの機械ASDは、機械IDなしで混在する機械の集団を単一のモデルで監視することを求める。本論文では、主な失敗要因は弱い検出器の系統ではなく、表現の絡み合いであると論じる。異なる正常モードが凍結された事前学習特徴空間で重なり合うため、異常スコアリングと近似検索が信頼できなくなる。我々はこの問題を直接検討し、HARMONY（Hierarchical Anchor Retrieval on Manifold for Oblivious-source acoustic aNomalY detection）を提案する。これは、混在音源の特徴をコンパクトなボロノイ領域に再編成し、その構造を階層的検索に再利用する、アンカー誘導型の幾何学的再分割の枠組みである。DCASE 2020において、HARMONYは最も強い統合ベースラインに対して平均AUCを75.40%から90.00%（14.60ポイント）へ改善し、強力な基盤特徴ベースラインに対しては83.90%から90.00%へ改善する。単一CPU上では、その階層的検索は全探索に比べ7.8倍の高速化を達成し、AUCの低下はわずか0.20ポイントである。これらの結果は、明示的な幾何学的分割を取り入れることが、ASDにおける検出精度と検索効率の双方を改善しうることを示唆している。コードは https://github.com/Zzyh0208/HARMONY で公開されている。",
+    "nextReads": [
+      {"label": "ToyADMOS: A Dataset of Miniature-Machine Operating Sounds for Anomalous Sound Detection (2019)", "id": null},
+      {"label": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection (2019)", "id": null},
+      {"label": "Deep One-Class Classification (2018)", "id": null}
+    ]
+  },
+  "2610.31722v1": {
+    "titleJa": "マイクロサービスシステムのための大規模言語モデルによる自己回帰型マルチモーダル異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "LLMMAD",
+    "datasets": [],
+    "what": "マイクロサービスシステムにおける障害や性能異常を検知するため、大規模言語モデル（LLM）を基盤とし、マルチモーダルデータを統一系列に組み込んで未来状態を予測する自己回帰型フレームワークLLMMADを提案している。",
+    "whatEn": "Proposes LLMMAD, an autoregressive multimodal anomaly detection framework for microservice systems built on large language models, which embeds multimodal data into a unified sequence to detect failures and performance anomalies.",
+    "novel": "著者らは、クロスモダリティ融合とモダリティ固有情報の保持を両立させるため、モダリティごとの再構成ヘッドを用いる点と、現在の入力を複写する「アイデンティティ・ショートカット」の問題を、未来状態を予測する自己回帰目的関数で解消する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in reconciling cross-modality fusion with modality-specific preservation via modality-wise reconstruction heads, and in eliminating the identity-shortcut problem through a prediction-driven autoregressive objective that predicts future states.",
+    "method": "マルチモーダルデータを統一系列に埋め込み直してLLMで処理し、モダリティごとの再構成ヘッドでモダリティ固有の情報を保持する。さらに未来状態を予測する自己回帰目的関数を用い、現在の入力を単に複写することを防ぐ。",
+    "methodEn": "Embeds and recombines multimodal data into a unified sequence processed by an LLM, uses modality-wise reconstruction heads to keep modality-specific information, and applies a prediction-driven autoregressive objective to avoid copying current inputs.",
+    "validation": "3つの実世界データセットで実験を行い、LLMMADが最先端手法を一貫して上回り、F1スコアがそれぞれ3.1%、1.4%、0.9%向上したと報告している。",
+    "validationEn": "Experiments on three real-world datasets reportedly show consistent outperformance over state-of-the-art methods, with F1-score improvements of 3.1%, 1.4%, and 0.9%.",
+    "discussion": "アブストラクトは、使用したマルチモーダルデータの種類（指標・ログ・トレース等）、データセットの名称、比較対象の手法名、LLMの規模と推論コスト、アイデンティティ・ショートカットの定量的評価については記載していない。",
+    "discussionEn": "The abstract does not specify the modalities used, name the datasets or baselines, describe the LLM size or inference cost, or quantify the identity-shortcut effect.",
+    "abstractJa": "マイクロサービスシステムは、迅速なデプロイと弾力的なスケーリングを可能にし、大規模クラウドアプリケーションの主流のアーキテクチャとなっている。しかし、その信頼性と可用性を確保するには効果的な異常検知が不可欠であり、障害や性能異常は急速にサービス間へ伝播してエンドツーエンドのシステム挙動に深刻な影響を与えうる。既存のマイクロサービス向けマルチモーダル異常検知手法は、(i) モダリティ固有の特徴を軽視してクロスモダリティ融合を優先すること、(ii) 特徴の再構成過程に影響する「アイデンティティ・ショートカット」問題、という2つの基本的な限界にしばしば直面する。これらに対処するため、我々は大規模言語モデル（LLM）に基づくマイクロサービスシステムのための自己回帰型マルチモーダル異常検知フレームワークLLMMADを提案する。まず、クロスモダリティ融合とモダリティ固有情報の保持を両立させるため、LLMMADはマルチモーダルデータを統一系列に埋め込み直して組み合わせ、LLMで処理してモダリティ間の関係をモデル化すると同時に、モダリティごとの再構成ヘッドを用いてモダリティ固有の情報を保持する。次に、アイデンティティ・ショートカットを除去するため、未来状態を予測する予測駆動型の自己回帰目的関数を実装し、現在の入力を複写するのではなく未来を予測させる。最後に、3つの実世界データセットで広範な実験を行う。結果は、LLMMADが最先端手法を一貫して上回り、それぞれ3.1%、1.4%、0.9%のF1スコア向上を達成することを示しており、マイクロサービス監視のより信頼できる解決策を提供する。",
+    "nextReads": [
+      {"label": "TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data (2022)", "id": null},
+      {"label": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models (2024)", "id": null},
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null}
+    ]
+  },
+  "2610.30782v1": {
+    "titleJa": "異常スコアを保存するデータポイズニング攻撃：データ駆動型制御器設計への適用",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "データポイズニング攻撃",
+    "taskEn": "Data Poisoning Attack",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "データ駆動型制御器合成に対するステルス性のあるデータポイズニング攻撃を調べ、防御側がマハラノビス距離に基づく残差型の異常スコアで状態計測の操作を検知する状況を想定して攻撃生成法を開発している。異常スコアを保存する時変アフィン変換のクラスを特徴づけ、閉ループ性能を劣化させつつステルス性を保つ攻撃を設計する。",
+    "whatEn": "Investigates stealthy data poisoning attacks on data-driven controller synthesis, where a defender detects manipulated state measurements with a Mahalanobis-distance residual anomaly score, and develops an attack generation method that preserves this score while degrading closed-loop performance.",
+    "novel": "著者らは、異常スコアを保存する時変アフィン変換のクラスを特徴づけ、それを直交群でパラメータ化したうえで、ステルス条件下の攻撃設計を直交群上の最適化問題として定式化しリーマン勾配法で解く枠組みを新規性として主張している。",
+    "novelEn": "The authors claim novelty in characterizing the class of time-varying affine transformations that preserve the anomaly score, parameterizing it by the orthogonal group, and formulating stealthy attack design as an optimization problem over that group solved by a Riemannian gradient method.",
+    "method": "異常スコアを保存する時変アフィン変換のクラスを導出し、それを直交群で表す。ステルス条件を満たす攻撃設計を直交群上の最適化問題として定式化し、リーマン勾配法で解く。",
+    "methodEn": "Derives the class of time-varying affine transformations that preserve the anomaly score, parameterizes it by the orthogonal group, and formulates attack design under a stealthiness condition as an optimization problem solved with a Riemannian gradient method.",
+    "validation": "数値実験により、提案した攻撃が検知を回避しつつ閉ループ制御性能を劣化させうることを示したと報告している。",
+    "validationEn": "Numerical experiments reportedly demonstrate that the proposed attack can degrade closed-loop performance while remaining stealthy.",
+    "discussion": "アブストラクトは、防御側の事前知識に関する仮定の具体的内容、数値実験に用いたシステムや設定、検知率や性能劣化の定量的な値については記載していない。",
+    "discussionEn": "The abstract does not detail the assumptions on the defender's prior knowledge, the systems or settings used in the numerical experiments, or quantitative detection and degradation figures.",
+    "abstractJa": "本論文は、データ駆動型の制御器合成に対するステルス性のあるデータポイズニング攻撃を調査し、その攻撃生成法を開発する。データ収集の間、攻撃者は状態計測を逐次的に操作できる一方、防御側はマハラノビス距離に基づく残差型の異常スコアを用いてそのような操作を検知しようとする。防御側の事前知識に関する妥当な仮定のもとで、任意のデータに対して異常スコアを保存する時変アフィン変換のクラスを特徴づけ、そのクラスを直交群でパラメータ化する。この特徴づけに基づき、ステルス条件の下での攻撃設計を直交群上の最適化問題として定式化し、リーマン勾配法を提案する。数値実験により、提案した攻撃がステルス性を保ちながら閉ループ性能を劣化させうることが示される。",
+    "nextReads": [
+      {"label": "Data Poisoning Attacks Against Autoregressive Models (2016)", "id": null},
+      {"label": "A note on persistency of excitation (2005)", "id": null},
+      {"label": "Optimization Algorithms on Matrix Manifolds (2008)", "id": null}
+    ]
+  },
+  "2610.30777v1": {
+    "titleJa": "学習不要の汎用グラフ異常検知には1つの事前学習済み判断モデルで十分である",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "Jev-GAD",
+    "datasets": [],
+    "what": "学習を伴わずに多様なグラフに汎化する汎用グラフ異常検知を目指し、1つの凍結された事前学習言語モデルを用いて異種の異常証拠を意味的に評価するJev-GADを提案している。事前定義の数値スコアリング規則に依存せず、構造・属性・近傍の証拠を組み合わせる。",
+    "whatEn": "Proposes Jev-GAD, a training-free generalist graph anomaly detection framework that uses a single frozen pretrained language model to make evidence-conditioned anomaly assessments from heterogeneous structural, attribute, and neighborhood evidence, rather than relying on predefined numerical scoring rules.",
+    "novel": "著者らは、事前定義の数値スコアリング規則の代わりに凍結された事前学習モデルの判断を用いる点と、数値的な証拠と事前学習モデルの間の意味的な隔たりを埋めるGraph-to-State（G2S）変換を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using a frozen pretrained model's decisions instead of predefined numerical scoring rules, and in a semantic Graph-to-State (G2S) transformation that bridges numerical evidence and the pretrained model.",
+    "method": "構造・属性・近傍の証拠を作成し、グラフ内の相対的な異常パーセンタイルに変換する。G2S変換によって決定状態を構成し、凍結モデルからオプションのロジットを非生成的に読み出して判定スコアを得る。これを4つの統計的スコアと等重みのランクベース融合で統合する。",
+    "methodEn": "Constructs structural, attribute, and neighborhood evidence converted into graph-relative anomaly percentiles; a G2S transformation builds decision states from which option logits of the frozen model are read out non-generatively; results are fused with four statistical scores by equal-weight rank-based fusion.",
+    "validation": "引用、ソーシャル、共同レビューのネットワークにまたがる7つのグラフ異常検知ベンチマークで評価し、平均AUROCが89.18%、平均AUPRCが52.40%であったと報告している。事前学習済み決定読み出しと意味的な証拠の接地の寄与を検証する分析も示している。",
+    "validationEn": "Evaluated on seven graph anomaly detection benchmarks spanning citation, social, and co-review networks, reporting average AUROC of 89.18% and AUPRC of 52.40%, with further analyses of the pretrained decision readout and semantic evidence grounding.",
+    "discussion": "アブストラクトは、7つのベンチマークの具体名、比較対象のベースライン、言語モデルの種類と規模、推論コスト、各証拠の寄与の詳細を記載していない。また、報告された数値からの推測として、AUPRC（52.40%）はAUROC（89.18%）よりかなり低い値である。",
+    "discussionEn": "The abstract does not name the seven benchmarks or the baselines, specify the language model or its inference cost, or detail the contribution of each evidence type. As an inference from the reported numbers, AUPRC (52.40%) is considerably lower than AUROC (89.18%).",
+    "abstractJa": "グラフ異常検知（GAD）は、グラフ構造化データの中の不規則なエンティティを特定することを目的とするが、異種の異常パターンやグラフ間の分布の違いが汎化可能な検知を困難にしている。既存の学習不要アプローチはタスク固有の最適化を避けるが、主に事前定義の数値スコアリング規則に依存しており、異種の異常証拠の意味的な解釈はほとんど検討されていない。本論文では、異種の数値的証拠と事前学習済みの判断機構を橋渡しする学習不要の汎用グラフ異常検知フレームワークJev-GADを提案する。異種の異常パターンに対処するため、構造・属性・近傍の相補的な証拠を構成し、異種の統計量をグラフ相対的な異常パーセンタイルに変換する。事前定義の数値スコアリング規則を超えるため、証拠を条件とした異常評価に単一の凍結された事前学習言語モデルを利用する。数値的証拠と事前学習モデルの間の意味的隔たりを埋めるため、グラフの文脈と意味的にラベル付けされた節点の証拠を、非生成的なオプションロジットの読み出しのための構造化された決定状態へ整理する意味的Graph-to-State（G2S）変換を設計する。得られた決定スコアは、4つの相補的な統計的スコアと等重みのランクベース融合によって統合され、GAD特有の勾配ベース最適化は用いない。引用、ソーシャル、共同レビューのネットワークにまたがる7つのグラフ異常検知ベンチマークでの広範な実験により、Jev-GADの有効性が示される。平均AUROCは89.18%、平均AUPRCは52.40%を達成する。さらなる分析により、事前学習済み決定読み出しと意味的な証拠の接地の寄与が検証される。",
+    "nextReads": [
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Deep Anomaly Detection on Attributed Networks (2019)", "id": null},
+      {"label": "Deep Isolation Forest for Anomaly Detection (2023)", "id": null}
+    ]
+  },
+  "2610.30628v1": {
+    "titleJa": "時系列異常検知の将来：歴史的レビューから統一的展望へ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "拡散モデル、状態空間モデル、大規模言語モデル（LLM）など新しい設計を含む時系列異常検知を対象としたサーベイである。異常の精緻な分類と検知パラダイムの体系的な分類法を示し、評価手法の分析と評価指標の忠実性の実験、オープンソースのベンチマークリポジトリ、今後の課題を提示している。",
+    "whatEn": "A survey of time series anomaly detection covering emerging designs such as diffusion models, state space models, and LLMs, providing a refined anomaly categorization, a paradigm taxonomy, an analysis of evaluation methodologies with metric-fidelity experiments, an open-source benchmark repository, and open challenges.",
+    "novel": "著者らは、現代の進展を反映した精緻な異常分類と分類法、評価指標の信頼性を検証する実験、多変量異常・クロスドメインの統合モデリング・評価上の課題を統一的に扱う点を、既存のサーベイに欠けていたものとして新規性を主張している。",
+    "novelEn": "The authors claim novelty in a refined anomaly categorization and taxonomy reflecting modern advances, experiments assessing metric fidelity, and a unified treatment of multivariate anomalies, cross-domain modeling, and metric reliability that they say existing surveys lack.",
+    "method": "サーベイとして、異常の分類と検知パラダイムの分類法を提示し、検知機構と発展の流れを比較する。評価手法を分析し、評価指標の忠実性を検証する実験を行う。さらに、アルゴリズム、データセット、評価ツールを含むオープンソースのベンチマークリポジトリを提供する。",
+    "methodEn": "As a survey, presents an anomaly categorization and a paradigm taxonomy comparing detection mechanisms and developmental trajectories, analyzes evaluation methodologies with metric-fidelity experiments, and provides an open-source benchmark repository of algorithms, datasets, and evaluation tools.",
+    "validation": "評価指標の忠実性を評価するための包括的な実験を行い、オープンソースのベンチマークリポジトリを提供したと述べている。ただし、アブストラクトには実験の具体的な結果は記載されていない。",
+    "validationEn": "Reports comprehensive experiments assessing metric fidelity and provides an open-source benchmark repository; the abstract does not state specific experimental results.",
+    "discussion": "アブストラクトは、比較された手法やデータセットの具体名、評価指標に関する具体的な知見、サーベイの対象外となる領域を明示していない。動的閾値設定、解釈性、ゼロショット転移、マルチモーダル整合、時系列の基盤モデルといった今後の課題は挙げられているが、その解決方法は記載されていない。",
+    "discussionEn": "The abstract does not name the compared methods or datasets, state concrete metric findings, or specify the coverage limits of the survey. It lists open challenges (dynamic thresholding, interpretability, zero-shot transfer, multi-modal alignment, time-series foundation models) without describing solutions.",
+    "abstractJa": "時系列異常検知（TSAD）は、データマイニングにおける基礎的な問題であり、正常な時間的パターンから有意に外れる観測値を特定することを目的とする。データ量と応用の複雑さの増大に伴い、拡散モデル、状態空間モデル、大規模言語モデル（LLM）を含む多様なアーキテクチャが近年の研究で生まれている。しかし、既存のサーベイはこうした新しい設計の扱いが限定的であり、多変量異常、クロスドメインの統合モデリング、評価指標の信頼性、現代の評価上の課題について統一的な扱いを欠いている。これらのギャップを埋めるため、本サーベイは3つの主要な貢献を行う。(1) 現代の進展を反映した精緻な異常分類と、パラダイムの構造化された分類法を確立し、検知機構を比較して各パラダイムの発展の軌跡を示す。(2) 評価手法の広範な分析を行い、評価指標の忠実性を検証する包括的な実験を実施する。また、アルゴリズム、データセット、評価ツールを含むオープンソースのベンチマークリポジトリを提供する。(3) 動的閾値設定、モデルの解釈性、ゼロショット転移、マルチモーダル整合、時系列の基盤モデルに関する将来への展望を含め、主要な未解決の課題を示す。既存の理論的・経験的な限界に取り組むことによって、本サーベイは今後のTSAD研究と実務上の展開を導く一貫した枠組みを確立する。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null},
+      {"label": "TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data (2022)", "id": null},
+      {"label": "Deep Learning for Time Series Anomaly Detection: A Survey (2024)", "id": null}
+    ]
+  }
+}

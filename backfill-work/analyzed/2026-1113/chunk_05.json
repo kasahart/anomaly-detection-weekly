@@ -1,0 +1,281 @@
+{
+  "2611.12955v1": {
+    "titleJa": "予測的驚きを自己根拠付けするコンセプトボトルネックによる解釈可能な時系列分類",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "時系列分類",
+    "taskEn": "Time Series Classification",
+    "proposedMethod": "ConceptTime",
+    "datasets": [
+      "Epilepsy"
+    ],
+    "what": "リスクに敏感な領域で用いる時系列分類器に求められる高精度・解釈可能性・判断保留能力を同時に満たすことが難しいという課題に対し、凍結した確率的予測器の予測と実観測とのずれ（予測的驚き）でセグメント境界を定め、その振る舞いで各セグメントを特徴づけて動的レジームの語彙（コンセプト）にまとめるConceptTimeを提案している。",
+    "whatEn": "Proposes ConceptTime to address the difficulty of jointly achieving accuracy, interpretability, and abstention in time-series classifiers for risk-sensitive settings, using the mismatch between a frozen probabilistic forecaster's predictions and observed signals (predictive surprise) to locate segment boundaries and summarize segments into a vocabulary of dynamical-regime concepts.",
+    "novel": "著者らは、セグメント境界の設定と意味のあるパターンの特定という循環的な依存を、固定窓や専門家が注釈した語彙を用いずに単一の自己教師信号で解消できる点を主張している。また、最も近いコンセプトまでの距離によって設計上の信頼度が得られるとしている。",
+    "novelEn": "The authors claim that a single self-supervised signal (predictive surprise) breaks the circular dependency between segment boundaries and meaningful patterns without fixed windows or expert-annotated vocabularies, and that distance to the nearest concept yields reliability by design.",
+    "method": "凍結された確率的予測器が系列の各時刻で次の観測値の分布を予測し、その予測と実観測とのずれを用いてセグメント境界を検出するとともに、予測器を通じて各セグメントを要約する。得られた要約をクラスタリングして動的レジームのコンセプト語彙を構成し、軽量なヘッドがコンセプト系列から分類を行う。",
+    "methodEn": "A frozen probabilistic forecaster predicts the next-observation distribution at each timestep; the mismatch with the realized signal (predictive surprise) locates segment boundaries and characterizes each segment, and the resulting summaries are clustered into a concept vocabulary. A lightweight head classifies from the concept sequence.",
+    "validation": "17の公開ベンチマークで評価し、最先端の黒箱型手法の精度に匹敵し、解釈可能なベースラインはすべて上回ったと報告している。Epilepsyではラベル1%で約98%の精度を維持したとしている。OOD検知と削除忠実性（deletion faithfulness）でも、Softmax、プロトタイプ距離、SHAP/TimeX/TimeX++と競合する水準だと述べている。",
+    "validationEn": "Across 17 public benchmarks, the authors report accuracy competitive with state-of-the-art black-box methods and outperformance of every interpretable baseline, retaining near-98% accuracy on Epilepsy with 1% of labels, and competitiveness with softmax, prototype-distance, and SHAP/TimeX/TimeX++ on OOD detection and deletion faithfulness.",
+    "discussion": "アブストラクトには17ベンチマークの個別名や個別の数値、予測器の構成、コンセプト数の設定は記載されていない。「ラベル1%」の具体的な学習条件や、解釈性の評価方法の詳細もアブストラクトからは判断できない。",
+    "discussionEn": "The abstract does not list the 17 benchmarks individually or report per-dataset numbers, and it does not specify the forecaster architecture or the number of concepts. The 1%-label training protocol and the interpretability evaluation details are not given in the abstract.",
+    "abstractJa": "リスクに敏感な領域で展開される時系列分類器は、(1) 高精度であり、(2) 解釈可能であり、(3) 根拠が弱い場合には判断を保留できる必要がある。既存手法はこれら3つを同時に満たせておらず、その障害は運用上の問題ではなく構造的なものである。意味のある時間的パターンは、セグメント境界が分からなければ定義できない一方、意味のある境界は、どのパターンが現れると想定されるかが分からなければ定めることができない。既存手法は固定窓または専門家が注釈した語彙を用いてこの循環を断ち切るが、その結果、3つの性質のうち少なくとも1つを犠牲にしている。本研究では、単一の自己教師信号によってこの循環を閉じるConceptTimeを提案する。凍結された確率的予測器が、系列の各時刻について次の観測値の分布を予測する。その予測と実際に観測された信号とのずれを、我々は予測的驚き（predictive surprise）と呼ぶ。この信号はセグメント境界を特定するとともに、予測器を通じて各セグメントを特徴づける。したがって、セグメントはその見た目ではなく、期待との関係でどのように振る舞ったかによって根拠づけられる。これらの要約は、コンセプトと呼ぶ動的レジームの語彙へとクラスタリングされる。軽量なヘッドがコンセプト系列から分類を行い、最も近いコンセプトまでの距離が設計上の信頼度を与える。17の公開ベンチマークにわたり、ConceptTimeは最先端の黒箱型モデルの精度に匹敵し、解釈可能なベースラインをすべて上回り、ラベル1%のEpilepsyで約98%の精度を維持する。さらに、注釈、言語モデルへの呼び出し、領域の専門家を一切必要とせずに、OOD検知と削除忠実性においてSoftmax、プロトタイプ距離、SHAP/TimeX/TimeX++と競合し続ける。コードは https://github.com/Sachithx/ConceptTime.git で公開されている。",
+    "nextReads": [
+      {
+        "label": "Concept Bottleneck Models (2020)",
+        "id": null
+      },
+      {
+        "label": "Encoding Time-Series Explanations through Self-Supervised Model Behavior Consistency (2023)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Classification: a Review (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2611.10352v2": {
+    "titleJa": "希少な異常と少ないラベル下での埋め込み空間における弱教師あり異常検知（TripletAD）",
+    "domain": "general",
+    "setting": "weakly_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TripletAD",
+    "datasets": [],
+    "what": "事前学習モデルが生成する埋め込み表現において希少な逸脱を検出する課題に対し、各トリプレットに異常を含めて埋め込みを学習し、線形スコアリングヘッドを較正する弱教師あり検出器TripletADを提案している。異常が希少な場合に強いとされる。",
+    "whatEn": "Proposes TripletAD, a weakly supervised detector for embedding spaces where anomalies are rare; it learns a triplet-margin embedding in which every triplet contains an anomaly, and calibrates a linear scoring head with a partial cross-entropy and a relative-contrast hinge.",
+    "novel": "著者らは、すべてのトリプレットに異常を含めることで、少数の異常を希釈されることなく訓練データ全体で再利用できる点を主張している。また、異常と正常の平均スコアを分離する相対コントラスト・ヒンジ損失も新規性の要素として挙げている。",
+    "novelEn": "The authors claim that making every training triplet contain an anomaly reuses the few anomalies across the whole training set instead of diluting them, and that a relative-contrast hinge loss separates the mean scores of anomalous and normal samples.",
+    "method": "各トリプレットが異常を含むようにトリプレットマージン損失で埋め込みを学習し、異常に対する部分的交差エントロピーと、異常および正常サンプルの平均スコアを分離する相対コントラスト・ヒンジによって線形スコアリングヘッドを較正する。",
+    "methodEn": "Learns a triplet-margin embedding in which each triplet contains an anomaly, then calibrates a linear scoring head using a partial cross-entropy on anomalies and a relative-contrast hinge that separates the mean scores of anomalous and normal samples.",
+    "validation": "テキスト、画像、音声、産業検査にまたがる28の埋め込みデータセットで評価し、DevNet、PReNet、DeepSADなどの弱教師あり検出器、教師ありコントラスト学習、勾配ブースティング木と比べて概ね上位にあるとしている。異常率が低い設定では優位になり、74の希少異常設定での平均順位が最良だと報告している。AIエージェントのトレースの事例研究では、失敗ステップの特定精度が報告されたフロンティアLLM判定器と同等以上で、1ステップあたり0.17msとしている。",
+    "validationEn": "Across 28 embedding datasets spanning text, images, speech and industrial inspection, the authors report consistently top-tier performance against DevNet, PReNet, DeepSAD, supervised contrastive learning and gradient-boosted trees, with the best average rank over 74 rare-anomaly settings and statistically significant gains over every baseline. In an AI-agent trace case study, it locates failing steps more often than six baselines, at 0.17 ms per step.",
+    "discussion": "アブストラクトでは28データセットの個別名は挙げられておらず、各手法の具体的な数値も示されていない。事例研究で比較されたLLM判定器の設定も記載がない。損失重みや学習期間に対する頑健性は主張されているが、その実験の範囲はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not name the 28 datasets or report per-dataset scores, and it does not specify the setup of the frontier LLM judges used for comparison. Insensitivity to loss weights and training length is claimed, but its experimental scope cannot be verified from the abstract.",
+    "abstractJa": "AIおよびエージェントシステムがより少ない人手の確認でより多くのプロセスを自動化するにつれ、データは事前学習モデルが生成する埋め込みとして表現され、システム間で受け渡されるようになっている。埋め込み内の希少な逸脱を検出することは重要なガードレールになりつつあるが、異常検知手法の多くは、勾配ブースティング木が依然として第一の選択肢である手作りの表形式特徴量を対象として開発されてきた。本研究では、異常が希少な埋め込み空間のための弱教師あり検出器TripletADを提案する。TripletADは、各トリプレットが異常を含むようなトリプレットマージン埋め込みを学習する。これにより、少数の異常が訓練データ全体で希釈されることなく再利用される。さらに、異常に対する部分的交差エントロピーと、異常および正常サンプルの平均スコアを分離する相対コントラスト・ヒンジによって線形スコアリングヘッドを較正する。テキスト、画像、音声、産業検査にまたがる28の埋め込みデータセットにおいて、TripletADは一貫して最良の手法の一つであり、確立された最先端の弱教師あり検出器（DevNet、PReNet、DeepSAD）、教師ありコントラスト学習、勾配ブースティング木と同等以上の性能を示し、異常が希少な場合にはそれらを上回る。自然に希少な音声データでは、最も強いベースラインより43%高く、確立された検出器の2倍以上である。異常率1%では、7手法中で最も高い平均AUCPRを示し、DevNetより20%高い。74の希少異常設定で平均すると平均順位が最良であり、すべてのベースラインに対して統計的に有意な向上を示す。AIエージェントのトレースに関する事例研究では、6つのベースラインすべてよりも失敗ステップをより高い頻度で特定し、その精度はフロンティアLLM判定器について報告された精度と同等以上であり、1ステップあたり0.17msで動作する。本手法はデータセットごとのチューニングを必要とせず、損失の重みと学習の長さに対して鈍感である。",
+    "nextReads": [
+      {
+        "label": "Deep Semi-Supervised Anomaly Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Weakly-supervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2611.10343v1": {
+    "titleJa": "巧緻手操作における生成型ロボット方策のための異常情報付きQステアリング（GUARD）",
+    "domain": "general",
+    "setting": null,
+    "task": "ロボット方策制御",
+    "taskEn": "Robot Policy Steering",
+    "proposedMethod": "GUARD",
+    "datasets": [
+      "Adroit"
+    ],
+    "what": "拡散モデルやフローマッチングに基づく生成型ロボット方策が閉ループ実行中の共変量シフトに弱いという課題に対し、方策の学習分布から得た密な異常スコアと疎なタスク報酬をQ関数で伝播させ、その勾配でノイズ除去過程を誘導するGUARDを提案している。",
+    "whatEn": "Introduces GUARD, which addresses covariate-shift failures of diffusion and flow-matching robot policies by propagating dense anomaly scores learned from policy training data and sparse task rewards through a learned Q-function, whose gradients steer the denoising process without modifying the pretrained policy.",
+    "novel": "著者らは、人手による追加のデモンストレーション、方策の微調整、工学的に設計された報酬に頼らず、方策の学習分布から失敗を先取りする密な信号を構成し、それを疎な報酬を補完する監督として用いる点を主張している。異常信号は失敗監視だけでなく、頑健な方策誘導にも有効だとしている。",
+    "novelEn": "The authors claim that anomaly signals derived from the policy's training distribution can serve as a dense, failure-anticipatory steering signal that complements sparse task rewards, without human intervention, engineered rewards, or modifying the pretrained policy.",
+    "method": "学習済みQ関数を通じて疎なタスク報酬と密な異常スコアを伝播させ、その勾配でノイズ除去過程を誘導する。これにより、タスク収益を高める行動へ導くとともに、軌道が十分に支持されていない領域に入ることを抑制する。",
+    "methodEn": "Propagates sparse task rewards and dense anomaly scores through a learned Q-function and uses its gradients to steer the denoising process toward high-return actions while discouraging trajectories from entering poorly supported regions.",
+    "validation": "Adroitの4種類の巧緻手操作タスクで、通常条件と摂動を加えた動特性の下での平均成功率がそれぞれ96.0%と80.0%と報告している。最強のベースラインを21.0ポイントおよび20.0ポイント上回り、かつ最も低い異常スコアを維持したとしている。手中でのドライバーの回転・再配向タスクでは、シミュレーションから実機への直接転移で成功率が40ポイントおよび25ポイント向上したと述べている。",
+    "validationEn": "On four Adroit dexterous manipulation tasks, the authors report average success rates of 96.0% (nominal) and 80.0% (perturbed dynamics), 21.0 and 20.0 points above the strongest baseline while keeping the lowest anomaly score, and sim-to-real gains of 40 and 25 points on in-hand screwdriver rotation and reorientation.",
+    "discussion": "アブストラクトでは密な異常スコアの学習方法、Adroitの個別タスク名、ベースラインの名称、実機実験の試行数や環境差の詳細は示されていない。異常スコアが学習データのどの範囲で定義されるかも記載がない。",
+    "discussionEn": "The abstract does not specify how the dense anomaly scores are learned, name the individual Adroit tasks or baselines, or report the number of real-robot trials and sim-to-real setup details, nor the data range over which the anomaly score is defined.",
+    "abstractJa": "拡散モデルやフローマッチングに基づく生成型ロボット方策は、複雑で多峰性のある振る舞いをモデル化できるが、閉ループ実行中の共変量シフトの影響を受けやすいままである。既存手法は、追加のデモンストレーション、方策の微調整、テスト時のガイダンスによってこの失敗を緩和するが、多くの場合、人手による介入、工学的に設計された報酬、またはその他のタスク固有の信号を必要とする。本研究では、方策の学習分布を利用して密で失敗を先取りするステアリング信号を構成する、異常情報付きQステアリングの枠組みGUARDを提案する。GUARDは、疎なタスク報酬と、方策の訓練データから学習した密な異常スコアを組み合わせ、両者を学習されたQ関数を通じて伝播させる。その勾配は、タスク収益を改善する行動へ向けてノイズ除去過程を誘導する一方、軌道が十分に支持されていない領域に入ることを防ぐ。事前学習済みの方策自体は直接変更しない。Adroitの4つの巧緻手操作タスクにおいて、GUARDは通常条件と摂動を加えた動特性の下でそれぞれ平均96.0%と80.0%の成功率を達成し、最強のベースラインを21.0ポイントおよび20.0ポイント上回りながら、最も低い異常スコアを維持した。GUARDはさらに、手中でのドライバーの回転と再配向のタスクにおいて、シミュレーションから実機への直接的な転移を示し、成功率でそれぞれ40ポイントおよび25ポイントの向上を達成した。これらの結果は、異常信号が失敗監視のためだけでなく、疎なタスク報酬を補完し、頑健な方策誘導のための有効な監督として機能し得ることを示している。",
+    "nextReads": [
+      {
+        "label": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion (2023)",
+        "id": null
+      },
+      {
+        "label": "Flow Matching for Generative Modeling (2023)",
+        "id": null
+      },
+      {
+        "label": "Offline Reinforcement Learning with Implicit Q-Learning (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2611.09536v1": {
+    "titleJa": "知識の牽引を取り入れた動画異常検知のためのマルチモーダル学習",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "弱教師あり動画異常検知において、テキストプロンプトとLLMから得た事前情報を学習に組み込み、性能・頑健性・汎化性を高める手法を提案している。事前情報は辞書学習で正規化・圧縮される。",
+    "whatEn": "Proposes a weakly supervised video anomaly detection method that injects external knowledge into training through textual prompts and LLM-derived priors, normalized and compressed by dictionary learning, to improve performance, robustness, and generalization.",
+    "novel": "著者らは、LLMと補助情報を用いて同一動画内の類似フレームに対する記述の一貫性を確保する手法と、事前知識と交差モーダル注意機構を組み合わせた特徴処理手法を新規性として挙げている。既存の最先端手法を上回ると主張している。",
+    "novelEn": "The authors claim novelty in using an LLM with auxiliary information to keep captions of similar frames within a video consistent, and in a feature-processing approach that combines prior knowledge with cross-modal attention; they state the method surpasses other state-of-the-art approaches.",
+    "method": "テキストプロンプトとLLMを用いて課題固有の事前情報を構築し、辞書学習で正規化・圧縮する。画像キャプションモデルの出力を、LLMと補助情報によって類似フレーム間で一貫させ、事前知識と交差モーダル注意機構を用いて特徴表現を構築する。",
+    "methodEn": "Builds task-specific priors from textual prompts and an LLM, normalized and compressed by dictionary learning; makes captions of similar frames consistent using an LLM and auxiliary information; and builds feature representations by combining prior knowledge with cross-modal attention.",
+    "validation": "実験結果として、他の最先端手法を上回ったと述べるのみである。使用データセット、評価指標、具体的な数値はアブストラクトには示されていない。",
+    "validationEn": "The abstract only states that experimental results show the method surpasses other state-of-the-art approaches; the datasets, metrics, and numerical results are not given in the abstract.",
+    "discussion": "アブストラクトには使用データセット、評価指標、比較対象の手法名、具体的な数値は記載されていない。使用したLLMやキャプションモデルの種類、計算コストについても記載がない。",
+    "discussionEn": "The abstract does not name datasets, evaluation metrics, compared methods, or numerical results, and it does not identify the LLM or captioning model used or report computational cost.",
+    "abstractJa": "弱教師あり動画異常検知は困難な課題である。既存手法は主に動画フレームの特徴量をモデル化し、その大きさに基づいて異常の有無を判定する。本研究では、性能、頑健性、汎化性を向上させるため、外部知識を学習に組み込む新たな手法を提案する。テキストプロンプトと大規模言語モデル（LLM）を用いて当該課題に関する事前情報を構築し、辞書学習によってこの情報を正規化・圧縮する。さらに、実験中に、画像キャプションモデルが類似する動画フレームから抽出するテキスト記述に不整合が生じることを確認した。これに対処するため、LLMと補助情報を活用して、動画内の類似フレームの記述の一貫性を確保する手法を考案した。最後に、事前知識と交差モーダル注意機構を取り入れた特徴処理手法を導入する。この手法は、異なるモダリティ間の関係と特徴を学習し、より正確で信頼性の高い特徴表現を構築することで、下流タスクの精度と安定性を向上させる。実験結果は、本手法が他の最先端手法を上回ることを示している。",
+    "nextReads": [
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Weakly-supervised Video Anomaly Detection with Robust Temporal Feature Magnitude Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2611.09521v1": {
+    "titleJa": "マルチモーダル産業異常検知のための埋め込み予測による適応と精緻化（EPAR）",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "産業異常検知",
+    "taskEn": "Industrial Anomaly Detection",
+    "proposedMethod": "EPAR",
+    "datasets": [
+      "MVTec 3D-AD",
+      "Eyecandies"
+    ],
+    "what": "RGB画像と3D点群を併用する産業異常検知において、凍結された事前学習エンコーダの領域差による識別性の不足と、粗い異常マップという2つの限界に対処するため、マスク領域の埋め込み予測とパッチ単位のVIC正則化でエンコーダを適応させ、ノイズ抑制ネットワークで異常マップを精緻化するEPARを提案している。",
+    "whatEn": "Proposes EPAR for multi-modal (RGB and 3D point cloud) industrial anomaly detection, addressing poor normal/anomalous discrimination from frozen encoders and coarse anomaly maps, via masked-region embedding prediction with patch-level VIC regularization and a Noise Suppression Network.",
+    "novel": "著者らは、マスク領域の埋め込みを予測してエンコーダを適応させ、パッチ単位のVIC正則化と組み合わせることで、対照学習に基づく適応では捉えにくい空間関係を捉えられる点を主張している。また、合成異常から学習した関係的な差異の信号が、未知の実欠陥にも有効だとしている。",
+    "novelEn": "The authors claim that predicting embeddings of masked regions, combined with patch-level VIC regularization, adapts encoders to capture spatial relationships that contrastive adaptation struggles with, and that a relational discrepancy signal learned from synthetic anomalies remains valid for unseen real defects.",
+    "method": "マスク領域の埋め込みを予測してエンコーダを適応させ、パッチ単位のVIC正則化を加える。ノイズ抑制ネットワークは、異常の外観ではなく、各パッチ特徴と最近傍の正常プロトタイプとの関係的な差異を学習して、粗い異常マップを精緻化する。",
+    "methodEn": "Adapts encoders by predicting masked-region embeddings with patch-level VIC regularization; a Noise Suppression Network refines coarse anomaly maps by learning the relational discrepancy between each patch feature and its nearest normal prototype rather than anomaly appearance.",
+    "validation": "MVTec 3D-ADとEyecandiesにおいて、AUPRO@1%がそれぞれ+1.8%と+1.9%改善したと報告している。少数ショット設定での有効性も強調している。",
+    "validationEn": "On MVTec 3D-AD and Eyecandies, the authors report AUPRO@1% improvements of +1.8% and +1.9%, respectively, and emphasize strong performance in few-shot settings.",
+    "discussion": "アブストラクトでは比較対象のベースライン手法、少数ショットの具体的なサンプル数、絶対的な数値は示されていない。合成異常の生成方法の詳細と、実際の欠陥に対する限界も記載がない。",
+    "discussionEn": "The abstract does not name the baselines or give the exact few-shot sample counts and absolute scores, nor does it describe how synthetic anomalies are generated or the limits on real defects.",
+    "abstractJa": "産業異常検知（IAD）は、2次元画像に基づく手法から、RGB画像と3D点群の相補性を活用するマルチモーダル手法へと発展してきた。これらのうち、各クエリパッチ特徴と最近傍の正常プロトタイプとの差異によって異常を識別するメモリバンク方式は、特に有効であることが示されている。しかし、依然として二つの限界がある。第一に、凍結された事前学習エンコーダを用いると、領域差のために正常特徴と異常特徴の識別が不十分となる。一方、既存の対照学習に基づく適応では、精密な局在化に必要な空間関係を捉えることが難しい。第二に、パッチ単位の距離スコアから補間して得られる画素単位の異常マップは粗く、細かな詳細を欠く。これらの限界に対処するため、我々はEPAR（Embedding Predictive Adaptation and Refinement）を提案する。マスクされた領域の埋め込みを予測することでエンコーダを適応させ、空間関係を捉えるとともに、パッチ単位のVariance-Invariance-Covariance（VIC）正則化を組み合わせることで、領域差に起因する正常と異常の識別性の低さを解決する。さらに、粗いマップを精緻化するノイズ抑制ネットワークを提案する。これは異常の外観ではなく、各パッチ特徴と最近傍の正常プロトタイプとの関係的な差異を学習する。この関係信号は合成異常から学習されているにもかかわらず、未知の実際の欠陥に対しても有効であるとされる。EPARは実用的な適用性が高く、少数ショット設定で優れており、MVTec 3D-ADおよびEyecandiesにおいてAUPRO@1%をそれぞれ+1.8%および+1.9%改善する。",
+    "nextReads": [
+      {
+        "label": "The MVTec 3D-AD Dataset for Unsupervised 3D Anomaly Detection and Localization (2021)",
+        "id": null
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Looking 3D: Anomaly Detection with 2D-3D Alignment (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2611.09372v1": {
+    "titleJa": "産業用スマートメーターデータへのプライバシー保護型自然言語アクセス",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "自然言語問い合わせ",
+    "taskEn": "Natural Language Querying",
+    "proposedMethod": "OpenMeter",
+    "datasets": [],
+    "what": "電力系統の非専門の担当者がスマートメーターのテレメトリデータベースに自然言語で問い合わせられるよう、スキーマに依存しないマルチエージェントシステムOpenMeterを提案している。機微な需要家データをクラウド上のLLMに送らずローカルで実行できる構成を目指している。",
+    "whatEn": "Presents OpenMeter, a schema-agnostic multi-agent system that translates natural-language queries about smart-meter telemetry into executable code and human-readable insights, aiming to let non-expert staff query grid data while keeping sensitive consumer data off cloud LLMs.",
+    "novel": "著者らは、スキーマに依存しない設計により、非専門の担当者が異種混在するテレメトリデータベースを自然言語で扱えるようにする点を挙げている。また、プライバシーがローカル実行を求める場合には、資源の制約されたローカルハードウェア上でマルチエージェントの統合が最も精度を高めるとし、そのコストが正当化されると主張している。",
+    "novelEn": "The authors claim a schema-agnostic multi-agent design lets non-expert staff query heterogeneous telemetry databases in natural language, and that full multi-agent orchestration gives its largest observed accuracy gains on resource-constrained local hardware, which they argue justifies its cost where privacy requires local execution.",
+    "method": "自然言語の問い合わせを実行可能なコードと人間が読める分析結果へ変換するマルチエージェント構成を取る。アブレーション研究で構成ごとの効果を比較し、フロンティア規模のモデルでは構成要素を選択的に有効化すべきとしている。",
+    "methodEn": "A multi-agent system translating natural-language queries into executable code and human-readable insights; the authors compare configurations through ablation studies and suggest enabling components selectively at frontier scale.",
+    "validation": "複数シナリオにわたるアブレーション研究を行い、資源制約のあるローカルハードウェアでは、最強の単一エージェント構成に対してEX-Rで+6.1ポイントの精度向上が観測されたと報告している。フロンティア規模では個々の構成要素の価値は残るとしている。",
+    "validationEn": "Multi-scenario ablation studies report that full multi-agent orchestration yields a +6.1 pp EX-R gain over the strongest single-agent configuration on resource-constrained local hardware; at frontier scale, individual components retain value but should be enabled selectively.",
+    "discussion": "本論文は異常検知そのものを対象とするものではなく、スマートメーターデータの異常検知は利用文脈として言及されるにとどまる。ベンチマーク名、データ規模、ベースモデルの種類、EX-Rの定義、ならびに安全性やクエリ誤りの扱いについての記載はない。",
+    "discussionEn": "The paper is not a study of anomaly detection itself; anomaly detection appears only as a motivating use case. The abstract does not name benchmarks or dataset scale, the underlying models, how EX-R is defined, or how query errors and safety are handled.",
+    "abstractJa": "エネルギー管理担当者や系統運用者は、異常検知、性能監視、戦略的意思決定のためにスマートメーターデータへの依存を強めている。しかし、大規模で異種混在するテレメトリデータベースから実用的な知見を得るには、高度なSQLとデータエンジニアリングの専門知識が必要であり、非技術系の担当者にとって重大なボトルネックとなっている。さらに、重要エネルギーインフラに固有の厳格なデータ保護規制とセキュリティ上の制約により、機微な需要家データをクラウド上の大規模言語モデル（LLM）に送ることが禁じられることも多い。これらの課題に対処するため、我々は自然言語の問い合わせを実行可能なコードと人間が読める知見へ変換する、スキーマに依存しないマルチエージェントシステム（MAS）OpenMeterを提示する。この構成は、非専門の担当者が直感的な自然言語対話を通じて複雑なデータベースを扱えるようにすることで、日常的な電力系統の業務や戦略的判断に役立つ貴重なツールへと生テレメトリを変換する。この環境に対する複数シナリオのアブレーション研究は、完全なマルチエージェント統合が、資源制約のあるローカルハードウェア上で最も大きな精度向上を示すことを示している（最強の単一エージェント構成と比べてEX-Rで+6.1ポイント）。フロンティア規模では個々の構成要素は依然として価値を保つが、選択的に有効化すべきである。これは、プライバシーがローカル実行を求める場合に、完全な統合のコストが正当化されることを示している。",
+    "nextReads": [
+      {
+        "label": "DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction (2023)",
+        "id": null
+      },
+      {
+        "label": "Multi-Agent Collaboration Mechanisms: A Survey of LLMs (2025)",
+        "id": null
+      },
+      {
+        "label": "A Survey on Text-to-SQL Parsing: Concepts, Methods, and Future Directions (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2611.09279v1": {
+    "titleJa": "聴取可能な説明を伴う異音検知：最適化ベース分離と深層ニューラル精緻化（AnomSep）",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": "AnomSep",
+    "datasets": [],
+    "what": "エンドツーエンドの異常検知器は高精度でもスカラーのスコアしか出力せず、既存の異常音分離は聴取可能な説明を与えるものの検知精度が限られるという課題に対し、正常音から学習した辞書による最適化ベース分離と、事前学習済み音響潜在空間での深層精緻化を組み合わせたAnomSepを提案している。分離された異常音が説明となり、そのエネルギーが異常スコアを決める。",
+    "whatEn": "Proposes AnomSep, which combines optimization-based separation using a dictionary learned from normal sounds with deep neural refinement in a pretrained audio latent space; the separated anomalous sound serves as a listenable explanation and its energy determines the anomaly score.",
+    "novel": "著者らは、最適化ベースの分離と深層ニューラル精緻化を組み合わせることで、聴取可能な説明と、エンドツーエンドのベースラインに匹敵する検知性能を両立させる点を主張している。各説明が検知判断に直接結びつく点も挙げている。",
+    "novelEn": "The authors claim that bridging optimization-based separation and deep neural refinement yields both listenable explanations and detection performance competitive with an end-to-end baseline, with each explanation directly linked to its detection decision.",
+    "method": "対象環境の正常音から学習した辞書を用いる最適化ベースの分離で、正常音と異常音の予備的な推定を得る。次に、事前学習済みの音響潜在空間で深層ニューラルネットワークにより推定を精緻化し、分離された異常音のエネルギーを異常スコアとする。",
+    "methodEn": "Obtains preliminary normal and anomalous sound estimates via optimization-based separation with a dictionary learned from normal sounds in the target environment, refines them with a deep network in a pretrained audio latent space, and uses the energy of the separated anomalous sound as the anomaly score.",
+    "validation": "合成混合音と実混合音での実験により、ベースラインの分離器と比べて分離品質が向上したと報告している。検知性能はエンドツーエンドのベースラインと競合する水準だとしている。",
+    "validationEn": "Experiments on synthetic and real mixtures show improved separation quality over baseline separators, and the authors report detection performance competitive with an end-to-end baseline.",
+    "discussion": "アブストラクトではデータセット名、評価指標、ベースラインの具体名、検知精度の数値、対象とする機械や環境の種類が示されていない。辞書学習に必要な正常音の量や、実混合音での分離品質の詳細も記載がない。",
+    "discussionEn": "The abstract does not name datasets, metrics, or baselines, nor give numeric detection scores or the target machines and environments. The amount of normal audio needed for the dictionary and the details of real-mixture evaluation are not stated.",
+    "abstractJa": "我々は、最適化ベースの分離と深層ニューラル精緻化を組み合わせ、聴取可能な説明を伴う高精度な異常検知を実現するAnomSepを提案する。異常検知は事前に定義された異常カテゴリを必要とせず、各検知の根拠を理解することは、担当者が各検知の妥当性を評価するために役立つ。エンドツーエンドの異常検知器は高い検知精度を達成できるが、スカラーのスコアのみを出力する。一方、既存の異常音分離手法は聴取可能な説明を与えるが、検知精度は限定的である。AnomSepはまず、対象環境の正常音から学習した辞書を用いた最適化ベースの分離により、正常音と異常音の予備的な推定値を得る。次に、深層ニューラル精緻化により、事前学習済みの音響潜在空間内で予備的な推定値を改善する。分離された異常音は聴取可能な説明として機能し、そのエネルギーが異常スコアを決定する。合成混合音と実混合音での実験は、ベースラインの分離器と比べて分離品質が向上することを示している。AnomSepは、エンドツーエンドのベースラインに対して競合する検知性能を達成し、各検知判断に直接結びつく聴取可能な説明を提供する。",
+    "nextReads": [
+      {
+        "label": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection (2019)",
+        "id": null
+      },
+      {
+        "label": "Algorithms for Non-negative Matrix Factorization (2000)",
+        "id": null
+      },
+      {
+        "label": "Conv-TasNet: Surpassing Ideal Time-Frequency Magnitude Masking for Speech Separation (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2611.09141v1": {
+    "titleJa": "電力変換器の状態監視のための回路理論に基づくAI",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "状態監視",
+    "taskEn": "Condition Monitoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "三相交流電流の計測のみに依拠する、データ量の少ない電力変換器の状態監視の枠組みを提案している。電流信号を潜時符号化によりRCベースのスパイキングニューロンの膜電位へ変換し、スパイキングニューラルネットワークでデバイスパラメータを推定する。",
+    "whatEn": "Proposes a data-light condition-monitoring framework for power electronics that relies only on three-phase AC current measurements, encoding the currents as membrane potentials of RC-based spiking neurons via latency coding so that spiking neural networks can estimate device parameters.",
+    "novel": "著者らは、ニューラル計算と電気回路を統合する新たな方式として、潜時符号化の原理に基づくスパイキングニューラルネットワークを電力電子の状態監視に適用する点を挙げている。",
+    "novelEn": "The authors frame the work as a novel integration of neural computation and electric circuits, applying latency-coding spiking neural networks to data-light condition monitoring in power electronics.",
+    "method": "三相交流電流信号をRCベースのスパイキングニューロンの膜電位として符号化し、スパイキングニューラルネットワークでデバイスパラメータを推定する。",
+    "methodEn": "Encodes three-phase AC current signals as membrane potentials of RC-based spiking neurons and uses spiking neural networks to estimate device parameters.",
+    "validation": "ケーススタディにより性能を検証したと述べている。制約と今後の最適化についても評価・議論しているとされる。",
+    "validationEn": "Case studies are presented to validate performance, and the constraints and further optimizations are evaluated and discussed.",
+    "discussion": "アブストラクトには、ケーススタディで扱う装置、精度などの具体的な数値、比較対象の手法は示されていない。制約の具体的な内容と今後の拡張の詳細もアブストラクトからは判断できない。",
+    "discussionEn": "The abstract does not specify the devices used in the case studies, numerical accuracy, or compared methods, and it does not state the concrete constraints or planned extensions.",
+    "abstractJa": "電力電子のための人工知能は、システム内在的な挙動と動特性のより深い理解に向かって発展している。ニューラル計算と電気回路の新しい統合として、スパイクに基づくニューロモーフィック計算は、データ駆動型の応用においてエネルギー効率と適応性の高さという有望な可能性を持つ。本論文は、潜時符号化の原理に基づき、三相交流電流の計測のみに依拠する、データ量の少ない状態監視の枠組みを提案する。交流電流信号はRCベースのスパイキングニューロンの膜電位として符号化され、スパイキングニューラルネットワークと自然に適合し、デバイスパラメータの推定を効果的に促進する。性能を検証するためのケーススタディを提示するとともに、制約とさらなる最適化についても評価・議論し、本手法の今後の拡張の方向性を示す。",
+    "nextReads": [
+      {
+        "label": "Deep Learning in Spiking Neural Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Spiking Neural Networks and Their Applications: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Classification: a Review (2019)",
+        "id": null
+      }
+    ]
+  }
+}
