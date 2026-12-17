@@ -1,0 +1,290 @@
+{
+  "2606.28688v1": {
+    "titleJa": "LogiCo：論理的・構造的異常検知のための統一フレームワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "LogiCo",
+    "datasets": [
+      "MVTec-LOCO",
+      "MVTec-AD",
+      "VisA",
+      "Real-IAD"
+    ],
+    "what": "論理制約に違反する異常と構造的異常の双方を統一的に検出するため、事前学習済み画像特徴を離散的な部品レベル特徴空間へ写像し、部品レベルとパッチレベルで協調的な特徴再構成を行うLogiCoを提案している。",
+    "whatEn": "Proposes LogiCo, a unified framework for detecting both logical and structural anomalies by mapping pre-trained image features into a discrete component-level feature space and performing collaborative feature reconstruction at component and patch levels.",
+    "novel": "著者らは、グローバルな意味的一貫性のモデル化に依存する従来の論理的異常検知手法が微細な構造的異常に弱いという点に対し、明示的なグローバル意味モデル化に頼らず部品間の論理制約を捉える部品レベル特徴再構成を新規性として主張している。さらに、数量に関する論理的異常に対応するため、セグメンテーションマップ判別器を統合している。",
+    "novelEn": "The authors claim novelty in a component-level feature reconstruction technique that captures inter-component logical constraints without explicit global semantic modeling, and in integrating a segmentation-map discriminator to address count-related logical anomalies.",
+    "method": "事前学習済み画像特徴を離散的な部品レベル特徴空間に写像し、部品レベルとパッチレベルの二段階で協調的な特徴再構成を行う。さらにセグメンテーションマップ判別器を加えることで、部品数などの定量的不整合を識別できるよう拡張している。",
+    "methodEn": "Maps pre-trained image features into a discrete component-level feature space and performs collaborative feature reconstruction at both component and patch levels, with a segmentation-map discriminator added to identify quantitative inconsistencies.",
+    "validation": "MVTec-LOCO、MVTec-AD、VisA、Real-IAD の4つのベンチマークで、論理的異常および構造的異常の双方の検知においてState-of-the-Artの性能を達成したと報告している。",
+    "validationEn": "Reports state-of-the-art performance on both logical and structural anomaly detection across four benchmarks: MVTec-LOCO, MVTec-AD, VisA, and Real-IAD.",
+    "discussion": "アブストラクトには、具体的な精度などの数値、計算コスト、既存手法に対する改善幅の定量的詳細は記載されていない。また、数量に関する論理的異常への対応が課題として示されているが、それ以外の限界は明示されていない。",
+    "discussionEn": "The abstract does not report numerical scores, computational cost, or the size of gains over baselines, and does not explicitly state limitations beyond the count-related challenge it addresses.",
+    "abstractJa": "現在の異常検知手法は主に構造的異常に焦点を当てており、論理制約に違反する異常への配慮が不十分である。一方、最高性能の論理的異常検知手法は大域的な意味的一貫性をモデル化することでこれに対処しているが、検知の粒度が不十分なため微細な構造的異常では性能が低い。本論文では、部品レベルの特徴再構成による論理的・構造的異常検知の統一フレームワークLogiCoを提案する。明示的な大域的意味モデル化に依存する既存手法とは異なり、LogiCoは部品間の論理制約を捉えるための新しい部品レベル特徴再構成技術を採用している。具体的には、LogiCoは事前学習済み画像特徴を離散的な部品レベル特徴空間に写像し、部品レベルとパッチレベルの双方で協調的な特徴再構成を行うことで、論理的異常と構造的異常の双方を効果的に検出できる。さらに、数量に関する論理的異常という特有の課題に対処するため、モデルの定量的不整合を識別する能力を拡張するセグメンテーションマップ判別器を統合している。LogiCoは MVTec-LOCO、MVTec-AD、VisA、Real-IAD を含む4つのベンチマークにおいて、論理的異常検知と構造的異常検知の双方でState-of-the-Artの性能を達成し、その優位性と実用的な実現可能性を示している。コードは https://github.com/cnulab/LogiCo で公開されている。",
+    "nextReads": [
+      {
+        "label": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization (2022)",
+        "id": null
+      },
+      {
+        "label": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2606.28572v1": {
+    "titleJa": "ニューラル証明埋め込みにおける選択公理の幾何学的測定",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "異常スコア解析",
+    "taskEn": "Anomaly Score Analysis",
+    "proposedMethod": null,
+    "datasets": [
+      "Mathlib"
+    ],
+    "what": "Lean 4のカーネルレベルでの公理依存性追跡を用いて、選択公理への依存が証明空間において測定可能な幾何学的相関を持ち、その信号がニューラル定理証明器の性能に影響することを論じている。",
+    "whatEn": "Uses Lean 4's kernel-level tracking of axiom dependence to show that the axiom of choice leaves a measurable geometric signature in proof space, with operational consequences for neural theorem provers.",
+    "novel": "著者らは、選択公理への依存と証明空間の幾何学的特徴との間に測定可能な対応関係があり、それが1パラメータの混合則に従うと主張している。また、この幾何学的異常スコアが証明の長さを超えてaesopタクティクの失敗を予測すると述べ、幾何学的信号と定理証明器の性能とを結びつけた点を新規性として挙げている。",
+    "novelEn": "The authors claim that the axiom of choice has a geometric correlate in proof space obeying a one-parameter mixture law, and that the geometric anomaly score predicts failures of Lean's aesop tactic beyond proof length.",
+    "method": "Mathlibの宣言を選択公理への推移的依存により分類し、構成的証明のタクティク列を用いて自己教師あり証明エンコーダを学習する。古典的証明をそのエンコーダで測定し、異常スコア、再構成損失、密度超過水準集合の包含という3つの指標を、依存グラフ上での公理からの距離と比較して解析する。",
+    "methodEn": "Partitions Mathlib declarations by transitive dependence on the axiom of choice, trains a self-supervised proof encoder on the tactic sequences of constructive proofs, and measures classical proofs with three indicators (anomaly score, reconstruction loss, density-superlevel containment) against dependency distance.",
+    "validation": "Mathlibの定理251件の評価サンプルで、aesopタクティクが構成的定理を古典的定理の13倍の割合で解くこと、ReProverタクティク生成器を用いたニューラル誘導型ハイブリッド手法ではその差が5倍まで縮まることを報告している。また、長さ、ファイル、著者、トピックに関する統制の下でも信号が残ることを示している。",
+    "validationEn": "On a sample of 251 Mathlib theorems, reports that aesop solves constructive theorems at 13 times the rate of classical ones, falling to 5 times with a ReProver-guided hybrid, and that the signature survives length, file, author, and topic controls.",
+    "discussion": "アブストラクトは評価が251件のMathlib定理という限定的なサンプルで行われたことを示している。他の定理証明器やライブラリへの一般性は明記されておらず、幾何学的信号と証明の難しさの因果関係も主張されていない。",
+    "discussionEn": "The operational evaluation uses 251 Mathlib theorems and one hybrid prover; the abstract does not state generality to other provers or libraries and does not claim a causal link between the geometric signal and proof difficulty.",
+    "abstractJa": "選択公理は1世紀以上にわたり数学の基礎を二分してきたが、古典的証明と構成的証明の区別は哲学的・方法論的なものにとどまってきた。我々は、Lean 4のカーネルレベルでの公理依存性の追跡を用いて、選択公理が証明空間において測定可能な幾何学的相関を持ち、それが1パラメータの混合則に従い、ニューラル定理証明器に実際の影響を及ぼすことを示す。そのために、Mathlibの471,260個の宣言を選択公理への推移的依存により分割し、追跡された42,355個の定理をタクティク呼び出しの系列として表現する。このデータセットの構成的証明を用いて自己教師あり証明エンコーダを学習し、古典的証明をそれで測定すると、3つの相補的な測定値（異常スコア、再構成損失、密度超過水準集合の包含）がいずれも依存グラフ上で公理からの距離とともに低下することを示す。浅い境界では明確に分離され（距離2でAUC 0.847）、距離9以上では区別がつかなくなる。頑健性の統制実験により、この特徴は長さ、ファイル、著者、トピックの統制を経ても残り、ソース全体を正規化した証明で学習したエンコーダでも再現されることが示される。実用面では、251個のMathlib定理の評価サンプルにおいて、Leanのaesopタクティクが構成的定理を古典的定理の13倍の割合で解くこと、またReProverタクティク生成器を用いたニューラル誘導型ハイブリッド手法ではその差が5倍まで縮まることを示す。幾何学的異常スコアは証明の長さを超えてaesopの失敗を予測し、幾何学的信号と定理証明器の性能との間に実用的な関連があることを示している。",
+    "nextReads": [
+      {
+        "label": "The Lean Mathematical Library (2019)",
+        "id": null
+      },
+      {
+        "label": "LeanDojo: Theorem Proving with Retrieval-Augmented Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "Intriguing Properties of Neural Networks (2013)",
+        "id": null
+      }
+    ]
+  },
+  "2606.28537v1": {
+    "titleJa": "MammoFlow：解剖学的に整合したフローマッチングによる多視点マンモグラム合成",
+    "domain": "image",
+    "setting": null,
+    "task": "画像合成",
+    "taskEn": "Image Synthesis",
+    "proposedMethod": "MammoFlow",
+    "datasets": [],
+    "what": "マンモグラフィのCC（頭尾）方向とMLO（内外斜位）方向の対になった2視点を、両視点の幾何学的関係を利用して合成する手法MammoFlowを提案し、生成した対が下流の分類AUCを改善したと報告している。",
+    "whatEn": "Proposes MammoFlow, which synthesizes paired CC and MLO mammogram views by exploiting their geometric relationship, enforcing implicit 3D consistency in a pretrained flow matching model, and reports improved downstream classification AUC.",
+    "novel": "著者らは、暗黙的な幾何学的組織対応を用いて多視点マンモグラフィ生成を導く初の研究であると主張している。具体的には、2Dアフィン変換を探索するアライメントモジュールと、Earth Mover's Distanceに基づく画素空間の自己整合性損失を導入している。",
+    "novelEn": "The authors claim it is the first work to guide multiview mammogram generation using implicit geometric tissue correspondence, via an affine alignment module and an EMD-based pixel-space self-consistency loss.",
+    "method": "事前学習済みのフローマッチングモデルに、CC視点とMLO視点の間の2Dアフィン変換の部分空間を探索するアライメントモジュールを組み込む。さらに、生成画像の1次元の前後軸方向の組織分布のEarth Mover's Distanceに基づく自己整合性損失により、対の一貫性を強制する。",
+    "methodEn": "Integrates into a pretrained flow matching model an alignment module that searches a 2D affine transformation subspace, plus a self-consistency loss based on the Earth Mover's Distance between 1D anteroposterior tissue distributions of generated CC and MLO images.",
+    "validation": "生成画像が優れた画質を示し、専門の放射線科医による評価を通過したこと、そして生成された物理的に一貫した対が下流の分類AUCを5%向上させたことを報告している。",
+    "validationEn": "Reports superior image quality, passing expert radiologist evaluation, and generated physically consistent pairs improving downstream classification AUC by 5%.",
+    "discussion": "アブストラクトは使用したデータセット名、基盤となる事前学習モデル、放射線科医評価の規模や手続き、AUC改善が得られた分類設定については記載していない。",
+    "discussionEn": "The abstract does not name the datasets, the pretrained backbone, the size or protocol of the radiologist evaluation, or the classification setup behind the 5% AUC gain.",
+    "abstractJa": "多視点マンモグラフィは、3次元の乳房ボリュームを補完的に投影する頭尾（CC）方向と内外斜位（MLO）方向の対の視点に依存しており、これにより正確な異常箇所の局在化が可能になる。しかし、高品質で均衡の取れたデータセットを取得することは、深層学習への応用にとって依然として困難である。本研究では、CC視点とMLO視点の本来備わる幾何学的関係を活用して多視点マンモグラムを合成する新しい手法を提案する。生成過程で暗黙的な3次元整合性の事前知識を課すため、最適な解剖学的対応を確立すべく2Dアフィン変換の部分空間を探索するアライメントモジュールを開発する。このアライメントを活用し、生成画像の1次元の前後（AP）軸方向の組織分布の間のEarth Mover's Distance（EMD）に基づく画素空間の自己整合性損失を導入する。事前学習済みのフローマッチングモデルに統合されたMammoFlowは、合成された対が胸壁から乳頭にかけて物理的に妥当な組織分布を共有するよう強制する。我々の知る限り、暗黙的な幾何学的組織対応を用いて多視点マンモグラム生成を導く初の研究である。本手法は、優れた画質を示し、放射線科医の専門家評価を通過し、下流の分類AUCを5%向上させる物理的に一貫した対を生成することを示している。コードは https://github.com/XYPB/MammoFlow で公開されている。",
+    "nextReads": [
+      {
+        "label": "Flow Matching for Generative Modeling (2022)",
+        "id": null
+      },
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": null
+      },
+      {
+        "label": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2606.28268v1": {
+    "titleJa": "異常セグメンテーションのためのトポロジー認識表現：テスト時適応による学習",
+    "domain": "image",
+    "setting": null,
+    "task": "異常セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": "TopoTTA",
+    "datasets": [
+      "MVTec AD",
+      "VisA",
+      "Real-IAD",
+      "MVTec 3D-AD",
+      "AnomalyShapeNet"
+    ],
+    "what": "異常セグメンテーションにおけるテスト時適応（TTA）が画素レベルのヒューリスティックに依存して構造的一貫性を保てない問題に対し、永続ホモロジーを用いて異常スコアマップからトポロジカルな擬似ラベルを導き、バックボーンを再学習せずに軽量な分類器を適応させるTopoTTAを提案している。",
+    "whatEn": "Proposes TopoTTA, which integrates persistent homology into test-time adaptation for anomaly segmentation, deriving topological pseudo-labels from multi-level cubical filtration of anomaly score maps to guide a lightweight classifier without retraining the backbone.",
+    "novel": "著者らは、信頼度の閾値化やエントロピー最小化といった画素レベルのヒューリスティックに代わり、異常マップの高次の空間関係を捉えるトポロジカルデータ解析をTTAに導入した点を新規性として主張している。2Dと3Dの双方のモダリティに一般化し、接続性を保つと述べている。",
+    "novelEn": "The authors claim novelty in replacing pixel-level TTA heuristics with topological pseudo-labels from persistent homology, capturing higher-order spatial relations of anomaly maps and generalizing across 2D and 3D modalities.",
+    "method": "異常スコアマップに多段階のキュービカル複体フィルトレーションを適用して、永続ホモロジーに基づくトポロジカルな擬似ラベルを導く。それにより軽量なテスト時分類器を誘導し、手法固有の生スコアの閾値処理に頼らずにマスクを二値化する。",
+    "methodEn": "Applies multi-level cubical complex filtration to anomaly score maps to derive topological pseudo-labels, which guide a lightweight test-time classifier, and binarizes masks without method-specific raw-score thresholds.",
+    "validation": "MVTec AD、VisA、Real-IAD、MVTec 3D-AD、AnomalyShapeNet、MVTec LOCO の6つの標準ベンチマークで、最先端の教師なし異常検知・セグメンテーション手法と比較して平均15%のF1改善を報告している。改善は複雑な幾何学的または構造的変動を持つ異常で最も大きかったとしている。",
+    "validationEn": "Across six standard benchmarks, reports an average 15% F1 improvement over state-of-the-art unsupervised anomaly detection and segmentation methods, with the largest gains on anomalies with complex geometric or structural variations.",
+    "discussion": "アブストラクトは比較対象とした個々の手法名やデータセットごとのF1の内訳を示していない。また、計算コストや推論時間、擬似ラベルが誤る条件については記載されていない。",
+    "discussionEn": "The abstract does not list the individual baselines or per-dataset F1 values, nor the runtime cost or conditions under which the topological pseudo-labels may fail.",
+    "abstractJa": "テスト時適応（TTA）は、深層モデルの分布シフトを緩和するための有望なパラダイムとして登場した。しかし、異常セグメンテーションに対する既存のTTA手法は、信頼度の閾値処理やエントロピー最小化といった画素レベルのヒューリスティックに依存しているため限界があり、ノイズや質感の変動の下で構造的一貫性を保持できない。さらに、これらの手法は一般に異常マップを平坦な強度場として扱い、複雑な欠陥形状を特徴づける高次の空間関係を無視している。本研究では、トポロジカルデータ解析の手法である永続ホモロジーをTTAのパイプラインに統合し、適応中の幾何学的・構造的な整合性を担保する新しい枠組みTopoTTA（Topological Test-Time Adaptation）を提案する。異常スコアマップに多段階のキュービカル複体フィルトレーションを適用することで、TopoTTAは頑健なトポロジカル擬似ラベルを導出し、それによって軽量なテスト時分類器を誘導する。これにより、バックボーンモデルを再学習することなくセグメンテーション品質を向上させる。本手法は、マスクの二値化において手法固有の生スコアの閾値処理に依存することを避け、連結性を保持し、2Dおよび3Dの双方のモダリティに一般化する。6つの標準ベンチマーク（MVTec AD、VisA、Real-IAD、MVTec 3D-AD、AnomalyShapeNet、MVTec LOCO）における広範な実験により、最先端の教師なし異常検知・セグメンテーション手法と比較して平均15%のF1改善が示され、複雑な幾何学的または構造的変動を示す異常で最大の改善が得られている。これらの知見は、幾何学的推論をテスト時適応に統合することが、構造を意識した汎化への原理的な経路を提供し、幾何学的学習と頑健な適応の間の隔たりを埋めることを示唆している。",
+    "nextReads": [
+      {
+        "label": "Tent: Fully Test-Time Adaptation by Entropy Minimization (2021)",
+        "id": null
+      },
+      {
+        "label": "Test-Time Training with Self-Supervision for Generalization under Distribution Shifts (2020)",
+        "id": null
+      },
+      {
+        "label": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2606.28134v1": {
+    "titleJa": "疎な教師信号を超えて：少数教師グラフ不正検知のための拡散誘導学習",
+    "domain": "structured",
+    "setting": "few_shot",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "ADC-GNN",
+    "datasets": [],
+    "what": "少数教師のグラフ不正検知に対し、特徴空間でのノイズ摂動による拡散型データ拡張、対照学習、マルチホップのスペクトル注意機構を組み合わせたADC-GNNを提案し、公開3ベンチマークの1%学習設定で改善を報告している。",
+    "whatEn": "Proposes ADC-GNN, combining feature-space diffusion augmentation, contrastive learning, and multi-hop spectral attention for few-shot graph fraud detection, reporting improvements over baselines under a 1% training setting on public benchmarks.",
+    "novel": "著者らは、拡散を完全なトポロジー生成モデルではなく特徴量空間のノイズ除去型データ拡張として定式化した点、対照学習で摂動をまたぐ表現を安定させる点、そしてスペクトル注意機構で不正に関連するホップや関係の手がかりを適応的に強調する点を新規性として主張している。",
+    "novelEn": "The authors frame diffusion as feature-space denoising augmentation rather than topology-generative graph diffusion, use contrastive learning to stabilize representations across perturbations, and use spectral attention to emphasize fraud-relevant hop and relation cues.",
+    "method": "コサインスケジュールの下でノード特徴量のノイズ摂動ビューを生成し、対照学習で表現を安定させる。さらにマルチホップのスペクトル注意機構により、ホップ単位および関係単位で不正に関連する手がかりを重み付けする。",
+    "methodEn": "Generates noise-perturbed node-feature views under a cosine schedule and uses contrastive learning to stabilize representations, with a multi-hop spectral attention module that weights hop-level and relation-level fraud-relevant cues.",
+    "validation": "主に3つの公開ベンチマークで評価し、1%学習設定において、元のグラフ不正検知ベースラインおよび4つの最近のプロトコル整合的なグラフ異常・不正検知ベースラインに対し一貫した改善を報告している。分割の安定性、学習比率、オーバーサンプリングの代替手法、アブレーション、拡散スケジュール、実行時間とメモリ消費についての追加分析も示している。",
+    "validationEn": "Evaluated primarily on three public benchmarks, reports consistent improvements over original fraud baselines and four recent graph anomaly/fraud baselines in the 1% training setting, plus additional analyses on split stability, training ratios, ablations, diffusion schedules, runtime, and memory.",
+    "discussion": "アブストラクトは約6万件の私有の通信事業者取引データセットを私的なケーススタディとしてのみ報告しており、その結果は公開ベンチマークの結果と区別して解釈する必要がある。比較対象の各ベースラインの具体的な名称や改善幅の数値は記載されていない。",
+    "discussionEn": "The abstract reports a proprietary telecom dataset only as a private case study, so its results should be read apart from the public benchmarks; baseline names and numerical gains are not given in the abstract.",
+    "abstractJa": "グラフに基づく不正検知は大規模な取引システムを守るうえで不可欠であり、検知されない異常は多大な金銭的損失やセキュリティリスクにつながりうる。実世界の不正グラフは、相互に関連する2つの課題を抱えている。一つは、検証済みの不正ラベルが少なく良性アカウントに大きく偏るという、疎で不均衡な教師信号である。もう一つは表現の希釈であり、空間的なメッセージパッシングは巧妙に偽装された異常を過平滑化しうる一方、スペクトルフィルタは不正に関連する中高周波の不規則性を抑制しうる。これらの課題に対処するため、本研究では、拡散誘導型の特徴拡張、対照表現学習、マルチホップのスペクトル注意機構を統合した、少数教師のグラフ不正検知のための統一フレームワークADC-GNN（Attention-guided Diffusion-Contrastive Graph Neural Network）を提案する。拡散の構成要素は、トポロジーを生成するグラフ拡散モデルではなく、特徴空間におけるノイズ除去型のデータ拡張機構として定式化されている。すなわち、コサインスケジュールの下でノイズを加えたノード特徴量のビューを構成し、摂動をまたいでノード表現を安定させるために対照学習を用いる。スペクトル注意モジュールは、不正に関連するホップレベルおよび関係レベルの手がかりを適応的に強調する。ADC-GNNは主に3つの公開ベンチマークで評価し、補足として約6万件の私有の実世界通信取引データセットを私的なケーススタディとして報告する。1%の学習設定の下で、ADC-GNNは公開ベンチマークにおいて、元のグラフ不正検知ベースラインおよびプロトコル整合的な4つの最近のグラフ異常・不正検知ベースラインに対して一貫した改善を達成する。分割の安定性、学習比率、オーバーサンプリングの代替手法、モジュール単位のアブレーション、拡散スケジュール、実行時間およびメモリ消費の比較に関する追加分析により、ADC-GNNの有効な動作領域がさらに明らかにされている。",
+    "nextReads": [
+      {
+        "label": "Semi-Supervised Classification with Graph Convolutional Networks (2016)",
+        "id": null
+      },
+      {
+        "label": "Graph Contrastive Learning with Augmentations (2020)",
+        "id": null
+      },
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2606.28467v1": {
+    "titleJa": "オフィス機器単位のエネルギー異常検知とLLM推奨のためのエージェント型AIパイプライン",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "オフィスビルにおける機器単位のエネルギー異常検知に対し、時系列予測、LSTM変分オートエンコーダによる異常検知、検索拡張のLLM推論を組み合わせ、優先度付きの保守推奨を生成するエージェント型パイプラインを提案している。",
+    "whatEn": "Proposes an end-to-end agentic pipeline for appliance-level energy anomaly detection in office buildings, combining time-series forecasting, an LSTM-VAE anomaly detector, and retrieval-augmented LLM reasoning to generate prioritized maintenance recommendations.",
+    "novel": "著者らは、非専門の施設管理者にとって扱いやすい、優先度付きで実行可能な保守推奨を生成するエンドツーエンドのエージェント型パイプラインを主張している。また、動的な検索によって全情報源を用いる静的検索と同等の性能を保ちながら、イベントごとの文脈情報源の数を減らせると述べている。",
+    "novelEn": "The authors claim an end-to-end agentic pipeline producing prioritized, actionable maintenance recommendations for non-expert facility managers, and that dynamic retrieval matches full static retrieval while reducing context sources per event.",
+    "method": "7台のオフィス機器をSSAとLSTMのハイブリッド予測モデルで追跡し、機器ごとの注意機構付きLSTM変分オートエンコーダで異常な日次消費のエピソードを検出する。その後、文脈エージェント、診断エージェント、レポートエージェントからなる3段階のLangChainパイプラインが、RAG情報源と反省的メモリ層を用いて構造化された診断と報告を生成する。",
+    "methodEn": "Tracks seven office appliances with a hybrid SSA-LSTM forecaster and flags abnormal daily consumption with per-appliance LSTM-VAEs with attention, followed by a three-stage LangChain pipeline (Context, Diagnosis, Report agents) using RAG sources and a reflective memory layer.",
+    "validation": "16シナリオのベンチマークで予測モデル、機器別閾値を用いた異常検知器、LLMの推論を評価し、5種のLLMバックエンドを静的検索と動的検索で比較した。動的検索は全バックエンドで静的検索と同等であり、イベントあたりの平均文脈情報源数は6件から3〜6件に減少したと報告している。最良のバックエンドは70点閾値で100%の合格率と90.4/100点を記録し、完全ローカルの7Bパラメータモデルも全16シナリオに合格したとしている。",
+    "validationEn": "Evaluated forecasting, anomaly detection with appliance-specific thresholds, and LLM reasoning on a 16-scenario benchmark comparing five LLM backends under static vs. dynamic retrieval; the best backend scored 90.4/100 with a 100% pass rate at a 70-point threshold, and a local 7B model passed all 16 scenarios.",
+    "discussion": "16シナリオのベンチマークによる評価であり規模は限定的である。アブストラクトはシナリオが実データに基づくのか合成なのか、5種のLLMバックエンドの具体名、閾値の設定方法、実運用での結果については明示していない（推測として、実運用での有効性は本アブストラクトからは確認できない）。",
+    "discussionEn": "The evaluation rests on a 16-scenario benchmark of limited scale. The abstract does not state whether scenarios are real or synthetic, name the five LLM backends, describe how thresholds were set, or report deployment results, so operational effectiveness is not established by the abstract.",
+    "abstractJa": "オフィスビルにおける機器単位のエネルギー監視は、非専門の施設管理者が扱いにくいノイズの多いアラートを生み出している。本論文では、深層時系列予測、変分的な異常検知、およびLLMに基づく推論を組み合わせ、優先順位付きで実行可能な保守推奨を生成するエンドツーエンドのエージェント型パイプラインを提案する。本システムは、特異スペクトル解析（SSA）とLSTMを組み合わせたハイブリッド予測モデルを用いて7台のオフィス機器を追跡し、機器ごとに注意機構付きのLSTM変分オートエンコーダ（VAE）を適用して、異常な日次消費のエピソードを検出する。3段階のLangChainパイプラインは、まず文脈エージェントが、中核となる3つのRAG情報源（機器の信頼性、時間別ベースライン、専門家知識）を常に検索し、イベントの特性に応じて最大3つ（予測文脈、異常履歴、全体ベースライン）を条件付きで追加する。これは推論ステップ8回を上限とする。診断エージェントは根拠を構造化されたJSON診断に変換し、レポートエージェントが人間が読める文章を作成する。反省的なメモリ層がオペレータのフィードバックを取り込む。ダッシュボードには、リアルタイムの30分先予測、日内消費量、前日の異常レポート、フィードバックフォームが表示される。予測モデル、機器別閾値を用いた異常検知器、およびLLMの推論を、持続的・一時的なスパイク、予期しない停止、システム全体のイベントを含む16シナリオのベンチマークで評価し、静的検索と動的検索の下で5種のLLMバックエンドを比較する。動的検索は全バックエンドにおいて完全な静的検索と同等の結果を示し、イベントあたりの平均文脈情報源数を6件から3〜6件に削減している。最良のバックエンドは、70点閾値で100%の合格率と90.4/100点を記録し、完全にローカルで動作する7Bパラメータモデルは16シナリオすべてに合格している。",
+    "nextReads": [
+      {
+        "label": "Auto-Encoding Variational Bayes (2013)",
+        "id": null
+      },
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": null
+      },
+      {
+        "label": "Reflexion: Language Agents with Verbal Reinforcement Learning (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2606.28048v1": {
+    "titleJa": "DG^VoiC：実際のコールセンター条件下での不正調査のための話者クラスタリング",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "話者クラスタリング",
+    "taskEn": "Speaker Clustering",
+    "proposedMethod": "DG^VoiC",
+    "datasets": [],
+    "what": "匿名化された実際のコールセンター音声を対象に、話者埋め込みのスライディングウィンドウ抽出とコサイン類似度に基づくクラスタリングにより、通話をまたいで繰り返し現れる話者を結びつけ、保険金の不正調査を支援する音声クラスタリング枠組みDG^VoiCを提案している。",
+    "whatEn": "Proposes DG^VoiC, a voice clustering framework that anonymises real call-centre audio, extracts sliding-window speaker embeddings, and clusters them by cosine similarity to link repeated speakers across insurance claims for fraud investigation.",
+    "novel": "著者らは、通話をまたいで繰り返し現れる話者の同一性を保険金詐欺の調査において未活用の手がかりとして位置づけ、機密情報に整合した匿名化と音声前処理を組み合わせた実際の電話環境での話者クラスタリングを主張している。",
+    "novelEn": "The authors frame repeated speaker identity across calls as an underused investigative signal for insurance fraud and claim a speaker clustering pipeline with sensitive-information-aligned anonymisation under real telephony conditions.",
+    "method": "機密情報に整合した匿名化、音声に特化した前処理、スライディングウィンドウによる話者埋め込みの抽出、およびコサイン類似度に基づくクラスタリングを組み合わせ、実際の電話環境下で同一話者を特定する。",
+    "methodEn": "Combines sensitive-information-aligned anonymisation, speech-focused preprocessing, sliding-window speaker embedding extraction, and cosine-similarity-based clustering to identify repeated speakers under real telephony conditions.",
+    "validation": "121件の録音で評価し、人間が合意した22の話者クラスタに属する56サンプルの厳選された参照サブセットで検証した。最良の構成はAMI 96%、ARI 95%、completeness 98%、homogeneity 100%、V-measure 99%を達成したと報告している。",
+    "validationEn": "Evaluated on 121 recordings, with a curated reference subset of 56 samples in 22 human-agreed speaker clusters; the best configuration reports 96% AMI, 95% ARI, 98% completeness, 100% homogeneity, and 99% V-measure.",
+    "discussion": "検証に用いた参照サブセットは56サンプルと小規模であり、結果の一般化には慎重さが必要である（推測）。埋め込みモデルの名称、閾値の設定、誤って同一話者と結びつけた場合の影響、実際の不正検知における成果は記載されていない。",
+    "discussionEn": "The validation relies on a small reference subset of 56 samples, so generalization should be treated with caution (an inference). The abstract does not name the embedding model or thresholds, nor report the effect of false speaker links or actual fraud-detection outcomes.",
+    "abstractJa": "保険金詐欺は依然として高いコストを伴い、運用上も困難であり、特に多くの顧客との対話が事故受付（FNOL）から始まるコールセンターの業務でその傾向が強い。近年の不正検知手法は主に構造化データ、テキスト、または画像に依拠しているが、通話をまたいで繰り返し現れる話者の同一性は、調査のための手がかりとして十分に活用されていない。本論文では、匿名化された実際のコールセンター音声を対象に、顧客の本人確認と複数プロファイル間の話者の紐付けを行う音声クラスタリング枠組みDG^VoiCを提案する。本手法は、機密情報に整合した匿名化、音声に特化した前処理、スライディングウィンドウによる話者埋め込みの抽出、およびコサイン類似度に基づくクラスタリングを組み合わせ、実際の電話環境下で繰り返し現れる話者を特定する。本手法は121件の録音で評価され、人間が合意した22の話者クラスタに属する56サンプルの厳選された参照サブセットが検証に用いられた。最良の構成は、AMI 96%、ARI 95%、completeness 98%、homogeneity 100%、V-measure 99%を達成した。これらの結果は、話者クラスタリングが、分析者が話者の一貫性を検証し、顧客間で繰り返し現れる声を抽出する助けとなることにより、不正調査に対する強力な追加の手がかりを提供しうることを示している。",
+    "nextReads": [
+      {
+        "label": "ECAPA-TDNN: Emphasized Channel Attention, Propagation and Aggregation in TDNN Based Speaker Verification (2020)",
+        "id": null
+      },
+      {
+        "label": "WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing (2021)",
+        "id": null
+      },
+      {
+        "label": "X-Vectors: Robust DNN Embeddings for Speaker Recognition (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2606.28011v1": {
+    "titleJa": "検知から行動へ：LLMエージェントによる故障許容制御",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障許容制御",
+    "taskEn": "Fault-Tolerant Control",
+    "proposedMethod": null,
+    "datasets": [
+      "Mixing Module",
+      "Continuous Stirred-Tank Reactor (CSTR)"
+    ],
+    "what": "故障検知の出力を、プラント固有の知識に基づく制約を考慮した回復行動へ変換するため、マルチエージェントのLLMワークフロー、プラントのデジタルツイン、CPSModオントロジー上のグラフRAGを組み合わせた、エージェント型の能動的故障許容制御の枠組みを提案している。",
+    "whatEn": "Proposes an agentic LLM framework for active fault-tolerant control that turns fault detection outputs into constraint-aware recovery actions, coupling a multi-agent workflow, a Digital Process Plant Twin for pre-execution simulation, and a Graph RAG layer over the CPSMod ontology.",
+    "novel": "著者らは、検知から検証済みの是正行動に至るまでを一貫して扱うエージェント型の枠組みを主張し、CPSModオントロジーに基づく関係認識型の多段検索を用いる点を新規性として挙げている。また、作動の前にインターロックや運転範囲に対する決定論的な検証を行い、時間枠内に許容可能な計画が見つからない場合は安全フォールバックへ引き渡すと述べている。",
+    "novelEn": "The authors claim an agentic framework from detection to validated corrective action, using relation-aware multi-hop retrieval over the CPSMod ontology, deterministic validation against interlocks and envelopes before actuation, and a safety fallback when no plan is found in time.",
+    "method": "監視・計画・行動生成・シミュレーション・検証・再プロンプトに分かれたマルチエージェントの流れにより、最小リスクの状態機械回復経路と離散指令または連続設定値の調整を生成する。生成された行動は、作動前にインターロック、運転範囲、動的実現可能性に対して決定論的に検証される。",
+    "methodEn": "A multi-agent workflow (monitoring, planning, action synthesis, simulation, validation, reprompting) generates minimal-risk state-machine recovery paths and discrete or continuous setpoint adjustments, which are deterministically validated against interlocks, envelopes, and dynamic feasibility before actuation.",
+    "validation": "離散バッチの混合モジュールと、閉ループPID制御下の連続攪拌槽型反応器（CSTR）の2つのシミュレーションベンチマークで評価したと述べている。GPT-4o-miniおよびGPT-4.1-miniといった軽量LLMを用い、意味的に根拠付けられたエージェントが、プロセス動特性に適合する遅延予算内で有効な回復判断を導出できたと報告している。",
+    "validationEn": "Evaluated in simulation on a discrete batch Mixing Module and a continuous CSTR under closed-loop PID regulation, using GPT-4o-mini and GPT-4.1-mini, reporting that the agents derived valid recovery decisions within latency budgets compatible with process dynamics.",
+    "discussion": "評価はシミュレーションに限られており、実プラントでの検証は本アブストラクトには記載されていない。また、故障の種類数、回復成功率の数値、具体的な遅延値、他のLLMとの比較も示されていない。",
+    "discussionEn": "According to the abstract, the evaluation is simulation-only; it does not report physical plant validation, numerical success rates, specific latency values, or comparisons with other LLMs.",
+    "abstractJa": "本研究は、故障検知の出力を、プラント固有の知識に基づいて制約を考慮した回復行動へと変換する、能動的故障許容制御（FTC）のためのエージェント型大規模言語モデル（LLM）枠組みを提案する。本手法は次の3要素を組み合わせる。(i) オペレータの業務を監視・計画・行動生成・シミュレーション・検証・再プロンプトに分解するマルチエージェントの流れ、(ii) プラントのデータ、モデル、および実行前試験のためのシミュレーションサービスを提供するデジタルプロセスプラントツイン（DPPT）、(iii) CPSModオントロジー上に構築されたグラフ検索拡張生成（Graph RAG）層である。CPSModは、プラントの知識（構造、機能、ハイブリッドダイナミクス、制御文脈、故障の意味）をグラフとして整理し、エージェントに関係を考慮した多段の検索を可能にする。是正行動は、最小リスクの状態機械による回復経路と、それに対応する離散指令または連続設定値の適応として生成され、作動の前にインターロック、運転範囲、動的実現可能性に対して決定論的に検証される。限られた時間枠内で許容可能な計画が見つからない場合、制御は安全フォールバックに引き渡される。本枠組みは、離散バッチの混合モジュールと、閉ループPID制御下の連続攪拌槽型反応器（CSTR）という2つの代表的なベンチマークでシミュレーション評価される。軽量なLLM（GPT-4o-miniおよびGPT-4.1-mini）を用いた結果は、意味的に根拠づけられたエージェントが、それぞれのプロセス動特性に適合する遅延予算内で有効な回復判断を導出できることを示しており、離散および連続の双方のFTCタスクにおいて、検知から検証済みの是正行動に至る実用的な道筋を示している。",
+    "nextReads": [
+      {
+        "label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)",
+        "id": null
+      },
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": null
+      },
+      {
+        "label": "Graph Retrieval-Augmented Generation: A Survey (2024)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "2609.05091v1": {
+    "titleJa": "較正済み融合による学習不要な論理・構造異常検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MVTec-LOCO",
+      "MVTec-AD"
+    ],
+    "what": "産業用異常検知で、局所的なテクスチャ破損（構造的異常）と物体数・構成・配置の大域ルール違反（論理的異常）の両方を扱うため、凍結表現のみを用いる学習不要の枠組みに、正常画像の統計量で異種の異常手がかりを揃える正常集合較正を導入し、相補的な手がかりを融合する検出器を提案している。",
+    "whatEn": "Proposes a training-free industrial anomaly detector that handles both structural anomalies (local texture corruption) and logical anomalies (violations of global rules on object count, composition, or arrangement) by fusing complementary frozen cues. A normal-set calibration aligns heterogeneous anomaly cues using statistics from normal images.",
+    "novel": "著者らは、カテゴリ固有の部品モデルや追加学習、部品レベルの教師信号を必要とせずに、学習不要の異常検知へ物体数を数える能力を導入できることを主張している。また、正常画像の統計量による較正により、異種の異常手がかりを統一された学習不要の枠組みで直接融合できるとしている。",
+    "novelEn": "The authors claim that counting ability can be introduced into training-free anomaly detection without additional training or part-level supervision, and that normal-set calibration enables direct fusion of heterogeneous anomaly cues within a unified training-free framework.",
+    "method": "凍結された表現から得られる複数の異常手がかりを、正常画像集合から計算した統計量で較正し、その相補的な手がかりを組み合わせることで、論理的異常と構造的異常の両方に対応する検出器を構成する。",
+    "methodEn": "Calibrates heterogeneous anomaly cues from frozen representations using statistics computed on normal images, then combines the complementary frozen cues in a detector intended for both logical and structural anomalies.",
+    "validation": "MVTec-LOCOでの画像レベルAUROCは論理的異常89.0、構造的異常95.9、平均92.5であり、比較した学習不要検出器の中で最良と報告している。構造的異常版はMVTec-AD（画像AUROC 99.1）でPatchCoreと一致するとしている。",
+    "validationEn": "On MVTec-LOCO, the authors report image-level AUROCs of 89.0 (logical) and 95.9 (structural), averaging 92.5, the best among the training-free detectors compared. They report that the structural variant matches PatchCore on MVTec-AD (99.1 image AUROC).",
+    "discussion": "アブストラクトは、ネットワーク学習や部品アノテーションを必要とする手法に対して「競争力がある」と述べるにとどまり、優位性は主張していない。論理的異常の性能（89.0）は構造的異常（95.9）より低い。計算コストや推論時間は記載されていない。",
+    "discussionEn": "The abstract claims only that the method remains competitive with methods requiring network training or part annotations, not that it is superior. Logical-anomaly AUROC (89.0) is lower than structural (95.9). The abstract does not report computational cost or inference time.",
+    "abstractJa": "産業用異常検知は、2種類の欠陥群を扱わなければならない。すなわち、局所的なテクスチャ破損として現れる構造的異常と、物体の数・構成・配置に関する大域的ルールに違反する論理的異常である。既存の検出器は通常、一方を優先して他方を犠牲にしている。特に、学習不要の手法は凍結された表現を効果的に活用するが、物体数の明示的な概念を欠いている。一方、物体数を扱う手法は通常、カテゴリ固有の部品モデリングに依存する。本研究では、追加の学習や部品レベルの教師信号を必要とせずに、学習不要の異常検知に計数能力を導入できることを示す。我々の中核的なアイデアは、正常画像の統計量を用いて異種の異常手がかりを揃える正常集合較正であり、これにより統一された学習不要の枠組みの中で直接融合が可能になる。この較正に基づき、本検出器は相補的な凍結手がかりを組み合わせ、論理的異常と構造的異常の双方に対処する。MVTec-LOCOにおいて、本手法は論理的異常と構造的異常に対してそれぞれ89.0と95.9の画像レベルAUROCを達成し、平均92.5となった。これは比較対象の学習不要検出器の中で最良である。ネットワーク学習や部品アノテーションを必要とする手法と比べても競争力を保っており、その構造的異常版はMVTec-AD（画像AUROC 99.1）でPatchCoreと一致する。このことは、提案する較正が論理的異常検知を超えて一般化しうることを示唆している。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization (2022)",
+        "id": null
+      },
+      {
+        "label": "Training-Free Anomaly Detection with Frozen Foundation Model Features (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2609.05066v1": {
+    "titleJa": "弱教師ありビデオ異常検知のための適応的多粒度時系列モデリング",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "弱教師あり動画異常検知（WSVAD）で多く用いられる多重インスタンス学習が、手作業で設計された固定的な時間事前分布に依存する問題に対し、動画の時間粒度ごとに適応する時系列モデリング枠組みを提案している。",
+    "whatEn": "Proposes an adaptive temporal modeling framework for weakly supervised video anomaly detection (WSVAD) that replaces the rigid, hand-crafted temporal priors of multiple instance learning with modules operating at multiple temporal granularities.",
+    "novel": "著者らは、固定的な時間事前分布の代わりに、長距離の時間依存性を捉える時間洗練モジュール、事象境界を時間的不連続性から特定する適応的事象分割モジュール、固定的なtop-k集約を置き換える類似度ベースの適応融合戦略を組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining a Temporal Refinement Module, an adaptive Event Segmentation Module that finds event boundaries via temporal discontinuity analysis, and an adaptive similarity-based fusion that replaces fixed top-k aggregation.",
+    "method": "動的位置符号化と学習可能なクラストークンを用いる時間洗練モジュールで長距離依存性を捉えながら大域的表現を抽出し、時間的不連続性解析で事象境界を特定して得た事象レベル表現と、スニペットレベルの予測を、意味的関連性に基づく類似度融合で動画レベルの予測へ統合する。",
+    "methodEn": "A Temporal Refinement Module uses dynamic positional encoding and a learnable class token to model long-range dependencies; an Event Segmentation Module aggregates snippets into event-level representations using temporal discontinuity; and an adaptive similarity-based fusion integrates snippet- and event-level scores into video-level predictions.",
+    "validation": "2つのベンチマークでの広範な実験により、提案枠組みが最先端手法を一貫して上回ったと報告している。ベンチマーク名や具体的な数値は、アブストラクトには記載されていない。",
+    "validationEn": "Extensive experiments on two benchmarks are reported to show that the framework consistently outperforms state-of-the-art methods. The abstract does not name the benchmarks or report numerical results.",
+    "discussion": "アブストラクトには使用したベンチマーク名、具体的な精度数値、計算コスト、既存手法との差の大きさは記載されていない。「一貫して上回る」という記述の範囲は、アブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not name the two benchmarks, report numerical metrics or compute cost, or quantify the margin over baselines, so the scope of the claim of consistent outperformance cannot be verified from the abstract alone.",
+    "abstractJa": "動画監視データの規模が手作業による注釈の能力を上回るにつれ、弱教師あり動画異常検知（WSVAD）が重要な研究領域として浮上している。既存の多くのアプローチは、異常スコアリングを監督するために、硬直的で手作業で設計された時間事前分布に依存する多重インスタンス学習（MIL）の枠組みでWSVADを定式化している。しかしながら、このような定式化は、実世界の動画に見られる異常の持続時間や時間的ダイナミクスの大きな変動への適応性が限られており、スニペットレベルの予測が不安定または信頼できないものになることが多い。この限界に対処するため、我々は動画ダイナミクスの変動を複数の時間粒度にわたって明示的に扱う、WSVADのための適応的時間モデリング枠組みを提案する。まず、動的位置符号化と学習可能なクラストークンを活用して長距離の時間依存性をモデル化するとともに、安定した大域的な動画レベル表現を抽出する時間洗練モジュール（TRM）を導入する。次に、頻度や持続時間が異なる異常事象を捉えるため、時間的不連続性の解析によって事象境界を特定し、スニペット特徴を識別力の高い事象レベル表現へ集約する適応的事象分割モジュール（ESM）を開発する。最後に、スニペットレベルおよび事象レベルの予測に対して、固定的なtop-k集約のヒューリスティクスを、大域的な意味的関連性に置き換えることで異常スコアを動画レベルの予測へ動的に統合する、適応的な類似度ベースの融合戦略を提案する。2つのベンチマークでの広範な実験により、提案枠組みが最先端手法を一貫して上回ることが示される。",
+    "nextReads": [
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Weakly-Supervised Video Anomaly Detection with Robust Temporal Feature Magnitude Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Video Anomaly Detection: A Review (2024)",
+        "id": "2409.05383v1"
+      }
+    ]
+  },
+  "2609.04913v1": {
+    "titleJa": "ARIA：車載インフォテインメントシステムの自律テストのためのエージェント型フレームワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "ARIA",
+    "datasets": [],
+    "what": "車載インフォテインメントの検証を、画面上の視覚的操作によって自律的に行うマルチエージェントLLMフレームワークARIAを提案している。単文のシナリオから操作、判定、再現可能なスクリプト、視覚的証跡までを生成する。",
+    "whatEn": "Presents ARIA, a multi-agent LLM framework that autonomously runs end-to-end tests on Android infotainment systems through visual interaction, generating reports, reproducible scripts, and visual evidence from single-sentence test scenarios.",
+    "novel": "著者らは、単一または二重のエージェント構成で知覚・計画・操作選択・検証を一度に担わせる既存のLLM駆動型フレームワーク（主にWeb・モバイル対象）と異なり、四つの専門エージェントによる閉ループのパイプラインを用いる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty over single- and dual-agent LLM frameworks, which mostly target web or mobile apps, by using a closed-loop pipeline of four specialized agents per step plus a report stage for infotainment testing.",
+    "method": "単文で記述されたシナリオ（経路、操作、期待結果）を入力として、四つの専門エージェントからなる閉ループのパイプラインで各ステップを実行し、最後にレポート段階で結果をまとめる。視覚的な操作を通じてAndroid搭載のインフォテインメントシステムを試験する。",
+    "methodEn": "Takes single-sentence scenarios (path, action, expected outcome) and runs each step through a closed-loop pipeline of four specialized agents followed by a report stage, interacting with an Android infotainment system via visual interaction.",
+    "validation": "製造元の実機Androidインフォテインメントシステムで30シナリオを評価し、28件（93.3%）に判定を出し（2件はエラー）、そのうち20件（71.4%）が正解と一致したと報告している。既知の5件の欠陥をすべて検出し、誤って合格とされた欠陥はなかった。単一エージェントのベースラインは初回の誤検知率が高く（72.0%対52.6%）、多エージェント設計の有効性を示したとしている。",
+    "validationEn": "On a manufacturer's physical Android infotainment system across 30 scenarios, the authors report 28 completed with a verdict (93.3%; 2 errored), of which 20 (71.4%) matched ground truth. All 5 known defects were caught, and no fault passed as working. A single-agent baseline showed a higher first-pass false-positive rate (72.0% vs. 52.6%).",
+    "discussion": "アブストラクトによれば、誤検知8件はナビゲーションや画像認識の限界、サポートされないジェスチャーに起因するとされ、低い誤検知許容度との間にコストのトレードオフがあることが示されている。試験の再現性は繰り返し実行で報告されているが、対象は単一の実機システムである。",
+    "discussionEn": "According to the abstract, the 8 false positives stem from navigation and image-recognition limits and unsupported gestures, and the authors note a trade-off with low false-positive tolerance. The evaluation is reported on a single physical infotainment system.",
+    "abstractJa": "車載インフォテインメントの検証は依然として手作業のテストに頼っており、それは遅く、コストが高く、アジャイルなリリースやOTA更新には適合しない。スクリプトによる自動化は部分的な解決にしかならない。テストのロジックが実装と結合するため、脆く保守負荷の高いテストスイートとなるからである。既存のLLM駆動型フレームワークは主にWebやモバイルアプリを対象とし、単一または二重のエージェント構成を用いるため、一つないし二つのモデルに知覚・計画・操作選択・検証を同時に負わせる。その結果、インフォテインメントの複雑さのもとで幻覚や非生産的な探索ループが生じやすい。本研究では、Androidインフォテインメントシステムに対して視覚的操作を通じて端から端までのテストを自律的に実行する、マルチエージェントLLMフレームワークARIA（Autonomous Real-time Infotainment Assessment）を提案する。ARIAは、各ステップにおいて四つの専門エージェントからなる閉ループのパイプラインと、その後のレポート段階を用いる。単文のシナリオ（経路、操作、期待結果）から、ARIAは操作を実行し、レポート、再現可能なスクリプト、各ステップの視覚的証跡を生成する。製造元の実機Androidインフォテインメントシステム上で30シナリオを評価した結果、ARIAは28件（93.3%）に判定を出し（2件はエラー）、そのうち20件（71.4%）が正解と一致した。既知の5件の欠陥すべてを検出し、動作不良の欠陥が合格とされることはなかった。その8件の誤検知は、ナビゲーションや画像の限界、サポートされないジェスチャーに起因する。これは、マルチエージェントLLMが産業的にインフォテインメントのテストを実行できることを示す一方で、低い誤検知許容度の代償も明らかにしている。単一エージェントのベースラインは、多エージェント設計の価値を裏付ける。初回のパスでは、より強力なモデルによる再検討によって差が縮まる前に、はるかに高い誤検知率（72.0%対52.6%）を示し、ナビゲーション上の困難を系の故障と取り違えている。初回の結果と再検討後の結果、およびシナリオごとのトークン数、呼び出し回数、コストを報告する。また、繰り返し実行により、安定性が複雑さに応じて変化すること、欠陥検出は完全に一貫していることを示し、視覚的テストのCI統合へ向かうことを示唆している。",
+    "nextReads": [
+      {
+        "label": "Vision-Language Models for GUI Agents: A Survey (2025)",
+        "id": null
+      },
+      {
+        "label": "Multi-Agent Collaboration Mechanisms: A Survey of LLMs (2025)",
+        "id": null
+      },
+      {
+        "label": "Automated GUI Testing for Mobile Apps with Large Language Models (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2609.04840v1": {
+    "titleJa": "多拠点産業用予知保全のための長期予測トランスフォーマーと分位点故障予測",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": "TQRNN30d",
+    "datasets": [],
+    "what": "長期の予知保全に向けて、分位点回帰ニューラルネットワーク（QRNN）による特徴抽出と多系統の時間的融合分類器を組み合わせたTQRNN30dを提案し、30日先の劣化の判定が可能かを評価している。",
+    "whatEn": "Proposes TQRNN30d, which combines a dual-stage quantile regression neural network (QRNN) feature extractor with a multi-stream temporal fusion classifier, to evaluate whether a conditional-quantile representation supports long-horizon predictive maintenance decisions over a 30-day window.",
+    "novel": "著者らは、明示的な条件付き分位点表現が長期予知保全問題に対する有益な分類器インターフェースを提供するかを検証するという問いを立てている。提案するゲート付き残差処理、因果的再帰エンコーダ、メタデータ条件付きの多モーダル注意機構の組み合わせを、この目的の中心として位置づけている。",
+    "novelEn": "The authors frame the work as testing whether an explicit conditional-quantile representation provides an informative classifier interface for long-horizon predictive maintenance, combining gated residual processing, causal recurrent encoding, and metadata-conditioned cross-modal attention.",
+    "method": "81チャネルの機械の挙動を毎時の単語として324次元の分位点状態表現に写像し、720時間分を30日の文書として長期モデルへ入力する。分位点状態、動的共変量、チャネルごとの静的メタデータ、168時間の潜在履歴ストリームを融合し、長期の遅延成分として不安定性を考慮した補助信号を組み込む。",
+    "methodEn": "Maps each hourly word of 81-channel machine behaviour to a 324-dimensional quantile-state representation and feeds 720 hourly words as a 30-day document. Fuses quantile states with dynamic covariates, static metadata, and a 168-hour latent-history stream, with a bounded instability-aware auxiliary signal at the longest horizon.",
+    "validation": "機械単位で分割した43/14/15の学習・検証・テストの配分による、72台の機械・9工場でのデータ評価を報告している。30日時点でF1 79.97%、再現率80.18%、適合率81.82%、精度82.39%、ROC-AUC 0.820を達成し、7日・14日・30日の固定閾値比較で18のベースラインすべてを上回ったとしている。",
+    "validationEn": "Evaluation uses a machine-disjoint 43/14/15 train/validation/test split across 72 machines in nine facilities. At 30 days, the authors report 79.97% F1, 80.18% recall, 81.82% precision, 82.39% accuracy, and 0.820 ROC-AUC, leading all 18 baselines at the 7-, 14-, and 30-day fixed-threshold comparisons.",
+    "discussion": "アブストラクトは、結果が観測された同質な9工場の機群内での未知の機械への性能を支持するものであり、未知の拠点、未知の設備、他分野への一般化は立証していないと明記している。",
+    "discussionEn": "The abstract explicitly states that the results support held-out-machine performance within the observed homogeneous nine-facility fleet but do not establish unseen-site, cross-equipment, or cross-sector generalisation.",
+    "abstractJa": "長期の予知保全では、計画期間が時間単位ではなく日単位で測られる中で、緩やかに進行する劣化と、正常な運転状態の変動とを区別するモデルが求められる。本論文は、明示的な条件付き分位点表現が、この問題に対して有益な分類器インターフェースを与えるかを評価する。提案するTQRNN30d枠組みは、二段階の分位点回帰ニューラルネットワーク（QRNN）特徴抽出器と、多系統の時間的融合分類器を組み合わせる。81チャネルの機械挙動の毎時の単語は、324次元の分位点状態表現に写像され、720個の順序付けられた毎時単語が、長期モデルに与える30日分の文書を構成する。分類器は、分位点状態を動的共変量、チャネルごとの静的メタデータ、168時間の潜在履歴ストリームと融合し、ゲート付き残差処理、因果的再帰エンコーディング、メタデータ条件付きの多モーダル交差注意を用いる。1単語先の予測誤差の持続的な発散から導かれる、有界な不安定性を考慮した信号が、最も長い期間において補助的な記憶の変調を与える。評価は、9つの製造工場にまたがる72台の機械を用いて、機械単位で分離した43/14/15の学習・検証・テストの配分で行われる。30日時点で、TQRNN30dはF1 79.97%、再現率80.18%、適合率81.82%、精度82.39%、ROC-AUC 0.820を達成する。7日、14日、30日の固定閾値比較において、評価した18のベースラインすべてを上回り、14日における F1の優位性が最も大きい。結果は、観測された同質な9工場の機群の内部で、未見の機械に対する性能を支持するものであるが、未見の拠点、異なる設備、他分野への一般化は立証しない。",
+    "nextReads": [
+      {
+        "label": "Quantile Regression Neural Networks for Time Series Forecasting (2019)",
+        "id": null
+      },
+      {
+        "label": "Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting (2019)",
+        "id": "1912.09363"
+      },
+      {
+        "label": "Deep Learning for Predictive Maintenance: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2609.04775v2": {
+    "titleJa": "産業用外観検査のためのライフサイクル・有用性認識型メタデータ情報ネットワーク（LUMIN）：プラグイン型サンプラーパイプラインによる高速化",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PSP",
+    "datasets": [],
+    "what": "産業用異常検知におけるメモリバンク構築の遅延と推論効率の課題に対し、18次元の画素メタデータと五つの視覚プラグインを用いる四段階のサンプリングパイプラインPSPと、類似度計算および画素サンプリングの工学的最適化を提案している。LUMINはその検証のための軽量ネットワークとして位置づけられている。",
+    "whatEn": "Targets the memory bank construction latency and inference cost of industrial anomaly detection with PSP, a four-stage adaptive memory bank sampling pipeline based on 18-dimensional pixel metadata and five visual plugins, plus engineering optimizations. LUMIN is introduced as a lightweight network used for validation.",
+    "novel": "著者らは、バックボーンの順伝播を必要としない適応的なメモリバンクサンプリングパイプラインPSPと、並列化されたメモリバンク類似度計算、大規模評価のための層別画素サンプリングという工学的最適化を主要な貢献として主張している。",
+    "novelEn": "The authors claim as core contributions PSP, an adaptive memory bank sampling pipeline that requires zero backbone forward passes, along with parallel memory-bank similarity computation and stratified pixel sampling for large-scale evaluation.",
+    "method": "18次元の画素メタデータと五つの補完的な視覚プラグインに基づき、四段階の適応的サンプリングでメモリバンクを構成する。粗いフィルタリングは数値のソートで、メタデータ抽出は一度きりのオフライン処理として扱う。さらに、メモリバンクの類似度計算を並列化し、層別サンプリングで評価時間を削減する。",
+    "methodEn": "Constructs the memory bank through four-stage adaptive sampling based on 18-dimensional pixel metadata and five complementary visual plugins, with coarse filtering done by numerical sorting and metadata extraction as a one-time offline cost. Parallelizes memory bank similarity computation and uses stratified pixel sampling to reduce evaluation time.",
+    "validation": "五つのベンチマークでの実験により、PSPが最先端のサンプリング精度に匹敵しながら、構築コストはほぼランダムサンプリング並みで、FPSより341倍速いと報告している。推論の最適化は、精度の損失をほとんど伴わずに評価時間を20倍削減したとしている。",
+    "validationEn": "Experiments on five benchmarks are reported to show that PSP matches state-of-the-art sampling accuracy at near-random construction cost, 341 times faster than FPS. The inference optimizations are reported to reduce evaluation time by 20 times with negligible accuracy loss.",
+    "discussion": "アブストラクトは、ベンチマーク名を挙げておらず、精度の具体的な数値も示していない。速度の改善倍率は、比較対象のFPS条件に依存すると解釈される。推論最適化の精度損失の大きさは、アブストラクトからは定量的に確認できない。",
+    "discussionEn": "The abstract does not name the five benchmarks or report absolute accuracy figures. The speedup factors are relative to FPS and depend on the comparison setup. The magnitude of accuracy loss from the inference optimizations cannot be quantified from the abstract.",
+    "abstractJa": "産業用異常検知は、二つの工学的ボトルネックに直面している。メモリバンク構築の遅延と推論効率である。従来のサンプリングアルゴリズム（最遠点サンプリング、K平均法など）は、多数のバックボーン順伝播と反復的な距離計算に依存しており、構築時間は数分から数時間に及ぶ。また、多スケール特徴抽出のような重い計算要素は、生産ラインのミリ秒単位のリアルタイム要件を満たすことが難しい。本論文は、産業への展開に向けたサンプリング効率と推論の最適化に焦点を当て、二つの中核的な貢献を行う。（1）PSP（Plugin Sampler Pipeline）：18次元の画素メタデータと五つの相補的な視覚プラグインに基づく四段階の適応的メモリバンクサンプリングパイプラインである。PSPは、バックボーンの順伝播をゼロ回として全てのサンプリングを完了する。粗いフィルタリングは秒未満の数値ソートであり、メタデータ抽出は一度限りのオフラインコストである。PSPは段階的な展開と増分更新をサポートする。（2）二つの工学的最適化戦略：並列化されたメモリバンクの類似度計算（推論のメモリと遅延を95%超削減）と、大規模評価のための層別画素サンプリング（指標を安定に保ったまま計算時間を20倍削減）である。検証のための手段として、極端なセグメンテーションヘッドの圧縮を伴う軽量汎用製造検査ネットワークLUMINを導入し、強力な比較対象に対して精度と効率のフロンティアを体系的に探る。五つのベンチマークでの実験により、PSPはほぼランダムに近い構築コストで最先端のサンプリング精度に匹敵すること（FPSより341倍速い）、また、推論の最適化は精度の損失をほとんど伴わずに評価時間を20倍削減することが示される。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "Coreset Sampling for Efficient Memory Bank Construction in Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2609.04388v1": {
+    "titleJa": "昇格前の候補の比較可能性：適応的ネットワーク侵入検知における条件付き検証",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICIDS2017",
+      "UNSW-NB15",
+      "ToN-IoT"
+    ],
+    "what": "適応的ネットワーク侵入検知で、ドリフト警報後に再学習された挑戦者モデルを現行モデルに置き換える（昇格させる）判断の評価が、挑戦者の構築方法や証拠量に依存しうることを検証し、昇格時の評価手順の統制と報告を求めている。",
+    "whatEn": "Examines whether the evaluation of promoting a retrained challenger classifier over the deployed incumbent in adaptive network intrusion detection depends on how the challenger is constructed and how much evidence supports it, across CICIDS2017, UNSW-NB15 and ToN-IoT.",
+    "novel": "著者らは、ドリフト警報が変化を検出しても挑戦者の昇格を正当化しないという問題設定と、挑戦者の構築と証拠量を統制する評価の枠組みを主張している。現行モデルの前処理を凍結することが昇格の害を過大に見せることを示した点も主要な新規性として位置づけている。",
+    "novelEn": "The authors frame the novelty as the methodological problem that a drift alarm does not establish promotion of a challenger, and show that incumbent-owned frozen preprocessing amplified apparent promotion harm, with conclusions depending on challenger construction and evidence.",
+    "method": "CICIDS2017、UNSW-NB15、ToN-IoTの各データセットで、自己完結型の挑戦者パイプライン、候補サイズの入れ子統制、九つの更新方針の共通比較ハーネス、特徴ベクトルを評価・学習・プローブの役割に一つずつ割り当てる感度分析を用いる。加えて、実トラフィックの時系列でのリプレイも行う。",
+    "methodEn": "Tests challenger promotion on CICIDS2017, UNSW-NB15 and ToN-IoT using self-contained challenger pipelines, nested candidate-size controls, a common-harness comparison of nine update policies, and a sensitivity analysis confining each exact feature vector to one role, with replays on real time-ordered traffic.",
+    "validation": "挑戦者の証拠量を512から2,000サンプルに増やすと、三つのベンチマークで均衡精度が+0.53、+1.67、+0.38ポイント改善し、いずれも統計的に有意であったと報告している。ただし、改善の大きさはベンチマークに依存し、主に誤検知の減少によるとしている。実トラフィックの13回のリプレイでは、常時展開による正味の害は見られなかったとしている。",
+    "validationEn": "Raising candidate evidence from 512 to 2,000 samples per class improved balanced accuracy by +0.53, +1.67 and +0.38 points across the three benchmarks, reported as statistically resolved but benchmark-dependent and driven mainly by fewer false positives. Thirteen replays on real time-ordered traffic showed no net harm from always deploying.",
+    "discussion": "アブストラクトは、政策の順位が挑戦者の比較可能性によって変わり、いずれの政策も全体で支配的ではなかったと述べ、以前の互換性に関する主張が狭まったことを示している。検証は証拠の乏しい挑戦者に有益だが、同等条件では平均的な利益は見られなかった。",
+    "discussionEn": "The abstract reports that policy ordering changed with candidate comparability, no policy globally dominated, and earlier compatibility statements narrowed. Validation helped evidence-disadvantaged challengers but added no average benefit at parity.",
+    "abstractJa": "適応的ネットワーク侵入検知システムは、ドリフト警報の後に分類器を再学習させるが、警報は変化を検出するだけであり、挑戦者（チャレンジャー）が現行モデル（インカンベント）に取って代わるべきであることを立証するものではない。昇格は、後続の攻撃検知を担うモデルを変更するため、セキュリティ上重要である。そして、その評価には方法論上の問題がある。昇格の結論は、挑戦者がどのように構築されたか、またその主張をどれだけの証拠が支持しているかに依存しうるためである。我々はCICIDS2017、UNSW-NB15、ToN-IoTにおいてこの依存性を検証する。その際、自己完結型の挑戦者パイプライン、入れ子になった候補サイズの統制、九つの更新方針の共通ハーネスによる比較、そして、すべての正確な特徴ベクトルを評価・学習・プローブのいずれか一つの役割に限定する最終的な感度分析を用いる。現行モデルが所有する凍結された前処理は、見かけ上の昇格による害を増幅させた。自己完結型の挑戦者パイプラインを用いると、平均的な完全ドリフト時の害は持続しなかった。プールから構築された段階的ドリフトの下で、候補の名目上の証拠を1クラスあたり512から2,000サンプルに引き上げると、昇格は三つのベンチマークで均衡精度において+0.53、+1.67、+0.38ポイント改善した。これらはいずれの場合も正で統計的に明確であったが、ベンチマークに依存する性質が強く、均一ではなく、主に誤検知の減少によるものであった。政策の結論は部分的に頑健であった。政策の順位は候補の比較可能性によって変化し、いずれの政策も全体として支配的ではなく、ラベルなし推定量と較正済みアンサンブルに関する以前の互換性に関する主張は狭められた。同等条件の下では、検証は証拠の面で不利な挑戦者には有益であったが、平均的な利益は加わらなかった。実際の時系列順のトラフィックに対する13回のリプレイでは、常に展開することによる正味の害は見られなかった。昇格を評価する際には、挑戦者の構築と証拠を統制し、報告し、明示的に解釈しなければならない。",
+    "nextReads": [
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)",
+        "id": null
+      },
+      {
+        "label": "Concept Drift Adaptation for Network Intrusion Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "Entente: Cross-silo Intrusion Detection on Network Log Graphs with Federated Learning (2025)",
+        "id": "2503.14284v2"
+      }
+    ]
+  }
+}

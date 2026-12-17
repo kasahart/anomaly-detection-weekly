@@ -1,0 +1,292 @@
+{
+  "2608.08308v2": {
+    "titleJa": "感度モデリングによるオープンワールド意味的セグメンテーション",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "オープンワールド領域分割",
+    "taskEn": "Open-World Segmentation",
+    "proposedMethod": null,
+    "datasets": [
+      "Cityscapes",
+      "BDD-Anomaly"
+    ],
+    "what": "既知クラスのセグメンテーションを行いつつ、追加の教師なしで未知・異常な領域を検出してグループ化する問題を扱い、第3の補完的な感度デコーダを加えたデュアルデコーダ構成を提示している。",
+    "whatEn": "Addresses open-world semantic segmentation, which segments known classes while detecting and grouping novel or anomalous regions without additional supervision, by adding a third complementary sensitivity decoder to a dual-decoder baseline.",
+    "novel": "著者らは、ガウス型プロトタイプや対照的特徴では確実に捉えられない、テクスチャの微細な不規則性と活性化の不安定性を捉える感度デコーダを主要な貢献として挙げ、3つのデコーダの信号が相補的だと主張している。",
+    "novelEn": "The authors identify a sensitivity decoder that captures fine-grained texture irregularities and activation instability, which they argue neither semantic prototypes nor contrastive norms can reliably detect, as their key contribution, with three complementary signals.",
+    "method": "統一されたエンコーダ・デコーダ設計で、ガウス型プロトタイプによるクローズドセット分割、対照的特徴学習による未知領域の分離、センシティビティデコーダによる局所的な活性化の不安定性の推定を組み合わせる。",
+    "methodEn": "Within a unified encoder-decoder, combines Gaussian-prototype closed-set segmentation, contrastive feature learning to isolate unknown regions, and a sensitivity decoder estimating local activation instability across encoder scales.",
+    "validation": "CityscapesおよびBDD-Anomalyでの実験により、異常セグメンテーションと新規クラス発見が改善し、閉集合の精度は競争力を保ったと報告している。BDD-Anomalyでは、ベースラインに対してAUROCが+2.4%、FPR@95TPRが2.5ポイント低下したとしている。",
+    "validationEn": "Experiments on Cityscapes and BDD-Anomaly reportedly improve anomaly segmentation and novel-class discovery while keeping competitive closed-set accuracy. On BDD-Anomaly, AUROC gains +2.4% and FPR@95TPR drops by 2.5 points over the baseline.",
+    "discussion": "アブストラクトは、閉集合の精度の具体的な値や、BDD-Anomalyの構成、他のデータセットでの結果を示していない。新規クラスの発見性能の定量結果も記載されていない。",
+    "discussionEn": "The abstract does not give the closed-set accuracy values, describe the BDD-Anomaly construction, or report results on other datasets. Quantitative novel-class discovery results are not provided.",
+    "abstractJa": "「オープンワールド」の環境では、モデルは既知のカテゴリを認識し、未知または異常な内容を検出しなければならない。従来の意味的セグメンテーションモデルは「クローズドワールド」の仮定に基づき、新規の内容に対して過信した誤分類を生じることが多い。本研究では、追加の教師なしに既知クラスをセグメンテーションすると同時に、新規または異常な内容を検出してグループ化する、オープンワールド意味的セグメンテーションを扱う。デュアルデコーダのベースラインを、統一されたエンコーダ・デコーダ設計の中で第3の補完的なデコーダを加えて拡張する。第1のデコーダは、既知カテゴリのガウス型プロトタイプを用いてクローズドセットのセグメンテーションを行う。第2のデコーダは、対照的特徴学習を用いて埋め込み空間で未知領域を分離する。第3のデコーダは本研究の主要な貢献であるセンシティビティ（感度）デコーダであり、意味的不確実性を示す微細なテクスチャの不規則性や活性化の不安定性を捉える。これは、意味的プロトタイプや対照的ノルムでは確実に検出できないものである。3つのデコーダは互いに補完的な信号を与える。すなわち、ロジット空間におけるクラスレベルの分布外距離、埋め込み空間における大域的な特徴エネルギー、エンコーダの複数スケールにわたる局所的な活性化の不安定性である。CityscapesおよびBDD-Anomalyでの実験により、本手法は、競争力のあるクローズドセット精度を維持しつつ、異常セグメンテーションと新規クラス発見を改善することが示される。BDD-Anomalyではベースラインに対し、AUROCが+2.4%、FPR@95TPRが2.5ポイント減少したとしている。",
+    "nextReads": [
+      {
+        "label": "Segmenting unknown objects in the open world with dense anomaly scores (2023)",
+        "id": null
+      },
+      {
+        "label": "Detecting the unexpected: out-of-distribution segmentation for autonomous driving (2019)",
+        "id": null
+      },
+      {
+        "label": "The Cityscapes dataset for semantic urban scene understanding (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2608.08219v1": {
+    "titleJa": "VTO：ビデオ異常検知のための視覚ツール協調制御",
+    "domain": "video",
+    "setting": null,
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "VTO",
+    "datasets": [
+      "VAD-Tool"
+    ],
+    "what": "ビデオ異常検知を、視覚ツールを協調的に使うマルチモーダルエージェントとして扱い、プロセス教師付き強化学習によりツールの多段階推論方策を最適化するフレームワークを提示している。",
+    "whatEn": "Frames video anomaly detection as multi-step tool orchestration by a multimodal agent, and proposes VTO, a process-supervised reinforcement learning framework that optimizes the agent's reasoning policy with step-wise rewards.",
+    "novel": "著者らは、粗い結果報酬による途中終了を避けるため、基盤モデルに基づく認知的評価器による段階ごとの意味的フィードバックを導入し、論理的な途中切断の罰則と完全な因果連鎖の報酬を組み合わせた点を主張している。",
+    "novelEn": "The authors claim to avoid premature termination caused by coarse outcome rewards by using a foundation-model cognitive evaluator for step-wise semantic feedback, penalizing logical truncation and rewarding complete causal chains.",
+    "method": "基盤モデルによる認知的評価器を、プロセス教師付き認知アラインメントに統合して段階ごとの監督を与え、12の専門的な視覚ツールからなる階層的なツールセットVAD-Toolを構築して多段階推論を評価する。",
+    "methodEn": "A foundation-model cognitive evaluator is integrated into Process-Supervised Cognitive Alignment to supply step-wise supervision, and the authors build VAD-Tool, a hierarchical set of 12 vision tools with a benchmark for multi-step reasoning.",
+    "validation": "VAD-Tool上の実験で、VTOがベースラインを大幅に上回り、ツールスケジューリングの精度で絶対値最大10.2%の改善を示したと報告している。",
+    "validationEn": "Experiments on VAD-Tool reportedly show VTO significantly outperforms baselines, with up to 10.2% absolute accuracy improvement in tool scheduling.",
+    "discussion": "アブストラクトは、ツールスケジューリング以外の異常検知指標、一般的な映像異常検知ベンチマークでの結果、認知的評価器に用いる基盤モデルの種類について具体的に示していない。",
+    "discussionEn": "The abstract does not report anomaly detection metrics beyond tool-scheduling accuracy, results on standard video anomaly benchmarks, or which foundation model serves as the cognitive evaluator.",
+    "abstractJa": "ビデオ異常検知（VAD）は、実世界の場面の複雑で多様な性質により、重要でありながら困難な課題である。従来の深層学習手法は、多様な場面にわたる汎化性能の低さによって根本的に制限されている。マルチモーダルエージェントはVADに対する有望なツール学習の枠組みを提供するが、教師ありファインチューニングに依存する現行のシステムは複雑な協調制御に苦労し、標準的な強化学習は粗い粒度の結果報酬のために途中終了を招きやすい。これらの課題に対処するため、プロセス教師あり強化学習フレームワークであるVTOを提案する。静的なツール利用を超えて、エージェントが環境を動的に探索し相互作用することを可能にする。具体的には、基盤モデルに基づく認知的評価器を導入し、文脈に応じた意味的フィードバックを与える。これを、細粒度でステップごとの監督を与えるプロセス教師付き認知アラインメントに統合する。論理的な途中切断を明示的に罰し、完全な因果連鎖を報酬することで、エージェントは相互に関連するツールの協調制御のための多段階推論方策を最適化する。提案フレームワークを支えるため、対象追跡から高リスクな危険検出までを扱う12の専門的な視覚ツールからなる階層的な視覚ツールセットVAD-Toolを慎重に構築し、多段階推論の厳密な評価のための対応するベンチマークを整備した。VAD-Toolでの大規模な実験により、VTOはベースラインを大幅に上回り、ツールスケジューリングの精度で絶対値最大10.2%の改善を達成することが示された。コードとデータはhttps://github.com/MICLAB-BUPT/VTOで公開されている。",
+    "nextReads": [
+      {
+        "label": "Vad-R1: Towards Video Anomaly Reasoning via Perception-to-Cognition Chain-of-Thought (2025)",
+        "id": "2505.19877v1"
+      },
+      {
+        "label": "Deep learning for video anomaly detection: a review (2024)",
+        "id": "2409.05383v1"
+      },
+      {
+        "label": "Learning to use tools with reinforcement learning from process rewards (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2608.08100v1": {
+    "titleJa": "知識汚染とプロンプトインジェクションに対する検索拡張型侵入検知の防御",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "RAG-IDS",
+    "datasets": [
+      "CIC-UNSW-NB15"
+    ],
+    "what": "検索拡張生成（RAG）を用いたネットワークフローの分類で、知識汚染とプロンプトインジェクションに対抗する検索境界防御（ソフト信頼度スコア、ラベル埋め込みの一貫性検査、プロンプトのサニタイズ）を備えた3層のマルチエージェント侵入検知フレームワークを提示している。",
+    "whatEn": "Presents RAG-IDS, a three-tier multi-agent intrusion detection framework for retrieval-augmented LLM classification of network flows, with a retrieval-boundary defense combining soft trust scoring, label-embedding consistency checking (LECC), and prompt sanitization.",
+    "novel": "著者らは、検索層への攻撃の下で分類品質を回復させる防御を提案し、LECCが頑健性の主な寄与因子であること、およびソフトな信頼度に基づく降格がハードなフィルタリングより優れることを主張している。",
+    "novelEn": "The authors claim a retrieval-boundary defense that recovers classification quality under retrieval-layer attacks, and report that LECC is the main contributor to robustness and that soft trust-based demotion outperforms hard filtering.",
+    "method": "ベクトル知識ベースから類似した過去のトラフィックを検索し、3層のマルチエージェントの中で、ソフト信頼度スコアリング、LECC、プロンプトのサニタイズからなる防御を適用して、ネットワークフローの分類と説明レポートを生成する。",
+    "methodEn": "Retrieves similar historical traffic from a vector knowledge base and, within a three-tier multi-agent pipeline, applies soft trust scoring, LECC, and prompt sanitization before classifying network flows and generating incident reports.",
+    "validation": "CIC-UNSW-NB15での実験で、1%の汚染ではR=1.0、30%の汚染ではR=0.57という汚染のない条件に対する回復が示され、clean条件での性能への負荷は無視できると報告している。プロンプトインジェクション下では、複数文書の検索でラベル反転の成功率が0.6〜2.4%に抑えられ、単一文書の検索では35〜55%であったとしている。",
+    "validationEn": "On CIC-UNSW-NB15, recovery relative to clean undefended performance ranges from R=1.0 at 1% poisoning to R=0.57 at 30%, with negligible clean-performance overhead. Under prompt injection, multi-document retrieval limits label-flip success to 0.6-2.4%, versus 35-55% for single-document retrieval.",
+    "discussion": "アブストラクトは、汚染の手法の詳細や攻撃の種類の網羅性、レイテンシや運用コストを示していない。また、30%を超える汚染率での性能や、CIC-UNSW-NB15以外のデータセットでの結果は示されていない。",
+    "discussionEn": "The abstract does not detail the poisoning method, the coverage of attack types, or latency and operating cost. Results above 30% poisoning and on datasets other than CIC-UNSW-NB15 are not reported.",
+    "abstractJa": "検索拡張生成（RAG）は、大規模言語モデルがベクトル知識ベースから意味的に類似した過去のトラフィックを検索することで、ネットワークフローを分類し、人が読めるインシデントレポートを生成することを可能にする。しかし、検索層は知識汚染（knowledge poisoning）やプロンプトインジェクション攻撃に対する脆弱性をもたらす。本研究では、3層のマルチエージェント侵入検知フレームワークRAG-IDSを提示する。これは、ソフトな信頼度スコアリング、ラベル埋め込みの一貫性検査（LECC）、プロンプトのサニタイズを組み合わせた検索境界防御を備え、検索層への攻撃の下でも分類品質を回復させることを目指す。CIC-UNSW-NB15での実験では、1%の汚染でのR=1.0から、30%の汚染でのR=0.57までの範囲で、汚染のない（クリーンな）条件での未防御の性能に対する回復が示された。また、クリーンな条件での性能への負荷は無視できるとしている。プロンプトインジェクションの下では、複数文書の検索によりラベル反転の成功率は0.6〜2.4%に抑えられ、単一文書の検索では35〜55%である。アブレーション結果は、LECCが頑健性の主な寄与因子であり、ソフトな信頼度に基づく降格はハードなフィルタリングより優れていることを示す。防御されたRAGパイプラインは、説明可能で攻撃に強い侵入検知の基盤を提供し、高スループットの分類器と併用するハイブリッド展開に適している。",
+    "nextReads": [
+      {
+        "label": "Retrieval-augmented generation for knowledge-intensive NLP tasks (2020)",
+        "id": null
+      },
+      {
+        "label": "Poisoning retrieval corpora by injecting adversarial passages (2023)",
+        "id": null
+      },
+      {
+        "label": "UNSW-NB15: a comprehensive data set for network intrusion detection systems (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2609.26146v1": {
+    "titleJa": "リスクスコアリングからリスク配分へ：マルチエージェントシステムにおける多様な監視のための密度駆動型フレームワーク",
+    "domain": "general",
+    "setting": null,
+    "task": "リスク監視",
+    "taskEn": "Risk Monitoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "混雑した状態での冗長な警報（監視におけるハーディング）を避けるため、各状態の異常スコアではなく密度に基づくリスク信号を用い、監視対象の選択を多様性を考慮したQUBO問題として定式化する枠組みを提示している。",
+    "whatEn": "Argues that density rather than anomaly score is the operative risk signal under crowding, and recasts risk monitoring as a diversity-aware QUBO subset-selection problem with a lambda-controlled risk-diversity tradeoff.",
+    "novel": "著者らは、P(risk|x)が密度p(x)に比例するという混雑のパラドックスを示し、密度ベースのスコアリングが異常検知ベースラインを上回ること、および監視をQUBOに写像して多様な部分集合選択を行うことを主張している。",
+    "novelEn": "The authors claim a Crowding Paradox, that P(risk|x) is proportional to p(x), so density is the operative risk signal, and that mapping monitoring to a QUBO over interdependent states yields a Pareto frontier that includes standard diverse-subset methods.",
+    "method": "密度から導出した脆弱性スコアを用い、監視を相互依存する状態の組合せ部分集合選択として定式化し、リスクと多様性のトレードオフをλで制御するQUBO目的関数に写像する。学習されたλの方策も提示する。",
+    "methodEn": "Uses a density-derived fragility score and formulates monitoring as combinatorial subset selection over interdependent states, mapped to a QUBO objective with a lambda-controlled risk-diversity tradeoff; a learned lambda policy is also presented.",
+    "validation": "金融データで、密度ベースのスコアリングは5日・10日・20日の暴落ホライズンでAUROC 0.94以上に達し、5つの異常検知ベースラインは0.80を下回ったと報告している。nの規模に応じて貪欲法に対する利得は+24%（n=15）から+66%（n=200）に増加し、学習されたλ方策はオラクルのグリッドサーチの99.5%に到達したとしている。",
+    "validationEn": "On financial data, density-based scoring reportedly reaches AUROC of at least 0.94 at 5-, 10-, and 20-day crash horizons, while five anomaly baselines fall below 0.80. The gain over greedy grows from +24% at n=15 to +66% at n=200, and a learned lambda policy reaches 99.5% of an oracle grid-search objective. The formulation is said to transfer to traffic and multi-agent reinforcement learning.",
+    "discussion": "アブストラクトは、金融データの具体的な出典、ベースラインの詳細、交通やマルチエージェント強化学習での定量結果を示していない。量子ハードウェアでの実行は互換性の性質であり、量子優位性を主張するものではないと明記している。",
+    "discussionEn": "The abstract does not name the financial data source or give baseline details and quantitative transfer results for traffic and MARL. It explicitly states that the Rigetti QPU execution demonstrates compatibility, not quantum advantage at this scale.",
+    "abstractJa": "多エージェントシステムにおけるリスク監視は、一般に、各状態を独立にスコアリングし上位Kを選ぶ、状態ごとの基本要素の上に構築されている。多くのエージェントが同じ脆弱性を共有する混雑（crowding）の状況では、このアプローチは相関の高い冗長な警報を選んでしまい、本研究はこれを「監視におけるハーディング（群れ行動）」と呼ぶ。本研究は、リスクスコアリングからリスク配分への考え方の転換を提案し、2つの貢献で支える。第一に、混雑のパラドックス、すなわちP(risk|x)がp(x)に比例し、1/p(x)には比例しないことを示し、そのため異常スコアではなく密度が有効なリスク信号であるとする。金融データでは、密度に基づくスコアリングは5日、10日、20日の暴落ホライズンでAUROCが0.94以上に達し、一方で5つの異常検知ベースラインはすべて0.80を下回る。第二に、密度から導出された脆弱性スコアを用いて、監視を相互依存する状態の組合せ部分集合選択として再定式化し、リスクと多様性のトレードオフをλで制御するQUBO目的関数に写像する。得られたパレートフロンティアには、標準的な多様部分集合の手法（MMR、k-DPP）が固定の運用点として含まれる。貪欲法に対する利得はスケールに応じて単調に増加し、n=15での+24%からn=200での+66%に至る。学習されたλの方策は、オラクルのグリッドサーチ目的関数の99.5%に到達する。さらにこの定式化は交通およびマルチエージェント強化学習にも移転可能である。同じQUBOインスタンスは、Rigettiの超伝導QPU（Ankaa-3、およびAmazon Braket経由のCepheus-1-108Q）で無修正で実行でき、本研究はこれを、この規模での量子優位性の主張ではなく、定式化の互換性の性質として報告している。",
+    "nextReads": [
+      {
+        "label": "Determinantal point processes for machine learning (2012)",
+        "id": null
+      },
+      {
+        "label": "The use of MMR, diversity-based reranking for reordering documents and producing summaries (1998)",
+        "id": null
+      },
+      {
+        "label": "Quantum approximate optimization algorithm (2014)",
+        "id": null
+      }
+    ]
+  },
+  "2608.07958v1": {
+    "titleJa": "LIBAD：リチウムイオン電池電極製造のための多モーダル異常検知ベンチマーク",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "DA-Core",
+    "datasets": [
+      "LIBAD"
+    ],
+    "what": "実際のロールツーロール生産ラインで収集した多モーダル（可視光、高解像度・低解像度X線）データのベンチマークを提示し、コアセット選択を改良したメモリベースの異常検知手法DA-Coreを提案している。",
+    "whatEn": "Introduces LIBAD, a multimodal anomaly detection benchmark from real roll-to-roll lithium-ion electrode production with visible-light and X-ray modalities, and proposes DA-Core, a memory-based method whose coreset selection considers feature coverage and local density.",
+    "novel": "著者らは、離散製品向けに多く研究されてきた多モーダル異常検知を連続的なプロセス製造へ拡張する初のベンチマークと、正常特徴の被覆と局所密度を考慮するコアセット選択を提案した点を主張している。",
+    "novelEn": "The authors claim the first multimodal anomaly detection benchmark for Li-ion electrode manufacturing, targeting continuous process production, and a coreset selection that accounts for both feature-space coverage and local density of normal features.",
+    "method": "正常特徴のメモリバンクをコアセット選択で圧縮するメモリベース手法を用い、特徴空間の被覆と正常特徴の局所密度を同時に考慮してコンパクトなメモリを構成する。",
+    "methodEn": "A memory-based method compresses normal-feature memory banks through coreset selection that jointly considers feature-space coverage and local density of normal features.",
+    "validation": "コアセット比0.05で、DA-CoreはFPR95を標準的な最遠点サンプリングの60.4%から54.3%に低下させ、比0.20の標準コアセットの最良結果を上回りつつ推論時間を43.9%削減したと報告している。",
+    "validationEn": "At a coreset ratio of 0.05, DA-Core reportedly reduces FPR95 from 60.4% (farthest point sampling) to 54.3%, outperforms the best standard coreset result obtained at a ratio of 0.20, and reduces inference time by 43.9%.",
+    "discussion": "アブストラクトは、ベンチマークの画像数や欠陥の種類、比較した代表的手法の名称を示していない。インラインのX線モダリティを用いた場合の結果や、他の製造プロセスへの一般化も記載されていない。",
+    "discussionEn": "The abstract does not give the benchmark size, defect types, or the names of the representative methods compared. Generalization to other manufacturing processes is not described.",
+    "abstractJa": "多モーダルな産業用異常検知は、強く相関したRGBおよび3D観測を用いた離散的な製品に焦点が当てられてきた。一方で、連続的なプロセス製造や、相関の弱いセンシングモダリティは十分に検討されていない。本研究では、リチウムイオン電池の電極製造のための、初の多モーダル異常検知ベンチマークLIBADを提示する。実際のロールツーロールの生産ラインから収集されたLIBADは、両面を揃えた可視光画像、高解像度のX線透過画像、インライン対応の低解像度X線透過画像を提供する。LIBADの電極パッチは材料の外観が非常に均質であり、欠陥の証拠はあるモダリティでは強いが別のモダリティでは弱い、あるいは存在しないことがあり、顕著なモダリティ間の異常の不一致を生じる。インライン対応の可視光および低解像度X線の設定での代表的手法のベンチマークでは、移転性が限られ、偽陽性率が一貫して高いことが示された。そこで本研究は、コアセット選択において正常特徴の特徴空間での被覆と局所密度を同時に考慮するメモリベースの手法DA-Coreを提案する。これにより、コンパクトなメモリバンクが細かな正常の変動をより良く保持できるとしている。コアセット比0.05では、DA-Coreは標準的な最遠点サンプリングに比べFPR95を60.4%から54.3%に下げる。この比率において、DA-Coreは標準的なコアセットの最良結果（比0.20で得られたもの）をも上回り、推論時間を43.9%削減する。これらの結果は、プロセス製造向けの異常検知手法を設計する際には、正常特徴のデータ分布とモダリティ間の関係そのものを明示的に考慮する必要があることを示唆している。",
+    "nextReads": [
+      {
+        "label": "Towards total recall in industrial anomaly detection (2022)",
+        "id": null
+      },
+      {
+        "label": "MVTec AD: a comprehensive real-world dataset for unsupervised anomaly detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Multimodal industrial anomaly detection via hybrid fusion (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2608.07904v2": {
+    "titleJa": "DeCo：分解と再結合によるゼロショット産業用異常生成",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常画像生成",
+    "taskEn": "Anomaly Image Generation",
+    "proposedMethod": "DeCo",
+    "datasets": [
+      "MVTec AD",
+      "VisA"
+    ],
+    "what": "特定の製品について実際の異常画像を用いずに異常を生成するため、異常構造を元の製品から分離し、対象製品の正常テクスチャと再結合する手法DeCoを提示している。",
+    "whatEn": "Proposes DeCo, a zero-shot industrial anomaly generation method that decouples the anomaly structure from its source product and recouples it with the normal textures of a target product, without requiring real anomalous images of that product.",
+    "novel": "著者らは、既存のゼロショット異常生成が抱える異常情報の不正確な取得と制御されない融合という2つの限界に対し、Dual-Routing Flowと並列の制約による異常構造の分離、およびハイブリッド注入と製品互換性補正による再結合を提案した点を主張している。",
+    "novelEn": "The authors claim to address inaccurate anomaly information acquisition and uncontrolled anomaly-product fusion in existing zero-shot generators, using Dual-Routing Flow with a parallel product-invariance constraint for decoupling, and hybrid injection with Product Compatibility Correction for recoupling.",
+    "method": "Dual-Routing Flow（DR-Flow）で、テクスチャに不変な異常構造を異常トークンに結びつけ、並列制約のProduct-Invariant Flow（PI-Flow）で異常トークンが元の製品に結びつくのを防ぐ。さらに、ハイブリッド注入と製品互換性補正（PCC）で異常構造を対象製品と再結合する。",
+    "methodEn": "Dual-Routing Flow (DR-Flow) binds a texture-invariant anomaly structure to an abnormal token, while a parallel Product-Invariant Flow (PI-Flow) constraint prevents that token from binding the source product. Hybrid injection and Product Compatibility Correction (PCC) then recouple the structure with the target product.",
+    "validation": "広範な実験で新たな最先端性能を示したと報告している。生成データで下流の検出モデルを学習すると、MVTec ADで画素単位APが5.1%、VisAで8.2%改善したとしている。",
+    "validationEn": "Extensive experiments reportedly establish a new state of the art. Training downstream detection models on generated data yields pixel AP improvements of 5.1% on MVTec AD and 8.2% on VisA.",
+    "discussion": "アブストラクトは、最先端の判断に用いた比較手法の名称や生成画像の品質指標を示していない。また、生成データの使用による下流検出の改善の幅がデータセットに依存する点や、実際の製品への適用は記載されていない。",
+    "discussionEn": "The abstract does not name the compared generation methods or report image-quality metrics. It also does not describe deployment on real production lines.",
+    "abstractJa": "産業用の異常検査は、実際の異常データの不足によって深刻に妨げられている。ゼロショットの産業用異常生成は、特定の製品について実際の異常画像を一切必要とせずに異常を生成することで、この問題に対処する。しかし既存手法には、(i) 異常情報の不正確な取得、(ii) 制御されない異常と製品の融合、という2つの重大な限界がある。これらの課題を克服するため、異常の構造をその元の製品から分離し、対象製品の正常なテクスチャと明示的に再結合するDeCoを提案する。異常情報の取得では、Dual-Routing Flow（DR-Flow）が、テクスチャに不変な異常構造を異常トークンに結びつけ、並列の制約であるProduct-Invariant Flow（PI-Flow）が、異常トークンが元の製品に結びつくことを防ぐ。異常と製品の融合では、取得した異常構造を対象製品と再結合するハイブリッド注入を提案し、取得した異常構造と製品の非互換性を補正するProduct Compatibility Correction（PCC）を提案する。広範な実験により、DeCoが新たな最先端性能を確立することが示されている。生成したデータで下流の検出モデルを学習すると、MVTec ADで画素単位のAPが5.1%、VisAで8.2%という改善が得られる。コードはhttps://github.com/HUST-SLOW/DeCoで公開されている。",
+    "nextReads": [
+      {
+        "label": "DRAEM: A discriminatively trained reconstruction embedding for surface anomaly detection (2021)",
+        "id": null
+      },
+      {
+        "label": "Anomaly generation with diffusion models for industrial inspection (2024)",
+        "id": null
+      },
+      {
+        "label": "The VisA dataset: a benchmark for complex structure anomaly detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2608.07864v2": {
+    "titleJa": "UniScale：任意スケールの産業用異常生成",
+    "domain": "image",
+    "setting": null,
+    "task": "異常画像生成",
+    "taskEn": "Anomaly Image Generation",
+    "proposedMethod": "UniScale",
+    "datasets": [
+      "VisA",
+      "MVTec AD 2"
+    ],
+    "what": "拡散モデルのダウンサンプリングで失われがちな小規模な異常を任意のスケールで生成するため、スケール横断の学習とGeneration-then-Fusion Denoisingを組み合わせた統一フレームワークUniScaleを提示している。",
+    "whatEn": "Presents UniScale, a unified training and inference framework for high-fidelity industrial anomaly generation at arbitrary scales, addressing the loss of small anomalies caused by extreme downsampling in diffusion models.",
+    "novel": "著者らは、小規模な異常を学習可能にするError-Suppressed Multi-Scale Training（EMT）と、異常の生成と背景の統合を分離するGeneration-then-Fusion Denoisingを主張し、既存手法より異常生成と下流検出の両方で優れると述べている。",
+    "novelEn": "The authors claim Error-Suppressed Multi-Scale Training, which suppresses upsampling-induced interpolation errors so small anomalies can be learned, and Generation-then-Fusion Denoising, which separates anomaly generation from background integration.",
+    "method": "学習時はError-Suppressed Multi-Scale Training（EMT）で多スケールの異常テクスチャを学習し、推論時はGeneration-then-Fusion Denoisingにより異常の生成と背景の統合を分離する。",
+    "methodEn": "During training, Error-Suppressed Multi-Scale Training (EMT) learns location-aware anomaly textures across scales. At inference, Generation-then-Fusion Denoising separates anomaly generation from background integration.",
+    "validation": "VisAで相対IS(a)が45.86%（1.81から2.64へ）、MVTec AD 2で37.70%（1.22から1.68へ）改善したと報告している。下流の評価では、VisAで画素単位IoUが4.22%、MVTec AD 2でAUROCが6.55%改善したとしている。",
+    "validationEn": "Relative IS(a) improves by 45.86% on VisA (1.81 to 2.64) and 37.70% on MVTec AD 2 (1.22 to 1.68). Downstream pixel-level IoU improves by 4.22% on VisA and AUROC by 6.55% on MVTec AD 2.",
+    "discussion": "アブストラクトは、IS(a)という指標の定義や比較対象の手法を詳しく示していない。生成品質の定性的評価や、極めて小さな異常に対する限界は記載されていない。",
+    "discussionEn": "The abstract does not define the IS(a) metric in detail or name the competing methods, and does not describe qualitative results or limits for very small anomalies.",
+    "abstractJa": "産業用の異常検査は、実世界の異常サンプルが不足しているという大きな課題に直面している。生成モデルは異常データの作成に用いられているが、既存手法は小規模な異常を扱う際にはなお苦戦している。この失敗は、拡散モデルにおける極端なダウンサンプリングによって、小さな異常の情報が潜在空間で失われてしまうことに起因する。これに対処するため、任意のスケールにわたる高忠実度の産業用異常生成のための統一された学習・推論フレームワークUniScaleを提示する。学習時には、Error-Suppressed Multi-Scale Training（EMT）戦略を導入する。これにより、モデルは異常の位置認識的な豊かなテクスチャを学習でき、テクスチャ獲得におけるアップサンプリングに起因する補間誤差を抑制するとともに、小規模な異常を学習可能にしつつ、通常のスケールの異常にも有効であり続ける。推論では、Generation-then-Fusion Denoisingを提案する。これは異常の生成と背景の統合を分離し、小さな異常が背景に埋もれるのを防ぐ。広範な実験により、本手法が異常生成の品質と下流の検出性能の両方で最先端の競合手法を上回ることが示される。VisAでは相対IS(a)が45.86%（1.81から2.64へ）、MVTec AD 2では37.70%（1.22から1.68へ）改善し、さらにVisAでは下流の画素単位IoUが4.22%、MVTec AD 2ではAUROCが6.55%改善する。コードはhttps://github.com/HUST-SLOW/UniScaleで公開されている。",
+    "nextReads": [
+      {
+        "label": "High-resolution image synthesis with latent diffusion models (2022)",
+        "id": null
+      },
+      {
+        "label": "MVTec AD 2: a benchmark for industrial anomaly detection (2025)",
+        "id": null
+      },
+      {
+        "label": "Towards total recall in industrial anomaly detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2608.07770v1": {
+    "titleJa": "ベンチマーク性能から工具導入へ：人間参加型異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "BowTie",
+      "MVTec AD"
+    ],
+    "what": "反射面や微細欠陥を持つ製造部品のBowTieデータセットで19の教師なし異常検知モデルを評価し、その結果を基に、AI支援欠陥検出と検証機能を備えた人間参加型の部品検査フレームワークを開発・初期展開したと報告している。",
+    "whatEn": "Evaluates 19 unsupervised anomaly detection models on the BowTie manufacturing dataset, finding performance less stable than benchmark results suggest, and reports developing and initially deploying a human-in-the-loop part inspection framework with AI-assisted defect detection and validation.",
+    "novel": "著者らは、標準ベンチマークでの性能が実産業データにそのまま移転しないことを示し、その知見を踏まえて、画像注釈、AI支援欠陥検出、検証エンジンを統合した人間参加型の検査フレームワークを構築した点を主張している。",
+    "novelEn": "The authors claim that benchmark performance does not transfer reliably to industrial data, and that their human-in-the-loop framework, combining annotation, AI-assisted defect detection, and a validation engine, replaces a prior manual inspection workflow.",
+    "method": "19の教師なし異常検知モデルを前処理条件を変えて評価し、正常データの品質に関する合意監査を行う。そのうえで、ヒートマップ誘導の欠陥レビュー、SAMで精緻化した候補領域への検査員の受理・棄却・境界調整、マスク評価、レビュー履歴の管理を備えたフレームワークを構築する。",
+    "methodEn": "Evaluates 19 unsupervised anomaly detection models under varying preprocessing and runs a consensus audit of nominal-data quality. It then builds a framework with heatmap-guided defect review, SAM-refined candidate regions for inspector acceptance, rejection, or boundary adjustment, mask evaluation, and review history.",
+    "validation": "19モデルの評価では、性能が標準ベンチマーク（MVTec AD）で報告されるより不安定で、前処理に敏感で、条件により一貫しないと報告している。合意監査は正常データの品質が展開に影響することを示し、構築したフレームワークは初期展開されたとしている。",
+    "validationEn": "Across 19 models, performance is reported as less stable than on standard benchmarks such as MVTec AD, sensitive to preprocessing, and inconsistent across conditions, with no single approach uniformly robust. A consensus audit indicates nominal-data quality affects deployment, and the framework is reported as initially deployed.",
+    "discussion": "アブストラクトは、展開の期間、規模、定量的な検査効率の改善を示していない。また、BowTieデータセットの規模や欠陥の種類、初期展開の結果の評価方法についての記載はない。",
+    "discussionEn": "The abstract does not report deployment duration, scale, or quantitative gains in inspection efficiency, nor the size or defect types of the BowTie dataset or how the initial deployment was evaluated.",
+    "abstractJa": "自動化された異常検知手法は、キュレートされた学術ベンチマーク上で強い性能を報告することが多いが、実際の産業現場の条件下での挙動は明確でない。本研究では、反射面、微細な欠陥、プロファイル固有の変動を持つ困難な製造データセットであるBowTieデータセット上で、19の教師なし異常検知モデルを評価する。ベンチマークの結果と対照的に、モデルの性能はMVTec ADのような標準ベンチマークで一般に報告されるよりも安定性に欠け、前処理に対して高い感度を示し、条件によって一貫しないことを観察した。単一の手法が一様に頑健であることは示されなかった。さらに、正常データの品質が展開に影響することを、コンセンサス監査が示している。これらの知見に動機付けられ、画像アノテーション、AI支援の欠陥検出、統合された検証エンジンを組み合わせた、製造部品の検査のための統一された人間参加型フレームワークを開発し、初期展開を行った。これは従来の目視検査と文書化のワークフローに置き換わるものである。本システムは、ヒートマップに誘導された欠陥レビュー、検査員による受理・棄却・境界調整のためのSAMで精緻化された候補領域、アノテーションが存在する場合のマスク評価、検査員の一貫性とオンボーディングのためのレビュー履歴をサポートする。これらの結果を併せ、ベンチマーク性能と展開の現実とのギャップを浮き彫りにし、その対処のための実用的なフレームワークを提供している。",
+    "nextReads": [
+      {
+        "label": "MVTec AD: a comprehensive real-world dataset for unsupervised anomaly detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Segment anything (2023)",
+        "id": null
+      },
+      {
+        "label": "Deep learning for industrial visual anomaly detection: a survey (2023)",
+        "id": null
+      }
+    ]
+  }
+}

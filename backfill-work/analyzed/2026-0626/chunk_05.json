@@ -1,0 +1,290 @@
+{
+  "2606.24219v1": {
+    "titleJa": "侵入検知のための敵対的に頑健な確率的量子ニューラルネットワーク：脱コヒーレンスとノイズ正則化の大きさに関する理論",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "SQNN",
+    "datasets": [
+      "NSL-KDD"
+    ],
+    "what": "確率的量子ニューラルネットワーク（SQNN）を用いた敵対的に頑健なネットワーク侵入検知について、脱分極ノイズによる読み出しの減衰定理と、ゲート単位の確率的非活性化（量子ドロップアウト）の正則化効果を理論と実験の両面から検討している。",
+    "whatEn": "Studies adversarially robust network intrusion detection with stochastic quantum neural networks (SQNNs), deriving a decoherence-contraction theorem for depolarising noise and examining whether per-gate stochastic deactivation (quantum dropout) regularises generalisation.",
+    "novel": "著者らは、先行研究で未解決だった「ゲート単位の確率的非活性化（真の量子ドロップアウト）が脱分極チャネルでは果たせなかった正則化を行えるか」および「緩い頑健性の上界を予測的な理論で置き換えられるか」の両方に答えたと主張している。また、ドロップアウトが重み空間で曲率で重み付けしたL2罰則を、脱分極ノイズが出力空間の罰則を実装することを示す定式を提示している。",
+    "novelEn": "The authors claim to resolve two questions left open by prior work: whether per-gate stochastic deactivation can regularise where depolarising noise could not, and whether the loose robustness bound can be replaced by a predictive theory. They present a formula in which dropout acts as a curvature-weighted L2 penalty in weight space and depolarising noise acts as an output-space penalty.",
+    "method": "N量子ビットの確率的マスター方程式とそのベクトル化されたリウヴィリアンで定式化し、脱分極チャネルを組み込んだSQNNをNSL-KDDで訓練して、FGSMおよびPGD攻撃の下で評価する。ゲート単位ドロップアウトの適応罰則式を導出し、中性原子ハードウェアでの実現についても解析している。",
+    "methodEn": "Formulates N-qubit SQNNs through the stochastic master equation and its vectorised Liouvillian, trains depolarising SQNNs on NSL-KDD, evaluates them under white-box FGSM and PGD attacks, derives an adaptive-penalty formula for per-gate dropout, and discusses a neutral-atom realisation.",
+    "validation": "NSL-KDDでの白箱FGSM・PGD攻撃（7シード）において、脱分極SQNNはノイズのない回路より有意に頑健（ℓ∞ PGD-20, p=0.04）であり、勾配で訓練した古典的検出器に見られる頑健性の大きな低下が生じなかったと報告している。30シードの研究では、両機構が訓練と汎化の差を約0.01だけ縮小し（p<10^-4およびp=0.004）、両者は統計的に区別できないと報告している。",
+    "validationEn": "On NSL-KDD under white-box FGSM and PGD attacks (seven seeds), the depolarising SQNN is reported to be significantly more robust than the noiseless circuit (l-infinity PGD-20, p=0.04) and to avoid the robustness collapse seen in classical detectors. A 30-seed study reports that both dropout and depolarising noise reduce the train-test gap by about 0.01 (p<10^-4 and p=0.004), with no statistically distinguishable difference between them.",
+    "discussion": "アブストラクトには、評価が白箱攻撃のFGSMとPGDに限られる点、データセットを超えた一般化、および中性原子ハードウェアでの具体的な性能は明記されていない。また、確率的ゲート停止による汎化改善は約0.01と小さいと記載されている。",
+    "discussionEn": "The abstract evaluates only white-box FGSM and PGD attacks on NSL-KDD and does not report generalisation to other datasets or concrete performance on neutral-atom hardware; the generalisation gain it reports (about 0.01) is small.",
+    "abstractJa": "確率的量子ニューラルネットワーク（SQNN）は、ニューロンの活性化を量子ビットとして、シナプスの結合構造をエンタングルメントとして符号化し、神経ノイズをLindbladマスター方程式を通じて扱う。最近の会議論文では、リング状にエンタングルさせたSQNNを協調型侵入検知に適用し、三つの結論を得た。すなわち、リング状のエンタングルメントは非局所的な異常検知に不可欠であること、敵対的頑健性の上界は成立するが保守的であること、そして脱分極チャネルはドロップアウト型の正則化器として働かず、むしろ出力ノイズとして振る舞うことである。その研究は、ゲート単位の確率的非活性化（「真の量子ドロップアウト」）が脱分極チャネルでは果たせなかった正則化を行えるかどうか、また緩い頑健性の上界を予測的な理論に置き換えられるかどうかを未解決のまま残していた。本論文はこの二点に答え、枠組みを実データと中性原子ハードウェアへ拡張する。確率的マスター方程式とそのベクトル化されたリウヴィリアンによるN量子ビットの定式化を与え、脱コヒーレンス収縮定理を証明する。すなわち、L個のエンタングル層にわたる強度γの脱分極チャネルは、重みwのすべてのパウリ読み出しを因子(1-4γ/3)^{wL}で収縮させる（本論文で用いる重み1の読み出しでは(1-4γ/3)^L）。Duらによるノイズを防御として用いる一般的な結果を踏まえ、これを侵入検知に対して定量的かつ運用可能なものとする。実データであるNSL-KDDに対する白箱のFGSM・PGD攻撃の下で、このチャネルを用いて訓練した脱分極SQNNは、強い ℓ∞/ℓ2 攻撃の7シードにわたり、ノイズのない回路よりも有意に頑健であり（ℓ∞ PGD-20, p=0.04, 大きな効果量）、重要なことに、ノイズのないモデルや勾配で訓練された古典的検出器（95%から47%へ低下）が陥る壊滅的な頑健性の崩壊を決して起こさない。これにより頑健性の分散は約2分の1に減少する。この頑健性は攻撃時の勾配収縮ではなく、ノイズによって再形成された訓練境界から生じることも示す。汎化については、ゲート単位ドロップアウトが重み空間で曲率で重み付けしたL2罰則 p(1-p)/2 Σθ² ∂²L/∂θ² を実装し、p=1/2で最大となることを示す適応罰則式を導出する。一方、脱分極ノイズは出力空間の罰則を実装する。30シードの研究はこの式の定量的予測を確認しており、両機構はいずれも訓練と汎化の差を小さいが統計的に有意な幅（約0.01; p<10^-4 および p=0.004）で縮小し、両者は統計的に区別できず、効果は過学習が最も大きい箇所に集中している。ドロップアウト率を1/2より大きくしても効果は高まらず、これも式の予測どおりである。先行研究の単一シードによる二分法は再現実験に耐えないことが示された。最後に、中性原子による実現と、Nに対する実現可能性の解析で締めくくる。",
+    "nextReads": [
+      {
+        "label": "Quantum Machine Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "Explaining and Harnessing Adversarial Examples (2015)",
+        "id": null
+      },
+      {
+        "label": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting (2014)",
+        "id": null
+      }
+    ]
+  },
+  "2606.24178v1": {
+    "titleJa": "分布外スコアリングを用いたゼロショットのテスト時正規化",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "回転・スケール・せん断された入力に対する事前学習済み視覚モデルの誤分類を、分類器を変更せずに解くため、テスト時正規化を分布外（OOD）検知として捉え直し、任意のOODスコアを変換にわたって最小化するエネルギーとして用いる手法を提案している。",
+    "whatEn": "Reframes test-time canonicalization, which undoes affine transformations of inputs without modifying the classifier, as out-of-distribution detection, so that any OOD score can serve as the energy minimised over transformations.",
+    "novel": "著者らは、既存の正規化器が狭いロジットベースのエネルギーと個別の探索手続きに依存していた点に対し、OODスコアと探索アルゴリズムの設計空間を系統的に評価したと主張している。また、既に整列された入力を正規化すると精度が落ちうるため、OODスコアに応じて変換を選択的に行うゲート機構を加えたと述べている。",
+    "novelEn": "The authors claim to open the design space of canonicalization by systematically evaluating around twenty OOD scores and nine search algorithms, and to add a gate that transforms an input only when its OOD score indicates that canonicalization is needed.",
+    "method": "テスト時に、各入力に対して変換を探索し、OODスコアを最小化する正規形へ写してから分類器に入力する。探索にはランダム探索と局所改良を含む複数のアルゴリズムを用い、OODスコアで変換の要否を判定するゲートを組み込む。",
+    "methodEn": "At test time each input is mapped over candidate transformations to the form that minimises an OOD score, then passed to the unchanged classifier. Search uses several algorithms including random search and local refinement, with a gate that decides whether to transform the input based on its OOD score.",
+    "validation": "手書き文字、スケッチ、自然画像、3D点群にわたるベンチマークで、約20のOODスコアと9つの探索アルゴリズムを評価したと報告している。距離ベースのスコアをランダム探索と局所改良と組み合わせた場合が全体として最も良い結果だったとされ、ゲート機構は変換された入力での頑健性利得を保ちつつ、分布内精度の大部分を維持するとされる。",
+    "validationEn": "Across benchmarks from handwritten characters and sketches to natural images and 3D point clouds, the authors evaluate around twenty OOD scores and nine search algorithms. Distance-based scores paired with random search and local refinement are reported to perform best overall, and the gated mechanism is reported to preserve most in-distribution accuracy while retaining robustness gains.",
+    "discussion": "アブストラクトは、既に整列された入力を正規化すると精度が低下しうることを明示している。具体的な数値、ベンチマーク名、計算コストは記載されていない。",
+    "discussionEn": "The abstract notes that canonicalising already-aligned inputs can hurt accuracy, which motivates the gate. It gives no numerical results, benchmark names, or computational cost.",
+    "abstractJa": "事前学習済みの視覚モデルは、回転・スケール・せん断された入力を誤分類することが多いが、これらのアフィン変換は対象のクラスを変えない。通常、頑健性は構造に等変性を組み込むか、拡張を用いて再学習することで回復されるが、いずれもモデルの変更または再学習を必要とする。テスト時正規化は分類器をそのままにする。各入力の変換を取り消し、分類の前に訓練分布に近い正規形へ写すからである。しかし既存の正規化器は、狭いロジットベースのエネルギースコアと個別の探索手続きに依存しており、スコア関数と最適化手法の設計空間は未開拓のままである。本研究は正規化を分布外（OOD）検知として捉え直し、任意のOODスコアを変換にわたって最小化すべきエネルギーとして用いることを可能にする。手書き文字やスケッチから自然画像、3D点群に至るベンチマークで、約20のOODスコアと9つの探索アルゴリズムを系統的に評価し、距離ベースのスコアをランダム探索と局所改良と組み合わせることが全体として最も良い性能を示すことを見出した。既に整列された入力を正規化すると精度が損なわれうるため、OODスコアが変換の必要性を示す場合にのみ入力を変換するゲート機構を加える。これにより、変換された入力に対する頑健性の向上を保ちつつ、分布内精度の大部分を維持する。コードはgithub.com/johschm/itsで公開されている。",
+    "nextReads": [
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": null
+      },
+      {
+        "label": "Spatial Transformer Networks (2015)",
+        "id": null
+      },
+      {
+        "label": "Group Equivariant Convolutional Networks (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2606.24173v1": {
+    "titleJa": "オンデバイス故障検知のための軽量Transformerモデル：資源制約下での展開に関するベンチマーク研究",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [
+      "NASA C-MAPSS",
+      "SECOM",
+      "UCI AI4I 2020"
+    ],
+    "what": "オンデバイスの故障検知に向けて、従来の機械学習手法と軽量Transformerを、三つの公開センサ・製造データセットで二値故障検知の精度・モデルサイズ・CPU推論遅延の観点から比較し、量子化と二段階の適応推論も評価している。",
+    "whatEn": "Benchmarks classical machine learning methods against lightweight transformers for binary fault detection on three public datasets, comparing F1, AUC, model size and CPU latency, and evaluating INT8 quantization and a two-stage adaptive inference pipeline.",
+    "novel": "著者らは、資源制約のあるハードウェア向けに精度・遅延・モデルサイズのトレードオフを定量的に比較したこと、そしてINT8量子化と、量子化された一次判定モデルとより大きなエキスパートモデルの間で予測を振り分ける二段階適応パイプラインが、F1を大きく損なわずに平均遅延を抑えられると主張している。",
+    "novelEn": "The authors claim a quantitative comparison of accuracy, latency and model size for resource-constrained deployment, and that a two-stage adaptive pipeline that routes most predictions to a quantized triage model and a few to a larger expert keeps F1 high while reducing average latency.",
+    "method": "従来機械学習と軽量Transformerによる二値故障分類を比較し、F1、AUC、モデルサイズ、CPU推論遅延を測定する。さらにINT8動的量子化と、量子化された一次判定モデルとエキスパートモデルの間で予測を振り分ける二段階適応推論を評価する。",
+    "methodEn": "Compares classical classifiers with lightweight transformers for binary fault classification, measuring F1, AUC, model size and CPU inference latency, and evaluates INT8 dynamic quantization and a two-stage adaptive inference pipeline that routes predictions between a quantized triage model and a larger expert.",
+    "validation": "C-MAPSSでは、軽量Transformerは従来機械学習と同等のF1 87.8%に達するが、モデルは100倍、遅延は9000倍になると報告している。TinyBERT-4Lは55MB・CPU遅延18msで最も展開しやすいとされる。INT8量子化はサイズを25%縮小しF1 86.9%を維持し、適応パイプラインは予測の97.9%を量子化モデルに、2.1%をエキスパートに振り分けてF1 87.6%・平均遅延19.5msを達成したと報告している。",
+    "validationEn": "On C-MAPSS, lightweight transformers are reported to match traditional ML at 87.8% F1 but at about 100 times the model size and 9000 times the latency. TinyBERT-4L (55 MB, 18 ms CPU latency) is described as the most deployment-friendly transformer; INT8 quantization reduces size by 25% while keeping 86.9% F1; the adaptive pipeline reaches 87.6% F1 at 19.5 ms average latency.",
+    "discussion": "アブストラクトは、SECOMとUCI-PMのような極端に不均衡なデータセットでは、従来手法とTransformer手法の双方が大きく苦戦し、極端なクラス不均衡に対する現在の手法の根本的な限界を示すとしている。不均衡への具体的な対策や学習設定は記載されていない。",
+    "discussionEn": "The abstract reports that both traditional and transformer methods struggle significantly on the severely imbalanced SECOM and UCI-PM datasets, which it presents as a fundamental limitation for extreme class imbalance. It does not describe imbalance-handling techniques or training settings.",
+    "abstractJa": "オンデバイスでの故障検知は、クラウドに依存せずリアルタイムの診断を可能にするが、資源が限られたハードウェアに機械学習モデルを展開するには、精度・遅延・モデルサイズの慎重なトレードオフが必要となる。本研究では、従来の機械学習手法（Random Forest、XGBoost、SVM、ロジスティック回帰）と軽量Transformerアーキテクチャ（DistilBERT、TinyBERT-6L、TinyBERT-4L、MobileBERT）を、三つの公開データセット（NASA C-MAPSSのターボファンの劣化、SECOMの半導体製造、UCI AI4I 2020の予知保全）における二値故障検知について比較するベンチマークを提示する。分類性能（F1スコア、AUC）、モデルサイズ、CPU推論遅延を評価し、さらにINT8動的量子化と二段階の適応推論パイプラインを検討する。よく分離されたセンサデータ（C-MAPSS）では、軽量Transformerは従来の機械学習と同等のF1 87.8%に達するが、モデルサイズは100倍、遅延は9000倍になる。TinyBERT-4Lは55MB・CPU遅延18msで、最も展開しやすいTransformerとして現れた。INT8量子化はサイズを25%縮小しつつ、F1 86.9%を維持する。適応パイプラインは予測の97.9%を量子化された一次判定モデルに、2.1%をより大きなエキスパートモデルに振り分け、平均遅延19.5msでF1 87.6%を達成する。極端に不均衡なデータセット（SECOM、UCI-PM）では、従来手法とTransformer手法の双方が大きく苦戦し、故障検知における極端なクラス不均衡に対する現在の手法の根本的な限界が浮き彫りになる。すべてのコードは公開されている。",
+    "nextReads": [
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      },
+      {
+        "label": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter (2019)",
+        "id": null
+      },
+      {
+        "label": "TinyBERT: Distilling BERT for Natural Language Understanding (2020)",
+        "id": null
+      },
+      {
+        "label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2606.23993v3": {
+    "titleJa": "トリガーを学習する：大型ハドロン衝突型加速器における強化学習",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "トリガー制御",
+    "taskEn": "Trigger Control",
+    "proposedMethod": "GFPO-F / GFPO-FR",
+    "datasets": [
+      "CMS Run 283408"
+    ],
+    "what": "大型ハドロン衝突型加速器のリアルタイム事象選別において、手動で調整された固定的なトリガー閾値を、強化学習エージェントが事象率のストリーミング要約から逐次更新する制御問題として定式化している。",
+    "whatEn": "Casts online trigger threshold tuning at the Large Hadron Collider as sequential decision-making, where a reinforcement learning agent updates thresholds from streaming rate summaries and features to maximise signal efficiency within a background-rate tolerance band.",
+    "novel": "著者らは、背景率の許容帯を満たしながら信号効率を最大化するストリーミング制御にRLを適用し、GFPOを逐次制御に適応させた変種（GFPO-F、GFPO-FR）を導入したと主張している。さらに、シミュレーションで学習したエージェントをファインチューニングなしで実衝突データに移転したことが、実データでのRLトリガー制御の初の実証だとしている。",
+    "novelEn": "The authors claim to adapt Group-Filtered Policy Optimization to streaming trigger control with two variants that enforce background-rate feasibility during training, and to provide what they believe is the first demonstration of RL-based trigger control on real LHC collision data.",
+    "method": "最近の事象率と信号感度の高い特徴量の要約を入力として、RLエージェントがトリガー閾値を更新する。GFPOを逐次制御に適応させ、訓練中に背景率の実現可能性を強制する二つの変種を導入する。対象は総横方向エネルギー（H_T）トリガーと、再構成損失に基づく異常検知（AD）トリガーである。",
+    "methodEn": "An RL agent ingests streaming summaries of recent rates and signal-sensitive features and updates trigger thresholds. GFPO is adapted to streaming control with two variants that enforce background-rate feasibility during training. Two triggers are studied: a total transverse energy (H_T) trigger and a reconstruction-loss anomaly-detection (AD) trigger.",
+    "validation": "モンテカルロ・ストリームでは、許容帯内の時間区間の割合がH_Tで48%、ADで28%増加し、それらの区間で信号効率が最大2%累積的に向上したと報告している。ファインチューニングなしで実衝突データ（CMS Run 283408）に移転した場合、ベースラインに対して許容内改善がH_Tで56%、ADで28%であったとされる。",
+    "validationEn": "On Monte Carlo streams the agent increases the in-tolerance time fraction by 48% for H_T and 28% for AD, with up to 2% cumulative signal-efficiency gain within those intervals. Without fine-tuning, transfer to real collision data (CMS Run 283408) is reported to give 56% (H_T) and 28% (AD) in-tolerance improvements over baselines.",
+    "discussion": "アブストラクトは、結果が合成データと単一の実データ取得に基づくこと、許容帯の定義や、研究した二種類のトリガーを超えた一般性についての記述が限定的であることを示す。詳細はリポジトリを参照するよう案内している。",
+    "discussionEn": "The abstract rests on simulated streams and one real-data run and gives limited detail on the tolerance-band definition and on generality beyond the two trigger types studied; it refers readers to the repository for details.",
+    "abstractJa": "大型ハドロン衝突型加速器のような高スループットの科学施設は、帯域幅・遅延・ストレージに厳しい制約のもとで、リアルタイムの事象フィルタリング（トリガー）に依存している。実際には、トリガーメニューの大部分は静的で手作業により調整されており、検出器の条件、パイルアップ、背景の構成が時間とともに変化すると、最適でなくなりうる。我々は、オンラインの閾値調整を逐次的な意思決定問題として定式化する。強化学習エージェントは、最近の事象率と信号感度の高い特徴量のストリーミング要約を取り込み、目標の背景率を許容帯内に保ちながら信号効率を最大化するようにトリガー閾値を更新する。Group-Filtered Policy Optimization（GFPO）をストリーミング制御に適応させ、訓練中に背景率の実現可能性を強制する二つの変種（GFPO-F、GFPO-FR）を導入する。現実的な衝突器運転を模したベンチマークで、二つの代表的なトリガーを検討する。すなわち、パイルアップの変動に敏感な総横方向エネルギー（H_T）トリガーと、稀なまたは非標準的な特徴に対して再構成損失に基づく異常検知（AD）トリガーである。モンテカルロ・ストリームでは、エージェントは許容内の時間区間の割合をH_Tで48%、ADで28%増加させ、それらの許容内区間で最大2%の信号効率の累積的な向上をもたらす。シミュレーションから実際の衝突データ（CMS Run 283408）への移転では、同じエージェントがファインチューニングなしで、ベースラインに対して許容内改善をH_Tで56%、ADで28%達成し、両トリガーでさらなる信号効率の向上も得られる。我々の知る限り、これは実際の大型ハドロン衝突型加速器の衝突データ上でのRLベースのトリガー制御の初の実証である。コードはhttps://github.com/Zixind/GFPO_LHCで公開されている（詳細はリポジトリを参照）。",
+    "nextReads": [
+      {
+        "label": "Proximal Policy Optimization Algorithms (2017)",
+        "id": null
+      },
+      {
+        "label": "Human-level control through deep reinforcement learning (2015)",
+        "id": null
+      },
+      {
+        "label": "Deep Reinforcement Learning and the Deadly Triad (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2606.23851v1": {
+    "titleJa": "リアルタイム溶融池監視のための機械学習モデリング：レーザー粉末床溶融結合におけるハイブリッドアプローチ",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Hybrid EfficientNetB0 + Random Forest",
+    "datasets": [
+      "NIST AMMT"
+    ],
+    "what": "レーザー粉末床溶融結合（LPBF）積層造形のリアルタイム監視のため、溶融池画像を正常と異常に分類する二値画像分類の枠組みを構築し、転移学習CNNとRandom Forestを比較している。",
+    "whatEn": "Builds a binary image classification framework that separates normal and abnormal melt pool images for real-time monitoring in laser powder bed fusion additive manufacturing, benchmarking transfer-learning CNNs against Random Forest approaches.",
+    "novel": "著者らは、事前学習済みCNN（EfficientNetB0）の特徴埋め込みとRandom Forestを組み合わせたハイブリッド手法が、精度と推論遅延の両面で、純粋な深層学習モデルより有利であると主張している。",
+    "novelEn": "The authors claim that combining pretrained EfficientNetB0 feature embeddings with a Random Forest classifier gives a better accuracy and latency trade-off than purely deep learning models for real-time melt pool monitoring.",
+    "method": "ResNet50、EfficientNetB0、MobileNetV2を転移学習で用いる手法と、EfficientNetB0埋め込みで訓練したRandom Forest（ハイブリッド）および生画素で訓練したRandom Forest（ベースライン）を比較する。80/20の分割と訓練データ内の90/10の検証分割を用い、リサイズ、正規化、ラベルを保存するデータ拡張を行う。",
+    "methodEn": "Compares three transfer-learning CNNs (ResNet50, EfficientNetB0, MobileNetV2) with two Random Forest approaches, one trained on EfficientNetB0 embeddings (hybrid) and one on raw pixel features (baseline), using an 80/20 split, a 90/10 validation split of the training set, standardised preprocessing and label-preserving augmentation.",
+    "validation": "保持テストセットで、EfficientNetB0とRandom Forestのハイブリッドが最良で、F1 0.9451、精度0.9458、AUC 0.9904を示し、画像あたりの推論は1.15msであったと報告している。純粋な深層学習モデルは推論時間が有意に長く精度は低かったとされる。",
+    "validationEn": "On the held-out test set the hybrid EfficientNetB0 plus Random Forest reportedly performs best, with F1 0.9451, accuracy 0.9458, AUC 0.9904 and 1.15 ms per-image inference. Purely deep learning models are reported to have significantly higher inference times and lower accuracy.",
+    "discussion": "アブストラクトは、ニッケル超合金625の1,200枚の画像を単一のプラットフォーム（NIST AMMT）で収集した設定に基づいており、他の材料、装置、工程条件への一般化については記載がない。ラベル付けの具体的な方法も詳述されていない。",
+    "discussionEn": "The abstract is based on a single set of 1,200 images from one alloy and one platform (NIST AMMT). It reports no generalisation to other materials, machines or process conditions, and does not detail how labels were assigned.",
+    "abstractJa": "本研究は、レーザー粉末床溶融結合（LPBF）積層造形におけるリアルタイム監視のための人工知能・機械学習（AI/ML）の実装を検討する。NIST AMMTプラットフォーム上でニッケル超合金625から収集した1,200枚のバランスの取れたデータセットを用い、正常と異常の溶融池画像を区別する二値画像分類の枠組みを構築した。本研究では、オープンアーキテクチャのLPBF装置の制御要件とハードウェア制約に基づき、精度と推論時間を評価する。転移学習の三つのアーキテクチャ（ResNet50、EfficientNetB0、MobileNetV2）を、二つのRandom Forest手法と比較する。すなわち、EfficientNetB0の特徴埋め込みで訓練したもの（ハイブリッド）と、生のピクセル特徴で訓練したもの（ベースライン）である。画像は80/20の訓練・テスト分割に層化し、さらに訓練セットを90/10で検証分割する。また、標準化されたリサイズ、正規化、ラベルを保存するデータ拡張を施し、現実的な工程のばらつきを模擬する。各モデルは、精度、適合率、再現率、F1スコア、受信者動作特性曲線下面積（AUC）に加え、訓練時間、推論遅延、CPUおよびGPUの使用率で評価し、工場現場の監視に関わる配備可能性の制約を捉える。保持されたテストセットで最も良い性能を示したのは、EfficientNetB0とRandom Forestを組み合わせたハイブリッド手法で、F1スコア0.9451、精度0.9458、AUC 0.9904を達成し、画像あたりの推論は1ミリ秒を下回る1.15msを維持した。対照的に、純粋な深層学習モデルは推論時間が有意に長く、精度は低かった。これらの結果は、事前学習済みの畳み込み特徴と古典的なアンサンブル手法を組み合わせることで、データが限られた積層造形環境におけるリアルタイムの溶融池異常検知に対して、頑健で計算効率の良い経路が得られることを示している。",
+    "nextReads": [
+      {
+        "label": "Deep Residual Learning for Image Recognition (2016)",
+        "id": null
+      },
+      {
+        "label": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Random Forests (2001)",
+        "id": null
+      }
+    ]
+  },
+  "2606.23236v3": {
+    "titleJa": "電気自動車充電インフラのためのハイブリッド侵入検知システム",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICEVSE2024"
+    ],
+    "what": "電気自動車充電ステーション（EVCS）のサイバー層と物理層の双方で攻撃を検知するため、ネットワークベースIDS（NIDS）とホストベースIDS（HIDS）を組み合わせたハイブリッド侵入検知システムを提案し、CICEVSE2024データセットで攻撃種のマルチクラス分類を行っている。",
+    "whatEn": "Proposes a hybrid intrusion detection system for electric vehicle charging stations that combines network-based (NIDS) and host-based (HIDS) detection to cover both cyber and physical layers, performing multiclass attack classification on CICEVSE2024.",
+    "novel": "著者らは、EVCSのエコシステムのネットワーク層とホスト層を統合する二層検知が、文献で提示された単一情報源の検知手法を大きく上回ると主張している。",
+    "novelEn": "The authors claim that dual-layer detection, integrating network-level and host-level sources, significantly outperforms single-source detection approaches previously presented in the literature.",
+    "method": "NIDSによるネットワークトラフィックの監視と、HIDSによるホストレベルの活動の監視を組み合わせる二層統合方式を用いる。FDIA、偵察、DoS、バックドア、クリプトジャッキングを含む攻撃種のマルチクラス分類を行う。",
+    "methodEn": "A dual-layer integration combines NIDS monitoring of network traffic with HIDS monitoring of host-level activity, performing multiclass classification across attack types including false data injection, reconnaissance, denial of service, backdoor and cryptojacking.",
+    "validation": "CICEVSE2024データセットで、NIDSはネットワーク攻撃に対して99.99%の精度を、HIDSはFDIA、クリプトジャッキング、バックドア、すべてのDoS、Slowlorisスキャンを除くすべての偵察攻撃に対して83.47%の精度を達成したと報告している。",
+    "validationEn": "On CICEVSE2024 the NIDS component reportedly reaches 99.99% accuracy on network-based attacks, and the HIDS component reaches 83.47% accuracy on FDIA, cryptojacking, backdoor, all DoS and all reconnaissance attacks except the Slowloris scan.",
+    "discussion": "アブストラクトは、HIDSの精度がFDIAや一部のDoS・偵察攻撃に限定して報告され、Slowlorisスキャンが除外されている点を示す。比較した文献手法の詳細や比較条件は記載されていない。",
+    "discussionEn": "The abstract reports HIDS accuracy only for a subset of attack types, excluding the Slowloris scan, and does not specify the compared literature methods or the comparison conditions.",
+    "abstractJa": "電気自動車充電ステーション（EVCS）を智能電力網に統合するには、その管理と調整のための高度なデジタル基盤が必要であり、攻撃対象領域が拡大して、電力網とEVCSの双方がサイバー攻撃に対して脆弱になる。本研究は、EVCSエコシステムのサイバー層と物理層の双方で攻撃を検知するハイブリッド侵入検知システム（IDS）を提案することで、既存のEVCS向けIDSの重要な欠落に対処する。提案するハイブリッドIDSは、ネットワークベースIDS（NIDS）とホストベースIDS（HIDS）を組み合わせる二層統合方式を用いる。この手法により、NIDSを通じたネットワークトラフィックの包括的な監視と、HIDSを通じたホストレベルの活動の監視が可能となり、相互接続されたEVCSエコシステムに特有の課題に効果的に対応する。最近のCICEVSE2024データセットを用いて、本研究のIDSは、虚偽データ注入攻撃（FDIA）、偵察、サービス拒否、バックドア、クリプトジャッキングを含む様々な攻撃種にわたるマルチクラス分類を行う。実験結果は、本手法が優れた検知精度を達成することを示しており、NIDS部はネットワークベースの攻撃に対して99.99%の精度に、HIDS部はFDIA、クリプトジャッキング、バックドア、すべてのDoS、Slowlorisスキャンを除くすべての偵察攻撃に対して83.47%の精度に達している。この二層検知は、文献で提示された単一情報源の検知手法を大きく上回る。",
+    "nextReads": [
+      {
+        "label": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection (2018)",
+        "id": null
+      },
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)",
+        "id": null
+      },
+      {
+        "label": "A Detailed Analysis of the KDD CUP 99 Data Set (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2606.23145v1": {
+    "titleJa": "時間的に局在化されたイベント予測のための加重スコア指向損失",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "イベント予測",
+    "taskEn": "Event Prediction",
+    "proposedMethod": "wSOL",
+    "datasets": [],
+    "what": "異常検知や変化点検知などの時系列イベント予測で、警報の時間的位置を考慮する時間局所化型の加重スコア指向損失（wSOL）を提案している。",
+    "whatEn": "Proposes a temporally localised specialisation of weighted score-oriented loss (wSOL) for time-series event prediction, where the value of an alarm depends on its position relative to an event.",
+    "novel": "著者らは、事象の直前に許容される警報があった場合に偽陰性のペナルティを減らし、事象近傍の偽陽性を割り引く時間重みを導入した点を主張している。得られる目的関数は、バランス精度やF1などの混同行列スコアに対応し、誤差逆伝播で最適化できるとしている。",
+    "novelEn": "The authors claim temporal weights that discount near-event false positives and reduce false-negative penalties when an event is preceded by an admissible alarm. The resulting differentiable objective can be instantiated with confusion-matrix scores such as balanced accuracy and F1 and optimised by back-propagation.",
+    "method": "期待混同行列に基づくスコア指向損失と加重SOLの枠組みを出発点とし、事象近傍の偽陽性を割り引き、許容される警報に先行された事象の偽陰性ペナルティを減らす時間重みを導入する。目的関数はネットワーク予測に対して微分可能である。",
+    "methodEn": "Starts from score-oriented losses based on expected confusion matrices and the weighted SOL framework, and introduces temporal weights that discount near-event false positives and reduce false-negative penalties when an event is preceded by an admissible alarm. The objective is differentiable with respect to network predictions.",
+    "validation": "時系列のイベント予測・検知に関する三つのベンチマークデータセットで、交差エントロピー、無加重SOL、wSOLを比較したと報告している。評価効用が時間的に局所化されており、ポイントワイズのラベルで符号化されていない場合に、wSOLが性能を改善しうるとされる。",
+    "validationEn": "Compares cross-entropy, unweighted SOL and wSOL on three benchmark datasets for time-series event prediction and detection. The authors report that wSOL can improve performance when the evaluation utility is localised in time and not already encoded by the pointwise labels.",
+    "discussion": "アブストラクトは、評価効用が時間的に局在しない場合、またはポイントワイズのラベルで既に表現されている場合には、改善が期待できないことを示している。ベンチマーク名や改善幅の定量的な大きさは記載されていない。",
+    "discussionEn": "The abstract indicates that the benefit applies when the evaluation utility is temporally localised and not already captured by pointwise labels. It does not name the benchmarks or quantify the improvements.",
+    "abstractJa": "運用中のイベント検知システムは、点ごとの精度だけで評価されることはまれである。異常検知、変化点検知、警報システムでは、警報の有用性は事象に対するその時間的位置に依存する。これにより、スコアと損失のミスマッチが生じる。ニューラルネットワークは通常、交差エントロピーのような古典的な損失関数で訓練されるが、実際の運用上の判断は、ネットワーク予測に閾値を設け、後処理規則によって警報を統合し、検出窓と誤警報コストで定義されるイベントベースの指標で評価することで得られる。本論文は、イベント予測のための加重スコア指向損失（wSOL）の時間局所化された特殊化を検討する。期待混同行列に基づくスコア指向損失と、Marchettiらの加重SOLの枠組みを出発点として、事象の近傍での偽陽性を割り引き、事象の前に許容される警報があった場合に偽陰性のペナルティを減らす時間重みを検討する。得られる目的関数はネットワーク予測に対して微分可能であり、したがって誤差逆伝播によって最適化できる。これは、バランス精度、真のスキル統計量、F1、臨界成功指数、および関連する混同行列スコアによって具体化できる。提案手法は、時系列イベント予測・検知のための三つのベンチマークデータセットにおいて、交差エントロピー、無加重スコア指向損失、wSOLと比較して評価される。結果は、評価効用が時間的に局在しており、ポイントワイズのラベルによってまだ符号化されていない場合に、wSOLが性能を改善しうることを示している。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Long Short-Term Memory (1997)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2606.23126v1": {
+    "titleJa": "MambaADv2：教師なし異常検知のための二重性強化型状態空間モデル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MambaADv2",
+    "datasets": [],
+    "what": "多クラス教師なし異常検知のために、事前学習済みエンコーダとMamba由来のデコーダを組み合わせたMambaADv2を提案し、二重性を強化した状態空間（DSS）モジュールで大域依存と局所表現を同時に捉えるとしている。",
+    "whatEn": "Proposes MambaADv2 for multi-class unsupervised anomaly detection, combining a pretrained encoder with a Mamba-inspired decoder that uses duality-enhanced state space modules to capture both global dependencies and local representations.",
+    "novel": "著者らは、Mamba系列の構造的進化を再検討し、線形再帰と並列行列計算の双方を用いる位置認識型の状態空間モデリングと、特徴ピラミッドに沿って走査複雑性を減衰させる意味適応型の段階的走査戦略を提案したと主張している。",
+    "novelEn": "The authors claim to rethink the structural evolution of the Mamba lineage and propose position-aware state space modelling that uses both linear recurrence and parallel matrix computation, together with a semantics-adaptive progressive scanning strategy that decays scanning complexity along the feature pyramid.",
+    "method": "事前学習済みエンコーダとMamba風デコーダで構成する。多スケールのDSSモジュールは、並列にカスケード接続されたハイブリッド状態空間（HSS）ブロックと周波数強調畳み込みを統合する。HSSブロックは、SSDベースのMamba系列に従い、Mamba3風の位置認識型モデリングを取り入れて構成される。",
+    "methodEn": "Consists of a pretrained encoder and a Mamba-inspired decoder. Multi-scale DSS modules integrate parallel-cascaded Hybrid State Space (HSS) blocks with frequency-enhanced convolution, and the HSS blocks follow the SSD-based Mamba lineage with Mamba3-style position-aware state space modelling.",
+    "validation": "アブストラクトには、実験結果、評価したベンチマーク、性能の数値の記載はない。",
+    "validationEn": "The abstract does not report experimental results, evaluated benchmarks or performance figures.",
+    "discussion": "アブストラクトには、評価結果、対象データセット、計算コストの実測値が記載されていない。そのため、提案手法の優位性は本アブストラクトのみからは検証できない。",
+    "discussionEn": "The abstract reports no benchmark results, datasets or measured computational costs, so the claimed advantages cannot be assessed from the abstract alone.",
+    "abstractJa": "異常検知における最近の進歩はCNNおよびTransformerに基づくアプローチの有効性を示してきたが、これらのアーキテクチャには本質的な限界がある。CNNは長距離依存関係の捉えに苦労し、Transformerは計算量が二次的に増大する。そのため、長距離依存のモデリングに優れ、かつ計算量が線形である点を兼ね備えるMambaベースのアーキテクチャが注目を集めている。Mamba系列1〜3の構造的な進化を批判的に再考することにより、本論文は多クラス教師なし異常検知のために設計されたフレームワークMambaADv2を提案する。MambaADv2は事前学習済みエンコーダとMamba風デコーダから成り、複数のスケールにわたる二重性強化型状態空間（DSS）モジュールを備える。提案するDSSモジュールは、並列にカスケード接続されたハイブリッド状態空間（HSS）ブロックと周波数強調畳み込み演算を統合することで、大域依存と局所表現の双方をモデル化する。HSSブロックの構造は、SSDベースのMamba系列に従い、Mamba3風の位置認識型状態空間モデリングを組み込むことで構成される。線形再帰と並列行列定式化という二つの計算経路を活用し、局所的な連続性と大域的な文脈比較をモデル化する。これは、正常な表現を正確に再構成しつつ異常な偏差を拡大するという異常検知の中核目的によりよく適合する。さらに、特徴ピラミッドに沿って走査複雑性を減衰させる、意味適応型の段階的走査戦略を提案する。",
+    "nextReads": [
+      {
+        "label": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (2023)",
+        "id": null
+      },
+      {
+        "label": "Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model (2024)",
+        "id": null
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "2608.02695v1": {
+    "titleJa": "ソフトウェアリポジトリにおける著者なりすましへの文体学的防御",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Linux kernel commit history"
+    ],
+    "what": "侵害されたメンテナのアカウントによる悪意ある変更を、パッチ単位の文体解析によって検出する行動的な防御層の有効性を評価した研究である。ファイル全体だけでなくコミット単位でも文体解析が機能することを示している。",
+    "whatEn": "Evaluates patch-level authorship verification as a behavioral defense layer against supply-chain attacks where compromised maintainer accounts authorize malicious changes, showing stylometric analysis can operate on commits as well as full files.",
+    "novel": "著者らは、Linuxカーネルのコミット履歴で微調整したクロスモーダル変換器により、コード差分とコミットメッセージを統一された文体空間に埋め込み、パッチ単位の文体解析を可能にした点を新規性として主張している。これをCI/CD環境向けのストリーミング異常検知器に組み込んだ点も挙げている。",
+    "novelEn": "The authors claim that stylometric analysis works at patch-level commits, not only full files, using a cross-modal transformer that embeds code diffs and commit messages into a unified stylometric space, applied within a streaming anomaly detector for CI/CD settings.",
+    "method": "20年以上のLinuxカーネルのコミット履歴でクロスモーダル変換器を微調整し、コード差分とコミットメッセージを統一された文体空間に埋め込む。その表現をCI/CD向けのストリーミング異常検知器に用い、著者のなりすましの可能性がある変更の優先順位付けを行う。",
+    "methodEn": "Fine-tunes a cross-modal transformer on more than 20 years of Linux kernel commit history to embed diffs and messages into a unified stylometric space, then uses these representations in a streaming anomaly detector for CI/CD settings.",
+    "validation": "オープンワールドの著者検証でROC AUC 0.93を報告している。2021年のPHPバックドア事件と2026年のForceMemo/GlassWormキャンペーンという2件の遡及的なインシデントで検証し、再学習なしに、PHPの偽造コミット2件がいずれもメンテナの監査キューの約1%以内に現れ、採点可能なForceMemoのなりすまし28件はリポジトリごとの中央値レビュー負荷0.8%で順位付けされたとしている。",
+    "validationEn": "The authors report ROC AUC 0.93 for open-world authorship verification and validate on two retrospective incidents: the 2021 PHP backdoor and the 2026 ForceMemo/GlassWorm campaign. Without retraining, both PHP forged commits surface within about 1% of the maintainer audit queue, and the 28 scoreable ForceMemo spoofs rank with a median per-repository review burden of 0.8%.",
+    "discussion": "検証は2件の遡及的なインシデントに基づいており、一般のリポジトリへの適用性は限定的である。採点可能なForceMemoのなりすましは28件に限られる。再学習が不要であることは報告されているが、誤検知率や、攻撃者が文体を模倣した場合の耐性は記載されていない（推測として、これは未検証のリスクである）。",
+    "discussionEn": "The validation relies on two retrospective incidents, and only 28 ForceMemo spoofs were scoreable. The abstract does not report false-positive rates or robustness if attackers imitate the stylometry (inference: this is an untested risk).",
+    "abstractJa": "ソフトウェアのサプライチェーン攻撃は、侵害されたメンテナのアカウントが悪意ある変更を承認するという、ID上の隙間をますます悪用している。本研究は、パッチ単位の著者検証を行動的な防御層として評価し、文体解析がファイル全体だけでなく、パッチ単位のコミットにも適用できることを示す。20年以上のLinuxカーネルのコミット履歴でクロスモーダル変換器を微調整し、コード差分とコミットメッセージを統一された文体空間に埋め込む。オープンワールドの著者検証においてROC AUC 0.93を達成した。次に、これらの表現を、継続的インテグレーションおよび継続的デプロイ（CI/CD）環境に適したストリーミング異常検知器に用いる。パッチの特性が異なる、遡及的な2件のサプライチェーンインシデントで検証する。すなわち、2021年のPHPバックドア事件と、2026年のForceMemo/GlassWormキャンペーンである。再学習なしに、提案する検知器は両方のPHPの偽造コミットを、メンテナの監査キューの約1%以内に検出し、採点可能な28件のForceMemoのなりすましを、リポジトリごとの中央値レビュー負荷0.8%で順位付けする。これらの結果は、クロスモーダルなパッチ単位の埋め込みが、実際のリポジトリにおける著者なりすましに対する行動的なトリアージを支援しうることを示している。",
+    "nextReads": [
+      {"label": "Reflections on Trusting Trust (1984)", "id": null},
+      {"label": "CodeBERT: A Pre-Trained Model for Programming and Natural Languages (2020)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2608.01885v1": {
+    "titleJa": "CARE：効率的かつ信頼性の高い時系列異常検知のための段階的推論フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "CARE",
+    "datasets": [],
+    "what": "深層学習に基づく時系列異常検知の推論コストを減らすため、軽量な前置フィルタモデルで高信頼の正常サンプルを除外し、不確かなサンプルだけを高容量の検出モデルに回す、モデル非依存の段階的推論フレームワークCAREを提案している。",
+    "whatEn": "Proposes CARE, a model-agnostic cascaded inference framework that uses a lightweight pre-filter to screen out high-confidence normal samples and routes only uncertain samples to an existing high-capacity detection model, reducing inference overhead.",
+    "novel": "著者らは、残差MLPオートエンコーダと正常性条件付きゲーティングを組み合わせた前置フィルタ、チャネルごとの異常寄与を明示的に捉えるStructure Attentionモジュール、信頼度に基づく選択的ルーティング目的関数を新規性として主張している。",
+    "novelEn": "The authors claim a model-agnostic cascade combining a Residual MLP AutoEncoder with Normality-Conditioned Gating, a Structure Attention module for explicit channel-wise anomaly contributions, and a confidence-guided selective routing objective.",
+    "method": "残差MLPオートエンコーダと正常性条件付きゲーティングからなる軽量な前置フィルタモデル（LPM）が、高信頼の正常サンプルを素早く除外する。ゲーティングネットワークは、信頼度に基づく選択的ルーティング目的関数で学習され、既存の高容量検出モデル（CDM）の呼び出しを減らす。",
+    "methodEn": "A Lightweight Pre-filter Model (LPM), built from a Residual MLP AutoEncoder and Normality-Conditioned Gating, rapidly filters high-confidence normal samples; the gating network is trained with a confidence-guided selective routing objective to reduce Complex Detection Model (CDM) invocations, with Structure Attention capturing channel-wise contributions.",
+    "validation": "8つの実世界のベンチマークで、CAREが高信頼の正常サンプルを効果的に分離できたと報告している。不確かなサンプルだけをCDMに回すことで、最も精度の高いSOTA手法と比べて2.7倍から4.8倍の推論の高速化を達成し、競争力のある検出品質を維持したとしている。",
+    "validationEn": "Across eight real-world benchmarks, the authors report CARE isolates high-confidence normal samples and, by routing only uncertain samples to the CDM, achieves 2.7× to 4.8× inference speedup over the most accurate SOTA approaches while maintaining competitive detection quality.",
+    "discussion": "アブストラクトには、検出精度の具体的な数値、比較対象のSOTA手法名、ベンチマーク名、速度向上と精度低下のトレードオフの詳細は記載されていない。また、ルーティングの閾値の設定方法や、前置フィルタが見逃した異常の扱いについても述べられていない。",
+    "discussionEn": "The abstract omits detection metric values, the named SOTA baselines and benchmarks, the exact accuracy trade-off, the routing threshold setup, and how anomalies missed by the pre-filter are handled.",
+    "abstractJa": "深層学習モデルは時系列異常検知において最先端の性能を達成しているが、その複雑なアーキテクチャは大きな推論オーバーヘッドを生む。既存の手法は、すべてのデータ点に一様な推論戦略を適用することが一般的であるが、異常は本質的に稀であり、時間的データの大部分は予測可能な正常パターンから成るため、これは非効率である。このボトルネックを緩和するため、我々はCAREを提案する。これは、軽量な前置フィルタモデル（LPM）と既存の高容量の複雑検出モデル（CDM）を統合する、モデル非依存の段階的推論フレームワークである。LPMは、残差MLPオートエンコーダと正常性条件付きゲーティング機構を用いて、高信頼の正常サンプルを素早く除外する。特に、チャネルごとの異常寄与を明示的に捉えるStructure Attentionモジュールを導入し、信頼度に基づく選択的ルーティング目的関数によってゲーティングネットワークを最適化する。この目的関数は、不必要なCDMの呼び出しを減らすための信頼できるルーティング判断を学習する。8つの実世界のベンチマークでの広範な実験により、CAREが高信頼の正常サンプルを効果的に分離することが示された。不確かなサンプルのみをCDMにルーティングすることで、本フレームワークは、最も精度の高いSOTA手法と比べて2.7倍から4.8倍の推論の高速化を達成し、同時に競争力のある検出品質を維持する。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": null},
+      {"label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis (2022)", "id": null},
+      {"label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)", "id": null}
+    ]
+  },
+  "2608.04035v1": {
+    "titleJa": "CheckOne：ビジョントランスフォーマーのための軽量な故障検出と緩和",
+    "domain": "image",
+    "setting": null,
+    "task": "故障検出",
+    "taskEn": "Fault Detection",
+    "proposedMethod": "CheckOne",
+    "datasets": [],
+    "what": "安全性が重要な用途で用いられるVision Transformer（ViT）のハードウェア故障に対し、従来のAlgorithm-Based Fault Tolerance（ABFT）より計算コストの小さい故障検出・緩和手法CheckOneを提案している。",
+    "whatEn": "Proposes CheckOne, a low-cost fault detection and mitigation method for Vision Transformers in safety-critical applications, reducing computational cost relative to conventional Algorithm-Based Fault Tolerance (ABFT).",
+    "novel": "著者らは、ViTの信頼性を包括的に評価し、層にわたる対称的な保護の必要性を強調した上で、従来のABFTより計算コストを大きく下げる新しい故障検出・緩和手法CheckOneを新規性として主張している。",
+    "novelEn": "The authors claim that a comprehensive ViT reliability evaluation highlights the need for symmetric protection across layers, and that CheckOne is a novel fault detection and mitigation method that significantly reduces computational cost compared with conventional ABFT.",
+    "method": "ViTの信頼性を包括的に評価し、層にわたる対称的な保護が必要であることを踏まえて、従来のABFTより計算コストを下げた故障検出・緩和手法CheckOneを提案する。具体的な機構はアブストラクトには記載されていない。",
+    "methodEn": "After a comprehensive ViT reliability evaluation emphasizing symmetric protection across layers, proposes CheckOne, a fault detection and mitigation method with lower computational cost than conventional ABFT. The abstract does not describe its specific mechanism.",
+    "validation": "複数のViTを用いた広範な実験により、CheckOneが重大な故障を最大26倍まで緩和し、ViTにおいて従来のABFTより平均3.8倍高い性能を達成したと報告している。",
+    "validationEn": "Extensive experiments with multiple ViTs reportedly show that CheckOne mitigates critical faults by up to 26× and achieves an average 3.8× higher performance than ABFT in ViTs.",
+    "discussion": "アブストラクトは、「性能」の評価指標の定義、対象とした故障モデル、評価したViTの具体的なモデル名、実装上のオーバーヘッドの具体的な値を記載していない。",
+    "discussionEn": "The abstract does not define the performance metric, the fault model, the specific ViT models, or implementation overhead values.",
+    "abstractJa": "安全性が重要な用途におけるVision Transformer（ViT）の広範な採用は、ハードウェア故障に関連する信頼性の懸念を生んでいる。Algorithm-Based Fault Tolerance（ABFT）手法は、DNNに対する軽量で対称的な保護機構として登場してきたが、ViTは計算要件が大きいため、特に困難である。本研究は、ViTの信頼性を包括的に評価し、その層における対称的な保護の必要性を強調する。さらに、従来のABFTと比べて計算コストを大幅に削減する、ViTにおける新しい費用対効果の高い故障検出・緩和手法CheckOneを提示する。複数のViTを用いた広範な実験により、CheckOneは重大な故障を最大26倍まで緩和し、ViTにおいて従来のABFTより平均3.8倍高い性能を達成することが示された。",
+    "nextReads": [
+      {"label": "An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale (2020)", "id": null},
+      {"label": "Attention Is All You Need (2017)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2608.01819v1": {
+    "titleJa": "予知保全：戦闘機エンジンの残存耐用寿命予測のための深層学習",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "残存耐用寿命予測",
+    "taskEn": "Remaining Useful Life Prediction",
+    "proposedMethod": null,
+    "datasets": [
+      "NASA C-MAPSS FD001",
+      "NASA C-MAPSS FD004"
+    ],
+    "what": "戦闘機エンジンの運用即応性を高め、計画外の保守コストを減らすため、多変量センサデータから特徴を自動抽出する深層学習ベースの予知保全モデルで残存耐用寿命（RUL）を推定し、保守の方針を検証する意思決定支援シミュレータも開発している。",
+    "whatEn": "Develops a deep learning predictive maintenance model that autonomously extracts features from multivariate sensor data to estimate remaining useful life (RUL) for combat aircraft engines, plus a decision-support simulator for validating the maintenance protocol.",
+    "novel": "著者らは、多変量センサデータから時間的な劣化特徴を自律的に抽出する点で、RF、CNN-LSTM、BiLSTMのベースラインに対して構造的に優れていると主張している。また、攻撃的な戦闘機の飛行プロファイルの下で保守プロトコルを検証する意思決定支援シミュレータを開発した点を挙げている。",
+    "novelEn": "The authors claim architectural superiority in autonomously extracting temporal degradation features compared with RF, CNN-LSTM, and BiLSTM baselines, and a decision-support simulator for validating the maintenance protocol under aggressive combat flight profiles.",
+    "method": "C-MAPSSのFD001とFD004のデータを、それぞれ50ステップと30ステップのスライディングウィンドウによって系列ブロックに変換する。深層学習モデルで多変量センサデータから時間的な劣化特徴を抽出し、RULを推定する。",
+    "methodEn": "Converts C-MAPSS FD001 and FD004 data into sequential blocks with 50- and 30-step sliding windows, respectively, and uses a deep learning model to extract temporal degradation features from multivariate sensor data for RUL prediction.",
+    "validation": "FD001でR2 0.8901、RMSE 13.28、NASAリスクスコア320.34を報告している。複数の運転条件を含むFD004では、RMSE 15.71で汎化性を示したとしている。重要な30サイクルの閾値では、保守プロトコルのAUCが0.9973であったと報告している。RF、CNN-LSTM、BiLSTMのベースラインとの比較も行われている。",
+    "validationEn": "The authors report R² of 0.8901, RMSE of 13.28, and NASA risk score of 320.34 on FD001, RMSE of 15.71 on the multi-regime FD004, and AUC of 0.9973 at the 30-cycle threshold, with comparisons against RF, CNN-LSTM, and BiLSTM baselines.",
+    "discussion": "アブストラクトは、ベースラインの設定、モデルのアーキテクチャの詳細、学習と検証の分割、シミュレータの定量的な結果を十分に示していない。また、シミュレータによる検証は飛行プロファイルの条件下で行われたと記述されているが、実機の戦闘機データの利用については記載がなく、検証はシミュレーションに基づく可能性が高い（推測）。",
+    "discussionEn": "The abstract does not detail the architecture, train/validation splits, or quantitative simulator results. Validation under combat profiles appears simulation-based, and the use of real-aircraft data is not described (inference).",
+    "abstractJa": "戦闘機エンジンの運用即応性を向上させ、計画外の保守コストを減らすためには、残存耐用寿命（RUL）を正確に推定することが重要である。従来の保守は、動的な任務プロファイルの下では不十分であることが多い。本研究では、多変量センサデータから自律的に特徴を抽出できる、深層学習に基づく予知保全モデルを開発した。NASA C-MAPSSのFD001とFD004のデータセットを用い、データを50ステップおよび30ステップのスライディングウィンドウによってそれぞれ系列ブロックに変換した。時間的な劣化特徴を自律的に抽出する上でのモデルの構造的な優位性は、RF、CNN-LSTM、BiLSTMのベースラインと比較して検証された。FD001では、R2 0.8901、RMSE 13.28、NASAリスクスコア320.34を達成し、複数の運転条件を含むFD004データセットでは、RMSE 15.71で汎化性を示した。提案する保守プロトコルは、重要な30サイクルの閾値において0.9973のAUCを達成し、高い信頼性を確保している。さらに、攻撃的な戦闘機の飛行プロファイルの下で本プロトコルを検証するための意思決定支援シミュレータを開発した。",
+    "nextReads": [
+      {"label": "Attention Is All You Need (2017)", "id": null},
+      {"label": "Long Short-Term Memory (1997)", "id": null},
+      {"label": "Random Forests (2001)", "id": null}
+    ]
+  },
+  "2608.01793v1": {
+    "titleJa": "ReFP-AD：エネルギーベース異常検知のための整流フロー前処理",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ReFP-AD",
+    "datasets": [
+      "MVTec-AD",
+      "VisA"
+    ],
+    "what": "正常データのみで学習する統一的な異常検知のために、高次元トークン空間におけるエネルギーベースモデル（EBM）の不安定な学習を、最適輸送で結合した整流フローによる幾何学的な再パラメータ化で安定化させる手法ReFP-ADを提案している。",
+    "whatEn": "Proposes ReFP-AD, which stabilizes energy-based model training in high-dimensional token spaces for unified anomaly detection by learning an optimal-transport-coupled rectified flow reparameterization, using only normal data.",
+    "novel": "著者らは、高次元トークン空間におけるEBMの不安定性は本質的に幾何学的なものであると位置付け、最適輸送で結合した整流フローによる前処理によって、前処理されたSGLDを用いた永続的コントラスティブダイバージェンスが安定化する点を新規性として主張している。",
+    "novelEn": "The authors frame EBM instability in high-dimensional token spaces as fundamentally geometric and claim that OT-coupled rectified flow preconditioning enables stable persistent contrastive divergence with preconditioned SGLD.",
+    "method": "DINOv2などの基盤モデルのトークン表現を、最適輸送で結合した整流フローによってよく条件付けられた潜在空間へ写す幾何学的な再パラメータ化を学習する。前処理された確率的勾配ランジュバン動力学（SGLD）による永続的コントラスティブダイバージェンスでエネルギー地形を学習し、その勾配ノルムから異常スコアを導出する。",
+    "methodEn": "Learns a geometric reparameterization that maps high-dimensional foundation-model token embeddings (e.g., DINOv2) into a well-conditioned latent space via OT-coupled rectified flow, trains an energy-based model with persistent contrastive divergence using preconditioned SGLD, and derives anomaly scores from gradient norms of the learned energy.",
+    "validation": "MVTec-ADとVisAの統一的な厳格なプロトコルの下で、MVTec-ADでは画像AUROC 98.6%、画素AUROC 97.9%、VisAでは97.3%／99.0%を報告している。従来の統一EBMのベースラインに対し、画像AUROCで最大+10.8%上回ったとしている。アブレーションにより、幾何学的な再パラメータ化が有限ステップのMCMCと高次元トークン空間での正確な異常箇所の局在化に重要であることが示されたとしている。",
+    "validationEn": "Under a strict unified protocol on MVTec-AD and VisA, ReFP-AD reportedly achieves 98.6%/97.9% image/pixel AUROC on MVTec-AD and 97.3%/99.0% on VisA, outperforming prior unified EBM baselines by up to +10.8% in image AUROC. Ablations indicate the geometric reparameterization is critical for finite-step MCMC and accurate anomaly localization.",
+    "discussion": "アブストラクトは、統一EBMのベースラインの具体名、計算コスト、学習時間、MCMCのステップ数の詳細を記載していない。また、MVTec-ADとVisA以外のデータセットや、統一プロトコル以外の設定への一般化は示されていない。",
+    "discussionEn": "The abstract does not name the unified EBM baselines or report compute cost, training time, or MCMC step counts, and generalization beyond MVTec-AD and VisA is not shown.",
+    "abstractJa": "統一的な異常検知では、異常サンプルにアクセスできない状態で、非常に異種混在した正常データをモデル化する必要がある。DINOv2のような基盤モデルは豊かなトークン表現を提供するが、明示的な密度推定にこれらの空間を利用することは依然として困難である。エネルギーベースモデル（EBM）は原理的な定式化を提供するが、高次元のトークン空間での学習は、異方性と強い次元間相関のために不安定であり、有限ステップのマルコフ連鎖モンテカルロ（MCMC）サンプリングを劣化させる。我々は、この不安定性が本質的に幾何学的なものであると捉え、ReFP-AD（Rectified Flow Preconditioning for Anomaly Detection）を提案する。これは、最適輸送（OT）で結合した整流フローを通じて、高次元の埋め込みをよく条件付けられた潜在空間に写す幾何学的な再パラメータ化を学習する。この前処理により、全次元のトークン空間において、前処理された確率的勾配ランジュバン動力学（SGLD）を用いた安定した永続的コントラスティブダイバージェンスが可能になる。異常スコアは、学習されたエネルギー地形の勾配ノルムから導出される。MVTec-ADとVisAデータセットでの厳格な統一プロトコルの下で、ReFP-ADはMVTec-ADで98.6%／97.9%の画像／画素AUROC、VisAで97.3%／99.0%を達成し、従来の統一EBMのベースラインを画像AUROCで最大+10.8%上回った。アブレーション実験により、幾何学的な再パラメータ化が、高次元のトークン空間における有限ステップのMCMCと正確な異常局在化にとって重要であることが示された。コードは https://github.com/CLendering/ReFP-AD で公開されている。",
+    "nextReads": [
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2021)", "id": "2106.08265"},
+      {"label": "Improved Contrastive Divergence Training of Energy Based Models (2020)", "id": "2012.01316"},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2608.01714v1": {
+    "titleJa": "STC-Net：発電損失推定のためのエレクトロルミネセンスに基づく太陽電池ひび割れセグメンテーション",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥セグメンテーション",
+    "taskEn": "Defect Segmentation",
+    "proposedMethod": "STC-Net",
+    "datasets": [
+      "PVEL-S"
+    ],
+    "what": "太陽電池のエレクトロルミネセンス（EL）画像におけるひび割れ欠陥を正確にセグメンテーションするためのSolar Topology Crack Network（STC-Net）を提案している。予測マスクから不活性領域を推定し、発電損失の推定へ結び付けている。",
+    "whatEn": "Proposes STC-Net for segmenting crack defects in electroluminescence (EL) images of solar cells, and extends the predicted masks to estimate a crack-associated inactive-area proxy for power-loss estimation.",
+    "novel": "著者らは、エッジ事前情報、スペクトル事前情報、境界トポロジーの精緻化モジュールを組み込むことで、細く連続したひび割れの連続性と境界の保存を改善した点を新規性として主張している。また、予測マスクからひび割れに関連する不活性面積の代理指標を導出し、欠陥セグメンテーションを発電損失の推定へ結び付けた点も挙げている。",
+    "novelEn": "The authors claim STC-Net's edge priors, spectral priors, and boundary-topology refinement module improve crack continuity and boundary preservation, and that deriving a crack-associated inactive-area proxy from predicted masks links segmentation to power-loss estimation.",
+    "method": "エッジ事前情報、スペクトル事前情報、境界トポロジーの精緻化モジュールを組み込んだSolar Topology Crack Network（STC-Net）でELクラックを分割する。予測マスクからひび割れに関連する不活性面積の代理値を求め、発電損失の推定に用いる。",
+    "methodEn": "Segments cracks in EL images with STC-Net, which incorporates edge priors, spectral priors, and a boundary-topology refinement module, then derives a crack-associated inactive-area proxy from the predicted masks for power-loss estimation.",
+    "validation": "PVEL-Sデータセットで、学習時のMIoU 95.98、MDice 98.01、MAcc 98.00、未見のテストサンプルでのMIoU 72.52、MDice 80.16を報告している。",
+    "validationEn": "On the PVEL-S dataset, the authors report 95.98 MIoU, 98.01 MDice, and 98.00 MAcc during training, and 72.52 MIoU and 80.16 MDice on unseen test samples.",
+    "discussion": "学習時の数値と未見のテストでの数値の差が大きいが、アブストラクトはその原因の分析を示していない（過学習の可能性がある）。また、不活性面積の代理指標を実測の発電損失と照合した検証や、比較対象のベースライン手法は記載されていない。",
+    "discussionEn": "The abstract notes a large gap between training and unseen-test scores but gives no analysis of it, does not validate the inactive-area proxy against measured power loss, and does not name baselines.",
+    "abstractJa": "エレクトロルミネセンス（EL）画像におけるひび割れの正確な評価は、太陽光発電（PV）の信頼性解析にとって重要であるが、既存のセグメンテーション手法は、ひび割れ欠陥の細く、細長く、構造的に制約された性質を捉えられないことが多い。本論文では、エッジ事前情報、スペクトル事前情報、および境界トポロジーの精緻化モジュールを組み込み、ひび割れの連続性と境界の保存を改善するSolar Topology Crack Network（STC-Net）を提案する。本フレームワークはさらに、予測マスクから、ひび割れに関連する不活性領域の代理指標を導出することにより、セグメンテーションを発電損失の推定へと拡張する。PVEL-Sデータセットでの実験では、STC-Netは学習時に95.98のMIoU、98.01のMDice、98.00のMAccを達成し、未見のテストサンプルでは72.52のMIoUと80.16のMDiceを達成することが示された。これらの結果は、STC-NetがEL画像に基づく欠陥セグメンテーションと太陽光発電の劣化評価との実用的な結び付きを提供しつつ、正確なひび割れの局在化を実現することを示している。",
+    "nextReads": [
+      {"label": "U-Net: Convolutional Networks for Biomedical Image Segmentation (2015)", "id": "1505.04597"},
+      {"label": "Segment Anything (2023)", "id": null},
+      {"label": "Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation (2018)", "id": "1802.02611"}
+    ]
+  },
+  "2608.01530v2": {
+    "titleJa": "ST-LoRA：不確実性を考慮した農業セグメンテーションのための単一軌跡LoRAアンサンブル",
+    "domain": "image",
+    "setting": null,
+    "task": "不確実性推定",
+    "taskEn": "Uncertainty Estimation",
+    "proposedMethod": "ST-LoRA",
+    "datasets": [
+      "GrowliFlower-L",
+      "BUP20",
+      "BUTom21"
+    ],
+    "what": "デジタル農業における密なセマンティックセグメンテーションで、凍結された事前学習バックボーンの上に単一の学習軌跡からLoRAアダプタを作り、軽量な不確実性推定を行うパラメータ効率の高いアンサンブルST-LoRAを提案している。",
+    "whatEn": "Proposes ST-LoRA, a parameter-efficient ensemble for dense semantic segmentation in digital agriculture that builds diverse members from a single training trajectory using low-rank adapters on a frozen pretrained backbone, for calibrated uncertainty estimation.",
+    "novel": "著者らは、LoRAとスナップショットアンサンブルを組み合わせ、凍結された共有バックボーンの上で、単一の学習軌跡から多様なメンバーを得る点を新規性として主張している。また、密な予測に対してはアテンションの射影ではなく、フィードフォワード層がLoRAの重要な対象であることも挙げている。",
+    "novelEn": "The authors claim combining LoRA with snapshot ensembling yields diverse members from a single training trajectory over a shared frozen backbone, and that feed-forward layers, not attention projections, are the critical LoRA target for dense prediction.",
+    "method": "凍結された事前学習バックボーンを共有し、各メンバーは軽量な低ランクアダプタのみが異なる。スナップショットアンサンブルにより、単一の学習軌跡から多様なメンバーを構成する。SegFormer、Mask2Former、EoMTに適用し、スケーリング比α/rで精度と較正のトレードオフを調整する。",
+    "methodEn": "Builds ensemble members from a single training trajectory by combining LoRA with snapshot ensembling; members share a frozen pretrained backbone and differ only in lightweight low-rank adapters, applied to SegFormer, Mask2Former, and EoMT, with the scaling ratio α/r governing an accuracy-calibration trade-off.",
+    "validation": "GrowliFlower-LとBUP20で、分布内の性能、共変量シフト下の較正、近いおよび遠い分布外（OoD）検知を評価し、BUTom21を近いOoDデータとして用いた。フルランクのスナップショットアンサンブルと比べて、セグメンテーションの品質で競争力がある。MC Dropout、DDU、6つの事後較正手法と比べると、遠いOoDの画像レベル検知と近いOoDの画素レベル局在化で最も強く、交差種の変動も小さいと報告している。ただし、フルランクのアンサンブルの方が較正は優れている。",
+    "validationEn": "Evaluated on GrowliFlower-L and BUP20 for in-distribution performance, calibration under covariate shift, and near- and far-OoD detection, with BUTom21 as near-OoD data. Versus full-rank snapshot ensembles, ST-LoRA is competitive in segmentation quality; versus MC Dropout, DDU, and six post-hoc calibrators, it reportedly achieves the strongest far-OoD image-level detection and near-OoD pixel-level localization with low cross-seed variance, though full-rank ensembles remain better calibrated.",
+    "discussion": "アブストラクトは、学習時間やエネルギーの節約の具体的な数値、アーキテクチャごとの差、セグメンテーション精度の詳細を示していない。フルランクのアンサンブルの方が較正に優れるという限界が明記されており、LoRAによる効率化には較正上のトレードオフが伴う。",
+    "discussionEn": "The abstract gives no numerical training-time or energy savings, per-architecture differences, or segmentation scores. It explicitly notes full-rank ensembles remain better calibrated, so LoRA efficiency comes with a calibration trade-off.",
+    "abstractJa": "デジタル農業において信頼できる意思決定支援には、正確な予測だけでなく、よく較正された不確実性の推定も必要であり、これは特にセマンティックセグメンテーションのような密な予測タスクにおいて重要である。アンサンブルは強力な不確実性の定量化を提供するが、計算量とメモリの要求が大きい。一方、単一モデルによる近似は不確実性の質を犠牲にすることが多い。本研究では、Low-Rank Adaptation（LoRA）とスナップショットアンサンブルを組み合わせることで、単一の学習軌跡から多様なメンバーを構成する、パラメータ効率の良いアンサンブルST-LoRAを提案する。全てのメンバーは凍結された事前学習バックボーンを共有し、軽量な低ランクアダプタのみが異なる。これにより、学習可能なパラメータ、チェックポイントの保存容量、I/Oのオーバーヘッドが大幅に削減される。SegFormer、Mask2Former、EoMTを、GrowliFlower-L（カリフラワー、露地）とBUP20（パプリカ、温室）で評価し、分布内の性能、共変量シフト下の較正、近い分布外（OoD）と遠い分布外の検知を扱う。近いOoDのデータとしてBUTom21（トマト）を用いる。大規模なアブレーションにより、密な予測に対して重要なLoRAの対象はアテンションの射影ではなくフィードフォワード層であり、スケーリング比α/rが精度と較正のトレードオフを支配することが示された。フルランクのスナップショットアンサンブルと比べて、ST-LoRAはセグメンテーション品質で競争力があり、学習時間とエネルギーに関してはアーキテクチャに依存する節約が得られる。MC Dropout、DDU、6つの事後較正手法と比べると、遠いOoDの画像レベル検知と近いOoDの画素レベル局在化で最も強く、交差種の変動も小さい。ただし、フルランクのアンサンブルの方が依然として較正が優れている。これらの結果は、LoRAに基づくアンサンブルが、農業用の視覚システムにおいて説得力のある効率と性能のトレードオフを提供することを示している。",
+    "nextReads": [
+      {"label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)", "id": "2106.09685"},
+      {"label": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers (2021)", "id": "2105.15203"},
+      {"label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2016)", "id": "1612.01474"}
+    ]
+  },
+  "2608.01454v4": {
+    "titleJa": "ベンチマークと評価プロトコルがプロベナンスベース侵入検知の結論をどのように形づくるか",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "DARPA TC E3",
+      "Theia"
+    ],
+    "what": "プロベナンスベースの侵入検知システム（PIDS）について、ベンチマークの選択と評価プロトコルによって結論が大きく左右されることを、統一されたプロトコルでの再評価により検討している。",
+    "whatEn": "Re-evaluates representative provenance-based intrusion detection systems (PIDS) under a unified protocol to show that conclusions about architectural claims can be highly sensitive to benchmark choices and evaluation protocols.",
+    "novel": "著者らは、監査と正解ラベルの要件を満たす公開データセット上で、代表的なPIDSを統一プロトコルで再評価し、アーキテクチャ上の主張が実証的に支持されるかを検証した点を主張している。また、実行ファイルの名前とパスに基づく単純な許可リストが、主要な運用点の指標で学習ベースラインに匹敵または上回ることも示している。",
+    "novelEn": "The authors claim novelty in re-evaluating representative PIDS under a unified protocol with temporally separated test periods and validation-only checkpoint and threshold selection, and show a simple allowlist of executable names and paths matches or exceeds learned baselines on key operating-point metrics.",
+    "method": "時間的に分離されたテスト期間、検証データのみでのチェックポイントの選択と閾値の較正を用いる統一的な評価プロトコルで、監査済みのDARPA TC E3データセットを中心に代表的なPIDSを再評価する。意味的な信号の質は、特徴量の完全性とフィールドエントロピーによって定量化する。",
+    "methodEn": "Re-evaluates representative PIDS, focusing on the audited DARPA TC E3 datasets, under a unified protocol with temporally separated test periods and validation-only checkpoint selection and threshold calibration; semantic signal quality is quantified via feature completeness and field entropy.",
+    "validation": "4つの主要なデータセットで、観測された実行ファイル名とパスから作る単純な許可リストが、主要な運用点の指標で選ばれた学習ベースラインに匹敵または上回ったと報告している。Theiaでは、著者らの参照モデルTheseusのみが、他の学習システムに対してランキングとノードレベルの復元の両方を明確に改善したとしている。",
+    "validationEn": "Across four primary datasets, a simple allowlist built from observed executable names and paths reportedly matches or exceeds the selected learned baselines on key operating-point metrics. On Theia, the authors' reference model Theseus is reported as the only system that clearly improves both ranking and node-level recovery over the other learned systems.",
+    "discussion": "アブストラクトは、アラートの成功と調査の有用性が大きく乖離し得ることを示しているが、どの検知システムでどの程度乖離するかは具体的な数値で示されていない。また、主要な運用点の数値、許可リストの定義の詳細、データセットの統計量は記載されていない。複数のE3データセットは信頼性をもってアーキテクチャを区別しないとされており、アーキテクチャに関する結論は限定される。",
+    "discussionEn": "The abstract notes that alerting success and investigation utility can diverge, but gives no specific numbers for operating points, allowlist details, or dataset statistics. It also indicates that several E3 datasets do not reliably separate model architectures, which limits architectural conclusions.",
+    "abstractJa": "プロベナンスベースの侵入検知システム（PIDS）は、しばしば強い性能を報告するが、そこから導かれる結論は、ベンチマークの選択と評価プロトコルに大きく左右されうる。本研究では、監査、ラベル付け、較正の要件を満たす公開データセット上で、代表的なPIDSを再評価することによってこの依存性を検討する。主として監査済みのDARPA TC E3データセットに注目し、時間的に分離されたテスト期間、検証データのみによるチェックポイントの選択、閾値の較正を備えた統一プロトコルを適用し、どのアーキテクチャ上の主張が実証的に支持されるかを問う。アラートの成功と調査の有用性が大きく乖離しうることがわかった。いくつかのシステムは、フォレンジック調査を支えるのに十分なプロセスレベルの文脈を提供することなく攻撃を検出している。4つの主要なデータセット全体で、学習中に観測された実行ファイル名とパスから構築された単純な許可リストは、主要な運用点の指標において、選ばれた学習ベースラインに匹敵するか、それを上回ることがわかった。このことは、語彙的な新規性だけで、これらの指標上で同等の性能が達成可能であることを示している。特徴量の完全性とフィールドエントロピーによって意味的な信号の質を定量化すると、いくつかの監査済みE3データセットが、アーキテクチャを確実に区別することなくアラート性能を支えている理由が説明される。Theiaは最も豊かな意味的信号を提供し、著者らの参照モデルであるTheseusが、他の学習システムに対してランキングとノードレベルの復元の両方を明確に改善する唯一の主要データセットである。総じて、これらの知見は、PIDSにおけるアーキテクチャ上の主張を、それを生み出したベンチマークの性質および評価プロトコルと合わせて解釈することの重要性を裏付けている。",
+    "nextReads": [
+      {"label": "Unicorn: Runtime Provenance-Based Detector for Advanced Persistent Threats (2020)", "id": "2001.01525"},
+      {"label": "Kairos: Practical Intrusion Detection and Investigation using Whole-system Provenance (2023)", "id": "2308.05034"},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "2606.10314v3": {
+    "titleJa": "人間の移動軌跡異常を合成する：地図制約ルーティングとセンサノイズ模擬を備えたLLM駆動フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常データ合成",
+    "taskEn": "Anomaly Data Synthesis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "実世界の移動データは正常パターンに偏り異常の注釈が乏しいという課題に対し、LLMエージェントで行動異常（分布外のチェックインや定期訪問の省略など）を注入し、地図制約ルーティングと文脈依存のGPSノイズモデルを組み合わせて、注釈付きの人間軌跡異常データセットを合成する生成フレームワークを提案している。",
+    "whatEn": "To address the scarcity of annotated human trajectory anomalies, proposes an end-to-end generative framework in which LLM agents inject context-aware behavioral anomalies (e.g., out-of-distribution check-ins, skipped routine visits) into simulated trajectories, with map-constrained routing and a context-aware GPS noise model, producing an annotated mobility dataset.",
+    "novel": "著者らは、既存モデルと異なり、ベースとなるシミュレーション軌跡に実世界の物理的制約を適用する点を主張している。また、LLMエージェントによる意味的に妥当な異常注入と、地図制約ルーティングおよび環境・位置依存のパラメータを持つ空間ノイズモデルを組み合わせた点を新規性として挙げている。",
+    "novelEn": "The authors claim that, unlike existing models, their framework applies real-world physical constraints to baseline simulated trajectories and combines LLM-agent anomaly injection with map-constrained routing and a context-aware spatial noise model.",
+    "method": "LLMエージェントが定期訪問の省略や分布外のチェックインなどの行動異常を軌跡に挿入する。地図制約ルーティングモジュールが、変更された滞在地点間の物理的な移動を再計算して空間的妥当性を確保する。最後に、環境および位置固有の変数でパラメータ化された空間ノイズモデルにより、GPSセンサの劣化を模擬する。",
+    "methodEn": "LLM agents inject behavioral anomalies such as out-of-distribution check-ins and skipped routine visits; a map-constrained routing module recalculates physical transitions between modified staypoints; and a context-aware spatial noise model emulates heterogeneous GPS sensor degradation.",
+    "validation": "摘要では、本パイプラインによりCTI & EBI形式で注釈付き異常を含む移動データセットを生成し、下流の空間データマイニングタスク向けのベンチマークを提供すると述べられている。ただし、生成データの品質を定量的に評価した結果は摘要には示されていない。",
+    "validationEn": "The abstract states the pipeline produces an annotated CTI & EBI-formatted mobility dataset that serves as a benchmark for downstream spatial data mining tasks; it does not report quantitative evaluation of the generated data's quality.",
+    "discussion": "アブストラクトには、生成された軌跡の現実性を定量的に評価した結果や、シミュレーションと実データの差がどの程度縮まったかは記載されていない。また、使用するLLMの種類や計算コストについても記載がない。",
+    "discussionEn": "The abstract does not report quantitative evaluation of the realism of generated trajectories or how far the simulation-to-reality gap was reduced; the LLM backbone and computational cost are not specified.",
+    "abstractJa": "人間の移動軌跡における異常の研究は空間データマイニングにとって重要であるが、実証研究は正解（ground truth）データセットの不足によって制約されている。実世界およびシミュレーションによる人間の軌跡データセットは複数存在するものの、大半は正常な移動パターンしか含まず、異常が注釈付けされていない。この制約は主に、実世界では異常事象がまれで収集が困難であることに起因する。さらに、大規模な移動データの収集は厳格なプライバシー規制と取得コストによって妨げられている。こうした制約を克服し、注釈付きの正解データを備えた説明可能な人間軌跡異常データセットを構築するため、文脈を考慮した軌跡異常を大規模に合成するエンドツーエンドの生成フレームワークを導入する。既存モデルとは異なり、本フレームワークはベースとなるシミュレーション軌跡に実世界の物理的制約を適用する。大規模言語モデル（LLM）エージェントを用いて、分布外のチェックインや定期的な訪問の省略といった意味的に妥当な行動異常を体系的に挿入する。空間的な妥当性を確保するため、地図制約付きルーティングモジュールを用い、LLMエージェントによって変更された滞在地点（staypoint）間の物理的な移動を再計算する。さらに、シミュレーションと実世界の差を縮めるため、環境および位置固有の変数によってパラメータ化された文脈依存の空間ノイズモデルで軌跡を拡張し、異種混在するGPSセンサの劣化を模擬する。このパイプラインにより、注釈付き異常を含むCTI & EBI形式の移動データセットを生成し、下流の空間データマイニングタスクのためのベンチマークを提供する。",
+    "nextReads": [
+      {"label": "GeoLife: A Collaborative Social Networking Service among User, Location and Trajectory (2010)", "id": null},
+      {"label": "Generative Agents: Interactive Simulacra of Human Behavior (2023)", "id": null},
+      {"label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)", "id": null}
+    ]
+  },
+  "2606.10229v1": {
+    "titleJa": "デモンストレーション選別指標がポリシーに与える影響",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "データ品質評価",
+    "taskEn": "Data Quality Assessment",
+    "proposedMethod": null,
+    "datasets": [
+      "LIBERO"
+    ],
+    "what": "欠陥のある訓練エピソードを検出するデモンストレーション選別指標が、選別済みデータで学習する下流のbehavior cloningポリシーの性能も実際に改善するかを検証している。LIBERO pick-and-placeベンチマークで、把持搬送中の早期グリッパ解放という制御された構造的欠陥を用いて評価している。",
+    "whatEn": "Examines whether demonstration-curation metrics that flag defective training episodes also improve the downstream behavior-cloning policy trained on the curated data, using a LIBERO pick-and-place benchmark with a controlled early-gripper-release defect.",
+    "novel": "著者らは、欠陥検出のAUROCと下流ポリシーの性能が強く乖離することを示し、選別手法は検出する欠陥ではなく生成されるポリシーによって評価すべきだと主張している。また、評価した7指標のうち5指標がエピソード長を欠陥ラベルの代理として利用しており、長さを統制するとAUROCが消失すると報告している。",
+    "novelEn": "The authors argue that curation methods should be judged by the policies they produce rather than by defect-detection accuracy, and report that five of seven evaluated metrics exploit episode length as a proxy for the defect label, inflating AUROC.",
+    "method": "LIBERO pick-and-placeの実演データに、把持搬送中に早期にグリッパを解放する構造的欠陥を人為的に注入する。複数の選別指標でエピソードを評価した後、選別済みデータでbehavior cloningポリシーを学習し、タスク成功率を比較する。",
+    "methodEn": "Injects an early-gripper-release defect into LIBERO pick-and-place demonstrations, scores episodes with several curation metrics, and trains behavior-cloning policies on the curated data to compare rollout task success.",
+    "validation": "欠陥検出のAUROCが最も高い指標（0.804）が最悪のポリシー（成功率13.3%）を生んだ一方、AUROCが0.638の指標は、真のクリーンデータで学習したオラクル（93.3%）にほぼ匹敵する90.0%のポリシーを生んだと報告している。汚染されたベースラインは3.3%であり、上位2手法はオラクルの3ポイント以内に達した。",
+    "validationEn": "The highest-AUROC metric (0.804) produced the worst policy (13.3% success), whereas a metric with AUROC 0.638 reached 90.0% versus a 93.3% oracle; the contaminated baseline reached 3.3%, and the two best curation methods came within 3 points of the oracle.",
+    "discussion": "摘要は、単一の制御された欠陥種類を持つ単一のシミュレーション環境（LIBEROベンチマーク）での結果に基づいている。他のロボットタスク、実機、あるいは他の欠陥種類への一般化については記載がない。",
+    "discussionEn": "The abstract reports results on one simulated LIBERO pick-and-place benchmark with one controlled defect type; generalization to other tasks, real robots, or other defect types is not stated.",
+    "abstractJa": "我々は、欠陥のある訓練エピソードを検出する収集（キュレーション）指標が、キュレーション済みデータで学習する下流のbehavior cloningポリシーも実際に改善するかを検証する。接触の多いLIBERO pick-and-placeベンチマークにおいて、制御された構造的欠陥（搬送フェーズ中の早期のグリッパ解放）を用いたところ、2つの量は著しく乖離していることがわかった。欠陥検出のAUROCが最も高い指標（0.804）は最悪のキュレーション済みポリシー（タスク成功率13.3%）を生み出す一方、AUROCが大幅に低い指標（0.638）は、真のクリーンデータで学習したオラクル（93.3%）にほぼ匹敵するポリシー（90.0%）を生み出した。さらに、評価した7指標のうち5指標が、エピソード長を欠陥ラベルの自明な代理変数として利用していることを示す。この交絡はAUROCをほぼ完全な値に押し上げるが、エピソード長を統制すると消失する。全条件において、汚染されたベースラインは試行の3.3%でしか成功しない。最も優れた2つのキュレーション手法は、この値を93.3%のオラクル上限の3ポイント以内まで引き上げる。我々の結果は、キュレーション手法は検出する欠陥ではなく、それが生み出すポリシーによって評価されるべきであり、いかなるキュレーションベンチマークも検出精度を報告する前にエピソード長を統制しなければならないことを主張する。テストベッド、全指標の実装、評価パイプラインを公開する。",
+    "nextReads": [
+      {"label": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning (2023)", "id": null},
+      {"label": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (2023)", "id": null},
+      {"label": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion (2023)", "id": null}
+    ]
+  },
+  "2606.10216v1": {
+    "titleJa": "ソースドメインのみで学ぶクロスOS転移：意味整合と最適輸送によるAPT異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "APT異常検知",
+    "taskEn": "APT Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "DARPA Transparent Computing"
+    ],
+    "what": "あるOSで学習した検知器を、ターゲット側のラベルなしでクロスOSのAPT異常検知に適用する問題を扱っている。システムレベルのプロビナンス（来歴）トレースから得たプロセス挙動を自然言語記述に変換して言語モデルで埋め込み、最適輸送（OT）に基づく異常スコアでターゲットプロセスを順位付けする。",
+    "whatEn": "Addresses source-only cross-OS APT detection by ranking anomalous target processes without target labels: process behavior from system provenance traces is converted into natural-language descriptions, embedded with pretrained language models, and scored with an Optimal Transport-based anomaly score against a source-normal reference.",
+    "novel": "著者らは、ソースの正常分布上へターゲットの埋め込みを射影し、残差の輸送ミスマッチを定量化するOTベースの重心異常スコアを主要な貢献としている。さらに、不確実性、方向のずれ、疎な台の挙動を捉えるため、エントロピー重み付き、角度認識型、密度認識型のOT変種を導入したと主張している。",
+    "novelEn": "The main claimed contribution is an OT-based barycentric anomaly score that projects target embeddings onto the source-normal manifold and measures residual transport mismatch, plus entropy-weighted, angle-aware, and density-aware OT variants.",
+    "method": "3種の証拠を組み合わせる。すなわち、ソースの正常プロトタイプからの意味的逸脱、グラフ自己符号化器による構造的逸脱、最適輸送による幾何学的逸脱である。プロセス挙動は構造化された自然言語記述に抽象化され、事前学習済み言語モデルで埋め込まれる。",
+    "methodEn": "Combines three evidence channels: semantic deviation from source-normal prototypes, structural deviation captured by graph autoencoding, and geometric deviation measured through Optimal Transport, after abstracting process behavior into natural-language descriptions embedded by pretrained language models.",
+    "validation": "Linux、Windows、BSD、AndroidにまたがるDARPA Transparent Computingデータで、2つのAPTシナリオと12のクロスOS転移ペアにおいて評価し、ソースのみの異常検知ベースラインと比べてROC-AUCおよびnDCGが改善したと報告している。",
+    "validationEn": "Evaluated on DARPA Transparent Computing data spanning Linux, Windows, BSD, and Android, across two APT scenarios and twelve cross-OS transfer pairs, reportedly improving ROC-AUC and nDCG over source-only anomaly-detection baselines.",
+    "discussion": "摘要では、検知率や偽陽性率の絶対値、計算コスト、評価されたシナリオ以外のOSの組み合わせや攻撃種類への一般化については記載されていない。ラベルなしのターゲット環境で実用的であるという主張も、摘要の範囲での提示にとどまる。",
+    "discussionEn": "The abstract does not report absolute detection or false-positive rates, computational cost, or generalization to OS pairs or attack types beyond the evaluated scenarios.",
+    "abstractJa": "高度持続的脅威（APT）は、ラベル付きトレースの不足、深刻なクラス不均衡、現実的な悪意ある挙動の生成の難しさゆえに検知が困難な、ステルス性の高い多段階のサイバー攻撃である。これらの課題は、ある元プラットフォームで学習した検知器を、ターゲット領域のラベルにアクセスできない未ラベルのターゲットプラットフォームに展開しなければならないクロスOS環境でさらに増幅される。我々は、システムレベルのプロビナンス（来歴）トレースを用いたこのソースのみのクロスOS APT検知問題を検討し、ターゲット側の教師なしでターゲットプロセスの異常順位付けを行う輸送ベースの枠組みを提案する。本枠組みはプロセスの挙動を構造化された自然言語記述に抽象化し、事前学習済み言語モデルで埋め込み、ターゲットのスコア付けのためのソースの正常参照を構築する。本枠組みは3つの証拠チャネルを組み合わせる。すなわち、ソースの正常プロトタイプからの意味的逸脱、グラフ自己符号化器で捉えられる構造的逸脱、そして最適輸送（OT）で測定される幾何学的逸脱である。主要な貢献は、ターゲットの埋め込みをソースの正常多様体に射影し、残差の輸送ミスマッチを定量化するOTに基づく重心異常スコアである。さらに、不確実性、方向のずれ、疎な台の挙動を捉えるため、エントロピー重み付き、角度認識型、密度認識型のOT変種を導入する。Linux、Windows、BSD、Androidにまたがる DARPA Transparent Computing データを用い、2つのAPTシナリオと12のクロスOS転移ペアで評価したところ、提案枠組みは、ソースのみの異常検知ベースラインに比べてROC-AUCとnDCGを改善することが示された。結果は、ソースのみのプロビナンスモデリングが、意味的抽象化およびOTに基づく異常スコアリングと組み合わさることで、ターゲットドメインの教師データなしに実用的なクロスプラットフォームAPT検知を支援し得ることを示している。",
+    "nextReads": [
+      {"label": "Unicorn: Runtime Provenance-Based Detector for Advanced Persistent Threats (2020)", "id": null},
+      {"label": "Optimal Transport for Domain Adaptation (2016)", "id": null},
+      {"label": "Variational Graph Auto-Encoders (2016)", "id": null}
+    ]
+  },
+  "2606.09670v1": {
+    "titleJa": "視覚プロンプトと特徴再構成型異常検知の統合：二重教師による手法",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MVTec",
+      "AeBAD"
+    ],
+    "what": "物体の一貫したスケール、視点、背景、照明、中央配置といった前提が崩れる状況で、既存の外観異常検知が性能を落とす問題に対処している。前景背景マスキングによる視覚プロンプト、生徒-教師モデルで教師を凍結解除する機構、拡散モデル生成画像によるデータ拡張の3点を提案している。",
+    "whatEn": "Targets degradation of appearance anomaly detection when assumptions such as consistent scale, viewpoint, background, and illumination are violated, combining foreground-background masking as visual prompting, unfreezing the teacher in student-teacher models, and diffusion-generated synthetic augmentation.",
+    "novel": "著者らは、生徒-教師モデルにおいて教師を凍結解除して領域適応性を高める機構と、拡散モデル生成画像を用いたデータ拡張戦略を新規性として挙げている。困難なAeBADデータセットで、従来の最先端を3.5パーセントポイント上回ったと主張している。",
+    "novelEn": "The authors claim novelty in unfreezing the teacher within student-teacher models to improve domain adaptability and in diffusion-generated augmentation, reporting a 3.5 percentage-point improvement over the previous state of the art on AeBAD.",
+    "method": "前景背景マスキングで対象物を分離する視覚プロンプトのパイプラインを用いる。バックボーンにはMasked Multiscale Reconstruction（MMR）を用い、教師側を凍結解除して領域適応性を高めつつ、拡散モデルで生成した合成画像で学習データを拡張する。",
+    "methodEn": "Uses a visual prompting pipeline with foreground-background masking to isolate objects, with Masked Multiscale Reconstruction (MMR) as the backbone; the teacher is unfrozen to improve domain adaptability, and training data is augmented with diffusion-generated synthetic images.",
+    "validation": "困難なAeBADデータセットにおいて、MMRをバックボーンとする提案手法が従来の最先端を3.5パーセントポイント上回ったと報告している。MVTecについては、既存手法が既に高いスコアを示すことを前提として論じており、摘要中には提案手法のMVTecでの数値は示されていない。",
+    "validationEn": "Reports a 3.5 percentage-point improvement over the previous state of the art on the challenging AeBAD dataset using MMR as the backbone; the abstract notes that existing methods saturate MVTec but gives no numeric results of the proposed method on MVTec or other datasets.",
+    "discussion": "摘要には、各構成要素（視覚プロンプト、教師の凍結解除、合成画像による拡張）の個別の寄与を示すアブレーション、AeBAD以外のデータセットでの結果、拡散生成画像の品質や計算コストに関する記載がない。",
+    "discussionEn": "The abstract does not report per-component ablations, results on datasets other than AeBAD, or the quality and computational cost of the diffusion-generated images.",
+    "abstractJa": "近年の異常検知手法は、MVTecのような確立されたデータセットにおいて完璧に近い検知およびセグメンテーションのスコアを達成している。しかし、物体の一貫したスケール、視点、背景、照明、中央配置といった基礎的な前提が破られると、これらの手法の多くは困難に直面する。こうした変動が生じると、多くの実世界のシナリオで異常検知手法が使用できなくなる。これらの制約に対処するため、我々は3つの主要な貢献を導入する。（1）前景・背景マスキングを用いて物体を分離する視覚プロンプトのパイプライン、（2）領域適応性を高めるため、生徒-教師モデルにおいて教師を凍結解除する仕組み、（3）拡散モデルで生成された合成画像を利用し、異常検知性能を高めるデータ拡張戦略である。Masked Multiscale Reconstruction（MMR）モデルをバックボーンとして用いることで、困難なAeBADデータセットにおいて、従来の最先端を3.5パーセントポイント上回る改善を達成した。",
+    "nextReads": [
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "Student-Teacher Feature Pyramid Matching for Anomaly Detection (2021)", "id": null},
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": null}
+    ]
+  },
+  "2606.09111v1": {
+    "titleJa": "樹冠下UAVマルチスペクトル点群のための照明不変異常検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "植生の影による照明ムラがあるUAVマルチスペクトル点群を対象に、飛行メタデータを使わず太陽角を推定して影を抽出し、同じ照明状態の近傍点のみから背景辞書を構成するスパース表現で異常を検出する事前情報不要の枠組みを提案している。",
+    "whatEn": "Proposes a prior-free anomaly detection framework for UAV multispectral point clouds under vegetation-induced illumination heterogeneity, estimating solar angle for shadow extraction without flight metadata and using an illumination-consistent sparse representation with a background dictionary built from same-illumination neighbors.",
+    "novel": "著者らは、飛行メタデータに依存せず太陽角を逆最適化問題として推定し、分光指数とレイトレーシングモデルを結合して影を抽出する点を挙げている。また、同じ照明状態の近傍のみから背景辞書を構築する照明一貫性スパース表現を新規性として主張している。",
+    "novelEn": "The authors claim novelty in estimating solar angle as an inverse optimization problem without flight metadata, and in an illumination-consistent sparse representation that builds the background dictionary only from neighbors under the same illumination.",
+    "method": "分光指数とレイトレーシングモデルを結合し、太陽角を逆問題として推定して事前情報なしに影を抽出する。次に、同じ照明状態の近傍点のみから背景辞書を作り、各対象点を物理的に一貫した背景点のスパース表現で表す。",
+    "methodEn": "Estimates solar angle as an inverse optimization problem by coupling spectral indices with a ray-tracing model for prior-free shadow extraction, then represents each target point sparsely using a background dictionary of same-illumination neighbors.",
+    "validation": "複雑な森林環境での実験により、提案手法が異常と背景の分離性を大幅に改善し、最先端のベースラインを上回ったと報告している。摘要には具体的な定量指標は示されていない。",
+    "validationEn": "Experiments in complex forest environments reportedly significantly improve separability between anomalies and background and outperform state-of-the-art baselines; the abstract gives no specific metrics.",
+    "discussion": "摘要には、定量的な評価指標、データセットの規模、比較したベースラインの具体名、計算コストの記載がない。また、摘要が挙げる応用（迷彩標的、倒木、遺跡の発見）は適合性の主張として述べられており、それぞれの検証結果は示されていない。",
+    "discussionEn": "The abstract gives no quantitative metrics, dataset scale, baseline names, or computational cost, and the listed applications (camouflaged targets, fallen trunks, archaeological ruins) are presented as suitability claims without reported per-application validation.",
+    "abstractJa": "無人航空機（UAV）のマルチスペクトル点群（MPC）は、植生下の目標検出のための高次元の空間・分光データを提供する。しかし、その有効性は、植生の影によって生じる深刻な照明の不均一性により著しく損なわれる。これに対処するため、我々は照明の変動に頑健に対応できる、事前情報を要しない異常検知フレームワークを提案する。まず、太陽角の推定を逆最適化問題として定式化する。分光指数をレイトレーシングモデルと結合することで、この戦略は飛行メタデータに依存せず事前情報なしの影の抽出を実現し、暗い物体と真の影を効果的に区別する。次に、分光の歪みを緩和するため、照明一貫性スパース表現の仕組みを導入する。標準的な再構成手法とは異なり、同じ照明状態を共有する近傍点のみから背景辞書を構築する。この制約により、分光反射率が照明の変動から効果的に分離され、目標は物理的に一貫した背景点のみで表現されることが保証される。実験結果は、提案手法が複雑な森林環境において異常と背景の分離性を大幅に改善し、最先端のベースラインに対して優れた性能を示すことを示している。本フレームワークは、濃い植生の下に隠れた迷彩された軍事目標の識別、倒木の地図化、および考古学的遺跡の発見に特に適している。",
+    "nextReads": [
+      {"label": "Robust Face Recognition via Sparse Representation (2009)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "The RX Anomaly Detector for Hyperspectral Imagery (1990)", "id": null}
+    ]
+  },
+  "2606.09051v1": {
+    "titleJa": "畳み込みを超えて：ハイパーグラフU-Netによるハイパーグラフニューラルネットワークの発展",
+    "domain": "structured",
+    "setting": null,
+    "task": "超グラフ表現学習",
+    "taskEn": "Hypergraph Representation Learning",
+    "proposedMethod": "PHPool / PHUnpool",
+    "datasets": [],
+    "what": "超グラフデータに対してU-Net型アーキテクチャを成立させるため、階層的クラスタリングの樹形図を異なる粒度で切断して一括で構成する並列階層プーリング（PHPool）と、その逆操作のアンプーリング（PHUnpool）を提案している。",
+    "whatEn": "Proposes Parallel Hierarchical Pooling (PHPool) and Unpooling (PHUnpool) operators for U-Net-style hypergraph networks, constructed by cutting a hierarchical clustering dendrogram at different granularities.",
+    "novel": "著者らは、超グラフデータに対するU-Netアーキテクチャの研究を先駆的なものと位置づけている。既存のプーリングが逐次的な学習で局所構造を損なうのに対し、大域的かつ並列に構成することで元の超グラフ構造への忠実性と計算効率を両立すると主張している。",
+    "novelEn": "The authors position this as a pioneering study of U-Net for hypergraphs and claim that their globally parallel pooling preserves fidelity to the original hypergraph structure with efficient computation, unlike sequential learned pooling that risks local structural damage.",
+    "method": "階層的クラスタリングの樹形図を複数の粒度で切断し、すべてのプーリング演算子を一度に構成する。その逆演算として、PHUnpoolが超グラフの再構成のために働く。これらを組み込んだU-Net型の超グラフ深層学習モデルとして構成される。",
+    "methodEn": "Builds PHPool operators by cutting a hierarchical clustering dendrogram at different granularities all at once, and PHUnpool operators invert them for hypergraph reconstruction within a U-Net-style hypergraph model.",
+    "validation": "超グラフの再構成シミュレーション、超グラフ分類、ノードレベルの異常検知の3課題で検証し、既存の最先端のグラフおよび超グラフ深層学習手法に比べて優れた性能を示したと報告している。",
+    "validationEn": "Validated on hypergraph reconstruction simulation, hypergraph classification, and node-level anomaly detection, reportedly outperforming existing state-of-the-art graph and hypergraph deep learning methods.",
+    "discussion": "摘要では、用いたデータセット名、具体的な性能数値、比較したベースラインの一覧、計算コストの定量的比較が示されていない。ノードレベルの異常検知は3つの評価課題の1つであり、本研究の主題は異常検知そのものではない。",
+    "discussionEn": "The abstract names no datasets or numeric scores and does not quantify computational cost; node-level anomaly detection is one of three evaluation tasks rather than the paper's focus.",
+    "abstractJa": "畳み込みは、画像処理から超グラフのような非ユークリッドな高次領域へと成功裏に移行してきた。畳み込みでの成功にもかかわらず、U-Netと呼ばれる一般的なアーキテクチャの探究は、適切に定義されたプーリングおよびアンプーリング演算の欠如により、超グラフデータではほとんど未開拓のままである。本研究は、超グラフデータに対するU-Netアーキテクチャの研究を先駆的に行い、入力超グラフから最大限の構造情報を保持する効果的なプーリングおよびアンプーリング演算を設計するという重大な課題に取り組む。階層的クラスタリングに着想を得て、クラスタリングの樹形図を異なる粒度で切断することによって、プーリングおよびアンプーリングの演算子を一括で構成することを提案し、これを並列階層プーリング（PHPool）およびアンプーリング（PHUnpool）演算子と名付ける。逐次的な学習手順を通じて局所的な構造の破損を生じさせる既存のプーリング手法とは異なり、PHPool演算子は、効率的な計算を伴いながら元の超グラフ構造への忠実性を確保するため、大域的かつ並列的な方式で設計される。一方、PHUnpool演算子は、超グラフの再構成のためにPHPoolの逆演算を行うよう調整されている。超グラフの再構成シミュレーション、超グラフ分類、およびノードレベルの異常検知を通じてモデルを検証し、既存の最先端のグラフおよび超グラフ深層学習手法に対して優れた性能を示すことを実証する。",
+    "nextReads": [
+      {"label": "Hypergraph Neural Networks (2019)", "id": null},
+      {"label": "U-Net: Convolutional Networks for Biomedical Image Segmentation (2015)", "id": null},
+      {"label": "Hierarchical Graph Pooling with Structure Learning (2019)", "id": null}
+    ]
+  },
+  "2606.08935v1": {
+    "titleJa": "PAI：表現ベース時系列異常検知における振幅情報の保持",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time-Series Anomaly Detection",
+    "proposedMethod": "PAI",
+    "datasets": [
+      "TSB-AD-U-Eva",
+      "TAB UV"
+    ],
+    "what": "表現ベースの時系列異常検知手法が学習した埋め込みで振幅情報を失いがちという問題に対し、コサイン類似度とユークリッド距離の両方で同じ表現バンクを採点して振幅情報の保持を診断する仕組みと、点ごとの中央値・MAD偏差および局所平均シフトを表現スコアと融合する仕組みからなる異常スコアリング方式PAIを提案している。",
+    "whatEn": "Proposes PAI, an anomaly scoring scheme for representation-based time-series anomaly detection that diagnoses amplitude information loss by comparing cosine and Euclidean scoring and augments the representation score with median/MAD deviation and local mean-shift scores.",
+    "novel": "著者らは、表現ベースの時系列異常検知の埋め込みが振幅に依存しないことを指摘し、既存の採点方式でこの点が十分に重視されてこなかったと主張する。診断モジュールと最終スコア拡張関数を組み合わせて振幅情報を明示的に保持する点を新規性として挙げている。",
+    "novelEn": "The authors point out that learned embeddings of representation-based methods are often amplitude-agnostic, argue that explicitly retaining amplitude information has been underemphasized in existing scoring schemes, and claim novelty in combining a diagnostic module with a fused final score augmentation.",
+    "method": "同一の表現バンクに対してコサイン類似度とユークリッド距離の両方で採点し、振幅情報がすでに表現に捉えられているかを診断する。さらに、点ごとの中央値・MAD偏差スコアと局所平均シフトスコアを表現スコアと融合して、最終的な異常スコアを生成する。",
+    "methodEn": "Scores the same representation bank with both cosine and Euclidean distances to diagnose whether amplitude information is captured, then fuses point-wise median/MAD deviation and local mean-shift scores with the representation score to produce the final anomaly score.",
+    "validation": "TSB-AD-U-EvaおよびTAB UVデータセットで、評価した4つの表現ベース手法すべてが、報告された指標すべてで改善したと報告している。平均VUS-PRの向上は98.4%と36.8%である。PaAno+PAIが最良となり、最先端手法を15%上回ったとし、ブートストラップ信頼区間、異常タイプごとの内訳、TS2Vec入力正規化のアブレーションにより支持されると述べている。",
+    "validationEn": "On TSB-AD-U-Eva and TAB UV, PAI reportedly improves all four evaluated representation-based methods on every reported metric, with average VUS-PR gains of 98.4% and 36.8%; PaAno+PAI reportedly outperforms the state of the art by 15%, supported by bootstrap intervals, anomaly-type breakdowns, and an ablation.",
+    "discussion": "摘要では主にVUS-PRの向上が示されており、98.4%という大きな相対的向上がどのデータセットや異常タイプに由来するかの詳細は示されていない。計算コストや、評価した4手法以外の表現ベース手法への適用性についても記載がない。",
+    "discussionEn": "The abstract highlights VUS-PR gains and does not detail which datasets or anomaly types drive the large relative gain, the computational overhead, or applicability beyond the four evaluated representation methods.",
+    "abstractJa": "表現ベースの時系列異常検知アルゴリズムは、多様な異常検知タスクにおいて他の手法を大幅に上回る。しかし、我々の評価において、これらが大きな制約を抱えていることに気づいた。すなわち、学習された埋め込みはしばしば振幅に依存しない（amplitude-agnostic）のである。振幅情報を失うことは、振幅に関連する異常の性能を低下させる可能性があり、この失敗は既存のすべての表現ベース手法に広く見られる。上記の問題に対処するため、我々は新しい異常スコアリング方式PAIを提案する。PAIは2つの相補的なモジュール、すなわち診断モジュールと最終スコア拡張関数から成る。診断モジュールは、同一の表現バンク上でコサインスコアリングとユークリッドスコアリングを比較し、学習された表現にすでに振幅情報が捉えられているかを検証する。次に、最終スコア拡張関数において、PAIは点ごとの中央値とMAD偏差スコア、および局所平均シフトスコアを計算し、これらを表現スコアと融合させて最終的な異常スコアを生成する。TSB-AD-U-EvaおよびTAB UVの各データセットにおいて、PAIは評価した4つの表現ベース手法すべてについて、報告されたすべての指標で改善し、平均VUS-PRの向上はそれぞれ98.4%と36.8%に達する。評価したすべての組み合わせのうち、PaAno + PAIが最良の性能を達成し、最先端手法を15%上回る。ブートストラップ信頼区間、異常タイプごとの内訳、およびTS2Vecの入力正規化に関するアブレーションによる評価により、提案方式がさらに支持される。これらの結果は、表現ベースの時系列異常検知において振幅情報を明示的に保持することが重要であることを示唆しており、この点は既存のスコアリング方式において十分に強調されてこなかった。コードは https://github.com/pantheon5100/PAI で公開されている。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": null},
+      {"label": "TS2Vec: Towards Universal Representation of Time Series (2022)", "id": null},
+      {"label": "The Elephant in the Room: Towards a Reliable Time-Series Anomaly Detection Benchmark (2024)", "id": null}
+    ]
+  },
+  "2606.08908v1": {
+    "titleJa": "リソグラフィ欠陥検出のための失敗事例に基づく視覚言語モデルの精緻化",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "半導体リソグラフィ画像の欠陥検出に向けて、Qwen3-VLをLoRAで微調整して欠陥数・カテゴリ・正規化バウンディングボックスを予測する第1段階と、第1段階の予測失敗と修正ラベルから学習して出力を見直す第2段階の精緻化モジュールからなる二段階の視覚言語フレームワークを提案している。",
+    "whatEn": "Proposes a two-stage vision-language framework for lithography defect detection: a Qwen3-VL model fine-tuned with LoRA predicts defect counts, categories, and bounding boxes, and a refinement module trained on first-stage failures and corrected labels reviews and revises those predictions.",
+    "novel": "著者らは、初期のアダプタが失敗した事例とその修正ラベルから学習する精緻化段階を導入することで、単段階の微調整を超えて欠陥推論を改善できると主張している。",
+    "novelEn": "The authors claim that learning a refinement stage from cases where the initial adapter fails improves defect inference beyond single-stage fine-tuning.",
+    "method": "Qwen3-VLにLoRAを適用した視覚言語アダプタで、欠陥数、欠陥カテゴリ、正規化されたバウンディングボックスを予測する。第2段階では、第1段階の誤り（偽陽性、見逃し、誤った欠陥種別）と修正ラベルを用いて精緻化モジュールを学習し、初期出力を見直して修正する。",
+    "methodEn": "Fine-tunes Qwen3-VL with LoRA as a vision-language adapter to predict defect counts, categories, and normalized bounding boxes, then trains a refinement module on first-stage failures and corrected labels to review and revise the outputs.",
+    "validation": "摘要には検証結果や性能指標は示されていない。単段階の微調整を超えて欠陥推論が改善するという点は、主張として述べられているのみである。",
+    "validationEn": "The abstract does not report any quantitative results; it claims that learning from first-stage failures improves defect inference beyond single-stage fine-tuning.",
+    "discussion": "摘要にはデータセットの規模や出典、性能指標、単段階の微調整との定量的比較、精緻化モジュールの計算コストや学習の安定性に関する記載がない。",
+    "discussionEn": "The abstract gives no dataset description, performance metrics, quantitative comparison with single-stage fine-tuning, or cost and stability of the refinement module.",
+    "abstractJa": "半導体リソグラフィ検査では、ブリッジ、バリ、ピンチ、コンタミネーションのような微小なパターン欠陥を信頼性高く検出する必要がある。本研究では、初期の欠陥検出と予測の精緻化を組み合わせる二段階の視覚言語フレームワークを提案する。第1段階では、Qwen3-VLをLoRAによって視覚言語アダプタとして微調整し、リソグラフィ画像から欠陥数、欠陥カテゴリ、および正規化されたバウンディングボックスを予測する。しかし、直接の微調整では、偽陽性、見逃し、誤った欠陥種別といった典型的なテスト時の誤りが依然として生じうる。この制約に対処するため、第2段階では、第1段階の予測の失敗事例とその修正されたラベルを用いて精緻化モジュールを学習させ、初期出力を見直し修正できるようにする。初期のアダプタが失敗する事例から学習することで、精緻化プロセスは単段階の微調整を超えて欠陥推論を改善する。",
+    "nextReads": [
+      {"label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)", "id": null},
+      {"label": "Visual Instruction Tuning (2023)", "id": null},
+      {"label": "Qwen2.5-VL Technical Report (2025)", "id": null}
+    ]
+  }
+}

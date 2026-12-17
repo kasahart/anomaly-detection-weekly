@@ -1,0 +1,213 @@
+{
+  "2609.10017v1": {
+    "titleJa": "適応的EVT閾値処理を用いた宇宙機テレメトリの構造認識型教師なし異常検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ESA Anomalies Dataset (ESA-AD)"
+    ],
+    "what": "宇宙機テレメトリの異常検知で一般に必要とされるラベル付きの異常データや長い暖機期間を前提とせず、運用2か月目から予測を出力できる教師なしの即応型フレームワークを提案し、ESA-ADで厳密な時系列順の評価を行っている。",
+    "whatEn": "Proposes an unsupervised, deployment-ready framework for spacecraft telemetry anomaly detection that produces predictions from the second month of operation without labels, combining monthly incremental retraining, statistical model selection, and adaptive EVT thresholding, evaluated on ESA-AD.",
+    "novel": "著者らは、ラベル、事前の障害知識、ミッション固有の調整を一切必要とせずに運用2か月目から予測を開始できる点、また誤警報を抑えるための適応的な極値理論（EVT）閾値処理と統計的モデル選択、毎月の増分的再学習を組み合わせた点を主張している。",
+    "novelEn": "The authors claim the framework produces predictions from the second month of operation without any labels, prior fault knowledge, or mission-specific tuning, combining incremental monthly retraining, statistical model selection, and adaptive EVT thresholding for false alarm control.",
+    "method": "毎月の増分的再学習、統計的なモデル選択、誤警報制御のための適応的な極値理論（EVT）閾値処理を組み合わせ、予測値に基づいて異常を判定する。",
+    "methodEn": "Combines incremental monthly retraining, statistical model selection, and adaptive Extreme Value Theory thresholding to flag anomalies from telemetry predictions without labels.",
+    "validation": "ESA異常データセット（ESA-AD）における厳密な時系列順の評価で、Mission 1ではF0.5=0.700、Mission 2ではF0.5=0.698を達成したと報告している。",
+    "validationEn": "Under strict chronological evaluation on ESA-AD, the framework reports F0.5 = 0.700 on Mission 1 and F0.5 = 0.698 on Mission 2.",
+    "discussion": "アブストラクトはラベルを使わない運用の実現可能性を強調している一方で、比較対象となるベースラインや他のミッションでの結果は記載していない。報告されたF0.5の値についても、比較の文脈は示されていない。",
+    "discussionEn": "The abstract emphasizes label-free deployment but gives no comparison baselines or results on other missions; the context for the reported F0.5 values is not provided.",
+    "abstractJa": "宇宙機テレメトリの運用時の異常検知には、通常、ラベル付きの過去の異常データや長い暖機期間が必要とされる。しかし、こうした要件は実運用においてほとんど満たされない。本研究では、ラベル、事前の障害知識、ミッション固有の調整を一切用いることなく、運用開始から2か月目以降に予測を出力できる、教師なしで即応可能なフレームワークを提案する。本手法は、誤警報を抑制するための毎月の増分的再学習、統計的なモデル選択、適応的な極値理論（EVT）閾値処理を組み合わせたものである。ESA異常データセット（ESA-AD）において、厳密な時系列順の評価の下で、Mission 1ではF0.5=0.700、Mission 2ではF0.5=0.698を達成している。",
+    "nextReads": [
+      {"label": "Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding (2018)", "id": null},
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null}
+    ]
+  },
+  "2609.09827v1": {
+    "titleJa": "畳み込みニューラルネットワークのための層ごとに調整可能なリフティング方式",
+    "domain": "image",
+    "setting": null,
+    "task": "画像分類",
+    "taskEn": "Image Classification",
+    "proposedMethod": "LS-LayLatt",
+    "datasets": [
+      "Describable Textures Dataset (DTD)",
+      "MVTec-AD",
+      "KRC102S"
+    ],
+    "what": "双直交ウェーブレットフィルタバンクのための、調整可能なリフティング方式の一群（低域調整、高域調整、逐次リフティング）を提案している。格子ベースの構造により任意のパラメータ値で可逆性と安定性が保証されるとし、ResNet-18に組み込んで画像分類と異常検知で評価している。",
+    "whatEn": "Introduces tunable lifting schemes for biorthogonal wavelet filter banks (low-pass tuning, high-pass tuning, and sequential lifting) built on a lattice-based structure that guarantees invertibility and stability, integrated into ResNet-18 for classification and anomaly detection.",
+    "novel": "著者らは、格子ベースのリフティング構造により、リフティング関数内の任意のパラメータ値に対しても可逆性と安定性が保証されること、ならびに低域と高域の両分岐を同時に適応させる逐次リフティング方式を提案した点を主張している。",
+    "novelEn": "The authors claim that the lattice-based lifting structure guarantees invertibility and stability for arbitrary parameter values, and they propose three tuning strategies, including a sequential scheme that jointly adapts low- and high-frequency branches.",
+    "method": "格子ベースのリフティング構造を用いて、低域、高域、および両分岐を逐次調整する3種類のリフティング方式を定式化し、ResNet-18のバックボーンに統合して学習させる。",
+    "methodEn": "Formulates three lattice-based lifting schemes (LS-LayLatt-LP, LS-LayLatt-HP, and LS-LayLatt-Sequential) and integrates them into a ResNet-18 backbone.",
+    "validation": "テクスチャ画像分類（DTD）と、MVTec-ADのヘーゼルナッツ画像および非公開のKRC102Sデータセットを用いた異常検知において、評価したすべてのタスクで一貫した性能向上が見られたと報告している。具体的な数値は記載されていない。",
+    "validationEn": "Integration into ResNet-18 reportedly yields consistent performance improvements across all evaluated tasks: DTD classification and anomaly detection on MVTec-AD hazelnut and a private KRC102S dataset; numeric values are not given.",
+    "discussion": "アブストラクトは、改善の大きさ、具体的な比較対象のベースライン、計算コストについて言及していない。KRC102Sが非公開であることは、再現性の観点で制約となる（推察）。",
+    "discussionEn": "The abstract does not quantify the size of the improvements, specify baselines, or discuss computational cost; the private KRC102S dataset limits reproducibility (inference).",
+    "abstractJa": "本研究は、双直交ウェーブレットフィルタバンクのための調整可能なリフティング方式のファミリーを導入する。低域調整（LS-LayLatt-LP）、高域調整（LS-LayLatt-HP）、低域と高域の両分岐を同時に適応させる逐次リフティング方式（LS-LayLatt-Sequential）の3つのリフティング戦略を提案する。提案するすべての設計は格子ベースのリフティング構造として定式化されており、リフティング関数内の任意のパラメータ値に対して可逆性と安定性が保証される。提案手法をResNet-18のバックボーンに組み込み、Describable Textures Dataset（DTD）による画像分類と、MVTec-ADのヘーゼルナッツ画像および非公開のKRC102Sデータセットによる異常検知で評価を行った。実験結果は、評価したすべてのタスクにおいて一貫した性能向上を示している。",
+    "nextReads": [
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "The lifting scheme: A construction of second generation wavelets (1998)", "id": null},
+      {"label": "Deep Residual Learning for Image Recognition (2016)", "id": "1512.03385"}
+    ]
+  },
+  "2609.09567v2": {
+    "titleJa": "大規模製品カタログにおける製品ファミリーの欠陥検出に向けた位置的タスク条件付け",
+    "domain": "structured",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "Positional Task Conditioning (PTC)",
+    "datasets": [],
+    "what": "長い製品リスティングにおける重複や単位の不一致といった不整合を、誤りの種類ごとに焦点を絞った下位タスクに分解して検出する。さらに、その能力を構造的なプロンプト境界でタスク識別子を強化することで単一の小型モデルに蒸留するPositional Task Conditioning（PTC）を提案している。",
+    "whatEn": "Decomposes inconsistency detection in long product listings into focused sub-tasks for each error type, and proposes Positional Task Conditioning (PTC), which distills this capability into a single smaller model by reinforcing task identity at structural prompt boundaries.",
+    "novel": "著者らは、検出を下位タスクに分解することでF1が52%から87%に改善したこと、そしてPTCが5つのモデルと2つのアーキテクチャ系統において根拠ベースの蒸留を上回ったことを主張している。",
+    "novelEn": "The authors claim that decomposing detection into focused sub-tasks improves F1 from 52% to 87%, and that PTC outperforms rationale-based distillation across five models and two architecture families.",
+    "method": "誤りの種類ごとに焦点を絞った下位タスクに分割して文脈を減らし、その能力を、構造的なプロンプト境界でタスク識別子を強化するPTCを用いて単一の小型モデルに蒸留する。",
+    "methodEn": "Decomposes detection into error-type-specific sub-tasks to reduce context, then distills the capability into one smaller model using PTC, which reinforces task identity at structural prompt boundaries.",
+    "validation": "5つのモデルと2つのアーキテクチャ系統において、PTCは根拠ベースの蒸留より優れ、フロンティアモデルとのF1の差は1.79%以内に収まり、コストは最大98%削減されたと報告している。",
+    "validationEn": "Across five models and two architecture families, PTC reportedly outperforms rationale-based distillation, stays within 1.79% F1 of the frontier model, and reduces cost by up to 98%.",
+    "discussion": "アブストラクトは、フロンティアモデルとの性能差が残ること（1.79%以内）を示している。データセットの詳細、誤りの種類の範囲、長期運用への影響は記載されていない。",
+    "discussionEn": "The abstract notes a residual F1 gap of up to 1.79% relative to the frontier model; details of the datasets, error-type coverage, and long-term operational effects are not described.",
+    "abstractJa": "大規模な製品カタログにおける製品ファミリーには、重複や単位の不一致といった不整合があり、顧客体験を損なっている。これらを検出するには、長い製品リスティング全体にわたって複数の誤りタイプを推論する必要があるが、LLMによる分類の品質は長文脈の制約のために低下する。本研究では、検出を、文脈を減らし誤りタイプを分離する焦点化された下位タスクに分解することでこの課題に取り組み、F1を52%から87%に改善する。拡張可能な運用のために、構造的なプロンプト境界でタスク識別子を強化することにより、この能力を単一の小型モデルに蒸留するPositional Task Conditioning（PTC）を導入する。PTCは、5つのモデルと2つのアーキテクチャ系統において根拠ベースの蒸留を上回り、コストを最大98%削減しながら、フロンティアモデルとのF1の差を1.79%以内に収めている。本システムは複数の国で展開されており、1,000万件以上の製品ファミリーを処理している。",
+    "nextReads": [
+      {"label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)", "id": "2201.11903"},
+      {"label": "Distilling the Knowledge in a Neural Network (2015)", "id": "1503.02531"},
+      {"label": "Lost in the Middle: How Language Models Use Long Contexts (2023)", "id": "2307.03172"}
+    ]
+  },
+  "2609.09564v1": {
+    "titleJa": "機械学習アンラーニング攻撃下における、ニューロモルフィック時間埋め込みとハイブリッドSNN-XGBoostを用いた頑健な産業用サイバーフィジカル分類",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "Hybrid SNN-XGBoost",
+    "datasets": [
+      "Synchrophasor dataset",
+      "MSU/ORNL dataset"
+    ],
+    "what": "電力網への攻撃を検知するため、ニューロモルフィックな時間エンコーディングを行うスパイキングニューラルネットワーク（SNN）を一度だけ学習させ固定特徴抽出器として用い、更新時にはXGBoostのみを再学習させるハイブリッド構成を提案している。選択的なラベル反転攻撃への耐性も示している。",
+    "whatEn": "Proposes a hybrid Spiking Neural Network and XGBoost architecture for power-grid intrusion detection, where the SNN is trained once on clean data as a fixed feature extractor and only XGBoost is retrained, aiming at resilience to machine unlearning and label-flipping attacks.",
+    "novel": "著者らは、SNNを一度学習させて固定し、モデル更新時にはXGBoostのみを再学習させる構造により、機械学習アンラーニング攻撃に対する構造的な耐性が得られる点を主張している。",
+    "novelEn": "The authors claim structural resilience to machine unlearning attacks, since the SNN is trained once and frozen while only the XGBoost classifier is retrained during model updates.",
+    "method": "クリーンデータで一度だけ学習させたSNNを、時間的エンコーディングを行う固定特徴抽出器として用い、その出力を軽量なXGBoost分類器に入力する。モデル更新時にはXGBoostのみを再学習する。",
+    "methodEn": "Uses an SNN trained once on clean data as a fixed temporal feature extractor, feeding a lightweight XGBoost classifier that is the only component retrained during updates.",
+    "validation": "2つの公開電力系統データセットで評価を行い、Synchrophasorデータセットでは精度99.9%（F1-macro 0.999）、MSU/ORNLデータセットでは精度95.0%（F1-macro 0.943）を達成し、単独のベースラインを上回ったと報告している。選択的ラベル反転攻撃の下では、10%の汚染でF1-macroの低下は0.9%にとどまり、対象クラスの崩壊が生じる汚染率は、生のモデルと比べて60%から70%へ遅延したとされる。",
+    "validationEn": "On the Synchrophasor and MSU/ORNL datasets, the hybrid reportedly reaches 99.9% (F1-macro 0.999) and 95.0% (F1-macro 0.943) accuracy and outperforms standalone baselines; under selective label flipping it loses only 0.9% F1-macro at 10% poisoning and delays target-class collapse from 60% to 70% poisoning relative to raw models.",
+    "discussion": "頑健性の結果は選択的なラベル反転攻撃についてのみ報告されている。ベースラインの具体的な構成、SNNのハイパーパラメータ、計算コストはアブストラクトには記載されていない。",
+    "discussionEn": "Robustness results are reported only for selective label-flipping attacks; baseline configurations, SNN hyperparameters, and computational cost are not described in the abstract.",
+    "abstractJa": "配電網のデジタル化により、電力インフラがサイバー攻撃にさらされる度合いが高まっている。しかし、既存の侵入検知システム（IDS）は計算コストの高い深層学習モデルに依存することが多く、エッジへの展開が難しい。また、定期的な再学習は、選択的なデータ削除によって検知性能が低下し得る機械学習アンラーニング攻撃にもシステムをさらす。本研究では、効率的な時間エンコーディングと軽量な分類器を組み合わせ、そのような攻撃に対する構造的な耐性をもたらすハイブリッド型のスパイキングニューラルネットワーク（SNN）とXGBoostのアーキテクチャを提案する。SNNはクリーンデータで一度だけ学習させて固定特徴抽出器として用い、モデル更新時にはXGBoost分類器のみを再学習させる。実在する2つの公開電力系統データセットで評価した結果、提案手法はSynchrophasorデータセットで99.9%（F1-macro 0.999）、MSU/ORNLデータセットで95.0%（F1-macro 0.943）の精度を達成し、単独のベースラインを上回った。選択的ラベル反転攻撃の下では、ハイブリッドモデルは10%の汚染でF1-macroが0.9%しか低下せず、対象クラスの崩壊が生じる汚染率を、生のモデルと比べて60%から70%へ遅延させた。これらの結果は、ニューロモルフィックな時間エンコーディングが、サイバーフィジカルシステムにおいて正確なサイバー攻撃検知と、データ汚染に対する耐性の向上の両方をもたらし得ることを示している。",
+    "nextReads": [
+      {"label": "XGBoost: A Scalable Tree Boosting System (2016)", "id": "1603.02754"},
+      {"label": "Deep Learning in Spiking Neural Networks (2019)", "id": null},
+      {"label": "Machine Unlearning (2021)", "id": null}
+    ]
+  },
+  "2609.09326v1": {
+    "titleJa": "周期定常モデルのためのリアルタイム・適応型異常検知アルゴリズム",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PeriodicCALM",
+    "datasets": [],
+    "what": "周期定常データストリームに対するリアルタイム異常検知フレームワークPeriodicCALMを提案している。周期に依存する変動性をモデル化し、規則的な周期的衝撃を無視しつつ真の異常を分離する。圧縮機の監視システムで収集された実際の振動信号で実用性を検証している。",
+    "whatEn": "Proposes PeriodicCALM, a real-time anomaly detection framework for cyclostationary data streams that models cycle-dependent variability to ignore regular cyclic impulses while isolating genuine anomalies, validated on vibration signals from a compressor monitoring system.",
+    "novel": "著者らは、既存のリアルタイム手法が位相に依存する変動を非周期的な異常と誤認して誤警報を増やす問題に対し、周期に依存する変動性を組み込むことで、規則的な周期的衝撃を系統的に無視できる点を主張している。",
+    "novelEn": "The authors claim that existing real-time methods misinterpret phase-dependent variability as non-cyclic anomalies, and that incorporating cycle-dependent variability lets PeriodicCALM systematically ignore regular cyclic impulses.",
+    "method": "周期定常の統計的性質を持つデータストリームに対し、周期に依存する変動性を明示的にモデル化して規則的な衝撃成分を抑制する。リアルタイムで動作し、継続的な再学習によって信号特性の変化に適応する。",
+    "methodEn": "Models cycle-dependent variability in cyclostationary streams to suppress regular impulses, operating in real time with continuous retraining to adapt to evolving signal characteristics.",
+    "validation": "シミュレーションデータを用いたベースラインCALMとの比較では、検知精度と学習効率の改善、ならびに予測遅延の低減が示されたと報告している。さらに、圧縮機監視システムで収集された実際の振動信号により、実用性が検証されたとされる。",
+    "validationEn": "Comparisons with the baseline CALM on simulated data reportedly show improved detection accuracy, training efficiency, and lower prediction latency; practical utility is also validated on real vibration signals from a compressor monitoring system.",
+    "discussion": "アブストラクトは、シミュレーションでの比較と、1つの圧縮機監視システムからの実信号による検証を示している。具体的な数値、対象とする機械の種類の範囲、誤警報率の定量的な値は記載されていない。",
+    "discussionEn": "The abstract reports simulated comparisons and validation on real vibration signals from one compressor monitoring system, but gives no numerical results, machine-type coverage, or false-alarm rates.",
+    "abstractJa": "本稿は、周期定常データストリーム向けに設計された、実効的なリアルタイム異常検知フレームワークPeriodicCALMを提案する。古典的な周期定常過程は統計特性が周期的に時間変化するが、実世界の信号にはしばしば、異常な振る舞いを隠蔽する繰り返しの衝撃成分が含まれる。既存のリアルタイム手法はこれらの動的特性への対応に苦労し、位相に依存する変動を非周期的な異常と誤認して、過剰な誤警報を引き起こすことが多い。これに対処するため、PeriodicCALMは周期に依存する変動性を組み込み、規則的な周期的衝撃を系統的に無視しつつ、真の異常を正確に切り分ける。継続的な再学習機能を備えてリアルタイムに動作し、信号特性の変化に動的に適応する。シミュレーションデータを用いたベースラインCALMフレームワークとの比較評価では、検知精度と学習効率の大幅な向上、および予測遅延の低減が示された。さらに、PeriodicCALMの実用性は、圧縮機監視システムで収集された実世界の振動信号により検証されている。",
+    "nextReads": [
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2609.09275v1": {
+    "titleJa": "LHCbの変換：重フレーバー崩壊の自己教師あり写像",
+    "domain": "general",
+    "setting": "self_supervised",
+    "task": "フレーバータグ付け",
+    "taskEn": "Flavour Tagging",
+    "proposedMethod": null,
+    "datasets": [
+      "LHCb Open Data"
+    ],
+    "what": "LHCb実験の大規模な重フレーバーハドロン崩壊データから、フレーバーや排他的崩壊のラベルを用いずに崩壊環境の写像を学習する自己教師ありTransformerを提案している。フレーバータグ付けの改善と、不可視粒子を含む崩壊の探索への応用可能性を示している。",
+    "whatEn": "Proposes a self-supervised transformer that learns maps of heavy-hadron decay environments from LHCb data without flavour or exclusive-decay labels, aiming to improve LHCb flavour tagging and extend searches to decays with invisible particles.",
+    "novel": "著者らは、ATLASおよびCMSにおける最近のジェットのフレーバータグ付けの進展をLHCbに応用し、不可視粒子を複数含む重フレーバー崩壊にも拡張する点を主張している。また、再構成された排他的崩壊から構成粒子を除去すると、モデルの異常スコアが系統的に増加するという観測を挙げている。",
+    "novelEn": "The authors claim to transfer recent jet flavour tagging advances from ATLAS and CMS to LHCb and extend them to heavy-flavour decays with several invisible particles, and report that removing constituents from exclusive decays systematically raises the model anomaly score.",
+    "method": "マスクされた粒子識別情報の推定と、構成粒子を除去したジェットの補完を課題とする自己教師ありTransformerを構成し、フレーバーや排他的崩壊のラベルを使わずに崩壊環境の写像を学習する。",
+    "methodEn": "A transformer trained self-supervised by inferring masked particle identification and completing jets with removed constituents, learning decay maps without flavour or exclusive-decay labels.",
+    "validation": "模擬データであるLHCb Open Dataの5つの分類タスクにおいて、自己教師ありモデルはランダムな重みで初期化した同一のTransformerを上回り、完全教師ありのTransformerと同程度の性能を示した。タグ付けパワーは約10%と報告されている。2017年の陽子陽子衝突のOpen Dataでは、検討した8つの重フレーバー崩壊チャネルすべてで異常スコアが増加し、信号領域の応答が隣接するサイドバンドを上回った。",
+    "validationEn": "On five simulated LHCb Open Data classification tasks, the self-supervised model outperforms an identical randomly initialized transformer and performs comparably to a fully supervised one, with tagging power around 10%; on 2017 collision Open Data, the anomaly score rises for all eight channels and signal-region response exceeds adjacent sidebands.",
+    "discussion": "アブストラクトは本研究を概念実証（proof of principle）と位置づけている。既存のLHCbタガーとの直接の数値比較や、異常スコア増加の物理的な解釈は、アブストラクトには記載されていない。",
+    "discussionEn": "The abstract frames the work as a proof of principle; direct numerical comparison with the current LHCb taggers and a physical interpretation of the anomaly-score increase are not given.",
+    "abstractJa": "ボトムおよびチャームのハドロンの崩壊は、標準模型を超える物理に対する感度の高いプローブとなる。その中には、終状態の一部が検出器に再構成可能な痕跡を残さない、不可視粒子を含む崩壊も含まれる。CERNのLHCにおけるLHCb実験が記録した大規模な重フレーバーのデータ試料は、その精密な飛跡再構成、変位頂点の再構成、粒子識別能力と相まって、再構成された重ハドロン崩壊環境の写像をデータから直接学習するのに特に適している。ATLASおよびCMSにおけるジェットのフレーバータグ付けの最近の進展を取り入れ、現在のLHCbタガーの性能を大きく改善するとともに、終状態に複数の不可視粒子を含む重フレーバー崩壊の再構成へと拡張することを提案する。この目的のため、フレーバーや排他的崩壊のラベルを用いずに崩壊の写像を学習する自己教師ありTransformerアーキテクチャを導入する。これは、マスクされた粒子識別情報を推定し、構成粒子を除去されたジェットを補完することによって行う。模擬LHCb Open Dataにおける5つの分類タスクにおいて、自己教師ありモデルは、ランダムな重みで初期化された同一のTransformerを上回り、完全教師ありのTransformerと同程度の性能を示す。約10%のタグ付けパワーを達成している。さらに、再構成された排他的崩壊から構成粒子を除去すると、同じ重ハドロンからのランダムな除去と比べて、モデルの異常スコアも系統的に増加する。2017年のLHCbの陽子陽子衝突のOpen Dataでこの振る舞いを直接確認しており、検討した8つの重フレーバー崩壊チャネルすべてで異常スコアが増加し、信号領域の応答が隣接するサイドバンドを上回る。これらの研究は、ジェットを通じて重フレーバーの崩壊環境を写像することが、LHCbにおけるフレーバータグ付けを変革し、不完全または通常とは異なる崩壊の発見可能な範囲を広げ得るという概念実証を提供する。",
+    "nextReads": [
+      {"label": "Particle Transformer for Jet Tagging (2022)", "id": "2202.03772"},
+      {"label": "Attention Is All You Need (2017)", "id": "1706.03762"},
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null}
+    ]
+  },
+  "2609.09000v1": {
+    "titleJa": "RWHAM：ハイブリッド注意機構付き残差ネットワークに基づくVSC-MTDC系統の故障・雷検出アルゴリズム",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "RWHAM",
+    "datasets": [],
+    "what": "VSC-MTDC系統の直流線路両端の初期電流進行波をS変換によって時間周波数行列に変換し、二次元画像として表現する。ハイブリッド注意機構付き残差ネットワーク（RWHAM）により、内部故障・外部故障と雷による干渉を検出するアルゴリズムを提案している。",
+    "whatEn": "Proposes an algorithm that converts double-ended initial current traveling waves on DC lines into time-frequency images via the S-transform and detects internal faults, external faults, and lightning interference with a residual network with hybrid attention (RWHAM).",
+    "novel": "著者らは、初期電流進行波のS変換画像と、重要な情報を強調するハイブリッド注意機構を備えた残差ネットワークを組み合わせ、雷干渉の下でも故障検出能力が向上する点を主張している。",
+    "novelEn": "The authors claim novelty in combining S-transform time-frequency images of initial current traveling waves with a residual network with hybrid attention, which they report improves fault-detection ability under lightning interference.",
+    "method": "直流線路両端の初期電流進行波をS変換して時間周波数行列とし、それを二次元画像として入力する。ResNetにハイブリッド注意機構を組み込み、画像中の重要な特徴の重みを高める。",
+    "methodEn": "Applies the S-transform to double-ended DC-line initial current traveling waves to form 2D time-frequency images, which are fed into a ResNet with hybrid attention that emphasizes key image features.",
+    "validation": "PSCAD/EMTDCによる21,620件の異なるケースのシミュレーションにより、各種の故障と雷干渉に対する高い精度と迅速な応答が検証されたと報告している。さらに、VSC-MTDC系統のパラメータが変化した場合にも良好な汎化性能を示したとされる。",
+    "validationEn": "Simulations of 21,620 distinct cases in PSCAD/EMTDC reportedly validate high accuracy and rapid response across fault types and lightning interference, with good generalization when grid parameters change.",
+    "discussion": "アブストラクトに示された評価はすべてシミュレーションに基づくものであり、実系統の計測データによる検証は記載されていない。具体的な精度の数値も示されていない。",
+    "discussionEn": "All evaluation in the abstract is simulation-based; validation on field measurement data and specific accuracy figures are not reported.",
+    "abstractJa": "電圧源コンバータ型マルチ端子直流（VSC-MTDC）系統における故障検出の既存の課題に対処するため、本論文はS変換とハイブリッド注意機構付き残差ネットワーク（RWHAM）に基づく、知的な故障・雷検出アルゴリズムを提案する。直流線路両端の初期電流進行波（ICTW）は、まずS変換によって時間周波数行列に変換され、その後二次元画像として可視化される。この画像は、異なる故障および雷の条件におけるICTWの時間周波数特徴を効果的に表現し、モデルが重要な特徴を抽出しやすくする。次に、RWHAMモデルを構築し、画像をモデルに入力して内部故障・外部故障および雷による干渉を検出する。ハイブリッド注意機構によって画像中の重要な情報の重みが高まり、それによってRWHAMモデルの故障検出能力が向上する。PSCAD/EMTDC上の21,620件の異なるケースを含む大規模なシミュレーションにより、本アルゴリズムが各種の故障と雷干渉にわたって高い精度と迅速な応答を有することが検証された。さらに、VSC-MTDC系統のパラメータが変化した場合にも優れた汎化能力を示す。",
+    "nextReads": [
+      {"label": "Localization of the complex spectrum: the S transform (1996)", "id": null},
+      {"label": "Deep Residual Learning for Image Recognition (2016)", "id": "1512.03385"},
+      {"label": "CBAM: Convolutional Block Attention Module (2018)", "id": "1807.06521"}
+    ]
+  },
+  "2609.08970v1": {
+    "titleJa": "GraphFAS：産業用取引ネットワークにおける自動グラフ特徴生成・選択のための分散システム",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "GraphFAS",
+    "datasets": [],
+    "what": "産業的な不正検知において、専門家が設計する特徴量が取りこぼしがちなグラフ構造の関係性信号を、パラメータを学習しないマルチホップ部分グラフ抽出と多スケール集約によって解釈可能な構造特徴として生成する。Borutaを分散環境向けに拡張した特徴選択で有用な特徴を選ぶシステムを提案している。",
+    "whatEn": "Proposes GraphFAS, a distributed Boruta-based feature selection system that generates interpretable graph structural features via parameter-free multi-hop subgraph extraction and multi-scale aggregation, and selects informative features with median-based aggregation across partitions, aimed at industrial fraud detection.",
+    "novel": "著者らは、GNNのようなエンドツーエンドの学習パイプラインとは異なり、特徴集約とモデル学習を切り離すことで、表形式モデルやTreeSHAPによる説明と直接統合できる点を主張している。また、分散環境でBorutaを拡張するために中央値ベースの集約を提案している。",
+    "novelEn": "The authors claim to decouple feature aggregation from model training, unlike end-to-end GNN pipelines, enabling direct use with tabular models and TreeSHAP explanations, and propose median-based aggregation to extend Boruta across partitions.",
+    "method": "パラメータを学習しない多ホップ部分グラフ抽出と多スケール集約により明示的なグラフ特徴を生成し、分割ごとに得られた結果を中央値で集約しながらBorutaを拡張した分散特徴選択を行う。",
+    "methodEn": "Generates explicit parameter-free graph features via multi-hop subgraph extraction and multi-scale aggregation, then performs distributed Boruta-based feature selection with median aggregation across partitions.",
+    "validation": "大規模グラフにおいて、専門家主導の手法およびグラフ学習のベースラインに対して強い性能を示し、エンジニアリング効率は桁違いに改善したと報告している。アブストラクトには、Alipayへの展開も記載されている。",
+    "validationEn": "On large-scale graphs, GraphFAS reportedly shows strong performance against expert-driven and graph-learning baselines, with order-of-magnitude improvements in engineering efficiency; deployment in Alipay is described.",
+    "discussion": "アブストラクトには、具体的な性能指標、比較対象の詳細、データセット名は記載されていない。また、分散処理のスケールの限界や、誤検知への影響についての分析も示されていない。",
+    "discussionEn": "The abstract gives no specific metrics, baseline details, or dataset names, and offers no analysis of distributed scaling limits or effects on false positives.",
+    "abstractJa": "産業的な不正検知は、グラフ構造の関係性信号を見落とす、コストの高い専門家設計の特徴量に依存することが多い。一方、GNNは金融リスク管理の解釈可能性および展開の要件を満たさないことが多い。本研究では、この隔たりを埋めるために、Borutaに基づく分散特徴選択の手続きであるGraphFAS（Graph Feature Automated Selection）を提案する。その構成は次の二つである。（1）学習されたパラメータを用いず、マルチホップ部分グラフ抽出と多スケール集約によって明示的で解釈可能な構造特徴を構成する、ノンパラメトリックなグラフ特徴生成モジュール。（2）分割間の中央値ベースの集約によってBorutaを拡張した、自動化された分散特徴選択アルゴリズム。これにより、ドメインの専門知識が最小限でも、大規模に有用な特徴を頑健に特定できる。エンドツーエンドのGNNパイプラインと比べ、GraphFASは特徴集約をモデル学習から切り離すため、表形式モデルとの直接的な統合が可能になり、TreeSHAPに基づく説明とも直接互換性がある。Alipayに展開され、GraphFASは大規模グラフにおいて、専門家主導の手法およびグラフ学習のベースラインに対して強い性能を示しつつ、エンジニアリング効率を桁違いに改善している。",
+    "nextReads": [
+      {"label": "Feature selection with the Boruta package (2010)", "id": null},
+      {"label": "A Unified Approach to Interpreting Model Predictions (2017)", "id": "1705.07874"},
+      {"label": "Semi-Supervised Classification with Graph Convolutional Networks (2017)", "id": "1609.02907"}
+    ]
+  }
+}

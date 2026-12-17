@@ -1,0 +1,282 @@
+{
+  "2608.08785v1": {
+    "titleJa": "物理情報とデータ駆動学習による電力系統の頑健な故障検出・分類",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "送電系統の保護において、CT/PT飽和や高インピーダンス状態で誤動作しうる距離継電器に代わり、三相の電圧・電流パターンから6種類の故障カテゴリを教師あり機械学習で分類する枠組みを提示している。",
+    "whatEn": "Presents a supervised machine learning framework that classifies three-phase voltage and current patterns into six fault categories for transmission-system protection, as an alternative to distance relays that the abstract notes may overreach, underreach, or maloperate under CT/PT saturation.",
+    "novel": "著者らは、固定のインピーダンス経路を仮定せずに電圧・電流と故障種別の非線形関係を学習する点、およびPINNで電力系統の方程式を組み込み、従来のインピーダンスベース保護とスケーラブルなデータ駆動解析を橋渡しする点を主張している。",
+    "novelEn": "The authors claim that learning nonlinear voltage/current-to-fault relationships without assuming fixed impedance paths, and embedding power-system equations in a Physics-Informed Neural Network, bridges impedance-based protection and scalable data-driven grid analytics.",
+    "method": "三相の電圧・電流から導出した特徴量セットで6種類の故障を表し、SMOTEで均衡化したデータセット上で、ANN、SVM、ランダムフォレスト、XGBoost、LSTM、PINNを学習・比較する。",
+    "methodEn": "Derives a feature set from three-phase voltage and current to represent six fault categories, and trains and compares ANN, SVM, Random Forest, XGBoost, LSTM, and PINN models on SMOTE-balanced datasets.",
+    "validation": "学習データ量と正規分布に従うノイズの水準を変えて頑健性を評価したと報告している。クリーンなデータセットでPINNは故障検出精度99.86%、多クラス分類精度99.79%を達成し、2〜5%のノイズおよび1〜60%の学習データ量でも高い精度を維持したとしている。",
+    "validationEn": "Robustness is evaluated under different training-set sizes and Gaussian noise levels. On the clean dataset the PINN reportedly reaches 99.86% fault detection accuracy and 99.79% multiclass accuracy, and stays highly accurate under 2-5% noise and 1-60% training data. Millisecond-level inference is claimed.",
+    "discussion": "アブストラクトは使用したデータセットの出典や対象とする電力系統の詳細、PINNの物理項の定式化方法を明示していない。実系統での検証や、評価に用いた条件を超える運用条件での性能については記載がない。",
+    "discussionEn": "The abstract does not identify the source or structure of the dataset or the power system studied, nor how the PINN physics terms are formulated. Field validation on a real grid and performance beyond the stated noise and training-size conditions are not described.",
+    "abstractJa": "送電系統における電気的故障は、系統の安定性、機器の安全性、運用の信頼性に重大な影響を及ぼしうる。従来の保護方式、特に距離継電器は見かけのインピーダンス計算に依存しており、CT/PT飽和や高インピーダンス状態に起因する継電器の過到達、不到達、誤動作が生じうる。本論文は、固定のインピーダンス経路を仮定せずに三相の電圧・電流パターンと故障種別の非線形関係を学習する、教師あり機械学習に基づく知的故障検出・分類フレームワークを提案する。6種類の故障カテゴリを表すために導出した特徴量セットを用いる。人工ニューラルネットワーク、サポートベクターマシン、ランダムフォレスト、XGBoost、長・短期記憶（LSTM）ネットワーク、物理情報ニューラルネットワーク（PINN）を、SMOTEで均衡化したデータセットを用いて構築する。学習データ量やガウス雑音レベルの異なる条件で頑健性を評価する。PINNは、雑音のないデータセットで故障検出精度99.86%、多クラス分類精度99.79%を達成し、2〜5%の雑音および1〜60%の学習データ量の条件でも高い精度を維持した。電力系統の方程式を組み込み、ミリ秒単位の推論を実現することで、本フレームワークは従来のインピーダンスベース保護とスケーラブルなデータ駆動型の系統解析を橋渡しし、リアルタイム保護や広域監視・制御への応用を目指す。",
+    "nextReads": [
+      {
+        "label": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear PDEs (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep learning for fault detection and classification in power systems (2019)",
+        "id": null
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2608.08753v1": {
+    "titleJa": "Parcel2Progression：アルツハイマー病診断のための解剖学的に配慮した縦断フレームワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "アルツハイマー病診断",
+    "taskEn": "Alzheimer's Disease Diagnosis",
+    "proposedMethod": "Parcel2Progression (P2P)",
+    "datasets": [
+      "ADNI",
+      "AIBL",
+      "MIRIAD"
+    ],
+    "what": "可変長の縦断T1強調構造MRI系列を扱うため、アトラスに基づくParcelエンコーダと縦断Transformerを組み合わせ、軽度認知障害からアルツハイマー病への移行予測とAD対CN分類を行うフレームワークを提案している。",
+    "whatEn": "Proposes Parcel2Progression (P2P), a longitudinal Transformer that uses an atlas-guided parcel encoder to tokenize variable-length 4D T1-weighted structural MRI sequences, targeting MCI-to-AD conversion prediction and AD vs. CN classification.",
+    "novel": "著者らは、解剖学的に定義されたParcel単位のトークン化により、高解像度の縦断MRIを扱いながら、解釈性（Parcel単位）と、スキャン数に線形に比例する計算上の扱いやすさを両立した点を主張している。",
+    "novelEn": "The authors claim that atlas-guided parcel tokenization lets a longitudinal Transformer use high-resolution, variable-length MRI sequences while providing parcel-level interpretability and computation that scales linearly with the number of scans, instead of the quadratic cost of a naive 4D ViT.",
+    "method": "アトラスに基づくParcelエンコーダで3次元スキャンを解剖学的根拠のある表現にトークン化し、縦断Transformerで不規則な長さの受診履歴を患者年齢と統合する。解釈性はParcel単位の顕著性とアテンションロールアウトで解析する。",
+    "methodEn": "An atlas-guided parcel encoder tokenizes each 3D scan into anatomically grounded representations, and a longitudinal Transformer integrates irregular-length visit sequences with patient age. Interpretability is analyzed with parcel saliency and attention rollouts.",
+    "validation": "ADNI、AIBL、MIRIADで、MCIからADへの移行予測とAD対CN分類の両方で先行研究とベースラインを上回ったと報告している。縦断スキャンの利用は単一スキャンのベースラインに比べ、均衡精度をAD分類で最大5%、移行予測で最大7%改善した。模擬データによる異常検知と前頭側頭型認知症への汎化も検証したとしている。",
+    "validationEn": "Reportedly outperforms prior works and baselines on MCI-to-AD conversion prediction and AD vs. CN classification across ADNI, AIBL, and MIRIAD. Longitudinal scans improve balanced accuracy over single-scan baselines by up to 5% (AD classification) and 7% (conversion prediction). Anomaly detection on a synthetic dataset and generalization to frontotemporal dementia are also reported.",
+    "discussion": "アブストラクトは、具体的な比較対象の条件、模擬データセットの構成、前頭側頭型認知症での定量結果を詳しく記載していない。解釈性の解析は臨床的整合性の記述にとどまり、その妥当性の検証の詳細は示されていない。",
+    "discussionEn": "The abstract does not detail the baseline configurations, the synthetic anomaly dataset, or the quantitative frontotemporal dementia results. Interpretability is described as clinically consistent without details of how this was verified.",
+    "abstractJa": "アルツハイマー病（AD）の進行は縦断的な過程であり、初期段階では病理の手がかりが微妙である。しかし計算資源の制約から、ほとんどの神経画像モデルは空間情報を犠牲にするか、縦断スキャン数を制限してきた。本研究はこの制約を克服し、高解像度かつ可変長のT1強調構造MRI（4D sMRI）スキャン系列を十分に活用することを目指す。我々はParcel2Progression（P2P）を提案する。これは、アトラスに基づくParcelエンコーダにより3次元スキャンをより豊かな解剖学的根拠のある表現の集合へとトークン化し、この課題に取り組む縦断Transformerフレームワークである。縦断Transformerは、不規則で任意長の縦断受診データを患者の年齢と統合する。この組み合わせにより、(1) Parcel単位の解釈性、(2) 素朴な4D ViTの二次的な計算量と比べて、スキャン数に線形に比例する長期解析における計算上の扱いやすさ、という2つの利点が得られる。P2Pは、ADNI、AIBL、MIRIADデータセットにおける軽度認知障害（MCI）からADへの移行予測およびAD対認知正常（CN）分類の両課題で、先行研究およびベースラインを上回る。縦断スキャンの活用により、ADおよびMCI移行予測の均衡精度が単一スキャンのベースラインに比べ、それぞれ最大5%および7%向上する。Parcel単位の顕著性（saliency）とアテンションロールアウトを用いた解釈性解析により、AD・MCI被験者における臨床的に整合した萎縮パターンが明らかになる。さらに、模擬データセットを用いた異常検知における本フレームワークの信頼性を示し、前頭側頭型認知症など他の神経変性疾患に対するモデルの汎化性も検証する。",
+    "nextReads": [
+      {
+        "label": "Vision Transformer for brain MRI analysis in Alzheimer's disease (2023)",
+        "id": null
+      },
+      {
+        "label": "Longitudinal deep learning for predicting conversion from MCI to AD (2020)",
+        "id": null
+      },
+      {
+        "label": "An image is worth 16x16 words: Transformers for image recognition at scale (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2608.10023v1": {
+    "titleJa": "視覚ベース姿勢推定のための保護レベル",
+    "domain": "image",
+    "setting": null,
+    "task": "姿勢推定の完全性保証",
+    "taskEn": "Pose Estimation Integrity",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "滑走路を基準とした視覚ベースの航空機姿勢推定に対し、検出されない故障の下でも有効な姿勢誤差の確率的上限（保護レベル）を導出するアルゴリズムを提示している。",
+    "whatEn": "Derives protection levels, probabilistic bounds on pose error that remain valid under undetected faults, for runway-based vision pose estimation of aircraft, and presents an algorithm for the nonlinear Perspective-n-Point problem.",
+    "novel": "著者らは、先行研究のRAIM着想の故障検出を備えた確率的パイプラインを拡張し、6自由度すべての姿勢に対して、検出されなかった故障の下でも成り立つ保護レベルを直接計算するアルゴリズムを示した点を主張している。",
+    "novelEn": "The authors claim to extend a prior probabilistic runway-based pipeline with fault detection by deriving protection levels that cover all six degrees of freedom of the aircraft pose directly and remain valid under undetected faults.",
+    "method": "非線形のPerspective-n-Point問題に対し、6自由度の姿勢に対する保護レベルの計算アルゴリズムを提示し、測定の冗長性、画素単位の予測不確実性、滑走路までの距離が保護レベルに与える影響を解析する。",
+    "methodEn": "Presents an algorithm that computes protection levels for all six pose degrees of freedom in the nonlinear Perspective-n-Point problem, and analyzes how measurement redundancy, pixel-level prediction uncertainty, and runway distance affect them.",
+    "validation": "例示的な滑走路の例で保護レベルのトレードオフを示したと述べている。定量的な評価や他手法との比較は、アブストラクトでは示されていない。",
+    "validationEn": "Tradeoffs in the protection levels are demonstrated on an illustrative runway example. The abstract reports no quantitative evaluation or comparison with other methods.",
+    "discussion": "アブストラクトは検証が例示的な1つの滑走路例にとどまることを示しており、実飛行データや多様な条件での評価の記載はない。保護レベルの計算コストや実時間性についても述べられていない。",
+    "discussionEn": "Validation is limited to one illustrative runway example according to the abstract, with no flight data or diverse-condition evaluation mentioned. Computational cost and real-time feasibility are not described.",
+    "abstractJa": "視覚ベースの航法は全地球航法衛星システム（GNSS）を補完するが、認証には、誤った測定値を考慮した完全性保証が必要である。先行研究では、Receiver Autonomous Integrity Monitoring（RAIM）に着想を得た故障検出を備えた、滑走路を基準とする姿勢推定のための確率的コンピュータビジョン・パイプラインが提示された。本研究はそのフレームワークを拡張し、検出されなかった故障の下でも有効な姿勢誤差の確率的上限を与える保護レベルを導出する。航空分野に適用される非線形のPerspective-n-Point問題に対する保護レベルの計算アルゴリズムを提示する。このアルゴリズムは、航空機姿勢の6自由度（位置および姿勢）すべてを直接扱う。測定の冗長性、画素単位の予測不確実性、滑走路までの距離が得られる保護レベルに与える影響を解析する。結果を具体的に示すため、例示的な滑走路の例で保護レベルのトレードオフを提示する。",
+    "nextReads": [
+      {
+        "label": "Receiver Autonomous Integrity Monitoring (RAIM) for GNSS-based navigation (2000)",
+        "id": null
+      },
+      {
+        "label": "EPnP: An accurate O(n) solution to the PnP problem (2009)",
+        "id": null
+      },
+      {
+        "label": "Vision-based runway detection and pose estimation for aircraft landing (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2608.08617v1": {
+    "titleJa": "議論を辿る：授業中のグループ討論分析のためのモバイル視覚分析システム",
+    "domain": "general",
+    "setting": null,
+    "task": "視覚分析",
+    "taskEn": "Visual Analytics",
+    "proposedMethod": "MobileGroupVis",
+    "datasets": [],
+    "what": "教室を歩き回りながら教師が複数グループの討論を監視・診断できるよう、グループ音声から構造化された討論データを作るストリーミング分析と、小型画面向けの6つの連携ビューを備えたモバイル視覚分析システムを提示している。",
+    "whatEn": "Presents MobileGroupVis, a mobile visual analytics system that turns classroom group audio into structured discussion data through a streaming pipeline and provides six coordinated views so teachers can monitor and diagnose group discussions in situ.",
+    "novel": "著者らは、従来のデスクトップ上の事後分析中心のツールに対し、教室内での即時的な複数グループ監視、単一グループ診断、介入を一つの小型画面向けワークフローに統合した点を主張している。",
+    "novelEn": "The authors claim that, unlike prior desktop-based post-hoc tools, MobileGroupVis integrates multi-group monitoring, single-group diagnosis, and intervention into one small-screen workflow for in-situ use during class.",
+    "method": "グループ音声を構造化データに変換する軽量なストリーミング分析パイプラインと、対話分析モジュールによる相互作用パターン・話題の推移・話題逸脱の抽出を組み合わせ、6つの連携ビュー（単語数・相互作用強度・話題逸脱を符号化するグリフを含む）で可視化する。",
+    "methodEn": "Combines a lightweight streaming pipeline that converts group audio into structured discussion data with a dialogue analysis module that extracts interaction patterns, topic progression, and topic deviation, presented through six coordinated views including a compact glyph.",
+    "validation": "2件のケーススタディと専門家インタビューで評価したと述べており、教師が討論過程を理解し、注意の必要なグループを特定し、授業中の介入を行うことを支援する予備的な根拠が得られたとしている。",
+    "validationEn": "Evaluated through two case studies and expert interviews. The authors describe the results as preliminary evidence that the system helps teachers understand discussion processes, identify groups needing attention, and support in-class intervention.",
+    "discussion": "アブストラクトは評価が2件のケーススタディと専門家インタビューに限られ、結果も予備的なものだと述べている。音声から討論データへの変換精度や、対象となった教室・参加者の規模に関する記載はない。",
+    "discussionEn": "The evaluation is limited to two case studies and expert interviews, and the abstract describes the results as preliminary. Accuracy of the speech-to-discussion conversion and the scale of the classrooms or participants are not stated.",
+    "abstractJa": "授業における集団討論を用いた教育は協調学習の促進に広く用いられているが、物理的な教室では、教師が複数のグループを同時に監視し、介入の前に対象グループを素早く診断することが難しいことが多い。既存の視覚的分析ツールは主にデスクトップ上での事後分析を支援し、教室内を歩き回りながら行う指導（in-situ walk-around teaching）への支援は限られている。このギャップに対応するため、授業のグループ討論をその場で分析するモバイル視覚分析システムMobileGroupVisを提示する。MobileGroupVisは、複数グループの監視、単一グループの診断、指導的介入を、小型タッチスクリーン操作に適した簡潔な分析ワークフローに統合する。本システムは、グループ音声を構造化された討論データに変換し、さらに対話分析モジュールを通じて相互作用パターン、話題の推移、話題からの逸脱を抽出する、軽量なストリーミング分析パイプラインに支えられている。一目で概観でき、かつ追跡可能な診断を可能にするため、6つの連携ビューを設計した。その中には、単語数、相互作用の強さ、話題の逸脱を視覚的に符号化するコンパクトなグリフがあり、効率的なグループ間比較と異常箇所の特定を支援する。さらに、意見の変化、相互作用のダイナミクス、話題のカバレッジ、対話記録のための詳細ビューがある。2件のケーススタディと専門家インタビューによりMobileGroupVisを評価した。結果は、MobileGroupVisが教師の討論過程の理解、注意を要するグループの特定、授業中の介入の促進を支援することを示す予備的な根拠を提供している。",
+    "nextReads": [
+      {
+        "label": "Visual analytics for classroom collaborative learning (2021)",
+        "id": null
+      },
+      {
+        "label": "Visual analytics for mobile devices: design considerations (2019)",
+        "id": null
+      },
+      {
+        "label": "Automatic analysis of group discussions in meetings (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2608.08589v1": {
+    "titleJa": "RobustDefect-LLM：判断支援とAI支援レポートを備えた説明可能で頑健性を考慮した産業用表面欠陥分類",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥分類",
+    "taskEn": "Defect Classification",
+    "proposedMethod": "RobustDefect-LLM",
+    "datasets": [
+      "NEU-DET"
+    ],
+    "what": "転移学習済みCNNによる産業用表面欠陥の分類に、Grad-CAMによる視覚的根拠、信頼度に基づく人手レビュー振り分け、AI支援レポート作成を組み合わせた品質管理ワークフローを提示している。",
+    "whatEn": "Presents a quality-control workflow for industrial surface defects that combines transfer-learned CNN classification, Grad-CAM visual evidence, confidence-based routing to human review, and controlled AI-assisted report generation.",
+    "novel": "著者らは、分類精度だけでなく、制御された画像劣化の下での評価、信頼度に基づく人手レビューへの振り分け、レポートの決定論的整合性チェックを統合した点を示しており、本質的な頑健性の保証ではないと明記している。",
+    "novelEn": "The authors position the contribution as an integrated workflow combining classification, visual evidence, confidence-based review routing, and deterministic report checks, and explicitly state that robustness-aware means evaluation under controlled degradation rather than an intrinsic robustness guarantee.",
+    "method": "ResNet50、EfficientNet-B0、DenseNet121、MobileNetV3-Largeの4つの転移学習CNNをNEU-DETの6クラス画像で評価し、精度の最も高いモデルを選定する。信頼度が0.90未満またはtop-2マージンが0.10未満の予測を人手レビューへ振り分ける。",
+    "methodEn": "Four transfer-learned CNNs (ResNet50, EfficientNet-B0, DenseNet121, MobileNetV3-Large) are evaluated on six-class NEU-DET images, and predictions with confidence below 0.90 or top-2 margin below 0.10 are routed to human review.",
+    "validation": "固定された学習・検証・保持テスト分割で、MobileNetV3-Largeがテスト精度99.26%、マクロF1 0.9926を達成し、DenseNet121との差は有意でなかった（p = 1.000）と報告している。合成劣化では精度が軽度で87.78%、強い劣化で40%未満に低下した。33件の対象ケースでは選択的精度100%、自動処理の割合12.22%であった。",
+    "validationEn": "On fixed partitions, MobileNetV3-Large reportedly reaches 99.26% test accuracy and 0.9926 macro F1, with no significant difference from DenseNet121 (exact McNemar p = 1.000). Accuracy drops to 87.78% under mild combined degradation and below 40% under stronger degradation. Among 33 eligible cases, observed selective accuracy is 100% with 12.22% automatic coverage.",
+    "discussion": "アブストラクトは、強い画質劣化に対する感度、較正・反復評価・実環境の産業現場での検証の必要性を明記している。また、データは1,799枚・6クラスに限られ、レビュー対象は33件と少数である。",
+    "discussionEn": "The abstract acknowledges sensitivity to severe image-quality degradation and calls for calibration, repeated evaluation, and real-world industrial validation. The dataset is small (1,799 images, six classes) and only 33 cases were eligible for the selective-accuracy analysis.",
+    "abstractJa": "本論文は、RobustDefect-LLMを提示する。これは、深層学習による分類、オペレータ向けの視覚的根拠、信頼度を考慮した意思決定支援、管理されたAI支援レポート作成、追跡可能な保存、モバイルでの操作を、統一された品質管理ワークフローに統合する産業用表面欠陥検査フレームワークである。ここでの「頑健性を考慮（robustness-aware）」とは、本質的な頑健性の保証ではなく、制御された画像劣化の下での明示的な評価と、信頼度を考慮したレビュー振り分けを指す。ResNet50、EfficientNet-B0、DenseNet121、MobileNetV3-Largeという、転移学習に基づく4つの畳み込みニューラルネットワークを、6クラスのNEU-DETデータセットから得た1,799枚の画像で、固定された学習・検証・ドメイン内の保持テスト分割を用いて評価した。MobileNetV3-Largeは数値上最も高いテスト精度（99.26%）とマクロF1スコア（0.9926）を達成し、ブートストラップによる95%精度信頼区間は0.9815〜1.0000であった。正確な対応のあるMcNemar検定では、DenseNet121との有意差は認められなかった（p = 1.000）。選定モデルはCPU上で1回の順伝播に平均0.060秒（16.66 FPS）を要した。合成した複合的な劣化の下では、精度は軽度の強度で87.78%に低下し、より強い強度では40%未満となり、深刻な画質劣化に対する感度が明らかになった。Grad-CAMが視覚的根拠を提供し、信頼度が0.90未満、またはtop-2マージンが0.10未満の予測はHUMAN REVIEWに振り分けられた。この保守的な方針により、自動処理の割合は12.22%、33件の対象ケースにおける観測された選択的精度は100%（95%信頼区間：89.43%〜100.00%）となり、観測された2件の分類誤りはいずれもレビューに振り分けられた。公称の制御条件下では、生成された100件のレポートすべてが決定的な整合性チェックを通過し、平均遅延は1.66秒であった。結果は統合ワークフローの実現可能性を支持する一方で、較正、反復評価、実環境の産業現場での検証の必要性を強調している。",
+    "nextReads": [
+      {
+        "label": "Deep residual learning for image recognition (2016)",
+        "id": null
+      },
+      {
+        "label": "Grad-CAM: Visual explanations from deep networks via gradient-based localization (2017)",
+        "id": null
+      },
+      {
+        "label": "Searching for MobileNetV3 (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2609.20315v1": {
+    "titleJa": "フレキシブルエレクトロニクスにおけるパラメトリック故障検出のためのスペクトルシグネチャ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "パラメトリック故障検出",
+    "taskEn": "Parametric Fault Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IGZO薄膜トランジスタによるフレキシブル電子回路の、ADCを使わない周波数領域の試験回路を提案し、VCOのスペクトル成分から故障やパラメトリック偏差を検出して、ATEなしで現場試験を行えるとしている。",
+    "whatEn": "Proposes an ADC-free, frequency-domain test signature circuit for IGZO thin-film flexible analog and mixed-signal blocks, using harmonic RMS values from a VCO to detect parametric faults and readable through two I/O pins without ATE.",
+    "novel": "著者らは、ADCや精密基準を用いずに、VCOの周波数シフトとRMSの高調波シグネチャでパラメトリック偏差を検出し、PVT変動に対する順序性と、比率的な補正による温度・電源由来ドリフトの抑制を示した点を主張している。",
+    "novelEn": "The authors claim a test signature that avoids ADCs and precision references by converting control-voltage deviations to frequency shifts and using harmonic RMS values, with ordering preserved across PVT corners and ratiometric refinement suppressing drift.",
+    "method": "故障による制御電圧の偏差をVCOで周波数シフトに変換し、軽量なアナログフィルタを経て高調波成分のRMS値をシグネチャとして得る。比率的な補正により温度と電源変動の影響を抑え、2本のI/Oピンで読み出す。",
+    "methodEn": "A VCO converts fault-induced control-voltage deviations into frequency shifts, processed through lightweight analog filters, and RMS values of harmonic components serve as compact signatures. A ratiometric refinement suppresses temperature and supply drift, and the result is read out via two I/O pins.",
+    "validation": "回路面積は6390 μm²、消費電力は16.7 μWと報告している。面積はコンパクトADCに比べ26分の1、SAR実装に比べて約1500分の1に削減されたとしている。PVTコーナー間での順序保持や、校正後ドリフトの最大1桁の抑制も主張している。",
+    "validationEn": "Reports a circuit area of 6390 μm² and power of 16.7 μW, about 26 times less area than compact ADCs and nearly 1500 times less than SAR implementations. Ordering preservation across PVT corners and up to an order-of-magnitude drift suppression are also claimed.",
+    "discussion": "アブストラクトは、故障検出の精度や検出率、どの故障種別や回路での検証かを具体的に示していない。PVT条件の範囲や、実際の試験対象回路での評価の詳細も記載されていない。",
+    "discussionEn": "The abstract does not give detection accuracy or coverage, nor specify which fault types or circuits were evaluated. The PVT ranges and evaluation on actual circuits under test are not detailed.",
+    "abstractJa": "indium gallium zinc oxide（IGZO）単極薄膜トランジスタ（TFT）技術に基づくフレキシブルエレクトロニクス（FE）は、軽量で身体にフィットするシステムを可能にし、ウェアラブルセンシング、生体医療モニタリング、ヒューマンマシンインタフェースに利用される。これらの応用は、アナログ・ミックストシグナル（AMS）ブロックに依存しており、いくつかの課題があっても正確さを保つ必要がある。課題は、低コストの単極製造に起因するデバイスばらつきの増大、硬質パッケージングの欠如による製造後故障の受けやすさ、ハード的なデジタル故障を伴わずアナログ精度を劣化させるパラメトリック故障、使い捨てのFEシステムに対する専用の自動試験装置（ATE）の高コストと現場でのアクセス困難性である。アナログ-デジタル変換器（ADC）に依存する従来の試験手法は、リソースの限られたシステムでは面積オーバーヘッドが過大になる。さらに重要なことに、ADCの精度自体もプロセス・電圧・温度（PVT）変動の影響を受け、試験の無効化につながる。本研究では、電圧制御発振器（VCO）のスペクトルエネルギーを利用して、被試験AMS回路の故障やパラメトリックな偏差を検出する周波数領域の試験シグネチャ回路を提案する。VCOは故障に起因する制御電圧の偏差を、軽量なアナログフィルタで処理される周波数シフトに変換する。高調波成分のRMS値をコンパクトなシグネチャとして用い、動作点の偏差に対して単調な感度を持ち、PVTコーナー間で順序を保つ。これにより、精密な基準や整合された比較器を用いずに頑健に動作するとされる。比率的な改良により、温度および電源変動による校正後のドリフトを最大1桁抑制する。シグネチャは2本のI/Oピンで読み出し可能であり、ATEなしでの現場試験を可能にする。回路の面積は6390 μm²、消費電力は16.7 μWで、コンパクトなADCと比べて面積を26分の1、SAR実装と比べて約1500分の1に削減したとしている。",
+    "nextReads": [
+      {
+        "label": "Printed electronics and flexible circuits: design and test challenges (2020)",
+        "id": null
+      },
+      {
+        "label": "Built-in self-test for analog and mixed-signal circuits: a survey (2015)",
+        "id": null
+      },
+      {
+        "label": "Parametric fault detection in analog circuits using spectral analysis (2012)",
+        "id": null
+      }
+    ]
+  },
+  "2608.08365v2": {
+    "titleJa": "SiCパワーモジュールの健全性状態推定における故障メカニズム間の移転性と累積損傷特徴量",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "健全性状態推定",
+    "taskEn": "Health State Estimation",
+    "proposedMethod": "Physics-informed NODE",
+    "datasets": [],
+    "what": "はんだ層疲労とワイヤボンド剥離という構造の異なる2種類の故障メカニズムを用いて、既存の健全性推定手法と物理情報付きNODEを比較し、累積熱電特徴量を入力にするとメカニズム間の移転性が保たれることを示している。",
+    "whatEn": "Benchmarks five reference health-state estimators and a physics-informed Neural ODE on two SiC power-cycling campaigns with different failure mechanisms, and examines whether cumulative thermoelectric input features improve transferability across mechanisms.",
+    "novel": "著者らは、単一の加速劣化試験に基づく評価では見えにくい故障メカニズム間の移転性を検証し、入力表現（累積熱電特徴量）がアーキテクチャと同程度に移転性に寄与すると主張している。",
+    "novelEn": "The authors claim that transferability between failure mechanisms, rarely tested in prior work, depends at least as much on the input representation as on the architecture, with cumulative thermoelectric features preserving performance across mechanisms.",
+    "method": "モジュールごとのk分割交差検証の方式で、5つの参照手法と物理情報付きNODEを、ベースラインの電気的前兆信号と累積熱電特徴量の2種類の入力条件で比較する。",
+    "methodEn": "Under a per-module k-fold protocol, five reference methods and a physics-informed NODE are compared on two input regimes: baseline electrical precursors and a set of cumulative thermoelectric features.",
+    "validation": "すべての参照手法はワイヤボンド試験でのほうが性能が劣化したと報告している。累積特徴量を入力したNODEは、両メカニズムではんだ層試験の指標を概ね維持し、その差は分割間のばらつきの範囲内だったとしている。同じアーキテクチャにベースラインの前兆信号を入力すると、参照手法の群に近い性能に戻った。",
+    "validationEn": "Every reference method reportedly degrades on the wire-bond campaign relative to the solder-layer campaign. The NODE fed with cumulative features keeps its solder-campaign metrics on both mechanisms, with differences inside fold-to-fold variance, while the baseline-precursor input falls back to the reference-method cluster.",
+    "discussion": "アブストラクトは、具体的な誤差値、参照手法の名称、データの出典、対象とする劣化の範囲を示していない。2つの試験キャンペーンに基づく結論であり、他の故障メカニズムへの一般化は主張されていない。",
+    "discussionEn": "The abstract does not give specific error values, name the reference methods, or describe the data source. The conclusions rest on two power-cycling campaigns, and generalization to other failure mechanisms is not claimed.",
+    "abstractJa": "炭化ケイ素（SiC）パワーモジュールのデータ駆動型健全性状態推定器は、通常は単一の加速劣化試験の結果で性能を報告しており、異なる故障メカニズムへの性能の移転はほとんど検証されていない。本研究では、構造的に異なる故障メカニズムであるはんだ層の疲労とワイヤボンドの剥離という2種類のSiCパワーサイクリング試験に対し、予後診断および状態監視の文献から選んだ5つの参照手法を、物理情報付きNODE（Neural Ordinary Differential Equation）と比較する。評価はモジュールごとのk分割交差検証の方式で行う。NODEは、残りのパイプラインを共有する2種類の入力条件で評価する。1つはベースラインの電気的前兆信号、もう1つは累積熱電特徴量の集合である。すべての参照手法は、はんだ版の試験に比べワイヤボンドの試験で劣化し、平均誤差が増大し精度が低下する。累積特徴量を入力したNODEは、両メカニズムにおいてはんだ版試験の指標を維持し、その差は分割間のばらつきの範囲内にある。一方、同じアーキテクチャにベースラインの前兆信号を入力すると、参照手法の群に近い性能へと戻る。入力表現は、健全性状態推定器の故障メカニズム間の移転性に対して、少なくとも同程度にアーキテクチャの寄与があると結論づけられる。",
+    "nextReads": [
+      {
+        "label": "Neural ordinary differential equations (2018)",
+        "id": null
+      },
+      {
+        "label": "Physics-informed neural networks for prognostics of power electronics (2022)",
+        "id": null
+      },
+      {
+        "label": "Power cycling test of SiC MOSFET modules: failure mechanisms and lifetime (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2608.08363v2": {
+    "titleJa": "SiCパワーモジュールの物理情報を取り入れた状態監視",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "状態監視",
+    "taskEn": "Condition Monitoring",
+    "proposedMethod": null,
+    "datasets": [
+      "Infineon industrial power cycling dataset"
+    ],
+    "what": "焼結パッケージのSiC MOSFETモジュールを対象に、累積損傷特徴量、単調性制約、裾の重い出力分布を組み合わせた、解釈可能で組込み展開に適した状態監視フレームワークを提案している。",
+    "whatEn": "Proposes a condition monitoring framework for sintered-packaging SiC MOSFET modules combining cumulative damage features, a gradient-penalty monotonicity constraint, and a heavy-tailed output distribution for calibrated uncertainty.",
+    "novel": "著者らは、焼結パッケージ特有の劣化挙動（ワイヤボンド剥離による非単調な摂動）を扱うため、物理情報に基づく累積損傷指標、物理的事前知識としての単調性制約、校正された不確実性を統合した点を主張している。",
+    "novelEn": "The authors claim a framework tailored to sintered-packaging SiC modules, whose wire-bond liftoff events produce non-monotonic perturbations, that integrates physics-based cumulative damage indicators, a monotonicity prior, and calibrated uncertainty.",
+    "method": "接合部温度振幅、平均接合部温度、Minerの法則による累積器から導出した累積損傷指標を特徴量とし、勾配ペナルティ正則化で単調性を強制し、点推定の代わりに裾の重い分布で出力する。",
+    "methodEn": "Uses cumulative damage indicators derived from junction-temperature swing, mean junction temperature, and a Miner-rule accumulator as features, enforces monotonicity via gradient-penalty regularization, and outputs a heavy-tailed distribution instead of a point estimate.",
+    "validation": "インフィニオン・テクノロジーズの産業用パワーサイクリングデータセットで、厳密な交差検証の方式により複数のニューラルアーキテクチャを比較したと述べている。完全な構成は純粋なデータ駆動型のベースラインに比べ、平均絶対誤差を約70%削減し、全分割で安定していたとしている。",
+    "validationEn": "On an industrial power-cycling dataset from Infineon Technologies, several neural architectures are compared under a strict cross-validation protocol. The full configuration reportedly reduces mean absolute error by about 70% over purely data-driven baselines and is stable across all folds.",
+    "discussion": "アブストラクトは、データセットの規模や対象とする劣化試験の条件、ベースラインの具体的構成を示していない。単調性制約と分布出力の寄与を個別に切り分けた結果も記載されていない。",
+    "discussionEn": "The abstract does not give the dataset size, test conditions, or baseline details, and does not report an ablation isolating the monotonicity constraint and the heavy-tailed output contribution.",
+    "abstractJa": "炭化ケイ素（SiC）パワーモジュールは自動車のトラクションインバータに採用が進んでおり、運用中の故障を防ぐため状態監視が不可欠である。AQG 324による広範な認定試験があるにもかかわらず、現場での健全性状態推定に関する統一的な手法は存在しない。故障物理に基づく寿命モデルはリアルタイム適用性に欠け、純粋なデータ駆動型アーキテクチャは大量のラベル付きデータを必要とし汎化性能が低く、物理情報を取り入れたフレームワークは組込み展開には負荷が大きすぎる。本研究では、焼結パッケージングで組み立てられたSiC MOSFETモジュールを扱う。焼結パッケージングははんだ劣化を抑制し、従来研究の素子とは異なる劣化挙動を生じる。はんだ系モジュールの滑らかな準指数関数的ドリフトとは異なり、順方向電圧降下V_DSは多重レジーム型のプロファイルを示し、ワイヤボンドの剥離事象が急激で単調でない摂動をもたらす。我々は3つの要素を組み合わせた状態監視フレームワークを提案する。第一に、物理情報に基づく特徴量により、生のセンサ信号を、接合部温度振幅、平均接合部温度、Minerの法則による累積器から導出した累積損傷指標に置き換え、劣化履歴を解釈可能な形で符号化する。第二に、勾配ペナルティ正則化により強制される単調性制約により、想定される劣化の方向を物理に基づく事前情報として組み込む。第三に、点推定の代わりに裾の重い出力分布を用い、剥離によって生じる分布外の分散に頑健な、校正された不確実性を与える。インフィニオン・テクノロジーズの産業用パワーサイクリングデータセットで、厳密な交差検証の方式を用いて複数のニューラルアーキテクチャを比較する。完全な構成は、純粋なデータ駆動型のベースラインと比べて平均絶対誤差を約70%削減し、全分割で安定しており、組込み展開に十分軽量であるとしている。",
+    "nextReads": [
+      {
+        "label": "Physics-informed machine learning for condition monitoring of power semiconductors (2021)",
+        "id": null
+      },
+      {
+        "label": "Miner's rule for cumulative fatigue damage (1945)",
+        "id": null
+      },
+      {
+        "label": "Monotonic neural networks with gradient penalty regularization (2020)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "2607.27487v1": {
+    "titleJa": "INCLAIR：インセプション型の縦断的臨床異常検知と情報付き推論",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "INCLAIR",
+    "datasets": [],
+    "what": "患者の縦断的な臨床プロファイルにおける異常検知を対象とし、各観測を複数の過去文脈に対して評価して、プロファイル単位で証拠を集約し、限られた専門家の監督のもとで根拠のある自然言語説明を生成するフレームワークINCLAIRを提案している。",
+    "whatEn": "Proposes INCLAIR, a framework for anomaly detection in longitudinal clinical profiles that scores each observation against multiple historical contexts, aggregates evidence at the profile level, and generates grounded natural-language explanations under limited expert supervision.",
+    "novel": "著者らは、完全な平均部分列スコアが順序lのU統計量の形をとることを示して分散分解を与え、組合せ的な推論コストをプロファイル長に依存しない形で抑える不完全部分集合近似を導いた点を主張している。また、平均集約が局所的な異常を薄めることを示し、検証で選ぶtop-k プーリングを動機づけた点を新規性とする。",
+    "novelEn": "The authors claim an order-l U-statistic formulation of the mean subsequence score with a variance decomposition and an incomplete-subset approximation whose cost is independent of profile length, plus the observation that mean aggregation attenuates localized anomalies, motivating validation-selected top-k pooling.",
+    "method": "各観測を複数の履歴文脈に対して採点し、プロファイル単位で集約してスコアを得る。平均集約の理論解析に基づき、検証データで選んだtop-kプーリングを用い、さらに専門家の監督のもとで説明文を生成する。",
+    "methodEn": "Scores each observation against multiple historical contexts, aggregates these scores at the profile level with validation-selected top-k pooling, and produces grounded natural-language explanations under limited expert supervision.",
+    "validation": "3つの臨床データセットで、最先端のベースラインを一貫して上回ったと報告している。ステロイドの縦断プロファイルの事例研究では、DNA解析に支えられた専門家の評価と予測・説明を比較し、臨床的に実行可能な異常検知が可能であることを示したとしている。",
+    "validationEn": "Reports consistent outperformance over state-of-the-art baselines across three clinical datasets, and a case study on longitudinal steroid profiles comparing predictions and explanations against domain-expert assessments supported by DNA analysis.",
+    "discussion": "本論文の理論的結果は、観測が交換可能であるという仮定のもとで成り立つと明記されている。アブストラクトには、3つの臨床データセットの名称、ベースラインの詳細、定量的な精度指標、専門家の監督量の規模が示されていない。",
+    "discussionEn": "The theoretical results rely on stated within-profile exchangeability assumptions; the abstract does not name the three clinical datasets or baselines, report quantitative metrics, or specify the amount of expert supervision.",
+    "abstractJa": "縦断的な臨床プロファイルの異常を検知することは、臨床的に重要であるが難しい。異常の証拠はまばらで、患者の履歴の長さは不均一であり、専門家による説明は高コストだからである。本研究では、各観測を複数の過去の文脈に対して採点し、プロファイル単位で証拠を集約し、限られた専門家の監督のもとで根拠のある自然言語説明を生成するフレームワークINCLAIRを提案する。プロファイル内の交換可能性の仮定のもとでは、完全な平均部分列スコアは順序lのU統計量の形をとり、分散分解と、プロファイル長に依存しない形で組合せ的な推論コストを抑える不完全部分集合近似が得られる。同じ解析により、平均集約は異常の支持とプロファイル長によって定まる係数で局所的な異常を弱めることが示され、検証によって選択されるtop-kプーリングを動機づける。3つの臨床データセットにわたり、INCLAIRは最先端のベースラインを一貫して上回る。さらに、縦断的なステロイドプロファイルに関する事例研究を通じて実用的な関連性を検証し、INCLAIRの予測と説明を、DNA解析に支えられた専門家の評価と比較する。その結果、INCLAIRは限られた専門家の監督のもとで、臨床的に行動可能な異常検知を可能にすることが示される。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection in Longitudinal Electronic Health Records (2021)",
+        "id": null
+      },
+      {
+        "label": "Explainable Anomaly Detection for Clinical Time Series (2020)",
+        "id": null
+      },
+      {
+        "label": "Conformal Anomaly Detection on Time Series (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2607.27143v1": {
+    "titleJa": "不均衡な高リスク意思決定支援のための費用考慮型コンフォーマル予測と人間介在型の棄権：多領域ベンチマーク",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不確実性定量化",
+    "taskEn": "Uncertainty Quantification",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "信用審査、不正検知、医療、産業安全などの高リスク意思決定で、標準的な周辺コンフォーマル予測（CP）が少数派の高コストなクラスを過小にカバーすることを示し、クラス条件付き（Mondrian）CPと費用制御型の棄権機構を比較する大規模ベンチマークを行っている。",
+    "whatEn": "Shows that marginal conformal prediction severely under-covers rare, costly minority classes in imbalanced high-stakes tabular decisions, and benchmarks class-conditional (Mondrian) CP and cost-controlled abstention across many datasets, models, calibrations, and seeds.",
+    "novel": "著者らは、Mondrian CPが少数派クラスの有効なカバレッジを回復し、それを費用制御型の棄権と組み合わせることで、人間のレビュー予算のもとで期待意思決定費用を下げられると主張している。また、データセットごとに人間専門家へ判断を委ねることが費用効果的になる損益分岐点を定量化した点を新規性とする。",
+    "novelEn": "The authors claim that Mondrian CP restores valid minority-class coverage and that combining it with cost-controlled abstention reduces expected decision cost under realistic human review budgets, while quantifying dataset-specific break-even thresholds for deferring to experts.",
+    "method": "周辺CP、クラス条件付き（Mondrian）CP、費用制御型の棄権機構を比較する。15の実世界の不均衡な表形式データセット、7つの分類モデル、3つの確率較正手法、10の乱数シードを組み合わせて実験を行う。",
+    "methodEn": "Compares marginal CP, class-conditional (Mondrian) CP, and cost-controlled abstention, across 15 real-world imbalanced tabular datasets, 7 classification models, 3 probability calibration techniques, and 10 random seeds.",
+    "validation": "3,150回の実験により、Mondrian CPは周辺CPに比べて少数派クラスのカバレッジを平均61.7ポイント改善し（p < 1e-80）、費用制御型の棄権と組み合わせた場合に標準的な決定境界や信頼度ベースおよびリスク制御型の棄却器より期待費用が減ることを報告している。",
+    "validationEn": "Across 3,150 runs, reports that Mondrian CP improves minority-class coverage by an average of 61.7 percentage points over marginal CP (p < 1e-80) and that combining it with cost-controlled abstention significantly reduces expected decision cost relative to standard boundaries and rejectors.",
+    "discussion": "アブストラクトは、周辺CPの少数派カバレッジが場合によって0.5%まで下がることを示す一方で、データセットごとの損益分岐点の値やレビュー予算の具体的な設定条件は示していない。対象は表形式データであり、画像や時系列データへの一般化は扱っていない。",
+    "discussionEn": "The abstract reports minority coverage dropping to as low as 0.5% on some datasets but does not give the per-dataset break-even values or the specific review budget settings; the study concerns tabular data only.",
+    "abstractJa": "信用審査、不正検知、医療、産業安全などの高リスクな意思決定システムでは、深刻なクラス不均衡と非対称な誤り費用のもとで、信頼できる不確実性定量化が求められる。標準的な周辺コンフォーマル予測（CP）は、全体の有効なカバレッジを保証するが、我々はそれが希少で高コストな少数派クラスを著しく過小にカバーすることを示す。少数派クラスのカバレッジは一部のデータセットで0.5%にまで低下する。この限界を特徴づけ、対処するため、周辺CP、クラス条件付き（Mondrian）CP、費用制御型の棄権機構を、15の実世界の不均衡な表形式データセット、7つの分類モデル、3つの確率較正手法、10の乱数シードにわたって比較する包括的なベンチマークを行う。その結果、総計3,150回の実験となる。Mondrian CPは有効な少数派クラスのカバレッジを回復し、周辺CPに比べて少数派クラスのカバレッジが平均61.7ポイント改善する（p < 1e-80）。さらに、Mondrian CPと費用制御型の棄権を組み合わせると、現実的な人間のレビュー予算のもとで、標準的な決定境界、信頼度ベースの棄却器、リスク制御型の棄却器と比べて期待決定費用が有意に減少する。加えて、曖昧な事例を人間の専門家に回すことが費用効果的になるデータセット固有の損益分岐点を定量化する。これらの知見は、高リスクな意思決定支援システムに分布に依存しない費用を考慮した不確実性定量化を導入するための実践的な指針を与える。",
+    "nextReads": [
+      {
+        "label": "Learning Optimal Conformal Classifiers (2021)",
+        "id": null
+      },
+      {
+        "label": "Conformal Prediction Under Covariate Shift (2019)",
+        "id": null
+      },
+      {
+        "label": "Selective Classification for Deep Neural Networks (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2607.27065v3": {
+    "titleJa": "ScratchSim：表面傷検出のための手続き型合成データパイプライン",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "ScratchSim",
+    "datasets": [],
+    "what": "表面傷検出の注釈付き実データの不足に対し、BlenderProcを用いて材料の見た目、カメラモード、ドメインランダム化を設定可能な手続き型レンダリングパイプラインを提案し、COCO形式の注釈付き合成データを自動生成する。",
+    "whatEn": "Presents ScratchSim, a procedural rendering pipeline built on BlenderProc that generates large-scale annotated synthetic training data for surface scratch detection with configurable materials, camera modes, and domain randomization, producing COCO-format annotations.",
+    "novel": "著者らは、合成傷の生成、3Dモデル、合成および実の注釈付き傷データセットを公開し、合成重みからの微調整が実データのみの学習より一貫して優れることを示すことで、実データの負担を減らす手続き型データ生成の枠組みを新規性として主張している。",
+    "novelEn": "The authors claim novelty in a publicly released procedural pipeline for synthetic scratch generation with annotated synthetic and real datasets, showing that fine-tuning from synthetic weights consistently outperforms real-only training for scratch detection.",
+    "method": "BlenderProcを用いて、材料の見た目、カメラモード、ドメインランダム化を設定できるレンダリングパイプラインにより、COCO形式の注釈付き合成学習データを生成する。学習戦略として、合成のみ、実のみ、混合、合成重みからの微調整の四通りを比較する。",
+    "methodEn": "Uses BlenderProc with configurable material appearance, camera modes, and domain randomization to produce COCO-format annotated synthetic data, and compares four training strategies (synthetic-only, real-only, mixed, and fine-tuning from synthetic weights) across lightweight detectors.",
+    "validation": "2つの材料特性の異なる対象と、YOLOX、YOLO26、LW-DETRの3つの軽量検出器で評価している。合成重みからの微調整が実データのみの学習より一貫して優れ、混合学習は実データが乏しい状況で性能をほぼ回復させ、畳み込みとTransformerの両方のアーキテクチャで知見が確認されたと報告している。",
+    "validationEn": "Evaluated on two objects with different material properties and three lightweight detectors (YOLOX, YOLO26, LW-DETR), reporting that fine-tuning from synthetic weights consistently beats real-only training and that mixed training recovers performance under scarce real data, across convolutional and transformer architectures.",
+    "discussion": "アブストラクトは、評価対象が2つの物体に限られること、対象がガラス調の玩具の自動車である点を示している。実際の産業部品や多様な傷の形状への一般化はアブストラクトからは判断できない。",
+    "discussionEn": "The evaluation covers only two objects, one of which is a glossy toy car; generalization to real industrial parts and a wider range of scratch appearances cannot be judged from the abstract.",
+    "abstractJa": "表面傷のような欠陥の自動検出は産業品質管理において重要であるが、注釈付きの欠陥データが乏しいため、この課題は難しい。本論文は、BlenderProcを用いて大規模な注釈付き合成学習データを生成する手続き型レンダリングパイプラインを提示する。材料の見た目、カメラモード、ドメインランダム化は設定可能であり、COCO形式の注釈を自動的に生成する。アプローチの有効性を示すために、材料特性の異なる2つの対象と、3つの軽量なエッジ展開可能な検出器（YOLOX、YOLO26、LW-DETR）に対して、合成のみ、実のみ、混合、合成重みからの微調整という4つの学習戦略を評価する。評価の結果、合成重みからの微調整は実データのみの学習より一貫して優れ、混合学習は実の注釈データが乏しい条件下で性能をほぼ回復し、その知見は畳み込み型とTransformer型の両方のアーキテクチャで検証されたことが示される。提案手法は、大規模な実注釈データセットの負担なしに拡張可能な欠陥検出を可能にし、オンデバイスの産業検査に実用的である。光沢のある玩具のフェラーリ車について、合成傷、3Dモデル、合成および実の注釈付き傷データセットを生成するパイプラインのスクリプトを公開している。",
+    "nextReads": [
+      {
+        "label": "Learning to Detect Scratches Using Synthetic Data (2020)",
+        "id": null
+      },
+      {
+        "label": "YOLOX: Exceeding YOLO Series in 2021 (2021)",
+        "id": "2107.08430"
+      },
+      {
+        "label": "LW-DETR: A Transformer Replacement to YOLO for Real-Time Detection (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2609.22360v1": {
+    "titleJa": "電動水中ポンプの予知保全のための対照型シアミーズ表現学習",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "電動水中ポンプ（ESP）の不均衡なクラスと個体差に対応するため、Siamese対照学習でクラス不均衡を考慮した埋め込み空間を作り、事前補正付きの距離加重k近傍法で分類する故障診断フレームワークを提案している。振動領域の指標と調和成分の関係から特徴を抽出する。",
+    "whatEn": "Presents a fault diagnosis framework for electrical submersible pumps that uses Siamese contrastive representation learning with class-balanced pairs and a prior-corrected distance-weighted KNN, with features from vibration-domain indicators and harmonic relationships, validated with leave-one-pump-out evaluation.",
+    "novel": "著者らは、クラス不均衡を意識した対照学習によって、同じ故障種別の試料を近づけ、異なる故障種別を離す埋め込み空間を構築する点を主張している。また、未知のESP個体への汎化を評価するためにLeave-One-ESP-Out戦略を用いることを示している。",
+    "novelEn": "The authors claim that class-balanced Siamese contrastive embeddings combined with a prior-corrected KNN handle imbalance in ESP fault data, and that Leave-One-ESP-Out validation tests generalization to previously unseen pump units.",
+    "method": "振動領域の指標と工学的に設計した調和関係から故障検出に関係する特徴を抽出し、クラス均衡の対照ペアで学習したSiamese神経回路網により埋め込み空間を構成する。その後、事前補正付きの距離加重k近傍法で分類する。",
+    "methodEn": "Extracts fault-relevant features from vibration-domain indicators and engineered harmonic relationships, trains a Siamese network with class-balanced contrastive pairs to form an embedding space, and classifies with a prior-corrected distance-weighted KNN.",
+    "validation": "Leave-One-ESP-Out戦略により、学習に用いていない未知のESP個体への汎化を評価したと述べている。実験結果として、現実的な産業条件のもとで頑健かつ一貫した故障分類性能が得られたと報告している。",
+    "validationEn": "Validated with a Leave-One-ESP-Out strategy to evaluate generalization to unseen ESP units, with experimental results reported to indicate robust and consistent fault classification under realistic industrial conditions.",
+    "discussion": "アブストラクトには、精度や再現率などの具体的な数値、比較対象の手法、用いたデータの規模と期間が示されていない。結果は定性的な記述にとどまる。",
+    "discussionEn": "The abstract gives no specific numerical metrics, compared methods, or dataset size and duration, and the results are described only qualitatively.",
+    "abstractJa": "電動水中ポンプ（ESP）は沖合の石油生産に不可欠であり、予期しない故障は大きな運用上・財務上の損失を招きうる。ESPシステムの正確な予知保全は、非線形な運転条件、クラス不均衡、ポンプ個体ごとのばらつきにより依然として難しい。これらの課題に対処するため、本研究はSiamese対照表現学習と事前補正付きk近傍法（KNN）分類を用いてクラス不均衡を考慮した故障診断フレームワークを提示する。手法はまず、振動領域の指標と工学的に設計した調和関係から、故障検出に関係する識別的な特徴を抽出する。Siamese神経回路網はクラス均衡の対照ペアで学習され、同じ種類の故障を持つ試料をまとめ、異なる故障クラスを分離する埋め込み空間を構成する。分類時のクラス不均衡をさらに緩和するため、事前補正付きの距離加重KNNを適用する。本フレームワークは、学習に用いていない未知のESP個体への汎化を評価するLeave-One-ESP-Out（LOEO）戦略で検証される。実験結果は、提案フレームワークが現実的な産業条件のもとで頑健かつ一貫した故障分類性能を示し、信頼できる予知保全とインテリジェントなESPシステム監視の可能性を支えることを示している。",
+    "nextReads": [
+      {
+        "label": "Dimensionality Reduction by Learning an Invariant Mapping (2006)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Fault Diagnosis of Rotating Machinery: A Review (2020)",
+        "id": null
+      },
+      {
+        "label": "Machine Learning for Predictive Maintenance of Electrical Submersible Pumps (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2608.00074v1": {
+    "titleJa": "考古学的センシングワークフローの適応的校正のための説明可能なマルチモーダルAI",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "考古学のデジタル化ワークフローにおいて、写真測量による3D再構成、ハイパースペクトル画像、蛍光X線分析、ラマン分光を横断し、取得データの校正監視、品質評価、適応的な取得支援を行うマルチモーダル機械学習フレームワークを提案している。",
+    "whatEn": "Presents a multimodal machine-learning framework for calibration monitoring, quality assessment, and adaptive acquisition support across photogrammetric 3D reconstruction, hyperspectral imaging, X-ray fluorescence, and Raman spectroscopy in archaeological digitisation workflows.",
+    "novel": "著者らは、機器レベルの校正を置き換えるのではなく、取得データが統計的に整合しており物理的に妥当で、後段の多モーダル統合に適しているかを評価するアルゴリズム層を追加する点を主張している。また、特徴量空間の逸脱を取得時の是正行動に結びつける点を新規性とする。",
+    "novelEn": "The authors claim that rather than replacing instrument-level calibration, the framework adds an algorithmic layer that assesses whether acquisitions are statistically consistent, physically plausible, and suitable for multimodal integration, linking feature-space deviations to corrective acquisition actions.",
+    "method": "各センシングモダリティについて、幾何・分光・空間・統計の性質を符号化した構造化された特徴空間を構成する。決定論的な品質指標、統計的特徴表現、機械学習分類、異常検知、説明可能AI（XAI）を組み合わせ、劣化パターンを識別する。",
+    "methodEn": "Builds structured feature spaces for each sensing modality encoding geometric, spectral, spatial, and statistical properties, and combines deterministic quality indicators, machine-learning classification, anomaly detection, and XAI to identify degradation patterns.",
+    "validation": "多モーダルな考古学データセットでの実験結果により、提案手法が意味のある取得時の変動を捉え、多様なセンシングモダリティにわたって頑健な品質評価を可能にすることを示したと報告している。",
+    "validationEn": "Experimental results on multimodal archaeological datasets are reported to show that the methodology captures meaningful acquisition variability and enables robust quality assessment across heterogeneous sensing modalities.",
+    "discussion": "アブストラクトには、データセットの規模、対象とした文化財の種類、用いたアルゴリズムや比較対象、定量的な評価指標が記載されていない。教師あり学習と教師なし学習を組み合わせたと述べているが、学習データのラベルの有無については明記されていない。",
+    "discussionEn": "The abstract does not give dataset size, artifact types, algorithms, comparison baselines, or quantitative metrics, and while it states that supervised and unsupervised methods are combined, it does not specify the labeling of the training data.",
+    "abstractJa": "本論文は、考古学のデジタル化ワークフローにおける校正監視、品質評価、適応的な取得支援のための多モーダル機械学習フレームワークを提示する。提案手法は、写真測量による3D再構成、ハイパースペクトル画像、蛍光X線分析（XRF）、ラマン分光を、決定論的な品質指標、統計的特徴表現、機械学習分類、異常検知、説明可能AI（XAI）を組み合わせた統一パイプラインで横断して扱う。機器レベルの校正を置き換えるのではなく、本フレームワークは、取得データが統計的に整合しており、物理的に妥当で、後段の多モーダル統合に適しているかを評価する追加のアルゴリズム層を導入する。各センシングモダリティについて、取得データは幾何学的、分光的、空間的、統計的な性質を符号化した構造化された特徴空間で表現される。これらの表現を用いて、再構成の人工物、照明の不整合、分光の歪み、検出器の不安定性、ベースラインの変動、低信号対雑音比といった劣化パターンを識別する。教師あり学習と教師なし学習をXAI技術と組み合わせ、許容できる取得データと問題のある取得データの自動的な識別と、劣化の根本原因の解釈を支援する。本フレームワークは、特徴空間の逸脱を取得時の是正行動に結びつけることで、適応的なフィードバックと資源を考慮した取得戦略もさらに支援する。多モーダルな考古学データセットで得られた実験結果は、提案手法が意味のある取得時の変動を捉え、異種のセンシングモダリティにわたって頑健な品質評価を可能にすることを示している。",
+    "nextReads": [
+      {
+        "label": "Photogrammetric 3D Reconstruction of Cultural Heritage: A Review (2019)",
+        "id": null
+      },
+      {
+        "label": "Explainable Artificial Intelligence (XAI): Concepts, Taxonomies, Opportunities and Challenges (2020)",
+        "id": null
+      },
+      {
+        "label": "Hyperspectral Imaging for Cultural Heritage Analysis: A Review (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2607.26789v2": {
+    "titleJa": "CheckVLA：長期的なモバイルマニピュレーションのための行動条件付き世界モデルによる実行時検証",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CheckVLA",
+    "datasets": [
+      "RoboCasa365"
+    ],
+    "what": "視覚言語行動（VLA）方針がオープンループの行動チャンクで長い作業を実行する際に生じる、発行後の想定外の逸脱を検知するため、凍結された行動条件付き世界モデルで実行を検証する手法CheckVLAを提案している。逸脱の大きさに応じて再計画の介入を決め、以降の行動列を書き換える。",
+    "whatEn": "Proposes CheckVLA, which verifies execution of vision-language-action policies using a frozen action-conditioned world model, deciding when to intervene via a conformally calibrated risk threshold and rewriting the action suffix to repair deviations during chunked execution.",
+    "novel": "著者らは、チャンク実行中の逸脱を、行動条件付きの参照によって想定された効果と説明のつかない変化とに分けて検証する点を主張している。さらに、等角的に較正されたリスク閾値で意図しない最初の介入の確率を抑え、遅延を考慮した先頭接頭辞の固定とイベント駆動のキーフレームバンクを組み合わせた点を新規性とする。",
+    "novelEn": "The authors claim that action-conditioned verification gives an action-conditioned reference for separating expected effects from unexplained changes, and combine a conformally calibrated risk threshold, latency-aware hard prefixing, and an event-driven keyframe bank to repair chunked execution.",
+    "method": "独立に学習され凍結された行動条件付き世界モデルで実行を検証する。等角的に較正されたリスク閾値によって介入のタイミングを決め、その超過の度合いに応じて書き換える行動の接尾辞が元のチャンクをどの程度保持するかを制御する。遅延を考慮して展開可能な行動のみを置き換え、進捗の証拠をキーフレームバンクで保持する。",
+    "methodEn": "Verifies execution with a separately trained, frozen action-conditioned world model; a conformally calibrated risk threshold decides when to intervene, its exceedance controls how strongly the rewritten suffix retains the superseded chunk, latency-aware hard prefixing restricts replacements, and an event-driven keyframe bank preserves prior progress.",
+    "validation": "RoboCasa365で、共通の学習レシピと一致させた呼び出し予算のもとで、平均成功率36.1%を達成し、周期的な再計画の27.6%を8.5ポイント上回ったと報告している。一致させた5%のエピソード単位の誤警報率で、行動条件付けによる適時の再現率は77.9%となり、観測のみの対照の48.6%と行動を並べ替えた対照の37.9%を上回るとしている。",
+    "validationEn": "On RoboCasa365 under a common training recipe and matched invocation budget, reports a 36.1% average success rate versus 27.6% for periodic replanning (+8.5 points), and a timely recall of 77.9% at a matched 5% episode-level false-alarm target versus 48.6% and 37.9% for observation-only and action-shuffled controls.",
+    "discussion": "アブストラクトが示す結果はシミュレーションに基づくものであり、実機ロボットでの評価は述べられていない。また、世界モデルの学習に用いたデータの量や、推論遅延の具体的な値は記載されていない。",
+    "discussionEn": "The reported results are from simulation (RoboCasa365) and the abstract does not describe real-robot evaluation, the amount of data used to train the world model, or concrete inference latency values.",
+    "abstractJa": "視覚言語行動（VLA）方針は、長期的なモバイルマニピュレーションを、新たな高レベルの視覚入力を受け取らずに複数の行動を発行するオープンループの行動チャンクによって実行することが一般的である。コミットされたチャンクは、観測がどのように変化すべきかを暗黙に示すが、偶発的な逸脱は、残りの行動が誤差を伝播させ続ける一方で、この期待を破りうる。コミット時の方針の確信度は、発行後に生じる逸脱に反応できず、観測のみの異常スコアは、想定される効果と説明のつかない変化を区別するための行動条件付きの参照を欠いている。本論文は、独立に学習され凍結された行動条件付き世界モデルによって実行を検証するCheckVLAを提案する。等角的に較正されたリスク閾値は、不要な最初の介入が生じる確率をエピソード単位で抑え、いつ介入するかを決定する。その超過の度合いは、書き換えられる接尾辞が置き換えられた元のチャンクをどの程度保持するかを制御する。遅延を考慮した厳密な先頭接頭辞の固定により、置き換えは展開可能な行動に限定される。また、イベント駆動のキーフレームバンクが、修復をまたいで過去の進捗の証拠を保持する。RoboCasa365において、共通の学習レシピと一致させた呼び出し予算のもとで、CheckVLAは平均成功率36.1%を達成し、周期的な再計画の27.6%を上回る（8.5ポイント増）。一致させた5%のエピソード単位の誤警報率では、行動条件付けにより適時の再現率が77.9%に高まり、観測のみの対照の48.6%、行動を並べ替えた対照の37.9%と比べて高い。これらのシミュレーション結果は、チャンク化された実行の間にフィードバックを取り戻しつつ、推論遅延と整合する形で修復を保つ方法として、行動条件付きの検証が有効であることを支持する。",
+    "nextReads": [
+      {
+        "label": "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots (2024)",
+        "id": null
+      },
+      {
+        "label": "Action Chunking with Transformers for Bimanual Manipulation (2023)",
+        "id": null
+      },
+      {
+        "label": "Learning Universal Policies via Text-Guided Video Generation (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2607.26704v2": {
+    "titleJa": "近異常検知からの早期故障予測：能動的アプローチ",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常予兆検知",
+    "taskEn": "Anomaly Anticipation",
+    "proposedMethod": "CANARI",
+    "datasets": [],
+    "what": "分布の境界付近にありまだ異常ではないが近い将来異常へ移行しうる「近異常」の概念を導入し、Christoffel関数に基づく教師なし手法CANARIで近異常を検知して、異常を発生前に予測する方法を提案している。プリント基板の実装検査データで検証している。",
+    "whatEn": "Introduces the concept of near-anomalies that lie close to the distribution boundary and proposes CANARI, an unsupervised method based on the Christoffel function to detect them for early anticipation of anomalies, validated on printed circuit board in-circuit testing data.",
+    "novel": "著者らは、まだ異常ではないが異常へ移行しうる近異常という概念を導入し、Christoffel関数の理論的基盤を用いてそれを検知する点を主張している。また、近異常の合成サンプルを用いることで、異常と近異常の二つの閾値を使う既存の比較手法より優れていると述べている。",
+    "novelEn": "The authors claim the concept of near-anomalies as samples close to the boundary that are likely to become anomalies, and a Christoffel-function-based detector (CANARI) that outperforms baselines relying on a dual-threshold mechanism.",
+    "method": "Christoffel関数に基づき、分布境界の近くにある近異常を検知する教師なし手法CANARIを提案する。プリント基板の実装検査データで評価し、現実の近異常データが乏しいため、近異常の試料を合成して用いる。",
+    "methodEn": "Proposes CANARI, an unsupervised method based on the Christoffel function to detect near-anomalies close to the distribution boundary, evaluated using synthetically generated near-anomaly samples on printed circuit board in-circuit testing data.",
+    "validation": "実装検査データにおいて、CANARIは異常と近異常の二つの閾値を用いる一般的なベースラインより優れた結果を示したと報告している。",
+    "validationEn": "Experimental results on industrial in-circuit testing data for printed circuit boards are reported to show that CANARI outperforms the compared baselines, which generally use a dual-threshold mechanism for anomalies and near-anomalies.",
+    "discussion": "近異常のサンプルは実データのラベル付けが困難なため合成されており、実際の近異常の分布を反映しているかどうかは、アブストラクトからは判断できない。比較対象の具体的な手法名や定量的な指標も示されていない。",
+    "discussionEn": "Near-anomaly samples are synthetically generated because real data labeling is lacking, so whether they reflect real near-anomaly distributions cannot be judged from the abstract; compared method names and quantitative metrics are also not given.",
+    "abstractJa": "異常検知手法は、分布の境界付近にあるサンプルに対して不確実な振る舞いを示すことが多く、将来の異常を予期する能力が制限される。本研究は、まだ異常ではないが境界の近くにあり、近い将来に異常へ移行しやすい近異常という概念を導入する。これに対処するため、Christoffel関数の強い理論的基盤を利用して近異常を検知する、Christoffel-based ANomaly Anticipation for eaRly dIscovery（CANARI）という名の教師なし手法を提案する。本手法は、プリント基板の産業用実装検査データで検証される。現実世界のデータにラベルが不足しているため、近異常のサンプルは合成して生成される。実験の結果、CANARIは、一般に異常と近異常のための二重閾値の仕組みを用いる比較対象のベースラインを上回ることが示される。したがって、異常が発生する前にそれを予期する能動的な解決策を提供し、レジリエンス、予知保全、品質管理に向けた有望なアプローチとなる。",
+    "nextReads": [
+      {
+        "label": "Christoffel Function Based Anomaly Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection with Score Distribution Discrimination (2021)",
+        "id": null
+      },
+      {
+        "label": "Deep Isolation Forest for Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2607.26565v2": {
+    "titleJa": "表現軌跡が重要である：分布外検知と画像分類のための相補的な証拠",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "OpenOOD"
+    ],
+    "what": "視覚モデルの各ブロックが表現を段階的に改訂する過程を、サンプルごとの同一性を保った計算経路として追跡し、その経路に含まれる証拠が最終表現で失われるかを調べ、その証拠が分布外検知と画像分類を改善するかを検討している。",
+    "whatEn": "Studies whether sample-specific computation paths across layers of vision encoders contain evidence discarded by the final representation, and proposes an ID-only transition-surprise score that complements strong final-state detectors for OOD detection.",
+    "novel": "著者らは、中間層をそれぞれ独立した断面として扱うのではなく、深さをまたいでサンプルの同一性を保ち、連続する状態間の変換を分析する点を主張している。また、クラス間で一貫した輸送と入力固有の革新を分離し、座標の移動と関係的な再編成を区別している。",
+    "novelEn": "The authors claim that retaining sample identity across depth and analyzing transformations between successive states, separating class-coherent transport from input-specific innovation, yields a broadly useful reliability signal for OOD detection.",
+    "method": "エンコーダの各層のサンプルごとの経路を保持し、連続する状態間の変換を分析する。ID（同分布）データのみを用いる遷移の驚き度スコアを定義し、強い最終状態の検知器と組み合わせる。",
+    "methodEn": "Retains sample identity across encoder depth, analyzes transformations between successive states, and defines an ID-only transition-surprise score that complements strong final-state OOD detectors.",
+    "validation": "バランスの取れたOpenOODの格子上で、遷移の驚き度スコアは非飽和の比較152件のうち131件でFPR95を低減したと報告している。視覚的に乱れるシフトや意味的に遠いシフトで利得が大きく、近傍OODでも多くの検知器で正の効果を示した。凍結された更新プローブは清浄データのモデルとデータセットの71/72の組合せで改善したとしている。",
+    "validationEn": "On a balanced OpenOOD grid, the transition-surprise score reduces FPR95 in 131 of 152 non-saturated comparisons, with largest gains for visually disruptive and semantically distant shifts, and frozen update probes improve 71 of 72 clean model-dataset cases.",
+    "discussion": "シフトされたデータ上での更新プローブの利得は、アーキテクチャと破損の種類によって異なると述べられており、一貫して改善するわけではない。対象は視覚エンコーダに限られ、言語モデルなど他のモデルへの適用はアブストラクトでは扱われていない。",
+    "discussionEn": "Gains on shifted data for update probes vary with architecture and corruption type rather than being uniform, and the study concerns vision encoders; application to other model families is not addressed in the abstract.",
+    "abstractJa": "視覚モデルは表現を一度に形成するのではなく、各ブロックがそれを改訂していく。本研究は、得られた計算経路が最終表現によって捨てられた証拠を含むかどうか、そしてその証拠が清浄なデータおよびシフトしたデータの両方で分布外検知と画像分類を改善するかを問う。中間層をそれぞれ独立した断面として扱うアプローチとは異なり、深さをまたいでサンプルの同一性を保持し、連続する状態をつなぐ変換を検討する。クラス内で一貫した輸送と入力固有の革新を分離し、座標の移動と関係的な再編成も区別する。教師あり、自己教師あり、視覚言語、階層型、畳み込みの各エンコーダにわたって、これらの経路は強いサンプル固有の連続性と、データセットをまたいで再現されるアーキテクチャ固有の深さの特徴を示す。さらにこれらは実用上も有用である。ID（同分布）データのみを用いる遷移の驚き度スコアは、強い最終状態の検知器を補完し、バランスの取れたOpenOODの格子上の非飽和な比較152件のうち131件でFPR95を低減する。利得は視覚的に乱れるシフトや意味的に遠いシフトで最も大きく、ほとんどの検知器で近傍OODに対しても正の値を保つ。凍結された更新プローブは、清浄データにおけるモデルとデータセットの71/72の組合せで改善する一方、シフトしたデータでの利得はアーキテクチャと破損の種類によって異なる。したがって、計算経路は、モデルの構成と遭遇するシフトとが共同で価値を決める、広く有用な信頼性の信号を提供する。",
+    "nextReads": [
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (2022)",
+        "id": null
+      }
+    ]
+  }
+}

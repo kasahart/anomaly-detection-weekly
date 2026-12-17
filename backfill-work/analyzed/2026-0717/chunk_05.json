@@ -1,0 +1,213 @@
+{
+  "2607.11170v1": {
+    "titleJa": "TC-MAF：マルチモーダル産業異常検知のための訓練較正型・有界多重証拠融合",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TC-MAF",
+    "datasets": [
+      "MVTec-3D",
+      "Eyecandies"
+    ],
+    "what": "RGBと3Dの相補的な証拠を、単一の固定ピクセルレベル融合式のもとで組み合わせるマルチモーダル異常検知手法TC-MAFを提案している。MVTec-3Dでは、検出と局在化の両方について比較対象のマルチモーダル手法の中で平均結果が最良だと報告されている。",
+    "whatEn": "Proposes TC-MAF, a base-anchored multi-evidence fusion design for multimodal (RGB and 3D) industrial anomaly detection that combines a multimodal detector, complementary Dinomaly evidence, and a cross-modal consistency cue under one fixed pixel-level fusion formula. On MVTec-3D, it reports the best mean detection and localization results among the compared multimodal methods.",
+    "novel": "著者らは、補助的なRGB再構成の信頼性が製品カテゴリごとに異なり、クラスごとのテスト時方策選択は通常利用できないという課題に対し、正常な訓練統計量のみから算出する軽量な訓練分散信頼度（TDC）項で補助情報の寄与を調整する設計を新規性として挙げている。",
+    "novelEn": "The authors argue that, since class-wise test-time policy selection is usually unavailable, a fixed fusion structure with a lightweight training-dispersion confidence (TDC) term computed only from normal training statistics can scale the participation of auxiliary RGB evidence, and present this as the novel element.",
+    "method": "マルチモーダル検出器、補完的なDinomalyの証拠、小規模なクロスモーダル一貫性の手がかりを、単一の固定ピクセルレベル融合式で組み合わせる。TDC項は正常な訓練データの統計量のみを用いて補助情報の参加度をスケールする。",
+    "methodEn": "Combines a multimodal detector, complementary Dinomaly evidence, and a small cross-modal consistency cue under one fixed pixel-level fusion formula. A TDC term scales the participation of auxiliary evidence using only normal training statistics.",
+    "validation": "MVTec-3Dでの画像レベルAUROC 0.979、ピクセルレベルAUPRO 0.990を報告している。アブレーションでは、融合構造そのものが支配的な要因で、TDCは較正なしや任意の較正と比べて、より小さいが再現性のある較正効果を示したとされる。さらに、プールド統計量の変種、補助枝やバックボーンの置換、フューショット設定、3Dデータ欠損設定、Eyecandiesへのクロスデータセット評価でも有効性が示されたと記載されている。",
+    "validationEn": "Reports 0.979 image-level AUROC and 0.990 pixel-level AUPRO on MVTec-3D. Ablations attribute the dominant factor to the fusion structure itself and a smaller but reproducible calibration gain to TDC over no or arbitrary calibration. The abstract also reports effectiveness under a pooled-statistics variant, auxiliary-branch and backbone substitutions, few-shot settings, a missing-3D setting, and cross-dataset evaluation on Eyecandies.",
+    "discussion": "アブストラクトには明示的な制約事項の記載はない。TDCによる効果は融合構造そのものの効果より小さいと記載されている。",
+    "discussionEn": "The abstract does not explicitly state limitations. It notes that the TDC gain is smaller than the effect of the fusion structure itself.",
+    "abstractJa": "マルチモーダル異常検知は、RGBと3Dの相補的な証拠から恩恵を受けるが、補助的なRGB再構成は製品カテゴリによって同程度に信頼できるわけではなく、クラスごとのテスト時方策選択は通常利用できない。我々はTC-MAFを提案する。これは、マルチモーダル検出器、補完的なDinomalyの証拠、小規模なクロスモーダル一貫性の手がかりを、単一の固定ピクセルレベル融合式のもとで組み合わせる、ベースを基準とした多重証拠融合の設計である。軽量な訓練分散信頼度（TDC）項は、正常な訓練統計量のみを用いて補助情報の参加度をスケールする。MVTec-3Dでは、TC-MAFは画像レベルAUROC 0.979、ピクセルレベルAUPRO 0.990に達し、比較対象のマルチモーダル手法の中で検出と局在化の両方について最良の平均結果を達成している。体系的なアブレーションにより、融合構造そのものが支配的な要因であり、TDCは較正なしや任意の較正と比べて、より小さいが再現性のある較正効果をもたらすことが示された。追加の実験により、同じ設計が、プールド統計量の変種、補助枝およびバックボーンの置換、フューショット設定、3Dデータが欠損した設定、Eyecandiesを用いたクロスデータセット評価においても有効であり続けることが示されている。コードは https://anonymous.4open.science/r/TC_MAF-C3BB で公開されている。",
+    "nextReads": [
+      {"label": "Dinomaly: The Less Is More Philosophy in Multi-Class Unsupervised Anomaly Detection (2025)", "id": null},
+      {"label": "The MVTec 3D-AD Dataset for Unsupervised 3D Anomaly Detection and Localization (2022)", "id": null},
+      {"label": "Eyecandies: A Synthetic Dataset for Unsupervised Multi-Modal Anomaly Detection (2022)", "id": null}
+    ]
+  },
+  "2607.11107v1": {
+    "titleJa": "グループ化属性補完と信頼度考慮型コントラスト学習によるグラフ不正検知器",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "GFD-GC",
+    "datasets": [],
+    "what": "属性が不完全でクラス不均衡の強いグラフ上の不正検知に対し、異種の近傍構造を模倣したグループ単位の集約でノード特徴を補完し、高信頼度の擬似不正ノードを加えた信頼度考慮型の教師ありコントラスト学習を用いるGFD-GCを提案している。",
+    "whatEn": "Proposes GFD-GC, a graph fraud detection framework that completes incomplete node attributes through group-wise aggregation imitating heterogeneous neighborhood structures, and uses confidence-aware supervised contrastive learning with high-confidence pseudo-fraud nodes to address scarce labels and class imbalance.",
+    "novel": "著者らは、既存のGNNベースの不正検知器が抱える属性欠損とクラス不均衡という制約に対し、異種近傍構造を模倣したグループ単位の属性補完と、高信頼度の擬似不正ノードを用いた信頼度考慮型の教師ありコントラスト学習を組み合わせた点を新規性として挙げている。",
+    "novelEn": "The authors present the combination of group-wise attribute completion, which imitates heterogeneous neighborhood structures, and confidence-aware supervised contrastive learning with pseudo-fraud nodes as addressing incomplete attributes and class imbalance in graph fraud detection.",
+    "method": "異種近傍構造を模倣するグループ単位の集約によりノード特徴を補完する。さらに、高信頼度の擬似不正ノードでラベル付き不正ノードを補強する信頼度考慮型の教師ありコントラスト学習により、不正表現の凝集性と非不正ノードとの分離性を高める。",
+    "methodEn": "Completes node features through group-wise aggregation that imitates heterogeneous neighborhood structures, and augments scarce labeled fraud nodes with high-confidence pseudo-fraud nodes in confidence-aware supervised contrastive learning to improve the compactness and separability of fraud representations.",
+    "validation": "アブストラクトでは、グラフ不正検知タスクにおいて、提案するGFD-GCが最先端のベースラインを上回ったと広範な実験により述べられているが、使用したデータセットや評価指標の具体的な記載はない。",
+    "validationEn": "The abstract states that GFD-GC outperforms state-of-the-art baselines on the graph fraud detection task in extensive experiments, but does not name the datasets or evaluation metrics.",
+    "discussion": "アブストラクトには明示的な制約事項の記載はない。（推察）擬似不正ノードの誤りは信頼度推定の精度に依存すると考えられるが、この点はアブストラクトでは議論されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. (Inference) Errors in pseudo-fraud labels presumably depend on the accuracy of confidence estimation, but the abstract does not discuss this.",
+    "abstractJa": "グラフ不正検知は、現代のデジタルエコシステムの安全性と完全性を守る上で重要な役割を果たす。グラフニューラルネットワーク（GNN）は、グラフ不正検知によく採用されている。しかし、既存のGNNベースの検知器の実用上の性能は、不完全なノード属性とグラフ内の極端なクラス不均衡によって著しく妨げられている。これらの制約を緩和するため、本論文は、グループ単位の属性補完と信頼度考慮型コントラスト学習を用いたグラフ不正検知（GFD-GC）という新しい枠組みを提案する。具体的には、まず異種の近傍構造を模倣してグループ単位の集約を行い、細粒度のグラフ文脈パターンを捉えることで、有用な完全なノード特徴を得る。さらに、信頼度考慮型の教師ありコントラスト学習戦略を導入し、希少なラベル付き不正ノードを高信頼度の擬似不正ノードで補強する。これにより、不正表現の凝集性と非不正ノードとの分離性が高まる。広範な実験により、グラフ不正検知タスクにおいて提案するGFD-GCが最先端のベースラインを上回ることが示されており、現実の不正シナリオに対する効果的な解決策を提供するとされている。",
+    "nextReads": [
+      {"label": "Semi-Supervised Classification with Graph Convolutional Networks (2017)", "id": null},
+      {"label": "Supervised Contrastive Learning (2020)", "id": null},
+      {"label": "Pick and Choose: A GNN-based Imbalanced Learning Approach for Fraud Detection (2021)", "id": null}
+    ]
+  },
+  "2607.13078v1": {
+    "titleJa": "不正検知およびトラスト＆セーフティ業務におけるLLMの運用上の証拠の不足",
+    "domain": "structured",
+    "setting": null,
+    "task": "サーベイ",
+    "taskEn": "Survey",
+    "proposedMethod": "FORTE",
+    "datasets": [],
+    "what": "不正検知、調査支援、コンテンツモデレーション、横断的な頑健性に関するLLM利用の運用上関連する49件の資料を符号化し、LLMを実運用のトラスト＆セーフティ業務に組み込むことを正当化する導入証拠を調べたサーベイである。",
+    "whatEn": "A fraud-first survey that codes 49 operationally relevant sources on LLM use in fraud detection, investigation support, content moderation, and cross-cutting robustness, and examines what deployment evidence would justify placing LLMs in live trust-and-safety workflows.",
+    "novel": "著者らは、LLMを分類器、検索インターフェース、説明生成器、レビュー支援、エージェント、特徴抽出器、エスカレーション構成要素として位置づける役割と証拠の整理枠組みFORTEと、遅延、判定ごとのコスト、判定閾値、説明の整合性、敵対的圧力を含む最低限の導入証拠チェックリストを提示している。",
+    "novelEn": "The authors contribute FORTE, a role-and-evidence organizing frame for locating LLMs as classifiers, retrieval interfaces, explanation generators, reviewer assistants, agents, feature extractors, or escalation components, and a minimum deployment-evidence checklist covering latency, per-decision cost, decision threshold, explanation integrity, and adversarial pressure.",
+    "method": "不正検知、調査支援、コンテンツモデレーション、横断的な頑健性に関する49件の資料（不正18件、モデレーション14件、横断的17件）を符号化し、15件の文脈的参考文献で調査範囲を定めて、導入証拠の分布を分析する。",
+    "methodEn": "Codes 49 operationally relevant sources (18 fraud, 14 moderation, 17 cross-cutting), supplemented by 15 contextual references that set the survey boundaries, and analyzes the distribution of deployment evidence across them.",
+    "validation": "不正・調査系の18件の資料のうち、判定ごとの遅延、判定ごとの金銭コスト、較正の証拠を明確に報告しているものは一つもなく、多くはオフラインのタスク性能、検索の改善、事例研究の精度を報告していると述べられている。モデレーション系の論文は、遅延、コスト、ガバナンス、公平性についてより明示的な公開証拠を含むとされる。",
+    "validationEn": "According to the abstract, none of the 18 fraud and investigation sources report clean per-decision latency, per-decision dollar cost, or calibration evidence; most report offline task performance, retrieval gains, or case-study accuracy. The moderation papers include more explicit public evidence on latency, cost, governance, and fairness.",
+    "discussion": "本サーベイは、実運用の証拠そのものを示すものではない。符号化された49件はシステム、ベンチマーク、フレームワーク、導入関連のサーベイであり、49件の本番導入事例ではないと明記されている。",
+    "discussionEn": "The survey does not itself establish deployment evidence. The 49 coded sources are systems, benchmarks, frameworks, and deployment-relevant surveys, not 49 production deployments, as the abstract states.",
+    "abstractJa": "LLMは現在、不正検知、詐欺調査、コンテンツモデレーション、その他のトラスト＆セーフティ業務への適用が提案されている。公開文献の多くは、LLMをモデルとして評価しており、運用パイプラインの構成要素としての振る舞いにはあまり注意が払われていない。これにより、遅延、コスト、エスカレーション、人によるレビュー、敵対的リスクの制約を伴う実運用ワークフローにLLMを組み込むことを正当化するものは何か、という実践的な証拠の問いが生じる。我々は不正を最優先とした導入証拠のサーベイを通じてこの問いに取り組む。不正検知、調査支援、コンテンツモデレーション、横断的な頑健性に関するLLMの利用について、運用上関連する49件の資料（不正18件、モデレーション14件、横断的17件）を符号化し、サーベイの範囲を定める15件の文脈的参考文献で補足する。これらの資料はシステム、ベンチマーク、フレームワーク、導入に関連するサーベイであり、49件の本番環境への導入事例ではない。主な発見は証拠の偏りである。符号化されたコーパスのうち、不正がタスク固有の部分として最も大きい。しかし、モデレーションの論文は、遅延、コスト、ガバナンス、公平性に関するより明示的な公開証拠を含んでいる。不正と調査に関する18件の資料のうち、判定ごとの遅延、判定ごとの金銭コスト、較正の証拠を明確に報告しているものはなく、多くはオフラインのタスク性能、検索による改善、事例研究の精度を報告している。本サーベイは、役割と証拠の整理枠組みFORTEを提示し、LLMを分類器、検索インターフェース、説明生成器、レビュー支援者、エージェント、特徴抽出器、またはエスカレーション構成要素として位置づけることを可能にする。また、遅延予算、判定ごとのコスト、判定閾値、説明の整合性、敵対的圧力を網羅する最低限の導入証拠チェックリストも提示する。その結果として、LLMを用いた不正およびトラスト＆セーフティ業務の導入主張を裏付けるために必要な研究課題を示す。",
+    "nextReads": [
+      {"label": "Large Language Models for Cyber Security: A Systematic Literature Review (2024)", "id": null},
+      {"label": "Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations (2023)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2607.11969v2": {
+    "titleJa": "修正できたのか：時系列異常検知の点調整後評価指標に対する独立した敵対的ストレステスト",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知評価",
+    "taskEn": "Anomaly Detection Evaluation",
+    "proposedMethod": null,
+    "datasets": [
+      "UCR",
+      "SMD",
+      "SMAP",
+      "MSL",
+      "NAB"
+    ],
+    "what": "時系列異常検知で長く既定であった点調整（PA）評価に代わる指標群が、知識を持たない検出器に騙されにくいかを検証し、報告回数N（ベストオブN報告）に指標の膨張が大きく依存することを示したと述べる評価研究である。",
+    "whatEn": "Tests whether the replacement metrics for point-adjusted evaluation in time-series anomaly detection resist no-skill detectors on real benchmarks, and reports that the inflation of scores depends mainly on N, the number of random attempts reported as the best of.",
+    "novel": "著者らは、単一の誠実な実行（N=1）では代替指標はどれもゲーミングできない一方で、ベストオブN報告の下ではROCベースの指標とアフィリエーションF1が膨張し、PRベースの指標とPA%Kは概ね安定することを示したと主張している。また、ストレステスト用のpipでインストール可能なハーネスを公開するとしている。",
+    "novelEn": "The authors argue that under a single honest run no replacement metric is gameable, whereas under best-of-N reporting the ROC-based metrics and affiliation-F1 inflate while PR-based metrics and PA%K stay near-flat; they also release a pip-installable stress-test harness.",
+    "method": "ランダムな（知識を持たない）検出器を用いて、6つのベンチマーク上で報告試行回数Nを変えながら各指標のスコアの膨張を測定する。対応のある検定により、VUS-ROCとVUS-PRの差も検証する。",
+    "methodEn": "Uses random, no-skill detectors on six benchmarks, varying the number N of best-of-N attempts to measure how much each metric inflates, with a paired test comparing VUS-ROC and VUS-PR.",
+    "validation": "N=1では、ランダムな検出器が最良の実検出器のスコアの90%に達する系列の割合は、アフィリエーションF1で最大11%、ROCファミリーで5%、PRベースの指標とPA%Kで2%と報告されている。ベストオブN報告では、アフィリエーションF1がN=3までに系列の25%でゲーミング可能な水準に達し、全プール（N=41）では0.98に達すると述べられている。",
+    "validationEn": "At N=1, a random detector reaches 90% of the best real detector's score on at most 11% of series for affiliation-F1, 5% for the ROC family, and 2% for PR-based metrics and PA%K. Under best-of-N reporting, affiliation-F1 reaches the gameable level on 25% of series by N=3 and 0.98 at the full pool (N=41); a paired test finds VUS-ROC inflated on 131 series where VUS-PR is not.",
+    "discussion": "著者らは、単一実行のスコアを報告するか、Nを開示してPRベースの指標を優先することを推奨している。アブストラクトは、大きなNでのNABが例外であり、PRベースの指標もその場合には上昇すると記載している。それ以外の広い制約事項についての記載はない。",
+    "discussionEn": "The authors recommend reporting single-run scores or disclosing N and preferring PR-based metrics. The abstract notes one exception, NAB at large N, and does not otherwise discuss broader limitations.",
+    "abstractJa": "点調整（PA）は長年、時系列異常検知（TSAD）における既定の採点プロトコルであったが、Kimら（2022）により、ランダムな異常スコアにもほぼ完璧なF1を与えることが示された。この分野は、PA%K、範囲ベースの適合率と再現率、アフィリエーションの適合率と再現率、およびVolume-Under-the-Surface（VUS）ROC/PRといった代替指標群を採用した。我々は、独立かつ敵対的に、これらの指標が実ベンチマーク上で知識を持たない検出器に耐性を持つかを問う。その結果、答えは一つの見落とされていた変数、すなわち敵対者が最良のものを報告する、ランダム試行の回数Nに完全に依存することがわかった。単一の誠実な実行（N=1）の下では、6つのベンチマーク（UCR、SMD、SMAP、MSL、NAB、PSM）のいずれにおいても、代替指標はどれもゲーミング可能ではない。ランダムな検出器が最良の実検出器のスコアの90%に達するのは、アフィリエーションF1では系列の最大11%、ROCファミリーでは5%、PRベースの指標とPA%Kでは2%にすぎない。しかし、ベストオブN報告、すなわち機械学習で蔓延しているシード選びの下では、指標は大きく分かれる。アフィリエーションF1とすべてのROCベース指標は急激に膨張し、アフィリエーションはN=3までに系列の25%でゲーミング可能な水準に達し、全プール（N=41）では0.98に達する。ROCファミリーはN=9から11付近で同様の水準を超える。PRベースの指標とPA%Kは、すべてのNで概ね平坦なままであり、異常の有病率付近で下限に張り付く（大きなNにおけるNABが唯一の例外である）。対応のある検定により、VUS-ROCは131系列で膨張するが、その姉妹指標であるVUS-PRは膨張せず、逆のケースは見られなかった。ROCとPRの分裂は、極端なクラス不均衡下におけるAUCの順序統計量の振る舞いから生じる（ランダムなPR-AUCは有病率で下限が定まる）。一方、アフィリエーションは、その極端な単一実行での寛大さ（N=1ですでに脆弱）という第二の経路によって膨張する。我々はpipでインストール可能なストレステスト用ハーネスを公開し、単一実行のスコアを報告するか、Nを開示してPRベースの指標を優先することを推奨する。PRベースの指標は、ほぼすべてのベンチマークでベストオブNによる膨張に耐える。",
+    "nextReads": [
+      {"label": "Towards a Rigorous Evaluation of Time-Series Anomaly Detection (2022)", "id": null},
+      {"label": "Volume Under the Surface: A New Accuracy Evaluation Measure for Time-Series Anomaly Detection (2022)", "id": null},
+      {"label": "Precision and Recall for Time Series (2018)", "id": null}
+    ]
+  },
+  "2607.10914v1": {
+    "titleJa": "車載ネットワークにおける侵入検知のための連合学習のSoK（知識の体系化）",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "車載ネットワーク（ECU内部およびV2X通信）における連合学習ベースの侵入検知システムに関する60件を超える文献を監査し、攻撃対象面の分類を統一して、FLトポロジー、ポイズニングや推論攻撃などの脅威、および反復される方法論上の問題点を整理した知識体系化（SoK）論文である。",
+    "whatEn": "A Systematization of Knowledge that audits over 60 publications on federated learning-based intrusion detection in vehicular networks, unifying the taxonomy of attack surfaces, evaluating FL topologies, mapping poisoning and inference threats, and identifying recurring methodological pitfalls.",
+    "novel": "著者らは、車載FL-IDSの攻撃対象面の分類を統一し、FLトポロジーを評価し、非現実的な実験設定の問題点を特定したうえで、最低限のベンチマーク要件と研究課題を提示した点を貢献として挙げている。",
+    "novelEn": "The authors claim to unify the taxonomy of vehicular attack surfaces, evaluate FL topologies, identify pitfalls in experimental setups, and define a research agenda and minimum benchmarking requirements for vehicular FL-IDS.",
+    "method": "60件を超える文献を監査する文献レビューの手法であり、攻撃対象面の分類の統一、FLトポロジーの評価、ポイズニングや推論攻撃などの敵対的脅威の対応付けを行う。",
+    "methodEn": "A literature-audit methodology: over 60 publications are reviewed to unify the attack-surface taxonomy, evaluate FL topologies, and map poisoning and inference threats.",
+    "validation": "アブストラクトには新たな実験の記載はない。検証は60件を超える文献の監査によるものであり、人工的なIIDデータ分割、些末なベンチマークへの依存、弱い敵対的評価、リアルタイムCAN制約の欠如という反復的な問題点が見つかったと述べられている。",
+    "validationEn": "The abstract does not describe new experiments. Its validation consists of auditing over 60 publications, which it reports revealed recurring pitfalls: artificial IID data splits, trivial benchmarks, weak adversarial evaluation, and omission of real-time CAN constraints.",
+    "discussion": "アブストラクトは既存文献の非現実的な実験設定を指摘しているが、本サーベイ自体の限界については明示的な記載はない。",
+    "discussionEn": "The abstract highlights pitfalls in the existing literature, such as unrealistic setups and omitted real-time CAN constraints, but does not explicitly state limitations of the survey itself.",
+    "abstractJa": "現代の車載ネットワークは、内部の電子制御ユニット（ECU）と外部のV2X（Vehicle-to-Everything）通信の両方にわたって拡大する攻撃対象面に直面している。連合学習（FL）は、データのプライバシーを損なうことなく侵入検知システム（IDS）を展開するための分散型パラダイムとして登場した。しかし、車載FL-IDSの文献は、方法論の断片化と非現実的な実験設定に悩まされている。本論文は、車載の攻撃対象面の分類を統一し、FLトポロジーを評価し、ポイズニングや推論攻撃などの敵対的脅威を対応付けるSoK（知識の体系化）を提示する。60件を超える文献を監査した結果、人工的なIID（独立同分布）データ分割、些末なベンチマークへの依存、弱い敵対的評価、リアルタイムCAN制約の省略という反復的な問題点を特定した。最後に、将来を見据えた研究課題を定義し、車載FL-IDSを楽観的なシミュレーションから安全な実環境への展開へ移行させるために必要な最低限のベンチマーク要件を示す。",
+    "nextReads": [
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)", "id": null},
+      {"label": "Advances and Open Problems in Federated Learning (2019)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2607.10830v1": {
+    "titleJa": "深層強化学習を用いたデジタルツインに対する自動化された隠密摩耗攻撃",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "敵対的攻撃",
+    "taskEn": "Adversarial Attack",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "深層強化学習を用いて、デジタルツイン対応の産業システム（UR10eロボットアーム）の制御信号を隠密に操作し、特定関節のトルクを増加させて摩耗を加速させつつ既存の異常検知システムを回避する攻撃を提案している。",
+    "whatEn": "Proposes a stealthy wear-out attack that uses deep reinforcement learning to manipulate control signals of a UR10e robotic arm in a digital-twin-enabled industrial setting, increasing joint torque to accelerate wear while evading a state-of-the-art anomaly detection system.",
+    "novel": "著者らは、深層強化学習を用いて制御信号を隠密に操作し、特定関節のトルクを高めて摩耗を加速させつつ検知を回避する攻撃を、新規で隠密な摩耗攻撃として提示している。デジタルツイン対応インフラを標的とする点を新規性として主張している。",
+    "novelEn": "The authors present a novel and stealthy wear-out attack: a DRL-driven adversary that covertly manipulates control signals to accelerate joint wear in digital-twin-enabled infrastructures while evading detection.",
+    "method": "深層強化学習のエージェントが制御信号を操作して対象関節のトルクを上昇させる。TD3、SAC、PPO、A2Cの強化学習アルゴリズムをベンチマークし、サンプル効率、安定性、攻撃効果の観点で比較する。",
+    "methodEn": "A DRL agent manipulates control signals to raise torque on a targeted joint, with TD3, SAC, PPO, and A2C benchmarked for sample efficiency, stability, and attack effectiveness.",
+    "validation": "UR10eロボットアームを用いた産業環境での評価において、対象関節のトルクを大きく上昇させ、劣化の加速と保守コストの増加を引き起こしつつ、検知を回避できたと報告されている。強化学習アルゴリズムの比較では、SACがサンプル効率、安定性、攻撃効果において、他の手法より一貫して優れていたとされる。",
+    "validationEn": "In an industrial setting using a UR10e robotic arm, the adversary reportedly elevated torque on the targeted joint, leading to accelerated degradation and increased maintenance costs while avoiding detection. The abstract reports that SAC consistently outperformed TD3, PPO, and A2C in sample efficiency, stability, and attack effectiveness.",
+    "discussion": "アブストラクトは、頑健な防御機構の必要性を強調しているが、具体的な防御手法の評価や、本研究の制約事項については明示的な記載はない。",
+    "discussionEn": "The abstract emphasizes the need for robust defence mechanisms but does not evaluate specific defences or explicitly state limitations of the work.",
+    "abstractJa": "デジタルツイン（DT）は、リアルタイムモニタリング、高度なシミュレーション、物理資産の精密な制御といった変革的な能力を提供し、インダストリー4.0の中核的な実現要素として登場した。物理領域と仮想領域を橋渡しすることで、DTはデータ駆動の意思決定と運用最適化のシームレスな統合を可能にする。しかし、この円滑な相互作用は産業システムの攻撃対象面を大きく広げ、攻撃者が悪用しうる脆弱性を生む。本論文は、DT対応インフラを標的とするため、深層強化学習（DRL）を活用した、新規で隠密な摩耗攻撃を提示する。攻撃者は、制御信号を戦略的かつ隠密に操作し、特定の関節に対するトルクを増大させて摩耗を加速させる一方で、最先端の異常検知システムによる検知を回避する。Twin Delayed Deep Deterministic Policy Gradient（TD3）、Soft Actor-Critic（SAC）、Proximal Policy Optimisation（PPO）、Advantage Actor-Critic（A2C）を含む強化学習アルゴリズムの広範なベンチマークにより、SACがサンプル効率、安定性、全体的な攻撃効果において、他の手法を一貫して上回ることが明らかになった。UR10eロボットアームを用いた産業環境で提案する攻撃者を評価した。結果は、攻撃者が対象関節のトルクレベルを大幅に引き上げ、劣化の加速と保守コストの増加を引き起こすとともに、隠密に動作して検知を回避できることを示している。本研究の知見は、DRLを駆使した攻撃者がDT対応環境に及ぼす重大なリスクを浮き彫りにし、重要な産業システムを守るための堅牢な防御機構の必要性を強調する。",
+    "nextReads": [
+      {"label": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor (2018)", "id": null},
+      {"label": "Addressing Function Approximation Error in Actor-Critic Methods (2018)", "id": null},
+      {"label": "Proximal Policy Optimization Algorithms (2017)", "id": null}
+    ]
+  },
+  "2611.05380v1": {
+    "titleJa": "VAR-Q：視覚的自己回帰による画像・動画生成のためのチューニング不要なKVキャッシュ量子化",
+    "domain": "general",
+    "setting": null,
+    "task": "KVキャッシュ量子化",
+    "taskEn": "KV Cache Quantization",
+    "proposedMethod": "VAR-Q",
+    "datasets": [],
+    "what": "視覚的自己回帰による画像・動画生成のKVキャッシュのメモリ負荷を、チューニング不要な量子化フレームワークVAR-Qで削減する手法である。9つのモデルで、品質劣化をわずかに抑えつつKVメモリを最大78.5%削減したと報告されている。",
+    "whatEn": "Proposes VAR-Q, a tuning-free KV-cache quantization framework for visual autoregressive image and video generation, reporting up to 78.5% KV memory reduction across nine models with negligible quality degradation.",
+    "novel": "著者らは、KVキャッシュ内で機能的な負荷を担う少数の大きな値のチャネルの構造を解析し、特徴軸とブロック軸に沿ってグループ化することで、外れ値の検出やキャリブレーションを不要にした点を新規性として挙げている。",
+    "novelEn": "The authors attribute the cache structure to outlier channels organized along feature and block axes, and claim that grouping along these axes removes the need for outlier detection or calibration, since the generation loop provides block boundaries.",
+    "method": "KVキャッシュを特徴軸とブロック軸に沿ってグループ化して低ビット量子化し、実行時のメモリ削減のためのビットパッキングカーネルと組み合わせる。",
+    "methodEn": "Groups KV-cache entries along feature and block axes for low-bit quantization, paired with bit-packing kernels for runtime memory reduction.",
+    "validation": "画像と動画の両パラダイムにまたがる9つのモデルで評価され、KVメモリを最大78.5%削減し、推論バッチを最大6倍に拡大できたと報告されている。品質劣化は「わずか」とされているが、品質の定量指標の詳細はアブストラクトには記載されていない。",
+    "validationEn": "Evaluated across nine models spanning both image and video paradigms, reporting up to 78.5% KV memory reduction, up to 6x larger inference batches, and negligible quality degradation; the abstract does not give the quality metrics.",
+    "discussion": "アブストラクトには明示的な制約事項の記載はない。本研究は生成モデルの推論効率を扱うものであり、異常検知を扱うものではない。また、品質指標や使用データセットの詳細も記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. The work addresses inference efficiency of generative models rather than anomaly detection, and the abstract does not specify quality metrics or datasets.",
+    "abstractJa": "視覚的自己回帰生成は、画像と動画に対する次スケール予測、および動画に対する次フレーム予測という2つの支配的なパラダイムにまたがる。どちらもトークン単位ではなくブロック単位で復号するため、そのKVキャッシュの統計量は言語モデルのものとは異なる。大規模では、KVメモリが重みを超え、大量の視覚トークンによって大規模な展開が制限される。これらのキャッシュの分析から、3つの知見が得られた。第一に、少数の大きな値を持つチャネルが機能的な負荷を担っており、これらの外れ値チャネルを削除すると生成が崩壊する一方、同数の通常のチャネルを削除しても品質は保たれる。第二に、外れ値は特徴とブロックという2つの軸に沿って組織化され、各セル内では大きさが持続するが、セル間では変化する。第三に、この構造は投影バイアスとRoPEによって引き起こされる散乱という2つの独立した機構から生じる。これらの知見に基づき、我々は同じ2つの軸に沿ってグループ化する、チューニング不要のKVキャッシュ量子化フレームワークVAR-Qを提案する。生成ループはブロック境界を無償で提供するため、外れ値の検出やキャリブレーションは不要である。実行時のメモリ削減のためのビットパッキングカーネルと組み合わせることで、VAR-Qは両パラダイムにまたがる9つのモデルで低ビット量子化を実現し、品質劣化をわずかに抑えつつKVメモリを最大78.5%削減し、推論バッチを6倍大きくできる。",
+    "nextReads": [
+      {"label": "Visual Autoregressive Modeling: Scalable Image Generation via Next-Scale Prediction (2024)", "id": null},
+      {"label": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache (2024)", "id": null},
+      {"label": "KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization (2024)", "id": null}
+    ]
+  },
+  "2607.10596v2": {
+    "titleJa": "ECHOv2：機械の異音検知のためのクロスバンドモデリングを備えた周波数構造化事前学習音響表現モデル",
+    "domain": "acoustic",
+    "setting": "self_supervised",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": "ECHOv2",
+    "datasets": [
+      "DCASE 2020–2025"
+    ],
+    "what": "機械の異音検知のために、周波数構造を持つ事前学習音響表現モデルECHOv2を提案する。帯域内学習と帯域間監督を伴う二段階の自己蒸留により周波数間の依存性をモデル化し、DCASE 2020–2025にわたる統一的な異音検知ベンチマークを構築している。",
+    "whatEn": "Proposes ECHOv2, a frequency-structured pre-trained acoustic representation model for machine anomalous sound detection that combines intra-band learning with two-level self-distillation and inter-band supervision, and establishes a unified benchmark over DCASE 2020–2025.",
+    "novel": "著者らは、周波数固有の特徴を捉える帯域内表現学習と、明示的な帯域間監督を伴う二段階の自己蒸留を組み合わせ、複数の要約トークンによって制御可能な周波数粒度で構造化された集約を行う点を新規性として挙げている。埋め込みベースと適応ベースの2つのプロトコルからなる統一的な異音検知評価ベンチマークも提示している。",
+    "novelEn": "The authors combine intra-band learning, two-level self-distillation with inter-band supervision, and multiple summary tokens for structured aggregation at controllable frequency granularity, and also present a unified ASD benchmark with embedding-based and adaptation-based protocols.",
+    "method": "帯域内の局所表現学習と、大域的文脈の整合およびマスク付きサブバンド再構成を行う帯域間ブランチによる二段階の自己蒸留で事前学習する。複数の要約トークンにより、周波数粒度を制御しながら構造化された集約を行う。",
+    "methodEn": "Pre-trains with localized intra-band representation learning and a two-level self-distillation in which an inter-band branch performs global context alignment and masked sub-band reconstruction, with multiple summary tokens for structured aggregation.",
+    "validation": "DCASE 2020–2025を用いた統一的な異音検知ベンチマークで、凍結表現の識別性を評価する埋め込みベース評価と、下流での転移性を評価する適応ベース評価を実施している。アブレーションにより、帯域内学習、帯域間監督、集約粒度の有効性が確認されたと述べられている。",
+    "validationEn": "The abstract reports a unified ASD benchmark over DCASE 2020–2025 with two protocols, embedding-based evaluation for frozen representation discriminability and adaptation-based evaluation for downstream transferability, and ablations confirming the effectiveness of intra-band learning, inter-band supervision, and aggregation granularity.",
+    "discussion": "アブストラクトには明示的な制約事項の記載はない。異常サンプルが少ない条件での性能の詳細や、具体的な失敗例は要旨からは判断できない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Detailed performance under scarce anomalous samples and specific failure cases cannot be judged from the abstract alone.",
+    "abstractJa": "機械の異音検知（ASD）は、産業用音響監視のための重要な技術であるが、異常サンプルが限られていることや機械音の特性が複雑であることから、頑健な音響表現の学習は依然として困難である。既存の事前学習済み音響表現モデルは、機械音の周波数固有の特性を十分に捉えていない。これに対処するため、我々は周波数構造を持つ事前学習音響表現モデルECHOv2を提案する。このモデルは、細かいスペクトルパターンを捉えるために局所的な帯域内表現を学習するとともに、帯域間の明示的な監督を伴う二段階の自己蒸留戦略を組み込み、周波数間の依存性をモデル化する。帯域間ブランチは、大域的文脈の整合と、マスクされたサブバンド再構成を行う。さらに、制御可能な周波数粒度で構造化された集約を行うために複数の要約トークンを導入し、学習中にサブバンド間で領域を意識した相互作用を可能にする。この設計により、ECHOv2は多様な機械種や騒音の多い運転条件に頑健に対応しつつ、安定した表現品質を維持できる。事前学習済み音響バックボーンの公正で一貫した評価を可能にするため、我々はDCASE 2020–2025にわたる統一的なASDベンチマークを構築し、2つの補完的なプロトコルを設けた。凍結された表現の識別性を評価する埋め込みベースの評価と、下流での転移性を評価する適応ベースの評価である。アブレーション研究により、帯域内学習、帯域間監督、構造化された集約粒度の有効性が確認された。これらの知見は、構造化された帯域横断モデリングが機械監視のための音響表現学習を改善し、産業用の異音検知のための効果的な事前学習表現モデルを提供することを示している。モデルとベンチマークは、再現可能な研究を促進するために公開されている。",
+    "nextReads": [
+      {"label": "BEATs: Audio Pre-Training with Acoustic Tokenizers (2022)", "id": null},
+      {"label": "Masked Autoencoders that Listen (2022)", "id": null},
+      {"label": "Emerging Properties in Self-Supervised Vision Transformers (2021)", "id": null}
+    ]
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "2608.10233v1": {
+    "titleJa": "GRACE衛星データを用いたガーナの地下水貯留量異常の教師なし検出",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "GRACE"
+    ],
+    "what": "現地観測が限られるガーナで、2004〜2024年のGRACE由来データを統計解析と教師なし機械学習（Isolation Forest）に組み合わせ、地下水貯留量の異常月を特定し、データの乏しい地域における地下水モニタリングの枠組みを示している。",
+    "whatEn": "Investigates groundwater storage anomalies in Ghana using 2004–2024 GRACE-derived data, combining statistical analysis with unsupervised machine learning (Isolation Forest) to identify anomalous months and offer a monitoring framework for data-scarce regions.",
+    "novel": "著者らは、GRACE観測と教師なし異常検知を統合することが、データの乏しい環境における地下水モニタリングの実用的な枠組みになると主張している。また、機械学習の枠組みが従来の閾値ベースの手法では捉えられない微細な偏差を追加で捉えたとも述べている。",
+    "novelEn": "The authors claim that integrating GRACE observations with unsupervised anomaly detection provides a practical groundwater monitoring framework for data-scarce environments, and that the ML framework captured subtle deviations beyond conventional threshold-based methods.",
+    "method": "地下水貯留量の異常をZスコアで標準化し、アンサンブル型のIsolation Forestフレームワークを異常検知に適用する。統計的閾値法との比較も行い、時間的・空間的な異常の傾向を解析している。",
+    "methodEn": "Standardizes groundwater storage anomalies using Z-scores and applies an ensemble-based Isolation Forest framework for anomaly detection, with comparison against statistical threshold methods and temporal and spatial analysis of the anomalies.",
+    "validation": "2004〜2024年のデータ解析により、12の異常月（欠乏5件、過剰7件）を特定したと報告している。北部ガーナでは欠乏異常がより頻繁に、南部では過剰の発生がより強いことを示し、統計的閾値との比較で追加の微細な偏差を捉えたとしている。",
+    "validationEn": "Analysis of 2004–2024 data reportedly identified 12 anomalous months (5 deficit, 7 surplus), with more frequent deficit anomalies in northern Ghana and stronger surplus occurrence in the south, and additional subtle deviations detected relative to statistical thresholds.",
+    "discussion": "アブストラクトには、地上の実測地下水データとの照合、Isolation Forestの設定やアンサンブル構成の詳細、GRACE由来データに固有の誤差や分解能の影響は記載されていない。",
+    "discussionEn": "The abstract does not describe validation against in-situ groundwater measurements, Isolation Forest configuration details, or uncertainties specific to GRACE-derived data.",
+    "abstractJa": "ガーナにおける地下水の変動は、長期的な現地観測が限られているため、依然として十分に特徴づけられていない。本研究では、2004〜2024年のGRACE由来データを統計解析および教師なし機械学習と組み合わせて、地下水貯留量の異常を調査する。地下水の異常はZスコアを用いて標準化され、アンサンブル型のIsolation Forestフレームワークを異常検知に適用した。結果として顕著な時間的変動が明らかになり、2004〜2009年には持続的な地下水の欠乏が見られ、2018年以降は正の異常が増加した。合計12の異常月が特定され、内訳は欠乏5件、過剰7件であり、最も強い異常は地下水の欠乏に関連していた。空間解析では、北部ガーナで欠乏異常がより頻繁に現れ、南部地域では過剰の発生がより強いことが示された。統計的閾値との比較からは、機械学習フレームワークが従来の閾値ベースの手法では捉えられない微細な偏差をさらに捉えたことも示された。総じて、GRACE観測と教師なし異常検知を統合することで、データの乏しい環境における地下水モニタリングのための実用的な枠組みが得られる。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Gravity Recovery and Climate Experiment (GRACE) mission overview (2004)",
+        "id": null
+      },
+      {
+        "label": "Groundwater storage variability estimated from GRACE satellite gravimetry (2010)",
+        "id": null
+      }
+    ]
+  },
+  "2608.10120v1": {
+    "titleJa": "ChronoSSM：自己回帰状態空間モデルにおける時間認識表現の学習",
+    "domain": "general",
+    "setting": "self_supervised",
+    "task": "時系列表現学習",
+    "taskEn": "Temporal Representation Learning",
+    "proposedMethod": "ChronoSSM",
+    "datasets": [],
+    "what": "イベント系列とその発生時刻を共有バックボーンで同時にモデル化する自己回帰型状態空間モデルChronoSSMを提案し、発生時刻の情報が凍結された表現からどの程度回収できるかを検証している。",
+    "whatEn": "Proposes ChronoSSM, an autoregressive state space model that jointly models events and timestamps with a shared backbone, and examines how well inter-arrival timing can be recovered from frozen representations.",
+    "novel": "著者らは、イベント予測のために学習された表現に十分な時間構造が含まれているという前提に依存する二段階アプローチに対し、時間の監督信号でバックボーンを更新する同時学習の方が、凍結表現から発生間隔の情報をより回収しやすくすると主張している。",
+    "novelEn": "The authors argue that joint training, in which temporal supervision updates the backbone, makes inter-arrival information more recoverable from frozen representations than a two-stage approach that assumes event-prediction representations already contain sufficient temporal structure.",
+    "method": "トークン生成と時刻生成を組み合わせた目的関数で学習する自己回帰型状態空間モデルを用いる。時刻の監督を含めてバックボーンを同時に学習する方式と、凍結されたイベント表現の上で時刻を別途学習する二段階方式を比較する。",
+    "methodEn": "Trains an autoregressive State Space Model with combined token and temporal generation objectives, comparing joint training of the shared backbone against a two-stage regime in which timing is learned only on frozen event representations.",
+    "validation": "密な時刻監督と部分的な時刻監督の両方を含む4つの領域で比較し、同時学習が全体の内容生成品質を系統的に劣化させることなく、凍結表現からの発生間隔情報の回収性を一貫して高めたと報告している。",
+    "validationEn": "Across four domains spanning dense and partial timestamp supervision, joint training reportedly made inter-arrival information more recoverable from frozen representations without systematic degradation of overall content-generation quality.",
+    "discussion": "アブストラクトは、4つの領域の具体的な名称、使用データセット、評価指標の数値、モデル規模を示していない。異常検知は動機として挙げられているが、異常検知性能への直接的な効果は報告されていない。",
+    "discussionEn": "The abstract does not name the four domains, the datasets, metric values, or model sizes. Anomaly detection is cited as motivation, but no direct anomaly detection results are reported.",
+    "abstractJa": "Transformerから状態空間モデル（SSM）に至る現代の系列モデルは、多様な領域で強力な生成モデリングを可能にしてきたが、一般に「何が起こるか」を予測するよう学習され、「いつ起こるか」は副次的な関心として扱われている。発生時刻の明示的な情報が付随するデータマイニングの場面では、この分離は時間的推論、異常検知、および出来事の時系列の忠実な再構成を制限しうる。一般的な戦略は時刻を補助信号として扱い、イベント予測のために学習された表現のみを用いて別個の時刻モデルを学習することである。しかしこの二段階アプローチは、イベント予測のために最適化された表現がすでに十分な時間構造を含んでいると暗黙に仮定している。本研究では、ChronoSSMを導入する。これは、トークン生成と時刻生成を組み合わせた目的関数で学習された共有バックボーンにより、イベントとタイムスタンプを同時にモデル化する自己回帰型の状態空間モデル（SSM）である。時間の監督がバックボーンを更新する同時学習方式と、時刻を凍結されたイベント表現のみで学習する二段階方式を比較する。密なタイムスタンプ監督と部分的なタイムスタンプ監督の両方にわたる4つの領域において、同時学習は凍結表現から発生間隔の情報をより回収しやすくし、全体的な内容生成品質の系統的な劣化を伴わないことを一貫して示した。これらの結果は、時間の監督によって時間的情報をより多く含む表現が得られ、自己回帰的なイベントモデリングを実質的に劣化させることなく達成できることを示している。",
+    "nextReads": [
+      {
+        "label": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (2023)",
+        "id": null
+      },
+      {
+        "label": "Neural Temporal Point Processes: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "Transformer Hawkes Process (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2608.09908v1": {
+    "titleJa": "ハザード類似を超えて：学習不要の動画異常検知のための対比的事象判定",
+    "domain": "video",
+    "setting": "training_free",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "CEAVAD",
+    "datasets": [],
+    "what": "学習を必要としない動画異常検知の手法CEAVADを提案している。異常の概念を並べるのではなく、ハザード説明と無害な競合説明を映像証拠と照合して判定することで、推論時の判定境界を確立することを目指す。",
+    "whatEn": "Proposes CEAVAD, a training-free video anomaly detection method that shifts inference from isolated anomaly concepts to falsifiable event hypotheses, adjudicating between hazard explanations and benign competitors against video evidence.",
+    "novel": "著者らは、豊かな異常の記述は異常性そのものを判定せず、ハザードへの類似性を捉えるにすぎないと指摘する。そして、ハザードと無害な説明の対比、および両者の競合を映像証拠で判定することで、推論時の説明的な境界を確立する点を新規性として主張している。",
+    "novelEn": "The authors argue that richer anomaly descriptions capture hazard resemblance without resolving abnormality, and claim novelty in establishing an inference-time explanatory boundary by contrasting hazard hypotheses with benign competitors and adjudicating them against video evidence.",
+    "method": "公共安全に関する知識を用いてハザードと無害な事象の対比を構成し、各ハザード機構を一般的な正常の説明と機構固有の無害な対応物と組み合わせる。対象区間がどちらの説明をより支持するかを判定し、ハザード仮説が映像証拠を生き残るかを判断して、時間的に局在化された異常検知と根拠に基づく説明を提供する。",
+    "methodEn": "Uses public-safety knowledge to build hazard-benign event contrasts, pairing each hazard mechanism with a generic normal account and a mechanism-specific benign counterpart, then adjudicates whether the hazard hypothesis survives the video evidence to support temporally localized detection and evidence-grounded explanations.",
+    "validation": "広く用いられている3つのVADベンチマークでの実験により、学習不要のパラダイムの下で最先端の性能を達成したと報告している。",
+    "validationEn": "Experiments on three widely used VAD benchmarks reportedly demonstrate state-of-the-art performance under the training-free paradigm.",
+    "discussion": "アブストラクトには、ベンチマークの名称、具体的な性能指標の数値、比較対象の手法、基盤となる事前学習モデル、推論コストが記載されていない。最先端性能の主張は、アブストラクトに示された範囲でのみ受け止めるべきである。",
+    "discussionEn": "The abstract does not name the three benchmarks, report metric values or compared baselines, or specify the pretrained backbone and inference cost; the state-of-the-art claim should be read within the reported scope.",
+    "abstractJa": "動画異常検知（VAD）は、動画中の異常な事象を特定し、時間的に局在化することを目的とする。教師あり手法は対象ドメインの注釈から異常の判定境界を学習するが、大量のドメイン内データを必要とする。既存の学習不要手法は、事前学習済みモデルの豊富な意味知識と推論能力を用いて映像内容を解釈するが、これらの能力は異常の判定基準を直接定めるものではない。すなわち、より豊かな異常の記述は、異常性を解決することなくハザードへの類似性をより良く捉えるにすぎない。この問題に対し、我々は学習不要の動画異常検知のための対比的事象判定（CEAVAD）を提案する。これは推論の単位を孤立した異常概念から反証可能な事象仮説へと移し、競合する説明と映像証拠との相互作用を通じて、推論時の説明的な境界を確立する。具体的には、CEAVADはまず公共安全に関する知識を用いてハザードと無害な事象の対比を構築し、各ハザード機構を一般的な正常の説明と機構固有の無害な対応物と対にする。次に、対象区間がハザードの説明と無害な競合説明のどちらをより強く支持するかを判定し、対象に対する修正可能な対比的境界の候補を生成する。最後に、CEAVADは競合する説明同士を判定し、ハザード仮説が映像証拠の下で成立するかを決定することで、時間的に局在化された異常検知と根拠に基づく説明の両方を支える。広く用いられている3つのVADベンチマークでの実験は、CEAVADが学習不要のパラダイムの下で最先端の性能を達成することを示している。",
+    "nextReads": [
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Learning Temporal Regularity in Video Sequences (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2608.09789v1": {
+    "titleJa": "ADOPD：MLLMベースの産業異常検知のための参照特権型オンポリシー蒸留",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "産業異常検知",
+    "taskEn": "Industrial Anomaly Detection",
+    "proposedMethod": "ADOPD",
+    "datasets": [
+      "MMAD"
+    ],
+    "what": "マルチモーダル大規模言語モデル（MLLM）の産業異常検知において、推論時に参照画像と比較する利点を、参照を使わない生徒モデルのパラメータに内在化させる手法ADOPDを提案している。",
+    "whatEn": "Proposes ADOPD, a reference-privileged on-policy distillation framework that internalizes the benefit of reference-image comparison into a query-only MLLM student for industrial anomaly detection.",
+    "novel": "著者らは、学習時のみ参照にアクセスできる教師モデルが、問い合わせ画像のみを受け取る生徒モデルを指導する枠組みを提案する。一致する参照と一致しない参照の下での対数比と尤度差により学習方向と系列単位の重みを定める点を新規性として主張している。",
+    "novelEn": "The authors propose a reference-privileged teacher that supervises a query-only student, using matched versus mismatched reference log-ratios to define the token-level learning direction and a likelihood gap to calibrate sequence-level weights.",
+    "method": "学習時に参照にアクセスできる教師モデルが、生徒の生成したロールアウトを一致する参照と一致しない参照の下で評価する。一致する参照に対する教師から生徒への対数比でトークン単位の学習方向を定め、二つの参照条件の尤度差で参照固有の支持の度合いを推定して系列単位の重みを較正する。",
+    "methodEn": "A reference-aware teacher evaluates student-generated rollouts under matched and mismatched references; the matched-reference teacher-to-student log-ratio sets the token-level learning direction, while the likelihood gap between the two reference views estimates reference-specific support and calibrates sequence-level weights.",
+    "validation": "MMADベンチマークにおいて、ゼロショット推論で平均精度77.31%を達成し、Qwen3-VL-4Bバックボーンを6.14ポイント改善し、一ショット設定を2.64ポイント上回ったと報告している。",
+    "validationEn": "On the MMAD benchmark under zero-shot inference, ADOPD reportedly achieves 77.31% average accuracy, improves the Qwen3-VL-4B backbone by 6.14 points, and outperforms its one-shot setting by 2.64 points.",
+    "discussion": "アブストラクトには、学習に用いる参照データの範囲、計算コスト、MMAD以外のベンチマークでの性能、教師の問い合わせ手がかりへの偏りに対する補正の効果の詳細は記載されていない。",
+    "discussionEn": "The abstract does not detail the reference data used for training, the compute cost, performance on benchmarks other than MMAD, or how thoroughly the teacher's bias toward query cues is mitigated.",
+    "abstractJa": "産業異常検知（IAD）では、正常な視覚パターンからのわずかな逸脱を識別することが求められる。マルチモーダル大規模言語モデル（MLLM）は、推論時に問い合わせ画像と参照画像を比較することで認識精度を高めることができるが、これらの利点は追加の検索と処理に依存している。本研究では、参照比較の利点をモデルのパラメータ内に内在化できるかを検討する。学習時に参照にアクセスできれば、参照を考慮した教師が、問い合わせのみを受け取る生徒を指導できる。しかし教師は、有効な視覚情報ではなく、問い合わせ側の手がかりや言語的な事前知識に基づいて、もっともらしい応答を選好してしまうおそれがある。そこで我々は、参照特権型のオンポリシー蒸留枠組みであるADOPDを提案する。教師は、生徒が生成したロールアウトを一致する参照と一致しない参照の下で評価する。一致する参照に対する教師から生徒への対数比がトークン単位の学習方向を定め、生徒が何を学ぶべきかを規定する。二つの参照条件の間の尤度差は参照固有の支持の度合いを推定し、系列単位の重みを較正する。ADOPDは、MMADベンチマークにおいてゼロショット推論で平均精度77.31%を達成し、Qwen3-VL-4Bバックボーンを6.14ポイント改善し、一ショット設定を2.64ポイント上回った。実験により、ADOPDが参照比較から細粒度の異常検査の方略を学習することが示された。プロジェクトはhttps://github.com/withTai/ADOPD で公開される予定である。",
+    "nextReads": [
+      {
+        "label": "MMAD: A Comprehensive Benchmark for Multimodal Large Language Models in Industrial Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "Qwen2.5-VL Technical Report (2025)",
+        "id": null
+      },
+      {
+        "label": "On-Policy Distillation of Language Models (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2608.09524v2": {
+    "titleJa": "STAIR：エンドツーエンドのエージェント型計画枠組みによる効果的なインシデント対応",
+    "domain": "structured",
+    "setting": null,
+    "task": "インシデント対応",
+    "taskEn": "Incident Response",
+    "proposedMethod": "STAIR",
+    "datasets": [
+      "STAIR-Bench",
+      "CAGE4"
+    ],
+    "what": "侵害されたソフトウェアシステムの復旧に向けて、計画と実行を共有のインシデント状態を中心に組織するエンドツーエンドのエージェント型対応枠組みSTAIRを提案している。インシデント状態はGraph-as-State（GAS）で保持される。",
+    "whatEn": "Presents STAIR, an end-to-end agentic response framework that organizes planning and execution around a shared incident state, maintained as Graph-as-State (GAS), for security incident response.",
+    "novel": "著者らは、計画と実行の間で統一された判断基盤を欠く既存のAIOps手法に対し、インシデントの証拠・対応行動・実行フィードバックをグラフ状態で保持し、効果が検証された過去の経験を再利用する点を新規性として主張している。",
+    "novelEn": "The authors argue that existing AIOps methods lack a unified decision basis across planning and execution, and claim novelty in maintaining incident evidence, actions, and feedback in a Graph-as-State and reusing effect-validated historical experience.",
+    "method": "Graph-as-State（GAS）に保持された最新のインシデント状態から対応段階と復旧目標を判定し、段階ごとに特化した計画を行う。現在の状態と段階に基づいて効果が検証された過去の経験を検索して行動選択を導き、Execution Harnessが行動を実行してフィードバックでGASを更新し、行動の効果を検証する。",
+    "methodEn": "Determines the response stage and recovery objectives from the latest Graph-as-State incident state for stage-specialized planning, retrieves effect-validated historical experience to guide action selection, and uses an Execution Harness to execute actions, update the state with feedback, and validate action effects.",
+    "validation": "44件のDockerベースのサイバーレンジ事例からなる実行可能なベンチマークSTAIR-Benchを構築し、保留テストで総合防御スコア0.95を達成し、最強のベースラインを約10.47%上回ったと報告している。独立環境CAGE4では、進行中の攻撃と正常な活動がある条件下で、最強のベースラインと比べて累積ペナルティを約28.8%削減したとしている。",
+    "validationEn": "On held-out cases of STAIR-Bench, an executable benchmark of 44 Docker-based cyber-range cases, STAIR reportedly achieves an overall defense score of 0.95, about 10.47% above the strongest baseline; in the independent CAGE4 environment with ongoing attacks and benign activity, it reportedly reduces cumulative penalties by about 28.8% relative to the strongest baseline.",
+    "discussion": "ベンチマークは著者らが構築したものであり、アブストラクトはベースラインの具体的な名称、実運用環境への一般化、計算コストを記載していない。本研究の主題はインシデント対応の計画であり、異常検知そのものではない。",
+    "discussionEn": "The benchmark is constructed by the authors, and the abstract does not name the baselines or address generalization to real production environments or computational cost. The work centers on incident response planning rather than anomaly detection per se.",
+    "abstractJa": "侵害されたソフトウェアシステムの復旧には、インシデント対応計画が重要である。既存のAIOps手法は障害診断と修復を自動化し、フィードバックを用いて対応を適応させるが、計画と実行の間で統一された判断基盤を欠いている。このため、長期にわたる多段階のセキュリティインシデント対応において、インシデントの状態を維持し、行動を変化する復旧目標に合わせることが制限される。本研究では、計画と実行を共有のインシデント状態を中心に組織するエンドツーエンドのエージェント型対応枠組みSTAIRを提示する。STAIRは、インシデントの証拠、対応行動、実行フィードバックをGraph-as-State（GAS）に保持し、最新の状態を用いて対応段階と段階特化型計画のための復旧目標を決定する。この枠組みは、現在の状態と段階に基づいて効果が検証された過去の経験を検索し、行動選択を導く。Execution Harnessが行動を実行し、フィードバックを返してGASを更新するとともに、将来の経験の再利用のために行動の効果を検証する。我々は、44件のDockerベースのサイバーレンジ事例からなる実行可能なインシデント対応ベンチマークSTAIR-Benchを構築した。その保留テストケースにおいて、STAIRは総合防御スコア0.95を達成し、最強のベースラインを約10.47%上回った。進行中の攻撃と正常な活動を伴う独立環境CAGE4では、STAIRは最強のベースラインと比べて累積ペナルティを約28.8%削減した。",
+    "nextReads": [
+      {
+        "label": "CybORG: An Autonomous Cyber Operations Research Gym (2020)",
+        "id": null
+      },
+      {
+        "label": "CAGE Challenge 4 (2023)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models for Incident Response Planning (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2608.09427v1": {
+    "titleJa": "基盤モデルは暗黙のディープフェイク検出器である",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "ディープフェイク検出",
+    "taskEn": "Deepfake Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "事前学習済みの自己教師あり表現において、偽のサンプルは本物より振幅の小さい表現を一貫して生み出すことを示し、特徴量の大きさに関する単純な統計量を用いた異常検知としてディープフェイク検出を定式化している。",
+    "whatEn": "Shows that fake samples consistently yield lower-magnitude representations than real ones across pretrained models, datasets, and image and video domains, and formulates deepfake detection as anomaly detection using simple feature-magnitude statistics.",
+    "novel": "著者らは、特徴量の大きさが本物と偽物を区別する一貫した信号であることを示し、その起源は低レベルの生成痕跡よりも偽のコンテンツによる意味的なずれに関連すると主張している。また、基盤モデルの規模が大きくなるほどこの識別信号が強まるとも述べている。",
+    "novelEn": "The authors claim that feature magnitude is a consistent real-versus-fake signal, that it is primarily tied to semantic shifts rather than low-level generative fingerprints, and that the signal strengthens as the foundation model grows.",
+    "method": "凍結された事前学習の自己教師あり表現に対して特徴量の大きさの単純な統計量を計算し、偽物を異常として判定する。さらに、この効果の起源を分析している。",
+    "methodEn": "Computes simple statistics of feature magnitude from frozen pretrained self-supervised representations, treating deepfake detection as anomaly detection, and analyzes the origin of the effect.",
+    "validation": "複数の事前学習モデル、データセット、画像と動画の両領域にわたって一貫した現象を報告し、特徴量の大きさの単純な統計量が、はるかに洗練されたディープフェイク検出手法と競合する性能を達成したとしている。",
+    "validationEn": "Reports a consistent phenomenon across multiple pretrained models, datasets, and both image and video domains, and states that simple feature-magnitude statistics achieve competitive performance with far more sophisticated deepfake detection methods.",
+    "discussion": "アブストラクトには、数値的な性能結果、比較した手法の名称、使用したデータセットの名称が示されていない。ゼロショット検出器としての主張は基盤モデルの規模との関係で述べられており、一般化の範囲は明示されていない。",
+    "discussionEn": "The abstract does not give numerical results, named comparison methods, or dataset names, and the zero-shot detector claim is framed around foundation model scale without explicitly bounding generalization.",
+    "abstractJa": "事前学習済みの自己教師あり表現は、現在のディープフェイク検出手法の中核的な構成要素となっているが、どの性質が真のメディアと偽のメディアを区別可能にしているかは不明確なままである。本研究では、驚くほど一貫した現象を明らかにする。複数の事前学習モデル、データセット、そして画像と動画の両領域にわたって、偽のサンプルは本物の対応物より系統的に低い大きさの表現を生み出す。この知見に基づき、我々はディープフェイク検出を異常検知の問題として定式化し、特徴量の大きさに関する単純な統計量が、はるかに洗練されたディープフェイク検出手法と競合する性能を達成することを示す。さらに、この効果の起源を調査し、特徴量の大きさの縮小は主に偽のコンテンツがもたらす意味的なずれに関連しており、低レベルの生成的な指紋はその役割が相対的に小さいことを示す。最後に、この識別信号は基盤モデルの規模が大きくなるほど強まることを示し、表現学習の進歩が自然により強いゼロショットのディープフェイク検出器につながることを示唆する。",
+    "nextReads": [
+      {
+        "label": "Towards Universal Fake Image Detectors that Generalize Across Generative Models (2023)",
+        "id": null
+      },
+      {
+        "label": "DINOv2: Learning Robust Visual Features without Supervision (2023)",
+        "id": null
+      },
+      {
+        "label": "Learning Self-Supervised Representations for Deepfake Detection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2608.09348v1": {
+    "titleJa": "表形式データのためのインコンテキスト密度推定",
+    "domain": "structured",
+    "setting": "zero_shot",
+    "task": "密度推定",
+    "taskEn": "Density Estimation",
+    "proposedMethod": "ICED",
+    "datasets": [],
+    "what": "表形式データに対する密度推定を、データセットごとの個別の当てはめなしに行うインコンテキスト型のエネルギーベース密度推定器ICEDを提案している。事前学習済みの単一モデルが、密度推定、OOD検知、教師なし異常検知、生成的拡張の4つのタスクを扱うとしている。",
+    "whatEn": "Proposes ICED, an in-context energy-based density estimator for tabular data that reads a dataset as context and returns unnormalized log-densities without per-dataset fitting, and states that one frozen model drives four tasks.",
+    "novel": "著者らは、データセットごとにモデルを当てはめてハイパーパラメータを調整する従来の方式に代えて、合成の事前分布で一度だけ事前学習したモデルがコンテキストを読むだけで、4つのタスクを再学習・チューニング・ラベルなしで扱える点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a single frozen in-context model, pretrained once on a synthetic prior, that handles density estimation, OOD detection, unsupervised anomaly detection, and generative augmentation without retraining, tuning, or labels, while remaining competitive with task-specific methods.",
+    "method": "合成の事前分布で事前学習されたTransformerベースのモデルが、データセットをコンテキストとして読み込み、単一の順伝播で任意の問い合わせ点に対する非正規化の対数密度を返す。学習目標は、情報のある領域では対数密度に適合させ、それ以外の領域では順序を保つように設計されている。",
+    "methodEn": "A transformer pretrained once on a synthetic density-estimation prior reads a dataset as context and returns an unnormalized log-density for any query point in a single forward pass, with an objective that fits log-density where it is informative and preserves its ordering elsewhere.",
+    "validation": "4つのタスクのいずれにおいても、最も強力なタスク特化手法と競合する性能を示したと報告している。",
+    "validationEn": "Across all four tasks, ICED reportedly is competitive with the strongest task-specific method.",
+    "discussion": "アブストラクトには、具体的な評価データセット、指標の数値、合成事前分布の構築詳細、コンテキストサイズへの制約が示されていない。「競合する」という表現は、具体的な優劣を示すものではない。",
+    "discussionEn": "The abstract does not give datasets, metric values, details of the synthetic prior, or limits on context size, and 'competitive' does not specify relative ranking.",
+    "abstractJa": "表形式データに対する多くの教師なしタスクは、確率質量がどこに存在するかという問題に帰着するが、通常は各データセットに個別のモデルを当てはめ、それぞれ独自のハイパーパラメータとチューニングの予算を用いて個別に解かれる。本研究では、データセットごとのこの負担を取り除く、インコンテキスト型のエネルギーベース密度推定器ICEDを導入する。ICEDは、密度推定に特化して構築された合成事前分布で一度だけ事前学習されたTransformerベースのモデルであり、情報のある領域では対数密度に適合させ、それ以外の領域では順序を保つ目的関数を用いる。推論時には、データセットをコンテキストとして読み込み、任意の問い合わせ点に対する非正規化の対数密度を単一の順伝播で返す。当てはめ、サンプリング、ハイパーパラメータ選択は不要である。単一の凍結されたICEDモデルは、通常4つの専用パイプラインで扱われる4つのタスク、すなわち密度推定、分布外検知、教師なし異常検知、生成的拡張を駆動する。いずれのタスクでも、最も強力なタスク特化手法と競合し、再学習、チューニング、ラベルを必要とせずにタスク間を移動できる唯一のアプローチである。コードはhttps://github.com/gmum/icedで公開されている。",
+    "nextReads": [
+      {
+        "label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2022)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Density Estimation with Normalizing Flows (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2608.09259v1": {
+    "titleJa": "HVDCデジタルツインにおける標準化されたデータ交換のためのIEC 61970 Common Information Modelの利用",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "デジタルツイン",
+    "taskEn": "Digital Twin",
+    "proposedMethod": null,
+    "datasets": [
+      "CIGRE B4 example"
+    ],
+    "what": "HVDC送電系統のデジタルツインにおけるデータ交換の標準化として、IEC 61970ファミリーのCommon Information Model（CIM）の採用を提案し、IEC 62361-102の調和ガイドラインを介してリアルタイムの変電所制御のためのIEC 61850と接続することを示している。",
+    "whatEn": "Proposes adopting the IEC 61970 Common Information Model (CIM) as the standard data exchange method for HVDC digital twins, linked to IEC 61850 for real-time station control via the harmonization guidelines of IEC 62361-102.",
+    "novel": "著者らは、ベンダー固有の形式によるロックインや異なるベンダーのシステム間の相互運用性の問題に対し、標準化されたCIMによるデータ交換を提案する点を貢献として主張している。",
+    "novelEn": "The authors claim their contribution is proposing standardization of CIM as the data exchange methodology for HVDC digital twins, to address vendor lock-in and interoperability problems across vendors' systems.",
+    "method": "IEC 61970ファミリーで定義されるCIMを、HVDCデジタルツインのデータ交換方法論として採用し、リアルタイムの変電所制御のためのIEC 61850と、IEC 62361-102の調和ガイドラインを介して接続する。",
+    "methodEn": "Adopts the IEC 61970 CIM family as the data exchange methodology for HVDC digital twins, connected to IEC 61850 for real-time station control via the harmonization guidelines of IEC 62361-102.",
+    "validation": "アブストラクトでは、提案をCigre B4の例を用いて例示していると述べられているが、定量的な評価結果は示されていない。",
+    "validationEn": "The abstract states the proposal is exemplified with the CIGRE B4 example; no quantitative evaluation results are reported.",
+    "discussion": "アブストラクトには、提案の定量的な評価、実装の詳細、データ交換の遅延や性能への影響、既存のベンダーシステムとの相互運用性の実証が記載されていない。異常検知や予知保全に関する具体的な性能の主張もない。",
+    "discussionEn": "The abstract provides no quantitative evaluation, implementation details, latency or performance impact, or demonstration of interoperability with existing vendor systems, and makes no specific anomaly detection or predictive maintenance performance claims.",
+    "abstractJa": "デジタルツイン（DTw）は、高電圧直流（HVDC）送電系統においてリアルタイム監視、予知保全、運用の最適化を可能にする変革的なツールとして台頭している。しかし、これらの仮想的な複製の有効性は、物理的な対応物およびその他の支援システムとの間で、シームレスかつ信頼性の高いデータ交換が行えるかどうかに根本的に依存する。現在のHVDCデジタルツインの実装状況は、重大な課題を明らかにしている。標準化されたデータ交換プロトコルが存在しないため、ベンダーへの囲い込みや、異なるベンダーのシステム間での相互運用性の問題が生じている。本論文の貢献は、IEC 61970規格ファミリーで定義されるCommon Information Model（CIM）を、HVDCデジタルツインにおけるデータ交換方法論として標準化することを提案する点にある。これはCigre B4の例で例示され、さらにIEC 62361-102技術報告書の調和ガイドラインを介して、リアルタイムの変電所制御のためのIEC 61850規格と接続される。",
+    "nextReads": [
+      {
+        "label": "IEC 61850: Communication networks and systems for power utility automation (2003)",
+        "id": null
+      },
+      {
+        "label": "CIGRE TF B4.52 HVDC Grid Test System (2014)",
+        "id": null
+      },
+      {
+        "label": "Digital Twin for Power Systems: A Review (2022)",
+        "id": null
+      }
+    ]
+  }
+}

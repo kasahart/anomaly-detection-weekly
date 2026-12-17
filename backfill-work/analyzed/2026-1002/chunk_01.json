@@ -1,0 +1,281 @@
+{
+  "2610.02136v1": {
+    "titleJa": "MIRTO：脳MRIの教師なし異常領域セグメンテーションのための位置合わせゲート型・多重評価パイプライン検証プロトコル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": "MIRTO",
+    "datasets": [
+      "BraTS 2020"
+    ],
+    "what": "脳MRIの教師なし異常検知（UAD）の評価では、位置合わせ、閾値の設定データ、偽陽性予算、病変定義などの報告されにくい選択が単一スコアの結果を大きく左右しうる。本研究は、これらの選択を明示し、その効果を測定する評価プロトコルMIRTOを提案している。",
+    "whatEn": "Proposes MIRTO, an evaluation protocol for unsupervised anomaly segmentation in brain MRI that makes choices such as registration, threshold setting, false-positive budget, and lesion definition explicit and measures their effect across 15,552 evaluation pipelines.",
+    "novel": "著者らは、脳MRIのUAD評価でこれまで報告されにくかった選択（位置合わせ、閾値の設定データ、偽陽性予算、病変定義など）を明示的に扱い、その影響を定量化する評価プロトコルを提示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in an evaluation protocol that makes rarely reported choices (alignment, threshold data, false-positive budget, lesion definition) explicit and quantifies their effect through registration gating, validation-only thresholds, and paired subject-bootstrap intervals.",
+    "method": "位置合わせ確認とラベル不要の診断により各比較の幾何を検証し、閾値は検証データのみで設定して、テストで実際に生じた偽陽性ボリュームを報告する。さらに、15,552の妥当な評価パイプラインで比較を反復し、多重性制御付きの対応被験者ブートストラップ区間を付与する。",
+    "methodEn": "Gates each comparison with a registration check and label-free diagnostics, sets thresholds on validation data only, reports the realized false-positive volume on test, repeats each comparison over 15,552 evaluation pipelines, and attaches paired subject-bootstrap intervals with multiplicity control.",
+    "validation": "同一の健常データで学習した4つのUAD手法を、312名のBraTS 2020被験者で検証したと報告している。保存マップと基準の軸順序の不一致により拡散モデルのボクセルAUROCが0.873から0.583に低下する一方、スライス単位のAUROCはほとんど変化しなかったこと、検証閾値で有意だったDiceの優位性は等しい偽陽性負荷では消失したことなどを示している。",
+    "validationEn": "Four UAD methods trained on the same healthy data were tested on 312 BraTS 2020 subjects. Reported results include an axis-order mismatch lowering a diffusion model's voxel AUROC from 0.873 to 0.583 while barely changing slice-level AUROC, and a Dice advantage at validation thresholds vanishing at equal realized false-positive burden.",
+    "discussion": "著者らは、同じコホートがプロトコルの開発にも用いられたため、すべての推論は探索的であると明記している。病変感度は手法よりも病変定義と命中基準に支配されており（手法の違いで説明されるのは0.14にとどまる）、結果の一般化は示されていない。",
+    "discussionEn": "The authors state that because the same cohort served to develop the protocol, all inference is exploratory. Lesion sensitivity is reported to be dominated by the lesion definition and hit criterion rather than the method (explaining only 0.14 of variance), and generalization beyond this cohort is not shown.",
+    "abstractJa": "脳MRIに対する教師なし異常検知（UAD）手法は単一のスコアで順位付けされるが、そのスコアは、各異常マップを基準画像とどう位置合わせするか、閾値をどのデータでどのように設定するか、どの偽陽性予算・指標・集約方法・病変定義を用いるか、といったほとんど報告されない選択に依存している。本論文は、これらの選択を明示し、その効果を測定する評価プロトコルMIRTOを提示する。MIRTOは、位置合わせ確認と既知の検出力を持つラベル不要の診断によって各比較の幾何を検証し、閾値は検証データのみで設定して、テストで実際に生じた偽陽性ボリュームを報告する。各比較は15,552の妥当な評価パイプラインにわたって反復され、多重性制御を伴う対応のある被験者ブートストラップ区間が付与される。同一の健常データで学習させ、312名のBraTS 2020被験者でテストした4つのUAD手法に適用したところ、保存マップと基準画像の間の軸順序の不一致によって、拡散モデルのボクセルAUROCが0.873から0.583へ低下する一方、そのスライス単位AUROCはほとんど変化しないことが示された。各指標の内部では、手法の違いがボクセルAUROCおよびAUPRCの分散の少なくとも0.95を説明し、Diceでは0.77を説明したが、病変感度については0.14しか説明せず、病変定義と命中基準が支配的であった。検証閾値で有意だったDiceの優位性は、実現された偽陽性負荷が等しい条件では消失し、その正確な同一性により閾値の転移に起因すると説明される。REFLECTの潜在集約を学習なしで変更すると、等しい負荷におけるDiceが0.052向上した。9つの仮説を明示的な基準に照らして検証したが、同じコホートがプロトコルの開発にも用いられたため、すべての推論は探索的である。",
+    "nextReads": [
+      {
+        "label": "Unsupervised Anomaly Detection with Generative Adversarial Networks to Guide Marker Discovery (2017)",
+        "id": null
+      },
+      {
+        "label": "Diffusion Models for Medical Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS) (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2610.01872v1": {
+    "titleJa": "ブロックチェーン支援型侵入検知からEDR/XDRまで：分散型検知・対応アーキテクチャの俯瞰",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IoTおよび産業用IoT向けのブロックチェーン支援型IDS/IPSに関する既存の体系的レビューが、EDR/XDRへの構造的移行を見落とし、ブロックチェーンの機能的役割を一括りにしている問題に対し、検知システムの種類・ブロックチェーンの役割・対応自動化の成熟度による3軸の分類体系を提案し、2019年から2026年の文献を整理した知識の体系化（SoK）論文である。",
+    "whatEn": "A Systematization of Knowledge (SoK) that proposes a three-axis taxonomy (detection-system class, blockchain functional role, response-automation maturity) for blockchain-assisted IDS/IPS in IoT and IIoT, covering EDR/XDR and synthesizing literature from 2019 to 2026.",
+    "novel": "著者らは、EDR/XDRへの移行とブロックチェーンの機能的役割の区別を分類軸に取り入れた3軸の分類体系を提示した点、およびエンドポイントごとのブロックチェーン連動の対応ループがほぼ存在しないことを示すギャップ分析を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a three-axis taxonomy that incorporates the shift to EDR/XDR and separates blockchain's functional roles, together with a gap analysis arguing that per-endpoint blockchain-anchored response loops are nearly nonexistent.",
+    "method": "文献を、検知システムの種類（NIDS、HIDS、EDR/XDR）、ブロックチェーンの機能的役割、対応自動化の成熟度という3軸で分類し、既存研究を統合したうえで、横断的な課題（合意遅延、ポスト量子暗号、スマートコントラクトの攻撃面、LLMベース検知の敵対的脆弱性など）を整理する。",
+    "methodEn": "Classifies the literature along three axes (detection-system class: NIDS, HIDS, EDR/XDR; blockchain functional role; response-automation maturity), synthesizes the research, and organizes cross-cutting challenges such as consensus latency, post-quantum cryptography, smart-contract attack surfaces, and adversarial vulnerability of LLM-based detectors.",
+    "validation": "本論文は実験による検証ではなく、2019年から2026年に高インパクトの媒体で発表された研究の統合とギャップ分析として位置づけられている。アブストラクトには定量的な検証結果は記載されていない。",
+    "validationEn": "The paper is a synthesis and gap analysis of research published in high-impact venues from 2019 to 2026 rather than an experimental evaluation; the abstract reports no quantitative results.",
+    "discussion": "アブストラクトは、制約のあるデバイス上の合意遅延、ポスト量子暗号の脆弱性、スマートコントラクトの攻撃面、進化するLLMベース検知エンジンの敵対的脆弱性といった、文献全体に残る課題を挙げている。これらに対する具体的な解決策は示されておらず、今後の研究課題としてハイブリッドなオンチェーン／オフチェーン連携が提案されている。",
+    "discussionEn": "The abstract lists persistent challenges, including consensus latency on constrained devices, post-quantum cryptographic vulnerability, smart-contract attack surfaces, and adversarial vulnerability of LLM-based detection engines. It presents hybrid on-chain/off-chain orchestration as a research agenda rather than reporting solutions to these challenges.",
+    "abstractJa": "IoT（Internet of Things）および産業用IoT（IIoT）ネットワーク向けのブロックチェーン支援型侵入検知・防御システム（IDS/IPS）に関する文献は成熟しているが、既存の体系的レビューには二つの重大な限界がある。現代のエンドポイント検知・対応（EDR）および拡張検知・対応（XDR）アーキテクチャへの構造的な移行を見落としていること、そしてブロックチェーンの異なる機能的役割を単一の一枚岩のカテゴリーに混同していることである。本知識の体系化（SoK）は、これらの欠落に対処するため、検知システムの種類（NIDS、HIDS、EDR/XDR）、ブロックチェーンの機能的役割、対応自動化の成熟度によって提案を分類する三軸の分類体系を提案する。2019年から2026年にかけて高インパクトの媒体で発表された研究を統合し、遅延、展開、コミュニティの不一致により、エンドポイントごとにブロックチェーンで裏付けられた対応ループがほぼ存在しない理由を明らかにする厳密なギャップ分析を行う。さらに、制約のあるデバイスにおける合意遅延、ポスト量子暗号の脆弱性、スマートコントラクトの攻撃面、進化するLLMベースの検知エンジンの敵対的脆弱性など、文献全体に残る構造的な横断的課題を評価する。最後に、分散型の信頼と迅速な対応自動化の間のギャップを埋めることを目的とした、ハイブリッドなオンチェーン／オフチェーン連携を中心とする包括的な研究課題を示す。",
+    "nextReads": [
+      {
+        "label": "Blockchain-Based Intrusion Detection Systems for IoT: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Extended Detection and Response (XDR): A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Blockchain for Internet of Things: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2610.01754v1": {
+    "titleJa": "Cog-VADU：動画異常の検知と理解のための学習不要な認知推論フレームワーク",
+    "domain": "video",
+    "setting": "training_free",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "Cog-VADU",
+    "datasets": [],
+    "what": "動画異常検知を逐次的な認知推論タスクとして再定式化する、完全に学習不要な枠組みCog-VADUを提案している。大規模視覚言語モデル（LVLM）を動画セグメントをまたぐ再帰的な推論連鎖として展開するChain-of-Anomaly Detection Thought Prompting（CoADTP）を導入している。",
+    "whatEn": "Proposes Cog-VADU, a fully training-free framework that reformulates video anomaly detection as sequential cognitive reasoning. It introduces CoADTP, which unrolls an LVLM into a recurrent reasoning chain across video segments.",
+    "novel": "著者らは、データセット固有の学習や注釈に依存する従来手法、および時間的連続性と構造化推論に欠けるとされる既存のLVLMベースのゼロショット手法に対し、学習なしで時間的な推論連鎖を構成し、テキストの根拠と視覚埋め込みを整合させる再ランキング段階を加えた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty over dataset-specific trained methods and prior LVLM zero-shot methods that lack temporal continuity, by building a fully training-free recurrent rationale chain (CoADTP) and adding a cross-modal re-ranking stage that aligns textual rationales with visual embeddings.",
+    "method": "CoADTPにより、LVLMを動画セグメントにわたる再帰的な推論連鎖として展開し、構造化された根拠を時間的に伝播させて暗黙の時間的記憶を維持する。さらに、テキストの根拠と視覚埋め込みを整合させるクロスモーダル再ランキングにより、予測の意味的一貫性と時間的整合性を高める。",
+    "methodEn": "Uses Chain-of-Anomaly Detection Thought Prompting (CoADTP) to unroll an LVLM into a recurrent chain across video segments, propagating structured rationales over time to maintain implicit temporal memory, and adds a cross-modal re-ranking stage that aligns textual rationales with visual embeddings for consistent predictions.",
+    "validation": "複数の公開VADベンチマークでの広範な実験により、ゼロショットで競争力のある性能を達成したと報告している。また、複数のモデルを用いた評価により、CoADTPがモデルに依存せず推論ベースの異常検知を一貫して改善することが示されたとしている。",
+    "validationEn": "Extensive experiments on multiple public VAD benchmarks reportedly achieve competitive zero-shot performance, and cross-model evaluations are reported to show that CoADTP consistently enhances reasoning-based anomaly detection in a model-agnostic manner.",
+    "discussion": "アブストラクトには、使用したベンチマークの名称、LVLMの種類、定量的な指標値、計算コストが明記されていない。「競争力のある」性能という表現は、既存手法との具体的な差を示すものではない。アブストラクトは限界を明示していない。",
+    "discussionEn": "The abstract does not name the benchmarks or the LVLMs used, report numerical metrics, or state computational cost, and 'competitive' performance is not quantified against specific baselines. The abstract does not explicitly state limitations.",
+    "abstractJa": "動画異常検知（VAD）は、動画内の異常事象を時間的に局在化することを目的とする。既存の手法の多くはデータセット固有の学習と整備された注釈に依存しており、開集合の状況における汎化が制限されている。大規模視覚言語モデル（LVLM）に基づく最近のゼロショット手法はこの依存を緩和するが、時間的連続性と構造化された推論に欠けることが多い。本研究は、VADを逐次的な認知推論タスクとして再定式化する、完全に学習不要な枠組みCog-VADUを提案する。Cog-VADUは、LVLMを動画セグメントにわたる再帰的な推論連鎖へと展開するChain-of-Anomaly Detection Thought Prompting（CoADTP）を導入する。構造化された根拠を時間にわたって伝播させることで、モデルは暗黙の時間的記憶を保持し、複雑な異常と動きの激しい正常な活動とを頑健に識別できる。信頼性を高めるため、テキストの根拠を視覚埋め込みと整合させるクロスモーダル再ランキング段階をさらに設計し、洗練された安定した予測のために意味的一貫性と時間的整合性を強制する。複数の公開VADベンチマークでの広範な実験により、Cog-VADUが競争力のあるゼロショット性能を達成することが示された。さらに、モデル間評価により、CoADTPがモデルに依存しない形で推論ベースの異常検知を一貫して改善し、実世界の応用に向けて解釈可能で汎化可能な異常理解を提供することが示された。",
+    "nextReads": [
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)",
+        "id": null
+      },
+      {
+        "label": "Learning Temporal Regularity in Video Sequences (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2610.01721v1": {
+    "titleJa": "パンタグラフ・架線系の異常検知と局在化",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "映像監視により得たパンタグラフの架線高さと偏位（スタッガー）の測定値を、列車ルートの名目GPS座標と位置合わせして局在化し、そのうえで集合異常検知によりパンタグラフ・架線系（PCS）の健全性を評価する枠組みを提案している。",
+    "whatEn": "Proposes a framework that localizes pantograph-catenary height and stagger measurements obtained from video monitoring by aligning them with nominal GPS coordinates of the route, and then applies collective anomaly detection to assess PCS health.",
+    "novel": "著者らは、既存の産業用の映像監視（CNNによる測定）が列車ルートの地理的位置を考慮していない点に対し、GPS座標に基づく測定値の局在化と集合異常検知を組み合わせた枠組みを提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty over existing industrial CNN-based video monitoring, which they say does not account for the train route's geographic location, by combining GPS-based localization of PCS measurements with collective anomaly detection.",
+    "method": "映像監視から得たPCSの高さと偏位の測定値を、基準ルートの名目GPS座標と位置合わせして局在化し、その後、集合異常検知の手法を適用してPCSの健全性を評価する。",
+    "methodEn": "Localizes PCS height/stagger measurements by aligning them with the nominal GPS coordinates of the reference route, then applies collective anomaly detection to evaluate the health condition of the PCS.",
+    "validation": "鉄道輸送会社が提供した実環境の産業データセットを用い、イタリアの鉄道路線における複数の列車運行のPCS高さ・偏位を対象とした事例研究で、局在化と検知の性能を評価したと述べている。定量的な結果はアブストラクトに記載されていない。",
+    "validationEn": "Localization and detection performance are assessed in a case study using a real-world industrial dataset from a railway transportation company, covering PCS height/stagger across several train journeys on Italian routes. Quantitative results are not given in the abstract.",
+    "discussion": "アブストラクトは限界を明示しておらず、定量的な性能、比較対象のベースライン、データの規模、異常の定義、他の路線や条件への一般化についても記載がない。",
+    "discussionEn": "The abstract does not explicitly state limitations, and gives no quantitative performance, baselines, dataset size, anomaly definition, or evidence of generalization to other routes or conditions.",
+    "abstractJa": "パンタグラフ・架線系（PCS）の監視は、パンタグラフと鉄道インフラの健全性に関する知見をもたらす。近年の産業用ソリューションは、畳み込みニューラルネットワークを用いた映像監視により、パンタグラフの架線高さと偏位（スタッガー）を追跡している。しかし、これらのソリューションは列車ルートの地理的位置を考慮していない。そこで本論文は、(1) PCSの高さ・偏位を、基準ルートの名目GPS座標との位置合わせによって局在化すること、(2) PCSの健全性を評価するための集合異常検知、という新たな枠組みを提案する。本手法の局在化および検知性能を、鉄道輸送会社が提供した実環境の産業データセットに基づく事例研究に適用して評価する。このデータセットは、イタリアの鉄道路線にわたる複数の列車運行におけるPCSの高さ・偏位を含む。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Learning Temporal Regularity in Video Sequences (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2610.01530v1": {
+    "titleJa": "予測のタイミングを校正する：余寿命予測のための多目的ハイパーパラメータ最適化",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "余寿命予測",
+    "taskEn": "Remaining Useful Life Prediction",
+    "proposedMethod": null,
+    "datasets": [
+      "NASA C-MAPSS",
+      "BackBlaze"
+    ],
+    "what": "予知保全における余寿命（RUL）予測では、早すぎる予測と遅すぎる予測の誤差が非対称な影響を持つにもかかわらず、通常は単一の精度指標で最適化されることに着目し、最適化の目的そのものを設計変数として扱って、単一目的と多目的の定式化を比較している。",
+    "whatEn": "Treats the hyperparameter optimization objective itself as a design variable for remaining useful life prediction, comparing single-objective R-squared maximization, single-objective NASA scoring function minimization, and a multi-objective NSGA-II formulation across five architectures.",
+    "novel": "著者らは、RUL予測で対称的な精度指標を最適化する従来の方法に対し、最適化の目的を設計変数として扱い、多目的探索によって早期予測と遅延予測の校正を改善できることを示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in treating the optimization objective as a design variable, showing that multi-objective search can calibrate early versus late prediction timeliness in RUL modeling, rather than optimizing a single symmetric accuracy metric.",
+    "method": "MLP、LSTM、XGBoost、TCN、Transformerの5つのアーキテクチャを、R²の最大化、NASAスコア関数の最小化、両者を同時に最適化する多目的定式化の3条件で評価する。多目的探索にはNSGA-IIを用い、パレート選択にはEntropy-CRITIC重み付けを用いる。",
+    "methodEn": "Evaluates five architectures (MLP, LSTM, XGBoost, TCN, Transformer) under three regimes: R-squared maximization, NASA scoring function minimization, and a joint multi-objective formulation using NSGA-II with Entropy-CRITIC weighting for Pareto selection.",
+    "validation": "NASA C-MAPSSとBackBlazeのベンチマークで、計75のモデル・データセット・戦略の組み合わせを評価した。C-MAPSSでは、いずれの戦略も同程度の精度（R²約0.89）に達したが、多目的最適化により方向性の不均衡が約33%低減したと報告している。BackBlazeでは目的同士が対立的になり、大きな一般化ギャップ（最良R²約0.34）が見られたとしている。",
+    "validationEn": "Seventy-five model-dataset-strategy combinations were assessed on NASA C-MAPSS and BackBlaze. On C-MAPSS, all strategies reached comparable accuracy (R-squared about 0.89), and multi-objective optimization reportedly reduced directional imbalance by about 33%. On BackBlaze, the objectives became conflicting and a substantial generalization gap appeared (best R-squared about 0.34).",
+    "discussion": "モデルの順位は構成に依存し、単純なアーキテクチャが深い時系列モデルを頻繁に上回ったと述べられている。BackBlazeでは目的が対立し一般化が弱かった。アブストラクトは、2つのベンチマークを超える一般化については述べていない。",
+    "discussionEn": "The abstract reports that model rankings are configuration-dependent and that simpler architectures frequently outperform deeper temporal models, and notes weak generalization and conflicting objectives on BackBlaze. It does not address generalization beyond these two benchmarks.",
+    "abstractJa": "予知保全において、余寿命（RUL）予測の早すぎる誤差と遅すぎる誤差は非対称な影響をもたらすが、ハイパーパラメータ最適化は通常、両方向を同等に扱う単一の精度指標を対象とする。本研究は、最適化の目的そのものを設計変数として扱う。5つのアーキテクチャ（MLP、LSTM、XGBoost、TCN、Transformer）を、R²の単一目的最大化、NASAスコア関数の単一目的最小化、そして両基準を同時に最適化する多目的定式化という3つの条件で評価する。多目的探索はNSGA-IIを用い、パレート選択にはEntropy-CRITIC重み付けを用いる。NASA C-MAPSSターボファンエンジンとBackBlazeハードディスクドライブのベンチマークで、75のモデル・データセット・戦略の組み合わせを評価する。C-MAPSSでは、全戦略が同程度の精度（R²≈0.89）を達成したが、多目的最適化は方向性の不均衡を約33%低減し、早期予測と遅延予測の校正を改善した。モデルの順位は構成に依存し、単純なアーキテクチャが深い時系列モデルを頻繁に上回った。BackBlazeでは、目的同士が相補的な関係から対立的な関係に変化し、Entropy-CRITIC重みの発散と大きな一般化ギャップ（最良R²≈0.34）が生じた。これらの結果は、最適化の目的が予後的な振る舞いを実質的に形作ること、そして多目的探索がRUL予測における予測のタイミングを校正する実践的な仕組みであることを示している。",
+    "nextReads": [
+      {
+        "label": "A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II (2002)",
+        "id": null
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2610.01364v1": {
+    "titleJa": "スキルベース・スマート製造のためのLLM駆動型マルチエージェント制御",
+    "domain": "general",
+    "setting": null,
+    "task": "生産制御",
+    "taskEn": "Manufacturing Control",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "各工場モジュールにLLMベースのエージェントを一つずつ割り当て、そのモジュールのスキルをOPC UA経由で公開するMCPツールサーバと組み合わせ、MQTTで協調させる枠組みを提案している。オーケストレータ型、peer-to-peer型、単一型の3つのエージェント構成を、六モジュールの六角形工場のシミュレーションで比較している。",
+    "whatEn": "Proposes pairing each factory module with an LLM agent and an MCP tool server that exposes the module's skills via OPC UA, with agents coordinating over MQTT. It compares orchestrator, peer-to-peer, and monolithic agent architectures in a simulated six-module hexagonal factory.",
+    "novel": "著者らは、LLMエージェントをオフラインでの生産シーケンス生成と、オンラインでの稼働中の実行時故障への対応の両方に用いる点、そして標準化されたMCPツール、MQTTベースのエージェント間通信、リアルタイムの状態注入を再現可能な基盤として示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using LLM agents both offline for production-sequence generation and online for runtime faults, with standardized MCP tooling, MQTT-based inter-agent communication, and real-time state injection presented as a reproducible foundation.",
+    "method": "各工場モジュールに専用のLLMエージェントとMCPツールサーバを対応させ、モジュールのスキルをOPC UAのメソッド呼び出しとして公開する。エージェントはMQTTで協調し、工場状態のリアルタイム更新によって状況を把握する。",
+    "methodEn": "Pairs each factory module with a dedicated LLM agent and an MCP tool server that exposes the module's skills as OPC UA method calls. Agents coordinate over MQTT and are grounded by real-time updates of the factory state.",
+    "validation": "六モジュールの六角形工場のシミュレーションで、複雑さの増す9つの生産課題について3つのアーキテクチャを比較した。単一型とpeer-to-peer型は平均解決率93%で最も高く、オーケストレータ型は搬送ベルトの静かな故障を10回すべてで解決したと報告している。明示的な故障処理ロジックがなくても、故障診断に類似した振る舞いが現れたとしている。",
+    "validationEn": "Three architectures were compared across nine production challenges of increasing complexity in a simulation of a six-module hexagonal factory. The monolithic and peer-to-peer architectures reportedly achieved the highest mean solve rate (93%), while the orchestrator resolved a silent conveyor-belt fault in all ten runs. Emergent fault-diagnosis behavior is reported without explicit failure-handling logic.",
+    "discussion": "評価はシミュレーション上で行われており、実機の工場での検証はアブストラクトに記載されていない。課題は九つに限られており、他の生産条件への一般化についての記述はない（推察）。",
+    "discussionEn": "The evaluation is carried out in simulation, and the abstract reports no deployment on a physical factory. The set of nine challenges is limited, and the abstract does not address generalization to other production conditions (an inference from the abstract).",
+    "abstractJa": "工場は、製品のカスタマイズ性が高く小ロットの生産へと移行しており、柔軟で再構成可能な自動化システムを頻繁に再プログラムすることが求められている。LLMベースのエージェントは、二つの相補的な役割で配備できる。オフラインでは決定論的な生産シーケンスを生成してプログラミングの工数を削減し、オンラインでは稼働中の機械を操作して、静的なプログラムでは予測できない実行時の故障に対処する。本研究では、各工場モジュールに専用のLLMベースのエージェントと、そのモジュールのスキルをOPC UAのメソッド呼び出しを介して公開するMCPツールサーバを対応させる方式を提案する。エージェントはMQTTを介して協調し、工場状態のリアルタイム更新によって状況が与えられる。物理的な六モジュール六角形工場をシミュレーションで再現した環境において、複雑さの増す9つの生産課題にわたり、3つのエージェントアーキテクチャ（オーケストレータ型、peer-to-peer型、単一型）を比較する。これには、静かなハードウェア故障の検知も含まれる。単一型とpeer-to-peer型はいずれも平均解決率93%で最も高く、オーケストレータ型は、ブロックされた区間の周囲でプレートを自律的に迂回させることにより、搬送ベルトの静かな故障を10回すべてで解決した。すべてのアーキテクチャは、明示的な故障処理ロジックなしに、創発的な故障診断の振る舞いを示した。これにより、標準化されたMCPツール、MQTTベースのエージェント間通信、リアルタイムの状態注入が、LLMでプログラムされるスマート製造のための実用的で再現可能な基盤になりうることが示された。",
+    "nextReads": [
+      {
+        "label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)",
+        "id": null
+      },
+      {
+        "label": "Language Models are Few-Shot Learners (2020)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2610.01250v1": {
+    "titleJa": "ホスト侵入検知のための資源認識型挙動再構成と階層的意味学習フレームワーク（ReSHID）",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Host Intrusion Detection",
+    "proposedMethod": "ReSHID",
+    "datasets": [],
+    "what": "システムコール列を、主体の同一性解決とファイル記述子のライフサイクル追跡により意味的に連続した列へと再構成し、さらに主体間関係を含む軽量な主体挙動グラフ上で階層的に学習する、ホストベース侵入検知（HIDS）のフレームワークReSHIDを提案している。",
+    "whatEn": "Proposes ReSHID, a host-based intrusion detection framework that reconstructs semantically continuous system-call sequences by resolving subject identity across PID namespaces and tracking file-descriptor lifecycles, then learns hierarchically over a lightweight subject behavior graph.",
+    "novel": "著者らは、システムコールを元の実行順で扱う既存手法に対し、列を主体と資源に沿って再編成することでより識別的な表現が得られること、および主体間関係を含む軽量な挙動グラフ上のGATv2で複数の主体にまたがる攻撃を捉えられることを主張している。",
+    "novelEn": "The authors claim that reorganizing raw syscall sequences by subject and resource yields more discriminative representations than the original execution order, and that a lightweight subject behavior graph processed with GATv2 captures attacks involving multiple subjects.",
+    "method": "PID名前空間をまたぐ主体の同一性と関係の解決を二部マッチング問題として定式化し、ファイル記述子のライフサイクルを追跡して同じリソースを指す記述子を関連付けることで、システムコール列を再構成する。抽出した特徴を、主体間関係を含む軽量な主体挙動グラフに整理し、GATv2で協調パターンを捉える。",
+    "methodEn": "Casts subject identity and relationship resolution across PID namespaces as a bipartite matching problem, tracks file descriptor lifecycles to associate descriptors that refer to the same resource, and organizes features into a lightweight subject behavior graph in which GATv2 captures coordination patterns.",
+    "validation": "再構成と検知手法の組み合わせによりHIDSの性能が向上することを示したと報告している。線形分類器という軽量な構成でも、比較した全手法の中で最良のF1スコア（98.64%）、ROC-AUC（99.80%）、PR-AUC（98.10%）を達成したとし、生の列およびMGFEと比べてn-gram特徴量をそれぞれ約75.2%および44.1%削減したと述べている。",
+    "validationEn": "Reported to improve HIDS performance when sequence reconstruction is combined with the detection method. Even with a lightweight linear classifier, the method reportedly achieves the best F1 (98.64%), ROC-AUC (99.80%), and PR-AUC (98.10%) among compared methods, with about 75.2% and 44.1% fewer n-gram features than raw sequences and MGFE, respectively.",
+    "discussion": "アブストラクトは、使用したデータセットの名称、評価プロトコル、ベースラインの詳細、そして再構成処理自体の計算コストを明示していない。「資源認識型」を掲げているものの、資源消費に関する具体的な測定値は示されていない。",
+    "discussionEn": "The abstract does not name the dataset or evaluation protocol, detail the baselines, or report the computational cost of the reconstruction step itself, despite its resource-aware framing.",
+    "abstractJa": "システムコール（syscall）は、実行中のプログラムとOSカーネルの間の重要なやり取りを記録し、クラウドおよびその他の現代的なコンピューティング環境に展開されるホストベース侵入検知システム（HIDS）に、きめ細かく侵襲性の低いデータを提供する。しかし、既存の手法は、複数のプロセスからの列が交錯した元の実行順序でシステムコールをモデル化することが多く、有益なパターンを抽出しにくい。このことから、二つの問いが生じる。生のシステムコール列は、より識別的な表現が得られるように再編成できるのか。また、再編成された列から複雑な攻撃パターンをどのように効果的に学習できるのか。本研究は、ホスト侵入検知のための資源認識型の挙動再構成および階層的意味学習フレームワークReSHIDを提案する。これは、システムコールの意味的不変量を活用し、PID名前空間をまたぐ主体の同一性と関係の解決を二部マッチング問題として扱い、同じリソースを指す記述子を関連付けるためにファイル記述子（FD）のライフサイクルを追跡することで、意味的に連続した列を再構成する。さらに、これらの列から抽出された特徴は、主体間の関係を含む軽量な主体挙動グラフに整理され、GATv2が重要な協調パターンを捉えて、複数の主体が関与する複雑な攻撃をモデル化する。実験結果は、列の再構成と検知手法を組み合わせることでHIDSの性能が向上しうることを示している。線形分類器のような軽量な分類器であっても、本手法は比較した全手法の中で、F1スコア（98.64%）、ROC-AUC（99.80%）、PR-AUC（98.10%）において最良の結果を達成し、生の列およびMGFEと比べて、n-gram特徴量をそれぞれ約75.2%および44.1%削減している。",
+    "nextReads": [
+      {
+        "label": "Graph Attention Networks v2: How Attentive Are Graph Attention Networks? (2022)",
+        "id": null
+      },
+      {
+        "label": "A Sense of Self for Unix Processes (1996)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2610.01223v1": {
+    "titleJa": "LLMに検知器を書かせる：時系列異常検知のためのコンパクトで解釈可能な検知器の自律的発見",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "時系列異常検知",
+    "taskEn": "Time-Series Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "TSB-AD"
+    ],
+    "what": "大規模言語モデルを検知器そのものではなく、検知器の作者として用いる。リーク防止の目的関数のもとで、単一の短いNumPyプログラムを反復的に編集する自律的な研究ループにより、単変量・多変量の時系列それぞれに対するコンパクトで解釈可能な検知器を発見している。",
+    "whatEn": "Uses a large language model as the author of a detector rather than the detector itself. An autonomous loop repeatedly edits a single short NumPy program under a leakage-free objective, discovering compact, interpretable detectors for univariate and multivariate time series.",
+    "novel": "著者らは、LLMを検知器として用いるのではなく、検知器のプログラムを自律的に探索させるという役割の転換を新規性として主張している。局所的なスペクトル特徴と共分散を考慮した距離を用いる発見された検知器は、TSB-ADベンチマークで複数の指標にわたり強力なベースラインを上回ると報告している。",
+    "novelEn": "The authors claim novelty in using an LLM as the author of an interpretable detector program rather than as the detector itself. The discovered detectors, which use local spectral features and a covariance-aware distance, are reported to lead strong baselines on TSB-AD across metrics.",
+    "method": "大規模言語モデルが、リーク防止の目的関数のもとで単一の短いNumPyプログラムを繰り返し編集し、最も高いスコアの検知器を保持する。検知器は短いウィンドウを局所的なスペクトル特徴で記述し、学習区間の分布と共分散を考慮した距離で比較する。",
+    "methodEn": "An LLM repeatedly edits a single short NumPy program under a leakage-free objective, keeping the best-scoring detector. The detectors describe short windows by local spectral features and compare them with the training-region distribution using a covariance-aware distance.",
+    "validation": "TSB-ADベンチマークにおいて、発見された単変量・多変量の検知器が、Time-RCDを含む古典、深層学習、基盤モデルの最強のベースラインを複数の指標で上回ったと報告している。多変量検知器は、同程度の性能を示すすべてのベースラインより高速だったとしている。具体的な指標の数値はアブストラクトに記載されていない。",
+    "validationEn": "On the TSB-AD benchmark, the discovered univariate and multivariate detectors reportedly lead the strongest classical, deep, and foundation-model baselines (including Time-RCD) across metrics, and the multivariate detector is faster than every similarly performing baseline. Specific metric values are not given in the abstract.",
+    "discussion": "アブストラクトは、使用したLLMの種類、探索の反復回数や計算予算、具体的な指標値、リーク防止目的関数の詳細を示していない。また、TSB-ADを超える汎化についても記述がない。",
+    "discussionEn": "The abstract does not specify the LLM used, the number of search iterations or compute budget, numerical metric values, or details of the leakage-free objective, and does not address generalization beyond TSB-AD.",
+    "abstractJa": "時系列異常検知は、予測精度、計算効率、解釈可能性の間でトレードオフを伴う。本研究では、大規模言語モデルを検知器としてではなく、検知器の作者として用いる。すなわち、リーク防止の目的関数のもとで、モデルが単一の短いNumPyプログラムを繰り返し編集し、最も高いスコアを得た検知器を保持する、自律的な研究ループである。このループにより、単変量系列と多変量系列のそれぞれについて、コンパクトな二つの検知器が発見された。これらは、短いウィンドウを局所的なスペクトル特徴で記述し、学習区間の分布と共分散を考慮した距離によって比較する。TSB-ADベンチマークにおいて、これらの検知器は、Time-RCDを含む最強の古典的、深層学習、基盤モデルのベースラインを、複数の指標で上回る。それでいて、ネットワークの学習を行わず、GPUも使用せず、さらに多変量検知器は同程度の性能を示すすべてのベースラインより高速である。したがって、LLMによるプログラム探索は、正確で効率的かつ透明性の高い検知器を得るための実用的な道筋である。",
+    "nextReads": [
+      {
+        "label": "FunSearch: Mathematical Discoveries from Program Search with Large Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "TSB-AD: Towards a Reliable Time-Series Anomaly Detection Benchmark (2024)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models Are Zero-Shot Time Series Forecasters (2023)",
+        "id": null
+      }
+    ]
+  }
+}

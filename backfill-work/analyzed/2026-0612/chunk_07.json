@@ -1,0 +1,218 @@
+{
+  "2606.07857v1": {
+    "titleJa": "小規模言語モデル訓練におけるエッジデバイス上の敵対的更新検知のためのモデル多重性",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "信頼できない異種エッジノード上での分散ファインチューニングにおけるポイズニング攻撃に対し、単一のグローバルモデルではなく複数の小規模言語モデルを独立なノード部分集合で並行訓練し、モデル間の乖離を異常信号として用いる「モデル多重性」に基づくシステムレベルの防御を提案している。",
+    "whatEn": "Proposes a system-level defense against poisoning in distributed fine-tuning of small language models on untrusted edge nodes, based on model multiplicity: several models (e.g., DistilGPT-2) are trained concurrently on independently sampled node subsets, and divergence between them is used as a signal of anomalous or adversarial behavior.",
+    "novel": "著者らは、単一のグローバルモデルを前提とする従来の頑健集約や時間的異常検知では協調的・持続的なポイズニングの検出に限界があるとした上で、異なる学習軌道をもつ複数モデルの多様性そのものを防御の信号源とする点に新規性があると主張している。",
+    "novelEn": "The authors argue that single-global-model defenses such as robust aggregation and temporal anomaly detection are limited against coordinated or persistent poisoning, and claim novelty in using the diversity of multiple models with distinct training trajectories as the defensive signal.",
+    "method": "複数の小規模言語モデルを、独立にサンプリングしたエッジノードの部分集合で並行または順次に更新し、勾配類似度・損失の推移・パラメータ分散によりモデル間の乖離を定量化する。アンサンブル平均から大きく外れたモデルに寄与したノードを隔離または重み再調整の対象とする。",
+    "methodEn": "Several small language models are updated on independently sampled subsets of edge nodes, either concurrently or in rotation. Divergence between models is quantified via gradient similarity, loss evolution, or parameter variance, and nodes contributing to a model that deviates strongly from the ensemble mean are flagged for isolation or re-weighting.",
+    "validation": "エッジ規模のシミュレーションにより、異なる異種性と攻撃条件の下で小規模言語モデル訓練を評価したと述べている。結果として、Flanders や Robust などの従来の単一モデル防御と比べて、より早期かつより信頼性の高いポイズニング検知が可能になったと報告している。",
+    "validationEn": "Evaluated through edge-scale simulations of small language model training under varying heterogeneity and attack conditions, reportedly showing earlier and more reliable poisoning detection than single-model baselines such as Flanders and Robust methods.",
+    "discussion": "アブストラクトには、シミュレーションの規模、攻撃の具体的な種類や強度、検知精度などの定量的数値、および実機デバイスでの検証有無は記載されていない。乖離指標の選び方や誤検知時の影響については言及がない。",
+    "discussionEn": "The abstract does not report simulation scale, specific attack types or strengths, quantitative detection metrics, or any evaluation on physical devices. How the divergence threshold is chosen and the effect of false positives are not discussed.",
+    "abstractJa": "エッジベースの機械学習の台頭により、モバイルおよびIoTデバイス間で言語モデルを分散的に適応させることが可能となり、プライバシー保護とリアルタイム応答性が提供されるようになった。しかし、信頼できない、あるいは異種混在のエッジノード上での言語モデルの分散ファインチューニングは、新たな脆弱性をもたらす。侵害された、または信頼性の低いデバイスは、汚染された更新を注入し、ステルス性のあるモデル操作や収束の劣化を引き起こしうる。ロバスト集約や時間的異常検知といった従来の防御は単一のグローバルモデルに対して動作するため、協調的または持続的なポイズニングの検知には限界がある。本研究は、モデル多重性に基づく新しいシステムレベルの防御を提案する。単一のグローバルモデルを保持する代わりに、本システムは複数の小規模言語モデル（例：DistilGPT-2）をローテーションまたは並行して訓練し、それぞれを独立にサンプリングされたエッジノードの部分集合で更新する。これらのモデルは異なる学習軌道の下で進化し、同一の分散集団に対する複数の独立した見方を生み出す。勾配類似度、損失の推移、またはパラメータ分散により定量化されたモデル間の乖離が、異常または敵対的な振る舞いの信号として機能する。あるモデルがアンサンブル平均から大きく逸脱した場合、システムはその寄与ノードを隔離または重み再調整の対象としてフラグを立てる。本枠組みを実装し、異なる異種性と攻撃条件の下での小規模言語モデル（SLM）訓練のエッジ規模シミュレーションで評価した。結果は、モデル多重性がFlandersやRobust手法などの従来の単一モデル防御と比べて、より早期かつより信頼性の高いポイズニング検知を可能にすることを示している。本研究の知見は、モデル進化の多様性が、資源制約のあるエッジデバイス上での安全な分散学習のための実用的かつ効果的な防御機構となりうることを示している。",
+    "nextReads": [
+      {"label": "How To Backdoor Federated Learning (2018)", "id": null},
+      {"label": "Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates (2018)", "id": null},
+      {"label": "Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent (2017)", "id": null}
+    ]
+  },
+  "2606.07804v2": {
+    "titleJa": "耐サイバー攻撃V2X侵入検知・緩和のための通信認識型量子インスパイア強化学習",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "CA-QIRL",
+    "datasets": [
+      "CICIDS2017",
+      "CAN-MIRGU",
+      "ROAD",
+      "VeReMi"
+    ],
+    "what": "IoV（車車間・路車間ネットワーク）の多段階侵入に対し、通信指標を考慮したマルコフ決定過程として防御を定式化し、軽量な深層Qネットワークに量子インスパイア符号化を組み合わせたCA-QIRLにより、自律的に緩和行動を選択する枠組みを提案している。",
+    "whatEn": "Formulates V2X defense as a communication-aware Markov Decision Process and proposes CA-QIRL, a lightweight deep Q-Network framework with quantum-inspired encoding that autonomously selects mitigation actions against multi-stage intrusions in Internet of Vehicles networks.",
+    "novel": "著者らは、侵入、移動性、RSU、通信指標を統合した通信認識型の意思決定定式化と、誤検知・見逃し・遅延・パケット損失・RSU過負荷を同時に罰する費用関数を組み合わせた点が新規であると主張している。",
+    "novelEn": "The authors claim novelty in combining a communication-aware MDP formulation that integrates intrusion, mobility, RSU and communication metrics with a cost function penalizing false negatives, false positives, delay, packet loss and RSU overload.",
+    "method": "量子インスパイア符号化、回転探索、干渉報酬を組み込んだ軽量な深層Qネットワークを用い、侵入・移動性・RSU・通信の各指標を観測して最適な緩和行動を選択する。費用関数により検知精度と通信品質の両方を考慮する。",
+    "methodEn": "A lightweight deep Q-Network integrates quantum-inspired encoding, rotation exploration and an interference reward. The agent observes intrusion, mobility, RSU and communication metrics and selects mitigation actions under a cost function that balances detection errors and communication quality.",
+    "validation": "車両侵入データセットおよびモビリティを考慮したV2X simulationでの実験により、CICIDS2017で97.89%、CAN-MIRGUで80.31%の競合する検知精度を達成し、最先端のアンサンブル手法より推論遅延が低いと報告している。エンドツーエンド遅延とChannel Busy Ratioはそれぞれ最大95.7%と90%低下し、ROADとVeReMiで統計的有意性を確認したとしている。",
+    "validationEn": "Experiments on vehicular intrusion datasets and a mobility-aware V2X simulation reportedly yield 97.89% accuracy on CICIDS2017 and 80.31% on CAN-MIRGU, competitive with state-of-the-art ensembles and with lower inference latency, plus reductions of up to 95.7% in end-to-end delay and 90% in Channel Busy Ratio, with statistical significance reported on ROAD and VeReMi.",
+    "discussion": "アブストラクトには、CAN-MIRGUでの精度（80.31%）が他データセットより低い点の要因分析、比較対象となったアンサンブル手法の名称、シミュレーション条件の詳細、および実車や実ネットワークでの検証については記載されていない。",
+    "discussionEn": "The abstract does not analyze why accuracy on CAN-MIRGU is lower than on CICIDS2017, does not name the ensemble baselines, does not detail the simulation settings, and does not mention validation on real vehicles or networks.",
+    "abstractJa": "スマートシティは重要なサービスをIoV（Internet of Vehicles）ネットワークに依存している。しかし、この広範な接続性は攻撃面を拡大し、車両システムを進化するサイバー脅威にさらしている。従来の静的な防御は、この動的で多段階の侵入に自律的に適応することが難しい。これに対処するため、我々は自律的なサイバー防御のための軽量な深層Qネットワークアーキテクチャに基づく通信認識型量子インスパイア強化学習（CA-QIRL）枠組みを提案する。V2X防御は通信認識型マルコフ決定過程（MDP）として定式化される。エージェントは侵入、移動性、路側機（RSU）、および通信指標を観測し、最適な緩和行動を選択する。CA-QIRLは量子インスパイア符号化、回転探索、干渉報酬を統合し、さらに誤検知、見逃し、遅延、パケット損失、RSU過負荷を罰する費用関数と組み合わせる。車両侵入データセットおよびモビリティを考慮したV2X simulationでの実験的評価は、頑健な性能を示している。CA-QIRLはCICIDS2017で97.89%、CAN-MIRGUで80.31%の競合する検知精度を達成し、推論遅延において最先端のアンサンブル手法を上回る。さらに、エンドツーエンド遅延とChannel Busy Ratio（CBR）は最大95.7%と90%低下する。ROADおよびVeReMiで統計的有意性が確認されている。これらの知見は、CA-QIRLが次世代のV2XおよびIoVネットワークにとって高い実用性と耐性を備えた防御機構であることを示している。",
+    "nextReads": [
+      {"label": "VeReMi: A Dataset for Comparable Evaluation of Misbehavior Detection Mechanisms in VANETs (2018)", "id": null},
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null},
+      {"label": "Playing Atari with Deep Reinforcement Learning (2013)", "id": null}
+    ]
+  },
+  "2606.07796v2": {
+    "titleJa": "部分観測下のV2Xネットワークにおける適応的サイバー防御のための振幅信念強化学習",
+    "domain": "structured",
+    "setting": null,
+    "task": "サイバー防御",
+    "taskEn": "Adaptive Cyber Defense",
+    "proposedMethod": "Q-BIRD",
+    "datasets": [],
+    "what": "攻撃者の意図が隠れた部分観測のV2X環境を逐次意思決定問題として定式化し、複素数値の正規化信念状態を用いる振幅信念強化学習Q-BIRDを提案して、PPOによる費用考慮型の緩和行動の選択を行う枠組みを示している。",
+    "whatEn": "Formulates IoV cyber defense as a partially observable sequential decision problem and proposes Q-BIRD, an amplitude-belief reinforcement learning framework that represents attacker intent with a normalized complex-valued belief state and uses PPO to select cost-aware mitigation actions.",
+    "novel": "著者らは、古典的なベイズ信念の代わりに、振幅ベースの複素数値信念状態を用いて攻撃者の意図確率を表現する点が新規であり、これによりサイバー防御の安定性と通信信頼性の双方が改善されると主張している。",
+    "novelEn": "The authors claim novelty in representing uncertainty over hidden attacker intent with an amplitude-based complex-valued belief state, rather than classical Bayesian belief, and argue that this improves both cyber-defense stability and V2X communication reliability.",
+    "method": "攻撃者の隠れた意図に関する不確実性を正規化された複素数値の信念状態で表し、振幅を意図確率へ変換する。得られた信念特徴量を用いてProximal Policy Optimizationによる防御者が費用を考慮した緩和行動を選択する。",
+    "methodEn": "Uncertainty about hidden attacker intent is represented by a normalized complex-valued belief state whose amplitudes are converted into intent probabilities. The resulting belief features feed a Proximal Policy Optimization defender that selects cost-aware mitigation actions.",
+    "validation": "SUMO-OMNeT++およびVeins による V2X 共シミュレーション環境で実験を行い、古典的ベイズ信念を用いたPPOと比べて平均累積被害が36.0±5.5から28.0±3.0へ、被害分散が12.0±2.8から6.0±1.5へ低減したと報告している。攻撃成功率、生存確率、パケット配信率、遅延、スループット、可用性などの通信指標も示され、SHAP、LIME、Grad-CAMによる説明可能性分析では信念関連特徴量の寄与が強いことが示唆されたとしている。",
+    "validationEn": "Co-simulation in SUMO-OMNeT++ and Veins reportedly reduces mean cumulative damage from 36.0±5.5 to 28.0±3.0 and damage variance from 12.0±2.8 to 6.0±1.5 versus PPO with classical Bayesian belief, along with lower attack success rate and higher survival probability and communication metrics. SHAP, LIME and Grad-CAM analyses are reported to suggest that belief-related features contribute strongly to decisions.",
+    "discussion": "アブストラクトでは、比較対象は古典的ベイズ信念を用いたPPOのみで、他の既存IoV侵入検知手法との比較は示されていない。また、説明可能性の結果は「示唆する」にとどまり、因果的な寄与を確立するものではない。シミュレーション環境と実ネットワークとの差異についての言及もない。",
+    "discussionEn": "The only comparison in the abstract is against PPO with classical Bayesian belief; comparisons with other IoV intrusion-detection approaches are not reported. The explainability results are described as suggestive rather than conclusive, and the abstract does not address differences between simulation and real networks.",
+    "abstractJa": "IoV（Internet of Vehicles）は、悪意ある車両が防御機構を回避しうる、部分的にしか観測できず敵対的なV2X通信環境を生み出す。既存のIoV侵入検知手法は、適応的な攻撃者行動の下での逐次的な緩和への支援が限られている。本論文は、IoVのサイバー防御を部分観測下の逐次意思決定問題として定式化し、振幅信念強化学習の枠組みであるQuantum Belief-Integrated Reinforcement Defense（Q-BIRD）を提案する。Q-BIRDは、隠れた攻撃者の意図に対する不確実性を正規化された複素数値の信念状態で表現し、振幅を意図確率へ変換する。得られた信念特徴量は、費用を考慮した緩和行動を選択するProximal Policy Optimizationの防御者に用いられる。実験はSUMO-OMNeT++およびVeins V2X共シミュレーション環境で行われた。古典的ベイズ信念を用いたPPOと比較して、Q-BIRDは平均累積被害を36.0±5.5から28.0±3.0へ、被害分散を12.0±2.8から6.0±1.5へ低減する。攻撃成功率は0.05±0.02に低下し、生存確率は0.96±0.02に上昇する。通信レベルの結果は、Q-BIRDがパケット配信率0.94±0.02、遅延45±6ミリ秒、スループット3.60±0.15 Mbps、サービス可用性0.95±0.02を維持することを示している。SHAP、LIME、Grad-CAMを用いた説明可能性分析は、信念関連特徴量が緩和判断に強く寄与することを示唆している。これらの結果は、部分観測下において振幅ベースの信念モデリングがサイバー防御の安定性とV2X通信の信頼性の双方を向上させうることを示している。",
+    "nextReads": [
+      {"label": "Proximal Policy Optimization Algorithms (2017)", "id": null},
+      {"label": "Human-level control through deep reinforcement learning (2015)", "id": null},
+      {"label": "VeReMi: A Dataset for Comparable Evaluation of Misbehavior Detection Mechanisms in VANETs (2018)", "id": null}
+    ]
+  },
+  "2606.07716v1": {
+    "titleJa": "SHIELD-IDS：侵入検知システムのための構造的に異種なアンサンブルと多層防御",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "IDS-Anta++",
+    "datasets": [
+      "CIC-IDS-2017",
+      "CEC-CIC-IDS-2018",
+      "CIC-DDoS-2019"
+    ],
+    "what": "機械学習型侵入検知システムに対する敵対的摂動への耐性を高めるため、既存のIDS-Antaに勾配ブースティング（XGBoost、LightGBM）を加えて分類器プールの構造的多様性を広げ、さらに孤立森による異常スクリーニング、中央値による特徴量平滑化、6方向の多数決投票からなる三層のブラックボックス防御で包んだIDS-Anta++を提案している。",
+    "whatEn": "Proposes IDS-Anta++, which extends the IDS-Anta ensemble with XGBoost and LightGBM and wraps it in a three-layer black-box defense (Isolation Forest screening, median feature smoothing and six-way majority voting) to improve robustness of ML-based intrusion detection against adversarial perturbations.",
+    "novel": "著者らは、IDS-Antaの分類器プールが敵対的耐性のために十分な構造的多様性を欠いていたという認識の下、勾配ブースティングモデルの追加と三層の防御構造を組み合わせることで耐性を高めた点に新規性があると主張している。",
+    "novelEn": "The authors argue that the IDS-Anta classifier pool lacked sufficient structural diversity for adversarial robustness, and claim novelty in extending it with gradient boosting models and wrapping it in a three-layer black-box defense.",
+    "method": "Z-score正規化、特異値分解、Thompson Samplingを用いたマルチアームドバンディットによる分類器選択を基盤とし、XGBoostとLightGBMを加えたアンサンブルを、孤立森による異常スクリーニング、中央値による特徴量平滑化、6方向の多数決投票で防御する。",
+    "methodEn": "Builds on IDS-Anta's Z-score normalization, SVD and Multi-Armed Bandit classifier selection with Thompson Sampling, extends the pool with XGBoost and LightGBM, and applies three defensive layers: Isolation Forest anomaly screening, median feature smoothing and six-way majority voting.",
+    "validation": "CIC-IDS-2017、CEC-CIC-IDS-2018、CIC-DDoS-2019で、FGSMおよびZOO攻撃の下で実験を行い、クリーンデータで99%を超える検知精度を確認し、ベースラインのIDS-Anta構成に対して敵対的条件下で測定可能な頑健性の向上を示したと報告している。",
+    "validationEn": "Experiments on CIC-IDS-2017, CEC-CIC-IDS-2018 and CIC-DDoS-2019 under FGSM and ZOO attacks reportedly confirm detection accuracy above 99% on clean data and measurable robustness gains under adversarial conditions relative to the baseline IDS-Anta configuration.",
+    "discussion": "アブストラクトには、敵対的攻撃の強度やパラメータ、防御の計算コスト、適応型攻撃者（防御構造を知る攻撃者）への耐性、および敵対的条件下での具体的な精度数値は記載されていない。",
+    "discussionEn": "The abstract does not give attack strengths or parameters, computational overhead of the three-layer defense, robustness against adaptive attackers who know the defense, or the specific accuracy values under adversarial conditions.",
+    "abstractJa": "機械学習（ML）ベースの侵入検知システム（IDS）に対して、ネットワークフローの特徴量への知覚困難な摂動が体系的に分類器を誤らせ、悪意あるトラフィックを正常と受け入れさせるという、深刻かつ増大する脅威が存在する。IDS-Antaの枠組みは、Z-score正規化、特異値分解（SVD）、およびThompson Samplingを用いたマルチアームドバンディット（MAB）による分類器選択によりこの問題に部分的に対処しているが、その分類器プールは敵対的耐性のために十分な構造的多様性を欠いている。本研究は、IDS-Anta++を導入する。これはXGBoostとLightGBMの勾配ブースティングモデルをアンサンブルに組み込み、拡張されたプールを三層のブラックボックス防御で包むものである。三層とは、孤立森（Isolation Forest）による異常スクリーニング、中央値による特徴量平滑化、および6方向の多数決投票である。CIC-IDS-2017、CEC-CIC-IDS-2018、CIC-DDoS-2019において、高速勾配符号法（FGSM）およびゼロ次最適化（ZOO）攻撃の下で行った実験は、クリーンデータでの検知精度が99%を超えることを確認し、敵対的条件下でベースラインのIDS-Anta構成に対して測定可能な頑健性の向上を示している。",
+    "nextReads": [
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null},
+      {"label": "Deep Learning Approach for Intelligent Intrusion Detection System (2019)", "id": null},
+      {"label": "Intriguing properties of neural networks (2013)", "id": null}
+    ]
+  },
+  "2606.07282v1": {
+    "titleJa": "IoT侵入検知の再考：ルーティング指標への無線特徴量の追加",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "RPLベースのIoTネットワークにおける機械学習型侵入検知が主にルーティング層の特徴量に依存している点に着目し、送信（TX）および受信（RX）の無線特徴量を加えることでLSTMベースのIDSの検知性能が向上するかを、複数の攻撃種別とネットワーク規模の下で検証している。",
+    "whatEn": "Investigates whether adding transmit (TX) and receive (RX) radio features to the standard RPL routing features improves detection in an LSTM-based intrusion detection system for RPL-based IoT networks, across three attack types and varying network sizes.",
+    "novel": "著者らは、RPL-IoT向け侵入検知が従来ルーティング層の特徴量のみに依存していた点に対し、無線層のTX・RX特徴量を組み込むことで検知性能を向上させ得るという視点を示したと主張している。",
+    "novelEn": "The authors frame their contribution as showing that incorporating radio-layer TX and RX features, in addition to routing-layer features, can improve intrusion detection in RPL-based IoT networks.",
+    "method": "標準的なRPL特徴量のセットに送信（TX）および受信（RX）の無線特徴量を加え、LSTMベースの侵入検知器に入力する。DIS-Flooding、Local Repair、Worst Parentの3種類の攻撃を、異なるネットワーク規模の下で評価する。",
+    "methodEn": "Adds transmit (TX) and receive (RX) radio features to the standard RPL feature set and feeds them into an LSTM-based intrusion detector, evaluated on three attack types (DIS-Flooding, Local Repair, Worst Parent) under varying network sizes.",
+    "validation": "ルーティング層の特徴量のみを用いた場合と比べて、TXおよびRXを加えることで侵入検知器の全体的な検知性能がF1スコアで最大約4%向上し、Worst Parent攻撃で最も顕著な改善が見られたと報告している。",
+    "validationEn": "Adding TX and RX features reportedly improves overall F1-score by up to about 4% compared with routing-layer features alone, with the largest gain observed for the Worst Parent attack.",
+    "discussion": "アブストラクトには、使用したデータセットや実験環境の詳細、ネットワーク規模の具体的な範囲、誤検知率などの指標、およびTX・RX特徴量の収集に伴う計算やプライバシーへの影響については記載されていない。",
+    "discussionEn": "The abstract does not describe the dataset or testbed, the specific network sizes, metrics beyond F1-score such as false-positive rate, or the overhead and privacy implications of collecting TX and RX radio features.",
+    "abstractJa": "RPLベースのIoTネットワークに対する機械学習ベースの侵入検知システム（IDS）は、多くの場合ルーティング層の特徴量のみに依存しており、ネットワークの振る舞いを部分的にしか捉えられない。本研究では、標準的なRPL特徴量のセットとともに送信（TX）および受信（RX）の無線特徴量を組み込むことで、LSTMベースのIDSの検知性能が向上するかを検討する。DIS-Flooding、Local Repair、Worst Parentという3種類の攻撃を、異なるネットワーク規模の下で評価する。結果は、TXおよびRXを組み込むことで、ルーティング層の特徴量のみを用いた場合と比べてIDSの全体的な検知性能がF1スコアで最大約4%向上することを示しており、その中でもWorst Parent攻撃で最も顕著な利得が観測された。",
+    "nextReads": [
+      {"label": "Deep Learning Approach for Intelligent Intrusion Detection System (2019)", "id": null},
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": "1901.03407"}
+    ]
+  },
+  "2606.07102v1": {
+    "titleJa": "GP-Adapter：少数ショット分布外検知のためのガウス過程CLIP-Adapter",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "GP-Adapter",
+    "datasets": [
+      "ImageNet"
+    ],
+    "what": "凍結されたCLIP埋め込みの上に、クラスごとのワンクラスガウス過程を構築して不確実性を評価し、分散を考慮した信頼度スコアにより少数ショット分類と分布外検知を行う、学習不要の枠組みGP-Adapterを提案している。",
+    "whatEn": "Proposes GP-Adapter, a training-free framework that places class-wise one-class Gaussian Processes on frozen CLIP embeddings and fuses their predictive statistics into a variance-aware confidence score for few-shot classification and OOD detection.",
+    "novel": "著者らは、CLIPの決定論的な類似度スコアに対してガウス過程による不確実性モデリングを加え、少数ショットデータと分布シフトの下での信頼性を高める点に新規性があると主張している。",
+    "novelEn": "The authors argue that adding Gaussian Process uncertainty modeling to CLIP's deterministic similarity scores improves reliability under few-shot data and distribution shift, and claim this as their novelty.",
+    "method": "CLIPのバックボーンを微調整せずに、画像特徴にはRBFカーネル、テキストプロンプトには線形カーネルを用いたモダリティ別のクラスごとワンクラスガウス過程を構築し、その予測統計量を融合する。計算量はC個のクラスとK個のショットに対してO(CK^2)となる。",
+    "methodEn": "Without fine-tuning the CLIP backbone, builds modality-specific class-wise one-class Gaussian Processes with an RBF kernel for image features and a linear kernel for text prompts, and fuses their predictive statistics. Memory cost scales as O(CK^2) for C classes and K shots.",
+    "validation": "ImageNetおよび複数のOODベンチマークでの実験により、競合する少数ショット性能を示し、プロンプト学習のベースラインと組み合わせた場合にOOD検知を一貫して改善したと報告している。",
+    "validationEn": "Experiments on ImageNet and multiple OOD benchmarks reportedly show competitive few-shot performance and consistent OOD detection improvements when combined with prompt-learning baselines.",
+    "discussion": "アブストラクトでは、使用したOODベンチマークの名称や数、具体的な精度値、ハイパーパラメータ選択の詳細、およびK-shotキャッシュの規模が大きい場合のメモリや計算の実用上の限界については十分に記載されていない。",
+    "discussionEn": "The abstract does not name the OOD benchmarks, give specific accuracy values, detail the hyperparameter selection, or discuss practical limits of memory and computation when the K-shot cache grows.",
+    "abstractJa": "我々は、CLIP（Contrastive Language-Image Pre-training）をガウス過程（GP）による不確実性モデリングで拡張し、少数ショット分類と分布外（OOD）検知を行う学習不要の枠組みGP-Adapterを提案する。CLIPは強力なゼロショット認識を達成するが、決定論的な類似度スコアを出力し、分布シフトやデータ不足の下で重要となる不確実性の情報が限られている。GP-Adapterは、凍結されたCLIP埋め込みの上に、画像特徴にはRBFカーネル、テキストプロンプトには線形カーネルを用いたモダリティ別のクラスごとのワンクラスGPを構築し、その予測統計量を融合して、OOD検知のための分散を考慮した信頼度スコアを生成する。本手法はCLIPバックボーンの微調整を必要とせず、小さなK-shotキャッシュと軽量なハイパーパラメータ選択のみに依拠する。メモリコストはC個のクラスとK個のショットに対してO(CK^2)でスケールする。ImageNetおよび複数のOODベンチマークでの実験は、GP-Adapterが競合する少数ショット性能を提供し、プロンプト学習のベースラインと組み合わせた場合にOOD検知を一貫して改善することを示している。これは、GPに基づく不確実性モデリングとプロンプト学習の相補性を強調する。総じて、我々の結果は、確率的推論を大規模な事前学習済み視覚言語モデルと統合することで、低データかつ分布シフトのある環境における信頼性を向上させうることを示唆している。コードは https://github.com/tms-byte/GP-Adapter で公開されている。",
+    "nextReads": [
+      {"label": "Tip-Adapter: Training-free Adaption of CLIP for Few-shot Classification (2022)", "id": null},
+      {"label": "Learning to Prompt for Vision-Language Models (2021)", "id": "2109.01134"},
+      {"label": "Energy-based Out-of-distribution Detection (2020)", "id": null}
+    ]
+  },
+  "2606.14749v1": {
+    "titleJa": "幼魚の概日活動と異常検知のための自動3次元運動学的モニタリング",
+    "domain": "image",
+    "setting": null,
+    "task": "行動解析",
+    "taskEn": "Behavior Analysis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "深層学習による物体検出と両眼ステレオ視を統合し、高密度環境で飼育されるティラピア幼魚の3次元遊泳軌跡と体長を非接触で推定する表現型解析枠組みを提案し、概日の運動ベースラインや生理的ストレスの早期警告への応用を示唆している。",
+    "whatEn": "Presents a 3D behavioral phenotyping framework that combines deep-learning object detection with binocular stereo vision to non-invasively estimate body length and reconstruct 3D swimming trajectories of juvenile tilapia in high-density environments, suggesting use for circadian baselines and early stress warning.",
+    "novel": "著者らは、2次元の遠近歪みを排除して絶対空間座標から3次元速度と加速度を定量化し、自由遊泳する幼魚について真の物理的遊泳速度を初めて推定したと主張している。",
+    "novelEn": "The authors claim that by removing 2D perspective distortion and using absolute spatial coordinates, their approach quantifies true 3D velocity and acceleration and provides the first estimation of true physical swimming speeds in free-roaming juveniles.",
+    "method": "深層学習による物体検出と両眼ステレオ視を組み合わせ、魚の全長を非接触で推定し、絶対空間座標から3次元の遊泳軌跡を再構成する。これにより3次元の速度と加速度を算出する。",
+    "methodEn": "Combines deep-learning object detection with binocular stereo vision to estimate body length without contact and reconstruct 3D swimming trajectories from absolute spatial coordinates, from which 3D velocity and acceleration are computed.",
+    "validation": "アブストラクトでは、本枠組みが概日の運動ベースラインを確立できたと報告されているが、精度や再現性の定量的な評価結果は示されていない。",
+    "validationEn": "The abstract reports that the framework successfully establishes circadian locomotor baselines, but gives no quantitative accuracy or reproducibility results.",
+    "discussion": "アブストラクトには、検出や3次元再構成の精度、対象個体数や飼育条件の詳細、ストレス早期警告や生命力指標としての妥当性の検証結果は記載されていない。異常検知という表題の意味する範囲も本文からは明確でない。",
+    "discussionEn": "The abstract does not give detection or 3D reconstruction accuracy, sample sizes or rearing conditions, or validation of the framework as a stress early-warning or vitality metric. The scope of the anomaly detection in the title is not clearly described in the abstract.",
+    "abstractJa": "精密養殖は、従来の方法では瞬間的な3次元的身体運動を定量化できないため、高解像度の行動形質を追跡する際に「表現型解析のボトルネック」に直面している。これに対処するため、我々は、高密度環境で飼育されるティラピア幼魚のリアルタイム監視のために、深層学習による物体検出と両眼ステレオ視を統合した高スループットの3次元行動表現型解析枠組みを提示する。本システムは、非接触で体長を推定することを自動化し、絶対空間座標から3次元遊泳軌跡を再構成する。2次元の遠近歪みを排除することで、本手法は3次元の速度と加速度を精密に定量化し、自由遊泳する幼魚について真の物理的遊泳速度を初めて推定するものとなる。結果は、本枠組みが概日の運動ベースラインを確立することに成功し、生理的ストレスの早期警告システムとして機能し、魚の活力に関する客観的指標を提供することを示している。",
+    "nextReads": [
+      {"label": "Object Detection in 20 Years: A Survey (2019)", "id": "1905.05055"},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": "1901.03407"},
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": "2103.00020"}
+    ]
+  },
+  "2606.07031v1": {
+    "titleJa": "CF-JEPA：時系列表現学習のためのマスクなし順方向予測と非対称エンコーダ活用",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "表現学習",
+    "taskEn": "Representation Learning",
+    "proposedMethod": "CF-JEPA",
+    "datasets": [
+      "UCR",
+      "UEA",
+      "KPI",
+      "Yahoo"
+    ],
+    "what": "時系列の自己教師あり表現学習において、マスクを用いずランダムクロップを文脈として複数の時間幅の未来表現を予測するCF-JEPAを提案し、オンラインエンコーダとEMA目標エンコーダの非対称性を分類・予測・異常検知に使い分けている。",
+    "whatEn": "Proposes CF-JEPA, a mask-free self-supervised framework for time-series representation learning that uses random crops as context and predicts short-, mid- and long-horizon future representations, exploiting an asymmetry between the online and EMA target encoders by routing classification and forecasting/anomaly detection to different encoders.",
+    "novel": "著者らは、時系列JEPAの既存手法がマスクに依存して時間的連続性を損なう問題に対し、マスクを用いない順方向の多段階予測を導入し、単一の学習実行から得られる2つのエンコーダの非対称性を利用する点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in replacing masking, which disrupts temporal continuity in existing time-series JEPA variants, with multi-horizon forward prediction, and in exploiting the asymmetry between online and EMA target encoders from a single training run.",
+    "method": "ランダムクロップを文脈ビューとし、短期・中期・長期の未来の表現を時間の順方向に予測する。オンラインエンコーダは高ランクの識別的特徴を、EMA目標エンコーダは滑らかで低ランクの時間的特徴を獲得する。分類はオンラインエンコーダへ、予測と異常検知はEMA目標エンコーダへ振り分ける。",
+    "methodEn": "Uses random crops as context views and predicts short-, mid- and long-horizon future representations in the forward temporal direction. The online encoder develops higher-rank discriminative features, while the EMA target encoder develops smoother, lower-rank temporal features; classification is routed to the online encoder and forecasting or anomaly detection to the EMA encoder.",
+    "validation": "UCRおよびUEAの分類データセットで自己教師あり手法のベースラインの中で最高の平均精度と順位を達成し、多変量予測では平均二乗誤差を27%削減したと報告している。単変量予測ではランク2位、k近傍によるスコアリングの異常検知でもランク2位とされる。",
+    "validationEn": "Reportedly achieves the highest average accuracy and rank among self-supervised baselines on UCR and UEA classification, a 27% reduction in multivariate forecasting MSE at no additional training cost, and second place on univariate forecasting and on k-nearest-neighbor-scored anomaly detection.",
+    "discussion": "アブストラクトには、単変量予測や異常検知で首位を取れなかった要因の分析、予測対象のElectricity Transformer Temperature（ETT）ベンチマークの名称、比較対象となった自己教師あり手法の名称、およびクロップの長さや予測幅の設定についての詳細は記載されていない。",
+    "discussionEn": "The abstract does not analyze why the method ranks second rather than first on univariate forecasting and anomaly detection, does not name the electricity transformer temperature benchmarks or the self-supervised baselines, and does not specify crop lengths or horizon settings.",
+    "abstractJa": "時系列表現学習のための自己教師あり学習（SSL）は、2つのパラダイムに支配されている。1つは正例や負例のペアの構築に困難を抱える対照学習であり、もう1つは時系列信号の時間的連続性を乱すマスキングに基づく手法である。Joint-Embedding Predictive Architecture（JEPA）は、生の入力を再構成するのではなく表現空間で予測することで、有望な代替手段を提供する。しかし、既存の時系列JEPAの変種は依然としてマスキングに依存しており、その連続性の問題を引き継いでいる。Crop-based Forward JEPA（CF-JEPA）は、マスキングを多段階の順方向予測で置き換える、革新的なマスクなし枠組みとして提案される。ランダムクロップを文脈ビューとし、短期、中期、長期の未来の表現を時間の順方向に予測することで、時系列データに固有の時間的順序を学習信号として直接活用する。さらに、単一の学習実行から得られるオンラインエンコーダと指数移動平均（EMA）目標エンコーダの間に強い非対称性が確認される。オンラインエンコーダはより高ランクの識別的特徴を獲得し、EMA目標エンコーダはより滑らかで低ランクの時間的特徴を獲得する。この非対称性を活用し、分類はオンラインエンコーダに、予測と異常検知はEMA目標エンコーダに振り分けられ、追加の学習コストなしに多変量予測の平均二乗誤差（MSE）を27%削減する。126のUniversity of California, Riverside（UCR）および26のUniversity of East Anglia（UEA）の分類データセット、8つの変圧器温度の予測ベンチマーク、そしてKey Performance Indicator/Yahooの異常検知において、CF-JEPAは、UCRおよびUEAにおいて自己教師あり手法のベースラインの中で最高の平均精度と順位を達成し、単変量予測およびk近傍によりスコアリングされた異常検知では第2位となる。",
+    "nextReads": [
+      {"label": "I-JEPA: Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (2023)", "id": "2301.08243"},
+      {"label": "TS2Vec: Towards Universal Representation of Time Series (2022)", "id": null},
+      {"label": "Time-Series Representation Learning via Temporal and Contextual Contrasting (2021)", "id": null}
+    ]
+  }
+}

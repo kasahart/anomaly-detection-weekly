@@ -1,0 +1,208 @@
+{
+  "2609.07188v1": {
+    "titleJa": "CHILD：安全な臨床導入に向けた人間介在型OOD検知",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "CHILD",
+    "datasets": [],
+    "what": "医療AIの安全な導入に向けて、テスト時適応を伴うOOD検知において医師による少量の人手フィードバックを予算制約のもとで効率的に用いる、学習不要のフレームワークCHILDを提案している。",
+    "whatEn": "Proposes CHILD, a training-free framework that improves streaming OOD detection in medical AI by using sparse physician feedback under a strict budget, selecting the most uncertain samples for review.",
+    "novel": "著者らは、テスト時適応による自動的な検出器の調整が臨床現場で安全上の懸念を生みうる点に対し、ごく少数の人手フィードバックを最大限に活かす仕組みを新規性として主張している。具体的には、リスク考慮型のサンプル選択と、コンパクトな特徴キャッシュを用いた検索ベースのスコア校正により、パラメータを更新せずに予測を補正する点を挙げている。",
+    "novelEn": "The authors claim novelty in making sparse human feedback maximally useful for streaming OOD detection in clinical settings, combining risk-aware sample selection with retrieval-based score calibration that uses a compact feature cache and no parameter updates.",
+    "method": "予算制約の下で決定の不確実性が最も高いサンプルを適応的なリスク考慮型の選択機構で抽出して医師のレビューに回し、得られたフィードバックを検索ベースのスコア校正モジュールで用いて、圧縮された特徴キャッシュにより予測を補正する。モデルのパラメータは更新しない。",
+    "methodEn": "An adaptive risk-aware selection mechanism sends only the most decision-uncertain streaming samples for physician review under a strict budget, and a retrieval-based calibration module refines predictions from a compact feature cache without updating model parameters.",
+    "validation": "四つの医療ベンチマークでの広範な実験において、5%の疎なフィードバック予算で平均FPR95が72.63%から60.26%へ、AUROCが75.53%から81.85%へ改善し、最先端のベースラインを一貫して上回ったと報告している。",
+    "validationEn": "Extensive experiments on four medical benchmarks report that with a 5% sparse feedback budget, average FPR95 decreases from 72.63% to 60.26% and AUROC increases from 75.53% to 81.85%, consistently outperforming state-of-the-art baselines.",
+    "discussion": "アブストラクトは、使用した四つの医療ベンチマークの名称、対象データのモダリティ、フィードバックに誤りがある場合の影響を記載していない。また、自動適応の安全上のリスクを提起しているが、それを直接評価した結果は示していない。",
+    "discussionEn": "The abstract does not name the four medical benchmarks, specify the data modality, or discuss how errors in physician feedback would affect the results; it raises the safety risk of automatic adaptation but does not directly evaluate it.",
+    "abstractJa": "医療AIシステムの安全な導入には、分布外（OOD）検知が不可欠である。近年、テスト時適応（TTA）がOOD検知の新たなパラダイムとして登場し、導入時に検出器の挙動を自動的に調整できるようになった。しかし、そのような自動適応の仕組みは、安全性が重視される臨床環境において安全上の懸念を生じさせうる。医師の監督はこうしたリスクを軽減しうるが、資源を多く要するため慎重に配分する必要がある。安全性と効率性を両立させるため、我々は疎な人手フィードバックを用いてストリーミングOOD検知を強化する学習不要のフレームワークCHILDを提案する。厳格な予算制約の下で動作するCHILDは、適応的なリスク考慮型のサンプル選択機構により、レビューすべき決定の不確実性が最も高いサンプルのみを特定する。さらに、検索ベースのスコア校正モジュールを通じて、この少量のフィードバックの有用性を最大化する。このモジュールは、コンパクトな特徴キャッシュを用いて、パラメータを更新することなくモデルの予測を精緻化する。四つの医療ベンチマークでの大規模な実験により、CHILDは限られた監督を大きな信頼性の向上へと転換できることが示された。疎なフィードバック予算がわずか5%の場合でも、平均FPR95は72.63%から60.26%に減少し、AUROCは75.53%から81.85%に向上した。これは最先端のベースラインを一貫して上回る結果である。コードは https://github.com/figec/CHILD で公開されている。",
+    "nextReads": [
+      {"label": "Tent: Fully Test-Time Adaptation by Entropy Minimization (2021)", "id": "2006.10726"},
+      {"label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)", "id": "1807.03888"},
+      {"label": "Energy-based Out-of-distribution Detection (2020)", "id": "2010.03759"}
+    ]
+  },
+  "2609.07100v1": {
+    "titleJa": "クレジットカード不正検知のための時系列異種グラフTransformer",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "THGT-FD",
+    "datasets": [
+      "IEEE-CIS Fraud Detection"
+    ],
+    "what": "クレジットカード取引の不正検知において、表形式の特徴量に加え、反復する属性から得られる関係性の信号をTransformerで学習するTHGT-FDを提案している。Time2Vecによる時間の符号化も取引表現に組み込まれている。",
+    "whatEn": "Proposes THGT-FD, a Temporal Heterogeneous Graph Transformer for credit card fraud detection that adds relational signals from repeated transaction attributes to tabular features, with Time2Vec time encoding.",
+    "novel": "著者らは、反復する属性が表形式の特徴量を超える関係性の手がかりを提供しうる点を活かし、各取引を一つの取引トークンと六種類の関係トークンで表現して、Transformerで取引内のトークン間の相互作用を学習する点を新規性として主張している。",
+    "novelEn": "The authors claim that repeated attributes provide useful relational signals beyond tabular features, representing each transaction as one transaction token and six relation tokens processed by a Transformer with Time2Vec encoding.",
+    "method": "各取引を一つの取引トークンと六種類の関係トークンで表し、Time2Vecによる時間符号化を取引表現に組み込む。Transformerが各取引内でこれらのトークン間の相互作用を学習し、不正確率を出力する。",
+    "methodEn": "Each transaction is encoded as one transaction token and six relation tokens, with Time2Vec time encoding added to the representation; a Transformer models interactions among these tokens within each transaction to output a fraud probability.",
+    "validation": "IEEE-CIS Fraud Detectionから抽出した15万件の取引を用い、TransactionDTに基づいて時系列順に分割して評価した。テストセットでAUC-ROC 0.8536、平均適合率0.4164、Recall@5%0.4708を報告している。一方、クラス重み付きのヒストグラム型勾配ブースティングのベースラインはAUC-ROC 0.8722であった。",
+    "validationEn": "On 150,000 transactions from IEEE-CIS Fraud Detection split chronologically by TransactionDT, THGT-FD reports AUC-ROC 0.8536, average precision 0.4164, and Recall@5% 0.4708, while the class-weighted histogram-based gradient-boosting baseline reports AUC-ROC 0.8722.",
+    "discussion": "アブストラクトは、提案モデルのAUC-ROCがベースラインを下回ったことを明示している。また現行モデルはエンティティ単位の過去履歴の集約をまだ取り込んでおらず、関係トークンが有用であるという結論は不正リスクの順位付けに関する限定的なものとして示されている。",
+    "discussionEn": "The abstract reports that the proposed model's AUC-ROC is below the gradient-boosting baseline and states that the current model does not yet incorporate entity-level historical aggregation, so the relation-token benefit is framed as a ranking signal rather than a superiority claim.",
+    "abstractJa": "クレジットカードの不正検知は通常、表形式の特徴量に依拠しているが、反復する属性も有用な関係性の信号を提供しうる。本論文では、不正検知のための時系列異種グラフTransformerであるTHGT-FDを提案する。各取引は一つの取引トークンと六種類の関係トークンで表現され、Time2Vecによる時間の符号化を取引表現に組み込んでいる。Transformerが各取引内でこれらのトークン間の相互作用を学習し、その後、不正確率を出力する。IEEE-CIS Fraud Detectionデータセットから抽出した15万件の取引を用い、TransactionDTに従って時系列順に分割して実験を行った。テストセットにおいて、THGT-FDはAUC-ROC 0.8536、平均適合率0.4164、Recall@5% 0.4708を達成した。クラス重み付きのヒストグラム型勾配ブースティングのベースラインはAUC-ROC 0.8722を達成した。結果は、関係トークンが不正リスクの順位付けに有用な情報をもたらすことを示しているが、現行モデルはエンティティレベルの過去履歴の集約をまだ取り込んでいない。",
+    "nextReads": [
+      {"label": "Heterogeneous Graph Transformer (2020)", "id": "2003.01332"},
+      {"label": "Time2Vec: Learning a Vector Representation of Time (2019)", "id": "1907.05321"},
+      {"label": "Attention Is All You Need (2017)", "id": "1706.03762"}
+    ]
+  },
+  "2609.06978v1": {
+    "titleJa": "AnomalyCraft-700K：細粒度な動画異常理解のための、構成要素単位で制御・検証可能な合成異常データセット",
+    "domain": "video",
+    "setting": null,
+    "task": "動画異常理解",
+    "taskEn": "Video Anomaly Understanding",
+    "proposedMethod": "AnomalyCraft-700K",
+    "datasets": [
+      "AnomalyCraft-700K"
+    ],
+    "what": "実世界の異常映像の収集が難しく内容の制御も困難であるという課題に対し、構成要素単位で制御可能な合成動画異常データセットAnomalyCraft-700Kを提案している。4万本を超える映像と70万件を超えるタスク別のテキスト注釈を含むと述べている。",
+    "whatEn": "Presents AnomalyCraft-700K, a synthetic video anomaly dataset with component-level controllability for fine-grained video anomaly understanding, containing over 40K videos and over 700K task-level textual annotations.",
+    "novel": "著者らは、従来の合成異常生成がカテゴリやプロンプトの水準にとどまり、映像とテキストの整合性を構成要素単位で検証していなかった点に対し、構成要素を検証単位として生成後の不一致を補正する仕組みと、正常と異常の境界付近にある困難な正常サンプルの追加を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using semantic components as verification units to correct video-text discrepancies at component level, and in adding per-category hard normal samples near the normal-anomaly boundary, beyond category- or prompt-level synthesis.",
+    "method": "細粒度の意味的構成要素と段階的な三段階パイプラインに基づいて異常事象を生成し、カテゴリごとに困難な正常サンプルを構築する。さらに構成要素ごとに生成時の映像とテキストの不一致を補正し、異常検知から検索・キャプション生成を経て細粒度な異常推論に至る六つのタスクの注釈を提供する。",
+    "methodEn": "Anomaly events are synthesized from fine-grained semantic components through a progressive three-stage pipeline, with hard normal samples constructed per category, and component-wise correction of video-text discrepancies yields annotations for six tasks from anomaly detection to fine-grained anomaly reasoning.",
+    "validation": "従来型およびMLLMベースの評価プロトコルの下で広く用いられる手法を評価し、本データセットが異常検知から細粒度な異常理解に至るまで有効な教師データの源となることを示したと報告している。",
+    "validationEn": "Widely used methods are evaluated under both traditional and MLLM-based protocols, reportedly demonstrating that the dataset serves as an effective source of supervision from anomaly detection to fine-grained anomaly understanding.",
+    "discussion": "アブストラクトには数値による結果、使用した映像生成モデルの種類、合成データと実映像との分布差の評価、評価に用いた具体的な手法名が記載されていない。",
+    "discussionEn": "The abstract reports no numerical results and does not name the video generation models used, the evaluated methods, or how the gap between synthetic and real anomaly videos was assessed.",
+    "abstractJa": "映像異常理解（VAU）の進展は、現実の異常映像に内在する欠点、すなわち収集が困難で内容の制御がほとんどできないという問題によって長らく制限されてきた。合成異常アプローチはデータ不足を部分的に緩和するが、その生成は依然としてカテゴリやプロンプトの水準での制御にとどまっている。また、映像とテキストの整合性を構成要素単位で検証する仕組みを欠き、正常と異常の境界付近にある困難な正常サンプルも不十分である。これに対処するため、我々は細粒度な映像異常理解のための、構成要素単位で制御可能な合成異常データセットであるAnomalyCraft-700Kを提示する。このデータセットは4万本を超える映像と70万件を超えるタスクレベルのテキスト注釈を含む。細粒度な意味的構成要素と段階的な三段階パイプラインに基づき、詳細で意味的に制御され、時間的に構造化された異常事象を構成する。さらにカテゴリごとに困難な正常サンプルを構築し、モデルが表層的な視覚的手がかりではなく、異常の意味に基づいて判別するよう促す。構成要素を検証単位として用いることで、AnomalyCraft-700Kは生成過程で生じた映像とテキストの不一致を構成要素ごとに補正し、異常検知から異常の検索・キャプション生成を経て細粒度な異常推論に至る六つのタスクについて、検証済みのクロスモーダル整合性をもつ信頼性の高い注釈を提供する。従来型およびMLLMベースの両方の評価プロトコルの下で広く用いられる手法を評価した結果、AnomalyCraft-700Kは異常検知から細粒度な異常理解に至るまで、有効な教師データの源となることが示された。",
+    "nextReads": [
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": "1801.04264"},
+      {"label": "Vad-R1: Towards Video Anomaly Reasoning via Perception-to-Cognition Chain-of-Thought (2025)", "id": "2505.19877v1"},
+      {"label": "Deep Learning for Video Anomaly Detection: A Review (2024)", "id": "2409.05383v1"}
+    ]
+  },
+  "2609.06976v1": {
+    "titleJa": "HealthLoopQA：糖尿病ケアにおけるウェアラブル監視データ解釈のための文脈認識型質問応答ベンチマーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "医療データ質問応答",
+    "taskEn": "Medical Data Question Answering",
+    "proposedMethod": "HealthLoopQA",
+    "datasets": [],
+    "what": "糖尿病の連続的な監視データに対してLLMが行う推論を評価するため、11種類の原子的推論能力の分類体系に基づき、127タスク・1,500件超のQA事例からなる診断ベンチマークHealthLoopQAを提案している。",
+    "whatEn": "Introduces HealthLoopQA, a diagnostic benchmark for evaluating LLM reasoning over continuous diabetes monitoring data, built on eleven atomic reasoning abilities with 127 tasks and over 1,500 QA instances.",
+    "novel": "著者らは、短期の分類や統計的要約に偏っていた既存の医療ウェアラブルQAベンチマークに対し、長期的なパターン、治療や行動の文脈、機器の故障や攻撃を含む安全性評価を取り込んだ新たな推論能力の分類体系を基盤とする点を新規性として主張している。",
+    "novelEn": "The authors claim novelty over existing wearable QA benchmarks that focus on short-horizon classification or statistics by grounding evaluation in a new taxonomy of eleven atomic reasoning abilities and including long-term context, device faults, and cyber-physical attack scenarios.",
+    "method": "実データセットに、多様な機器の故障やサイバー物理攻撃を模擬する故障注入型のシミュレーション検証環境を組み合わせ、生理学的に妥当な危険シナリオを生成する。プロンプト手法とエージェント型フレームワークの下で最先端のLLMを評価する。",
+    "methodEn": "Combines real-world datasets with a fault-injected simulation testbed modeling device malfunctions and cyber-physical attacks to generate physiologically plausible hazard scenarios, and evaluates LLMs under prompting and agentic frameworks.",
+    "validation": "最先端のLLMを評価した結果、複雑な時間的パターンの抽出に深刻な限界があることが示されたと報告している。また、長い文脈のプロンプト下で生じる「文脈内怠慢（In-context Laziness）」というより広い現象を特定したとしている。",
+    "validationEn": "Evaluation of state-of-the-art LLMs reportedly reveals severe limitations in complex temporal pattern mining, and the authors identify a broader phenomenon they call In-context Laziness under long-context prompting.",
+    "discussion": "アブストラクトは、長期の医療推論においてLLMを実運用する際の未解決課題を強調しているが、評価したモデルの名称、正答率などの数値、患者コホートの規模、シミュレーションが実機器をどの程度忠実に再現しているかは記載していない。",
+    "discussionEn": "The abstract highlights open challenges for deploying LLMs in long-horizon medical reasoning but does not name the evaluated models, report accuracy figures, describe the patient cohort size, or state how faithfully the simulator matches real devices.",
+    "abstractJa": "医療用ウェアラブル機器が日常の慢性疾患ケアに組み込まれるにつれ、長期にわたる監視データを適切に解釈することは、患者と医療従事者が健康の傾向を理解し、安全上重大な事象を検出し、十分な情報に基づいて判断を下すために不可欠となっている。大規模言語モデル（LLM）は、この連続的な生理学データを個別化された健康情報へと変換する可能性を示しているが、多様な監視タスクにおける推論能力と分析の厳密さを評価することは依然として根本的な課題である。既存の医療ウェアラブルの質問応答（QA）ベンチマークは、主に短期の分類や統計的要約を評価しており、実世界での運用に内在する長期的なパターン、治療や行動の文脈、潜在的なシステム障害をほぼ無視している。これに対処するため、我々は連続的な糖尿病監視データに対するLLMの推論を評価するための包括的な診断ベンチマークHealthLoopQAを提示する。11種類の原子的推論能力の新たな分類体系に基づき、HealthLoopQAは127タスクと1,500件を超えるQA事例からなり、30日間の期間にわたるプロセスマイニング、異常検知、予測を対象とする。安全性への配慮を系統的に評価するため、実データセットに、多様な機器の誤作動やサイバー物理攻撃を模擬する故障注入型のシミュレーション検証環境を組み合わせ、生理学的に妥当な危険シナリオを生成する。プロンプト手法とエージェント型フレームワークにわたり最先端のLLMを評価した結果、複雑な時間パターンの抽出に深刻な限界があることが明らかになった。さらに、長い文脈のプロンプト下で生じる「文脈内怠慢（In-context Laziness）」というより広範な現象を特定し、長期にわたる医療推論のためにLLMを実運用する際の重要な未解決課題を浮き彫りにしている。",
+    "nextReads": [
+      {"label": "Large Language Models Encode Clinical Knowledge (2022)", "id": "2212.13138"},
+      {"label": "Lost in the Middle: How Language Models Use Long Contexts (2023)", "id": "2307.03172"},
+      {"label": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models (2023)", "id": "2310.01728"}
+    ]
+  },
+  "2611.37960v2": {
+    "titleJa": "機械学習における不確実性：ニューラルネットワークの不確実性定量化への入門",
+    "domain": "general",
+    "setting": null,
+    "task": "不確実性定量化",
+    "taskEn": "Uncertainty Quantification",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "機械学習における不確実性の基礎から、不確実性定量化、分布外検知、いくつかの応用までを扱う講義ノートである。学部上級生から博士課程の学生を想定した教材として書かれたと説明している。",
+    "whatEn": "Lecture notes for a course on uncertainty in machine learning, covering the basics of uncertainty quantification up to out-of-distribution detection and some applications, aimed at advanced bachelor and early graduate students.",
+    "novel": "アブストラクトによれば、本書は新たな手法を提案するものではなく、講義スライドを補い、追加の詳細、参考文献、数学的な導出を加えて講義内容の理解を深めることを目的としている。",
+    "novelEn": "According to the abstract, the document does not propose a new method; it is intended to expand lecture slides with additional details, references, and mathematical derivations for in-depth understanding of course material.",
+    "method": "機械学習モデルにおける不確実性定量化の基礎、分布外検知、いくつかの応用を、講義ノートの形式で体系的に解説している。アブストラクトには個別の技術的手法の詳細は記載されていない。",
+    "methodEn": "Presents the basics of uncertainty quantification in machine learning models, up to out-of-distribution detection and some applications, in lecture-note form; the abstract does not describe a specific technical method in detail.",
+    "validation": "本文は講義ノートであり、実験や定量的な評価は報告されていない。アブストラクトは対象読者と内容の範囲のみを記述している。",
+    "validationEn": "The document is a set of lecture notes; the abstract reports no experiments or quantitative evaluation and only describes the intended audience and scope.",
+    "discussion": "アブストラクトには、扱う内容の詳細な範囲、個別の応用例、数学的な前提条件に関する具体的な記載はない。",
+    "discussionEn": "The abstract does not specify the detailed scope, individual application examples, or mathematical prerequisites.",
+    "abstractJa": "機械学習における不確実性は、統計学と機械学習の両分野にまたがるテーマである。統計学はデータと不確実性の技術であり、機械学習はデータから学習して正しい予測を行うモデルを構築する学問である。両者の融合である機械学習における不確実性の目的は、正しい予測を行うことと、その誤差を推定することを同時に達成することにある。大規模言語モデルや視覚言語モデルなど、人間に影響を与える課題に用いられるモデルが普及するにつれ、機械学習における不確実性は社会的に極めて重要になっている。そのため、あらゆるモデルが予測に対する確信度を推定し、予測がランダムな推測なのか、信頼できる予測なのかを人間に伝えることが不可欠である。本書は、オランダ・フローニンゲン大学理工学部ベルヌーイ研究所の人工知能学士課程向けの講義「機械学習における不確実性」の講義ノートである。この講義は、3年次の上級学部生や、人工知能・機械学習の修士課程に進む学生、さらに人工知能以外の専攻の博士課程の学生を対象としている。機械学習モデルにおける不確実性定量化の基礎から、分布外検知およびいくつかの応用までを扱う。これらの講義ノートは、講義スライドの内容を拡充し、追加の詳細、参考文献、数学的な導出を加えることで、講義内容を深く理解できるよう意図されている。",
+    "nextReads": [
+      {"label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2016)", "id": "1612.01474"},
+      {"label": "Simple and Principled Uncertainty Estimation with Deterministic Deep Learning via Distance Awareness (2020)", "id": "2006.10108"},
+      {"label": "A Survey of Uncertainty in Deep Neural Networks (2021)", "id": "2107.03342"}
+    ]
+  },
+  "2609.06835v2": {
+    "titleJa": "Skynet：意味的・構造的モデリングによるエージェント型AIのワークフローレベル異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Skynet",
+    "datasets": [],
+    "what": "マルチエージェントによるエージェント型AIの実行を有向ワークフローグラフに変換し、正常な振る舞いから学習した基準に照らしてスコア化することで、ワークフロー全体の異常を検知するSkynetを提案している。",
+    "whatEn": "Proposes Skynet, which converts multi-agent execution of agentic AI into directed workflow graphs and scores them against learned benign behavior to detect anomalies at the workflow level.",
+    "novel": "著者らは、個々のプロンプトや工程を単独で検査する既存の防御では、ワークフロー全体の依存構造が見逃されると論じている。そのうえで、実行全体を有向グラフとして捉え、意味的な文脈とエージェント間の委譲、ツール呼び出し、データフローの構造を共同でモデル化する点を新規性として主張している。",
+    "novelEn": "The authors argue that inspecting individual prompts or steps misses global dependency structure, and claim novelty in jointly modeling semantic context and inter-agent delegation, tool use, and data-flow structure from benign-only training, which they say extends to zero-day detection.",
+    "method": "マルチエージェントの実行を有向ワークフローグラフに変換し、意味的な実行文脈とエージェント間の委譲、ツール呼び出し、データフローの構造を共同でモデル化する。正常なワークフローのみで学習し、単一の判定規則により、学習された正常の多様体からの逸脱として異常を検出する。",
+    "methodEn": "Converts multi-agent execution into directed workflow graphs, jointly models semantic execution context with the structure of inter-agent delegation, tool invocation, and data-flow dependencies, trains only on benign workflows, and applies a single decision rule based on off-manifold geometry.",
+    "validation": "三つの公開されたエージェント型の安全性・失敗ベンチマークで評価し、高い再現率を保ちつつ誤検知率を1%未満に抑えたと報告している。また、ワークフローごと・ステップごとの遅延が、オンライン監視に十分な程度に小さいとも述べている。",
+    "validationEn": "Evaluated on three public agentic safety and failure benchmarks, Skynet reportedly sustains high recall with a sub-1% false positive rate, with per-workflow and per-step latencies low enough for online monitoring.",
+    "discussion": "アブストラクトは三つのベンチマークの名称や具体的な再現率の数値を示しておらず、評価の対象とした失敗や攻撃の種類も明示していない。ゼロデイ検知への拡張は設計上の含意としての主張であり、アブストラクトの範囲では実験的に確認された結果としては示されていない。",
+    "discussionEn": "The abstract does not name the three benchmarks or give exact recall values, and the zero-day extension is an author-stated design implication rather than an experimentally confirmed result in the abstract.",
+    "abstractJa": "エージェント型AIシステムは、計画、ツール利用、マルチエージェントの協調からなる長期的なワークフローを通じて複雑なタスクを実行する。こうしたシステムにおけるタスクの失敗は、注入されたプロンプトや誤った計画などの単一の工程に起源をもつことが多く、その後、破損した工程が後続の多数のエージェントやツール呼び出しへと伝播する中で、下流の依存関係を通じて増幅される。既存の防御手法は、特定の種類の攻撃や失敗のみを対象とするか、個々のプロンプトや工程を孤立して検査するかのいずれかである。いずれも、ワークフローの大域的な依存構造を検討しておらず、実行全体を一つのものとして捉えたときにのみ現れる不整合を見逃している。我々は、エージェント型AIの異常検知は、大域的な実行構造が局所的な検査では見えない信号を明らかにするワークフローレベルで推論しなければならないと主張する。本論文では、観測されたマルチエージェントの実行を有向ワークフローグラフに変換し、それを学習された正常な振る舞いと照らしてスコア化する、原理に基づいたワークフローレベルの異常検知フレームワークSkynetを提示する。Skynetは、意味的な実行文脈と、エージェント間の委譲、ツール呼び出し、データフローの依存関係の構造的な組織化を共同でモデル化し、正常なワークフローのみで学習する。学習が攻撃や失敗を一切見ないため、この設計は自然にゼロデイ検知へと拡張され、正常なワークフローの規則性に違反する実行はすべて、単一の判定規則の下で多様体外れの幾何学的特性として現れる。我々は、三つの公開されたエージェント型の安全性および失敗ベンチマークでSkynetを評価した。その結果、高い再現率を維持しつつ、誤検知率を1%未満に抑え、ワークフローごと・ステップごとの遅延もエージェント型AIの実行環境におけるオンライン監視に十分な水準であることが示された。",
+    "nextReads": [
+      {"label": "AgentDojo: A Dynamic Environment to Evaluate Attacks and Defenses for LLM Agents (2024)", "id": "2406.13352"},
+      {"label": "Deep One-Class Classification (2018)", "id": null},
+      {"label": "Graph Anomaly Detection: A Survey (2021)", "id": null}
+    ]
+  },
+  "2609.06785v1": {
+    "titleJa": "クロスドメインOOD検知のための統一的多層部分空間モデリング",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "PRISM",
+    "datasets": [],
+    "what": "中間層と深層の特徴を統合して単一の階層的埋め込みとし、分布内の主部分空間へのマハラノビス距離と部分空間に直交する残差エネルギーを組み合わせる、モデル非依存の事後型OOD検知手法PRISMを提案している。",
+    "whatEn": "Proposes PRISM, a model-agnostic post-hoc OOD detection method that fuses intermediate and deep features into a unified hierarchical embedding and combines a Mahalanobis distance in an in-distribution subspace with residual energy orthogonal to it.",
+    "novel": "著者らは、層ごとに独立にスコア化した結果を集約する既存手法とは異なり、統一された多層の特徴表現をモデル化する点を新規性として主張している。OOD向けに調整された層の重み付けを不要としつつ、部分空間内の意味的な逸脱と部分空間外の異常の双方を捉えられるとしている。",
+    "novelEn": "The authors claim novelty in modeling a unified multi-layer feature representation instead of aggregating independently scored layers, avoiding OOD-tuned layer weighting while capturing both in-subspace semantic deviations and off-subspace anomalies.",
+    "method": "中間層と深層の特徴を単一の階層的埋め込みに融合し、分布内（ID）の主部分空間を推定する。その上で、射影された部分空間内のクラス条件付きマハラノビス距離と、学習された多様体に直交する残差エネルギーを組み合わせてスコアを算出する。",
+    "methodEn": "Fuses intermediate and deep features into a single hierarchical embedding, estimates an in-distribution principal subspace, and combines a class-conditional Mahalanobis distance in the projected subspace with the residual energy orthogonal to the learned manifold.",
+    "validation": "自然画像、医療画像、産業用外観検査にまたがる多様なベンチマークで評価し、アーキテクチャやドメインを横断して単一の既定設定を用いても、一貫して最先端のクロスドメインOOD検知性能を達成したと報告している。推論時のオーバーヘッドも小さいとしている。",
+    "validationEn": "Across diverse benchmarks spanning natural images, medical imaging, and industrial visual inspection, PRISM reportedly achieves consistent state-of-the-art cross-domain OOD detection with a single default configuration and minimal inference overhead.",
+    "discussion": "アブストラクトは個々のベンチマーク名、比較対象の具体的な手法、数値上の改善幅、アーキテクチャの詳細を示していない。実運用における有用性については、推論オーバーヘッドが小さいという記述以外に具体的な検証は示されていない。",
+    "discussionEn": "The abstract does not name the benchmarks or baselines, give numerical improvements, or specify the architectures; practical deployment claims rest on the reported low inference overhead.",
+    "abstractJa": "分布外（OOD）検知は、ニューラルネットワークにとって依然として根本的な課題である。ニューラルネットワークの予測は、訓練分布から逸脱した入力に対して過信しうるためである。多くの事後型OOD検知手法は、単一の表現層（例：ロジットや終端近くの特徴量）からスコアを導くか、深さ方向の選択やOOD向けに調整した重み付けによって複数の層を組み合わせている。しかし、OODの変化は多様であり、最も情報量の多い表現層はOODの種類や領域によって大きく異なりうるため、層を固定して選択する方法やOODに合わせて調整した集約は脆弱である。本論文では、独立にスコア化した層を集約するのではなく、統一された多層の特徴表現をモデル化する、モデル非依存の事後型OOD検知手法PRISM（Projected Representation with Intermediate-layer Subspace Modeling）を提案する。PRISMは中間層と深層の特徴を単一の階層的埋め込みに融合し、分布内（ID）の主部分空間を推定した上で、二つの相補的な信号を組み合わせる。すなわち、射影された部分空間内のクラス条件付きマハラノビス距離と、学習された多様体に直交する残差エネルギーである。この単純な設計により、OODに合わせた層の重み付けを避けつつ、部分空間内の意味的な逸脱と部分空間外の異常の双方を捉えられる。自然画像、医療画像、産業用外観検査にまたがる多様なベンチマークにおいて、PRISMは評価したすべての領域とアーキテクチャにわたり、単一の既定設定で一貫して最先端のクロスドメインOOD検知性能を達成する。さらに、PRISMの推論時オーバーヘッドは最小限であり、実世界への展開に適していることも示す。",
+    "nextReads": [
+      {"label": "ViM: Out-Of-Distribution with Virtual-logit Matching (2022)", "id": "2203.10807"},
+      {"label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)", "id": "1807.03888"},
+      {"label": "Energy-based Out-of-distribution Detection (2020)", "id": "2010.03759"}
+    ]
+  },
+  "2609.06686v1": {
+    "titleJa": "CMSダイジェット事象における尤度ベースの教師なし異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Neural Spline Flow",
+    "datasets": [
+      "CMS Open Data"
+    ],
+    "what": "陽子・陽子衝突のダイジェット事象データに対し、ニューラルスプラインフローによる密度推定を用いて、データから学習した標準模型の背景事象の下で尤度が低い事象を探索する教師なしの解析を提示している。",
+    "whatEn": "Presents an unsupervised search for anomalous dijet events in CMS Open Data using neural spline flow density estimation, flagging low-likelihood events under a background-only model learned from data.",
+    "novel": "著者らは、特定の信号仮説を仮定せず、データから直接学習した標準模型の背景に対して尤度の低い事象を検出する点を新規性として挙げている。また、その結果をモデル非依存の探索的ツールとして位置づけ、新物理の主張はしていないと明記している。",
+    "novelEn": "The authors frame the approach as signal-hypothesis-independent: a density model learned directly from data flags low-likelihood events, presented as a model-independent exploratory tool with no claim of new physics.",
+    "method": "ジェット、ダイジェット、事象レベルの観測量からなる高次元の特徴量空間で正規化フローを訓練し、学習された密度の下で尤度が低い事象を潜在的な異常事象として特定する。異常スコア分布の尾部にある極端な事象に着目して解析する。",
+    "methodEn": "A normalizing flow trained on a high-dimensional feature space of jet, dijet, and event-level observables identifies low-likelihood events as potential anomalies, with focus on extreme events in the tail of the anomaly-score distribution.",
+    "validation": "特徴量レベルの統計比較、質量無相関検定、順列に基づく帰無検定、訓練の安定性評価を含む広範な検証とロバスト性研究を実施したと報告している。選ばれた異常事象は、主にジェットのサブ構造に関する観測量で背景のみの期待からの逸脱を示し、既知の教師なし学習のバイアス源に対して安定していたとしている。",
+    "validationEn": "An extensive validation and robustness study includes feature-level comparisons, mass decorrelation tests, permutation-based null tests, and training stability evaluations; the selected events show departures mainly in jet-substructure observables and remain stable under several known sources of bias.",
+    "discussion": "アブストラクトは、異常事象が狭い共鳴構造を示さず、複数の観測量にわたる相関した逸脱として現れたとしている。新物理の主張はなされていないと明記されており、統計的有意性や偽陽性率に関する定量的な数値は示されていない。",
+    "discussionEn": "The abstract states no claim of new physics is made, notes the anomalies do not form a narrow resonance peak, and reports no quantitative significance or false-positive rates.",
+    "abstractJa": "陽子・陽子衝突データにおける異常なダイジェット事象を、ニューラルスプラインフローによる密度推定を用いて教師なしで探索する。高次元の特徴量空間（ジェット、ダイジェット、事象レベルの観測量）で正規化フローを訓練し、特定の信号仮説を仮定せず、データから直接学習される標準模型の背景事象を捉えさせる。学習された密度の下で低い尤度が割り当てられた事象を、潜在的な異常事象として特定する。CMS Open Dataのダイジェットサンプルを用いてこの手法を適用し、異常スコア分布の尾部にある極端な事象を調べるとともに、広範な検証とロバスト性研究を行う。この研究には、特徴量レベルの統計比較、質量無相関検定、順列に基づく帰無検定、訓練の安定性評価が含まれる。選ばれた異常事象は、背景のみの期待からの顕著な逸脱を示し、主にジェットのサブ構造に関する観測量に現れる。一方で、教師なし学習における既知のいくつかのバイアス源の下でも安定していた。特定された異常事象は運動学的な位相空間全体に分布しており、ダイジェット不変質量スペクトルにおいて狭い構造を示すことはない。代わりに、複数の観測量にわたる相関した逸脱を示し、局所的な共鳴ではなく、ジェットのサブ構造と事象のトポロジーにおける多変量の差異と整合的である。新物理の主張はなされていないが、本研究は、ニューラルスプラインフローに基づく密度推定が衝突実験データにおける稀で構造化された逸脱に感度をもちうることを示し、LHCにおける標準模型を超える物理の探索に向けて、モデル非依存の探索的ツールとして有用である可能性を示している。",
+    "nextReads": [
+      {"label": "Density estimation with Neural Spline Flows (2019)", "id": "1906.04032"},
+      {"label": "Learning Anomaly Detection in High Energy Physics: CATHODE (2021)", "id": "2109.00546"},
+      {"label": "Anomaly Detection with Density Estimation (2020)", "id": null}
+    ]
+  }
+}

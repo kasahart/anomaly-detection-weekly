@@ -1,0 +1,285 @@
+{
+  "2610.12310v1": {
+    "titleJa": "産業異常理解における専門家エージェントの協調：学習の追加だけでは埋まらない細粒度知覚の差",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "産業異常理解",
+    "taskEn": "Industrial Anomaly Understanding",
+    "proposedMethod": "SiGMA",
+    "datasets": [
+      "MMAD"
+    ],
+    "what": "マルチモーダル産業異常理解（MM-IAU）において、単一のMLLMは検出・局在化・記述・推論を同時に高精度で行えず、ドメイン内学習だけではこの差が埋まらないことを示している。そのうえで、MLLMエージェントと視覚的欠陥専門家を組み合わせるマルチエージェント枠組みSiGMAを提案している。",
+    "whatEn": "Shows that a single multimodal LLM struggles to perform detection, localization, description and reasoning together in multimodal industrial anomaly understanding (MM-IAU), and that in-domain training does not close this gap. Proposes SiGMA, a spatially grounded multi-agent framework that combines heterogeneous MLLM agents with a visual defect expert.",
+    "novel": "著者らは、学習済みの専門モデルでも局在化精度が人間の専門家に及ばず、未学習のベースモデルより検出が弱い場合があることを示したうえで、役割分担を行うマルチエージェント構成と、ラベル不要の信頼性制御器による情報源の重み付けを新規性として主張している。",
+    "novelEn": "The authors claim that trained specialists remain well below human experts in defect localization and can even detect anomalies worse than their untrained base model, and present a multi-agent design with a label-free reliability controller that weighs sources by task competence and evidence quality as the novelty.",
+    "method": "検索エージェントが産業知識と正常参照を提供し、欠陥専門家がクエリと参照の比較を較正された異常証拠に変換し、ラベル不要の信頼性制御器が各情報源を重み付けする。新しいMLLMは再学習なしで追加できると述べられている。",
+    "methodEn": "A multimodal searcher supplies industrial knowledge and normal references, a visual defect expert converts query-reference comparison into calibrated anomaly evidence, and a label-free reliability controller weighs each source. The abstract states that new MLLMs can join without retraining.",
+    "validation": "MMADベンチマークで平均精度85.2%を報告しており、最も強い学習済み専門モデルおよびGemini-2.5-Proを4.0%上回り、人間の専門家の差は1.5%以内とされている。パラメータ数9B以下の3エージェント構成でも84.4%に達すると述べられている。",
+    "validationEn": "On MMAD, the abstract reports 85.2% average accuracy, 4.0 points above the strongest trained specialist and Gemini-2.5-Pro and within 1.5 points of human experts. A configuration with three agents of at most 9B parameters is reported to reach 84.4%.",
+    "discussion": "アブストラクトには、評価がMMADに限られること、専門家エージェントの具体的な学習手順、信頼性制御器の詳細設計に関する記述はない。また、計算コストや推論遅延についての言及もない。",
+    "discussionEn": "The abstract evaluates only on MMAD and does not describe the training procedure of the defect expert or the design details of the reliability controller. Computational cost and inference latency are not discussed.",
+    "abstractJa": "単一のマルチモーダル大規模言語モデル（MLLM）は、マルチモーダル産業異常理解（MM-IAU）において、検出、局在化、記述、推論のすべてを同時に高いレベルでこなすことに苦労している。我々は、ドメイン内学習だけではこの差は埋まらないことを示す。広く採用されているMM-IAUベンチマークであるMMADにおいて、学習済みの専門モデルは欠陥の局在化で最大75.5%の精度にとどまり、人間の専門家の92.3%に及ばない。さらに、これらの専門モデルは未学習のベースモデルよりも異常を検出する精度が低いことさえある。一方、異なるMLLMは補完的な強みを持つものの、細粒度の知覚という同じ弱点を共有しており、それらを組み合わせるだけではこの弱点は解消されない。そこで我々は、異種のMLLMエージェントと専用の視覚的欠陥専門家の間で役割を分担する、空間的に根拠づけられたマルチエージェント枠組みSiGMAを提案する。マルチモーダル探索器が産業知識と正常参照を提供し、欠陥専門家がクエリと参照の比較を較正された異常証拠へと変換し、ラベル不要の信頼性制御器が、タスクごとの能力とクエリごとの証拠の質によって各情報源を重み付けする。SiGMAはMMADで平均85.2%の精度に達し、最も強い学習済み専門モデルおよびGemini-2.5-Proを4.0%上回り、人間の専門家との差は1.5%以内である。パラメータ数が最大9Bの3つのエージェントのみでも84.4%に達し、新しいMLLMは再学習なしで加えることができる。",
+    "nextReads": [
+      {
+        "label": "MMAD: A Comprehensive Benchmark for Multimodal Large Language Models in Industrial Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "AnomalyGPT: Detecting Industrial Anomalies Using Large Vision-Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "The MVTec Anomaly Detection Dataset: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2610.12244v1": {
+    "titleJa": "RIFT：木の相対的孤立度に基づく決定論的な異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RIFT",
+    "datasets": [
+      "ADBench"
+    ],
+    "what": "Isolation Forestの一次元データに対する閉形式の極限を幾何学的に一般化し、最小全域木の辺の見かけの大きさの総和で点をスコアリングするRIFTを提案している。決定論的で、パラメータを必要としない高次元への一般化を目指している。",
+    "whatEn": "Proposes RIFT, a deterministic anomaly detector that builds a minimum spanning tree and scores each point by the apparent sizes of tree edges from that point. It generalizes the closed-form Isolation Forest limit for one-dimensional data to higher dimensions without parameters.",
+    "novel": "著者らは、一次元ではIFの閉形式の極限を厳密に再現し、高次元では決定論的でパラメータ不要、密度の変化やクラスタ化された異常に頑健で、軸平行のアーティファクトを回避すると主張している。大規模データ向けのアンサンブル版も新規性として挙げている。",
+    "novelEn": "The authors claim that RIFT exactly recovers the Isolation Forest limit in one dimension and, in higher dimensions, provides a deterministic, parameter-free generalization that is robust to varying density and clustered anomalies and avoids axis-parallel artifacts. They also propose an ensemble variant for large datasets.",
+    "method": "データから最小全域木を構築し、各点について、その点から見た木の辺の見かけの大きさの総和を異常スコアとする。大規模データ向けには、アンサンブル版を用いる。",
+    "methodEn": "Constructs a minimum spanning tree over the data and scores each point by the sum of the apparent sizes of tree edges as viewed from that point. An ensemble variant is proposed for large datasets.",
+    "validation": "合成データおよびADBenchベンチマークでの実験により、精度はIsolation Forestと同程度と報告されている。アンサンブル版は乱数シード間での分散が有意に小さいとされている。",
+    "validationEn": "Experiments on synthetic data and the ADBench benchmark are reported to show accuracy comparable to Isolation Forest, with the ensemble variant showing significantly lower variance across random seeds.",
+    "discussion": "アブストラクトは、精度がIFと同程度であるとしか述べておらず、IFを上回る点は示していない。また、計算量や大規模データでの挙動、ADBench上の具体的な数値や比較対象の範囲については記載がない。",
+    "discussionEn": "The abstract says accuracy is comparable to IF but does not claim superiority. Computational complexity, scaling behavior on large data, and the specific numerical results on ADBench are not reported in the abstract.",
+    "abstractJa": "Isolation Forest（IF）は、教師なし異常検知の広く使われるベースラインである。近年の研究は、一次元データに対する無限森の極限について閉形式の式を与えている。この式の幾何学的解釈に着想を得て、我々はRIFT（Relative Isolation From Trees）を導入する。これは決定論的な異常検知手法であり、最小全域木を生成し、各点について、その点から見た木の辺の見かけの大きさの総和によってスコアを付与する。一次元データについては、RIFTのスコアはIFの閉形式の極限を厳密に再現する。高次元では、RIFTはパラメータを必要としない一般化を提供し、決定論的で、密度の変動やクラスタ化された異常に頑健であり、IFに見られる軸平行のアーティファクトを回避する。さらに、大規模データセット向けのアンサンブル版を提案する。合成データおよびADBenchベンチマークでの実験により、精度はIFと同程度である一方、アンサンブル版は乱数シード間での分散が有意に小さいことが示されている。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": null
+      },
+      {
+        "label": "Extended Isolation Forest (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2610.12167v1": {
+    "titleJa": "汎用グラフ異常検知は実データによる学習を必要とするか：合成異常グラフによる学習の検証",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "TS-GGAD",
+    "datasets": [],
+    "what": "汎用グラフ異常検知の基盤モデル学習のため、異常グラフを自動合成するAG-FORGEを提案し、合成データで学習した汎用手法TS-GGADが実データ学習と同程度の性能に達し、さらに大規模な合成データで性能を引き上げられることを示している。",
+    "whatEn": "Proposes AG-FORGE to synthesize anomalous graphs for training generalist graph anomaly detectors, and TS-GGAD, a topology-semantic method with a curriculum for large-scale synthetic training. The authors report that synthetic data can match real-data training and that TS-GGAD trained on AG-FORGE data outperforms prior methods.",
+    "novel": "著者らは、合成異常グラフによる汎用GADの学習の実現可能性を示し、既存手法の容量不足を超えるために、位相情報と意味情報を協調させるTS-GGADと大規模合成学習向けのカリキュラム学習戦略を新規性として主張している。",
+    "novelEn": "The authors claim that synthetic anomalous graphs can train generalist GAD models at a level comparable to real data, and that TS-GGAD, which coordinates topological and semantic evidence with a curriculum strategy, unlocks further gains as synthetic training data scales.",
+    "method": "AG-FORGEで異常グラフを自動合成し、位相情報と意味情報の相補的な異常証拠を捉えるTS-GGADを、大規模合成データに合わせたカリキュラム学習で学習する。",
+    "methodEn": "Automatically synthesizes anomalous graphs with AG-FORGE and trains TS-GGAD, which captures complementary topological and semantic anomaly evidence, using a curriculum learning strategy tailored to large-scale synthetic data.",
+    "validation": "14の実世界データセットでの大規模な実験により、AG-FORGEで生成したデータで学習したTS-GGADが最先端手法を大きく上回ると報告されている。",
+    "validationEn": "Extensive experiments on 14 real-world datasets are reported to show that TS-GGAD, trained on AG-FORGE-generated data, significantly outperforms state-of-the-art methods.",
+    "discussion": "アブストラクトは、合成データが既存手法の容量により性能の上限を超えられないことを認めている。データセットの具体名や、合成データの生成分布が実データの異常をどの程度再現するかについては記載されていない。",
+    "discussionEn": "The abstract notes that synthetic data alone did not push performance beyond the limit of existing methods. It does not name the 14 datasets or discuss how faithfully the synthetic anomalies reproduce real anomaly distributions.",
+    "abstractJa": "汎用グラフ異常検知（GAD）は、再学習やファインチューニングなしに、任意の未見グラフ上の異常を検出する基盤モデルの構築を目指す。基盤モデルの学習には十分なデータが不可欠であるが、汎用GADは依然としてデータ不足に直面している。実世界の異常グラフは希少であり、収集とアノテーションにはコストがかかるためである。このギャップを埋めるため、異常グラフを自動合成するAnomalous Graph generation Forge（AG-FORGE）を提案し、汎用GADに対する合成データ駆動型の学習の実現可能性を検討する。実験的には、合成データは実データによる学習と同程度の性能を達成しうるが、既存手法のモデル容量が限られているため、性能の上限をさらに押し上げることはできないことが分かった。大規模な合成学習データにおいてモデル容量をさらに引き出すため、トポロジーと意味を協調させ、相補的な位相的・意味的異常証拠を捉える汎用GAD手法TS-GGADを開発し、さらに大規模な合成学習に合わせたカリキュラム学習戦略を設計する。14の実世界データセットでの大規模な実験により、AG-FORGEで生成したデータで学習したTS-GGADが最先端手法を大きく上回ることが示されている。",
+    "nextReads": [
+      {
+        "label": "BOND: Benchmarking Unsupervised Outlier Node Detection on Static Attributed Graphs (2022)",
+        "id": null
+      },
+      {
+        "label": "GADBench: Revisiting and Benchmarking Supervised Graph Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Semi-Supervised Classification with Graph Convolutional Networks (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2610.11942v1": {
+    "titleJa": "正しい画面、誤った遷移：GUIエージェントの検証器としての世界モデル",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "遷移異常検知",
+    "taskEn": "Transition Anomaly Detection",
+    "proposedMethod": "LGWM",
+    "datasets": [
+      "RSWT-BENCH"
+    ],
+    "what": "GUIエージェントの安全性を、画面単体ではなく行動による画面遷移の妥当性として捉え、次画面の表現を直接予測する行動条件付き世界モデルLGWMを提案している。予測と観測の表現のベクトル比較により、乗っ取られた遷移を検出するとしている。",
+    "whatEn": "Frames GUI agent safety as the validity of a screen transition rather than of a single screen, and proposes LGWM, a decoder-free, action-conditioned world model that predicts the representation of the next screen. Verification is performed by comparing the predicted and observed representations.",
+    "novel": "著者らは、検証を目的とした世界モデルは生成ではなく、観測を符号化する表現空間で予測すべきだと主張し、それが世界モデルの役割として、シミュレーションや計画に続く第三の役割である検証に適すると位置づけている。",
+    "novelEn": "The authors argue that a world model for verification should predict in the representation space in which observations are encoded, rather than generating text, code or images, and position verification as a third role for world models beyond simulation and planning.",
+    "method": "意味的アノテーションなしで185万件の実GUI遷移から、行動条件付きでデコーダを持たないモデルを学習し、次画面の表現を直接予測する。学習不要の遷移スコアや、有害な違反を分離する残差方向を用いて判定する。",
+    "methodEn": "Trains a decoder-free, action-conditioned model on 1.85M real GUI transitions without semantic annotation to predict the next screen representation directly. A training-free transition score and a residual direction are used for judgment.",
+    "validation": "RSWT-BENCHで、学習不要のスコアはAUC 0.987を1判定あたり17ミリ秒で達成し、最強のクローズドソースVLMと同等で、生成型GUI世界モデルより約10AUCポイント高いと報告されている。残差方向は有害な違反の分離でAUC 0.953を示し、プロンプトされたVLMはほぼチャンスレベルであるとされている。",
+    "validationEn": "On RSWT-BENCH, the training-free score is reported to reach 0.987 AUC at 17 ms per decision, on par with the strongest closed-source VLMs and about 10 AUC points above generative GUI world models. The residual direction reaches 0.953 AUC for separating harmful from benign violations, where prompted VLMs are near chance.",
+    "discussion": "アブストラクトは、RSWT-BENCHが各認証画面を正当な遷移と乗っ取られた遷移の両方で提示する診断用ベンチマークであり、画面のみの検出器は構造上チャンスレベルになると述べている。実運用の攻撃分布や、ベンチマーク外での汎化については記載がない。",
+    "discussionEn": "The abstract describes RSWT-BENCH as a diagnostic benchmark where screen-only detectors are at chance by construction. It does not report how the method behaves on real-world attack distributions or outside this benchmark.",
+    "abstractJa": "「サインイン」をタップした後に表示されるログイン画面は想定どおりである。一方、同じ画面が「注文を表示」をタップした後に現れれば攻撃である。したがって、GUIエージェントにとって安全性は画面ではなく遷移の性質であり、画面だけを検査する監視器は、正当な画面を再利用することで欺かれうる。遷移を判定するには、行動の後に何が続くべきだったかという期待が必要である。既存のGUI世界モデルはそうした期待を提供するが、テキスト、コード、画像として出力するため、観測された画面と照合するには両者を判定する第二のモデルが必要となる。我々は、検証のための世界モデルは観測が符号化される空間で予測すべきだと主張し、デコーダを持たない行動条件付きの世界モデルLGWMを提示する。これは次画面の表現を直接予測し、意味的アノテーションなしで185万件の実GUI遷移により学習される。検証はベクトル比較に帰着し、同じ信号によって違反が有害かどうかも判別できる。我々はRSWT-BENCHで評価する。これは各認証画面が正当な遷移と乗っ取られた遷移の両方のもとで現れる診断用ベンチマークであり、画面のみを見る検出器は構造上チャンスレベルとなる。学習不要のスコアはAUC 0.987を、1判定あたり17ミリ秒で達成し、最も強いクローズドソースのVLMと同等であり、生成型GUI世界モデルより約10AUCポイント高く、遅延は3桁以上小さい。残差方向はAUC 0.953で有害な違反と無害な違反を分離し、プロンプトされたVLMはチャンスレベル付近である。さらなる分析により、この予測は異常スコアではなく利用可能な未来状態であることが示されている。世界モデルは主にシミュレータや計画器として使われてきたが、我々の結果は第三の役割である検証を示し、その役割では表現空間での予測が自然な設計であることを示唆する。",
+    "nextReads": [
+      {
+        "label": "Learning Latent Dynamics for Planning from Pixels (2019)",
+        "id": null
+      },
+      {
+        "label": "Mobile-Agent: Autonomous Multi-Modal Mobile Device Agent with Visual Perception (2024)",
+        "id": null
+      },
+      {
+        "label": "Mind2Web: Towards a Generalist Agent for the Web (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2610.11735v1": {
+    "titleJa": "Φsat-2における搭載型海洋異常検知：シミュレーションに基づく開発から軌道上実証まで",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "海洋異常検知",
+    "taskEn": "Marine Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Φsat-2 simulated imagery",
+      "Φsat-2 in-orbit Level-1 imagery"
+    ],
+    "what": "欧州宇宙機関のΦsat-2ミッションに搭載された軽量な海洋異常検知パイプラインの開発、統合、打ち上げ後の適応の経験を報告している。シミュレーション画像と実軌道画像の不一致を、実画像での再学習とアノテーション戦略の改善によって解消したとしている。",
+    "whatEn": "Reports the development, onboard integration and post-launch adaptation of a lightweight marine anomaly detection pipeline on the ESA Φsat-2 mission. A mismatch between simulated and in-orbit data is reported, which was addressed by retraining on real Level-1 imagery with an improved annotation strategy.",
+    "novel": "著者らは、搭載型の地球観測アプリケーションの実証として、シミュレーションに基づく開発が飛行前のリスク低減に有効であることと、機能検証と科学的検証は区別すべきであるという教訓を示している点を新規性として挙げている。",
+    "novelEn": "The authors present the Φsat-2 experience as a demonstration of onboard feasibility and as lessons that simulation-based development helps reduce pre-flight risk, while reliable scientific validation requires representative in-orbit data and must be distinguished from functional validation.",
+    "method": "海域セグメンテーション、海洋領域の自己教師あり特徴符号化、正常な海況からの逸脱に基づく汎用的な異常検知、および選択された異常種別の特性評価を組み合わせたパイプラインを用いる。実画像での再学習に際して、あいまいな海域を扱うための改良されたアノテーション戦略を採用している。",
+    "methodEn": "Combines sea segmentation, self-supervised feature encoding of marine regions, generic anomaly detection based on deviations from normal sea state, and optional characterization of selected anomaly types. Retraining on real imagery used an improved annotation strategy for ambiguous marine regions.",
+    "validation": "打ち上げ前はシミュレートされたΦsat-2画像で性能と搭載ハードウェアとの互換性を検証し、軌道上の実画像で再学習した結果、性能が大幅に向上したと報告されている。具体的な数値は示されていない。",
+    "validationEn": "Before launch the pipeline was validated on simulated Φsat-2 imagery for algorithmic performance and compatibility with onboard hardware. After retraining on real Level-1 imagery, performance is reported to improve substantially, without specific numbers given in the abstract.",
+    "discussion": "アブストラクトは、シミュレーションと軌道上データの間に顕著な不一致があったことを明記している。一方で、性能向上の定量的な値、アノテーションの具体的手順、対象とした異常種別についての記載はない。",
+    "discussionEn": "The abstract explicitly notes a significant mismatch between simulated and in-orbit data. It does not provide quantitative performance gains, the details of the annotation procedure, or the specific anomaly types targeted.",
+    "abstractJa": "搭載型の人工知能は、データを衛星上で直接処理することにより、地球観測システムの応答性と帯域効率を向上させうる。本論文は、欧州宇宙機関のΦsat-2ミッションに展開された軽量な海洋異常検知パイプラインの開発、搭載への統合、打ち上げ後の適応から得られた経験を述べる。このアプリケーションは、海域のセグメンテーション、海洋領域の自己教師あり特徴符号化、正常な海況からの逸脱に基づく汎用的な異常検知、および選択された異常種別の任意の特性評価を組み合わせる。打ち上げ前には、資源の制約された搭載ハードウェアとの互換性およびアルゴリズム性能を評価するため、パイプラインはシミュレートされたΦsat-2画像で学習・検証された。ミッション環境での統合と機能検証の後、実際のΦsat-2の取得画像に対する初期実験により、シミュレーションデータと軌道上データの間に顕著な不一致があることが明らかになった。そのため、あいまいな海域をより良く扱うための改良されたアノテーション戦略を用いて、パイプラインを実際のLevel-1画像で再学習させ、性能を大幅に向上させた。アプリケーションの搭載可能性を示すことに加えて、Φsat-2での経験は、頑健なアノテーション戦略とセンサを意識した設計の重要性を強調し、シミュレーションに基づく開発が飛行前のリスク低減に有益である一方、信頼性の高い科学的検証には代表的な軌道上データが必要であり、機能検証とは明確に区別すべきであることを示している。",
+    "nextReads": [
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      },
+      {
+        "label": "Deep Semi-Supervised Anomaly Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Anomaly Detection with Deviation Networks (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2610.11668v1": {
+    "titleJa": "σTransfer：最大更新パラメータ化の下で小さいネットワークから大きいネットワークへ不確実性を転移する",
+    "domain": "general",
+    "setting": null,
+    "task": "不確実性転移",
+    "taskEn": "Uncertainty Transfer",
+    "proposedMethod": "σTransfer",
+    "datasets": [
+      "MNIST"
+    ],
+    "what": "ラプラス近似における事前精度の選択コストを、最大更新パラメータ化（μP）の下で事前共分散をリスケールすることで解消するσTransferを提案している。小さいモデルで選んだ精度を大きいモデルへゼロショットで転移させる手法である。",
+    "whatEn": "Proposes σTransfer, which rescales the prior covariance under Maximal Update Parametrization (μP) so that the selected prior precision is stable across model width. The precision chosen on a small model is transferred zero-shot to a much larger model, avoiding a costly search on the large model.",
+    "novel": "著者らは、μPの下で事前共分散の適切なリスケーリングを導出することで、モデル幅が増えても選択される精度が安定することを示し、その収束性を明示的な条件のもとで示したことを新規性として主張している。",
+    "novelEn": "The authors claim a derivation of a prior-covariance rescaling under μP that keeps the selected precision stable as width grows, with convergence results for the prior kernel, posterior covariance and selected precision under explicit conditions.",
+    "method": "μPのもとで事前共分散をリスケールし、小さいモデル上で精度を選択して、より大きいモデルへそのまま転移させる。同じ事後分布の安定性により、獲得関数、OOD検知、棄権の判断も転移できるとしている。",
+    "methodEn": "Rescales the prior covariance under μP, selects the precision on a smaller model, and transfers it directly to a larger model. The authors state that the same posterior stability allows transfer of acquisition, OOD detection and abstention decisions.",
+    "validation": "回帰、画像分類、Transformerの読み出し層で検証し、MNISTで幅128から4096への転移により精度スイープの高速化が約5000倍に達し、目標NLLの劣化は0.002と報告されている。公開の1Bモデルから7Bモデルへの転移では、10のタスクで中央値約2.3倍（最大約330倍）の探索の高速化と、平均で10^-4未満のNLL増加が報告されている。",
+    "validationEn": "Verified on regression, image classification and Transformer readouts. Reported results include about 5000x speedup in precision search on MNIST when transferring from width 128 to 4096 with a target-NLL degradation of 0.002, and a median search speedup of about 2.3x (up to about 330x) for transfer from a public 1B to 7B model, with mean NLL increase below 10^-4 across ten tasks.",
+    "discussion": "アブストラクトは、収束性が明示的な条件のもとでのみ示されることを述べている。適用可能なモデル構造や条件が満たされない場合の挙動についての記載はない。",
+    "discussionEn": "The convergence results are stated to hold under explicit conditions, and the abstract does not describe behavior when those conditions are not met or for architectures beyond those evaluated.",
+    "abstractJa": "ラプラス近似における信頼できる予測不確実性は事前精度に大きく依存するが、その選択には、数十億パラメータを持つニューラルネットワークでは極めてコストの高い事後分布のスイープが必要となる。最大更新パラメータ化（μP）のもとで、我々は事前共分散のリスケーリングを導出し、モデル幅が増えても選択される精度が安定するようにする。これにより得られるのがσTransferであり、より小さいモデルで精度を選択し、それをはるかに大きいモデルへゼロショットで転移させる。すなわち、大きいモデル上で精度を探索することは一切不要である。事前カーネル、事後共分散、選択された精度、および事後分布から導かれる判断の収束を、明示的な条件のもとで示し、回帰、画像分類、Transformerの読み出し層においてσTransferを検証する。例えば、MNISTで幅128から4096へ転移させた場合、測定された精度スイープの高速化は約5000倍に達し、目標NLLの劣化は0.002である。公開されている1Bモデルから7Bモデルへ転移させると、探索の中央値の高速化は約2.3倍（最大約330倍）であり、10のタスクにわたる目標NLLの平均増加は10^-4未満である。同じ事後分布の安定性により、目標の事後分布を構築することなく、獲得関数、OOD検知、棄権の判断も転移できる。",
+    "nextReads": [
+      {
+        "label": "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (2021)",
+        "id": null
+      },
+      {
+        "label": "Laplace Redux: Effortless Bayesian Deep Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "Practical Deep Learning with Bayesian Principles (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2610.11665v1": {
+    "titleJa": "Evi-VN：GNNベースの不正検知のための困難領域を起点とした仮想ノードによる証拠注入",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "Evi-VN",
+    "datasets": [],
+    "what": "ボット、偽レビュー、返金、電気通信の不正など、偽装された詐欺アカウントを対象に、GNN間で共有される困難領域を、構造化・テキスト・画像・音声の証拠連鎖で補正するEvi-VNを提案している。既存の予測と入力設計を保ったまま、困難なサンプルにのみ証拠を適用するとしている。",
+    "whatEn": "Proposes Evi-VN for graph-based fraud detection on camouflaged bots, fake reviewers and scam accounts. It corrects hard regions shared across GNNs using evidence chains drawn from structured, textual, visual and acoustic sources, and applies that evidence only to likely hard samples via virtual class nodes.",
+    "novel": "著者らは、GNNの共有された困難領域を補正するために特徴を分離した証拠連鎖を用いる点が、グラフ詐欺検知における最初の枠組みであると主張している。既存の予測と入力設計を保持し、不完全な証拠モデルでも効果があるとしている。",
+    "novelEn": "The authors claim Evi-VN is the first graph fraud detection framework to use feature-isolated evidence chains to correct hard regions shared across GNNs. They state it preserves reliable predictions and the input design of existing GNNs and remains useful even with imperfect evidence models.",
+    "method": "行動、内容、文脈を結び付ける証拠連鎖を構成し、仮想クラスノードを介して可能性の高い困難なサンプルにのみ選択的に適用する。汎用、詐欺特化、未見のGNNに対して適用できるとしている。",
+    "methodEn": "Builds evidence chains that connect behavior, content and context across structured, textual, visual and acoustic sources, and applies them selectively to likely hard samples through virtual class nodes. The method is stated to apply to generic, fraud-specific and unseen GNNs.",
+    "validation": "ボット、偽レビュー、返金証拠、電気通信詐欺のタスクでの実験により、これらの利点が検証されたと述べられている。具体的な数値は示されていない。",
+    "validationEn": "Experiments on bot, fake-review, refund-evidence and telecom-fraud tasks are said to validate the advantages. The abstract gives no specific numerical results.",
+    "discussion": "アブストラクトには具体的な精度や比較ベースライン、データセット名、計算コストに関する記載はない。証拠モデルの品質が結果に与える影響の程度についても明示されていない。",
+    "discussionEn": "The abstract gives no concrete metrics, baselines, dataset names or computational cost. The extent to which the quality of the evidence models affects results is not quantified.",
+    "abstractJa": "オンラインプラットフォームには、正規のユーザーを模倣するボット、欺瞞的なレビュアー、詐欺アカウントが増え続けている。こうした偽装はグラフの近傍や行動属性を曖昧にし、グラフニューラルネットワーク（GNN）が巧妙に隠れた詐欺師と正規ユーザーを区別することを困難にしている。多様なGNNにわたって、我々は共有された困難領域での重複する誤りを観測しており、グラフの位相や標準的な特徴では捉えられない潜在的な詐欺の証拠が存在することを示唆している。詐欺に特化したGNNは特定のグラフの病理を緩和できるが、構造化記録、テキスト、画像、音声といった異種の証拠を十分に活用しておらず、一様なマルチモーダル融合は、既にグラフが確実に処理しているノードを乱す可能性もある。我々はEvi-VNを提案する。これは別の詐欺検知器を構築するのではなく、これらの共有された死角を学習し修正するものである。我々の知る限り、Evi-VNは特徴を分離した証拠連鎖を用いて、GNN間で共有される困難領域を修正する最初のグラフ詐欺検知枠組みである。その証拠連鎖は、構造化、テキスト、視覚、音響の情報源にわたって行動、内容、文脈を結び付け、グラフの近傍が見落としうる偽装を明らかにするのに役立つ。重要なことに、Evi-VNは仮想クラスノードを介して、可能性の高い困難なサンプルにのみこの証拠を選択的に適用し、既存GNNの信頼できる予測と入力設計の両方を保持する。共有された困難領域により、Evi-VNは不完全な証拠モデルであっても、汎用、詐欺特化、および未見のGNNを強化できる。ボット、偽レビュー、返金証拠、電気通信詐欺のタスクでの実験により、これらの利点が検証されている。",
+    "nextReads": [
+      {
+        "label": "Enhancing Graph Neural Network-based Fraud Detectors against Camouflaged Fraudsters (2020)",
+        "id": null
+      },
+      {
+        "label": "Pick and Choose: A GNN-based Imbalanced Learning Approach for Fraud Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "Semi-Supervised Classification with Graph Convolutional Networks (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2610.11149v1": {
+    "titleJa": "統一スコアマッチングによる動画異常検知と異常予測",
+    "domain": "video",
+    "setting": "self_supervised",
+    "task": "動画異常検知・予測",
+    "taskEn": "Video Anomaly Detection and Anticipation",
+    "proposedMethod": "Uni-DSM",
+    "datasets": [],
+    "what": "デノイジングスコアマッチングに基づき、動画異常検知（VAD）と動画異常予測（VAA）を単一のスコア駆動枠組みUni-DSMで統一することを提案している。両者は共有のバックボーンを用い、推論と教師付けのパラダイムの違いだけで区別される。",
+    "whatEn": "Proposes Uni-DSM, a unified score-driven framework based on denoising score matching that handles both video anomaly detection (VAD) and video anomaly anticipation (VAA) with a shared backbone. The two tasks differ only in inference and supervision paradigms.",
+    "novel": "著者らは、VADの自己回帰的デノイジングスコアマッチング（ADSM）と、VAAの自己蒸留デノイジングスコアマッチング（SDSM）を新規性として挙げている。SDSMは将来の正解を用いず、出力の不一致から教師信号を作る点が特徴であるとしている。",
+    "novelEn": "The authors highlight autoregressive denoising score matching (ADSM) for VAD and self-distilled denoising score matching (SDSM) for VAA. SDSM is said to construct supervision from output discrepancies instead of unavailable future ground truth.",
+    "method": "シーン依存の埋め込みと動き認識の重み付けを備えた、共有のノイズ条件付きスコアTransformerバックボーンを用いる。VADでは自己回帰的なデノイジングで異常証拠を蓄積し、VAAでは軽量な補助デコーダとSDSMを加える。",
+    "methodEn": "Uses a shared noise-conditioned score transformer backbone with scene-dependent embeddings and motion-aware weighting. For VAD, autoregressive denoising accumulates anomaly evidence; for VAA, a lightweight auxiliary decoder and SDSM are added to the same architecture.",
+    "validation": "複数のベンチマークデータセットでの広範な実験により、VADとVAAの両方で最先端の性能を示し、同時に高い効率性を維持したと報告されている。具体的な数値は示されていない。",
+    "validationEn": "Extensive experiments on multiple benchmark datasets are reported to demonstrate state-of-the-art performance in both VAD and VAA with high efficiency. The abstract does not give specific numbers.",
+    "discussion": "アブストラクトは、データセット名や評価指標の具体値を示していない。また、VAAにおける予測の時間的な先読み距離や、補助デコーダが推論時の計算量に与える影響についての記載もない。",
+    "discussionEn": "The abstract does not name datasets or report metric values. The prediction horizon for VAA and the inference-time cost of the auxiliary decoder are not described.",
+    "abstractJa": "動画異常検知（VAD）はコンピュータビジョンにおける基礎的かつ安全上重要なタスクである。近年の生成的アプローチは、分布の観点から異常を検出するが、局所的な異常モードに限定されるという制約がある。一方、事後的な検知を超えた能動的な拡張である動画異常予測（VAA）は、追加の課題をもたらす。特に、VADにおける正解フレームに依存する対照的な推論パラダイムはVAAには適用できず、その発展を妨げている。これらの課題に対処するため、我々はデノイジングスコアマッチング（DSM）に基づく統一的なスコア駆動枠組みUni-DSMを提案する。これは学習された データ分布上の尤度推定とスコア関数を通じて異常パターンをモデル化する。この統一枠組みの中で、シーン依存の埋め込みと動き認識の重み付けを備えた、共有のノイズ条件付きスコアTransformerバックボーンを採用し、分布レベルのモデル化を行う。別個のアーキテクチャを導入する代わりに、Uni-DSMは同一のスコアに基づく定式化の上に構築された、異なる推論と教師付けのパラダイムを通じて、VADとVAAを統一する。VADについては、自己回帰的なデノイジングを通じて異常の証拠を段階的に蓄積し、視覚的手がかりを超えた局所モードの知覚を強化する、自己回帰的デノイジングスコアマッチング（ADSM）機構を実装する。VAAについては、軽量な補助デコーダと新規の自己蒸留デノイジングスコアマッチング（SDSM）機構を組み込むことで同じアーキテクチャを拡張する。利用不可能な将来の正解に頼るのではなく、出力の不一致から教師信号を構成することで、本手法は早期の異常予測に適した効率的な学習を実現する。複数のベンチマークデータセットでの広範な実験により、VADとVAAの両方で最先端の性能を示すとともに、高い効率性を維持することが示され、異常検知から予測までの統一的でスケーラブルなパイプラインが確立されている。",
+    "nextReads": [
+      {
+        "label": "Future Frame Prediction for Anomaly Detection: A New Baseline (2018)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Video Sequence with Appearance-Motion Correspondence (2019)",
+        "id": null
+      },
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": null
+      }
+    ]
+  }
+}

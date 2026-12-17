@@ -1,0 +1,290 @@
+{
+  "2606.22351v1": {
+    "titleJa": "信頼性誘導型適応アンサンブルによる頑健なテスト時適応",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "テスト時適応",
+    "taskEn": "Test-Time Adaptation",
+    "proposedMethod": "SAFER",
+    "datasets": [
+      "PACS",
+      "VLCS",
+      "OfficeHome"
+    ],
+    "what": "敵対的に汚染されたテストストリーム下でのテスト時適応（TTA）の頑健性を扱い、単一視点の予測を信頼性を考慮したプーリング予測器に置き換える学習不要のラッパーSAFERを提案している。",
+    "whatEn": "Studies robust test-time adaptation (RTTA) under adversarially contaminated test streams and proposes SAFER, a training-free, reliability-guided augmentation wrapper that replaces single-view predictions with a pooled predictor.",
+    "novel": "著者らは、敵対的ストリーム下でのRTTAは標準的なTTAに比べ研究が比較的少ないと位置づけ、ラップするTTAの目的関数を維持したまま、相関重み付けと外れ値検出を伴うプーリングで予測を集約する点を新規性として挙げている。さらに、特徴の不一致信号を用いて元入力と拡張入力の重みを調整する適応混合拡張も提示している。",
+    "novelEn": "The authors position robust TTA in adversarial streams as comparatively underexplored and claim novelty in a wrapper that keeps the original TTA objective while replacing single-view predictions with correlation-weighted, outlier-aware pooled predictions, plus an adaptive-mixing extension.",
+    "method": "各テストサンプルに対して確率的なデータ拡張を生成し、外れ値検出を伴う相関重み付きプーリングで予測を集約する。さらに、特徴の不一致信号に基づき元入力と拡張入力の重みを適応的に混合する拡張を検討している。",
+    "methodEn": "For each test sample, generates stochastic augmentations and aggregates their predictions via correlation-weighted pooling with outlier detection; an adaptive-mixing extension weights original versus augmented predictions using feature disagreement signals.",
+    "validation": "PACS、VLCS、OfficeHomeにおいて様々な攻撃率のPGD攻撃下で評価し、TTA手法の敵対的攻撃に対する耐性が向上し、クリーン性能も競争力を維持したと報告している。",
+    "validationEn": "Evaluated on PACS, VLCS and OfficeHome under PGD attacks at various attack rates, reportedly improving TTA resilience to adversarial attacks while maintaining competitive clean performance.",
+    "discussion": "アブストラクトには、攻撃強度（ε）などの攻撃設定の詳細、具体的な数値結果、および集約処理の計算コストは記載されていない。",
+    "discussionEn": "The abstract does not give attack-strength details beyond the attack rates, specific numerical results, or the computational overhead of the augmentation and pooling step.",
+    "abstractJa": "テスト時適応（TTA）は、ソースデータなしでドメインシフトを緩和できるが、敵対的に汚染されたテストストリームの下では非常に脆弱であり、汚染された入力がオンライン更新も不安定にする。本研究は、標準的なTTAに比べて比較的研究の少ない敵対的ストリーム設定における頑健なテスト時適応（RTTA）を検討し、RTTAのための学習不要で信頼性誘導型のデータ拡張ラッパーSAFER（Stochastic Augmentation Framework for Enhanced Robustness）を提案する。SAFERは、ラップされたTTAの目的関数を維持しつつ、脆弱な単一視点の予測を信頼性誘導型のプーリング予測器に置き換える。各テストサンプルについて、SAFERは確率的な拡張を生成し、その予測を外れ値検出を伴う相関重み付きプーリングによって集約する。さらに、特徴の不一致信号を用いて元の入力と拡張の重み付けを調整する適応混合の拡張を検討し、クリーン性能の保持を改善する。PACS、VLCS、OfficeHomeにおいて、様々な攻撃率のPGD攻撃下で評価を行う。全ベンチマークにおいて、SAFERはクリーン性能の競争力を維持しながら、TTA手法の敵対的攻撃に対する耐性を向上させる。",
+    "nextReads": [
+      {
+        "label": "Tent: Fully Test-Time Adaptation by Entropy Minimization (2021)",
+        "id": null
+      },
+      {
+        "label": "Test-Time Training with Self-Supervision for Generalization under Distribution Shifts (2020)",
+        "id": null
+      },
+      {
+        "label": "Domain Generalization: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2606.28383v1": {
+    "titleJa": "JEPAによるラベルなしの運転シナリオ複雑度検出",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "シナリオ複雑度検出",
+    "taskEn": "Scenario Complexity Detection",
+    "proposedMethod": "JEPA",
+    "datasets": [
+      "nuPlan mini"
+    ],
+    "what": "大規模な未ラベルの走行データから、ラベルを一切用いずに運転シナリオの複雑さを推定する手法を提案している。nuPlan miniの構造化エージェント状態データで学習させた最小構成のJEPAの時間的予測誤差を、ゼロショットの複雑度スコアとして用いる。",
+    "whatEn": "Proposes using the temporal prediction error of a minimal Joint Embedding Predictive Architecture (JEPA), trained on structured agent-state data from nuPlan mini, as a label-free zero-shot score of driving scenario complexity.",
+    "novel": "著者らは、学習のどの段階でもラベルを用いずに運転シナリオの複雑さを発見できること、また自己教師あり潜在世界モデルにおける時間的予測誤差が複雑さの実用的な代理指標になりうることを主張している。",
+    "novelEn": "The authors claim that a model can discover driving scenario complexity with no labels at any stage, and that temporal prediction error in a self-supervised latent world model is a practical proxy for scenario complexity.",
+    "method": "nuPlan miniの構造化エージェント状態データで最小構成のJEPAを学習し、その時間的予測誤差を複雑度スコアとして用いる。",
+    "methodEn": "Trains a minimal JEPA on structured agent-state data from nuPlan mini and uses its temporal prediction error as the complexity score.",
+    "validation": "非保護ターン、横断歩道での相互作用、歩行者への近接を含むシナリオは有意に高いスコアとなり、車線追従や停止中の交通は有意に低いスコアとなったと報告している。4つのアブレーション実験で信号源を切り分け、下流の異常検知評価では偶然水準0.436に対し平均適合率0.512を達成したとしている。",
+    "validationEn": "Scenarios with unprotected turns, crosswalk interactions and pedestrian proximity reportedly receive significantly higher scores than lane-following and stationary traffic. Four ablations isolate the signal source, and downstream anomaly detection reaches average precision 0.512 against a 0.436 chance baseline.",
+    "discussion": "アブストラクトには、スコアと人手による難易度判断との一致度、nuPlan miniを超える他データへの一般化、最小構成JEPAのアーキテクチャの詳細は記載されていない。",
+    "discussionEn": "The abstract does not report agreement with human judgments of difficulty, generalization beyond nuPlan mini, or architectural details of the minimal JEPA.",
+    "abstractJa": "大規模な未ラベルのデータセットの中から、複雑で安全上重要な運転シナリオを特定することは重要だが、コストの高い問題である。既存手法は、人手による注釈、教師あり分類器、または慎重に設計されたルールセットに依存しており、いずれも何が困難なシナリオを構成するかについての多くの事前知識を必要とする。我々は、モデルが学習や評価設定のどの段階でも一切ラベルを用いず、自力でシナリオの複雑さを発見できるかを問う。nuPlan miniデータセットの構造化されたエージェント状態データで最小構成のJoint Embedding Predictive Architecture（JEPA）を学習し、時間的予測誤差をゼロショットの複雑度スコアとして用いる。学習時にも評価設定にも正解ラベルへのアクセスなしに、このモデルは非保護ターン、横断歩道での相互作用、歩行者への近接を含むシナリオに有意に高いスコアを与え、車線追従や停止中の交通を含むシナリオには有意に低いスコアを与える。信号の源を切り分ける4つのアブレーション実験と、偶然水準（0.436）に対して平均適合率0.512を達成する下流の異常検知評価を通じて、この知見を検証する。結果は、自己教師あり潜在世界モデルにおける時間的予測誤差が、運転シナリオの複雑さの実用的な代理指標であることを示している。",
+    "nextReads": [
+      {
+        "label": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (2023)",
+        "id": null
+      },
+      {
+        "label": "nuPlan: A Closed-Loop ML-Based Planning Benchmark for Autonomous Vehicles (2021)",
+        "id": null
+      },
+      {
+        "label": "Learning Latent Dynamics for Planning from Pixels (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2606.22261v1": {
+    "titleJa": "少数ショット境界較正型異常検知のための正常世界モデル学習",
+    "domain": "timeseries",
+    "setting": "semi_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Hypergraph Entropic Normal-World Model",
+    "datasets": [
+      "NASA C-MAPSS"
+    ],
+    "what": "異常ラベルが乏しい複雑システムに対し、豊富な正常事象から正常世界をモデル化し、少数の異常例を正常性の境界の較正にのみ用いる枠組みを提案している。多変量センサウィンドウを文脈条件付きハイパーグラフで表現し、エントロピーを考慮した正常世界エネルギーで異常度を定義する。",
+    "whatEn": "Proposes learning a normal-world model from abundant normal events and using few abnormal examples only to calibrate the normality boundary, instantiated as a Hypergraph Entropic Normal-World Model with an energy-based abnormality score.",
+    "novel": "著者らは、異常クラスの不完全な空間を学習する代わりに正常世界をモデル化する定式化を主張している。さらに、時間予測の驚き、ハイパーグラフ整合性の驚き、潜在正常多様体からの逸脱を組み合わせたエントロピー考慮型エネルギーと、エネルギーが正常な構造を符号化しているかを調べる機構的検証テストを新規性として挙げている。",
+    "novelEn": "The authors claim a normal-world formulation instead of learning an incomplete space of abnormal classes, an entropy-aware energy combining temporal prediction surprise, hypergraph consistency surprise and latent normal-manifold departure, and mechanistic validation tests probing whether the energy encodes normal-world structure.",
+    "method": "多変量センサウィンドウを、変数群の高次関係を捉えるハイパーエッジを持つ文脈条件付きハイパーグラフとして表現する。時間予測、ハイパーグラフ整合性、潜在正常多様体からの逸脱を組み合わせた正常世界エネルギーにより異常度を定義する。",
+    "methodEn": "Represents multivariate sensor windows as context-conditioned hypergraphs with hyperedges capturing high-order variable relations, and defines abnormality via an entropy-aware energy combining temporal prediction surprise, hypergraph consistency surprise and latent normal-manifold departure.",
+    "validation": "NASA C-MAPSSタービンファン劣化ベンチマークの4つのサブセット全てで、ゼロショットおよびフューショットの強い性能を報告している。最も複雑なFD004ではAUROC 0.9983に達したとしている。機構的検証として、未知の健全なエンジンを受け入れ、劣化軌跡に沿って増加し、文脈と整合しない変数間結合の破綻を鋭く罰することを示している。",
+    "validationEn": "On all four C-MAPSS subsets, the full energy reportedly achieves strong zero-shot and few-shot performance, reaching AUROC 0.9983 on FD004. Mechanistic tests show it accepts unseen healthy engines, increases along degradation trajectories and penalizes context-mismatched cross-variable coupling breaks.",
+    "discussion": "アブストラクトには、比較対象のベースライン手法、少数の異常較正例の具体的な数、計算コストは記載されていない。FD004以外のサブセットの個別の数値も示されていない。",
+    "discussionEn": "The abstract does not name baselines, specify the number of abnormal calibration examples, or report computational cost, and it gives no per-subset numbers beyond FD004.",
+    "abstractJa": "複雑システムにおける異常検知は、二つの実務上の障壁に直面している。異常ラベルは乏しく、二値ラベルでは、事象が正常な振る舞いからどれほど逸脱したかを定量化できない。本研究は、この設定に対する正常世界モデリングの定式化を検討する。異常クラスの広大で不完全な空間を学習する代わりに、モデルは豊富な正常事象から正常世界を学習し、少数の異常例は正常性の境界を較正するためだけに用いる。このアイデアを、Hypergraph Entropic Normal-World Model（ハイパーグラフ・エントロピック正常世界モデル）として具体化する。このモデルは、多変量センサウィンドウを文脈条件付きハイパーグラフとして表現し、ハイパーエッジが変数群の間の高次の関係を捉える。次に、時間的予測の驚き、ハイパーグラフ整合性の驚き、潜在正常多様体からの逸脱を組み合わせた、エントロピーを考慮した正常世界エネルギーによって異常を定義する。NASA C-MAPSSタービンファンの劣化ベンチマークにおいて、提案する完全なエネルギーは4つのサブセット全てでゼロショットおよびフューショットの強い性能を達成し、複数の運転条件と故障モードを持つ最も複雑な設定であるFD004でAUROC 0.9983に到達する。標準的な検出指標に加え、エネルギーが入出力の単純な写像ではなく正常世界の構造を符号化しているかを調べるため、機構的検証テストを導入する。学習されたエネルギーは未知の健全なエンジンを受け入れ、劣化軌跡に沿って増加し、文脈と整合しない変数間結合の破綻を鋭く罰する。これらの結果は、異常ラベルが極端に乏しい状況において、正常世界エネルギーが異常スコア、段階的なリスク指標、そして正常なシステム挙動の検証可能な表現として機能しうることを示唆している。",
+    "nextReads": [
+      {
+        "label": "Hypergraph Neural Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (2008)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2606.22180v3": {
+    "titleJa": "FeLoG：フィードバックループ機構を備えた拡張可能で効率的な分散グラフ埋め込み",
+    "domain": "structured",
+    "setting": null,
+    "task": "グラフ埋め込み",
+    "taskEn": "Graph Embedding",
+    "proposedMethod": "FeLoG",
+    "datasets": [],
+    "what": "分散グラフ埋め込みにおいて、サンプリングが学習の進行から切り離されていることによる冗長な計算と通信の非効率を解消するため、リアルタイムの埋め込み品質フィードバックで学習が不十分なノードを優先するシステムFeLoGを提案している。",
+    "whatEn": "Presents FeLoG, a feedback-loop-driven system for scalable distributed graph embedding that couples sampling with embedding-quality feedback, reduces communication, and pipelines sampling with training.",
+    "novel": "著者らは、サンプリングと学習を埋め込み品質のフィードバックで結合する点、頻出するノード列を圧縮する活動認識型通信、次ラウンドのサンプリングと現ラウンドの学習を重ねるパイプラインの3点を新規性として挙げている。",
+    "novelEn": "The authors claim three contributions: feedback-coupled sampling and training, activity-aware communication that compresses frequent node sequences, and a round-interleaved pipeline overlapping next-round sampling with current-round training.",
+    "method": "リアルタイムの埋め込み品質フィードバックに従って学習の不十分なノードを優先する。活動認識型通信で頻出ノード列を圧縮してPCIe通信を減らし、頻繁に更新される埋め込みのみを選択的に同期する。ラウンドを跨ぐパイプラインで、次ラウンドのサンプリングと現ラウンドの学習を重ねる。",
+    "methodEn": "Prioritizes undertrained nodes via real-time embedding-quality feedback; activity-aware communication compresses frequent node sequences to cut intra-machine PCIe traffic and selectively synchronizes frequently updated embeddings; a round-interleaved pipeline overlaps sampling with training.",
+    "validation": "大規模グラフ上で6つの最先端ベースラインと比較し、平均27.9倍の高速化、通信コストの53.1%超の削減、80%超のCPU-GPU利用率の維持を報告している。",
+    "validationEn": "Against six state-of-the-art baselines on large-scale graphs, reportedly achieves an average 27.9x speedup, more than 53.1% communication cost reduction and over 80% sustained CPU-GPU utilization.",
+    "discussion": "アブストラクトには、使用したグラフデータセットやベースラインの名称、下流タスクにおける埋め込みの品質への影響、ハードウェア構成の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the graphs or baselines, and it reports no downstream embedding quality or hardware configuration details.",
+    "abstractJa": "グラフ埋め込みは、グラフのノードを低次元ベクトルに写像し、推薦、不正検知、グラフベースの検索拡張生成（GraphRAG）などの応用を支える。グラフが数十億の辺に拡大するにつれ、拡張可能で効率的なグラフ埋め込みの重要性が増している。既存のフレームワークは一般に、ノードとその近傍をサンプリングしてミニバッチを構築するサンプリング-学習パラダイムを採用している。しかし、サンプリングは通常、進化する埋め込みの品質から切り離されているため、既に十分に学習された領域を冗長に探索する一方、学習の不十分なノードを過小にサンプリングしてしまう。システムレベルでは、この切り離しが分散環境において、過剰な通信、直列化された実行、低い資源利用率をさらに招く。本研究は、拡張可能な分散グラフ埋め込みのためのフィードバックループ駆動システムFeLoGを提案する。（1）FeLoGはフィードバックと結合したサンプリングと学習を導入し、リアルタイムの埋め込み品質フィードバックに従って学習の不十分なノードを動的に優先することで、冗長な計算を減らし収束を加速する。（2）活動認識型通信を採用し、頻繁に現れるノード列を圧縮して機内のPCIeトラフィックを削減し、頻繁に更新される埋め込みを選択的に同期して機間通信を減らす。（3）ラウンドを跨ぐインターリーブ型パイプラインを採用し、次ラウンドのサンプリングを現ラウンドの学習と重ね合わせ、CPU-GPUの利用率を高める。大規模グラフに対する6つの最先端ベースラインとの実験では、FeLoGが平均27.9倍の高速化を達成し、通信コストを53.1%以上削減し、80%を超えるCPU-GPU利用率を維持することが示されている。",
+    "nextReads": [
+      {
+        "label": "GraphSAGE: Inductive Representation Learning on Large Graphs (2017)",
+        "id": null
+      },
+      {
+        "label": "DeepWalk: Online Learning of Social Representations (2014)",
+        "id": null
+      },
+      {
+        "label": "PyTorch-BigGraph: A Large-scale Graph Embedding System (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2606.21991v1": {
+    "titleJa": "XMDCA-TL：産業用ガスタービンの故障診断のための説明可能なマルチドメインチャネルアテンション転移学習フレームワーク",
+    "domain": "acoustic",
+    "setting": "self_supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "XMDCA-TL",
+    "datasets": [],
+    "what": "産業用ガスタービンの振動時系列を、時間・周波数・時間周波数の各領域からなるマルチドメインRGB画像に変換し、ConvNeXtV2ベースのエンコーダと多領域チャネルアテンションで故障診断を行う転移学習フレームワークXMDCA-TLを提案している。",
+    "whatEn": "Proposes XMDCA-TL, a multi-task interpretable transfer learning framework that converts vibration waveforms into multi-domain RGB images (time, frequency, time-frequency) and uses a ConvNeXtV2 encoder with multi-domain channel attention for gas turbine fault diagnosis.",
+    "novel": "著者らは、マルチドメインチャネルアテンション、ハイブリッドマスキングによる自己教師あり表現学習、実験室データから実機データへの転移学習、および領域の重要度や再構成の不確実性を解析するXAIフレームワークを組み合わせた点を主張している。",
+    "novelEn": "The authors claim novelty in combining multi-domain channel attention, a self-supervised hybrid-masking reconstruction strategy, laboratory-to-field transfer learning, and an XAI framework analyzing domain importance and reconstruction uncertainty for gas turbine diagnosis.",
+    "method": "振動波形を時間、周波数、時間周波数の3領域のRGB画像に変換し、ConvNeXtV2の深い層にMDCAを適用して領域間の相互作用を捉える。ハイブリッドマスキングとUNetデコーダによる再構成を自己教師あり学習として用い、実験室データから実機へ知識を転移する。",
+    "methodEn": "Converts vibration waveforms into RGB images of time, frequency and time-frequency domains; applies MDCA to deep ConvNeXtV2 layers; uses hybrid masking with a UNet decoder for self-supervised reconstruction and transfers knowledge from laboratory data to field data.",
+    "validation": "ザーヘダーン発電所の42.2MW MGT-40ガスタービンの実機データへの転移において、満足のいく故障診断性能、領域適応性、ノイズに対する頑健性を報告している。XAIにより判断領域やアテンションの流れを解析したとしている。",
+    "validationEn": "Transfer from laboratory data to real-world data from a 42.2 MW MGT-40 gas turbine at the Zahedan power plant reportedly yields satisfactory diagnosis performance, domain adaptability and noise robustness, with XAI analysis of decision regions and attention flow.",
+    "discussion": "アブストラクトには、具体的な診断精度の数値、ベースライン手法との比較、実験室データの規模や条件、モデルの解釈の物理的妥当性に関する定量的検証は記載されていない。",
+    "discussionEn": "The abstract gives no numerical accuracy, baseline comparisons, laboratory dataset size, or quantitative validation of the physical interpretation.",
+    "abstractJa": "本研究では、産業用ガスタービンの故障診断のための、多タスクで解釈可能な転移学習フレームワークXMDCA-TLを提案する。提案手法では、まず振動の時間波形を、時間、周波数、時間周波数の各領域からなるマルチドメインRGB表現に変換する。次に、ConvNeXtV2ベースのエンコーダがこれらの画像を処理し、その深い層にマルチドメインチャネルアテンション（MDCA）機構を適用して、異なる領域間の相互作用と信号内の相補的な依存関係をモデル化する。学習された表現の質を高め、ノイズに対する頑健性を向上させるため、ハイブリッドマスキングに基づく自己教師あり戦略と、マスクされた領域を再構成するUNetベースのデコーダを設計した。産業環境におけるラベル付きデータの制約を克服するため、実験室データからザーヘダーン発電所の42.2MW MGT-40ガスタービンの実機データへ知識を転移する転移学習を用いた。さらに、意思決定領域の解析、領域の重要度評価、領域間のアテンションの流れの検査、再構成の不確実性の評価を行う、包括的な説明可能AI（XAI）フレームワークを開発した。結果として、XMDCA-TLは満足のいく故障診断性能を達成するとともに、領域適応性とノイズに対する頑健性を備え、モデルの意思決定過程に対する物理的な解釈を提供することが示された。",
+    "nextReads": [
+      {
+        "label": "ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders (2023)",
+        "id": null
+      },
+      {
+        "label": "Masked Autoencoders Are Scalable Vision Learners (2022)",
+        "id": null
+      },
+      {
+        "label": "U-Net: Convolutional Networks for Biomedical Image Segmentation (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2606.21513v1": {
+    "titleJa": "IoMT向けサイバー耐性を高める、デジタルツイン誘導型適応欺瞞を用いたプライバシー保護型連合時系列グラフ学習",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "Federated TGCN-A2C",
+    "datasets": [
+      "CICDDoS 2019",
+      "TON-IoT"
+    ],
+    "what": "医療IoT（IoMT）のフロー単位の脅威分類のため、時系列GCN、デジタルツインによる異常スコア、連合A2C強化学習エージェント、ハニーポット層を統合したプライバシー保護型の防御アーキテクチャを提案している。",
+    "whatEn": "Proposes Federated TGCN-A2C, a privacy-preserving defense architecture for IoMT that combines a temporal GCN for flow-level threat classification, LSTM digital twins for anomaly scores, a federated A2C agent choosing among ALLOW, ISOLATE and HONEYPOT-REDIRECT, and a honeypot layer.",
+    "novel": "著者らは、デジタルツインの異常スコアで分類器をゲートする統合構成、EMAで平滑化したクライアント検証損失による逆重み付きFedAvgで非IID下の更新を安定化する点、そして説明可能性解析による規制上の説明責任への対応を主張している。",
+    "novelEn": "The authors claim an integrated architecture coupling digital-twin anomaly scores to the classifier, EMA-smoothed inverse-weighted FedAvg for stabilizing non-IID updates, and post-hoc explainability intended to support regulatory accountability.",
+    "method": "GCNConv層とグローバル平均プーリングを用いた時系列GCNでフローを分類し、学習された異常ゲートで制御する。LSTMデジタルツインが機器ごとの異常スコアを生成し、連合A2Cエージェントが7次元の状態に基づいて行動を選択する。ハニーポットは疑わしいトラフィックを脅威情報に変換する。",
+    "methodEn": "A temporal GCN with GCNConv layers and global mean pooling classifies flows, gated by a learned anomaly gate; LSTM digital twins produce per-device anomaly scores; a federated A2C agent selects actions from a seven-dimensional state; a honeypot converts suspicious traffic into threat intelligence.",
+    "validation": "CICDDoS 2019とTON-IoTで、テスト精度99.48%および99.61%、重み付きF1 0.9948および0.9961を報告し、それぞれ25ラウンドおよび10ラウンド以内に収束したとしている。Fed-Inforce-Fusionを0.21ポイント上回り、3つの追加の攻撃カテゴリを扱うと述べている。クラス別F1の下限は0.9237（CICDDoS）と0.9488（TON-IoT）で、SHAP、LIME、Grad-CAM、反実仮想分析による説明を示している。",
+    "validationEn": "On CICDDoS 2019 and TON-IoT, reports test accuracy of 99.48% and 99.61% (weighted F1 0.9948 and 0.9961), converging within 25 and 10 rounds, and exceeding Fed-Inforce-Fusion by 0.21 points. Per-class F1 is at least 0.9237 and 0.9488 respectively, with SHAP, LIME, Grad-CAM and counterfactual analyses.",
+    "discussion": "アブストラクトには、臨床やIoMTの実環境での展開、ハニーポットの運用上の負荷、通信や計算のコスト、非IID設定の具体的条件は記載されていない。説明可能性は事後的な解析として述べられており、規制への適合性は本アブストラクトからは検証されていない（推測）。",
+    "discussionEn": "The abstract does not report deployment in clinical or real IoMT environments, honeypot operating cost, communication or compute costs, or details of the non-IID setup. The explanations are described as post-hoc, and regulatory compliance is not verified in the abstract (inference).",
+    "abstractJa": "IoT及びIoMTデバイスの急速な普及は、厳しい遅延要件とデータプライバシー規制の下で動作する資源制約のある医療機器が使われる医療・産業環境に、重大なサイバーセキュリティ上の脆弱性をもたらす。本論文は、連合時系列グラフ畳み込みネットワークとアドバンテージ・アクター・クリティック（Federated TGCN-A2C）を提案する。これは、以下の4つの機構を統合したプライバシー保護型の防御アーキテクチャである。GCNConv層とグローバル平均プーリングを用いたPyGベースの時系列GCNで、学習された異常ゲートを備えたフローレベルの脅威分類を行う。LSTMベースのデジタルツインが機器ごとの異常スコアを生成し、学習されたシグモイド結合を介して分類器を制御する。確信度、エントロピー、異常の大きさ、トラフィック構成を捉える7次元の状態に基づき、ALLOW、ISOLATE、HONEYPOT-REDIRECTの行動から選択する連合A2Cエージェント。適応的閾値を備え、疑わしいトラフィックを脅威インテリジェンスに変換する強化型ハニーポット層。連合集約では、EMAで平滑化したクライアントごとの検証損失を逆重み付けFedAvg係数として用い、ラウンドごとにコサイン減衰させた学習率とともに、非IID分布の下でグローバルモデルの更新を安定化させる。CICDDoS 2019及びTON-IoTベンチマークで評価した結果、本フレームワークはそれぞれ99.48%及び99.61%のテスト精度と、0.9948及び0.9961の重み付きF1スコアを達成し、それぞれ25ラウンド及び10ラウンド以内に収束した。また、Fed-Inforce-Fusionを0.21ポイント上回り、さらに3つの攻撃カテゴリを追加でカバーした。CICDDoS 2019の全16クラスは少なくとも0.9237のF1を、TON-IoTの全10クラスは少なくとも0.9488のF1を達成し、極端に不均衡なMITMカテゴリも含まれる。SHAP、LIME、Grad-CAM、反実仮想分析による事後的な説明可能性解析により、判断が意味的に有意なフローの特徴に基づいていることが確認され、臨床展開における規制上の説明責任を支えるとしている。",
+    "nextReads": [
+      {
+        "label": "FedAvg: Communication-Efficient Learning of Deep Networks from Decentralized Data (2016)",
+        "id": null
+      },
+      {
+        "label": "Asynchronous Methods for Deep Reinforcement Learning (2016)",
+        "id": null
+      },
+      {
+        "label": "Semi-Supervised Classification with Graph Convolutional Networks (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2606.21422v1": {
+    "titleJa": "サイバー耐性IoMTのための連合時間注意知能：軽量デジタルツインとPPO駆動ハニーポット欺瞞",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "LDT-FRL",
+    "datasets": [
+      "CICDDoS 2019",
+      "TON-IoT"
+    ],
+    "what": "IoMT環境のサイバー防御のため、GRUベースの時間注意エンコーダ、軽量LSTMデジタルツイン、連合PPOエージェント、ハニーポット層を統合した、プライバシー保護型のLDT-FRLフレームワークを提案している。",
+    "whatEn": "Proposes LDT-FRL, a privacy-preserving IoMT defense integrating a GRU-based temporal attention encoder, lightweight LSTM digital twins, a federated PPO agent, and an intelligent honeypot layer.",
+    "novel": "著者らは、正常トラフィックで学習したデジタルツインのスコアで時間注意エンコーダの分類器を制御する点、連合PPOによる防御行動の選択、およびDTFL-CDベースラインと比べた収束の速さを主張している。",
+    "novelEn": "The authors claim a framework where digital twins trained on normal traffic gate the temporal attention classifier, a federated PPO policy for defense actions, and faster convergence than the DTFL-CD baseline.",
+    "method": "GRUバックボーンに時間的自己注意を加えた時間注意エンコーダでフローを分類する。正常トラフィックで学習したLSTMデジタルツインの異常スコアが、学習されたシグモイド結合を通じて分類器を制御する。連合PPOエージェントがALLOW、ISOLATE、HONEYPOT_REDIRECTから行動を選び、EMAで平滑化した検証損失による逆重み付きFedAvgで集約する。",
+    "methodEn": "A GRU-based Temporal Attention Encoder with temporal self-attention classifies flows; LSTM digital twins trained on normal traffic produce anomaly scores that gate the classifier via learned sigmoid coupling; a federated PPO agent selects among ALLOW, ISOLATE and HONEYPOT_REDIRECT; aggregation uses EMA-smoothed inverse-weighted FedAvg.",
+    "validation": "CICDDoS 2019とTON-IoTで、テスト精度99.66%および99.95%、マクロF1 0.9913および0.9995を報告している。DTFL-CDベースラインより81%速く収束し、MITMクラスでF1=1.000を達成したとしている。SHAP、LIME、Grad-CAM、反実仮想法による説明可能性解析も示している。",
+    "validationEn": "On CICDDoS 2019 and TON-IoT, reports test accuracy of 99.66% and 99.95%, macro-F1 of 0.9913 and 0.9995, converging 81% faster than DTFL-CD and achieving F1=1.000 on the MITM class, with explainability analyses.",
+    "discussion": "アブストラクトには、実環境や臨床環境での検証、ハニーポットの運用負荷、通信や計算のコスト、非IID条件の詳細は記載されていない。",
+    "discussionEn": "The abstract does not report real-world or clinical deployment, honeypot operating cost, communication or compute overhead, or non-IID experimental details.",
+    "abstractJa": "IoMT（Internet of Medical Things）デバイスの急速な普及は、厳しい遅延要件と厳格なデータプライバシー規制の下で動作する資源制約のある医療機器が使われる医療環境に、重大なサイバーセキュリティ上の脆弱性をもたらす。これらの課題に対処するため、本論文は軽量デジタルツインと連合強化学習（LDT-FRL）フレームワークを提案する。これは、以下の4つの相補的な機構を統合したプライバシー保護型の防御アーキテクチャである。GRUバックボーンの上に学習された時間的自己注意を備え、フローレベルの脅威分類を行う時間注意エンコーダ（TAE）。正常クラスのトラフィックで学習され、学習されたシグモイド結合を通じてTAE分類器を制御する機器ごとの異常スコアを生成する軽量LSTMベースのデジタルツイン。7次元の状態に基づき、ALLOW、ISOLATE、HONEYPOT_REDIRECTの行動から選択する連合近接方策最適化（PPO）エージェント。リダイレクトされた疑わしいトラフィックを実用的な脅威インテリジェンスに変換するインテリジェントなハニーポット層。EMAで平滑化したクライアントごとの検証損失を逆重み付けFedAvg係数として用いる連合集約戦略により、非IIDなクライアント分布の下でグローバルモデルの更新を安定化させる。CICDDoS 2019及びTON-IoTベンチマークで評価した結果、LDT-FRLはそれぞれ99.66%及び99.95%のテスト精度と、0.9913及び0.9995のマクロF1スコアを達成し、DTFL-CDベースラインより81%速く収束し、極端に不均衡なMITMクラスで完全なF1=1.000を達成した。SHAP、LIME、Grad-CAM、反実仮想法による説明可能性解析により、TAEが意味的に有意なフローの特徴に注目していることが確認され、各防御判断に対する解釈可能な根拠が提供されるとしている。",
+    "nextReads": [
+      {
+        "label": "Proximal Policy Optimization Algorithms (2017)",
+        "id": null
+      },
+      {
+        "label": "Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling (2014)",
+        "id": null
+      },
+      {
+        "label": "Deep Reinforcement Learning for Cyber Security (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2606.21356v1": {
+    "titleJa": "SOHET：自己教師あり事前学習を備えた異種イベント系列Transformer",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "詐欺検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "SOHET",
+    "datasets": [
+      "EBES"
+    ],
+    "what": "イベント種別ごとの表形式エンコーダと時間・種別の埋め込みを備え、因果的または双方向のTransformerで処理する異種イベント系列の階層型アーキテクチャSOHETを提案している。因果設定向けに3つの自己教師あり事前学習目的も導入している。",
+    "whatEn": "Proposes SOHET, a hierarchical transformer for heterogeneous event sequences with event-type-specific tabular encoders, temporal and type embeddings, causal or bidirectional processing, and three self-supervised pre-training objectives for the causal setting.",
+    "novel": "著者らは、イベント種別固有の表形式エンコーダと時間・種別の埋め込みを組み合わせた階層構造と、因果設定向けの3つの自己教師あり事前学習目的を新規性として挙げている。",
+    "novelEn": "The authors claim a hierarchical architecture combining event-type-specific tabular encoders with temporal and type embeddings, plus three self-supervised pre-training objectives for the causal setting.",
+    "method": "イベント種別ごとの表形式エンコーダで各イベントを埋め込み、時間埋め込みと種別埋め込みを加えたうえで、因果的または双方向のTransformerで系列を処理する。因果設定では3つの自己教師あり目的で事前学習する。",
+    "methodEn": "Event-type-specific tabular encoders embed each event with temporal and type embeddings, processed by a causal or bidirectional transformer; three self-supervised objectives pre-train the causal variant.",
+    "validation": "17種のイベントを含む独自のBooking.com不正検知タスクで、FlexTPP、NAPPT、CIPPTを5.8%上回り、事前学習でさらに2.6%の向上と2.4%速い収束が得られたと報告している。EBESベンチマークでは、双方向SOHETが8タスク中6タスクで公開されている最良値に並ぶか、上回ったとしている。",
+    "validationEn": "On a proprietary Booking.com fraud detection task with 17 event types, reports outperforming FlexTPP, NAPPT and CIPPT by 5.8%, with pre-training adding 2.6% and 2.4% faster convergence. On EBES, bidirectional SOHET matches or exceeds the published best on 6 of 8 tasks.",
+    "discussion": "主要な不正検知の評価は独自データセットによるもので、アブストラクトからは再現性を確認できない。事前学習目的の具体的内容、双方向設定での事前学習の有無、計算コストは記載されていない。",
+    "discussionEn": "The main fraud evaluation uses a proprietary dataset that cannot be reproduced from the abstract. The pre-training objectives are not specified in detail, compute cost is not reported, and the abstract does not say whether pre-training applies to the bidirectional setting.",
+    "abstractJa": "多くの機械学習応用は、予測のために異種イベントストリームに依存しており、イベントが到着するに従って因果的に予測するか、完全な系列にわたって双方向に予測する。我々はSOHET（Sequence Of Heterogeneous Events Transformer）を提案する。これは、イベント種別ごとの表形式エンコーダを時間埋め込みと種別埋め込みとともに組み合わせた階層型アーキテクチャであり、因果的または双方向のTransformerで処理される。因果設定のために、3つの自己教師あり事前学習目的を導入する。Booking.comの17種類のイベントを含む大規模な実世界の不正検知タスク（非公開）において、SOHETはFlexTPP、NAPPT、CIPPTを5.8%上回る。事前学習はさらに2.6%の向上と2.4%速い収束をもたらす。EBESベンチマークでは、双方向SOHETが8タスク中6タスクで公開されている最良値に並ぶか、それを上回る。",
+    "nextReads": [
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      },
+      {
+        "label": "Transformer Hawkes Process (2020)",
+        "id": null
+      },
+      {
+        "label": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (2019)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "2605.03437v2": {
+    "titleJa": "3次元異常検知のためのマルチスケール・レベル・オブ・ディテール特徴からの判別的符号付き距離関数の学習",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "3次元異常検知",
+    "taskEn": "3D Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Anomaly-ShapeNet",
+      "Real3D-AD"
+    ],
+    "what": "3次元点群からの異常検知のため、マルチスケールのレベル・オブ・ディテール特徴を用いて判別的な符号付き距離関数（SDF）を学習する表面ベースの手法を提案している。ノイズ点生成、マルチスケール特徴、暗黙的表面識別の3つのモジュールから構成される。",
+    "whatEn": "Proposes a surface-based 3D anomaly detection method that learns a discriminative signed distance function from multi-scale level-of-detail features, comprising Noisy Points Generation, Multi-scale Level-of-detail Feature, and Implicit Surface Discrimination modules.",
+    "novel": "著者らは、群ベースや点ベースの従来手法に対し、符号付き距離関数による点群の暗黙的な表面表現を学習して異常点と正常点を区別する表面ベースの代替手法を主張している。人為的に生成したノイズ点によって異常点を露呈させ、判別的特徴の学習を促す点も新規性とされている。",
+    "novelEn": "The authors claim a surface-based alternative to group- or point-based methods, learning an implicit surface representation through a signed distance function that separates abnormal from normal points, with synthetically generated noisy points used to expose abnormal points.",
+    "method": "ノイズ点生成（NPG）モジュールで異なる種類のノイズを生成して異常点を露呈させ、マルチスケールのレベル・オブ・ディテール特徴（MLF）モジュールで細粒度の局所情報と粗粒度の大域情報を抽出する。暗黙的表面識別（ISD）モジュールはこれらの特徴を用いて符号付き距離関数を学習し、異常点と正常点を区別する。",
+    "methodEn": "The Noisy Points Generation (NPG) module creates different noise types to expose abnormal points; the Multi-scale Level-of-detail Feature (MLF) module captures fine-grained local and coarse-grained global information; the Implicit Surface Discrimination (ISD) module trains a signed distance function to separate abnormal and normal points.",
+    "validation": "Anomaly-ShapeNetおよびReal3D-ADデータセットにおいて、オブジェクトレベルの平均AUROCがそれぞれ92.1%と85.9%に達し、現在の最良手法をそれぞれ2.1%と3.6%上回ったと報告している。",
+    "validationEn": "The reported average object-level AUROC is 92.1% on Anomaly-ShapeNet and 85.9% on Real3D-AD, outperforming the current best approach by 2.1% and 3.6%, respectively.",
+    "discussion": "アブストラクトには、ノイズの具体的な種類やハイパーパラメータ、計算コストは記載されていない。また、点単位の局在化性能は示されていない。比較対象の「現在の最良手法」は摘要では名称が示されていない。",
+    "discussionEn": "The abstract does not specify the noise types or hyperparameters, computational cost, or point-level localization results. The baseline described as the current best approach is not named.",
+    "abstractJa": "3次元点群からの異常検知は、コンピュータビジョン分野で関心を集めており、近年はグループベースや点ベースの手法が印象的な結果を達成している。しかし、点群の規模が大きく疎であるため、3次元異常検知のための正確な点ごとの表現を学習することは大きな課題である。本研究では、マルチスケールのレベル・オブ・ディテール特徴を用いて判別的な符号付き距離関数を学習する、表面ベースの3次元異常検知手法を提案する。まず、異なる種類のノイズを生成してその異常点を露呈させることで判別的特徴の学習を促進する、ノイズ点生成（NPG）モジュールを提示する。次に、点群から多スケールの情報を捉えるマルチスケールレベル・オブ・ディテール特徴（MLF）モジュールを導入し、細粒度の局所特徴と粗粒度の大域特徴の両方を提供する。最後に、抽出された多スケール特徴を活用して点群の暗黙的な表面表現を学習する暗黙的表面識別（ISD）モジュールを設計し、異常点と正常点を区別する符号付き距離関数を効果的に学習する。実験結果は、提案手法がAnomaly-ShapeNetおよびReal3D-ADデータセットにおいて平均オブジェクトレベルAUROCでそれぞれ92.1%と85.9%を達成し、現在の最良手法をそれぞれ2.1%と3.6%上回ることを示す。コードはhttps://anonymous.4open.science/r/DLF-3AD-DA61で公開されている。",
+    "nextReads": [
+      {"label": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation (2016)", "id": "1612.00593"},
+      {"label": "DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation (2019)", "id": "1901.05103"},
+      {"label": "Real3D-AD: A Dataset for Point Cloud Anomaly Detection (2023)", "id": null}
+    ]
+  },
+  "2605.03410v3": {
+    "titleJa": "幾何学が密度に優先する：少数ショットのクロスドメインOOD検知",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "UFCOD",
+    "datasets": [
+      "CelebA",
+      "CIFAR-10",
+      "SVHN",
+      "Textures"
+    ],
+    "what": "単一のデータセットで事前学習した拡散モデルを汎用的な特徴抽出器として用い、意味的に無関係なドメインをまたぐ新規のID-OODタスクに対し、タスクごとに約100枚のラベルなしID標本のみで追加学習なしに分布外検知を行う枠組みUFCODを提案している。拡散軌道の情報幾何学的解析に基づく2つのエネルギー特徴量を用いる。",
+    "whatEn": "Proposes UFCOD, a train-once, deploy-anywhere framework that uses a diffusion model pretrained on one dataset as a universal feature extractor, detecting OOD samples across unrelated domains with about 100 unlabeled in-distribution samples per task and no retraining.",
+    "novel": "著者らは、学習データ量の多い既存手法に匹敵する性能を、わずかなID標本で得られる「一度学習し、どこにでも展開する」パラダイムを主張している。拡散ノイズ予測をスコア関数とみなし、経路エネルギーと動的エネルギーからなる離散Sobolevノルムに基づく特徴量を用いる点も新規性とされている。",
+    "novelEn": "The authors claim a train-once, deploy-anywhere paradigm in which diffusion-trajectory energy features (Path Energy and Dynamics Energy, forming a discrete Sobolev norm) enable OOD detection on unrelated domains with about 100 ID samples per task and no adaptation, competitive with methods trained on 50k to 163k samples.",
+    "method": "拡散ノイズ予測をスコア関数とみなし、経路エネルギー（積分されたスコアの大きさ）と動的エネルギー（スコアの滑らかさ）の2つの特徴量を抽出する。CelebAで学習した拡散モデルを共通の特徴抽出器として、CIFAR-10、SVHN、Texturesなどのドメインに適用する。",
+    "methodEn": "Treats diffusion noise predictions as score functions and extracts two energy features, Path Energy (integrated score magnitude) and Dynamics Energy (score smoothness), which form a discrete Sobolev norm; a diffusion model trained on CelebA serves as a shared feature extractor for other domains.",
+    "validation": "タスクごとに100枚のID標本を用いた場合、12のクロスドメインベンチマークで平均AUROC 93.7%を達成し、5万から16万3千標本で学習した手法と競合する水準で、サンプル効率は約500倍改善したと報告している。",
+    "validationEn": "Using 100 ID samples per task, UFCOD is reported to achieve 93.7% average AUROC across 12 cross-domain benchmarks, competitive with methods trained on 50k to 163k samples and about 500 times more sample-efficient.",
+    "discussion": "アブストラクトには、12ベンチマークの具体的な組み合わせ、比較対象の手法名、拡散モデルの計算コストは記載されていない。約500倍というサンプル効率の数値は、摘要で示された比較設定に依存している。",
+    "discussionEn": "The abstract does not list the 12 benchmark pairs, name the compared methods, or report the compute cost of the diffusion model. The roughly 500 times sample-efficiency figure depends on the comparison setting described in the abstract.",
+    "abstractJa": "分布外（OOD）検知は、モデルの学習分布の外にあるテストサンプルを識別するものであり、高リスクな応用における安全な展開に不可欠な能力である。標準的なOOD検知器は特定の分布内（ID）データセットで学習され、その単一のドメインからの逸脱を検出する。これに対して、我々は少数ショットのクロスドメインOOD検知を検討する。すなわち、単一の事前学習済みモデルを与えたとき、推論時にわずかなID標本のみを用い、追加学習なしで、任意の新しいID-OODタスクの組に対してOOD検知を実行できるかという問題である。我々は、拡散軌道の情報幾何学的解析によってこの目標を達成する統一枠組みUFCODを提案する。我々の重要な洞察は、拡散ノイズ予測が対数密度の勾配であるスコア関数であるという点であり、そこから2つのエネルギー特徴量、すなわちPath Energy（積分されたスコアの大きさ）とDynamics Energy（スコアの滑らかさ）を抽出する。これらは学習された拡散過程と標本がどのように相互作用するかを捉える離散Sobolevノルムを形成する。中心的な貢献は「一度学習し、どこにでも展開する（train-once, deploy-anywhere）」パラダイムである。すなわち、単一のデータセット（例：CelebA）で学習された拡散モデルが、意味的に無関係なドメイン（例：CIFAR-10、SVHN、Textures）にわたるOOD検知のための汎用的な特徴抽出器として機能する。展開時には、各新規タスクについて推論用に約100枚のラベルなしID標本のみが必要であり、再学習、ファインチューニング、タスク固有の適応は不要である。タスクごとに100枚のID標本を用いて、UFCODは12のクロスドメインベンチマークにおいて平均AUROC 93.7%を達成する。これは5万から16万3千標本で学習された手法と競合する水準であり、サンプル効率において約500倍の改善を示す。コードはhttps://github.com/lili0415/UFCODで公開されている。",
+    "nextReads": [
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": "2006.11239"},
+      {"label": "Score-Based Generative Modeling through Stochastic Differential Equations (2020)", "id": "2011.13456"},
+      {"label": "Deep Learning Face Attributes in the Wild (2015)", "id": "1411.7766"}
+    ]
+  },
+  "2605.03328v1": {
+    "titleJa": "積層造形における印刷前異常検知のための汎用LLMエージェント枠組みLLM-ADAM",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "LLM-ADAM",
+    "datasets": [],
+    "what": "積層造形（AM）において印刷開始前に、G-codeファイルと機器・材料の文書を用いて異常クラス（欠陥）に該当するかを判定する汎用的なLLMエージェント枠組みLLM-ADAMを提案している。構文的に正しいスライサープロファイルでも有害な設定を含みうるという問題意識から出発している。",
+    "whatEn": "Proposes LLM-ADAM, a generalizable LLM agent framework for pre-print anomaly detection in additive manufacturing that screens G-code files for harmful or defective process settings before printing begins.",
+    "novel": "著者らは、単一のLLMを用いる手法と比べ、タスクを3つのLLMの役割に分解する構造化された枠組みが性能向上の主要な要因であり、バックボーンモデルの性能だけによるものではないと主張している。",
+    "novelEn": "The authors argue that structured decomposition into three LLM roles, rather than backbone strength alone, is the dominant source of improvement over engineered single-LLM baselines.",
+    "method": "Extractor-LLMがG-codeファイルを構造化されたプロセスパラメータのスキーマに変換し、Reference-LLMがプリンタと材料の文書を整合した動作範囲に変換する。Judge-LLMは決定論的な逸脱表とG-codeの証拠を解釈し、部品が非欠陥か異常クラスかを判定する。",
+    "methodEn": "Extractor-LLM maps a G-code file to a structured process-parameter schema; Reference-LLM converts printer and material documentation into aligned operating ranges; Judge-LLM interprets a deterministic deviation table and G-code evidence to classify the part as non-defective or as an anomaly class.",
+    "validation": "2種類のデスクトップ型プリンタファミリー、2種類の材料、非欠陥を含む5クラスにまたがるN=200のFFF G-codeコーパスで評価し、最良の構成が87.5%の精度に達し、最強の単一LLMベースラインの59.5%を上回ったと報告している。欠陥クラスは主要な構成でほぼ上限の精度で識別され、残りの誤りは非欠陥サンプルに対する保守的な誤報に集中したとしている。",
+    "validationEn": "Evaluated on an N=200 FFF G-code corpus across two desktop printer families, two materials and five classes, the best configuration reaches 87.5% accuracy versus 59.5% for the strongest single-LLM baseline. Defect classes are identified at or near ceiling for leading configurations, and residual errors concentrate on conservative false alarms for non-defective samples.",
+    "discussion": "アブストラクトには、使用したLLMバックボーンの名称、コーパスの作成方法、クラス別の詳細な数値、未知のプリンタや材料への汎化結果は記載されていない。残りの誤りは非欠陥サンプルに対する保守的な誤報であると明記されている。",
+    "discussionEn": "The abstract does not name the LLM backbones, describe how the corpus was constructed, or report per-class numbers or results on unseen printers or materials. Residual errors are conservative false alarms on non-defective parts, as the abstract states.",
+    "abstractJa": "積層造形（AM）は、複雑な形状を多様な産業で柔軟かつオンデマンドに製造することを可能にし、現代の製造業を変革し続けている。熱溶解積層（FFF）はAMを研究室、教室、小規模生産環境にまで広げたが、そのアクセシビリティは、プロセス計画の責任を製造の専門知識を持たないユーザーへと移している。構文的に有効なスライサープロファイルであっても、熱的または幾何学的に有害な設定を含みうるし、わずかなG-codeの編集であっても、印刷が始まる前に押し出し、冷却、または接着に影響を及ぼしうる。印刷前のG-codeスクリーニングは、偶発的または敵対的な機械プログラムの誤りを、材料や機械の時間が浪費される前に検出する。本論文は、積層造形における印刷前の異常検知のための汎用的なLLM枠組みとしてLLM-ADAMを提案する。この枠組みは、タスクを3つの役割に分解する。Extractor-LLMはG-codeファイルを構造化されたプロセスパラメータのスキーマに写像し、Reference-LLMはプリンタと材料の文書を整合した動作範囲に変換し、Judge-LLMは決定論的な逸脱表とG-codeの証拠を解釈して、部品が非欠陥か異常クラスに属するかを判定する。プリンタ、材料、およびLLMのバックボーンは、固定の前提ではなく交換可能な試験条件として扱われる。我々は、2つのデスクトップ型プリンタファミリー、2種類の材料、および非欠陥を含む5つのクラス（アンダーエクストルージョン、オーバーエクストルージョン、反り、ストリンギング）にまたがるN=200のFFF G-codeコーパスで本枠組みを評価する。最良の枠組み構成は87.5%の精度に到達し、最強の単一LLMベースラインの59.5%と比較される。結果は、バックボーンの強さだけでなく構造化された分解が改善の主要な要因であることを示し、主要な構成では欠陥クラスがほぼ上限で識別される一方、残りの誤りは非欠陥サンプルに対する保守的な誤報に集中することを示している。",
+    "nextReads": [
+      {"label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)", "id": "2210.03629"},
+      {"label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)", "id": "2201.11903"},
+      {"label": "Anomaly Detection in Additive Manufacturing: A Review (2022)", "id": null}
+    ]
+  },
+  "2605.03289v2": {
+    "titleJa": "容量制約下の不均衡分類",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不均衡分類",
+    "taskEn": "Imbalanced Classification",
+    "proposedMethod": null,
+    "datasets": [
+      "Taiwanese credit card default dataset"
+    ],
+    "what": "重度のクラス不均衡の下で少数クラスの観測を検出する問題に対し、少数クラスに分類される観測の割合に上限（容量制約）を課した上で感度を最大化する分類器の形式的な枠組みを提案している。最適分類器を特徴づけ、事前確率の再重み付けの下でベイズ分類器と等価であることを示すとしている。",
+    "whatEn": "Proposes a formal classification framework under capacity constraints, where the fraction of observations labeled as the minority class is bounded and sensitivity is maximized; characterizes the optimal classifier and its equivalence to a reweighted Bayes classifier, and introduces a capacity-adjusted metric.",
+    "novel": "著者らは、容量制約付きの最適分類器をベイズ分類器との等価性として特徴づけ、k近傍法、SVM、ランダムフォレスト、ニューラルネットワークといった標準的な学習手法に枠組みを適用して統計的一貫性を確立した点を主張している。さらに、学習中に制約を利用する容量対応サポートベクターマシンを提案している。",
+    "novelEn": "The authors claim the characterization of the constrained optimal classifier as a reweighted Bayes classifier, statistical consistency for k-NN, SVM, random forests and neural networks under the framework, and a capacity-aware support vector machine that exploits the constraint during training and achieves the strongest empirical performance.",
+    "method": "容量制約を満たす最適分類器を事前確率の再重み付けとして特徴づけ、k近傍法、SVM、ランダムフォレスト、ニューラルネットワークの上に実装する。制約に向けたハイパーパラメータを含まない場合は事後的な閾値処理に帰着することを示し、容量対応SVMと容量調整済みの性能指標Mを導入する。",
+    "methodEn": "Characterizes the optimal classifier under the capacity bound through reweighted prior probabilities, implements it on top of k-NN, SVM, random forests and neural networks, shows these reduce to post-hoc thresholding without constraint-oriented hyperparameters, and introduces a capacity-aware SVM and a capacity-adjusted metric M.",
+    "validation": "台湾のクレジットカード延滞データセットでの実験において、高い不均衡の条件下で、容量制約付き分類器が古典的な手法およびSMOTEを大きく上回ったと報告している。",
+    "validationEn": "Experiments on the Taiwanese credit card default dataset are reported to show that capacity-constrained classifiers substantially outperform classical approaches and SMOTE under high imbalance.",
+    "discussion": "アブストラクトには、容量上限の選び方、比較手法の詳細なハイパーパラメータ設定、多クラス設定やオンライン設定での実験結果は記載されていない。実験は1つのデータセットに基づいている。",
+    "discussionEn": "The abstract does not describe how the capacity bound is chosen, the hyperparameter settings of the compared methods, or any experiments in multiclass or online settings, which are stated only as extensions. The experiments rest on a single dataset.",
+    "abstractJa": "極端なクラス不均衡のもとで少数クラスの観測を検出することは、不正検知、医療スクリーニング、産業品質管理などの応用における中心的な課題である。これらの設定では、各陽性予測は、実際の運用上の制約を受けるコストのかかるフォローアップ行為（MRI検査、取引監査など）を引き起こす。本論文は、容量制約のもとでの形式的な分類枠組みを提案する。すなわち、少数クラスに分類される観測の割合に対してユーザー定義の上限bが与えられたとき、そのクラスに対する感度を最大化する分類器を求める。この制約のもとでの最適分類器を特徴づけ、事前確率の再重み付けのもとで古典的なベイズ分類器と等価であることを示す。また、容量制約が効いている場合の有効な検出率を反映する、容量調整済みの性能指標Mを導入する。本枠組みは、k近傍法、SVM、ランダムフォレスト、ニューラルネットワークといった標準的な学習手法の上に実装され、それぞれについて統計的一貫性が確立される。さらに、容量制約付きの目的に向けたハイパーパラメータを含まない場合には、これらの手法は事後的な閾値処理に帰着することを示す。そして、学習中に制約を利用し、経験的に最も強い性能を達成する容量対応サポートベクターマシンを導入する。台湾のクレジットカード延滞データセットに関する実験は、高い不均衡の体制下で、容量制約付き分類器が古典的手法およびSMOTEの両方を大きく上回ることを確認する。本枠組みは多クラス設定やオンライン環境へも自然に拡張される。",
+    "nextReads": [
+      {"label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)", "id": null},
+      {"label": "Learning from Imbalanced Data (2009)", "id": null},
+      {"label": "Neyman-Pearson classification under a strict constraint (2011)", "id": null}
+    ]
+  },
+  "2605.23946v1": {
+    "titleJa": "米国の生鮮農産物サプライチェーンの回復力インフラとしてのAI駆動型閉鎖環境農業",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "回復力評価",
+    "taskEn": "Resilience Assessment",
+    "proposedMethod": "CEA-RIF 2.0",
+    "datasets": [],
+    "what": "米国の生鮮農産物および特産作物システムの脆弱性に対し、AI駆動の閉鎖型環境農業（CEA）を地域の生鮮農産物継続性インフラとして評価するための7次元の枠組みCEA-RIF 2.0を提案している。AIは測定可能な運用成果を改善する場合にのみ回復力の価値を生むと論じ、研究課題を示している。",
+    "whatEn": "Proposes CEA-RIF 2.0, a seven-dimension framework for evaluating AI-driven controlled environment agriculture as regional fresh-produce continuity infrastructure. Argues AI adds resilience value only when it improves measured operational outcomes, and outlines a research agenda.",
+    "novel": "著者らは、CEAを食料安全保障の万能策ではなく、対象を絞った地域の継続性インフラとして位置づけ直し、AI駆動CEAをエネルギー、系統連系、安全性、相互運用性を備えたサイバー物理インフラの問題として捉え直す点を主張している。",
+    "novelEn": "The authors claim to reframe AI-driven CEA as a cyber-physical infrastructure problem (energy-aware, grid-interactive, secure, interoperable, regionally distributed) rather than a universal food-security solution.",
+    "method": "供給継続性、気候隔離、エネルギーと系統連系、水と養分の循環性、サイバー物理の信頼性、経済性、ガバナンスと展開の7次元で評価する枠組みを構築し、政府報告書、査読付き文献、需要応答研究、サイバーセキュリティ規格、公開されている自律型温室のデータセットなどに基づいて論じる。",
+    "methodEn": "Assesses seven dimensions (supply continuity, climate isolation, energy and grid integration, water and nutrient circularity, cyber-physical reliability, economic viability, governance and deployment), drawing on government reports, peer-reviewed literature, demand-response research, cybersecurity standards and public autonomous-greenhouse datasets.",
+    "validation": "摘要は実験的な検証を示しておらず、分析は既存の報告書、文献、データセットの統合に基づく論証である。AIは気候の安定性、エネルギーの柔軟性、収量の一貫性、異常検知などの測定可能な運用成果を改善する場合にのみ回復力の価値を生むと論じている。",
+    "validationEn": "The abstract reports no experimental validation; the argument rests on synthesis of reports, literature, and public datasets. It states that AI creates resilience value only when it improves measured outcomes such as climate stability, energy flexibility, yield consistency and anomaly detection.",
+    "discussion": "アブストラクトには、7次元の定量的な評価指標や重み付け、実際の施設での検証結果は記載されていない。ベンチャー投資を受けた垂直農場の最近の失敗は、CEAが普遍的な解決策ではないことを示す注意点として挙げられている。",
+    "discussionEn": "The abstract provides no quantitative scoring or weighting for the seven dimensions and no field-deployment evidence. Recent failures of venture-backed vertical farming are cited as a caution that CEA cannot be treated as a universal solution.",
+    "abstractJa": "気候の変動性、地域的な生産の集中、労働力の制約、サイバーリスク、そして長距離の生鮮農産物サプライチェーンへの依存は、米国の生鮮農産物および特産作物システムの脆弱性を露呈している。閉鎖型環境農業（CEA）は、選択された生産をセンサーが豊富な保護された環境に移すことで、こうした露出のいくつかを減らせるが、ベンチャー投資を受けた垂直農場の最近の失敗は、CEAを食料安全保障の万能策として扱うことはできないことを示している。本論文は、AI駆動のCEAを対象を絞った地域の生鮮農産物継続性インフラとして評価するための「閉鎖型環境農業回復力インフラ枠組みバージョン2.0（CEA-RIF 2.0）」を提案する。この枠組みは、供給継続性、気候隔離、エネルギーと系統連系、水と養分の循環性、サイバー物理的信頼性、経済性、ガバナンスと展開の7つの次元を評価する。米国政府報告書、査読付きのCEAおよびエネルギー文献、需要応答研究、サイバーセキュリティ規格、国際的なスマート農業プログラム、2025〜2026年の資金調達および政策の動向、そして公開されている自律型温室のデータセットに基づき、本論文は、AIが気候の安定性、エネルギーの柔軟性、収量の一貫性、異常検知、労働生産性、および障害からの安全な復旧といった測定可能な運用成果を改善する場合にのみ回復力の価値を生むと論じる。本分析は、AI駆動のCEAをサイバー物理インフラの問題として再定義する。すなわち、エネルギーを意識し、系統と相互作用し、安全で、相互運用可能で、地域的に分散され、財務的に規律あり、公共の回復力目標と結びついたものとしてである。本論文は、省庁間のテストベッド、オープンデータセット、標準化された指標、需要応答のパイロット、およびサイバー物理参照アーキテクチャに関する研究課題の提示で結ばれる。",
+    "nextReads": [
+      {"label": "NIST SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security (2023)", "id": null},
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null},
+      {"label": "Digital Twin in the IoT Context: A Survey on Technical Features, Scenarios, and Architectural Models (2020)", "id": null}
+    ]
+  },
+  "2605.03138v1": {
+    "titleJa": "ゼロデイ攻撃：新規の振る舞いか、新規の脆弱性か",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "過去20年にわたり文書化されたゼロデイインシデントをレビューし、これらの攻撃が新規の攻撃振る舞いではなく未公開の脆弱性の悪用から生じることを示している。ゼロデイ脆弱性の分類体系を提案し、ML型侵入検知の前提を分析している。",
+    "whatEn": "Reviews documented zero-day incidents over 20 years, finding they arise from exploitation of undisclosed vulnerabilities rather than novel attack behavior. Proposes a taxonomy of zero-day vulnerability types and analyzes the assumptions of ML-based intrusion detection.",
+    "novel": "著者らは、ML型侵入検知の多くが「新規な振る舞い」の検出を前提としている一方、インシデント報告では脆弱性の悪用が中心であるという不一致を指摘している。このため、脆弱性中心の手法が実際の攻撃メカニズムにより適合すると主張している。",
+    "novelEn": "The authors argue there is a mismatch: incident reports emphasize vulnerability exploitation, whereas many ML-based detectors are designed around novel attack behavior, so vulnerability-centric methods are better aligned with real-world attack mechanisms.",
+    "method": "20年にわたる文書化されたゼロデイインシデントをレビューし、ゼロデイ脆弱性の種類の分類体系を提案する。そのうえで、ML型侵入検知アプローチの前提をインシデントに照らして分析する。",
+    "methodEn": "Reviews documented zero-day incidents spanning 20 years, proposes a taxonomy of zero-day vulnerability types, and analyzes the assumptions of ML-based intrusion detection approaches against these incidents.",
+    "validation": "文書化されたインシデントの分析により、ゼロデイ攻撃は一貫して脆弱性の悪用を伴い、メモリ破壊の欠陥が最も多く使われていることを報告している。また、防御機構の脆弱性を狙う攻撃は近年増加しているとしている。",
+    "validationEn": "Analysis of documented incidents is reported to show consistent vulnerability exploitation, with memory-corruption flaws the most used, and attacks on defensive-mechanism vulnerabilities increasing in recent years.",
+    "discussion": "アブストラクトには、分析したインシデントの件数や情報源、分類体系の定量的な検証、既存のML型IDSの実測性能は記載されていない。行動ベース検知が能力を過大に見積もりうるという主張は、摘要の分析に基づく解釈である。",
+    "discussionEn": "The abstract does not state the number or sources of incidents, offer quantitative validation of the taxonomy, or report measured performance of existing ML-based IDSs. The claim that behavior-based detection may overstate capabilities is an interpretation of the analysis.",
+    "abstractJa": "ゼロデイ攻撃は、その高い成功率と隠密性により、深刻なサイバーセキュリティリスクをもたらす。シグネチャ型のアプローチはそのような攻撃の検出に苦戦するため、ゼロデイ攻撃を検出する侵入検知システム（IDS）の構築は不可欠である。我々は、IDSが効果的であるためには、ゼロデイ攻撃が実際のネットワークでどのように現れるかの理解に基づく必要があると主張する。この目的のために、20年にわたって文書化されたゼロデイインシデントをレビューし、これらの攻撃は新しい攻撃振る舞いではなく、未公開の脆弱性の悪用から生じることを見出した。この知見に基づき、ゼロデイ脆弱性の種類の分類体系を提案し、ML型侵入検知アプローチの前提を分析する。分析の結果、インシデントは一貫して脆弱性の悪用を伴い、メモリ破壊の欠陥が最も多用されていること、また防御機構の脆弱性を狙う攻撃が近年増加していることが示された。さらに、インシデント報告が脆弱性の悪用を強調する一方で、多くのML型検知器は攻撃実行中の仮想的な「新規な振る舞い」を検出するよう設計されているという不一致を指摘する。我々の知見は、脆弱性中心の手法が実世界の攻撃メカニズムにより適合していることを示している。したがって、行動ベースの検知のみに依存することは、ML型IDSにおけるゼロデイ検知能力を過大に見積もる可能性がある。我々はそのような主張の慎重な解釈を求め、実世界のエクスプロイトの特性に合わせた、改良された自動脆弱性検出の枠組みを求める。ゼロデイ攻撃に対する効果的な防御には、ライフサイクル全体にわたる早期の特定と緩和を可能にする、脆弱性中心の手法を優先する必要がある。新規な振る舞い（戦術・技術・手順、TTP）を用いる攻撃を検出する能力は有用であるが、それはゼロデイ攻撃を検出する能力と必ずしも等しいわけではない。",
+    "nextReads": [
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": "1901.03407"},
+      {"label": "Automated Vulnerability Detection in Source Code Using Deep Representation Learning (2018)", "id": "1807.04320"},
+      {"label": "Anomaly-based network intrusion detection: Techniques, systems and challenges (2009)", "id": null}
+    ]
+  },
+  "2605.02884v1": {
+    "titleJa": "欧州地域統計における構造的異常の検出のための教師なし機械学習",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Eurostat"
+    ],
+    "what": "Eurostatの公開データを用い、欧州のNUTS2地域について一人当たりGDP、失業率、高等教育修了率、人口密度の4指標の組み合わせから、欧州全体のパターンから構造的に逸脱する地域を教師なし機械学習で特定する枠組みを提案している。",
+    "whatEn": "Proposes an unsupervised machine learning framework using Eurostat data to flag NUTS2 regions whose multivariate socio-economic profiles structurally diverge from the EU-wide pattern, based on four indicators.",
+    "novel": "著者らは、単一の極端な値ではなく指標の組み合わせの異常を捉えるため、5つの手法のうち少なくとも3つで検出された地域を構造的異常と定義する点を主張している。さらに、検出された異常は必ずしもデータ品質の問題ではなく、意味のある構造的乖離を反映すると解釈している。",
+    "novelEn": "The authors define structural anomalies as regions flagged by at least three of five detection methods, targeting unusual combinations of indicators rather than extreme single values, and argue that the flagged regions reflect meaningful structural divergence rather than data-quality issues.",
+    "method": "2022年のNUTS2地域について4指標の横断データセットを構築し、単変量のz-score、マハラノビス距離、Isolation Forest、Local Outlier Factor、One-Class SVMの5手法を適用して比較する。5手法のうち少なくとも3手法で検出された地域を構造的異常と分類する。",
+    "methodEn": "Builds a cross-sectional dataset of NUTS2 regions (2022) on four indicators, applies five techniques (univariate z-scores, Mahalanobis distance, Isolation Forest, Local Outlier Factor, One-Class SVM), and classifies a region as a structural anomaly if flagged by at least three methods.",
+    "validation": "5手法の合議により一貫して検出された地域として、ブリュッセル、ウィーン、ベルリン、プラハなどの高度に発展した大都市圏経済と、スロバキア中部・西部、ハンガリー北部、カスティーリャ＝ラ・マンチャ、エストレマドゥーラなどの持続的な社会経済的不利を抱える地域、さらにEUの首都地域と大きく異なるイスタンブールを報告している。",
+    "validationEn": "The multi-method rule yields a consistent set of regions, including highly developed metropolitan economies (Brussels, Vienna, Berlin, Prague), regions with persistent socio-economic disadvantages (Central and Western Slovakia, Northern Hungary, Castilla-La Mancha, Extremadura), and Istanbul, whose profile differs markedly from EU capital regions.",
+    "discussion": "アブストラクトには、各手法の閾値やハイパーパラメータ、感度分析、正解ラベルによる検証は記載されていない。異常が「データ品質の問題ではない」とする解釈は著者の主張であり、個別地域に対する検証は示されていない。",
+    "discussionEn": "The abstract does not describe method thresholds or hyperparameters, sensitivity analysis, or ground-truth validation. The claim that anomalies do not signal data quality problems is the authors' interpretation and is not separately verified for individual regions.",
+    "abstractJa": "地域の社会経済統計の整合性を確保することは、各国の統計機関にとって中心的な課題である。範囲チェック、比率チェック、単変量の外れ値検出といった従来の検証ツールは、個々の系列における極端な値の識別には有効だが、高次元の設定における指標の組み合わせの異常を検出するには適していない。本論文は、公開されているEurostatのデータを用いて、欧州内で構造的に非典型的な地域プロファイルを特定するための教師なし機械学習の枠組みを提案する。NUTS2地域（2022年）について、購買力平価（PPS）基準の一人当たりGDP、失業率、高等教育修了率、人口密度の4指標を含む横断データセットを構築する。単変量のz-score、マハラノビス距離、Isolation Forest、Local Outlier Factor、One-Class SVMという5つの異常検知手法を適用して比較し、5手法のうち少なくとも3手法によって検出された地域を構造的異常と分類する。結果は、機械学習手法が、EU全体のパターンから多変量プロファイルが大きく乖離する一貫した地域群を特定することを示す。これには、高度に発展した大都市圏の経済（ブリュッセル、ウィーン、ベルリン、プラハ）と、持続的な社会経済的不利を抱える地域（スロバキア中部・西部、ハンガリー北部、カスティーリャ＝ラ・マンチャ、エストレマドゥーラ）、さらにEUの首都地域とは大きく異なるプロファイルを持つイスタンブールが含まれる。重要なことに、これらの異常は必ずしもデータ品質の問題を示すものではなく、むしろ分析または政策的な注意を要する意味のある構造的乖離を反映している。提案枠組みは完全に再現可能で、拡張性があり、既存の検証ワークフローと互換性があるため、欧州統計システム内で非典型的な地域構成を早期に検出するための柔軟なツールを提供する。",
+    "nextReads": [
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "LOF: Identifying Density-Based Local Outliers (2000)", "id": null},
+      {"label": "Support Vector Method for Novelty Detection (2000)", "id": null}
+    ]
+  },
+  "2605.08164v1": {
+    "titleJa": "parHSOM：新しい並列階層型自己組織化マップの実装",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "parHSOM",
+    "datasets": [],
+    "what": "侵入検知システム（IDS）に用いられる階層型自己組織化マップ（HSOM）の学習が逐次的であるため遅いという課題に対し、並列化したアーキテクチャparHSOMを提案している。並列計算がHSOMの学習時間に与える影響を調べ、逐次版より速く学習できると報告している。",
+    "whatEn": "Proposes parHSOM, a parallel hierarchical self-organizing map architecture to speed up HSOM training for intrusion detection systems, reporting faster training than sequential HSOM without significant performance loss.",
+    "novel": "著者らは、説明可能なAIベースのIDSとして用いられてきたHSOMを並列計算により学習する新しいアーキテクチャを主張している。また、並列計算がHSOMの学習時間に与える影響を調べる点も挙げている。",
+    "novelEn": "The authors claim a novel parallel HSOM architecture, and investigate the effect of parallel computation on HSOM training time, providing a platform for further parallel HSOM implementations.",
+    "method": "HSOMの学習を並列計算で行うparHSOMアーキテクチャを提案し、2つの試験環境、4種類の出力グリッドサイズ、5つのサイバーセキュリティデータセットで評価する。",
+    "methodEn": "Proposes the parHSOM parallel architecture, tested on two testbeds, four output grid sizes, and five cybersecurity datasets.",
+    "validation": "2つの試験環境、4つの出力グリッドサイズ、5つのサイバーセキュリティデータセットでの実験により、parHSOMは逐次HSOMより一貫して速く学習し、性能の有意な低下はなかったと報告している。",
+    "validationEn": "Experiments across two testbeds, four output grid sizes and five cybersecurity datasets report that parHSOM trains consistently faster than sequential HSOM without any significant loss in performance.",
+    "discussion": "アブストラクトには、具体的な高速化の倍率、検知性能の指標値、データセット名、並列計算の資源構成は記載されていない。「有意な性能低下がない」とする統計検定の詳細も示されていない。",
+    "discussionEn": "The abstract does not give speedup factors, detection metrics, dataset names, or the parallel hardware configuration, nor the statistical test behind the claim of no significant performance loss.",
+    "abstractJa": "デジタル時代は情報の処理と保存の方法を完全に変革し、サイバーセキュリティを重要な研究分野にしている。サイバーセキュリティには多くの領域があるが、本研究は侵入検知システム（IDS）に焦点を当てる。文献では、階層型自己組織化マップ（HSOM）が信頼でき、説明可能なAIベースのIDSを構築するために用いられてきた。しかし、HSOMは逐次的に学習されるため、大規模データセットでの学習が遅い。本研究は、parHSOMと呼ばれる新しい並列HSOMアーキテクチャを提示する。本研究の目的は、並列計算がHSOMの学習時間に与える影響を調べることである。parHSOMは、2つの異なる試験環境、4種類の出力グリッドサイズ、5つの異なるサイバーセキュリティデータセットで検証された。これらの実験から収集された性能指標は、parHSOMが逐次HSOMアルゴリズムより一貫して速く学習し、性能の有意な低下がないことを示している。さらに、本研究は並列HSOM実装のさらなる研究のための基盤を提供する。",
+    "nextReads": [
+      {"label": "Explainable Artificial Intelligence (XAI): Concepts, Taxonomies, Opportunities and Challenges toward Responsible AI (2020)", "id": "1910.10045"},
+      {"label": "The Self-Organizing Map (1990)", "id": null},
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null}
+    ]
+  }
+}

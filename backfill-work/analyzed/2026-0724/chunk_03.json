@@ -1,0 +1,212 @@
+{
+  "2607.19266v2": {
+    "titleJa": "監査可能な不正検知：グラフ特徴量・モデル説明・エージェント型事例調査の併用",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "PaySim"
+    ],
+    "what": "PaySimデータセット上で、勾配ブースティング分類器、グラフ由来の構造特徴量、オートエンコーダに基づく異常信号、TreeSHAPによる説明、分類器が不確実と判定した事例に適用する有界なLLM調査エージェントを組み合わせた階層型の不正検知パイプラインを検討している。",
+    "whatEn": "Studies a layered fraud detection pipeline on the PaySim dataset that combines a gradient-boosted classifier, graph-derived structural features, an autoencoder-based anomaly signal, TreeSHAP explanations, and a bounded LLM investigation agent applied to cases the classifier scores uncertainly.",
+    "novel": "著者らは、モデル比較の前にシミュレータ固有の残高ショートカットを特定して除去しなければ、ベースライン性能が過大に見積もられると主張している。また、階層型の不正検知システムの各構成要素は特定の条件下でのみ寄与すること、そして調査エージェントの妥当に見える根拠は、より良い判断の証拠にはならないことを示している。",
+    "novelEn": "The authors claim that a simulator-specific balance shortcut must be identified and removed before model comparison, or baseline performance is overstated. They further argue that each component of a layered fraud system contributes only under specific conditions, and that a plausible agent rationale is not evidence of a better decision.",
+    "method": "勾配ブースティング分類器を基盤とし、グラフ由来の構造特徴量とオートエンコーダによる異常信号を加え、TreeSHAPで説明を生成する。分類器の判定が不確実な事例は、説明・グラフ文脈・検索された参照事例を用いるLLM調査エージェントに渡される。複数口座にまたがる不正リングを注入した制御実験も行う。",
+    "methodEn": "Augments a gradient-boosted classifier with graph-derived structural features and an autoencoder anomaly signal, adds TreeSHAP explanations, and routes uncertain cases to a bounded LLM agent that uses explanations, graph context, and retrieved reference cases. A controlled experiment injects multi-account fraud rings.",
+    "validation": "PaySimのテストセット全体では、残高ショートカットの補正後、グラフ特徴量と異常信号のいずれもAverage Precisionを改善しないと報告している。一方、中程度のベースラインスコアを受けた事例の部分集合では不正をより良く順位付けできたとする。注入した不正リングの実験では、構造特徴量が注入されたテスト取引をすべて再現したのに対し、表形式ベースラインは約4分の1を見逃した。バランスの取れた60件のサンプルでは、エージェントの正解率は65.0%で、分類器を直接閾値処理した場合の71.7%を下回った。",
+    "validationEn": "On the full PaySim test set, graph features and the anomaly signal reportedly do not improve Average Precision after the balance-shortcut correction, but do rank fraud better among cases with intermediate baseline scores. In the injected fraud-ring experiment, engineered structural features recover all injected test transactions while the tabular baseline misses roughly a quarter. On a balanced 60-case sample, the agent reaches 65.0% accuracy versus 71.7% for direct thresholding of the classifier.",
+    "discussion": "アブストラクト自体が、エージェントの変更8件のうち6件が誤った判断であったこと、不一致ベースのエスカレーション規則は探索的な試みであることを明示している。評価は60件の小さなサンプルと単一のシミュレータデータセット（PaySim）に基づく（推論：実際の不正データへの一般化は、この要約からは判断できない）。",
+    "discussionEn": "The abstract itself reports that six of the eight decisions the agent changed were errors and that the disagreement-based escalation rule is exploratory. The evaluation rests on a 60-case sample and a single simulator dataset (PaySim), so generalization to real fraud data cannot be judged from the abstract (inference).",
+    "abstractJa": "金融取引の不正検知システムは、取引量の増加に合わせて拡張しつつ、説明可能性と審査可能性を保つ必要がある。本研究では、PaySimデータセットを用いて、勾配ブースティング分類器、グラフ由来の構造特徴量、オートエンコーダに基づく異常信号、TreeSHAPによる説明、そして分類器が不確実な判定を下した事例に適用される有界なLLM調査エージェントを組み合わせた階層型パイプラインを検討する。モデル比較に先立ち、ベースライン性能を過大評価させうるシミュレータ固有の残高ショートカットを特定し除去する。この補正後、グラフ特徴量も異常信号も、テストセット全体ではAverage Precisionを改善しないことが分かった。ただし、中間的なベースラインスコアを受けた事例の部分集合内では、不正をより良く順位付けする。注入された複数口座の不正リングを用いた制御実験では、設計された構造特徴量が注入されたテスト取引をすべて再現する一方、表形式のベースラインは約4分の1を取りこぼす。調査エージェントは、依拠する分類器をそのまま閾値処理する場合を下回る性能であり、バランスの取れた60件のサンプルで正解率65.0%（分類器は71.7%）であった。説明、グラフ文脈、検索された参照事例にアクセスできるにもかかわらず、この結果となった。エージェントが変更した8件の判定のうち6件は、正しい分類器の出力を誤りに置き換えており、そのすべてについて一貫した説明文を生成していた。探索的な不一致ベースのエスカレーション規則は、正しい判定にはフラグを立てずに、エージェントの誤り2件を人間の審査に回した。我々は、階層型不正検知システムの各構成要素は特定の条件下でのみ寄与すると結論づける。さらに、調査エージェントの妥当に見える説明文は、より良い判断の証拠ではないと結論づける。",
+    "nextReads": [
+      {"label": "PaySim: A Financial Mobile Money Simulator for Fraud Detection (2016)", "id": null},
+      {"label": "A Unified Approach to Interpreting Model Predictions (2017)", "id": null},
+      {"label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)", "id": null}
+    ]
+  },
+  "2607.19259v1": {
+    "titleJa": "財務諸表不正検知における汎化性能のベンチマーク：頑健な評価と新規タスク",
+    "domain": "structured",
+    "setting": null,
+    "task": "財務不正検知",
+    "taskEn": "Financial Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ランダムなデータ分割に依存する従来の評価が、新規企業や将来期間への汎化性能を過大評価しているという問題を取り上げ、LLMで構造化財務データと財務報告書の非構造化テキストを統合する頑健な財務諸表不正検知（FSFD）フレームワークと、企業単位で分離した新タスクCI-FSFDを提案している。",
+    "whatEn": "Proposes a robust financial statement fraud detection (FSFD) framework that uses LLMs to integrate structured financial data with unstructured report text, and a company-isolated benchmark task (CI-FSFD) to address overoptimistic random-split evaluations.",
+    "novel": "著者らは、ランダム分割では新規企業や将来期間への実際の汎化性能が過大評価されると指摘し、企業単位で分離したCI-FSFDタスクをより現実的な評価として提示する。また、財務諸表、要約したMD&Aテキスト、不正ラベルを組み合わせた米国企業データセットを構築し、公開すると主張している。",
+    "novelEn": "The authors argue that random splits overestimate generalization to new companies and future periods. They present the company-isolated CI-FSFD task as a more realistic benchmark and claim to release a U.S. company dataset combining financial statements, summarized MD&A text, and fraud labels.",
+    "method": "大規模言語モデル（LLM）を用いて、構造化された財務データと、財務報告書から要約したMD&Aなどの非構造化テキストを統合する。評価は企業単位で分離したCI-FSFDタスクで行う。",
+    "methodEn": "Uses LLMs to integrate structured financial data with unstructured text, such as summarized MD&A sections from financial reports, evaluated on the company-isolated CI-FSFD task.",
+    "validation": "新たに設定したCI-FSFDタスクにおいて、提案手法が最良の性能を達成したと報告している。この結果から、テキストデータの価値と頑健な評価の重要性を示したとしている。具体的な指標値はアブストラクトには記載されていない。",
+    "validationEn": "The authors report that the approach achieves the best performance on the CI-FSFD task, which they present as demonstrating the value of textual data and robust evaluation. Specific metric values are not given in the abstract.",
+    "discussion": "アブストラクトには、ベースラインとの具体的な数値比較、使用したLLMの種類、データセットの規模や対象期間の詳細は記載されていない。",
+    "discussionEn": "The abstract does not give numerical comparisons against baselines, identify the LLM used, or describe dataset size and time span.",
+    "abstractJa": "財務諸表の不正検知は市場の健全性にとって重要だが、ますます巧妙化する手口と、財務報告書の中で十分に活用されていない文章データという課題に直面している。既存手法は多くの場合ランダムなデータ分割に依存しており、そのため楽観的すぎる性能評価となり、新しい企業や将来の期間に対する実際の汎化性能を反映していない。この繰り返し生じる問題に対処するため、本研究では、財務報告書の構造化された財務データと非構造化テキストの双方を統合するため大規模言語モデル（LLM）を活用する頑健なFSFDフレームワークを提案する。より現実的な評価のため、企業単位で分離したFSFD（CI-FSFD）という新規で挑戦的なベンチマークタスクを提示する。さらに、財務諸表、要約したMD&Aテキスト、不正ラベルを組み合わせた包括的な米国企業データセットを構築し、公開する。本手法は困難なCI-FSFDタスクで最良の性能を達成し、テキストデータの重要な価値と、信頼できる財務不正検知のための頑健な評価の重要性を示している。",
+    "nextReads": [
+      {"label": "Attention Is All You Need (2017)", "id": null},
+      {"label": "Language Models are Few-Shot Learners (2020)", "id": null},
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null}
+    ]
+  },
+  "2607.19153v1": {
+    "titleJa": "同質性の仮定を打破する：予知保全における希少故障検知のための特化型多生成器敵対的学習",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "希少故障検知",
+    "taskEn": "Rare Failure Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "AI4I 2020"
+    ],
+    "what": "予知保全において稀にしか発生しない機械故障の識別を改善するため、故障の種類を考慮した生成的データ拡張を検討している。故障サブタイプごとに独立した生成器を持つ多生成器GANを提案し、再サンプリング法や単一生成器GANによる拡張と比較している。",
+    "whatEn": "Investigates failure-type-aware generative augmentation to improve identification of rare machine failures in predictive maintenance, proposing a multi-generator GAN whose independent generators learn individual failure subtypes and comparing it with resampling and single-generator GAN augmentation.",
+    "novel": "著者らは、従来の不均衡対策が少数クラスは均質であると仮定している点を批判し、産業現場の故障は異なる物理過程に由来する多峰性の分布を示すと主張する。そのうえで、故障サブタイプごとに生成器を分けた多生成器GANが、より現実的な少数クラスのサンプルを生成すると述べている。",
+    "novelEn": "The authors criticize conventional imbalance methods for assuming a homogeneous minority class, noting that industrial failures are multimodal because they arise from distinct physical processes. They argue that a multi-generator GAN with one generator per failure subtype produces more realistic minority samples.",
+    "method": "不均衡への対策として、費用考慮型学習、ランダムアンダーサンプリング、SMOTE、単一生成器GAN、多生成器GANの5手法を、リーケージを防いだ実験計画のもとで比較する。多生成器GANでは、各生成器が個々の故障サブタイプを学習する。",
+    "methodEn": "Compares five imbalance-handling methods (cost-sensitive learning, random undersampling, SMOTE, single-generator GAN, and multi-generator GAN) under a leakage-safe experimental design, where each generator in the multi-generator GAN learns an individual failure subtype.",
+    "validation": "AI4I 2020の予知保全データセットでの実験では、多生成器GANが従来の再サンプリング法や個別生成器によるGAN拡張と比べて、PR-AUCと再現率が高かったと報告している。主要な評価指標はPR-AUCである。",
+    "validationEn": "On the AI4I 2020 predictive maintenance dataset, the multi-generator GAN reportedly yields higher PR-AUC and recall than traditional resampling and individual-generator GAN augmentation. PR-AUC is the main evaluation measure.",
+    "discussion": "アブストラクトには、具体的なPR-AUCの数値、生成器の構成の詳細、統計的な有意性の検定、AI4I 2020以外のデータセットでの結果は記載されていない。",
+    "discussionEn": "The abstract does not report specific PR-AUC values, generator architecture details, statistical significance tests, or results on datasets other than AI4I 2020.",
+    "abstractJa": "予知保全分野の教師あり学習モデルは、高度に不均衡な産業データセットで定期的に学習される。機械の故障は稀にしか起こらないが、運用に不釣り合いな影響を及ぼす。明確なクラス差に加え、故障データは一般に非均質であり、異なる物理過程から生じる複数の故障モードが、少数クラス内で多峰性の分布を示す。アンダーサンプリング、SMOTEによる補間、費用考慮型学習などの従来の不均衡対策は、少数クラスが均質であると仮定するのが一般的である。そのため、実際の産業現場で遭遇する複雑な条件では、その有効性が大きく制限される。本論文は、故障の種類を意識した生成的データ拡張プログラムが、予知保全システムにおける稀な故障の識別を改善しうるかを検討する。リーケージを防いだ実験計画を用い、費用考慮型学習、ランダムアンダーサンプリング、SMOTEオーバーサンプリング、単一生成器GANによる拡張、そして個々の故障サブタイプを学習する独立した生成器を持つ特化型多生成器GANアーキテクチャの5つの不均衡対策手法を比較する。モデル性能の定量化には適合率・再現率を重視した指標を用い、主要な評価指標はPR-AUCである。AI4I 2020予知保全データセットでの実験は、提案する多生成器GANの枠組みが、より現実的な少数クラスのサンプルを生成し、従来の再サンプリング法や個別生成器によるGAN拡張と比べてPR-AUCと再現率を高めることを示している。",
+    "nextReads": [
+      {"label": "Generative Adversarial Nets (2014)", "id": null},
+      {"label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2607.19077v1": {
+    "titleJa": "文脈構造化による大規模視覚言語モデルを用いた動画異常検知",
+    "domain": "video",
+    "setting": "training_free",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "CSI-VAD",
+    "datasets": [
+      "UCF-Crime",
+      "UBnormal"
+    ],
+    "what": "動画異常の学習データの注釈が困難であるため、学習を必要としない動画異常検知器CSI-VADを提案している。動画を環境・物体・時間の三つの文脈に分解し、文脈ごとに別々の枝で推論を行い、異常判断を文脈固有の視覚的手がかりに基づかせる。",
+    "whatEn": "Proposes CSI-VAD, a training-free video anomaly detector that decomposes each video into environment, object, and time contexts, performs context-specific inference in separate branches, and grounds anomaly judgments in context-specific visual cues without predefined abnormal-event prompts.",
+    "novel": "著者らは、サンプリングした動画全体に対する一括的な推論では、文脈に特有の異常の手がかりを見落としうると指摘する。環境・物体・時間の枝に分解する構造化された推論を新規性として挙げ、事前定義のテキストプロンプトもデータセット固有の調整も不要である点を主張している。",
+    "novelEn": "The authors note that holistic inference over sampled video may miss context-specific anomaly cues. They claim that structured decomposition into environment, object, and time branches improves training-free detection without predefined abnormal-event prompts or dataset-specific tuning.",
+    "method": "大規模視覚言語モデルを用いて、動画を環境・物体・時間の三つの文脈に分解する。各文脈の枝で別々に推論を行い、文脈固有の視覚的手がかりのみに基づいて異常を判定する。",
+    "methodEn": "Uses large vision-language models to decompose each video into environment, object, and time contexts, performs inference in separate branches, and bases anomaly judgments solely on context-specific visual cues.",
+    "validation": "UCF-CrimeとUBnormalでの実験では、CSI-VADが直接的な一括推論のベースラインを一貫して上回り、既存手法と競合する性能を示したと報告している。",
+    "validationEn": "Experiments on UCF-Crime and UBnormal reportedly show that CSI-VAD consistently improves over the direct holistic baseline and achieves competitive performance against existing methods.",
+    "discussion": "アブストラクトには、具体的な指標値（AUCなど）、ベースとなるVLMの種類、既存手法との個別の比較、計算コストは記載されていない。既存手法に対しては「競合する」とされており、明確な優位性は示されていない。",
+    "discussionEn": "The abstract gives no numerical metrics, backbone VLM, per-method comparisons, or compute cost, and claims only competitive (not superior) performance against existing methods.",
+    "abstractJa": "動画異常検知器の学習は、多様で稀な異常事象を注釈するのが困難かつ高コストであるため、難しい。近年の大規模視覚言語モデルは学習を必要としない推論を可能にしたが、既存手法の多くはサンプリングした動画全体に対する一括的な推論に頼っており、文脈に特有の異常の手がかりを見逃すことがある。本論文では、多様な文脈にわたり異常事象を特定する学習不要の動画異常検知器CSI-VADを提案する。中心となる考え方は、各動画を環境、物体、時間という三つの異なる文脈に分解し、文脈に特化した推論を別々の枝で行うことである。文脈固有の視覚的手がかりのみに基づいて異常判断を行うため、異常事象を記述する事前定義のテキストプロンプトや、データセット固有の調整は必要ない。UCF-CrimeとUBnormalでの実験により、CSI-VADは直接的な一括推論のベースラインを一貫して改善し、既存手法と競合する性能を達成することが示された。これは、学習不要の動画異常検知において、構造化された文脈分解が有利であることを示している。",
+    "nextReads": [
+      {"label": "UCF-Crime: Real-world Anomaly Detection in Surveillance Videos (2018)", "id": null},
+      {"label": "UBnormal: New Benchmark for Supervised Open-Set Video Anomaly Detection (2022)", "id": null},
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null}
+    ]
+  },
+  "2607.19032v1": {
+    "titleJa": "不完全多視点異常検知：視点専門家の混合融合によるIMMoE",
+    "domain": "image",
+    "setting": null,
+    "task": "不完全多視点異常検知",
+    "taskEn": "Incomplete Multi-View Anomaly Detection",
+    "proposedMethod": "IMMoE",
+    "datasets": [
+      "RIMAD",
+      "Real-IAD"
+    ],
+    "what": "既存の多視点異常検知が全視点の完全な利用を前提とする問題に対し、遮蔽などで各視点の一部領域が欠損する不完全多視点異常検知（IMVAD）を取り上げる。IMVADデータセットの生成パイプラインとRIMADデータセット、および視点専門家の混合による融合手法IMMoEを提案している。",
+    "whatEn": "Addresses incomplete multi-view anomaly detection (IMVAD), where parts of each view are masked, by introducing a pipeline to generate IMVAD datasets, the RIMAD dataset built from Real-IAD, and IMMoE, a mixture-of-view-experts fusion method.",
+    "novel": "著者らは、視点の情報が欠落すると既存の多視点手法は視点間の整合性の事前知識を失い性能が低下すると指摘する。IMVADという課題の提起、そのデータセット生成パイプライン、視点専門家融合（MVEF）と局所異常強調エンコーダ（LAEE）を備えたIMMoEを新規性として挙げている。",
+    "novelEn": "The authors note that existing multi-view methods degrade when views are missing because they lose the multi-view consistency prior. They contribute the IMVAD task, a dataset generation pipeline, and IMMoE with Multi-View Expert Fusion (MVEF) and a Local Anomaly Enhancement Encoder (LAEE).",
+    "method": "多視点専門家ネットワークにより複数視点の情報を融合し、単一視点の再構成を導くMVEFと、局所特徴にドロップアウトを適用してマスク領域への過学習を防ぐLAEEから構成される。",
+    "methodEn": "MVEF fuses multi-view information through a multi-view expert network to guide single-view reconstruction, and LAEE applies dropout to local features to prevent overfitting to masked regions.",
+    "validation": "RIMADとReal-IADの両データセットで最先端の性能を達成したと報告している。特にRIMADでは、画素レベルと画像レベルの指標をそれぞれ11.8%と2.8%向上させたとする（向上幅の基準は要約では明確ではない）。",
+    "validationEn": "The authors report state-of-the-art performance on both RIMAD and Real-IAD, with pixel-level and image-level metric gains of 11.8% and 2.8% on RIMAD (the baseline for these gains is not specified in the abstract).",
+    "discussion": "アブストラクトには、比較したベースライン手法の詳細、指標の定義（向上幅が絶対値か相対値か）、計算コスト、マスク率の設定は記載されていない。",
+    "discussionEn": "The abstract omits baseline details, metric definitions (including whether the gains are absolute or relative), computational cost, and mask ratio settings.",
+    "abstractJa": "既存の多視点異常検知（MAD）手法は、すべての視点が完全に利用可能であると仮定し、各視点を個別にモデル化している。しかし実際の産業現場では、遮蔽などにより視点の情報が欠落することがあり、多視点の整合性事前情報が失われるため、既存手法の性能が低下する。これに対処するため、各視点の一部領域がマスクされる、より困難な課題である不完全多視点異常検知（IMVAD）を検討する。IMVADデータセットを自動生成するパイプラインを提案し、このパイプラインによりReal-IADデータセットに基づくRIMADデータセットを作成した。さらに、視点情報が欠けた状況で複数視点の情報を効果的に利用するため、IMMoEを提案する。IMMoEは二つの主要モジュールからなる。一つは、多視点専門家ネットワークにより複数視点の情報を効果的に融合し、単一視点の再構成を導く多視点専門家融合（MVEF）である。もう一つは、局所特徴にドロップアウトを適用することでマスク領域への過学習を効果的に防ぐ局所異常強調エンコーダ（LAEE）である。本手法はRIMADとReal-IADの両データセットで最先端の性能を達成し、特にRIMADでは画素レベルと画像レベルの指標をそれぞれ11.8%と2.8%向上させた。ソースコードは https://github.com/HULEI7/IMMoE で公開されている。",
+    "nextReads": [
+      {"label": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection (2024)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "Adaptive Mixtures of Local Experts (1991)", "id": null}
+    ]
+  },
+  "2607.19444v1": {
+    "titleJa": "海洋エンジン故障データセット：制御された基準状態と故障シナリオ条件下の公開データ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "船舶用ディーゼルエンジンの試験台で、基準運転と故障シナリオの条件を制御して取得した公開データセットを提示している。冷却水ポンプのキャビテーション、吸気フィルタの詰まり、空気冷却器の汚れ、噴射弁ノズルの詰まり、排気抵抗増加によるタービン劣化の5種類の異常を物理的に与え、マルチセンサの時系列データを公開している。",
+    "whatEn": "Presents an openly available dataset from a three-cylinder marine diesel engine test bed under reference and fault-scenario conditions, with five physically induced anomaly classes (cooling-water pump cavitation, air-filter clogging, air-cooler fouling, injection-nozzle clogging, turbine degradation) and multi-sensor time series.",
+    "novel": "著者らは、制御された故障の実現、多負荷運転、実際の船舶用エンジンの試験プラットフォーム上でのシステムレベルの計測を組み合わせることで、文書化の行き届いた海事機械向けベンチマークを提供する点を主張している。",
+    "novelEn": "The authors claim novelty in combining controlled fault realization, multi-load operation, and system-level measurements on a real marine-engine platform to provide a well-documented benchmark for maritime machinery.",
+    "method": "30〜90%の負荷範囲にわたる基準性能試験と、安定した無故障運転の後に異常を導入するシナリオ試験を組み合わせ、基準状態と故障の影響を受けた状態の比較を可能にしている。公開データは、運転・熱・圧力・流量・燃焼関連変数の多センサ時系列と、別途の基準性能記録、メタデータからなる。",
+    "methodEn": "A reference-performance campaign across 30-90% load is combined with scenario tests in which anomalies are introduced after stabilized fault-free operation. Released data include multi-sensor operating, thermal, pressure, flow and combustion time series, a separate reference record, and metadata.",
+    "validation": "技術的検証では、基準計測が運転範囲全体で物理的に整合していること、導入した異常が影響を受けた部位に対応する解釈可能な応答パターンを生むこと、異なる重大度では段階的に区別可能な挙動を示すことを報告している。",
+    "validationEn": "Technical validation reportedly shows that reference measurements are physically coherent across the operating range, and that imposed anomalies produce interpretable response patterns consistent with the affected subsystems, with progressively distinguishable behavior at different severities.",
+    "discussion": "アブストラクトには、データ量（試験時間やサンプル数）、単一の3気筒エンジンでの取得であることによる一般化の範囲、ベースラインとなる解析結果は記載されていない。",
+    "discussionEn": "The abstract does not state dataset size, how far results transfer beyond this single three-cylinder engine, or any baseline analysis results.",
+    "abstractJa": "海洋エンジンの予知保全に向けたオープンアクセスデータセットは依然として乏しく、特に運転条件、部位レベルの介入、システムレベルの計測が文書化された制御故障実験によるものは少ない。本研究は、試験台上で基準運転と故障シナリオの双方の条件で運転された、過給・空冷式の三気筒船舶用ディーゼルエンジンから得たオープンアクセスデータセット、海洋エンジン故障データセットを提示する。実験では、30〜90%負荷範囲にわたる基準性能試験と、安定した無故障運転の後に異常条件を導入するシナリオ試験を組み合わせ、基準状態と故障の影響を受けた状態との制御された比較を可能にした。五つの異常クラスは、主要なエンジン部位に影響する物理的介入によって実現した。冷却水ポンプのキャビテーション、圧縮機の吸気フィルタ詰まり、空冷器の汚れ、噴射弁ノズルの詰まり、排気側の絞りを強めることによるタービン劣化である。公開データは、運転、熱、圧力、流量、燃焼関連変数の多センサ時系列と、構造化された再利用のための基準性能記録およびメタデータからなる。技術的検証では、基準計測が運転範囲全体で物理的に整合していること、導入した異常が影響を受けた部位に整合する解釈可能な応答パターンを生むこと、異なる重大度では段階的に区別可能な挙動が現れることが示された。制御された故障の実現、多負荷運転、実際の船舶用エンジンプラットフォーム上でのシステムレベルの計測を組み合わせることで、本データセットは海事機械における異常検知、故障診断、劣化モデリング、および関連する状態監視研究のための、文書化の行き届いたベンチマークを提供する。",
+    "nextReads": [
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Deep Learning Methods for Fault Diagnosis: A Review (2020)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2607.18850v3": {
+    "titleJa": "MOPDA：言語誘導型産業異常検知のための混合軌跡オンポリシー蒸留",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "産業異常検知",
+    "taskEn": "Industrial Anomaly Detection",
+    "proposedMethod": "MOPDA",
+    "datasets": [],
+    "what": "大規模視覚言語モデル（LVLM）による画像単位の異常判定を、正確な画素単位の異常箇所の局在化へ変換するという課題に取り組み、LVLMベースの産業異常検知にオンポリシー自己蒸留を導入するMOPDAを提案している。",
+    "whatEn": "Proposes MOPDA, which introduces on-policy self-distillation into LVLM-based industrial anomaly detection to convert image-level judgments into pixel-level localization, using mixed-trajectory supervision and language-guided visual anchoring.",
+    "novel": "著者らは、LVLMベースの産業異常検知にオンポリシー自己蒸留を初めて導入したと主張する。学生のオンポリシー軌跡と証拠条件付きの教師軌跡を組み合わせる混合軌跡教師あり学習と、最終判定を条件として画像固有の正常・異常アンカーを作る言語誘導型視覚アンカリングを新規性として挙げている。",
+    "novelEn": "The authors claim to be the first to introduce on-policy self-distillation into LVLM-based industrial anomaly detection. They highlight Mixed-Trajectory Supervision, which combines student on-policy and evidence-conditioned teacher trajectories, and Language-guided Visual Anchoring, which uses the final judgment to build image-specific normal and abnormal anchors.",
+    "method": "学生モデルのオンポリシー軌跡と証拠条件付きの教師軌跡を、共通のトークン単位の蒸留目的のもとで学習する混合軌跡教師あり学習を用いる。画素単位の局在化では、最終判定を条件として画像固有の正常・異常アンカーを作り、密な視覚特徴と対比して異常マップを生成する。",
+    "methodEn": "Trains with Mixed-Trajectory Supervision, combining student on-policy trajectories and evidence-conditioned teacher trajectories under a shared token-level distillation objective. For localization, it builds image-specific normal and abnormal anchors from the final judgment and contrasts them with dense visual features to produce anomaly maps.",
+    "validation": "五つの産業異常検知ベンチマークを用いた厳密なデータセット横断のゼロショット設定で、評価したLVLMベースのベースラインをほとんどの検知・局在化・判定の指標で上回り、CLIPベースの手法と競合する性能を示したと報告している。アブレーションで両方の構成要素の有効性を確認したとする。",
+    "validationEn": "Under a strict cross-dataset zero-shot protocol on five IAD benchmarks, the method reportedly outperforms the evaluated LVLM-based baselines on most detection, localization, and judgment metrics while remaining competitive with CLIP-based methods. Ablations reportedly support both components.",
+    "discussion": "アブストラクトには、具体的な指標値、ベースラインの一覧、ベースとなるモデルの種類、推論コストは記載されていない。優位性は「ほとんどの指標」に限られ、CLIPベースの手法に対しては「競合する」とされている。",
+    "discussionEn": "The abstract gives no metric values, baseline list, backbone identity, or inference cost. Outperformance is claimed only on most metrics, and parity (not superiority) is claimed against CLIP-based methods.",
+    "abstractJa": "大規模視覚言語モデル（LVLM）は、画像単位の異常判定と解釈可能な推論を提供することで、産業異常検知（IAD）に強い可能性を示している。しかし、生成された判定を正確な画素単位の局在化へと確実に変換することは依然として難しい。本研究では、LVLMベースのIADにオンポリシー自己蒸留を初めて導入するフレームワークとして、MOPDA（言語誘導型産業異常検知のための混合軌跡オンポリシー蒸留）を提案する。判定の学習には、学生が生成したオンポリシー軌跡と、証拠条件付きの教師軌跡を、共通のトークン単位の蒸留目的のもとで組み合わせる混合軌跡教師あり学習を導入する。学生の軌跡は、実運用で用いられる応答経路に対する教師あり学習を保持し、教師軌跡は証拠を条件とした補完的な教師あり学習を与える。密な局在化のためには、言語誘導型視覚アンカリングを用いる。これは最終判定をコンパクトな意味条件として使い、画像固有の正常・異常アンカーを構築し、それを密な視覚特徴と対比して異常マップを生成する。これにより、言語は意味的な指導として保たれ、画素単位の応答は視覚的証拠に基づいて定まる。五つのIADベンチマークにおける厳密なデータセット横断ゼロショット設定の下で、MOPDAは、ほとんどの検知、局在化、判定の指標において評価対象のLVLMベースの手法を上回り、CLIPベースの手法とも競合する性能を示す。アブレーション実験により、混合軌跡教師あり学習と最終判定による条件付けの両方の有効性がさらに裏付けられる。",
+    "nextReads": [
+      {"label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)", "id": null},
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2607.18748v1": {
+    "titleJa": "ConceptCF：時系列の説明可能性のための概念ベース反実仮想",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "反実仮想説明",
+    "taskEn": "Counterfactual Explanation",
+    "proposedMethod": "ConceptCF",
+    "datasets": [],
+    "what": "スケールや周波数帯域などの人間が解釈可能な概念を変化させることで、時系列モデルの反実仮想説明を生成するConceptCFを提案している。概念は時系列分解によって構成し、遺伝的アルゴリズムで概念の変異を最適化する。",
+    "whatEn": "Proposes ConceptCF, which generates counterfactual explanations for time series by mutating human-interpretable concepts (such as scale and frequency bands) obtained through time series decomposition, using a genetic algorithm.",
+    "novel": "著者らは、個々の時点や部分系列を変化させる既存の時系列反実仮想手法と異なり、意味のある概念を変化させることで、概念の観点から説明を提示できる点を主張している。",
+    "novelEn": "The authors claim that, unlike existing time-series counterfactual methods that alter individual points or subsequences, modifying meaningful concepts yields explanations expressed in terms of those concepts.",
+    "method": "時系列分解により、スケールや周波数帯域などの概念を構成し、遺伝的アルゴリズムで概念の変異を最適化して反実仮想を生成する。",
+    "methodEn": "Constructs concepts (e.g., scale and frequency bands) via time series decomposition and generates counterfactuals with a genetic algorithm that optimizes concept mutations.",
+    "validation": "五つの最先端手法と比較し、妥当性、信頼度、近接性、疎性、もっともらしさの各指標で、ConceptCFが一貫して上位の性能を達成したと報告している。",
+    "validationEn": "Evaluated against five state-of-the-art approaches, ConceptCF reportedly consistently achieves top-tier performance on validity, confidence, proximity, sparsity and plausibility metrics.",
+    "discussion": "アブストラクトには、使用した時系列データセットの名称、具体的な指標値、概念の選び方が他の分解手法にも一般化するかどうか、遺伝的アルゴリズムの計算コストは記載されていない。",
+    "discussionEn": "The abstract does not name the time series datasets, give metric values, or discuss whether the concept choice generalizes beyond the chosen decomposition, or the genetic algorithm's computational cost.",
+    "abstractJa": "本論文は、人間が解釈可能な概念に基づいて反実仮想を生成する手法ConceptCFを提案する。医療や予知保全のような重大な分野では、人工知能モデルは効率と安全性を高めうる。説明可能性は、モデルが見せかけの相関ではなく因果関係に基づいて動作していることを確かめるうえで重要である。反実仮想説明は、モデルの予測を変えるような最小限の修正を特定するものである。時系列に対する既存手法は、個々の点や部分系列を操作するため、その変異の解釈可能性が保証されない。これに対してConceptCFは、意味のある概念を変化させる。その結果、「動きのスケールを大きくすれば、予測は『歩く』ではなく『座る』になる」といったように、これらの概念によって説明を提示できる。本論文では、概念を時系列分解によって構成し、スケールや周波数帯域などの概念を得る。反実仮想は、概念の変異を最適化する遺伝的アルゴリズムによって生成する。五つの最先端手法との評価により、ConceptCFは妥当性、信頼度、近接性、疎性、もっともらしさの各指標で、一貫して上位の性能を達成することが示された。",
+    "nextReads": [
+      {"label": "Counterfactual Explanations for Machine Learning: A Review (2020)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null}
+    ]
+  }
+}

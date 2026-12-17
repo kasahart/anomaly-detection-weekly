@@ -1,0 +1,213 @@
+{
+  "2608.12045v1": {
+    "titleJa": "局在化による除偏：弱教師あり空間異常検知のためのパッチレベルのベンチマークとベースライン",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "SST-WSVADL",
+    "datasets": [
+      "UCF-Crime",
+      "XD-Violence",
+      "MSAD"
+    ],
+    "what": "弱教師あり動画異常検知において、時間的検知器が背景やシーン全体の手がかりに依存する背景バイアスを、空間的な局在化によって抑えるSST-WSVADLを提案している。フレームレベルの空間アノテーションと手法非依存の評価プロトコルも公開している。",
+    "whatEn": "Proposes SST-WSVADL, a sparse spatio-temporal framework for weakly supervised video anomaly detection that localises anomaly-relevant regions to suppress background bias, and releases frame-level spatial annotations and a method-agnostic evaluation protocol.",
+    "novel": "著者らは、動的な疎化と動き認識正則化によって時間的分岐と空間的分岐をエンドツーエンドで結合し、外部の検知器や視覚言語プロンプトに頼らずに、シーンバイアスをパッチレベルで監査可能にした点を主張している。",
+    "novelEn": "The authors claim novelty in coupling temporal and spatial branches end-to-end through dynamic sparsification and motion-aware regularization, without external detectors or vision-language prompts, making scene bias auditable at patch level.",
+    "method": "すべての空間領域を一様に処理するのではなく、動的な疎化によって異常に関連する時空間領域へ段階的に焦点を当てる。動き認識正則化により、疎化を動的に情報量の多い領域へ導く。",
+    "methodEn": "Instead of processing all spatial regions, progressively focuses on anomaly-relevant spatio-temporal regions via dynamic sparsification, guided toward informative regions by motion-aware regularization within an end-to-end coupled temporal and spatial design.",
+    "validation": "UCF-Crime、XD-Violence、MSADの3つの公開ベンチマークで、従来手法と競合する性能を示したと報告している。また、局在化とパッチレベルでのシーンバイアス監査を可能にしたとしている。",
+    "validationEn": "Reported to be competitive with prior methods across three public benchmarks (UCF-Crime, XD-Violence, MSAD) while enabling localization and patch-level auditing of scene bias.",
+    "discussion": "アブストラクトには、具体的な精度数値、比較対象の手法名、空間アノテーションの規模は記載されていない。「競合する」という表現は、従来手法との差の大きさを示すものではない。",
+    "discussionEn": "The abstract gives no numerical scores, names of compared methods, or annotation scale; 'competitive' does not specify the magnitude of any difference from prior work.",
+    "abstractJa": "弱教師あり動画異常検知（WSVAD）への関心が高まっているにもかかわらず、現在の手法は、粗い時間的教師信号と細粒度の空間的推論との間のギャップを埋めることに苦戦している。重要な障害は、時間的検知器が真に識別力のある異常の証拠ではなく、背景やシーン全体の手がかりに飛びつく傾向があることである。この背景バイアスは倫理的な懸念を生む。モデルは、犯罪に関連する真正な手がかりではなく、社会的または環境的文脈と異常を無意識に結び付けてしまうかもしれない。空間的な根拠付けがなければ、そのようなバイアスは隠れたままであり、監査できない。これに対処するため、我々は時間的な異常検知と細粒度の空間的局在化を橋渡しする疎な時空間フレームワークSST-WSVADLを提案する。SST-WSVADLは、すべての空間領域を無差別に処理するのではなく、動的な疎化を通じて最も異常に関連する時空間領域に段階的に焦点を合わせ、背景が支配的な内容を自然に抑制しつつ、識別的な証拠を保持する。時間的分岐と空間的分岐は、動的に情報量の多い領域へ疎化を導く動き認識正則化を介してエンドツーエンドで結合され、外部の検知器や視覚言語プロンプトには依存しない。我々は、3つの公開データセットUCF-Crime、XD-Violence、MSADについて、フレームレベルの空間アノテーションと手法非依存の評価プロトコルを公開する。これらの資源により、コミュニティはWSVADモデルの予測における空間バイアスを監査し、より倫理的で説明責任のある異常検知への進展を支援できる。実験により、SST-WSVADLはベンチマーク全体で従来手法と競合しつつ、シーンバイアスの局在化とパッチレベルの監査可能性を可能にすることが示され、WSVADモデルの解釈性指向の評価のための再現可能な基盤を提供する。",
+    "nextReads": [
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": null},
+      {"label": "Weakly-supervised Video Anomaly Detection with Robust Temporal Feature Magnitude Learning (2021)", "id": null},
+      {"label": "Not only look, but listen: Learning multimodal violence detection under weak supervision (2020)", "id": null}
+    ]
+  },
+  "2608.11985v3": {
+    "titleJa": "動画異常検知におけるフレームレベルAUCの監査：粒度、解像度、シーンバイアス",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "UCF-Crime"
+    ],
+    "what": "弱教師あり動画異常検知（WSVAD）で標準的に使われるフレームレベルAUCが、異なる動画の出所の差を含んでしまうことを、UCF-Crime上で監査している。ペアリング粒度を変えた読み出しにより、プールAUCは動画内の異常局在化を信頼性をもって予測しないと報告している。",
+    "whatEn": "Audits the pooled frame-level AUC used in weakly supervised video anomaly detection on UCF-Crime, reporting that it does not reliably predict within-video localization and proposing a granularity-aware evaluation protocol.",
+    "novel": "著者らは、プールAUCが事象の局在化と動画の出所の差を混同していることを示し、粒度を考慮した評価プロトコルを提案している。また、正常映像のみでも録画特性による分離がモデル横断で共通に起こることを示したと主張している。",
+    "novelEn": "The authors claim that pooled frame-level AUC conflates event localization with differences between video sources, and that a granularity-aware protocol reveals localization differences and scene sensitivity shared across models.",
+    "method": "各モデルのフレームスコアを固定したまま、全体、異常カテゴリごと、動画内の3つのペアリング粒度でAUCを読み出す。ゼロショットスコアにも同じ読み出しを適用し、順位の信頼性は対応のある動画ブートストラップで評価する。",
+    "methodEn": "Holding each model's frame scores fixed, computes AUC at global, per-category, and within-video pairing granularities, repeats the readout on zero-shot scores, and assesses ranking reliability with a paired video bootstrap.",
+    "validation": "最新の複数のモデルについて、UCF-Crime上で3粒度のAUCを比較した。その結果、類似したプールAUCのモデルでも、より厳格な粒度では大きな局在化の差と順位の逆転が生じることを報告している。また、テスト分割のサイズでは、プールAUCが報告された最先端の差を分解できないとしている。",
+    "validationEn": "Across recent state-of-the-art models on UCF-Crime, models with similar pooled AUC show large localization differences and rank reversals under stricter granularities, and at the benchmark's test-split size pooled AUC cannot resolve the reported state-of-the-art margins.",
+    "discussion": "監査はUCF-Crimeのみで行われており、他のデータセットへの一般化は示されていない。また、提案プロトコルは既存の予測とシーン要因のアノテーションを必要とする。",
+    "discussionEn": "The audit is performed on UCF-Crime only, so generalisation to other benchmarks is not shown; the protocol also depends on existing predictions and scene-factor annotations.",
+    "abstractJa": "フレームレベルのROC曲線下面積（AUC）は、弱教師あり動画異常検知（WSVAD）において支配的な評価指標である。その標準的な形式は、テスト集合のどこからでも抽出された正常フレームよりも、異常フレームが上位にランクされるかを測る。我々は、この比較を、異なる動画の出所に関わらずフレームペアを集計するため、プールAUCと呼ぶ。したがってプールAUCは、事象の局在化と動画の出所の違いの両方を評価してしまう。我々は、異なるバックボーン系列にわたる最新の最先端モデルを対象に、UCF-Crime上でこのプロトコルを監査する。各モデルのフレームスコアを固定したまま、3つのペアリング粒度（全体、異常カテゴリごと、各動画内）でこれを読み取り、さらにモデルの内部表現から計算したゼロショットスコアに対して、同じ3粒度の読み出しを繰り返す。ランキングの信頼性は、対応のある動画ブートストラップで評価する。3つの知見が得られた。第一に、プールAUCは動画内の異常局在化を信頼性をもって予測しない。類似したプールスコアのモデルであっても、より厳格な粒度では大きな局在化の差と順位の逆転を示す。第二に、ベンチマークのテスト分割のサイズでは、プールAUCは分野で報告される最先端の差を支持するだけの分解能を欠いている。各バックボーン系列の内部では、それらの差について比較を一つも判別できず、一方で動画内AUCは同一の予測に対しても複数の比較を判別する。学習された表現はさらに、動画内の異常構造と検知器の局在化が切り離されていることを明らかにする。第三に、正常な映像のみに対して、検査対象のすべてのモデルは、解像度や色のエンコーディングといった録画の特性によって動画を分離する。これは、シーンへの感度がいかなるアーキテクチャにも固有ではなく、設定全体に共通していることを示す。我々は、既存の予測とシーン要因のアノテーションから計算可能な、粒度を考慮したプロトコルをUCF-Crime向けに公開する。",
+    "nextReads": [
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": null},
+      {"label": "The Relationship Between Precision-Recall and ROC Curves (2006)", "id": null},
+      {"label": "Weakly-supervised Video Anomaly Detection with Robust Temporal Feature Magnitude Learning (2021)", "id": null}
+    ]
+  },
+  "2608.11979v1": {
+    "titleJa": "Slips：ネットワークセキュリティのための行動証拠の集約",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "Slips",
+    "datasets": [],
+    "what": "パケットやフロー単位ではなく、ホスト中心の行動プロファイルを時間窓で整理し、独立したモジュールが報告する証拠を蓄積してホスト単位の判断を行う侵入検知システムSlipsを提案している。",
+    "whatEn": "Presents Slips, a network intrusion detection system that builds host-centred behavioural profiles over time windows, where independent modules report evidence that is accumulated into host-level decisions.",
+    "novel": "著者らは、モジュールが最終的なアラートではなく証拠を報告し、それを時間窓ごとにホスト単位で蓄積する設計により、複数の接続にまたがる悪意ある挙動の文脈を捉え、専門家の判断により整合する判断ができると主張している。",
+    "novelEn": "The authors claim that modules reporting evidence rather than final alerts, accumulated per host over time windows, capture multi-connection malicious behaviour and yield decisions that better align with expert judgement.",
+    "method": "ホストごとの行動プロファイルを作成し、活動を時間窓に整理する。独立した各モジュールが証拠を報告し、それをホストレベルの判断へと蓄積する。",
+    "methodEn": "Builds host-centred behavioural profiles, organises activity into time windows, lets independent modules report evidence, and accumulates this evidence into host-level decisions.",
+    "validation": "専門家がラベル付けしたPCAPデータセットで、SuricataとSlipsを比較した。プロファイル・時間窓レベルで、Slipsは再現率が83%、F1スコアが70%高く、両システムとも偽陽性を生じなかったと報告している。",
+    "validationEn": "On an expert-labelled PCAP dataset, Slips is reported to achieve 83% higher recall and 70% higher F1 score than Suricata at the profile-time-window level, with neither system producing false positives.",
+    "discussion": "報告された評価では両システムとも偽陽性を生じなかったが、アブストラクトにはPCAPデータセットの規模や多様性は記載されていない。また、専門家の判断との整合性を、どのように測定したかも示されていない。",
+    "discussionEn": "Neither system produced false positives in the reported evaluation, but the abstract does not describe the size or diversity of the PCAP dataset or how alignment with expert judgement was measured.",
+    "abstractJa": "ネットワーク侵入検知システムは、個々のパケットやフローを分析することが多いが、悪意ある挙動は多数の接続にまたがり、時間をかけて展開しうる。このため、孤立した検知結果を組み合わせてホストの挙動に関する一貫した評価を行う能力が制限されうる。パケットレベルの特徴は、複雑なAIベースの検知には低次元すぎる場合もあり、偽陽性率を低く保ちながら精度を高めるために追加の処理が必要となる。我々は、ホスト中心の行動プロファイルを構築し、活動を時間窓に整理する侵入検知システムSlipsを提示する。これはモジュール式のアーキテクチャを採用しており、各独立したモジュールは最終的なアラートを直接生成するのではなく、証拠を報告する。Slipsはその後、この証拠を蓄積してホストレベルの判断を下す。専門家がラベル付けしたPCAPデータセットにおいて、SlipsをSuricataと比較評価した。プロファイル・時間窓レベルでは、SlipsはSuricataより再現率が83%高く、F1スコアが70%高かった。また、両システムとも偽陽性を生じなかった。これらの結果は、時間窓ベースの証拠の蓄積が、専門家の判断により適合する文脈を考慮した判断を生み出せることを示している。",
+    "nextReads": [
+      {"label": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection (2018)", "id": null},
+      {"label": "Anomaly-based Network Intrusion Detection: Techniques, Systems and Challenges (2009)", "id": null},
+      {"label": "Deep Learning for Cyber Security Intrusion Detection: Approaches, Datasets, and Comparative Study (2021)", "id": null}
+    ]
+  },
+  "2608.11951v1": {
+    "titleJa": "TailBooster：運用上の妥当性を保証する極値データ拡張のための二層生成フレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "極端事象データ拡張",
+    "taskEn": "Extreme-Event Data Augmentation",
+    "proposedMethod": "TailBooster",
+    "datasets": [
+      "US flight records"
+    ],
+    "what": "航空輸送における極端事象（到着遅延や異常な飛行時間）の予測のため、統計的な極値抽出と深層学習による運用上の妥当性の洗浄からなる二層の生成フレームワークTailBoosterを提案し、表形式の合成データを拡張している。",
+    "whatEn": "Proposes TailBooster, a dual-layer generative framework for extreme-event data augmentation in air transport: a statistical IQR layer concentrates tail signal for a tabular VAE, and an autoencoder layer discards operationally infeasible synthetic records.",
+    "novel": "著者らは、混合型の表形式データに対して、分布の裾の過小表現と運用上の実行不可能性の両方を扱う既存手法はないとし、この両方を同時に扱う統合的なフレームワークを主張している。",
+    "novelEn": "The authors claim that no existing approach jointly addresses tail under-representation and operational infeasibility for mixed-type tabular records, and that their dual-layer framework addresses both.",
+    "method": "IQRによる統計的層で極値を抽出し、Tabular VAEなどの生成モデルに裾に集中した学習信号を与える。続いてオートエンコーダに基づく洗浄により、履歴データから学習した運用上の包絡線の外にある合成レコードを除去する。",
+    "methodEn": "A statistical IQR layer extracts extremes to feed tail-focused training of a Tabular VAE; an autoencoder-based cleaning layer then removes synthetic records outside the operational envelope learned from historical data.",
+    "validation": "米国の航空フライト記録で、多様性、統計的類似性、忠実度、運用上の妥当性、有用性の5つの観点から評価した。6種の回帰アルゴリズムにおいて、従来の合成データと比べて、極端な飛行時間の平均絶対誤差が47〜49%、極端な到着遅延の予測で29〜57%低減したと報告している。",
+    "validationEn": "Evaluated on US flight records across diversity, statistical similarity, fidelity, operational validity, and utility; across six regression algorithms, mean absolute error is reported to fall by 47-49% for extreme air time and 29-57% for extreme arrival delay relative to conventional synthetic data.",
+    "discussion": "アブストラクトには、使用した6種の回帰アルゴリズムの名称、データ規模、運用包絡線の具体的な規則は記載されていない。また、ドメイン固有の規則が利用できない領域への拡張性は主張されているが、アブストラクトの範囲では実証されていない。",
+    "discussionEn": "The abstract does not name the six regression algorithms, data sizes, or the operational rules; extension to domains without domain-specific rules is claimed but not demonstrated in the abstract.",
+    "abstractJa": "航空輸送における、深刻な到着遅延や異常な飛行時間などの極端事象は、カスケード的なネットワーク障害を引き起こし、運用上、経済上、安全上の大きなコストを伴う。このような事象は過去の記録ではまれであり、機械学習モデルに十分な学習信号を残さない。合成データ拡張は原理的な解決策を提供するが、従来の生成モデルは分布の裾を過小に表現し、例えば飛行距離が長いのに飛行時間が短いといった、運用上実行不可能な事例に対する保証を与えない。既存のいかなる手法も、混合型の表形式レコードに対してこの両方の制約に対処していない。我々はTailBoosterを提案する。これは、生成モデリングと2つの異常検知層を組み合わせた二層の生成フレームワークである。統計的層は四分位範囲によって極値を抽出し、専用の生成モデル（ここではTabular Variational Autoencoder）に、裾に集中した学習信号を供給する。続く深層学習層は、オートエンコーダに基づく洗浄を適用し、履歴データから学習された運用上の包絡線に違反する合成レコードを破棄する。本フレームワークは、多様性、統計的類似性、忠実度、運用上の妥当性、有用性の5つの観点で、米国の航空フライト記録を用いて評価された。後者の2つが主要な改善目標である。データ駆動型の洗浄は運用上の妥当性を大幅に改善し、標的化された拡張は極端事象予測の有用性を高めた。6種の回帰アルゴリズムにわたり、本フレームワークのレコードで学習すると、従来の合成データと比べて、極端な飛行時間の平均絶対誤差が47〜49%、極端な到着遅延予測では29〜57%低減した。また、実際のレコードを合成の極値で補強した場合にも同程度の改善が見られた。完全にデータ駆動的でモデルに依存しないTailBoosterは、極端事象予測が重要でありながらドメイン固有の規則が利用できない領域へも拡張可能である。",
+    "nextReads": [
+      {"label": "Auto-Encoding Variational Bayes (2014)", "id": null},
+      {"label": "Modeling Tabular data using Conditional GAN (2019)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null}
+    ]
+  },
+  "2608.11933v1": {
+    "titleJa": "Dual Anchors：ゼロショット異常検知のための階層的グループ統合",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "ゼロショット異常検知",
+    "taskEn": "Zero-Shot Anomaly Detection",
+    "proposedMethod": "Dual-Anchor",
+    "datasets": [],
+    "what": "CLIPベースのゼロショット異常検知において、テキストのみに依存する意味付けを補うため、トップダウンのグルーピングで階層的な画像アンカーを構築するDual-Anchorフレームワークを提案し、プロンプトへの依存を減らして汎化性を高めている。",
+    "whatEn": "Proposes a Dual-Anchor framework for CLIP-based zero-shot anomaly detection that complements text anchors with hierarchical image anchors built by top-down grouping, reducing prompt dependency.",
+    "novel": "著者らは、階層的なグルーピングから得た正常・異常のグループトークンを画像アンカーとしてゲート制御で精緻化し、テキストプロンプトと融合して動的な状態プロンプトを構成することで、画像とテキストの整合が安定すると主張している。",
+    "novelEn": "The authors claim that normal and abnormal group tokens from hierarchical image grouping, refined as gated image anchors and fused with text prompts into dynamic state prompts, stabilise image-text alignment and reduce prompt dependency.",
+    "method": "局所から大域への画像特徴をトップダウンのグルーピングで集約し、正常・異常のグループトークンを形成する。これらはGroup-Gated Token Refinerにおいて画像アンカーおよびゲート信号として働き、精緻化された画像アンカーはテキストプロンプトと融合される。",
+    "methodEn": "Top-down grouping aggregates local-to-global image features into normal and abnormal group tokens, which serve as image anchors and gating signals in a Group-Gated Token Refiner; the refined anchors are fused with text prompts to form dynamic state prompts.",
+    "validation": "8つの産業用ベンチマークと6つの医療用ベンチマークにわたって、強い汎化性能を達成したと報告している。",
+    "validationEn": "Reported to achieve strong generalisation across 8 industrial and 6 medical benchmarks.",
+    "discussion": "アブストラクトには具体的な数値、比較手法、ベンチマーク名は記載されていない。そのため「強い汎化性能」の程度や、どの比較対象に対する優位性かは判断できない。",
+    "discussionEn": "The abstract gives no numerical results, compared methods, or benchmark names, so the magnitude of the claimed generalisation gain cannot be judged.",
+    "abstractJa": "ゼロショット異常検知（ZSAD）は、学習に用いていない未知のドメインにおける異常を特定することを目的とし、ドメインシフトが一般的である産業用途や医療用途において特に重要である。しかし、CLIPベースのZSAD手法の多くは、意味情報をテキストモダリティのみに依拠させており、性能がプロンプト設計に非常に敏感になり、視覚的根拠付けが弱くなる。これらの限界を緩和するため、我々はDual-Anchorフレームワークを提案する。これは従来のテキストアンカーを、トップダウンのグルーピング機構によって構築された階層的な画像アンカーで補完するものである。この機構は、局所から大域への画像特徴を段階的に集約して正常および異常のグループトークンを形成し、それらは画像アンカーとして機能するとともに、Group-Gated Token Refinerにおけるゲーティング信号として働いて大域表現を強化する。精緻化された画像アンカーはテキストプロンプトと融合され、動的な状態プロンプトを構築する。視覚と言語の意味情報を共同で強化することで、本フレームワークは画像とテキストの整合を安定させ、プロンプトへの依存を減らし、8つの産業用ベンチマークと6つの医療用ベンチマークにわたって強い汎化性能を達成する。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": null},
+      {"label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)", "id": null}
+    ]
+  },
+  "2608.11820v1": {
+    "titleJa": "TD-VAD：テキスト駆動学習により動画異常検知の視覚依存を打破する",
+    "domain": "video",
+    "setting": "zero_shot",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "TD-VAD",
+    "datasets": [
+      "XD-Violence",
+      "UCF-Crime"
+    ],
+    "what": "対象ドメインの異常動画データを用いず、LLMが生成した時間的特徴を持つテキスト記述で動画異常検知モデルを学習するTD-VADを提案している。推論時には、凍結したCLIPエンコーダで映像フレームを埋め込み、テキストとの整合を図る。",
+    "whatEn": "Proposes TD-VAD, which trains a video anomaly detection model on LLM-generated temporal text descriptions without target-domain anomaly videos and uses a frozen CLIP encoder on video frames at inference.",
+    "novel": "著者らは、テキストを動画に似た系列として扱ってVADモデルを学習する点と、事象進化の因果注意モジュールによって長短の時間的論理を捉える点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in treating text as video-like sequences for VAD training and in an event evolution causal attention module that models long- and short-range temporal logic.",
+    "method": "LLMが生成した動画様のテキスト記述を用いてVADモデルを学習し、事象進化因果注意モジュールで時間的文脈の依存関係をモデル化する。推論時には、凍結したCLIPエンコーダで動画フレームを埋め込み、テキスト側とのドメインギャップを補う。",
+    "methodEn": "Trains a VAD model on LLM-generated video-like text descriptions with an event evolution causal attention module for temporal context; at inference, a frozen CLIP encoder embeds video frames to align with the text modality.",
+    "validation": "XD-ViolenceとUCF-Crimeの2つの大規模データセットで、従来の一クラス手法および教師なし手法を大きく上回ったと報告している。",
+    "validationEn": "On XD-Violence and UCF-Crime, the method is reported to outperform prior one-class and unsupervised VAD methods by a large margin.",
+    "discussion": "アブストラクトには具体的な数値、テキスト生成に用いたLLMの名称、テキストと映像のドメインギャップの定量的評価は記載されていない。対象ドメインの異常データを用いないとされるが、残るドメインギャップの影響は評価されていない。",
+    "discussionEn": "The abstract gives no numerical results, names the LLM used for text generation, or quantifies the text-video domain gap; it claims no target-domain anomaly data is used but does not assess the effect of any residual gap.",
+    "abstractJa": "動画異常検知（VAD）の既存手法を学習するには、通常、視覚データが前提となる。しかし、異常データはまれであり、異常事象の種類も多岐にわたるため、十分な注釈付きの異常データを得ることは困難で、拡張性にも欠ける。本研究では、テキストをVADモデルのための動画系列として扱うことの有効性を主張し、視覚への依存を打破するText-Driven Video Anomaly Detection（TD-VAD）という新しい手法を提案する。異常動画データとは対照的に、異常事象のテキスト記述は収集が容易であり、そのクラスラベルも直接導出できる。具体的には、本手法はLLMによって生成された時間的特徴を持つ動画様のテキスト記述を用いてVADモデルを学習し、対象ドメインの異常データには一切依存しない。事象の長距離および短距離の時間的論理を捉えるため、時間にわたる文脈的依存関係をモデル化するイベント進化因果注意モジュールを設計する。推論時には、テキストと動画系列の間のドメインギャップを考慮し、固定されたCLIPエンコーダを用いて動画フレームの埋め込みを抽出することで、テキストモダリティとの整合を図りつつ、重要な視覚情報を保持する。大規模なVADデータセットであるXD-ViolenceとUCF-Crimeにおける包括的な実験により、本手法は従来の一クラス手法および教師なしVAD手法を大きく上回ることが示される。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": null},
+      {"label": "VadCLIP: Adapting Vision-Language Models for Weakly Supervised Video Anomaly Detection (2024)", "id": null}
+    ]
+  },
+  "2608.11802v1": {
+    "titleJa": "モデルベース実行時サイバーセキュリティに向けて：制御フロー異常検知、攻撃特定、ハードウェア監視",
+    "domain": "structured",
+    "setting": null,
+    "task": "制御フロー異常検知",
+    "taskEn": "Control-Flow Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "攻撃者が観測される制御フローを偽装できるという弱点に対し、ソフトウェア監視とハードウェア監視を組み合わせ、攻撃木による攻撃特定の精度を高めるモデルベースのアーキテクチャを提示している。認証サービスの例でその有効性を説明している。",
+    "whatEn": "Outlines a model-based architecture that combines software-level and hardware-level control-flow monitoring with attack trees, aimed at robust intrusion detection and attack identification against camouflaged control flow, illustrated on an authentication-service example.",
+    "novel": "著者らは、独立したハードウェア制御フローモニタを加えることで、ソフトウェアだけでは良性の原因と誤診される攻撃を、高確信度のコードインジェクションや制御フロー乗っ取りとして修正できると主張している。",
+    "novelEn": "The authors claim that adding an independent hardware control-flow monitor can revise an attack-tree diagnosis from benign to a high-confidence code-injection or control-flow hijack that software-only observation misses.",
+    "method": "ソフトウェアレベルの観測で疑わしい活動を検出し、ハードウェアレベルの監視で実際の遷移系列を別途詳細に検査する。その結果を攻撃木に反映させ、攻撃特定の診断を更新する。",
+    "methodEn": "Software-level observation flags suspicious activity, a separate hardware-level monitor checks the actual transition sequence in more detail, and the result updates the attack-tree diagnosis.",
+    "validation": "認証サービスの例を用いた説明的なシナリオで示されており、定量的な評価は記載されていない。",
+    "validationEn": "Illustrated with a single authentication-service example scenario; the abstract reports no quantitative evaluation.",
+    "discussion": "アブストラクトはアプローチの概要と一つの例示に留まり、定量的な評価、実装、ハードウェア監視による性能オーバーヘッドや実現性は記載されていない。",
+    "discussionEn": "The abstract is an outline with one illustrative example; it reports no quantitative evaluation or implementation and does not address the overhead and feasibility costs of hardware monitoring.",
+    "abstractJa": "システムのサイバー攻撃に対するレジリエンスを高める手法は、ますます重要になっている。制御フロー監視は、完全性を確保し、実行時の異常を検知するための原理的な基盤を提供する。異常が検知された後は、攻撃木を用いて起こりうる攻撃の種類を特定できる。しかし、この手法は、攻撃者が観測される制御フローも意図的に操作することで、検知（および正しい特定）を回避しようとするカモフラージュに対して脆弱である。本論文では、ソフトウェアベースの監視とハードウェアベースの監視を組み合わせたアーキテクチャを通じて、より頑健な侵入検知と攻撃特定を実現するモデルベースの手法を概説する。このアプローチでは、ソフトウェアレベルの観測が疑わしい活動を指摘し、ハードウェアレベルの監視がそれらを別途より詳細に検査するため、攻撃が自らを偽装して見逃されることがはるかに困難になる。現実的な故障モードを捉えた認証サービスの例で本手法を説明する。ソフトウェアレベルのオブザーバは、異常だが一見無害な制御フローの逸脱を観測し、それを攻撃木において良性の根本原因に対応付けるが、真の侵入を見逃す。独立した第二のハードウェア制御フローモニタが実際の遷移系列を観測し、それにより攻撃木による診断を、低重大度の設定または保守上の問題から、確度の高いコードインジェクションまたは制御フロー乗っ取りへと変更する。このシナリオにおいて、制御フロー異常検知、攻撃木に基づく侵入特定、ハードウェアベースの監視を組み合わせた提案手法は、異常検知だけでなく、攻撃木に基づくサイバー攻撃特定の診断精度も向上させうる。",
+    "nextReads": [
+      {"label": "Control-Flow Integrity: Precision, Security, and Performance (2017)", "id": null},
+      {"label": "Attack Trees (1999)", "id": null},
+      {"label": "A Survey of Runtime Monitoring Instrumentation Techniques (2017)", "id": null}
+    ]
+  },
+  "2608.11801v2": {
+    "titleJa": "JAPE：多変量時系列における異常予測と内在的説明の同時学習",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常予測",
+    "taskEn": "Time-Series Anomaly Prediction",
+    "proposedMethod": "JAPE",
+    "datasets": [],
+    "what": "多変量時系列の将来の異常を、いつ発生するかを含めて予測し、その警告に変数レベルの説明を併せて出力するJAPEを提案している。数値予測ではなく、変数間の依存構造の変化を捉える点に特徴がある。",
+    "whatEn": "Proposes JAPE, a joint framework for multivariate time-series anomaly prediction that models evolving dependency structures rather than numerical deviations and provides native variable-level explanations alongside alerts.",
+    "novel": "著者らは、異常予測を依存構造のモデル化へ引き上げ、予測された依存グラフを追加のモデルや学習なしで変数の説明に再利用する点を挙げ、この種の異常予測フレームワークとして初めてであると主張している。",
+    "novelEn": "The authors claim to be the first anomaly prediction framework to explicitly model evolving dependency structures for both point-wise alerting and native variable-level explanation, reusing predicted dependency graphs without extra models.",
+    "method": "分離型時空間表現（DSTR）バックボーンでラグを考慮した依存関係を捉え、数値予測と依存グラフを融合する二重ビューの警告機構を用いる。さらに、ネイティブ予測説明（NPE）により、構造的逸脱に基づいて変数を順位付けする。",
+    "methodEn": "Uses a decoupled spatio-temporal representation (DSTR) backbone for lag-aware dependencies, a dual-view alerting mechanism fusing numerical forecasts with dependency graphs, and Native Predictive Explanation (NPE) that ranks variables by structural deviation.",
+    "validation": "3つの予測範囲にわたる5つの実世界ベンチマークで、平均F1とAUC-PRがそれぞれ19.7%と41.3%向上し、MRRで26.6%の説明性の向上を報告している。",
+    "validationEn": "Across five real-world benchmarks and three prediction horizons, average F1 and AUC-PR are reported to improve by 19.7% and 41.3%, and explainability by a 26.6% gain in MRR.",
+    "discussion": "アブストラクトには、使用したベンチマークの名称、改善率の基準となった比較手法は記載されていない。「初の」という主張は著者らによるもので、独立に確認されたものではない。",
+    "discussionEn": "The abstract does not name the benchmarks or the baselines behind the improvement percentages; the first-of-its-kind claim is the authors' own and is not independently confirmed.",
+    "abstractJa": "多変量時系列の異常予測は、過去の観測から、将来の時間範囲にわたって異常が発生するか、またいつ発生するかを特定することを目的とする。既存手法は主に、異常を将来の数値の逸脱として特徴づけているが、これは弱い異常の前兆によって引き起こされる微妙な依存関係の変化を見落としうるほか、警告に付随するネイティブな変数レベルの説明を提供しない。これらのギャップを埋めるため、我々はJAPE（Joint Anomaly Prediction and Explanation）フレームワークを提案する。これは、異常予測を数値逸脱のモデル化から依存構造のモデル化へと引き上げるものである。JAPEは、時点ごとの警告と、ネイティブな変数レベルの説明の両方のために、進化する依存構造を明示的にモデル化する初の異常予測フレームワークである。具体的には、JAPEは以下を行う。(i) 時間的モデリングと空間的モデリングを分離し、学習可能なラグ集約を通じてラグを考慮した依存関係を捉える分離型時空間表現（DSTR）バックボーンを提案し、数値的逸脱が現れる前に構造的な前兆を知覚する。(ii) 数値予測と進化する依存グラフを融合して時点ごとの異常予測を行う二重ビューの警告機構を設計し、微妙な数値逸脱の下でも構造的証拠を捉える。(iii) 予測された依存グラフを直接再利用して、追加のモデルや学習なしに構造的逸脱によって変数を順位付けするネイティブ予測説明（NPE）を提示する。3つの予測範囲にわたる5つの実世界ベンチマークでの広範な実験により、JAPEは平均F1とAUC-PRをそれぞれ19.7%、41.3%改善し、MRRで26.6%の向上により説明可能性も改善することが示された。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": null},
+      {"label": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (2021)", "id": null},
+      {"label": "Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting (2019)", "id": null}
+    ]
+  }
+}

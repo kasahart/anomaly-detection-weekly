@@ -1,0 +1,210 @@
+{
+  "2608.17362v1": {
+    "titleJa": "産業用欠陥検出のための連続性駆動型表現学習",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "Multi-Continuity Loss and Differencing Loss",
+    "datasets": [
+      "Industrial Metal",
+      "MEA",
+      "NEU-DET"
+    ],
+    "what": "産業用検査画像で正常領域が支配的な性質を利用し、疎なバウンディングボックス教師だけでは弱く制約される正常領域の表現を、密な補助教師として連続性で正則化する検出器非依存の枠組みを提案している。",
+    "whatEn": "Proposes a detector-agnostic framework that uses normal-dominant regions as dense auxiliary supervision, regularizing normal-region representations for industrial defect detection beyond sparse bounding-box labels.",
+    "novel": "著者らは、一次元のパッチ系列予測と二次元のマスク付き空間予測を組み合わせたMulti-Continuity Lossと、隣接パッチ埋め込みの一次変化と二次曲率を正則化するDifferencing Lossを導入し、欠陥に関わる不連続性を保ったまま正常領域の表現を安定させる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in two detector-agnostic objectives, Multi-Continuity Loss and Differencing Loss, which stabilize normal-region representations while preserving defect-related discontinuities.",
+    "method": "バウンディングボックスから導いた領域重みを用いて、1Dパッチ系列予測と2Dマスク付き空間予測を組み合わせた損失と、隣接パッチ埋め込みの一次・二次の変化を正則化する損失を、既存の検出器（YOLO系、MambaYOLO、DETRなど）に追加して学習する。",
+    "methodEn": "Adds two box-weighted regularizers to native detectors such as YOLO-family models, MambaYOLO, and DETR: a loss combining 1D patch-sequence prediction and 2D masked spatial prediction, and a loss regularizing first-order feature variation and second-order curvature between neighbouring patch embeddings.",
+    "validation": "二つの実世界の産業データセットとNEU-DETで、六つの検出器アーキテクチャに対し一貫した改善を報告している。全データ設定ではmAP@0.5:0.95がIndustrial Metalで最大3.49ポイント、MEAで5.38ポイント、NEU-DETで5.03ポイント向上し、訓練データの25%のみを用いたNEU-DETでは、Differencing LossがmAP@0.5で最大21.07ポイント、mAP@0.5:0.95で8.23ポイント向上したとしている。",
+    "validationEn": "Across two real-world industrial datasets and NEU-DET with six detector architectures, the authors report consistent gains over native baselines. In the full-data setting mAP@0.5:0.95 improves by up to 3.49, 5.38, and 5.03 points on Industrial Metal, MEA, and NEU-DET, and with only 25 percent of NEU-DET training data Differencing Loss reportedly improves mAP@0.5 by up to 21.07 points and mAP@0.5:0.95 by up to 8.23 points.",
+    "discussion": "アブストラクトでは、使用した二つの産業データセットの詳細（規模、欠陥種別）や、各検出器の具体的な学習条件は示されていない。提案する損失の計算コストや、正常領域が支配的でない画像への適用可能性についての記載はない。",
+    "discussionEn": "The abstract does not describe the two industrial datasets in detail or the training settings per detector, and it does not discuss computational cost or applicability to images where normal regions are not dominant.",
+    "abstractJa": "産業用欠陥検出は、検査画像が制御された条件で撮影され、繰り返し構造を持つ大きな正常優勢領域を含むため、自然画像の物体検出とは異なる。欠陥は、そうでなければ予測可能なパターンの局所的な乱れとして現れる一方、従来の検出器は主に疎なバウンディングボックスの教師信号に依存するため、正常領域の表現が弱く制約されたままになる。本研究では、正常優勢領域を密な補助教師信号として活用する連続性駆動型の表現正則化フレームワークを提案する。このフレームワークは二つの検出器非依存の目的関数を導入する。一つは1Dパッチ系列予測と2Dマスク付き空間予測を組み合わせたMulti-Continuity Lossであり、もう一つは隣接するパッチ埋め込み間の一次の特徴変化と二次の曲率を正則化するDifferencing Lossである。両目的関数は、欠陥に関連する不連続性を保ちつつ正常領域の表現を安定させるため、バウンディングボックス由来の領域重み付けとともに適用される。二つの実世界の産業データセットと公開のNEU-DETベンチマークで、YOLO系モデル、MambaYOLO、DETRを含む六つの検出器アーキテクチャを用いた実験では、ネイティブな検出器のベースラインに対する一貫した改善が示された。全データ設定では、提案する正則化器は、Industrial Metalで平均mAP@0.5:0.95を最大3.49ポイント、MEAで5.38ポイント、NEU-DETで5.03ポイント改善する。限られたデータ条件では利得がより顕著になり、NEU-DETの訓練データのわずか25%のみを用いた場合、Differencing LossはmAP@0.5で最大21.07ポイント、mAP@0.5:0.95で8.23ポイントの改善を達成する。これらの結果は、連続性駆動の正則化が産業用欠陥検出を改善する有効な事前知識を提供し、特に注釈データが乏しい場合に有効であることを示唆する。",
+    "nextReads": [
+      {"label": "You Only Look Once: Unified, Real-Time Object Detection (2016)", "id": null},
+      {"label": "End-to-End Object Detection with Transformers (2020)", "id": null},
+      {"label": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (2023)", "id": null}
+    ]
+  },
+  "2608.17352v1": {
+    "titleJa": "次世代ネットワークにおける適応的かつ頑健なDDoS攻撃検知のための認知グラフ知能",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "DDoS攻撃検知",
+    "taskEn": "DDoS Attack Detection",
+    "proposedMethod": "GraphGAN",
+    "datasets": [],
+    "what": "厳しいクラス不均衡と非定常なトラフィック条件のもとでのDDoS攻撃検知に対し、フロー間の関係構造を扱うグラフベースの敵対的生成ネットワーク（GraphGAN）を提案し、合成した少数派サンプルでバランスを取ったうえで検知を行う枠組みを示している。",
+    "whatEn": "Proposes GraphGAN, a graph-based generative adversarial network, as a cognitive detection engine for DDoS attacks that models relations among traffic flows and addresses class imbalance by adversarially generating minority samples.",
+    "novel": "著者らは、スライディングウィンドウによるk近傍グラフ化で特徴類似性と時間依存性を保持し、敵対的生成で少数派の攻撃サンプルを補う点を新規性として主張しており、特にデータが乏しい場面で既存手法より優れると述べている。",
+    "novelEn": "The authors claim novelty in converting sequential flows into k-nearest-neighbour graphs with sliding windows and in adversarially generating minority attack samples, reportedly outperforming existing approaches especially in data-scarce scenarios.",
+    "method": "逐次フローをスライディングウィンドウでk近傍グラフに変換し、攻撃分布を学習する生成器が少数派の合成グラフを作り、GCNベースの識別器が実データと合成データを区別する。その後、バランスの取れたデータで学習したGCN分類器が最終判定を行う。",
+    "methodEn": "Converts sequential flows into k-nearest-neighbour graphs using sliding windows, trains a generator to synthesize minority graphs, uses a GCN discriminator to separate real from synthetic graphs, and trains a separate GCN classifier on the balanced dataset for final detection.",
+    "validation": "四つのベンチマークデータセットでの評価により、GraphGANが精度、適合率、再現率で最先端手法より優れていると報告している。特にデータが乏しい状況での利点を強調している。",
+    "validationEn": "Evaluations on four benchmark datasets reportedly show GraphGAN achieves superior accuracy, precision, and recall compared with state-of-the-art approaches, particularly in data-scarce scenarios.",
+    "discussion": "アブストラクトでは、四つのベンチマークデータセットの名称、比較した具体的な手法、数値的な性能の値が記載されていない。また、非定常トラフィックへの適応性は主張されているが、その検証内容は明示されていない。",
+    "discussionEn": "The abstract does not name the four benchmark datasets or the compared methods, gives no numerical results, and does not state how adaptation to non-stationary traffic was evaluated.",
+    "abstractJa": "分散型サービス拒否（DDoS）攻撃はネットワークの可用性を脅かし、厳しいクラス不均衡と非定常条件の下で、トラフィックを感知し、意図を推論し、適応的な対応を支える認知的な検知プロセスを必要とする。本論文は、このタスクの認知的検知エンジンとして、グラフベースの敵対的生成ネットワーク（GraphGAN）を提案する。GraphGANは、トラフィックフロー間の関係構造を捉え、敵対的に合成サンプルを生成することで不均衡に対処する。逐次フローをスライディングウィンドウによってk近傍グラフに変換し、フロー間の特徴類似性と時間的依存性を保持する。生成器はDDoS攻撃の分布を学習して現実的な少数派サンプルを合成し、グラフ畳み込みネットワーク（GCN）ベースの識別器が実データと合成グラフデータを区別する。バランスの取れたデータセットで学習された別個のGCN分類器が最終的な検知判断を行う。四つのベンチマークデータセットでの評価では、GraphGANが特にデータが乏しい状況で、最先端の手法と比べて優れた精度、適合率、再現率を達成することが示された。時間的グラフ構築、敵対的拡張、GCN分類を統合することで、GraphGANは協調した攻撃挙動を効果的にモデル化し、クラス不均衡を緩和し、データが制約された環境での侵入検知に対して頑健でトポロジーを考慮した解決策を提供する。",
+    "nextReads": [
+      {"label": "Generative Adversarial Nets (2014)", "id": null},
+      {"label": "Semi-Supervised Classification with Graph Convolutional Networks (2017)", "id": null},
+      {"label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)", "id": null}
+    ]
+  },
+  "2608.17093v1": {
+    "titleJa": "車両パワートレインCANバスのためのデジタルツインベース侵入検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "Digital Twin-based IDS",
+    "datasets": [
+      "Hyundai/Kia CAN log"
+    ],
+    "what": "既存の車載CAN向け侵入検知が、ペイロードのみを改ざんする攻撃を検知できない問題に対し、復号されたパワートレイン信号の物理的関係をLSTMベースのデジタルツインでモデル化し、予測と観測の残差で攻撃を特定する手法を提案している。",
+    "whatEn": "Proposes a digital-twin-based intrusion detection system for CAN that jointly models decoded powertrain signals with a shared-encoder LSTM and flags attacks through residuals between predicted and observed behaviour, targeting payload manipulation that preserves timing and frequency.",
+    "novel": "著者らは、デジタルツインを攻撃生成ではなく侵入検知そのものに用いる点、特に通常のCAN通信パターンを保ったままペイロードを改ざんする攻撃を、車両動力学の結合関係の学習によって検知できる点を新規性として主張している。",
+    "novelEn": "The authors claim that using a digital twin for intrusion detection itself, rather than only for generating attack scenarios, enables detection of payload manipulations that preserve normal CAN timing and patterns by learning coupled vehicle dynamics.",
+    "method": "17の復号信号で共有エンコーダを持つLSTMデジタルツインを学習し、7つの数値信号と2つのギア信号を24ステップの窓で予測する。残差が較正された閾値を超えたタイムステップを攻撃として検知し、適応的なロールアウトで入力履歴の汚染を防ぐ。",
+    "methodEn": "Trains a shared-encoder LSTM digital twin on 17 decoded signals to jointly predict seven numeric and two categorical gear signals over a 24-step window, flags timesteps whose residual exceeds a calibrated threshold, and uses adaptive rollout to protect the twin's input history.",
+    "validation": "プラトー、連続的ドリフト、マスカレード、ギアのマスカレードの四攻撃で、範囲と妥当性に基づくベースラインを全攻撃で上回ったと報告している。連続的ドリフトでは検知率94.6%、マスカレードでは89.2%を達成し、ベースラインは捏造されたペイロード攻撃をほとんど検知しなかったとしている。",
+    "validationEn": "Across four attacks (plateau, continuous drift, masquerade, and gear masquerade), the digital twin reportedly outperforms a range-and-plausibility baseline, achieving detection rates of 94.6 percent for continuous drift and 89.2 percent for masquerade, while the baseline detects almost none of the fabricated payload attacks.",
+    "discussion": "アブストラクトは、誤検知率が39.6%に達したことを明記し、持続的攻撃下での頑健性の改善が必要だと述べている。また、評価は実際のHyundai/Kia CANログに基づくが、他車種や他の攻撃形態への汎化については記載がない。",
+    "discussionEn": "The abstract explicitly reports a false-positive rate of up to 39.6 percent and calls for improved robustness under sustained attacks. It does not address generalization to other vehicles or attack types beyond the four evaluated.",
+    "abstractJa": "既存の車載コントローラエリアネットワーク（CAN）向け侵入検知システム（IDS）は、主にメッセージのタイミング、頻度、順序の不一致を対象としており、これらの性質を保ったままペイロードを改ざんする攻撃は検知できない。デジタルツイン（DT）はCANトラフィックを模擬し、IDS評価のための攻撃シナリオを生成するために用いられてきたが、侵入検知への利用は未開拓である。本研究は、復号されたパワートレイン信号間の物理的関係を同時にモデル化し、予測値と観測値の残差によって攻撃を特定するDTベースのIDSを開発する。実際のHyundai/Kia CANログから得た17の復号信号で、共有エンコーダを持つLSTM DTを学習し、7つの数値信号と2つのカテゴリ信号（ギア信号）を24ステップの窓で同時に予測した。残差が較正された閾値を超えたタイムステップにフラグを立て、適応的なロールアウトによってツインの入力履歴が持続的な汚染から守られる。プラトー、連続的ドリフト、マスカレード、ギアのマスカレードの四つの攻撃を、ツインと範囲・妥当性ベースラインに対して評価した。DTは全攻撃でベースラインを上回り、連続的ドリフトで94.6%、マスカレードで89.2%の検知率を達成した一方、ベースラインは捏造されたペイロード攻撃をほとんど検知しなかった。これらの結果は、結合された車両動力学を学習することで、通常のCAN通信パターンを保つ巧妙なペイロード改ざんを検知できることを示す。誤検知率は39.6%に達し、持続的攻撃下での頑健性の改善の必要性が強調された。DTベースのIDSは、通常の通信パターンを保つペイロードレベルの巧妙なCAN攻撃を検知する可能性を示し、接続された自動運転車のための挙動ベースのサイバーセキュリティを支える。",
+    "nextReads": [
+      {"label": "Long Short-Term Memory (1997)", "id": null},
+      {"label": "Digital Twin in Industry: State-of-the-Art (2019)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2608.16759v1": {
+    "titleJa": "ネットワーク同定を用いた設計構造行列の新しい取得手法",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "設計構造行列推定",
+    "taskEn": "Design Structure Matrix Estimation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "設計構造行列（DSM）が専門家知識に依存して不完全または偏ったものになりやすい問題に対し、最新のネットワーク同定手法でデータからDSMを取得する方法を提案し、トカマクの五チャンバープラズマモデルを用いた核融合炉に適用している。",
+    "whatEn": "Proposes a method to obtain design structure matrices from data using network identification methods, as a complement to expert-based heuristics, and demonstrates it on a five-chamber plasma model of a tokamak fusion reactor.",
+    "novel": "著者らは、DSMを専門家知識で手作業により構築する従来の方法に代わり、データからDSMを同定する原理実証を示し、将来的にはシステム設計や監督制御器へ組み込む計画を述べている。",
+    "novelEn": "The authors present a proof of principle for identifying DSMs from data as an additional tool beyond the standard heuristic approach, and state plans to embed DSMs in system design and supervisory controllers.",
+    "method": "最新のネットワーク同定手法を用いて、変数間の依存関係をデータから推定し、DSMを構成する。適用例として、トカマクにおける輸送を記述する五チャンバーのプラズマモデルを用いる。",
+    "methodEn": "Applies state-of-the-art network identification methods to estimate dependencies between variables from data and assemble a DSM, demonstrated on a five-chamber plasma model describing transport in a tokamak.",
+    "validation": "アブストラクトでは、五チャンバーのプラズマモデルに対してDSMを同定したことを示すにとどまり、同定精度や既存DSMとの比較の定量的な結果は報告されていない。原理実証であると位置付けられている。",
+    "validationEn": "The abstract demonstrates identification of a DSM for a five-chamber tokamak plasma model as a proof of principle, without reporting quantitative accuracy or a comparison against expert-built DSMs.",
+    "discussion": "アブストラクトは、DSMが異常検知を含む一部のシステム工学手法で用いられることに触れるが、本研究で異常検知を評価したとは述べていない。同定精度、データの要件、ノイズへの頑健性についての記載はない。",
+    "discussionEn": "The abstract mentions fault detection among uses of DSMs but does not state that anomaly or fault detection was evaluated. It does not describe identification accuracy, data requirements, or robustness to noise.",
+    "abstractJa": "設計構造行列（DSM）は、複雑なシステムを包括的に表現するために用いられる。DSMは、様々な変数、プロセス、状態、事象の間の依存関係を可視化し記述する。そのため、要求・インタフェース管理、故障検知、監督制御などの多くのシステム工学的手法で用いられている。現在、DSMは通常、専門家の知識から構築される。これは、要素や関係が欠落したり余分であったりするなど、不完全または偏ったDSMにつながりうる。本論文では、最新のネットワーク同定手法を用いてDSMを取得する新しい手法を提案する。これは、標準的なヒューリスティックなアプローチへの追加の道具として、データからDSMを同定する原理実証を示すものである。将来的には、DSMをシステム設計や監督制御器に組み込むことを計画している。本手法は、トカマクにおける輸送を記述する五チャンバーのプラズマモデルでモデル化された核融合炉のDSMを同定するために適用される。",
+    "nextReads": [
+      {"label": "Design Structure Matrix Methods and Applications (2016)", "id": null},
+      {"label": "Subspace Identification for Linear Systems (1996)", "id": null},
+      {"label": "Causation, Prediction, and Search (2000)", "id": null}
+    ]
+  },
+  "2608.16725v2": {
+    "titleJa": "多施設乳房MRIにおける画像データセット品質保証のための教師なし異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "医用画像異常検知",
+    "taskEn": "Medical Image Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "医療AIの高リスク用途に向けたデータセット品質保証の自動化に対し、多施設のダイナミック造影乳房MRIを対象として教師なし異常検知と分布外検知を用いる評価枠組みを提示し、17種類の異常タイプからなるベンチマークで四手法を比較している。",
+    "whatEn": "Applies unsupervised anomaly detection and OOD detection as an automated dataset quality assurance mechanism for multi-center dynamic contrast-enhanced breast MRI, building a benchmark of 17 QA-relevant anomaly types and comparing four methods.",
+    "novel": "著者らは、人間の視覚知覚に基づく放射線画像異常の分類体系を提案し、近傍から遠方までのOODサンプルと外部施設の正常データを含むベンチマークで失敗モードを細かく分析できる点を新規性として主張している。",
+    "novelEn": "The authors propose a taxonomy of radiological image anomalies based on human visual perception and a benchmark including near, medium-far, and far OOD samples and external normal data, enabling fine-grained analysis of failure modes.",
+    "method": "投影ベースの手法（ドメイン固有の特徴抽出器と新しい位置エンコーディングで拡張）、3Dボリュームに拡張した再構成ベースの手法（拡張学習目的を含む）、および二つの無修正のハイブリッドOOD検知手法を評価する。",
+    "methodEn": "Evaluates a projection-based method extended with a domain-specific feature extractor and a novel positional encoding, a reconstruction-based method extended to full 3D volumes with an augmented training objective, and two unmodified hybrid OOD detection methods.",
+    "validation": "中遠方および遠方のOODは確実に検出される一方、近傍OODや未見施設の外部正常データで手法差が現れたと報告している。3D再構成手法はAUROC 0.936で汎化とのバランスが最良、位置エンコーディング付きの投影手法はAUROC 0.954で全体性能が最高とされている。",
+    "validationEn": "Medium-far and far OOD samples are reportedly detected reliably, while near-OOD samples and external normal data from unseen institutions expose method-specific differences. The 3D reconstruction method has AUROC 0.936 with the best balance to generalization, and the projection method with positional encoding has the highest overall AUROC of 0.954.",
+    "discussion": "アブストラクトは、両方のハイブリッド手法に重大な失敗モードがあること、インプラントと乳房切除術が全手法にとって未解決であることを明記している。使用した六つの公開データセットの名称は記載されていない。",
+    "discussionEn": "The abstract states that both hybrid methods show critical failure modes and that implants and mastectomies remain an open challenge for all methods. It does not name the six public datasets used.",
+    "abstractJa": "汚染された、一貫性のない、あるいは異常なデータは、医療AIの安全性と信頼性をひそかに脅かす。高リスクの医療AIに対するデータセット品質保証（QA）の規制上の認識が高まっているにもかかわらず、拡張可能な自動検出は依然として未整備である。我々は、多施設のダイナミック造影乳房MRIに対する自動化されたデータセットQAの仕組みとして、教師なし異常検知（AD）と分布外（OOD）検知を用いる。六つの公開データセット（プロトコル違反、処理エラー、誤った解剖学的領域）から、QAに関連する17の現実的な異常タイプからなる制御されたADベンチマークを構築し、人間の視覚知覚に基づく放射線画像異常の分類体系を提案することで、AD失敗モードの細粒度な分析を可能にする。このベンチマークには、近傍、中遠方、遠方のOODサンプルと、分布内の正常データおよび外部の正常データが含まれる。四つの手法が評価される。ドメイン固有の特徴抽出器と新しい位置エンコーディングで拡張された投影ベースの手法、完全な3Dボリュームに拡張され強化された学習目的を持つ再構成ベースの手法、そして二つの無修正のハイブリッドOOD検知手法である。中遠方および遠方のOODサンプルは確実に検出される一方、近傍のOODサンプルと、未見の施設からの外部の正常データは、手法固有の差異を露呈する。3D再構成ベースの手法は検出性能（AUROC: 0.936）と未見の施設への汎化の間で最もよくバランスしている。位置エンコーディングを備えた投影ベースの手法は全体の検出性能が最も高い（AUROC: 0.954）。両方のハイブリッド手法は重大な失敗モードを示し、ある一つのモダリティや解剖部位で検証された手法は、ドメイン固有の適応なしには汎化しないかもしれないことを裏付ける。インプラントと乳房切除術は、全手法にとって未解決の課題のままである。我々の結果は、医療AIパイプラインにおける拡張可能な教師なしQAの基盤と実践的な指針を確立する。",
+    "nextReads": [
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Energy-Based Out-of-Distribution Detection (2020)", "id": null}
+    ]
+  },
+  "2608.16498v2": {
+    "titleJa": "I2Sトランスポート信号の伝送故障を検出するためのソニフィケーション",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障検出",
+    "taskEn": "Fault Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "組み込みの誤り検出を持たないI2Sプロトコルで、タイミング・フレーミング・アライメントの伝送故障が視覚的手法では見つけにくい問題に対し、オーディフィケーションに着想を得た音への変換設計を提案し、特徴空間での分離可能性を予備的に評価している。",
+    "whatEn": "Outlines a sonification design, informed by audification, that renders I2S protocol structure and payload on separate stereo channels to support fault detection, and conducts a preliminary feature-space separability study over several error conditions.",
+    "novel": "著者らは、構造情報（SCKとWS）とペイロード（SD）を別々のステレオチャンネルに割り当てる設計を提案し、オーバーサンプリングだけでは分離性が改善しないこと、両情報の統合によって分離性がわずかに向上することを示した点を主張している。",
+    "novelEn": "The authors propose rendering protocol structure and payload on separate stereo channels, and report that oversampling alone does not improve class separability while joint structural and payload representation yields a modest, consistent gain.",
+    "method": "オーバーサンプリングで時間軸を再スケーリングし、プロトコル構造とペイロードを別々のステレオチャンネルに配置した聴覚表現を生成する。得られた表現から特徴を抽出し、クラスタリング分析で誤りクラス間の分離可能性を評価する。",
+    "methodEn": "Generates auditory representations by oversampling-controlled temporal rescaling, placing protocol structure and payload on separate stereo channels, extracts features, and assesses class separability using clustering analyses.",
+    "validation": "複数のペイロード種別と、ジッタ、ビットスリップ、ワード長誤りを含む誤り条件で予備的な計算的実現可能性研究を行ったと報告している。オーバーサンプリングは特徴値を系統的に変化させるが分離性は有意に改善せず、構造情報とペイロード情報の統合で分離性が一貫して少し向上したとしている。",
+    "validationEn": "A preliminary computational feasibility study across several payload types and error conditions including jitter, bit-slip, and word-length errors reportedly shows that oversampling changes feature values systematically without meaningfully improving separability, while joint structural and payload representation gives a modest but consistent improvement.",
+    "discussion": "アブストラクトは、研究が予備的な計算的実現可能性研究であり、聴取者の性能を評価していないことを示している。分離性の改善幅は小さいとされ、実際の故障検出性能の定量的な数値は示されていない。",
+    "discussionEn": "The abstract describes a preliminary computational feasibility study that did not measure listener performance, reports only a modest separability gain, and gives no quantitative fault detection performance.",
+    "abstractJa": "本論文は、I2Sトランスポート信号の伝送における故障検知を支援するためのソニフィケーション設計を概説する。I2Sは集積回路間でリアルタイムのデジタル音声を伝送するためのプロトコルであり、広く一般的に使われているものの、組み込みの誤り検出を備えていない。さらに、プロトコルの性質上、タイミング、フレーミング、アライメントに影響する伝送故障は、従来の視覚的手法では特定が難しい。提案する設計は、オーディフィケーションに着想を得たアプローチでこの問題に対処する。オーバーサンプリングが時間軸の再スケーリングを制御し、プロトコル構造（SCKとWS）とペイロードデータ（SD）を別々のステレオチャンネルに表現する。予備的な計算上の実現可能性研究を実施し、生成された聴覚表現におけるI2S故障の特徴空間での分離可能性を、聴取者の性能とは別に測定した。複数のペイロード種別と、ジッタ、ビットスリップ、ワード長誤りを含む誤り条件にわたって設計を評価した。抽出された特徴のクラスタリング分析によって誤りクラス間の分離可能性を評価した。評価結果は、オーバーサンプリングが特徴量に系統的な変化をもたらすものの、誤りクラス間の分離可能性を有意に改善しないことを示す。一方で、チャンネルをまたぐ構造情報とペイロード情報の結合表現の関数として、わずかだが一貫した分離可能性の改善が観察された。これらの知見は、ソニフィケーションされた通信プロトコルデータにおける特徴空間の分離可能性は、信号の尺度調整だけでなく、相補的な情報ストリームの統合に依存する可能性を示唆する。",
+    "nextReads": [
+      {"label": "The Sonification Handbook (2011)", "id": null},
+      {"label": "Auditory Display: Sonification, Audification, and Auditory Interfaces (1994)", "id": null},
+      {"label": "I2S Bus Specification (1986)", "id": null}
+    ]
+  },
+  "2608.16494v1": {
+    "titleJa": "電力系統にとってのグラフ機械学習の機会",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "総説（サーベイ）",
+    "taskEn": "Survey",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "再生可能エネルギーの統合などで運用が複雑化する電力系統に対し、系統トポロジーを帰納バイアスとして組み込むグラフ機械学習（GML）の研究を約800本調査し、課題、ベンチマークの不備、ML対応の電力網ベンチマーク要件を整理している。",
+    "whatEn": "Surveys nearly 800 papers at the intersection of graph machine learning and power systems, covering forecasting, state estimation, optimization, control, fault diagnosis, and cybersecurity, and derives a requirements catalog for ML-ready power grid benchmarks.",
+    "novel": "著者らは、電力系統におけるGMLの研究を横断的に整理し、標準ベンチマークと公開データセットの不足という再現性の問題を指摘したうえで、ML対応の電力網ベンチマークの要件カタログを導出した点を主張している。",
+    "novelEn": "The authors claim novelty in a cross-cutting survey of GML for power systems that identifies the lack of standard benchmarks and open datasets and derives a structured requirements catalog for ML-ready power grid benchmarks.",
+    "method": "グラフ機械学習と電力系統の交差領域の文献を予測、状態推定、最適化、制御、故障診断、サイバーセキュリティの分野に分けて整理し、未解決の課題と、ベンチマークの要件を整理する。",
+    "methodEn": "Organizes the literature on graph machine learning for power systems across forecasting, state estimation, optimization, control, fault diagnosis, and cybersecurity, identifies open challenges, and derives benchmark requirements.",
+    "validation": "アブストラクトでは、新たな実験的検証は行っておらず、約800本の文献の調査と要件カタログの導出を成果としている。標準ベンチマークの不足により多くの結果が再現困難であることを指摘している。",
+    "validationEn": "The abstract reports a survey of nearly 800 papers and a derived requirements catalog rather than new experimental validation, and notes that scarce standardized benchmarks make many results hard to reproduce.",
+    "discussion": "アブストラクトは、実環境への展開の限定と、安全性が重要な設定における解釈可能なモデルの必要性を挙げている。調査の選定基準や文献の網羅性についての詳細は記載されていない。",
+    "discussionEn": "The abstract identifies limited real-world deployment and the need for interpretable models in safety-critical settings as open challenges. It does not describe the selection criteria or coverage of the surveyed literature.",
+    "abstractJa": "現代の電力系統は、再生可能エネルギー源の統合、分散化、そして幅広い時間スケールにわたるリアルタイムの意思決定の必要性によって、運用の複雑さを増している。これらの課題への対応は従来、精度は高いが運用上の要求に対して遅すぎることがあるモデルベースの手法に依存してきた。そのため、機械学習（ML）がより速いデータ駆動の代替手段として登場した。電力系統の運用では系統トポロジーが中心的な役割を果たすため、グラフ機械学習（GML）手法は、トポロジー的依存性を帰納的バイアスとして組み込む自然な枠組みを提供する。本論文は、GMLと電力系統の交差領域に関する約800本の論文を調査し、予測、状態推定、最適化、制御、故障診断、サイバーセキュリティを扱う。電力系統は、強い物理的制約、多スケールのダイナミクス、安全性が重要な要件、そして希少なラベル付きデータを一つの明確に定義された領域に併せ持つため、GMLにとって特に豊かなベンチマーク環境である。逆に、電力系統はGMLを古典的ソルバーの補完として利用することで恩恵を受けうる。GMLは、有望な汎化性能と計算効率を備えた、拡張可能でトポロジーを考慮した近似を提供するからである。本論文は、実環境への展開の限定や、安全性が重要な設定における解釈可能なモデルの必要性を含む、未解決の課題を特定する。出版物の数は急速に増えているが、標準化されたベンチマークと公開データセットは依然として乏しく、多くの結果の再現が困難で、この分野の長期的な科学的信頼性を損なっている。さらに、ML対応の電力網ベンチマークのための構造化された要件カタログを導出し、将来のデータセット開発を導き、研究間の再現性を改善することを目指す。専用のベンチマーク研究と、公開データセットおよびモデルの公開を優先するよう、コミュニティに呼びかける。",
+    "nextReads": [
+      {"label": "Graph Neural Networks: A Review of Methods and Applications (2020)", "id": null},
+      {"label": "Semi-Supervised Classification with Graph Convolutional Networks (2017)", "id": null},
+      {"label": "Learning to Simulate Complex Physics with Graph Networks (2020)", "id": null}
+    ]
+  },
+  "2608.16160v1": {
+    "titleJa": "ハイブリッド侵入検知のための較正済みかつ説明可能な二モーダル機械学習フレームワーク",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CIC-IDS2017"
+    ],
+    "what": "極端なデータ不均衡と黒箱的な判断により未知の攻撃や稀な脅威クラスの検知に隙間がある通信システムに対し、深層学習を用いずに既知クラスの精度と開集合の汎化を両立し、説明可能性も備えた機械学習フレームワークを提案している。",
+    "whatEn": "Proposes a calibrated and explainable machine learning framework for network intrusion detection that unifies known-class precision with open-set generalization without deep learning, using security-oriented features, hybrid resampling, isotonic calibration, adaptive thresholds, and SHAP explanations.",
+    "novel": "著者らは、既知クラスの精度と開集合の汎化を深層学習なしで統合し、較正と適応的閾値によって稀な攻撃の再現率を回復させ、SHAPで判断がセキュリティ上関連する特徴に基づくことを確認する点を新規性として主張している。",
+    "novelEn": "The authors claim to unify known-class precision with open-set generalization without deep learning, use calibration and adaptive thresholds to recover recall for rare attacks, and use SHAP to confirm that decisions rely on security-relevant features.",
+    "method": "セキュリティ指向の特徴抽出、ADASYNと手動ブーストによるハイブリッドリサンプリング、等張較正と適応的閾値（XSSに対してτ=0.30）、SHAPによる説明可能性の検証を組み合わせた機械学習パイプラインを用いる。",
+    "methodEn": "Combines security-oriented feature extraction, hybrid resampling (ADASYN plus manual boosting), isotonic calibration with adaptive thresholding (tau = 0.30 for XSS), and SHAP-based explainability in a machine learning pipeline.",
+    "validation": "CIC-IDS2017で評価し、既知攻撃のMacro F1 0.8626を報告している。1%のFPRで未知クラスを検知し、DoS slowlorisで最大90.17%、Web-XSSで77.04%のTPRを得たとしている。SHAP分析により判断がモデルの人工物ではなく、セキュリティ上関連する特徴に基づくと述べている。",
+    "validationEn": "Evaluated on CIC-IDS2017, the framework reportedly achieves Macro F1 of 0.8626 on known attacks and detects unknown classes at 1 percent FPR with TPR up to 90.17 percent for DoS slowloris and 77.04 percent for Web-XSS, with SHAP analysis indicating security-relevant feature drivers.",
+    "discussion": "アブストラクトでは、比較した具体的な先行モデルの名称、未知クラスの検知で使った評価手順の詳細、他のデータセットでの汎化について示されていない。XSSの閾値は特定の値に設定されており、その選定根拠についての記載はない。",
+    "discussionEn": "The abstract does not name the prior models compared, detail the open-set evaluation protocol, or report generalization to other datasets. The XSS threshold is fixed at a specific value without stated justification.",
+    "abstractJa": "現代の通信システムは、極端なデータ不均衡と黒箱的な判断ロジックのために、未知の攻撃と稀な脅威クラスの検知に重大なギャップを抱えている。我々は、既知クラスの精度と開集合汎化を、深層学習の複雑さなしに統合する、ネットワークセキュリティ向けの較正済みかつ説明可能な機械学習（ML）の二モーダルフレームワークを提案する。本フレームワークは、信号対雑音比を高めるためのセキュリティ指向の特徴抽出、クラス不均衡を減らすためのハイブリッドリサンプリング（ADASYN＋手動ブースト）、稀な攻撃の再現率を回復させるための等張較正（isotonic calibration）と適応的閾値（XSSに対してτ=0.30）、そしてドメインに整合した判断ロジックを検証するためのSHAPベースの説明可能性を導入する。CIC-IDS2017データセットで評価され、既存のMLモデルや研究と比較して、既知の攻撃に対して有意な精度（Macro F1 = 0.8626）を達成し、1%のFPRで未知のクラスを検知し、DoS slowlorisで最大90.17%、Web-XSSで77.04%のTPRを達成する。SHAP分析は、判断がモデルの人工物ではなくセキュリティ上関連する特徴によって駆動されていることを裏付ける。本研究は、較正され、説明可能で、開集合に対応可能な攻撃検知と防御を単一の再現可能なフレームワークで提供することで、理論モデルと運用上のIDSの間のギャップを埋める。キーワード：侵入検知、サイバーセキュリティとプライバシー、説明可能なAI、機械学習",
+    "nextReads": [
+      {"label": "ADASYN: Adaptive Synthetic Sampling Approach for Imbalanced Learning (2008)", "id": null},
+      {"label": "A Unified Approach to Interpreting Model Predictions (2017)", "id": null},
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null}
+    ]
+  }
+}
