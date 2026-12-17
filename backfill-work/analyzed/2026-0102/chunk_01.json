@@ -1,0 +1,285 @@
+{
+  "2601.00389v2": {
+    "titleJa": "NOS-Gate：タイミング制御型回避下における家庭用ゲートウェイ向けキュー認識型ストリーミングIDS",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "NOS-Gate",
+    "datasets": [
+      "worlds benchmark"
+    ],
+    "what": "暗号化通信のメタデータのみを用いて、スタンドアロン型の家庭用ゲートウェイ上で動作するストリーミング侵入検知システムNOS-Gateを提案している。フローごとのNOS由来の軽量2状態ユニットと、K-of-M持続性ルールに基づく可逆的な緩和（WFQにおける重みの一時低減）を組み合わせている。",
+    "whatEn": "Proposes NOS-Gate, a streaming intrusion detection system for stand-alone consumer gateways that uses only encrypted-traffic metadata, combining a per-flow two-state unit derived from Network-Optimised Spiking dynamics with a K-of-M persistence rule and reversible mitigation under weighted fair queueing.",
+    "novel": "著者らは、適応的な攻撃者がタイミングを制御して回避しうる状況で、軽量な計算予算内に収まり、キューイング遅延への影響を抑えつつ、ラベルを用いずに較正できる検知と緩和の組み合わせを提示したと主張している。",
+    "novelEn": "The authors claim novelty in combining a lightweight NOS-derived per-flow detector with reversible WFQ-based mitigation, calibrated without labels, to keep detection effective under timing-controlled evasion while limiting queueing impact.",
+    "method": "各フローについて固定長ウィンドウのメタデータ特徴量をスコア化し、K-of-Mの持続性ルールを満たした場合にWFQにおけるそのフローの重みを一時的に下げる緩和を発動する。評価には、良性デバイスの処理、攻撃者の予算、競合構造、パケット単位のWFQリプレイを規定する実行可能な「worlds」ベンチマークを用いる。",
+    "methodEn": "Scores fixed-length windows of metadata features per flow and, when a K-of-M persistence rule is met, temporarily reduces the flow's weight under weighted fair queueing. Evaluation uses an executable 'worlds' benchmark specifying benign device processes, attacker budgets, contention structure, and packet-level WFQ replay.",
+    "validation": "複数の再現可能なworldsと悪性エピソードにおいて、誤検知率0.1%の動作点で、NOS-Gateはインシデント再現率0.952を達成し、最良のベースラインの0.857を上回ったと報告している。また、緩和の下でp99.9キューイング遅延と付随遅延が低減し、CPU上でのフローウィンドウあたりの平均スコアリングコストは約2.09μsである。",
+    "validationEn": "Across multiple reproducible worlds and malicious episodes, at a 0.1% false-positive operating point, NOS-Gate reportedly attains 0.952 incident recall versus 0.857 for the best baseline, reduces p99.9 queueing and collateral delay under gating, and has a mean scoring cost of about 2.09 μs per flow-window on CPU.",
+    "discussion": "アブストラクトには、ベースラインの詳細、worldsの具体的な構成や規模、攻撃者モデルの詳細、および実環境での評価に関する記載はない。緩和の副作用については遅延低減の結果のみが示されている。",
+    "discussionEn": "The abstract does not detail the baselines, the specific composition of the worlds benchmark, or any evaluation beyond the reported runs. It does not explicitly state limitations.",
+    "abstractJa": "タイミングやバーストのパターンは暗号化を通じて漏えいしうるため、適応的な攻撃者によって悪用されうる。これは、スタンドアロン型の家庭用ゲートウェイにおけるメタデータのみに基づく検知を損なう。したがって家庭用ゲートウェイには、厳しいCPUおよび遅延の制約下で、メタデータのみを用いて暗号化通信を対象とするストリーミング侵入検知が必要である。本研究では、スタンドアロンゲートウェイ向けのストリーミングIDSとして、Network-Optimised Spiking（NOS）ダイナミクスに由来する軽量な2状態ユニットをフローごとに実装した「NOS-Gate」を提示する。NOS-Gateは、メタデータ特徴量の固定長ウィンドウをスコア化し、K-of-Mの持続性ルールの下で、重み付き公平キュー（WFQ）における当該フローの重みを一時的に下げる可逆的な緩和を発動する。タイミング制御型の回避攻撃の下でNOS-Gateを評価するため、良性デバイスの処理、監査可能な攻撃者の予算、競合構造、およびキューへの影響を定量化するためのパケット単位のWFQリプレイを規定する、実行可能な「worlds」ベンチマークを用いる。すべての手法は、バーンイン期間の分位点しきい値化によりラベルを用いずに較正される。再現可能な複数のworldsと悪性エピソードにわたり、誤検知率0.1%の動作点において、NOS-Gateはこれらの実行における最良ベースラインの0.857に対し、0.952のインシデント再現率を達成する。緩和の下では、p99.9キューイング遅延とp99.9付随遅延が低減され、CPU上でのフローウィンドウあたりの平均スコアリングコストは約2.09μsである。",
+    "nextReads": [
+      {
+        "label": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection (2018)",
+        "id": null
+      },
+      {
+        "label": "Analysis and Simulation of a Fair Queueing Algorithm (1989)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2601.00384v1": {
+    "titleJa": "付加製造における攻撃ベクトルの解析と異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "付加製造（AM）のCAD層と機械実行層の界面を狙った攻撃を調査し、熱溶解積層（FDM）方式のCreality K1 MaxおよびEnder 3に対するMitM攻撃によるG-codeの改ざんを想定する。さらに、ライブ印刷中に生成される構造化された機械ログを用いて、良性の実行と侵害された実行を区別する教師なし侵入検知システムを提案している。",
+    "whatEn": "Investigates man-in-the-middle attacks that tamper with G-code on two FDM printers (Creality K1 Max and Ender 3) and proposes an unsupervised intrusion detection system that analyzes structured machine logs from live printing to distinguish benign from compromised executions.",
+    "novel": "著者らは、従来のスライサーやランタイムインターフェースでは検出できないステルス型の破壊シナリオを示したうえで、凍結されたTransformerエンコーダと対照学習された射影ヘッドを用いて機械ログから異常に敏感な埋め込みを学習する防御を提示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in demonstrating stealthy MitM sabotage of FDM printers that evades conventional slicer and runtime checks, and in a defense that learns anomaly-sensitive embeddings from machine logs using a frozen BERT-variant encoder with a contrastively trained projection head.",
+    "method": "凍結されたTransformerベース（BERT系）のエンコーダで機械ログからシステム挙動の意味表現を抽出し、対照学習で訓練された射影ヘッドにより異常に敏感な埋め込みを学習する。その後、クラスタリングに基づく手法と自己注意型オートエンコーダで分類を行う。",
+    "methodEn": "A frozen Transformer-based (BERT-variant) encoder extracts semantic representations of system behavior from structured machine logs, a contrastively trained projection head learns anomaly-sensitive embeddings, and a clustering-based approach and a self-attention autoencoder perform the classification.",
+    "validation": "実験の結果、提案手法が良性の実行と侵害された実行を効果的に区別できることが報告されている。アブストラクトには定量的な指標は示されていない。",
+    "validationEn": "The experiments are reported to show that the approach effectively distinguishes benign from compromised executions; the abstract gives no quantitative metrics.",
+    "discussion": "アブストラクトには、定量的な評価指標、評価データの規模、対象とした2機種以外への一般化、攻撃の検出遅延に関する記載はない。",
+    "discussionEn": "The abstract provides no quantitative metrics, dataset size, or evidence beyond the two printer models studied. It does not explicitly state limitations.",
+    "abstractJa": "付加製造（AM）は、航空宇宙、自動車、医療などの重要分野に急速に導入されつつある。しかし、このサイバー物理的な融合は、コンピュータ支援設計（CAD）と機械実行層の界面において新たな攻撃対象面を生む。本研究では、広く使われている2種類の熱溶解積層（FDM）方式システム、Creality社の主力機K1 MaxおよびEnder 3に対する標的型サイバー攻撃を調査する。我々の脅威モデルは多層的な中間者（MitM）侵入であり、攻撃者はユーザーインターフェースからプリンタのファームウェアへのアップロード中にG-codeファイルを傍受・改ざんする。このMitM侵入の連鎖は、いくつかのステルス性の高い妨害シナリオを可能にする。これらの攻撃は従来のスライサーソフトウェアやランタイムインターフェースからは検出されず、構造的に欠陥がありながら外見上はもっともらしい印刷部品を生む。こうしたステルス性の脅威に対抗するため、ライブ印刷中に生成される構造化された機械ログを解析する教師なし侵入検知システム（IDS）を提案する。我々の防御機構は、凍結されたTransformerベース（BERT系）のエンコーダでシステム挙動の意味表現を抽出し、その後、対照学習で訓練された射影ヘッドにより異常に敏感な埋め込みを学習する。分類にはクラスタリングに基づく手法と自己注意型オートエンコーダを用いる。実験結果は、提案手法が良性の実行と侵害された実行を効果的に区別できることを示している。",
+    "nextReads": [
+      {
+        "label": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (2019)",
+        "id": "1810.04805"
+      },
+      {
+        "label": "A Simple Framework for Contrastive Learning of Visual Representations (2020)",
+        "id": "2002.05709"
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2601.00367v1": {
+    "titleJa": "PatchBlock：エッジAIデバイス向け敵対的パッチ防御の軽量フレームワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "敵対的攻撃防御",
+    "taskEn": "Adversarial Defense",
+    "proposedMethod": "PatchBlock",
+    "datasets": [],
+    "what": "EdgeAIデバイス上のリアルタイム推論を対象に、ステッカーのような小さな悪意あるパッチによる敵対的攻撃を防ぐ軽量な前処理フレームワークPatchBlockを提案している。入力画像の分割、アイソレーションフォレストによる異常領域の検出、外れ値への次元削減を行う。",
+    "whatEn": "Proposes PatchBlock, a lightweight pre-processing framework that defends EdgeAI image inference against adversarial patch attacks by chunking inputs, detecting anomalous regions with a redesigned isolation forest, and applying dimensionality reduction to the outliers.",
+    "novel": "著者らは、モデルやパッチに依存せず既存パイプラインに後付けでき、CPU上でGPU推論と並列に動作する点、さらに計算時間とサンプルあたりのエネルギー消費で既存の最先端防御を上回るとする点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a model- and patch-agnostic defense that can be retrofitted into existing pipelines, runs on CPUs in parallel with GPU inference, and is reported to outperform state-of-the-art defenses in computation time and energy per sample.",
+    "method": "入力を複数のチャンクに分割し（Chunking）、収束を速める切り口を備えた再設計されたアイソレーションフォレストで異常領域を検出し（Separating）、特定された外れ値に次元削減を適用して影響を抑制する（Mitigating）三段パイプラインである。",
+    "methodEn": "A three-stage pipeline: input chunking (Chunking), anomalous region detection via a redesigned isolation forest with targeted cuts for faster convergence (Separating), and dimensionality reduction on the identified outliers (Mitigating).",
+    "validation": "複数のニューラルアーキテクチャ、ベンチマークデータセット、攻撃種別、エッジデバイスでの評価により、Google Adversarial Patchなどの強いパッチ攻撃下でモデル精度を最大77%回復し、クリーン精度の損失は最小限であると報告している。サンプルあたりの計算時間とエネルギー消費でも最先端の防御を上回るとされる。",
+    "validationEn": "Evaluations across multiple architectures, benchmark datasets, attack types, and edge devices reportedly recover up to 77% of model accuracy under strong patch attacks such as the Google Adversarial Patch, with minimal clean-accuracy loss and better computation time and energy per sample than state-of-the-art defenses.",
+    "discussion": "アブストラクトには、具体的なベンチマークデータセット名、対象のニューラルアーキテクチャ、エッジデバイスの機種、77%という数値が得られた条件、および適応型攻撃に対する耐性についての記載はない。",
+    "discussionEn": "The abstract does not name the benchmark datasets, architectures, or devices, does not describe the conditions behind the 77% figure, and does not evaluate adaptive attacks against the defense. It does not explicitly state limitations.",
+    "abstractJa": "敵対的攻撃は、自律走行や監視など、リアルタイム推論のためにリソース制約のあるデバイスに依存するEdgeAIアプリケーションにおいて、機械学習モデルを信頼性高く運用するうえで重大な課題をもたらす。中でも、ステッカーなどの小さな悪意あるパッチを物体に貼り付けるパッチ型の敵対的攻撃は、ニューラルネットワークに誤った予測をさせ、重大な結果をもたらしうる。本論文では、画像中の敵対的パッチを検出し無効化するための軽量フレームワークPatchBlockを提示する。外れ値検出と次元削減を活用し、PatchBlockは敵対的ノイズの影響を受けた領域を特定し、その影響を抑制する。センサーレベルの前処理モジュールとして動作し、GPU推論と並行してCPU上で効率的に実行されるため、GPUの追加負荷を避けつつシステムのスループットを維持する。本フレームワークは三段パイプラインに従う。入力を複数のチャンクに分割し（Chunking）、収束を速めるための目標を絞った切り口を備えた再設計されたアイソレーションフォレストで異常領域を検出し（Separating）、特定された外れ値に次元削減を適用する（Mitigating）。PatchBlockはモデルおよびパッチに依存せず、既存のパイプラインに後付けでき、センサー入力と下流のモデルの間にシームレスに統合される。複数のニューラルアーキテクチャ、ベンチマークデータセット、攻撃種別、多様なエッジデバイスにわたる評価により、PatchBlockが一貫して頑健性を向上させ、Google Adversarial Patchのような強力なパッチ攻撃下でモデル精度の最大77%を回復し、高い移植性と最小限のクリーン精度損失を維持することが示されている。さらに、PatchBlockは計算時間とサンプルあたりのエネルギー消費の点で最先端の防御を上回り、EdgeAIアプリケーションに適するとされる。",
+    "nextReads": [
+      {
+        "label": "Adversarial Patch (2017)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Towards Evaluating the Robustness of Neural Networks (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2601.00335v1": {
+    "titleJa": "ナノ衛星電力系統におけるスマート故障検知",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ADCS（姿勢決定制御サブシステム）を持たない低軌道ナノ衛星の電力系統について、太陽放射量と太陽電池パネルの表面温度を入力とするニューラルネットワークで故障を検出・分類する手法を提案している。",
+    "whatEn": "Presents a neural-network-based method for detecting and classifying faults in the electrical power system of a LEO nanosatellite without an ADCS, using solar radiation and panel surface temperature as inputs and current and load as outputs.",
+    "novel": "著者らは、ADCSを持たないナノ衛星の電力系統に対する新たな故障検出手法を提示したと主張している。アブストラクトでは既存研究との比較による新規性の根拠は示されていない。",
+    "novelEn": "The authors present the method as a new approach to fault detection in the power system of nanosatellites without an ADCS; the abstract does not explicitly compare against prior work.",
+    "method": "太陽放射量と太陽電池パネルの表面温度を入力、電流と負荷を出力とするニューラルネットワークにより故障なしの状態をシミュレートし、ニューラルネットワーク分類器で故障のパターンと種類を診断する。故障分類には、PCA分類、決定木、KNNなどの他の機械学習手法も用いる。",
+    "methodEn": "A neural network simulates fault-free operation using solar radiation and panel surface temperature as inputs and current and load as outputs; a neural network classifier then diagnoses fault patterns and types, with PCA classification, decision tree, and KNN also used for fault classification.",
+    "validation": "アブストラクトには、具体的な評価データ、指標、数値的な結果の記載はない。他の機械学習手法も故障分類に用いたと述べるにとどまる。",
+    "validationEn": "The abstract gives no dataset description, metrics, or numerical results; it only states that other machine learning methods were also used for fault classification.",
+    "discussion": "アブストラクトには、実際の衛星データでの検証、故障分類の精度、対象となる故障の網羅性、およびシミュレーションと実機の差に関する記載はない。",
+    "discussionEn": "The abstract does not report validation on real satellite data, classification accuracy, or coverage of fault types, and does not discuss the gap between simulation and flight hardware. It does not explicitly state limitations.",
+    "abstractJa": "本論文は、ADCS（姿勢決定制御サブシステム）を持たない低軌道（LEO）のナノ衛星の電力系統について、新たな故障検出手法を提示する。このシステムの各部分は、耐圧、打ち上げ時の圧力、環境条件のために故障のリスクにさらされている。一般的な故障は、太陽電池サブシステムにおける線間短絡と開放、DC-DCコンバータにおけるIGBTの短絡と開放、およびグラウンドバッテリーのレギュレータ故障である。このシステムは、太陽放射量と太陽電池パネルの表面温度を入力データ、電流と負荷を出力とするニューラルネットワークに基づき、故障なしの状態をシミュレートする。最後に、ニューラルネットワーク分類器を用いて、故障のパターンと種類によって異なる故障を診断する。故障分類には、PCA分類、決定木、KNNなどの他の機械学習手法も用いる。",
+    "nextReads": [
+      {
+        "label": "Fault-Diagnosis Systems: An Introduction from Fault Detection to Fault Tolerance (2006)",
+        "id": null
+      },
+      {
+        "label": "Principal Component Analysis (2002)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2601.00327v1": {
+    "titleJa": "HarmoniAD：局所構造と大域的意味の調和による異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "HarmoniAD",
+    "datasets": [
+      "MVTec-AD",
+      "VisA",
+      "BTAD"
+    ],
+    "what": "産業製品の外観検査において、CLIP画像エンコーダの特徴量を周波数領域に変換し、高周波（構造）と低周波（意味）の二経路に分離して補完的にモデル化することで、微細な欠陥と大域的な意味の両立を図る異常検知手法HarmoniADを提案している。",
+    "whatEn": "Proposes HarmoniAD, an industrial anomaly detection framework that transforms CLIP image features into the frequency domain and models high-frequency (structure) and low-frequency (semantics) paths complementarily to balance fine defects and global semantics.",
+    "novel": "著者らは、周波数ガイド型の二分岐構造と、高周波側の細粒度構造注意モジュール（FSAM）および低周波側の大域構造文脈モジュール（GSCM）の組み合わせにより、構造重視の手法と意味重視の手法の間にあるトレードオフを解消できる点を主張している。",
+    "novelEn": "The authors claim that a frequency-guided dual-branch design, with a fine-grained structural attention module (FSAM) and a global structural context module (GSCM), resolves the structure-semantics trade-off of prior methods.",
+    "method": "CLIP画像エンコーダで特徴を抽出し、周波数領域へ変換した後、高周波と低周波の二経路に分離する。高周波経路ではFSAMでテクスチャとエッジを強調し、低周波経路ではGSCMで長距離依存を捉える。マルチクラス共同学習戦略を採用する。",
+    "methodEn": "CLIP image features are transformed into the frequency domain and decoupled into high- and low-frequency paths; FSAM enhances textures and edges in the high-frequency branch, GSCM captures long-range dependencies in the low-frequency branch, and training uses a multi-class joint strategy.",
+    "validation": "MVTec-AD、VisA、BTADでの実験により、感度と頑健性の両面で最先端の性能を示したと報告している。",
+    "validationEn": "Experiments on MVTec-AD, VisA, and BTAD are reported to show state-of-the-art performance with both sensitivity and robustness.",
+    "discussion": "アブストラクトには、具体的な評価指標の数値、比較対象の手法名、計算コスト、学習データの条件（正常データのみかどうか）についての記載はない。",
+    "discussionEn": "The abstract gives no numerical metrics, baseline names, computational cost, or training-label regime. It does not explicitly state limitations.",
+    "abstractJa": "産業製品の品質検査において、異常検知は極めて重要である。微細な欠陥を検出し損ねると、深刻な結果につながりうる。既存手法は構造と意味の間のトレードオフに直面している。周波数ベースのフィルタなどの構造指向モデルはノイズに敏感である一方、CLIPベースのエンコーダなどの意味指向モデルは微細な詳細を見落としがちである。これに対処するため、周波数ガイド型の二分岐フレームワークであるHarmoniADを提案する。特徴はまずCLIP画像エンコーダで抽出され、次に周波数領域へ変換され、最終的に高周波と低周波の経路に分離されて、構造と意味の補完的なモデル化が行われる。高周波分岐には、小さな異常を検出するためにテクスチャとエッジを強化する細粒度構造注意モジュール（FSAM）が備えられている。低周波分岐は、長距離依存を捉え意味的一貫性を保持するために大域構造文脈モジュール（GSCM）を用いる。これらの分岐は、細部と大域的な意味のバランスをとる。HarmoniADはさらにマルチクラス共同学習戦略を採用し、MVTec-AD、VisA、BTADにおける実験は、感度と頑健性の両方において最先端の性能を示している。",
+    "nextReads": [
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2601.00237v2": {
+    "titleJa": "CycleGANとYOLOを統合したPCB赤外線欠陥検出の応用研究",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "プリント基板（PCB）の赤外線欠陥検出における赤外線データ不足の課題に対し、CycleGANによる非対応の画像変換で可視光画像から擬似赤外線画像を生成し、少数の実赤外線画像と統合して軽量なYOLOv8検出器を学習させる手法を提案している。",
+    "whatEn": "Proposes a cross-modal augmentation framework that uses unpaired CycleGAN translation to synthesize pseudo-infrared PCB images from visible-light images, fusing them with limited real infrared samples to train a lightweight YOLOv8 defect detector.",
+    "novel": "著者らは、ペア画像を必要としない非対応の画像変換により大量の可視光画像から擬似赤外線データを合成し、欠陥の構造的意味を保ちつつ熱分布パターンを模擬できる点を主張し、これが工業検査のための拡張戦略として有効であると述べている。",
+    "novelEn": "The authors claim that unpaired CycleGAN translation can synthesize high-fidelity pseudo-IR samples that preserve defect structure and mimic thermal patterns, serving as an effective augmentation strategy for industrial inspection.",
+    "method": "CycleGANによる非対応の画像間変換で可視光PCB画像を赤外線領域へ写像して擬似IR画像を生成し、生成データと限られた実IRサンプルを組み合わせる異種学習戦略によって、軽量なYOLOv8検出器を訓練する。",
+    "methodEn": "CycleGAN performs unpaired image-to-image translation to map visible-light PCB images to the infrared domain, and a heterogeneous training strategy combines the generated pseudo-IR data with limited real IR samples to train a lightweight YOLOv8 detector.",
+    "validation": "実験の結果、本手法は低データ条件下での特徴学習を効果的に高め、限られた実データのみで学習したモデルを大幅に上回り、完全教師あり学習の性能水準に近づいたと報告している。",
+    "validationEn": "Experiments reportedly show the method enhances feature learning under low-data conditions, significantly outperforms detectors trained on limited real data alone, and approaches the performance of fully supervised training.",
+    "discussion": "アブストラクトには、データセットの規模、評価指標の数値、擬似赤外線画像の忠実度の定量評価、CycleGANおよび検出器の具体的な設定に関する記載はない。",
+    "discussionEn": "The abstract does not give dataset sizes, numerical metrics, a quantitative fidelity evaluation of the pseudo-IR images, or model settings. It does not explicitly state limitations.",
+    "abstractJa": "本論文は、プリント基板（PCB）の欠陥検出における赤外線（IR）データ不足という重大なボトルネックに対処するため、CycleGANとYOLOv8を統合したクロスモーダルデータ拡張フレームワークを提案する。ペア教師に依存する従来手法とは異なり、CycleGANを用いて非対応の画像間変換を行い、豊富な可視光PCB画像を赤外線領域へ写像する。この生成過程により、欠陥の構造的意味を保持しつつ熱分布パターンを模擬した、高忠実度の擬似IRサンプルが合成される。続いて、生成された擬似IRデータと限られた実IRサンプルを融合する異種学習戦略を構築し、軽量なYOLOv8検出器を訓練する。実験結果は、本手法が低データ条件下での特徴学習を効果的に強化することを示している。拡張された検出器は、限られた実データのみで訓練されたモデルを大幅に上回り、完全教師あり学習の性能水準に近づく。擬似IR合成が工業検査のための頑健な拡張戦略として有効であることも示唆されている。",
+    "nextReads": [
+      {
+        "label": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks (2017)",
+        "id": "1703.10593"
+      },
+      {
+        "label": "You Only Look Once: Unified, Real-Time Object Detection (2016)",
+        "id": "1506.02640"
+      },
+      {
+        "label": "Image-to-Image Translation with Conditional Adversarial Networks (2017)",
+        "id": "1611.07004"
+      }
+    ]
+  },
+  "2601.00893v1": {
+    "titleJa": "環境配慮型サイバーセキュリティ：炭素・エネルギー指標を用いた機械学習ベースの異常検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Carbon Aware Cybersecurity Traffic Dataset"
+    ],
+    "what": "機械学習によるネットワーク監視とリアルタイムの炭素・エネルギー計測を統合したエコ配慮型の異常検知フレームワークを提案している。5つの分類器を公開データセットで比較し、F1スコアを電力量で割った「エコ効率指標（Eco Efficiency Index）」で検知性能と環境負荷のトレードオフを評価する。",
+    "whatEn": "Introduces an eco-aware anomaly detection framework that combines ML-based network monitoring with real-time energy and carbon tracking, benchmarking five classifiers and an Eco Efficiency Index (F1 per kWh) on a public traffic dataset.",
+    "novel": "著者らは、サイバーセキュリティのワークフローに炭素・エネルギー指標を組み込み、検知品質と環境影響のトレードオフを定量化するエコ効率指標を構成した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating carbon and energy metrics into cybersecurity ML workflows and constructing an Eco Efficiency Index that quantifies the trade-off between detection quality and environmental impact.",
+    "method": "ロジスティック回帰、ランダムフォレスト、サポートベクターマシン、アイソレーションフォレスト、XGBoostを、CodeCarbonで消費電力とCO2排出量を計測した環境で学習・推論させ、性能・エネルギー・炭素の観点で比較する。主成分分析（PCA）により計算負荷を下げる。",
+    "methodEn": "Benchmarks Logistic Regression, Random Forest, SVM, Isolation Forest, and XGBoost in a Colab environment instrumented with CodeCarbon for power and CO2 during training and inference, with PCA used to reduce computational load.",
+    "validation": "2300件のフローレベル観測データを用いた比較の結果、最適化されたランダムフォレストと軽量なロジスティック回帰がエコ効率で最も高く、XGBoostと比べてエネルギー消費を40%以上削減しつつ競争力のある検知精度を維持したと報告している。PCAは再現率の損失をほとんど伴わずに計算負荷を下げたとされる。",
+    "validationEn": "On 2,300 flow-level observations, optimized Random Forest and lightweight Logistic Regression reportedly achieve the highest eco efficiency, reducing energy by more than 40% versus XGBoost while keeping competitive accuracy; PCA reportedly lowers computation with negligible recall loss.",
+    "discussion": "計測は単一の管理されたColab環境と2300件のデータセットで行われており、アブストラクトにはF1スコアなどの具体的な数値は示されていない。米国のグリーンコンピューティング施策との整合性についての根拠も詳しくは記載されていない。",
+    "discussionEn": "The measurements come from one controlled Colab environment and a 2,300-observation dataset. The abstract gives no F1 or other numerical values and does not provide detailed support for its policy-alignment claims. It does not explicitly state limitations.",
+    "abstractJa": "人工知能のエネルギー消費量の増大は、米国のデータセンター排出量の計測可能な要素となりつつあるが、サイバーセキュリティ研究はその環境コストをほとんど考慮していない。本研究では、機械学習ベースのネットワーク監視とリアルタイムの炭素・エネルギー計測を統合したエコ配慮型の異常検知フレームワークを提案する。公開されている「Carbon Aware Cybersecurity Traffic Dataset」（フローレベルの観測2300件）を用い、ロジスティック回帰、ランダムフォレスト、サポートベクターマシン、アイソレーションフォレスト、XGBoostの各モデルを、エネルギー・炭素・性能の観点でベンチマークする。各実験は、学習時と推論時の消費電力と相当するCO2排出量を定量化するためにCodeCarbonツールキットで計測された、管理されたColab環境で実行される。検知品質と環境影響のトレードオフを捉えるため、キロワット時あたりのF1スコアを表すエコ効率指標（Eco Efficiency Index）を構成する。結果として、最適化されたランダムフォレストと軽量なロジスティック回帰が最も高いエコ効率を示し、XGBoostと比べてエネルギー消費を40%以上削減しつつ競争力のある検知精度を維持することが報告されている。主成分分析（PCA）は、再現率の損失をほとんど伴わずに計算負荷をさらに減らす。これらの知見は、サイバーセキュリティのワークフローに炭素・エネルギー指標を統合することで、運用上の防御を損なうことなく環境に配慮した機械学習が可能になることを示している。提案するフレームワークは、新興の米国のグリーンコンピューティングおよび連邦省エネルギー施策に沿った、持続可能で炭素を意識したサイバーセキュリティへの再現可能な道筋を提供する。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": "1603.02754"
+      },
+      {
+        "label": "Green AI (2019)",
+        "id": "1907.10597"
+      }
+    ]
+  },
+  "2512.24755v5": {
+    "titleJa": "産業マルチモーダル監視のための非対称性を考慮したルーティング：診断フレームワーク",
+    "domain": "general",
+    "setting": null,
+    "task": "故障検知",
+    "taskEn": "Fault Detection",
+    "proposedMethod": "Asymmetry-Aware Routing Framework",
+    "datasets": [
+      "OHT/AGV industrial dataset",
+      "CWRU bearing dataset"
+    ],
+    "what": "産業監視において、マルチモーダル融合が常に検出性能を改善するとは限らないという問題に対し、単一モダリティの性能差、ゲート重みの帰属、モダリティ劣化試験からなる三段階の診断手順を提案している。これにより、デプロイ前に融合戦略（cascadeまたはfuse）を選択する指針を与える。",
+    "whatEn": "Proposes an Asymmetry-Aware Routing Framework, a three-step diagnostic (unimodal performance gap, gate weight attribution, modality corruption testing) that decides, before deployment, which fusion strategy (cascade or fuse) a multimodal industrial monitoring system should use.",
+    "novel": "著者らは、マルチモーダル融合がいつ検出性能を低下させるかを判定する体系的な方法が存在しなかったという問題意識のもと、形式的な判定基準を備えた三段階の診断プロトコルを提示したことを新規性として主張している。",
+    "novelEn": "The authors claim novelty in providing a systematic diagnostic protocol, with formal decision criteria, for deciding when multimodal fusion degrades rather than improves detection, which they say was not systematically addressed before.",
+    "method": "単一モダリティごとの性能差（gap ratio）を測り、ゲート重みの寄与を帰属させ、モダリティを劣化させた入力に対する頑健性を試験する三段階の手順を実行する。その結果と形式的な判定基準に基づき、cascadeまたはfuseの融合戦略を推奨する。",
+    "methodEn": "Runs a three-step procedure (unimodal performance gap, gate weight attribution, and modality corruption testing) and, based on formal decision criteria, recommends a cascade or fuse fusion strategy.",
+    "validation": "3つのデータセットで検証し、OHT/AGV産業データセット（熱とセンサ、13,121サンプル）では重大な非対称性（gap ratio 3.1倍）を正しく識別してcascadeを推奨し、チェーンコンベアの故障検知（音響と振動）では正の融合利益を伴うfuseを推奨したと報告している。閾値感度分析では、広いパラメータ領域で推奨が維持されたとされる。",
+    "validationEn": "Validated on three datasets, the framework reportedly identifies severe asymmetry (gap ratio 3.1×) and recommends cascade on the OHT/AGV dataset (13,121 samples), recommends fuse with positive fusion benefit on the chain conveyor audio-vibration scenario, and remains robust under threshold perturbation; the CWRU bearing dataset provides controlled validation in both directions.",
+    "discussion": "アブストラクトによれば、単一のステップ（ステップ1のゲート性能差）だけでは中程度の非対称性のケースで判断が曖昧になり、完全な手順が必要とされる。一方で、3つのデータセット以外への一般化可能性については記載がない。",
+    "discussionEn": "The abstract notes that Step 1 alone is ambiguous for moderate-asymmetry cases, so the full protocol is needed. It does not report validation beyond the three datasets and does not explicitly state other limitations.",
+    "abstractJa": "産業監視においてセンサストリームを組み合わせる際、マルチモーダル融合は既定の手法である。しかし、融合が検出性能を向上させるのではなく低下させるのはいつなのかを決定する体系的な方法は存在しない。本研究では、三段階の診断手順（単一モダリティの性能差、ゲート重みの帰属、モダリティ劣化試験）と形式的な判定基準からなる「非対称性を考慮したルーティングフレームワーク」を提示し、展開前にマルチモーダルシステムを適切な融合戦略へ導く。本フレームワークを、2つのルーティング結果にまたがる3つのデータセットで検証する。（1）OHT/AGV産業データセット（熱とセンサ、13,121サンプル）では、本フレームワークは重大な非対称性（ギャップ比3.1倍）を正しく識別し、cascadeを推奨する。（2）チェーンコンベアの故障検知シナリオ（音響と振動）では、中程度の非対称性により、正の融合利益を伴うfuseの推奨となる。（3）CWRU軸受データセットは、両方向における統制された検証を提供する。3つのデータセットすべてにわたる閾値感度分析により、本フレームワークの推奨は閾値の摂動に対して頑健であり、広いパラメータの平坦域にわたって正しいルーティングが維持されることが示される。単純な診断（ギャップ比のみ）との比較により、ステップ1のみでは中程度の非対称性のケースにおいて判断が曖昧であることが明らかになり、信頼できるルーティング判断には完全な手順が必要であることが示される。",
+    "nextReads": [
+      {
+        "label": "Multimodal Machine Learning: A Survey and Taxonomy (2018)",
+        "id": null
+      },
+      {
+        "label": "Gated Multimodal Units for Information Fusion (2017)",
+        "id": null
+      },
+      {
+        "label": "Case Western Reserve University Bearing Data Center (CWRU) Seeded Fault Test Data",
+        "id": null
+      }
+    ]
+  }
+}

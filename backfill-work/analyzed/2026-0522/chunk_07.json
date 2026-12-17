@@ -1,0 +1,288 @@
+{
+  "2605.17960v1": {
+    "titleJa": "検知から対応へ：ネットワーク侵入緩和のための深層学習と検索拡張生成（RAG）の枠組み",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICIDS2018",
+      "UNSW-NB15"
+    ],
+    "what": "侵入検知システム（IDS）は攻撃の分類精度が高くても、分析者が次に取るべき対応を示せないという課題に対し、3つの二値DNNアンサンブルによる通信フロー判定と、検索拡張生成（RAG）による根拠付き緩和策レポートの生成を組み合わせた一貫した枠組みを提案している。",
+    "whatEn": "Proposes an end-to-end framework that pairs an ensemble of three binary DNN classifiers for network flow detection with a Retrieval-Augmented Generation (RAG) pipeline that drafts citation-grounded mitigation reports, aiming to bridge detection and response.",
+    "novel": "著者らは、検知結果を分析者の次の対応に結び付ける点を新規性として主張している。具体的には、上位5つの異常特徴から説明認識型プロンプトを作り、知識ベースから関連する指針を検索して、ローカルに配備した言語モデルに構造化された緩和レポートを生成させる点である。",
+    "novelEn": "The authors claim novelty in linking detection to response: a RAG pipeline that builds explanation-aware prompts from the top-5 anomalous features and grounds a locally deployed language model's mitigation reports in retrieved guidance.",
+    "method": "3つの独立に学習させた二値DNNのアンサンブルで通信フローを良性、DoS、DDoSに分類する。その後、RAGパイプラインが上位5つの異常特徴に基づくプロンプトを構築し、認可された情報源に由来する知識ベースから指針を検索して、ローカルモデルに構造化された緩和レポートを生成させる。",
+    "methodEn": "An ensemble of three binary DNNs classifies flows as Benign, DoS, or DDoS; a RAG pipeline then builds prompts from the top-5 anomalous features, retrieves guidance from a knowledge base, and directs a locally deployed language model to write structured mitigation reports.",
+    "validation": "分類器はCICIDS2018で99.84%、UNSW-NB15で95.30%の精度を達成したと報告している。また、RAGで強化したレポートは、すべての自動評価指標において素のLLM出力を上回ったと述べている。",
+    "validationEn": "Reports 99.84% accuracy on CICIDS2018 and 95.30% on UNSW-NB15 for the classifier, and states that RAG-enhanced reports outperform vanilla LLM outputs across all automated evaluation metrics.",
+    "discussion": "アブストラクトには、使用した自動評価指標の具体名、比較対象となったLLMの種類、レポートに対する人手評価、知識ベースの規模や構成に関する記載がない。",
+    "discussionEn": "The abstract does not name the automated evaluation metrics or the baseline LLM, and does not report human evaluation or the size and composition of the knowledge base.",
+    "abstractJa": "機械学習に基づく侵入検知システム（IDS）は、ネットワーク攻撃の分類において優れた精度を達成しているが、セキュリティアナリストにとって最も重要な問い、すなわち「次に何をすべきか」という点では一貫して不十分である。本論文は、脅威の検知と実行可能な対応の間の隔たりを埋める、統合されたエンドツーエンドの枠組みを提示する。本システムは密接に結合した2段階で動作する。第一に、3つの独立に学習させた二値の深層ニューラルネットワーク（DNN）のアンサンブルが、ネットワークトラフィックのフローを良性、サービス拒否（DoS）、分散型サービス拒否（DDoS）に分類し、CICIDS2018データセットで99.84%、UNSW-NB15データセットで95.30%の精度を達成する。第二に、検索拡張生成（RAG）パイプラインが、上位5つの異常特徴から説明認識型のプロンプトを構築し、認可された情報源に由来する知識ベースから意味的かつ語彙的に最も関連する指針を検索し、ローカルに配備された言語モデルを導いて、引用に基づく構造化された緩和レポートを合成させる。RAGで強化されたレポートは、すべての自動評価指標において素のLLM出力を上回る。",
+    "nextReads": [
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      },
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": null
+      },
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2605.17799v1": {
+    "titleJa": "長尾分布のOOD検知に複雑な学習は必要か：特徴量幾何からの再考",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "Hyperspherical Pooled Mahalanobis (HPM)",
+    "datasets": [
+      "CIFAR-10-LT",
+      "CIFAR-100-LT",
+      "ImageNet-100-LT"
+    ],
+    "what": "長尾分布データにおけるOOD検知で一般的な、専用の学習機構に頼る手法に対し、固定された長尾表現には既にOODの証拠が含まれており、生のマハラノビス距離が歪んでいることが原因だと論じ、単位球面への正規化とプールされたリッジ正則化共分散を用いる事後型検出器HPMを提案している。",
+    "whatEn": "Argues that long-tailed OOD detection can be handled by fixing the distortion of raw Mahalanobis distance on frozen representations, and proposes Hyperspherical Pooled Mahalanobis (HPM), a post-hoc detector that normalizes features onto the unit sphere and uses a pooled, ridge-regularized covariance.",
+    "novel": "著者らは、補助的なOODデータや専用の損失関数などの複雑な学習を用いなくても、固定された表現に対する事後的な検出器の幾何を改めることでLT-OOD検知の性能を高められると主張している。また、表現の質、検出器の幾何、学習の複雑さを別個の要因として評価すべきだという観点を示している。",
+    "novelEn": "The authors argue that post-hoc detector geometry on frozen long-tailed representations, rather than specialized training, can substantially improve LT-OOD detection, and call for evaluating representation quality, detector geometry, and training complexity as separate factors.",
+    "method": "特徴量を単位球面上に正規化し、クラス固有の共分散の代わりに、リッジ正則化されたプールド共分散を用いたマハラノビス距離で評価する。クラス平均は意味的なアンカーとして保持する。事前校正型ERM（PC-ERM）などの既存モデルに後付けで適用する。",
+    "methodEn": "Normalizes features onto the unit sphere and replaces class-specific covariance with a pooled, ridge-regularized covariance in a Mahalanobis-style score, keeping class means as semantic anchors. It is applied post hoc to existing models such as Prior-Calibrated ERM (PC-ERM).",
+    "validation": "CIFAR-LT実験およびImageNet-100-LTの近OOD境界分析において、HPMは生のマハラノビススコアリングを改善したと報告している。PC-ERMでは、AUROCがCIFAR-10-LTで46.49から85.67へ、CIFAR-100-LTで50.40から78.35へ上昇した。PC-ERM+HPMはCIFAR-100-LTで最良の対数効率スコア（LES; 3.08）を示し、学習コストは大幅に低いとされている。",
+    "validationEn": "On CIFAR-LT and an ImageNet-100-LT near-OOD analysis, HPM reportedly improves raw Mahalanobis scoring; for PC-ERM, AUROC rises from 46.49 to 85.67 on CIFAR-10-LT and from 50.40 to 78.35 on CIFAR-100-LT, and PC-ERM+HPM reportedly achieves the best Log Efficiency Score (3.08) on CIFAR-100-LT at much lower training cost.",
+    "discussion": "アブストラクトは、比較した事後スコアの具体的内訳、ImageNet-100-LTでの定量結果、学習コストの具体的な数値を十分に示していない。結果はCIFARとImageNetの長尾設定に限られた検証に基づくと推察される。",
+    "discussionEn": "The abstract does not give the full comparison across post-hoc scores, quantitative ImageNet-100-LT results, or concrete training-cost figures; the evidence appears limited to the CIFAR-LT and ImageNet-100-LT settings (inference from the abstract).",
+    "abstractJa": "長尾分布（LT）のOOD検知は、補助的なOODデータ、棄権ヘッド、対照学習の目的関数、エネルギー損失、勾配衝突の制御など、専用の学習によって扱われることが多い。本研究は、これらの学習機構が、より単純な問題を覆い隠しうることを示す。すなわち、固定された長尾表現は既にOODの有用な証拠を含んでいる可能性があるが、生のマハラノビス距離は、頻度に結合した特徴量の半径と、十分に支えられていない尾部の共分散によって歪められている。我々は、特徴量を単位球面上に正規化し、クラス固有の共分散をリッジ正則化されたプールド計量で置き換える一方、クラス平均を意味的なアンカーとして保持する事後型検出器、Hyperspherical Pooled Mahalanobis（HPM）を提案する。CIFAR-LTの実験およびImageNet-100-LTの近OOD境界分析において、HPMは生のマハラノビススコアリングを改善する。事前校正型ERM（PC-ERM）では、AUROCがCIFAR-10-LTで46.49から85.67に、CIFAR-100-LTで50.40から78.35に上昇する。このシンプルなPC-ERM+HPMのパイプラインは、CIFAR-100-LTにおいて最良の対数効率スコア（LES; 3.08）も達成し、比較された事後スコアの中で観測された最良のCIFAR-100-LT AUROCの約95%を、はるかに低い学習時間コストで保持する。これらの結果は、LT-OOD検知において、表現の質、検出器の幾何学、学習の複雑さを、別個の要因として評価すべきであることを示唆している。",
+    "nextReads": [
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": null
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Learning Imbalanced Datasets with Label-Distribution-Aware Margin Loss (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2605.17795v1": {
+    "titleJa": "精度だけでは不十分：ノイズラベル学習と分布外検知の間の不確実性崩壊",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "Virtual Margin Regularization (VMR)",
+    "datasets": [],
+    "what": "ノイズラベル学習（LNL）は閉集合の分類精度で評価されることが多いが、実運用では分布外（OOD）入力の棄却も必要になる。本研究は、LNLのチェックポイントを固定して評価する学習器非依存のACC-OODベンチマークを提示し、高精度でもOOD信頼性が保証されない「不確実性崩壊」という現象を報告し、その緩和策としてVMRを試している。",
+    "whatEn": "Presents a learner-agnostic ACC-OOD benchmark that freezes LNL checkpoints and evaluates them on near- and far-OOD routing, reporting a failure mode called uncertainty collapse in which high closed-set accuracy does not ensure OOD reliability, and studies Virtual Margin Regularization (VMR) as a partial repair.",
+    "novel": "著者らは、LNLの評価を閉集合精度だけで行うと見落とされる、ID誤りとOOD入力の構造的な重なりによるOOD信頼性の低下を「不確実性崩壊」として名付け、閉集合の汎化、開集合の信頼性、構造的重なりの診断を併せて報告すべきだと主張している。",
+    "novelEn": "The authors name a failure mode called uncertainty collapse, in which low-confidence misclassified in-distribution samples overlap with OOD inputs under noisy training, and argue that LNL benchmarks should co-report closed-set generalization, open-world reliability, and structural overlap diagnostics.",
+    "method": "学習器に依存しないベンチマークとして、LNLのチェックポイントを固定し、近傍・遠方OODの振り分けと事後スコアで評価する。介入策のVMRは、信頼できるIDバッチ上に境界の仮想外れ値を合成してエネルギーマージンを広げる軽量な修復プローブである。",
+    "methodEn": "A learner-agnostic benchmark freezes LNL checkpoints and evaluates them with standardized near-/far-OOD routing and post-hoc scores. The intervention, VMR, is a lightweight probe that synthesizes boundary virtual outliers on trusted ID batches to widen the energy margin, demonstrated mainly with PSSCL.",
+    "validation": "ベンチマークは、合成および実ラベルノイズの下で、高精度のLNL手法がOODの境界で分離性を失うことを示したと報告している。VMRは、試された設定において閉集合精度を損なうことなく、崩壊に起因する遠方OODの失敗を部分的に軽減したとされる。",
+    "validationEn": "The benchmark reportedly reveals that high-accuracy LNL methods lose separability at the ID-error/OOD interface under standard OOD scores, across synthetic and real label noise. VMR is reported to partially reduce far-OOD failures without sacrificing closed-set accuracy in the tested settings.",
+    "discussion": "アブストラクトは、VMRが部分的な改善にとどまることを示している。使用したデータセット名、ノイズの種類と率の詳細、数値的な効果量は記載されていない。VMRの主な実証はPSSCLに限られていることも示唆されている。",
+    "discussionEn": "The abstract describes VMR as a partial repair and says it was demonstrated mainly with PSSCL. It does not name datasets, specify noise types or rates, or report numerical effect sizes.",
+    "abstractJa": "ノイズラベル学習（LNL）は通常、閉集合分類の精度でベンチマークされるが、実運用では分類器が分布外（OOD）入力を棄却することが求められることが多い。本研究は、学習器に依存しないACC-OODベンチマークを提示する。このベンチマークはLNLのチェックポイントを固定し、標準化された近傍・遠方OODの振り分けと事後スコアによって、合成および実ラベルノイズの下で評価する。ベンチマークは、繰り返し現れる故障モードを明らかにする。すなわち、閉集合精度が高くてもOOD信頼性は保証されない。ノイズを含む学習の下では、信頼度が低く誤分類された同分布（ID）サンプルが、OOD入力の占める得点領域や特徴量領域と重なりうるためである。我々はこの病理を不確実性崩壊と呼ぶ。この構造的な重なりによって、高精度のLNL手法も、標準的なOODスコアの下ではIDの誤りとOODの境界で分離性を失いうる。介入策として、主にPSSCLで実証された軽量な修復プローブであるVirtual Margin Regularization（VMR）を検討する。VMRは信頼できるIDバッチ上に境界の仮想外れ値を合成し、エネルギーマージンを広げる。試された設定において、VMRは、ホスト目的関数を置き換えることも閉集合精度を犠牲にすることもなく、崩壊に起因する遠方OODの失敗を部分的に減らす。これらの結果は、閉集合の汎化、開集合世界の信頼性、構造的な重なりの診断を併せて報告するLNLベンチマークを支持するものである。",
+    "nextReads": [
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Learning with Noisy Labels (2013)",
+        "id": null
+      },
+      {
+        "label": "Deep Long-Tailed Learning: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2605.17780v1": {
+    "titleJa": "データ効率の良い表面欠陥検出のためのネットワーク知識事前情報を用いた学習",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "産業用欠陥検出で用いられる深層学習モデルの、データへの依存性と解釈困難性に対処するため、一次分類器の顕著性マップを事前知識として用い、最終モデルの顕著性マップとの一貫性を課す知識誘導型損失関数を提案している。",
+    "whatEn": "Proposes a knowledge-guided loss that uses saliency maps from a primary classifier as prior knowledge and enforces consistency between saliency maps of the final model and the primary model, to improve interpretability and performance in industrial defect detection.",
+    "novel": "著者らは、推論コストを増やさずに、解釈可能性を学習過程に組み込む新規の知識誘導型損失関数を主張している。顕著性マップの一貫性を正則化として用いる点を特徴とする。",
+    "novelEn": "The authors claim a novel knowledge-guided loss that integrates interpretability into training without any additional inference cost, using saliency-map consistency as a regularizer.",
+    "method": "第一段階で主分類ネットワークを学習し、その顕著性マップを事前知識として生成する。第二段階では、分類を行う主タスクと、最終モデルと主モデルの顕著性マップの一貫性を課す補助タスクからなるマルチタスク学習を行い、専用の損失項で一貫性を強制する。",
+    "methodEn": "A primary classification network is trained and its saliency maps are generated as prior knowledge. A multi-task framework then trains a classification main task together with an auxiliary task that enforces saliency-map consistency between the final and primary models through a dedicated loss term.",
+    "validation": "複数の公開欠陥データセットでの広範な実験により、本手法がベースラインモデルの精度およびAPを一貫して向上させたと報告している。可視化分析では、より集中的で人間に理解しやすい顕著性マップが得られたとされる。",
+    "validationEn": "Extensive experiments on multiple public defect datasets reportedly show consistent gains in accuracy and AP over baseline models, and visual analysis reportedly yields more concentrated and human-intelligible saliency maps.",
+    "discussion": "アブストラクトは、使用した公開データセットの名称、改善幅の具体的な数値、対象とした欠陥の種類、計算量の詳細を示していない。解釈性の改善は主に可視化に基づく評価であることが推察される。",
+    "discussionEn": "The abstract does not name the public defect datasets or give the size of the gains, and the interpretability claim appears to rest mainly on visual analysis (inference from the abstract).",
+    "abstractJa": "深層学習に基づく手法は、産業用欠陥検出における事実上の標準となっている。しかし、そのデータを大量に必要とする性質と、本質的な「ブラックボックス」的特性は、実世界の応用において性能の頭打ちや信頼性の限界をしばしば生む。これらの課題に対処するため、本論文は、追加の推論コストをかけずに、モデルの解釈可能性を学習過程へ組み込む新規の知識誘導型損失関数を提案する。本手法は2段階で動作する。第一に、主分類ネットワークを学習させ、その説明（顕著性マップの形式）を事前知識として生成する。第二に、主タスクが分類を行い、補助タスクが最終モデルと主モデルの顕著性マップの間の一貫性を課す、マルチタスク学習の枠組みを構築する。この一貫性は専用の知識誘導型損失項によって強制され、モデルを頑健な特徴表現へと導く強力な正則化として実質的に働く。複数の公開欠陥データセットでの広範な実験は、本手法が精度およびAPの点でベースラインモデルの性能を一貫して高めることを示している。さらに、可視化分析により、提案手法がより集中的で人間に理解しやすい顕著性マップを生むことが明らかになった。本研究は、モデル性能と解釈可能性の間の隔たりを埋めるためのシンプルかつ効果的なパラダイムを提示し、産業品質検査のためのより信頼性が高く高性能な視覚システムへの道を開くものである。",
+    "nextReads": [
+      {
+        "label": "Deep Residual Learning for Image Recognition (2016)",
+        "id": "1512.03385"
+      },
+      {
+        "label": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization (2016)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2605.20240v1": {
+    "titleJa": "MagBridge-Battery：リチウムイオン電池の磁気測定と健全性診断のための合成ブリッジデータセット",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "電池診断",
+    "taskEn": "Battery Diagnostics",
+    "proposedMethod": "MagBridge-Battery",
+    "datasets": [
+      "PulseBat",
+      "Mohammadi-Jerschow OSF archive"
+    ],
+    "what": "電池の健全性診断において端子での電気化学信号に偏ってきた研究に対し、劣化ラベルを伴う公開の磁気測定データセットが乏しい状況を補うため、実際の磁気形態とPulseBatのSOHラベルを橋渡しした合成データセットMagBridge-Battery v1.0を公開している。",
+    "whatEn": "Releases MagBridge-Battery v1.0, a synthetic dataset of 6,760 magnetic-field signatures that bridges real magnetic morphology from an OSF archive with state-of-health labels from PulseBat, together with benchmark tasks for battery diagnostics.",
+    "novel": "著者らは、劣化ラベルと対応した電池の磁気測定データセットを公開し、データ分割におけるリークがないことを検証した上で、SOH回帰、第二利用分類、異常検知の3つの主要タスクを定義したことを主張している。",
+    "novelEn": "The authors claim to release a public battery magnetic-measurement dataset paired with degradation labels, verified as leakage-free across splits, and to define three primary benchmark tasks: SOH regression, second-life classification, and anomaly detection.",
+    "method": "実際の磁気形態データを、PulseBatのSOHラベルに条件付けした根拠付きサンプル、清浄な親データから導出した合成センサ異常サンプル、低電圧領域での外挿サンプルとして組み合わせる。セル単位で分離した主要ベンチマーク分割を用い、ラベルシャッフルの対照実験を行う。",
+    "methodEn": "Combines real magnetic morphology with PulseBat SOH labels into grounded samples, synthetic sensor-anomaly samples derived from clean parents, and low-voltage extrapolation samples, using a cell-disjoint benchmark split and a label-shuffle control ablation.",
+    "validation": "主要ベンチマーク分割にはセルの重複、親子ペアの分割またぎ、サンプルIDの重複がないと報告している。統制されたラベルシャッフル実験では、SOH回帰のR^2が約0.77から約0に低下し、ブリッジが入力のSOHを自明でない形で符号化していることを示すとされる。",
+    "validationEn": "Reports zero overlapping cells, zero cross-split parent-child pairs, and zero sample-ID overlap in the primary split. A controlled label-shuffle ablation reportedly drops SOH regression R^2 from about 0.77 to about 0, suggesting the bridge encodes input SOH non-trivially.",
+    "discussion": "アブストラクトは、データが合成であることを明記しており、実測の磁気電気化学ペアが乏しいため、実際の電池運用条件への汎化は本文の検証を要することが示唆されている。ベースラインモデルの性能値や異常検知タスクの評価指標は記載されていない。",
+    "discussionEn": "The abstract states the dataset is synthetic and notes paired magnetic-electrochemical measurements remain scarce, so generalization to real operating conditions would need further validation (inference from the abstract). It gives no baseline model scores or anomaly detection metrics.",
+    "abstractJa": "電池の健全性診断は、現在、主にセル端子で測定された電気化学信号に大きく依存している。別の研究の流れでは、磁気センシングが端子のみの測定では捉えられない情報を分解できることが示されているが、劣化ラベルを伴う公開の電池磁気測定データセットが、我々の知る限り存在しないため、手法の開発は制約されている。我々は、合成データセットMagBridge-Battery v1.0を公開する。これは6,760件の磁場シグネチャからなり、Mohammadi-Jerschow Open Science Framework（OSF）アーカイブ由来の実際の磁気的形態と、PulseBatデータセット由来の健全性（SOH）ラベルを橋渡しするものである。本リリースには、PulseBatに条件付けられた根拠付きサンプル5,600件、清浄な親データから導出された合成センサ異常サンプル600件、低電圧のRegime-B外挿サンプル560件が含まれる。セル単位で分離され、親子間の漏えいのない主要ベンチマーク分割は、重複するセル、分割をまたぐ親子ペア、サンプルIDの重複がゼロであることが検証されている。主要ベンチマークタスクとして、SOH回帰、第二利用分類、異常検知の3つを定義し、補助的なタスクとして異常サブタイプ分類を加える。統制されたラベルシャッフルの対照実験では、SOH回帰のR^2が約0.77から約0へと崩壊し、ブリッジが入力SOHを自明でない形で符号化しており、ラベルと整合した人工物を生んでいるわけではないことが確認される。データセットはCC-BY-4.0の下でZenodoに公開され、ブリッジのコードとベンチマークスイートはApache-2.0の下で公開される。本研究は、磁気センシングによる電池診断のための公開ベンチマークを提供するものであり、対になった磁気・電気化学測定が依然として乏しいという状況を踏まえたものである。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2605.17564v1": {
+    "titleJa": "航空RGB-熱画像変換のための前処理・後処理を備えた条件付きU-Netパイプライン",
+    "domain": "image",
+    "setting": null,
+    "task": "熱画像生成",
+    "taskEn": "Thermal Image Generation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "対になったRGB-熱画像データが乏しいという制約に対し、Pix2Pix GAN構造の内部で、気象データをボトルネックに組み込んだ条件付きU-Netを用いて、空撮RGB画像から熱画像を生成する手法を提案している。",
+    "whatEn": "Proposes a conditional U-Net that incorporates weather data at the bottleneck layer within a Pix2Pix GAN framework, with preprocessing and postprocessing, for translating aerial RGB images into thermal images.",
+    "novel": "著者らは、ThermalGANやThermalGenといった先行手法よりも単純な構造でも、気象などの補助メタデータを条件として組み込むことで、熱画像生成の性能を高められると主張している。",
+    "novelEn": "The authors argue that a simpler architecture, a conditional U-Net with weather metadata injected at the bottleneck, can outperform prior ThermalGAN- and ThermalGen-style approaches for aerial RGB-to-thermal translation.",
+    "method": "Pix2Pix GANの枠組みで、条件付きU-Netを学習させる。ボトルネック層に気象データを組み込み、前処理として彩度とコントラストの強調、後処理としてガウシアンぼかしを適用する。5分割交差検証で評価し、保留したテストセットで最終評価を行う。",
+    "methodEn": "A conditional U-Net within the Pix2Pix GAN framework incorporates weather data at its bottleneck, with saturation and contrast enhancement as preprocessing and Gaussian blur as postprocessing, evaluated with 5-fold cross-validation and a held-out test set.",
+    "validation": "612組の対になったRGB画像と熱画像を用いて学習し、条件付きU-NetがPSNR 14.5485、SSIM 0.8095、LPIPS 0.1666を達成したと報告している。ベースのThermalGenモデル（PSNR 7.56、SSIM 0.2444、LPIPS 0.6317）を上回ったとされる。",
+    "validationEn": "Trained on 612 paired RGB-thermal images with 5-fold cross-validation, the conditional U-Net reportedly reaches PSNR 14.5485, SSIM 0.8095, and LPIPS 0.1666, outperforming the base ThermalGen model (PSNR 7.56, SSIM 0.2444, LPIPS 0.6317).",
+    "discussion": "アブストラクトは、前処理と後処理による改善は観測されたものの、条件付けデータの組み込みが最も効果的だったと述べている。使用した気象データの種類、データセットの公開有無、比較の詳細条件は記載されていない。",
+    "discussionEn": "The abstract reports that preprocessing and postprocessing gave observable gains, with conditioning on weather data being most effective. It does not describe the weather variables, whether the dataset is public, or the exact comparison conditions.",
+    "abstractJa": "対になったRGB画像と熱画像のデータは、画像融合、物体追跡、異常検知など幅広い応用で大きな有用性を示しているが、整列されたRGB-熱画像ペアの入手が限られているため、その普及は制約されている。RGBから熱画像（およびその逆）への画像変換は、この課題への実用的な解決策として登場している。ThermalGANのような条件付き敵対的生成ネットワーク（cGAN）や、ThermalGenのようなSiT（Scalable Interpolant Transformer）に基づく構造など、先行手法は空撮から熱画像への変換において強い可能性を示している。本研究では、性能を保ちつつ単純性を重視する代替的な構造を検討する。具体的には、ボトルネック層に気象データを組み込んだ条件付きU-Netを提案し、Pix2Pix GAN構造の内部で、対象を絞った前処理および後処理の技法を補う。学習には612組の対になったRGB画像と熱画像を用い、5分割交差検証により評価して、最終的に保留したテストセットで検証する。我々の条件付きU-Netモデルが最も良い性能を示し、ピーク信号対雑音比（PSNR）14.5485、構造類似性指標（SSIM）0.8095、学習型知覚的画像パッチ類似度（LPIPS）0.1666を達成した。これらの結果は、ベースのThermalGenモデル（PSNR、SSIM、LPIPSがそれぞれ7.56、0.2444、0.6317）を上回った。前処理における彩度強調とコントラスト強調、後処理におけるガウシアンぼかしは観測可能な改善をもたらすが、条件付けデータの組み込みが最も効果的であったと結論づけている。これらの知見は、補助的なメタデータを熱画像生成に組み込む可能性を裏付けるものであり、そのような情報が、正確な熱再構成にとって重要な環境条件の代理として機能しうることを示唆している。",
+    "nextReads": [
+      {
+        "label": "Pix2Pix: Image-to-Image Translation with Conditional Adversarial Networks (2016)",
+        "id": null
+      },
+      {
+        "label": "ThermalGAN: Multimodal Color-to-Thermal Image Translation for Person Re-Identification in Multispectral Dataset (2018)",
+        "id": null
+      },
+      {
+        "label": "U-Net: Convolutional Networks for Biomedical Image Segmentation (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2605.17530v1": {
+    "titleJa": "オンライントリプレットマイニングを用いた数ショット侵入検知",
+    "domain": "structured",
+    "setting": "few_shot",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "既知の攻撃を分類する教師あり学習は大量のラベル付きデータを必要とし、異常検知は誤検知率が高いという課題に対し、オンライントリプレットマイニングとKNN分類器を用いたトリプレットネットワークによる数ショットの侵入検知を提案している。",
+    "whatEn": "Proposes a triplet network trained with online triplet mining and a KNN classifier to perform few-shot intrusion detection from a small number of malicious examples per class.",
+    "novel": "著者らは、限られた数の悪性事例で学習でき、新たに出現した攻撃や構築直後のネットワークでも有効に機能しうる、数ショットの侵入検知手法を主張している。",
+    "novelEn": "The authors claim a few-shot intrusion detection approach that can be trained on very few malicious examples, targeting newly established networks and previously unseen attack types.",
+    "method": "トリプレットネットワークにオンライントリプレットマイニングを適用し、推論ではKNN分類器を用いる。複数のオンライントリプレットマイニングのアルゴリズム、推論アルゴリズム、距離計量を比較するアブレーション研究を行う。",
+    "methodEn": "A triplet network uses online triplet mining with a KNN classifier at inference. Several online mining algorithms, inference algorithms, and distance metrics are compared through ablation studies.",
+    "validation": "数ショットの二値および多クラス分類において、最先端手法と比較した結果、各クラスわずか10件の悪性サンプルで学習した場合にも既存手法と競合すると報告している。",
+    "validationEn": "Compared against other state-of-the-art approaches in few-shot binary and multiclass classification, the proposed approach is reported to be competitive with existing methods when trained on as few as 10 malicious samples per class.",
+    "discussion": "アブストラクトは、比較対象の具体的な手法名、データセット名、性能指標の数値を示していない。「競合する」という結果は、既存手法を上回ることを意味しないと読むべきである（アブストラクトからの推察）。",
+    "discussionEn": "The abstract does not name the datasets, baseline methods, or metric values. Its claim is competitiveness rather than superiority, and the reported benefit is stated only for the 10-samples-per-class setting (inference from the abstract).",
+    "abstractJa": "ネットワーク侵入検知システムは、悪意あるネットワークトラフィックを検出することでネットワークを保護する上で重要な役割を果たしており、検出されたトラフィックはサイバーセキュリティ運用センターによって調査されうる。最先端の手法は、既知のサイバー攻撃を認識するように分類モデルを学習させる教師あり機械学習を利用している。しかし、これらのモデルは学習に大規模なラベル付きデータセットを必要とし、小規模なデータセットで学習させると性能が低い。この欠点に対処するため、異常検知モデルは良性トラフィックの分布を学習し、適合しないトラフィックを悪性としてフラグ付けする。これらの手法は学習に悪性事例を必要としないが、誤検知率が高く実用的でないという問題を抱えている。その結果、特定の攻撃クラスについて十分なラベル付きの事例がなく効果的な分類器を学習できない場合、ネットワークは特に脆弱になりうる。これは、新たに構築されたネットワークや、これまで見られなかった種類の攻撃が出現した場合にしばしば起こる。この課題に対処するため、本研究はオンライントリプレットマイニングとKNN分類器を用いたトリプレットネットワークを提案する。これは、限られた数の悪性事例で学習した後に効果的な侵入検知を可能にする、数ショット分類を行うことができる。様々なオンライントリプレットマイニングのアルゴリズムを探索し、推論アルゴリズムや最適化された距離計量といったモデル設計上の選択を、一連のアブレーション研究によって比較・評価した。最終モデルは、数ショットの二値および多クラス分類における他の最先端手法と比較され、各クラスわずか10件の悪性サンプルで学習した場合に既存手法と競合することが分かった。",
+    "nextReads": [
+      {
+        "label": "FaceNet: A Unified Embedding for Face Recognition and Clustering (2015)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Prototypical Networks for Few-shot Learning (2017)",
+        "id": "1703.05175"
+      }
+    ]
+  },
+  "2605.17334v1": {
+    "titleJa": "リチウムイオン電池劣化のための因果的異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CausalHealth",
+    "datasets": [
+      "MIT-Stanford MATR",
+      "NASA PCoE",
+      "CALCE CS2"
+    ],
+    "what": "リチウムイオン電池の劣化を早期に検出するため、劣化領域にアクセスせずに、サイクラーのテレメトリから計算できる物理的に解釈可能な健全性指標を求めることを目指し、因果グラフ探索と転送エントロピーに基づく12の異常スコアを3つのバンドルに整理するCausalHealthを提案している。",
+    "whatEn": "Introduces CausalHealth, which applies causal graph discovery and k-nearest-neighbour transfer entropy to per-cycle voltage, current, temperature, and resistance series, organizing twelve anomaly scores into three bundles to detect early battery degradation.",
+    "novel": "著者らは、単一の検出器よりも、信頼性で重み付けされた複数の検出器の融合（RWMHI）により、長寿命セルでのリードタイムを改善しつつ100%の検出を維持できることを主張している。また、電気化学インピーダンス分光法との関連づけによる物理的な裏付けを示している。",
+    "novelEn": "The authors claim that a reliability-weighted fusion of five high-reliability detectors (RWMHI) improves lead time on long-lived cells while maintaining 100% detection, and that transfer entropy is physically grounded through correlation with electrochemical impedance spectroscopy.",
+    "method": "サイクルごとの電圧、電流、温度、抵抗の時系列に、因果グラフ探索とk近傍の転送エントロピーを適用する。得られた12の異常スコアを3つの信号クラスのバンドルに整理し、変動係数の逆数で重み付けした5つの検出器を融合してRWMHIを構成する。",
+    "methodEn": "Applies causal graph discovery and k-nearest-neighbour transfer entropy to per-cycle voltage, current, temperature, and resistance series, organizes twelve anomaly scores into three signal-class bundles, and builds a Reliability-Weighted Master Health Index (RWMHI) by inverse-coefficient-of-variation weighting of five detectors.",
+    "validation": "7つのセルにわたり、Magnitude-shiftクラスは100%の検出を達成し、緩やかな容量低下のセルでは従来の容量閾値による故障より最大402サイクル早くリードタイムを得たと報告している。NMC角型セルでの電気化学インピーダンス分光法との比較では、転送エントロピーと電荷移動抵抗の間に正の相関（プールしたr=+0.990）が見られたとされる。",
+    "validationEn": "Across seven cells from three benchmark datasets, the Magnitude-shift class reportedly achieves 100% detection with lead times of up to 402 cycles before conventional capacity-threshold failure, and transfer entropy correlates with charge-transfer resistance on an NMC cell (pooled r=+0.990).",
+    "discussion": "アブストラクトは、評価が7セル・3データセットに限られること、EIS検証がNMC角型セル1つに基づくことを示している。Isolation Forestは信頼性の閾値を下回るため別途扱われており、検出器間の性能差は限定的な条件に依存する可能性がある（アブストラクトからの推察）。",
+    "discussionEn": "The evaluation covers only seven cells across three datasets, and the EIS grounding uses a single NMC prismatic cell. Isolation Forest falls below the reliability threshold and is reported separately, so the detector comparisons may depend on these limited conditions (inference from the abstract).",
+    "abstractJa": "リチウムイオン電池の劣化を信頼性高く早期検出するには、劣化領域へアクセスすることなく、日常的なサイクラーのテレメトリから計算可能で、物理的に解釈可能な健全性指標が必要である。本研究では、CausalHealthを導入する。これは、因果グラフ探索とk近傍の転送エントロピーを、サイクルごとの電圧、電流、温度、抵抗の時系列データに適用し、得られた12個の異常スコアを、3つの信号クラスのバンドル（Magnitude-shift、Predictive-residual、Complexity-entropy）に整理する枠組みである。Isolation Forestは信頼性の閾値を下回るため別途報告し、10段階の試運転割合（5〜30%）にわたる検出感度を特徴付ける。Magnitude-shiftクラスは、LFP（MIT-Stanford MATR）およびLCO（NASA PCoE、CALCE CS2）の化学系にまたがる試験された7セルすべてで100%の検出を達成し、緩やかな容量低下のセルでは従来の容量閾値による故障より最大402サイクル早くリードタイムが得られた。信頼性で重み付けされたマスター健全性指標（RWMHI）は、変動係数の逆数で重み付けされた5つの高信頼性検出器の横断的な融合であり、長寿命セルではクラス中央値に比べてリードタイムを15〜52サイクル改善しつつ、100%の検出を維持する。NMC角型セルでの電気化学インピーダンス分光法との検証により、独立した物理的裏付けが得られる。転送エントロピーTE(R→V)は電荷移動抵抗R_ctと相関する（プールした相関係数r=+0.990、温度を制御した偏相関r=+0.898）。また両量のアレニウス解析は、公表されているNMCの電荷移動動力学と整合する活性化エネルギーをもたらす。これらの結果は、3つのベンチマークデータセットにわたる7セルで評価されている。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Measuring Information Transfer (2000)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "2603.19608v1": {
+    "titleJa": "FB-CLIP：前景・背景分離による微細なゼロショット異常検知",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "FB-CLIP",
+    "datasets": [],
+    "what": "工業・医療用途における微細な異常を、ラベル付き異常データがない状況でゼロショット検出するため、CLIPの前景・背景の絡み合いと粗いテキスト意味表現を改善し、異常箇所の局在化を強化するフレームワークFB-CLIPを提案している。",
+    "whatEn": "Proposes FB-CLIP, a zero-shot framework built on a CLIP-style vision-language model that aims to strengthen fine-grained anomaly localization in industrial and medical images through multi-strategy textual representations and foreground-background separation.",
+    "novel": "著者らは、テキスト側で複数の表現（End-of-Text特徴、グローバルプーリング表現、注意重み付きトークン特徴）を組み合わせ、視覚側で前景・背景を多視点でソフトに分離して背景を抑制することで、CLIPの前景・背景の絡み合いや粗い意味表現という課題に対処できると主張している。さらに、意味的一貫性正則化（SCR）により不確かな対応付けを抑制し意味的ギャップを拡大する点を挙げている。",
+    "novelEn": "The authors claim that combining multiple textual representations with multi-view soft foreground-background separation and background suppression addresses CLIP's entanglement and coarse-semantics limitations, and that Semantic Consistency Regularization (SCR) further suppresses uncertain matches and enlarges semantic gaps.",
+    "method": "CLIP系の視覚言語モデルを基盤とし、テキスト側ではEnd-of-Text特徴、グローバルプーリング表現、注意重み付きトークン特徴を統合する。視覚側では identity・意味・空間の各次元に沿った多視点ソフト分離と背景抑制を適用し、画像特徴を正常・異常のテキストプロトタイプに整合させるSCRを導入している。",
+    "methodEn": "Builds on a CLIP-style vision-language model, combining End-of-Text, global-pooled and attention-weighted token features on the text side; applies multi-view soft separation along identity, semantic and spatial dimensions with background suppression on the visual side; and aligns image features to normal and abnormal text prototypes via Semantic Consistency Regularization (SCR).",
+    "validation": "実験により、FB-CLIPが複雑な背景から異常を区別し、ゼロショット設定下で微細な異常検知と局在化を達成したと報告されている。具体的な数値やベンチマーク名はアブストラクトには記載されていない。",
+    "validationEn": "The authors report experiments showing that FB-CLIP distinguishes anomalies from complex backgrounds and achieves accurate fine-grained anomaly detection and localization under zero-shot settings; the abstract gives no specific metrics or benchmark names.",
+    "discussion": "アブストラクトには使用データセット、定量的な性能値、既存手法との比較結果が記載されておらず、評価の範囲は判断できない。",
+    "discussionEn": "The abstract does not specify datasets, quantitative results, or comparisons with baseline methods, so the scope of the evaluation cannot be determined from it.",
+    "abstractJa": "工業および医療応用において微細な異常検知は極めて重要であるが、ラベル付きの異常データは乏しいことが多く、ゼロショット検知は困難である。CLIPのような視覚言語モデルは有望な解決策を提供するものの、前景と背景の特徴が絡み合っていること、およびテキストの意味表現が粗いことに苦戦している。本論文では、多戦略テキスト表現と前景・背景分離を通じて異常箇所の局在化を強化するフレームワークFB-CLIPを提案する。テキストモダリティでは、End-of-Text特徴、グローバルプーリング表現、注意重み付きトークン特徴を組み合わせ、より豊かな意味的手がかりを得る。視覚モダリティでは、identity、意味、空間の各次元に沿った多視点ソフト分離を背景抑制と併用し、干渉を減らして識別性を高める。意味的一貫性正則化（SCR）は、画像特徴を正常および異常のテキストプロトタイプに整合させ、不確かなマッチを抑制するとともに意味的ギャップを拡大する。実験により、FB-CLIPが複雑な背景から異常を効果的に区別し、ゼロショット設定下で正確な微細異常検知と局在化を達成することが示されている。",
+    "nextReads": [
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": null},
+      {"label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2604.14154v1": {
+    "titleJa": "エッジ・クラウド協調による高齢者見守りアーキテクチャ：リアルタイムリスク評価と三段階緊急対応",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "リスク評価",
+    "taskEn": "Risk Assessment",
+    "proposedMethod": null,
+    "datasets": [
+      "CASAS",
+      "MIMIC-III",
+      "SisFall"
+    ],
+    "what": "独居高齢者の安全を見守るため、エッジ・クラウド協調の五層アーキテクチャにより、マルチモーダルセンサ融合による低遅延のリスク評価と、家族・地域の医師・ボランティアへの三段階通知を行う枠組みを提案している。",
+    "whatEn": "Proposes an edge-cloud collaborative five-layer architecture for elderly people living independently, performing low-latency multi-modal sensor fusion risk assessment and coordinating three-tier notifications to family members, community doctors and volunteers.",
+    "novel": "著者らは、クラウド中心型プラットフォームの高遅延、継続的なデータ送信によるプライバシーリスク、単一チャネルの通知という限界に対し、エッジでの重み付きマルチモーダル融合と四次元リスクスコア、動的閾値に基づく三段階通知を組み合わせた点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in combining edge-side weighted multi-modal fusion with confidence propagation, a four-dimensional unified risk score, and dynamic-threshold three-tier notifications to address the latency, privacy and single-channel limitations of cloud-centric platforms.",
+    "method": "デバイス・エッジ・サービス・データ・アプリケーションの五層設計を採用し、エッジで五種類のセンサデータを信頼度伝播付きの重み付きアルゴリズムで融合する。転倒確率、生理指標、行動パターン、センサ異常指標を統合したリスクスコアを動的閾値で判定し、三段階の通知を行う。生データはローカルに保持する。",
+    "methodEn": "Adopts a five-layer device, edge, service, data and application architecture; fuses five sensor types at the edge with a weighted algorithm featuring confidence propagation; combines fall probability, physiological indicators, behavioral patterns and sensor anomaly metrics into a unified risk score; and triggers a three-tier notification system via dynamic thresholds while keeping raw data local.",
+    "validation": "CASAS、MIMIC-III、SisFallデータセットでの実験により、活動認識精度91%、異常検知F1スコア84%を達成し、単一センサ手法を上回ったと報告している。また、Raspberry Pi 4ゲートウェイへの展開で100ミリ秒未満の推論遅延を示したとされる。",
+    "validationEn": "Experiments on CASAS, MIMIC-III and SisFall are reported to yield 91% activity recognition accuracy and an 84% anomaly detection F1-score, outperforming single-sensor methods, and deployment on Raspberry Pi 4 gateways is reported to show sub-100 ms inference latency.",
+    "discussion": "アブストラクトには、比較対象とした単一センサ手法の具体的内容、各データセットの評価プロトコル、実際の住環境での長期運用結果は記載されていない。",
+    "discussionEn": "The abstract does not detail the single-sensor baselines, the evaluation protocol for each dataset, or long-term results in real homes.",
+    "abstractJa": "世界的な人口高齢化により、独居高齢者の安全を確保するためのインテリジェントな健康監視システムへの需要が急速に高まっている。既存のクラウド中心型プラットフォームには、緊急対応に適さない高い遅延、継続的な機微データ送信によるプライバシーリスク、そして拡張性や状況認識に欠ける単一チャネルの限定的な通知機構といった重大な限界がある。本論文は、リアルタイムのマルチモーダルセンサ融合、四次元リスク評価モデル、三段階の緊急対応システムを通じてこれらの課題に対処するエッジ・クラウド協調アーキテクチャを提案する。本フレームワークはデバイス、エッジ、サービス、データ、アプリケーションの五層設計を採用し、エンドツーエンドの通知遅延を3秒未満に抑えたリアルタイムのリスク評価を可能にする。エッジ側では、信頼度伝播を伴う重み付きマルチモーダル融合アルゴリズムが五種類のセンサデータを統合する。転倒確率、生理指標、行動パターン、センサ異常指標を組み合わせて統一リスクスコアを生成する。動的閾値に基づき、三段階の通知システムが家族、地域の医師、近隣のボランティアの間で対応を調整する。CASAS、MIMIC-III、SisFallデータセットでの実験では、単一センサ手法を上回る91%の活動認識精度と84%の異常検知F1スコアが達成されたことが示されている。Raspberry Pi 4ゲートウェイへの展開では、生データをローカルに保持することでプライバシーを守りつつ、100ミリ秒未満の推論遅延が示された。本アーキテクチャは、実用的でプライバシーに配慮した、応答性の高い高齢者見守りシステムの前進に資するものである。",
+    "nextReads": [
+      {"label": "MIMIC-III, a freely accessible critical care database (2016)", "id": null},
+      {"label": "SisFall: A Fall and Movement Dataset (2017)", "id": null},
+      {"label": "CASAS smart home datasets for activity recognition (2013)", "id": null}
+    ]
+  },
+  "2603.19497v1": {
+    "titleJa": "ICLAD：教師設定を横断する表形式異常検知のためのインコンテキスト学習",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ICLAD",
+    "datasets": [
+      "ADBench"
+    ],
+    "what": "表形式データの異常検知を、一クラス・教師なし・半教師ありの三つの教師設定にまたがって統一的に扱うため、合成タスクでメタ学習した基盤モデルICLADを提案している。推論時は学習セットを文脈として異常スコアを算出する。",
+    "whatEn": "Proposes ICLAD, a tabular anomaly detection foundation model meta-trained on synthetic tasks, which assigns anomaly scores at inference by conditioning on the training set without weight updates, aiming to unify one-class, unsupervised and semi-supervised settings.",
+    "novel": "著者らは、データセットや教師設定ごとに個別に学習する既存の深層学習手法と異なり、一つのインコンテキスト学習モデルで複数の教師設定とデータセットに汎化できる点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in a single in-context learning model that generalizes across datasets and supervision regimes, in contrast to existing dataset-specific deep models trained under a single supervision regime.",
+    "method": "合成された表形式異常検知タスク上でメタ学習を行い、推論時には重みを更新せず、学習セットを条件として異常スコアを割り当てる。",
+    "methodEn": "Meta-trains on synthetic tabular anomaly detection tasks and, at inference, assigns anomaly scores by conditioning on the training set without updating model weights.",
+    "validation": "ADBenchの57の表形式データセットでの包括的な実験により、三つの教師設定すべてにわたって最先端の性能を達成したと報告している。",
+    "validationEn": "Comprehensive experiments on 57 tabular datasets from ADBench are reported to achieve state-of-the-art performance across all three supervision regimes.",
+    "discussion": "アブストラクトには、具体的な精度数値、比較対象の手法名、モデルの規模や推論コスト、合成タスクの生成方法の詳細は記載されていない。",
+    "discussionEn": "The abstract omits specific metric values, the baseline methods compared against, model size or inference cost, and details of how the synthetic tasks are generated.",
+    "abstractJa": "表形式データに対する異常検知は、一般に三つの教師設定の下で研究されている。すなわち、異常のない学習サンプルを前提とする一クラス設定、ラベルなしで汚染されている可能性のある学習データを用いる完全教師なし設定、そして限られた異常ラベルを伴う半教師あり設定である。既存の深層学習手法は通常、単一の教師設定を前提としたデータセット固有のモデルを学習するため、異常検知タスク間で共有される構造を活用する能力や、異なる教師レベルへの適応能力が制限されている。本論文は、データセットと教師設定の双方に汎化する表形式異常検知のためのインコンテキスト学習基盤モデルICLADを提案する。ICLADは合成された表形式異常検知タスク上でメタ学習により訓練され、推論時には重みを更新することなく学習セットを条件として異常スコアを割り当てる。ADBenchの57の表形式データセットでの包括的な実験により、本手法が三つの教師設定すべてにわたって最先端の性能を達成し、表形式異常検知のための統一フレームワークを確立することが示されている。",
+    "nextReads": [
+      {"label": "ADBench: Anomaly Detection Benchmark (2022)", "id": null},
+      {"label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2023)", "id": null},
+      {"label": "Deep One-Class Classification (2018)", "id": null}
+    ]
+  }
+}

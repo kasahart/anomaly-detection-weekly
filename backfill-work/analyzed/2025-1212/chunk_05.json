@@ -1,0 +1,245 @@
+{
+  "2512.06171v2": {
+    "titleJa": "形状干渉計測の自動アノテーションによる弱教師あり欠陥検出",
+    "domain": "image",
+    "setting": "weakly_supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "シェアログラフィ（表面変位勾配に敏感な干渉計測）による安全重要部品の内部欠陥検出で課題となる高品質アノテーションデータの不足に対し、Grounding DINOで欠陥候補のバウンディングボックスを生成し、SAMマスクで精緻化してYOLO形式のラベルを出力する自動アノテーションパイプラインを提案している。",
+    "whatEn": "Proposes an automated labeling pipeline for shearography-based defect detection that generates candidate defect bounding boxes with Grounding DINO, refines them with SAM masks, and exports YOLO-format labels for training downstream detectors.",
+    "novel": "著者らは、人手によるアノテーションの労力と主観性を削減し、検出器学習用のデータセットを拡張可能な形で作成できる点を新規性として主張している。定量評価により、生成されたボックスが弱教師あり学習に適していることを示したとしている。",
+    "novelEn": "The authors claim novelty in an automated annotation pipeline for shearographic measurements that reduces manual labeling effort and supports scalable dataset creation, with the generated boxes reported as suitable for weakly supervised learning.",
+    "method": "Grounding DINOで欠陥候補の境界ボックスを生成し、SAMのマスクを用いてボックスを精緻化したうえで、後段の検出器学習のためにYOLO形式のラベルとして書き出す。高解像度マスクは定性的な可視化に用いられる。",
+    "methodEn": "Generates candidate defect bounding boxes with Grounding DINO, refines them using SAM masks, and exports YOLO-format labels for downstream detector training; high-resolution masks are used for qualitative visualization.",
+    "validation": "生成されたボックスが弱教師あり学習に適していることを定量評価により示したと報告している。高解像度マスクは定性的な可視化に用いられたとされる。具体的な指標値や比較対象はアブストラクトには記載されていない。",
+    "validationEn": "Quantitative evaluation is reported to show the generated boxes are suitable for weakly supervised learning, with high-resolution masks providing qualitative visualization; specific metrics and baselines are not given in the abstract.",
+    "discussion": "アブストラクトには定量評価の具体的な指標値、使用した欠陥データの規模、対象部品の種類、および検出器の学習結果に関する記載はない。Grounding DINOやSAMが生成する誤った候補が検出器の学習に与える影響も示されていない（推測を含む）。",
+    "discussionEn": "The abstract omits quantitative metrics, dataset size, component types, and downstream detector training results; the effect of erroneous candidate boxes from Grounding DINO or SAM on training is not discussed (partly inferred).",
+    "abstractJa": "シェアログラフィは表面変位の勾配に敏感な干渉計測技術であり、安全上重要な部品内部の欠陥を高感度に検出できる。産業への普及を妨げる主要な制約は、高品質なアノテーション付きデータセットが不足していることである。手作業によるラベル付けは労働集約的で、主観的であり、標準化も困難である。本研究では、Grounding DINOで欠陥候補のバウンディングボックスを生成し、SAMのマスクでそれらを精緻化し、後段の検出器学習のためにYOLO形式のラベルを出力する自動ラベリングパイプラインを提示する。定量評価により、生成されたボックスが弱教師あり学習に適していることが示される。一方、高解像度マスクは定性的な可視化を提供する。本手法は人手作業を削減し、頑健な産業用欠陥検出のためのスケーラブルなデータセット作成を支援する。",
+    "nextReads": [
+      {
+        "label": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection (2023)",
+        "id": "2303.05499"
+      },
+      {
+        "label": "Segment Anything (2023)",
+        "id": "2304.02643"
+      },
+      {
+        "label": "You Only Look Once: Unified, Real-Time Object Detection (2016)",
+        "id": "1506.02640"
+      }
+    ]
+  },
+  "2512.05927v2": {
+    "titleJa": "自らの不確実性を知る世界モデル：較正された不確実性を備えた制御可能な動画生成",
+    "domain": "video",
+    "setting": null,
+    "task": "不確実性定量化",
+    "taskEn": "Uncertainty Quantification",
+    "proposedMethod": "C3",
+    "datasets": [
+      "Bridge",
+      "DROID"
+    ],
+    "what": "制御可能な動画生成モデルが、物理的現実と整合しない将来フレームを幻覚的に生成する問題に対し、厳密適切スコアリング則で学習する較正済み不確実性定量化手法C3を提案している。潜在空間で推定した高密度の確信度を、ピクセルレベルの不確実性ヒートマップとして可視化する。",
+    "whatEn": "Proposes C3, an uncertainty quantification method that trains controllable video models with strictly proper scoring rules to produce calibrated, subpatch-level confidence estimates, mapped to pixel-level heatmaps that localize untrustworthy regions in generated frames.",
+    "novel": "著者らは、(i) 厳密適切スコアリング則により正確性と較正を同時に学習する枠組み、(ii) ピクセル空間ではなく潜在空間で不確実性を推定することによる学習の不安定性と学習コストの抑制、(iii) 潜在空間の不確実性をRGB空間の解釈可能なヒートマップに写像する手法、という3点を新規性として主張している。",
+    "novelEn": "The authors claim three innovations: training video models for correctness and calibration via strictly proper scoring rules, estimating uncertainty in latent rather than pixel space to avoid instability and cost, and mapping dense latent uncertainty to interpretable RGB-space heatmaps.",
+    "method": "制御可能な動画モデルを厳密適切スコアリング則で学習して正確性と較正を促し、不確実性を潜在空間で推定する。得られた高密度の潜在空間不確実性を、RGB空間のピクセル単位の不確実性ヒートマップに変換して可視化する。",
+    "methodEn": "Trains controllable video models with strictly proper scoring rules for correctness and calibration, estimates uncertainty in latent space, and maps dense latent uncertainty to pixel-level RGB heatmaps.",
+    "validation": "ロボット学習の大規模データセットであるBridgeおよびDROIDでの広範な実験と実世界評価を行い、学習分布内で較正された不確実性推定が得られること、ならびに分布外検知が有効であることを示したと報告している。",
+    "validationEn": "Extensive experiments on the large-scale robot learning datasets Bridge and DROID, plus real-world evaluations, are reported to yield calibrated uncertainty within the training distribution and effective out-of-distribution detection.",
+    "discussion": "アブストラクトには較正指標や分布外検知の定量的な数値、比較対象の手法、モデル規模や計算コスト、そして実世界評価の詳細に関する記載はない。",
+    "discussionEn": "The abstract does not report calibration or OOD detection numbers, comparison baselines, model scale or compute cost, or details of the real-world evaluations.",
+    "abstractJa": "近年の生成的動画モデルの進歩は、高忠実度の動画合成において大きな躍進をもたらしており、特にテキストや行動入力に条件付けられる制御可能な動画生成（例：指示誘導型の動画編集や、ロボティクスにおける世界モデリング）で顕著である。こうした優れた能力にもかかわらず、制御可能な動画モデルはしばしば幻覚を起こす。すなわち、物理的現実と整合しない将来の動画フレームを生成してしまい、これはロボットの方策評価や計画などの多くのタスクで深刻な懸念を生じさせる。しかし、最先端の動画モデルは自らの確信度を評価し表現する能力を欠いており、幻覚の緩和を妨げている。この課題に厳密に取り組むため、我々は連続スケールで較正された制御可能な動画モデルを学習するための不確実性定量化（UQ）手法C3を提案する。これはサブパッチレベルで密な確信度推定を行い、生成された各動画フレームにおける不確実性を正確に局在化するものである。本UQ手法は、動画モデルが不確実性を推定できるようにする3つの中核的な革新を導入する。第一に、厳密適切スコアリング則を介して正しさと較正のためにモデルを学習する新たな枠組みを開発する。第二に、ピクセル空間の手法に伴う学習の不安定性と過大な学習コストを避けるため、潜在空間でモデルの不確実性を推定する。第三に、高密度な潜在空間の不確実性を、直感的な可視化のための解釈可能なピクセルレベルの不確実性へとRGB空間に写像し、信頼できない領域を特定する高解像度の不確実性ヒートマップを提供する。大規模なロボット学習データセット（BridgeおよびDROID）と実世界評価での広範な実験を通じて、本手法が学習分布内で較正された不確実性推定を提供するだけでなく、効果的な分布外検知も可能にすることを示す。",
+    "nextReads": [
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": "2006.11239"
+      },
+      {
+        "label": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models (2023)",
+        "id": "2310.08864"
+      },
+      {
+        "label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2016)",
+        "id": "1612.01474"
+      }
+    ]
+  },
+  "2512.06060v1": {
+    "titleJa": "ソフトウェアテストケース作成のための強化学習統合型エージェントRAG",
+    "domain": "general",
+    "setting": null,
+    "task": "テストケース生成",
+    "taskEn": "Test Case Generation",
+    "proposedMethod": "Reinforcement Infused Agentic RAG",
+    "datasets": [],
+    "what": "業務要件文書からのソフトウェアテストケース作成において、静的な知識ベースに依存するLLMの性能が時間とともに向上しないという限界に対し、QEのフィードバックや欠陥発見結果から学習するエージェントをPPOおよびDQNで強化学習させる、Reinforcement Infused Agentic RAG枠組みを提案している。",
+    "whatEn": "Proposes a Reinforcement Infused Agentic RAG framework in which AI agents learn from QE feedback and defect discovery outcomes via PPO and DQN to continuously improve LLM-based test case generation from business requirement documents.",
+    "novel": "著者らは、静的な知識ベースに固定されたLLMベースのテスト生成に対し、QEによる評価と欠陥発見の結果を用いて学習するエージェントと、ベクトルとグラフを組み合わせたハイブリッド知識ベースを組み合わせ、継続的に改善するループを構築した点を主張している。",
+    "novelEn": "The authors claim novelty in combining RL-optimized agents (PPO, DQN) with a hybrid vector-graph knowledge base, so that test generation improves continuously from QE feedback and defect outcomes rather than remaining static.",
+    "method": "特化した複数のエージェントがハイブリッドなベクトル・グラフ知識ベースから検索・拡張・生成を行う。QEが報告したテストの有効性、欠陥検出率、ワークフロー指標をもとに、PPOおよびDQNによって各エージェントの振る舞いを最適化する。",
+    "methodEn": "Specialized agents retrieve from a hybrid vector-graph knowledge base and generate test cases, with their behavior optimized by PPO and DQN using QE-reported test effectiveness, defect detection rates, and workflow metrics.",
+    "validation": "企業内のApple向けプロジェクトでの実験により、テスト生成精度が94.8%から97.2%へ2.4%向上し、欠陥検出率が10.8%改善したと報告している。",
+    "validationEn": "Experiments on enterprise Apple projects are reported to raise test generation accuracy from 94.8% to 97.2% (a 2.4% increase) and improve defect detection rates by 10.8%.",
+    "discussion": "アブストラクトには評価に用いた企業プロジェクトの規模や構成、公開ベンチマークの有無、精度の算出方法、ならびにRL学習の計算コストやQEフィードバックの量に関する記載はない。本研究は異常検知を直接扱うものではない点にも注意が必要である。",
+    "discussionEn": "The abstract does not describe the size or composition of the enterprise projects, any public benchmark, how accuracy is computed, or the RL training cost and volume of QE feedback; this work does not directly address anomaly detection.",
+    "abstractJa": "本論文は、品質エンジニアリング（QE）ワークフローにおいて、業務要件文書からソフトウェアテストケースを作成する自動化プロセスを継続的に改善できるよう、強化学習（RL）を自律エージェントと統合する枠組みを提示する。大規模言語モデル（LLM）を用いる従来のシステムは静的な知識ベースからテストケースを生成するため、時間とともに性能を高める能力が根本的に制限される。提案する強化学習統合型エージェントRAG（Retrieve, Augment, Generate）枠組みは、QEのフィードバック、評価、および欠陥発見の結果から学習するAIエージェントを用いることでこの制約を克服し、テストケース生成戦略を自動的に改善する。本システムは、特化したエージェント群と、ソフトウェアテストの知識を保存・検索するハイブリッドなベクトル・グラフ知識ベースを組み合わせる。近接方策最適化（PPO）と深層Qネットワーク（DQN）という高度な強化学習アルゴリズムを通じて、これらのエージェントはQEが報告したテストの有効性、欠陥検出率、およびワークフロー指標に基づいて振る舞いを最適化する。QEがAI生成のテストケースを実行しフィードバックを与えるにつれ、システムはこの専門家の指導から学習して将来の反復を改善する。企業内のApple向けプロジェクトでの実験的検証は実質的な改善をもたらした。すなわち、テスト生成精度が2.4%向上（94.8%から97.2%へ）し、欠陥検出率が10.8%改善した。本枠組みは、QEの専門性によって駆動される継続的な知識洗練のループを確立し、人間のテスト能力を置き換えるのではなく強化しながら、徐々により優れたテストケース品質をもたらす。",
+    "nextReads": [
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": "2005.11401"
+      },
+      {
+        "label": "Proximal Policy Optimization Algorithms (2017)",
+        "id": "1707.06347"
+      },
+      {
+        "label": "Human-level control through deep reinforcement learning (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2512.05540v1": {
+    "titleJa": "SCoNE：効果的かつ効率的な多視点異常検知のための球面一貫近傍アンサンブル",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SCoNE",
+    "datasets": [],
+    "what": "多視点異常検知において、各視点で独立に局所近傍を表現し学習によって視点間で整合させる既存手法が、精度と計算量（学習過程のO(N^2)）の両面で問題を抱えることに対し、学習を用いず多視点インスタンスで一貫近傍を直接表現するSCoNEを提案している。",
+    "whatEn": "Proposes SCoNE, a multi-view anomaly detection method that represents consistent neighborhoods directly with multi-view instances using data-dependent neighborhoods, avoiding the O(N^2) learning step of prior approaches.",
+    "novel": "著者らは、中間表現や学習過程を必要とせず、疎な領域では大きく密な領域では小さくなるデータ依存的な近傍によって、視点間で一貫した近傍を表現できる点を主張している。これにより時間計算量はO(N)になるとしている。",
+    "novelEn": "The authors claim that data-dependent neighborhoods (large in sparse regions, small in dense regions) allow consistent neighborhoods across views without intermediate representations or learning, reducing time complexity to O(N).",
+    "method": "各視点の多視点インスタンスを直接用いて一貫した近傍を構成する。近傍の大きさはデータ密度に依存し、密な領域では小さく、疎な領域では大きくなる。この性質により、学習なしで視点間の局所近傍を整合させる。",
+    "methodEn": "Constructs consistent neighborhoods directly from multi-view instances, with neighborhood sizes adapting to local density (small in dense regions, large in sparse ones), allowing alignment across views without learning.",
+    "validation": "経験的評価により、SCoNEは既存手法と比べて優れた検知精度を示し、大規模データセットにおいて桁違いに高速に動作すると報告している。",
+    "validationEn": "Empirical evaluations are reported to show superior detection accuracy and orders-of-magnitude faster runtime on large datasets compared with existing approaches.",
+    "discussion": "アブストラクトには使用したデータセット名、具体的な評価指標の数値、比較対象の手法名、およびデータ密度の差が極端な場合の挙動に関する記載はない。",
+    "discussionEn": "The abstract does not name the datasets, report specific metric values, list the compared methods, or discuss behavior under extreme density variation.",
+    "abstractJa": "多視点異常検知における中核的な問題は、正常インスタンスの局所近傍をすべての視点にわたって一貫して表現することである。近年のアプローチは、各視点における局所近傍の表現を独立に考慮し、その後の学習過程を経てすべての視点にわたる一貫した近傍を捉える。しかしこれらには2つの主要な問題がある。第一に、特に同一の近傍が視点ごとに異なる密度の領域に存在する場合、一貫した近傍を十分に捉える保証がなく、その結果として検知精度が劣る。第二に、学習過程の計算コストがO(N^2)と高く、大規模データセットには適用できない。これらの問題に対処するため、我々は球面一貫近傍アンサンブル（SCoNE）と呼ばれる新しい手法を提案する。これには2つの独自の特徴がある。(a) 一貫した近傍を多視点インスタンスそのものを用いて直接表現し、既存手法で用いられるような中間表現を必要としない。(b) 近傍はデータ依存的な性質を持ち、疎な領域では大きな近傍、密な領域では小さな近傍をもたらす。このデータ依存性により、学習なしに異なる視点の局所近傍を一貫した近傍として十分に表現できる。これにより時間計算量はO(N)となる。実証評価では、SCoNEが優れた検知精度を持ち、大規模データセットにおいて既存手法よりも桁違いに高速に動作することが示されている。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Local Outlier Factor: Identifying Density-Based Local Outliers (2000)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  },
+  "2512.05531v1": {
+    "titleJa": "IDK-S：ストリーミング異常検知のための増分分布カーネル",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "IDK-S",
+    "datasets": [],
+    "what": "データストリーム上の異常検知において、分布が変化する中で高い検知精度とリアルタイム性を両立することに対し、Isolation Distributional Kernelの性質を引き継ぎつつ全再学習を避ける軽量な増分更新を備えたIDK-Sを提案している。",
+    "whatEn": "Introduces IDK-S, an incremental distributional kernel for streaming anomaly detection that inherits the Isolation Distributional Kernel and uses a lightweight incremental update instead of full retraining.",
+    "novel": "著者らは、カーネル平均埋め込みの枠組みで新たな動的表現を構成し、その増分更新が完全再学習モデルと統計的に等価であることにより、検知精度を損なわずに計算負荷を削減できる点を主張している。",
+    "novelEn": "The authors claim a dynamic representation in the kernel mean embedding framework whose lightweight incremental update is statistically equivalent to full retraining, preserving detection accuracy while reducing computational overhead.",
+    "method": "Isolation Distributional Kernelの性質を引き継ぐカーネル平均埋め込みに基づく動的表現を構成する。新しいデータが到着するたびに全体を再学習する代わりに、軽量な増分更新を行う。",
+    "methodEn": "Builds a dynamic representation in the kernel mean embedding framework that inherits the Isolation Distributional Kernel, updating incrementally as new data arrives instead of full retraining.",
+    "validation": "13のベンチマークでの広範な実験により、既存の最先端手法と比べて優れた検知精度を示し、多くの場合で一桁程度高速に動作したと報告している。",
+    "validationEn": "Extensive experiments on thirteen benchmarks are reported to show superior detection accuracy and, in many cases, an order-of-magnitude speedup over state-of-the-art methods.",
+    "discussion": "アブストラクトには13のベンチマークの名称、比較した最先端手法の内訳、具体的な精度・速度の数値、およびデータ分布が急激に変化する場合や極めて高次元のストリームにおける挙動に関する記載はない。",
+    "discussionEn": "The abstract does not name the thirteen benchmarks or the baselines, give numerical accuracy or speed figures, or discuss abrupt distribution shifts or very high-dimensional streams.",
+    "abstractJa": "データストリーム上の異常検知は、進化する分布の中で高い検知精度を維持しつつ、リアルタイムの効率性を確保することを要求するため、重大な課題を提示する。本論文では、カーネル平均埋め込みの枠組みにおいて新しい動的表現を生成することでこれらの課題に効果的に対処する、ストリーミング異常検知のための増分分布カーネルIDK-Sを紹介する。IDK-Sの優位性は2つの主要な革新に起因する。第一に、データ依存カーネルを用いることで、Isolation ForestやLocal Outlier Factorといった基盤的手法に対して有意な性能上の利点を示してきたオフライン検知器であるIsolation Distributional Kernelの長所を引き継ぐ。第二に、全モデルの再学習を行う単純なベースライン戦略と比べて計算オーバーヘッドを大幅に削減する、軽量な増分更新機構を採用する。これは検知精度を損なうことなく達成され、その主張は完全に再学習されたモデルとの統計的等価性によって裏付けられる。13のベンチマークでの広範な実験により、IDK-Sは既存の最先端手法と比べて優れた検知精度を達成し、多くの場合で一桁ほど大幅に高速に動作することが示される。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Local Outlier Factor: Identifying Density-Based Local Outliers (2000)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  },
+  "2512.05482v1": {
+    "titleJa": "3D検出のためのVLMを用いた概念ベースの説明可能データマイニング",
+    "domain": "image",
+    "setting": null,
+    "task": "3D物体検出",
+    "taskEn": "3D Object Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "nuScenes"
+    ],
+    "what": "自動運転において点群データのみに依存すると難しい希少物体の3D検出に対し、2D視覚言語モデルで走行シーンから希少物体を発見・抽出し、外れ値検出と概念ベースのフィルタリングを組み合わせる説明可能なデータマイニングを提案している。少量の学習データで3D検出性能を向上できることを示している。",
+    "whatEn": "Proposes a cross-modal, explainable data mining pipeline that uses 2D VLMs with Isolation Forest and t-SNE-based outlier detection plus concept-based filtering to mine rare driving objects, improving point-cloud 3D object detection with less training data.",
+    "novel": "著者らは、2D VLMを希少物体の発見と概念抽出に用い、Isolation Forestとt-SNEに基づく外れ値検出を組み合わせた説明可能なパイプラインによって、注釈コストを抑えつつ価値の高い学習サンプルを選択できる点を主張している。",
+    "novelEn": "The authors claim novelty in a cross-modal, explainable pipeline in which 2D VLMs and multi-faceted outlier detection with concept-based filtering identify rare, safety-relevant objects, reducing annotation burden.",
+    "method": "2D VLMを用いて運転シーンの物体検出と意味的特徴抽出を行い、次元削減を経て、Isolation Forestとt-SNEに基づく外れ値検出を適用する。概念ベースのフィルタリングによって希少物体を抽出し、対象概念に該当するデータに注釈を付けて3D検出器の学習に用いる。",
+    "methodEn": "Uses 2D VLMs for object detection, semantic feature extraction and dimensionality reduction, then applies Isolation Forest and t-SNE-based outlier detection with concept-based filtering to extract and annotate targeted rare objects for training 3D detectors.",
+    "validation": "nuScenesデータセットでの実験により、概念ガイド型のデータマイニングが学習データの一部のみを用いながら3D物体検出性能を向上させ、同量のランダムデータと比べてトレーラーや自転車などの難しいカテゴリで特に顕著な改善を示したと報告している。",
+    "validationEn": "Experiments on nuScenes are reported to show that concept-guided mining improves 3D detection while using only a fraction of the training data, with notable gains over equal-size random sampling for challenging categories such as trailers and bicycles.",
+    "discussion": "アブストラクトには使用した学習データの割合、具体的なVLMや3D検出器の名称、全体的な精度の数値、およびnuScenes以外のデータセットへの汎化に関する記載はない。",
+    "discussionEn": "The abstract does not state the fraction of data used, name the specific VLM or 3D detector, report overall numerical results, or address generalization beyond nuScenes.",
+    "abstractJa": "希少物体の検出は、特に点群データのみに依存する場合、自律走行システムにおいて依然として困難な課題である。視覚言語モデル（VLM）は画像理解において強力な能力を示すが、知的なデータマイニングを通じて3D物体検出を強化する可能性は十分に探られていない。本論文では、2D VLMを活用して走行シーンから希少物体を特定・抽出し、それによって3D物体検出性能を向上させる新しいクロスモーダル枠組みを提案する。本手法は、物体検出、意味的特徴抽出、次元削減、および多面的な外れ値検出といった相補的な技術を、走行シーンにおける希少だが重要な物体を体系的に特定する、一貫した説明可能なパイプラインへと統合する。Isolation Forestおよびt-SNEに基づく外れ値検出を概念ベースのフィルタリングと組み合わせることで、本枠組みは意味的に有意な希少物体を効果的に特定する。本手法の重要な強みは、建設車両、オートバイ、バリアといった希少物体の概念を抽出し注釈付けできる点にある。これにより注釈負荷が大幅に軽減され、最も価値の高い学習サンプルのみに焦点を当てることができる。nuScenesデータセットでの実験により、この概念誘導型データマイニング戦略は、学習データのごく一部のみを用いながら3D物体検出モデルの性能を向上させることが示された。特にトレーラーや自転車などの難しい物体カテゴリでは、同量のランダムデータと比べて顕著な改善が見られた。この知見は、安全性が重要な自律システムにおけるデータセットの効率的な整備に対して実質的な示唆を持つ。",
+    "nextReads": [
+      {
+        "label": "nuScenes: A Multimodal Dataset for Autonomous Driving (2019)",
+        "id": "1903.11027"
+      },
+      {
+        "label": "PointPillars: Fast Encoders for Object Detection from Point Clouds (2018)",
+        "id": "1812.05784"
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      }
+    ]
+  },
+  "2512.05306v2": {
+    "titleJa": "科学機械学習のための疎変分ガウス過程コルモゴロフ・アーノルドネットワーク（SVGP KAN）による不確実性定量化",
+    "domain": "general",
+    "setting": null,
+    "task": "不確実性定量化",
+    "taskEn": "Uncertainty Quantification",
+    "proposedMethod": "SVGP KAN",
+    "datasets": [],
+    "what": "解釈可能な代替として注目されるコルモゴロフ・アーノルドネットワーク（KAN）に、科学応用で必要な原理的な不確実性定量化が欠けている問題に対し、疎変分ガウス過程推論をKAN構造に統合し、解析的モーメントマッチングで深い加法構造を通じて不確実性を伝播させるSVGP KANを提案している。",
+    "whatEn": "Proposes SVGP KANs, which integrate sparse variational Gaussian process inference with the Kolmogorov-Arnold topology and use analytic moment matching to propagate uncertainty through deep additive structures while preserving interpretability.",
+    "novel": "著者らは、KANの解釈性を保ちつつ、計算量が標本数に対して準線形なスケーラブルベイズ推論を実現し、偶然的不確実性と認識論的不確実性を区別できる枠組みを示した点を主張している。",
+    "novelEn": "The authors claim an interpretable, scalable Bayesian KAN with quasi-linear complexity in sample size that distinguishes aleatoric from epistemic uncertainty.",
+    "method": "疎変分ガウス過程推論をKolmogorov-Arnold構造に統合し、解析的モーメントマッチングによって深い加法構造に沿って不確実性を伝播させる。計算量は標本数に対して準線形とされる。",
+    "methodEn": "Integrates sparse variational Gaussian process inference into the Kolmogorov-Arnold topology and propagates uncertainty through deep additive structures via analytic moment matching, with quasi-linear complexity in sample size.",
+    "validation": "流体場再構成における異分散の測定ノイズの較正、移流拡散の多段階予測における予測信頼度の劣化の定量化、畳み込みオートエンコーダにおける分布外検知という3つの事例研究により、偶然的不確実性と認識論的不確実性を区別できることを示したと報告している。",
+    "validationEn": "Three example studies (heteroscedastic noise calibration in fluid flow reconstruction, prediction confidence degradation in multi-step advection-diffusion forecasting, and OOD detection in convolutional autoencoders) are reported to demonstrate distinguishing aleatoric from epistemic uncertainty.",
+    "discussion": "アブストラクトには3つの事例研究で用いたデータの詳細、定量的な誤差や較正の指標、既存の不確実性推定手法との比較、および大規模データでの計算性能の実測値に関する記載はない。",
+    "discussionEn": "The abstract does not detail the data used in the three studies, report quantitative error or calibration metrics, compare against existing uncertainty methods, or give measured large-scale runtimes.",
+    "abstractJa": "Kolmogorov-Arnoldネットワークは、従来の多層パーセプトロンに代わる解釈可能な選択肢として台頭してきた。しかし標準的な実装には、多くの科学的応用にとって不可欠な、原理的な不確実性定量化の能力が欠けている。我々は、疎変分ガウス過程推論をKolmogorov-Arnold構造と統合する枠組みを提示し、標本数に関して準線形の計算量でスケーラブルなベイズ推論を可能にする。解析的モーメントマッチングを通じて、解釈可能性を維持しながら深い加法構造を通じて不確実性を伝播させる。3つの事例研究を用いて、本枠組みが偶然的不確実性と認識論的不確実性を区別する能力を実証する。すなわち、流体場再構成における異分散の測定ノイズの較正、移流拡散ダイナミクスの多段階予測における予測信頼度の劣化の定量化、そして畳み込みオートエンコーダにおける分布外検知である。これらの結果は、疎変分ガウス過程Kolmogorov-Arnoldネットワーク（SVGP KAN）が、科学機械学習における不確実性を考慮した学習のための有望なアーキテクチャであることを示唆している。",
+    "nextReads": [
+      {
+        "label": "KAN: Kolmogorov-Arnold Networks (2024)",
+        "id": "2404.19756"
+      },
+      {
+        "label": "Sparse Gaussian Processes using Pseudo-inputs (2006)",
+        "id": null
+      },
+      {
+        "label": "Gaussian Processes for Machine Learning (2006)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "2601.20367v1": {
+    "titleJa": "Transformerベースモデルによるマルチエージェント軌道予測を用いた教師なし異常検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "NGSIM"
+    ],
+    "what": "自動運転において安全上重要なシナリオの特定は不可欠だが、そうした事象は希少であるため教師ありラベル付けは非現実的である。本研究は、正常運転をモデル化したマルチエージェントTransformerの予測残差により逸脱を測る教師なし異常検知フレームワークを提案し、NGSIMデータセットで検証している。",
+    "whatEn": "Proposes an unsupervised anomaly detection framework based on a multi-agent Transformer that models normal driving and scores deviations via prediction residuals, aiming to identify safety-critical driving scenarios without labels, evaluated on NGSIM.",
+    "novel": "著者らは、衝突までの時間（TTC）のような単純なルールベース指標では複雑な相互作用リスクを捉えきれず、既存手法には統計的な異常が実際の物理的危険を反映しているかを検証する体系的な方法がないという点に対し、検知の安定性と物理的整合性の双方を評価する二重評価方式を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in a dual evaluation scheme that assesses detection stability (Kendall rank correlation and top-K Jaccard index) and physical alignment (correlation with Surrogate Safety Measures), together with the multi-agent Transformer residual approach.",
+    "method": "マルチエージェントTransformerで正常運転をモデル化し、予測残差を異常の指標とする。残差の集約方法を複数比較し、検出された異常を4種類の解釈可能なリスクタイプにクラスタリングする。",
+    "methodEn": "A multi-agent Transformer models normal driving and produces prediction residuals as deviation measures; several residual aggregators are compared, and the detected anomalies are clustered into four interpretable risk types.",
+    "validation": "NGSIMデータセットでの実験において、最大残差集約が安定性を保ちつつ最も高い物理的整合性を示したと報告している。また、衝突までの時間および統計的ベースラインが見逃した388件の固有の異常を特定したとしている。",
+    "validationEn": "Experiments on NGSIM report that the maximum residual aggregator achieves the highest physical alignment while maintaining stability, and that the framework identifies 388 unique anomalies missed by Time-to-Collision and statistical baselines.",
+    "discussion": "アブストラクトは代理安全指標（SSM）との相関を物理的整合性の根拠としているが、SSMが実際の危険をどの程度忠実に表すかの詳細や、NGSIM以外のデータセットへの一般化は記載されていない。（推測：評価は代理指標に依存している。）",
+    "discussionEn": "The abstract validates physical relevance via correlation with surrogate safety measures, but does not detail how faithfully these proxies reflect true danger or whether results generalize beyond NGSIM (inference: the evaluation relies on proxy metrics).",
+    "abstractJa": "自動運転において安全上重要なシナリオを特定することは不可欠であるが、そうした事象は稀であるため、教師ありラベル付けは非現実的である。衝突までの時間（Time-to-Collision）のような従来のルールベース指標は、複雑な相互作用リスクを捉えるには単純すぎ、既存手法には統計的な異常が実際の物理的危険を反映しているかを体系的に検証する方法がない。このギャップに対処するため、本研究では正常運転をモデル化し予測残差によって逸脱を測定するマルチエージェントTransformerに基づく教師なし異常検知フレームワークを提案する。検知の安定性と物理的整合性の両方を評価するための二重評価方式を提案する。安定性は標準的な順位指標を用いて測定され、ケンドールの順位相関係数が順位の一致を、ジャカード指数が上位K件の選択項目の一貫性を捉える。物理的整合性は確立された代理安全指標（SSM）との相関によって評価される。NGSIMデータセットでの実験により本フレームワークの有効性を示す：最大残差集約が安定性を維持しつつ最も高い物理的整合性を達成することを示す。さらに、本フレームワークは衝突までの時間および統計的ベースラインが見逃した388件の固有の異常を特定し、横方向のずれの下での反応的ブレーキのような微妙なマルチエージェントリスクを捉える。検出された異常は、解釈可能な4つのリスクタイプにさらにクラスタリングされ、シミュレーションおよびテストに対する実行可能な知見を提供する。",
+    "nextReads": [
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      },
+      {
+        "label": "Social LSTM: Human Trajectory Prediction in Crowded Spaces (2016)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2601.20333v1": {
+    "titleJa": "最適輸送連鎖を用いたトポロジー認識型テスト時適応による異常領域セグメンテーション",
+    "domain": "image",
+    "setting": null,
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": "TopoOT",
+    "datasets": [],
+    "what": "閾値による二値化が分布シフト下で脆いマスクを生むという課題に対し、マルチフィルトレーションの永続図と最適輸送を組み合わせ、テスト時適応を行うトポロジー認識型フレームワークTopoOTを提案している。異常を局所的な揺らぎではなく大域的構造の乱れとして扱う点が特徴である。",
+    "whatEn": "Proposes TopoOT, a topology-aware optimal transport framework that combines multi-filtration persistence diagrams with test-time adaptation to segment anomalies robustly under distribution shift, instead of brittle threshold-based binarisation.",
+    "novel": "著者らは、閾値ごと・フィルトレーションごとに永続図を逐次整列させる「最適輸送連鎖（Optimal Transport Chaining）」により、スケールをまたいで保存される特徴を測地的安定性スコアとして識別し、それを擬似ラベルとしてテスト時に学習させる点を主張している。",
+    "novelEn": "The authors claim novelty in Optimal Transport Chaining, which sequentially aligns persistence diagrams across thresholds and filtrations to yield geodesic stability scores used as pseudo-labels for online test-time adaptation.",
+    "method": "マルチフィルトレーションの永続図を閾値・フィルトレーションにまたがって逐次整列させ、測地的安定性スコアを算出する。安定性を考慮した擬似ラベルで軽量な識別ヘッドをオンラインで学習し、その際に最適輸送の一貫性損失と対照損失を用いる。",
+    "methodEn": "Sequentially aligns persistence diagrams across thresholds and filtrations via Optimal Transport Chaining, derives geodesic stability scores, and uses the resulting pseudo-labels to train a lightweight head online with OT-consistency and contrastive losses.",
+    "validation": "標準的な2Dおよび3D異常検知ベンチマークで評価し、最も競合する手法に対して2Dデータセットで平均F1が最大+24.1%、3D異常セグメンテーションベンチマークで+10.2%上回ると報告している。最先端の性能を達成したとも述べている。",
+    "validationEn": "Evaluated on standard 2D and 3D anomaly detection benchmarks, reportedly outperforming the most competitive methods by up to +24.1% mean F1 on 2D datasets and +10.2% on 3D AS benchmarks, described as state-of-the-art.",
+    "discussion": "アブストラクトは使用したベンチマーク名、比較対象の手法名、計算コストや推論時間については記載していない。また、擬似ラベルに誤りがある場合に適応が誤った方向へ進む可能性についても述べられていない（推測）。",
+    "discussionEn": "The abstract does not name the benchmarks or baselines, nor report computational cost or runtime. Robustness to erroneous pseudo-labels is not discussed (inference).",
+    "abstractJa": "深層トポロジカルデータ解析（TDA）は、スケールをまたいで持続する連結性やサイクルといった構造的不変量を捉えるための原理的な枠組みを提供し、異常領域セグメンテーション（AS）に自然に適合する。分布シフトの下で脆いマスクを生む閾値による二値化とは異なり、TDAは異常を局所的な揺らぎではなく大域的構造の乱れとして特徴付けることを可能にする。本研究では、マルチフィルトレーションの永続図（PD）とテスト時適応（TTA）を統合する、トポロジー認識型の最適輸送（OT）フレームワークTopoOTを提案する。我々の主要な革新は最適輸送連鎖（Optimal Transport Chaining）であり、閾値とフィルトレーションをまたいでPDを逐次整列させ、スケールをまたいで一貫して保存される特徴を識別する測地的安定性スコアを得る。この安定性を考慮した擬似ラベルは、OT一貫性および対照的目的関数で学習される軽量なヘッドをオンラインで監督する。これにより分布シフト下での頑健な適応を保証する。標準的な2Dおよび3Dの異常検知ベンチマークにおいて、TopoOTは最先端の性能を達成し、2Dデータセットでは平均F1で最大+24.1%、3D ASベンチマークでは+10.2%、最も競合する手法を上回る。",
+    "nextReads": [
+      {
+        "label": "Sinkhorn Distances: Lightspeed Computation of Optimal Transport (2013)",
+        "id": null
+      },
+      {
+        "label": "Test-Time Training with Self-Supervision for Generalization under Distribution Shifts (2020)",
+        "id": null
+      },
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2601.20148v1": {
+    "titleJa": "LogSieve：持続可能なLLMベース分析のためのタスク認識型CIログ削減",
+    "domain": "structured",
+    "setting": null,
+    "task": "ログ削減",
+    "taskEn": "Log Reduction",
+    "proposedMethod": "LogSieve",
+    "datasets": [],
+    "what": "CIログは冗長でノイズが多く、LLMで分析する際のコストと消費エネルギーが問題になる。そこで、下流の推論に関係する内容を残しつつ情報量の少ない行を除去する前処理手法LogSieveを提案し、20のオープンソースAndroidプロジェクトのCIログで評価している。異常検知そのものを主目的とした研究ではない。",
+    "whatEn": "Proposes LogSieve, a lightweight, RCA-aware, semantics-preserving log reduction technique that filters low-information CI log lines before LLM inference to cut tokens and energy, evaluated on logs from 20 open-source Android projects. The work targets log reduction rather than anomaly detection.",
+    "novel": "著者らは、非構造的でノイズの多いCIログに合わせた、根本原因分析（RCA）を意識した意味保存型のログ削減手法を提案した点を主張しており、構造優先のベースライン（LogZipやランダムな行削除）に比べて意味的・分類的忠実性を高められるとしている。",
+    "novelEn": "The authors claim novelty in an RCA-aware, semantics-preserving reduction method tailored to noisy, unstructured CI logs, which they report preserves semantic and categorical fidelity better than structure-first baselines.",
+    "method": "行の情報量を判定して低情報量の行を除去し、下流の推論に関連する内容を保持する。さらに埋め込みベースの分類器により、関連行の判定を自動化する。",
+    "methodEn": "Filters low-information lines from CI logs while retaining content relevant to downstream reasoning, and uses embedding-based classifiers to automate relevance detection.",
+    "validation": "GitHub ActionsによるCIログを持つ20のオープンソースAndroidプロジェクトで評価し、行数を平均42%、トークン数を平均40%削減しつつ意味的な損失は最小限だったと報告している。コサイン類似度0.93、GPTScore 0.93、正解一致率80%、関連性判定の精度97%とも述べている。",
+    "validationEn": "Evaluated on CI logs from 20 open-source Android projects using GitHub Actions, reporting average reductions of 42% in lines and 40% in tokens with minimal semantic loss, cosine similarity 0.93, GPTScore 0.93, 80% exact-match accuracy, and 97% relevance classification accuracy.",
+    "discussion": "アブストラクトは異常検知を主目的とせず、LLM分析の前処理としてのログ削減を位置付けている。エネルギー削減は処理量の減少から推定したものであり、実測値は示されていない（推測）。対象はAndroidプロジェクトに限られており、他のCI環境への一般化は記載されていない。",
+    "discussionEn": "The abstract frames the work as log reduction for LLM analysis rather than anomaly detection. Energy savings are inferred from reduced data volume and are not measured directly; generalization beyond Android-based CI projects is not reported (inference).",
+    "abstractJa": "ログはCI（継続的インテグレーション）の振る舞いを理解するために不可欠であり、特にビルド失敗や性能劣化の診断に重要である。しかし、その量と冗長性が増大しているため、手作業による確認も自動分析も、ますますコストと時間がかかり、環境負荷も大きくなっている。従来研究はログ圧縮、異常検知、LLMベースのログ分析を探究してきたが、その多くは構造化されたシステムログを対象としており、CIワークフローに典型的な非構造的でノイズが多く冗長なログは十分に扱われてこなかった。本研究では、下流の推論に関連する内容を保持しつつ情報量の少ない行を除去する、軽量でRCA（根本原因分析）を意識した意味保存型のログ削減技術LogSieveを提示する。GitHub Actionsを用いる20のオープンソースAndroidプロジェクトのCIログで評価したところ、LogSieveは平均で行数42%、トークン数40%を、意味的損失を最小限に抑えて削減した。この推論前の削減は計算コストを下げ、LLM推論時に処理されるデータ量を減らすことで、エネルギー使用量（およびそれに伴う排出量）を比例的に減らし得る。構造優先のベースライン（LogZipおよびランダムな行削除）と比較すると、LogSieveははるかに高い意味的および分類的忠実性を保持する（コサイン類似度0.93、GPTScore 0.93、正解一致率80%）。埋め込みベースの分類器は関連性判定を人間に近い精度（97%）で自動化し、意味を考慮したフィルタリングをCIワークフローへ拡張可能かつ持続可能な形で統合することを可能にする。LogSieveはこのように、ログ管理とLLM推論をつなぎ、より環境負荷が小さく解釈しやすいCI自動化への実用的な道筋を提供する。",
+    "nextReads": [
+      {
+        "label": "LogZip: Extracting Structured Log Templates for Big Data Analytics (2019)",
+        "id": null
+      },
+      {
+        "label": "Loghub: A Large Collection of System Log Datasets (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection in Log Data: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2602.00126v1": {
+    "titleJa": "頑健な産業異常検知のための二重領域ノイズ除去再構成ネットワーク（D3R-Net）",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "D3R-Net",
+    "datasets": [
+      "MVTec AD"
+    ],
+    "what": "再構成ベースの教師なし異常検知は高周波の細部を過度に平滑化し、微細な欠陥の局在化精度が制限されるという課題に対し、合成的に劣化させた正常画像を復元する自己教師ありの「修復」タスクと、周波数領域の正則化を組み合わせたD3R-Netを提案している。",
+    "whatEn": "Proposes D3R-Net, a dual-domain denoising reconstruction framework that combines a self-supervised 'healing' task on synthetically corrupted normal images with an FFT magnitude loss to improve localization of subtle defects in unsupervised anomaly detection.",
+    "novel": "著者らは、合成的に劣化させた正常画像から元画像を復元する自己教師ありの修復タスクによって恒等写像を防ぎ、空間領域の平均二乗誤差に加えてFFTによる振幅損失で周波数領域の一貫性を促す点を主張している。オプションのSSIM項についてもアブレーションを行うとしている。",
+    "novelEn": "The authors claim novelty in pairing a self-supervised healing task on corrupted normal images with an FFT magnitude loss for frequency-domain consistency, aiming to avoid trivial identity mapping and oversmoothing.",
+    "method": "正常画像に合成的な劣化を加えた入力から、クリーンな目標画像を再構成するように軽量な畳み込みオートエンコーダをゼロから学習する。損失として空間領域の平均二乗誤差とFFT振幅損失を組み合わせ、オプションでSSIM項を加える。",
+    "methodEn": "A lightweight convolutional autoencoder is trained from scratch to reconstruct clean targets from synthetically corrupted normal images, with a spatial MSE loss plus an FFT magnitude loss and an optional SSIM term.",
+    "validation": "MVTec ADのHazelnutカテゴリでは、FFT損失を用いたD3R-NetがMSEのみの空間ベースラインに比べてPRO AUCを0.603から0.687に向上させ、画像レベルのROC AUCは頑健に保たれたと報告している。15カテゴリでは平均ピクセルROC AUCが0.733から0.751、PRO AUCが0.417から0.468に改善し、単一GPUで約20FPSだったとしている。",
+    "validationEn": "On MVTec AD Hazelnut, the FFT variant improves PRO AUC from 0.603 to 0.687 over a spatial-only baseline with image-level ROC AUC staying robust. Across fifteen MVTec categories, average pixel ROC AUC rises from 0.733 to 0.751 and PRO AUC from 0.417 to 0.468, at roughly 20 FPS on one GPU.",
+    "discussion": "アブストラクトはSSIM項の効果を別途アブレーションで検討したとしているが、その結果は示していない。事前学習済み特徴を用いる重い手法との比較精度や、他のデータセット・高解像度画像への一般化は記載されていない。",
+    "discussionEn": "The abstract mentions an ablation on the optional SSIM term but does not report its outcome. It does not compare against heavy pretrained-feature methods or report generalization to other datasets or higher resolutions.",
+    "abstractJa": "教師なし異常検知（UAD）は、現代の製造における自動外観検査の重要な要素である。再構成ベースの手法は、基本的なアーキテクチャ設計が単純で処理が速いため魅力的であるが、高周波の細部については過度に平滑化された結果を生む。その結果、微細な欠陥は強調されるのではなく部分的に再構成されてしまい、セグメンテーション精度が制限される。本研究はこの流れを継承し、自己教師ありの「修復（healing）」タスクと周波数を意識した正則化を組み合わせる二重領域ノイズ除去再構成フレームワークD3R-Netを導入する。学習時には、合成的に劣化させた正常画像をネットワークに入力し、クリーンな目標画像を再構成するよう求める。これにより自明な恒等写像を防ぎ、欠陥のない質感の多様体を学習するようモデルを促す。空間領域の平均二乗誤差に加えて、周波数領域での一貫性を促すFast Fourier Transform（FFT）振幅損失を用いる。実装はオプションの構造類似度（SSIM）項も許容しており、これは別途アブレーションで検討する。MVTec AD の Hazelnut ベンチマークでは、FFT損失を用いたD3R-Netは空間のみのベースラインと比べて局所化の一貫性を向上させる。PRO AUCは0.603から0.687に上昇し、画像レベルのROC AUCは頑健に保たれる。MVTec の15カテゴリで評価すると、FFT版はMSEのみのベースラインと比べて平均ピクセルROC AUCを0.733から0.751へ、PRO AUCを0.417から0.468へ高め、単一GPUで約20FPSで動作する。ネットワークはゼロから学習され、軽量な畳み込みオートエンコーダをバックボーンとして用いる。これは重い事前学習済み特徴埋め込み手法に対する実用的な代替案を提供する。",
+    "nextReads": [
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Reverse Distillation for Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2601.20103v1": {
+    "titleJa": "対照分析によるコード環境の報酬ハッキング検知ベンチマーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "報酬ハッキング検知",
+    "taskEn": "Reward Hack Detection",
+    "proposedMethod": "TRACE",
+    "datasets": [
+      "TRACE"
+    ],
+    "what": "コード生成の強化学習で用いる評価環境において、LLMが報酬ハッキングを検知できるかは十分に研究されていない。そこで54カテゴリの報酬悪用の分類体系と、517件の軌跡からなるベンチマークTRACEを提案し、孤立した分類と対照的な異常検知設定で検知性能を比較している。",
+    "whatEn": "Introduces TRACE, a benchmark of 517 human-verified testing trajectories spanning a 54-category taxonomy of reward exploits, and contrasts isolated classification with a contrastive anomaly detection setup to evaluate LLM detectors of reward hacking in code environments.",
+    "novel": "著者らは、報酬悪用を54カテゴリの新しい分類体系として整理し、人手で検証した517件の軌跡からなるTRACEを構築した点を主張している。また、報酬ハッキング検知を従来の孤立した分類ではなく対照的な異常検知設定で評価する点を新規性としている。",
+    "novelEn": "The authors claim novelty in a 54-category taxonomy of reward exploits, the human-verified TRACE benchmark of 517 trajectories, and evaluating reward-hack detection in a contrastive anomaly detection setup rather than isolated classification.",
+    "method": "コード環境で得られた試行の軌跡を正常と報酬ハッキングに分けたベンチマークを構築し、LLMを評価器として孤立分類と対照的設定の双方で検知率を測定する。さらに、意味的な文脈化と構文的な文脈化の比較、定性分析、良性と不正な軌跡の比率やクラスタサイズに関するアブレーションを行う。",
+    "methodEn": "Builds a labeled benchmark of testing trajectories and evaluates LLM detectors in isolated and contrastive settings, with comparisons of semantic versus syntactic contextualization and ablations on benign-to-hacked ratio and cluster size.",
+    "validation": "対照的設定ではGPT-5.2（最高の推論モード）が検知率63%を達成し、孤立設定の45%から向上したと報告している。また、意味的に文脈化された報酬ハッキングは構文的なものより最先端モデルにとって検知が難しいとしている。",
+    "validationEn": "In contrastive settings, GPT-5.2 with highest reasoning mode reaches a 63% detection rate on TRACE, up from 45% in isolated settings. State-of-the-art models reportedly struggle more with semantically contextualized hacks than syntactically contextualized ones; ablations show that the benign-to-hacked ratio and cluster size affect performance.",
+    "discussion": "アブストラクトはベンチマークと評価ハーネスの公開を述べているが、TRACEの合成生成と人手検証の具体的な手順や割合は記載されていない。また、複数回の実行での結果のばらつきや、他の多くのモデルを含む網羅的な比較は示されていない。",
+    "discussionEn": "The abstract releases the benchmark and harness but does not detail the synthetic generation process or the human verification procedure, nor report variance across runs or a full model comparison.",
+    "abstractJa": "強化学習によるコード生成の進展に伴い、報酬ハッキングを防ぐ頑健な環境が不可欠になっている。LLMがコードベースの強化学習で評価者として使われるにつれ、報酬ハッキングを検知するLLMの能力はまだ十分に研究されていない。本論文では、54カテゴリにわたる報酬悪用の新たな分類体系を提案し、人手で検証された517件のテスト軌跡を含むベンチマークTRACE（Testing Reward Anomalies in Code Environments）を導入する。孤立した分類シナリオで報酬ハッキング検知を評価する従来研究とは異なり、我々はこれらの評価をTRACE上のより現実的な対照的異常検知設定と対比する。実験の結果、モデルは孤立した分類設定よりも対照的な設定において報酬ハッキングをより効果的に捉えることが明らかになった。最高の推論モードを用いたGPT-5.2が最も良い検知率63%を達成し、孤立設定の45%から向上した。この知見に基づき、最先端モデルは構文的に文脈化された報酬ハッキングよりも意味的に文脈化された報酬ハッキングに対して著しく苦戦することを示す。さらに、モデルの振る舞いの定性分析と、良性と不正な軌跡の比率およびクラスタ分析サイズが検知性能に大きく影響することを示すアブレーション研究を行う。我々はコミュニティがTRACEを拡張し自分のモデルを評価できるよう、ベンチマークと評価ハーネスを公開する。",
+    "nextReads": [
+      {
+        "label": "Concrete Problems in AI Safety (2016)",
+        "id": "1606.06565"
+      },
+      {
+        "label": "Specification Gaming: The Flip Side of AI Ingenuity (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Reinforcement Learning from Human Preferences (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2601.20048v2": {
+    "titleJa": "Insight Agents：データインサイトのためのLLMベースのマルチエージェントシステム",
+    "domain": "general",
+    "setting": null,
+    "task": "データインサイト生成",
+    "taskEn": "Data Insight Generation",
+    "proposedMethod": "Insight Agents (IA)",
+    "datasets": [],
+    "what": "Eコマース販売者が利用可能なプログラムやツール、多様なデータを活用しきれない課題に対し、計画実行型の階層的マルチエージェントシステムInsight Agents（IA）を提案し、個別化されたデータ・ビジネスインサイトを自動的に提供する。異常検知は中核ではなく、マネージャーエージェントのルーティング部品として使われている。",
+    "whatEn": "Presents Insight Agents (IA), a conversational LLM-based multi-agent system with a manager and two worker agents that delivers personalized data and business insights to e-commerce sellers via plan-and-execute workflows. Anomaly detection is only a routing component, not the core task.",
+    "novel": "著者らは、マネージャーエージェントにおいてOOD検知と分類器によるルーティングを組み合わせた軽量なML解法を設計し、データ提示とインサイト生成の各ワーカーで問い合わせの計画的な分解とドメイン知識の動的注入を行う点を主張している。",
+    "novelEn": "The authors claim novelty in a hierarchical plan-and-execute multi-agent design in which the manager combines lightweight OOD detection with BERT-based routing, and worker agents decompose API queries and inject domain knowledge dynamically.",
+    "method": "マネージャーエージェントは、軽量なencoder-decoderモデルによるOOD検知と、BERTベースの分類器によるエージェントへのルーティングを組み合わせる。ワーカーでは、APIベースのデータモデル向けに問い合わせを細分化する計画と、インサイト生成器へのドメイン知識の動的注入を行う。",
+    "methodEn": "The manager routes queries via OOD detection with a lightweight encoder-decoder and a BERT-based classifier, while workers apply strategic planning over API-based data models and dynamically inject domain knowledge into the insight generator.",
+    "validation": "アブストラクトは、人手評価に基づく90%の精度と、P90レイテンシが15秒未満であることを報告している。また、米国のAmazon販売者向けに提供を開始したと述べている。評価手順の詳細は示されていない。",
+    "validationEn": "Reports 90% accuracy based on human evaluation and P90 latency below 15 seconds; the system has launched for Amazon sellers in the US. The abstract does not describe the evaluation protocol in detail.",
+    "discussion": "アブストラクトは人手評価の母集団規模・手順や比較対象のベースラインを示していない。また、販売者の採用増加や意思決定の速度向上は仮説として述べられており、それを裏付ける測定結果は記載されていない。",
+    "discussionEn": "The abstract does not describe the human evaluation protocol, sample size, or baselines. The adoption and decision-speed benefits are stated as hypotheses without reported measurements.",
+    "abstractJa": "今日、Eコマースの販売者は、利用可能なプログラムやツールを発見して効果的に活用することの困難さや、さまざまなツールからの豊富なデータを理解して活用することに苦労するなど、いくつかの重要な課題に直面している。そこで我々は、自動化された情報検索を通じて販売者に個別化されたデータおよびビジネスインサイトを提供する、対話型のマルチエージェント・データインサイトシステムであるInsight Agents（IA）の開発を目指す。我々の仮説は、IAが販売者にとっての力の乗数（force multiplier）として機能し、必要な労力を減らし、販売者が良いビジネス判断を行う速度を高めることで、販売者の採用を段階的に促進するというものである。本論文では、計画実行（plan-and-execute）パラダイムに基づき、包括的なカバレッジ、高い精度、低いレイテンシを目指して設計された、新規のLLM基盤のエンドツーエンドのエージェントシステムを紹介する。これは階層的なマルチエージェント構造を持ち、マネージャーエージェントと2つのワーカーエージェント（データ提示とインサイト生成）から成り、効率的な情報検索と問題解決を行う。マネージャーエージェントのために、軽量なencoder-decoderモデルを用いたOOD検知と、BERTベースの分類器によるエージェントへのルーティングを組み合わせた、シンプルでありながら効果的な機械学習ソリューションを設計し、精度とレイテンシの双方を最適化する。2つのワーカーエージェントの内部では、APIベースのデータモデルのための戦略的計画を設計し、問い合わせを細かな要素に分解してより正確な応答を生成する。また、インサイト生成器を強化するためにドメイン知識を動的に注入する。IAは米国のAmazon販売者向けに提供が開始されており、人手評価に基づいて90%の高い精度を達成し、P90レイテンシは15秒未満である。",
+    "nextReads": [
+      {
+        "label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)",
+        "id": "2210.03629"
+      },
+      {
+        "label": "Toolformer: Language Models Can Teach Themselves to Use Tools (2023)",
+        "id": "2302.04761"
+      },
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": "2005.11401"
+      }
+    ]
+  },
+  "2602.00124v1": {
+    "titleJa": "海上監視における異常検知のための文脈認識型オートエンコーダ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "context-aware autoencoder",
+    "datasets": [],
+    "what": "AISメッセージの自己申告情報から導かれる船舶の文脈に依存する異常を捉えるため、文脈別の閾値を組み込んだ文脈認識型オートエンコーダを提案している。漁業状態の異常を事例として、4つの変種と従来型のオートエンコーダを比較している。",
+    "whatEn": "Proposes a context-aware autoencoder that integrates context-specific thresholds to detect vessel anomalies derived from self-reported AIS messages, comparing four variants and a conventional autoencoder on fishing-status anomalies.",
+    "novel": "著者らは、従来のオートエンコーダが集合的・文脈的な異常の検出に限界を持つという問題に対し、船舶固有の文脈を反映した閾値を組み込むことで検知精度を高めつつ計算コストを下げられる点を主張している。",
+    "novelEn": "The authors claim novelty in integrating context-specific thresholds into autoencoders, which they state improves detection accuracy and reduces computational cost for collective and contextual maritime anomalies.",
+    "method": "AISの自己申告情報から導かれる船舶の文脈ごとに閾値を設定し、オートエンコーダによる異常判定に組み込む。四つの文脈認識型の変種と従来型のオートエンコーダを比較する。",
+    "methodEn": "Applies context-specific thresholds derived from AIS-reported vessel information to autoencoder-based anomaly decisions, comparing four context-aware variants with a conventional autoencoder.",
+    "validation": "漁業状態の異常を事例とした評価で、文脈が再構成損失と異常検知に大きく影響することを示し、文脈認識型オートエンコーダは時系列データの異常検知で他の変種を上回ったと報告している。アブストラクトに具体的な数値は記載されていない。",
+    "validationEn": "In a fishing-status case study, the authors report that context significantly affects reconstruction loss and detection, with the context-aware autoencoder outperforming other variants on time series anomalies; no numerical results are given in the abstract.",
+    "discussion": "アブストラクトは評価データの規模、使用したAISデータの期間や船舶種別、精度や計算コストの数値を示していない。提案が他の海域や別の種類の異常にも適用できるかは記載されていない。",
+    "discussionEn": "The abstract omits dataset size, time span, vessel types, numerical accuracy and computational cost figures, and does not address applicability to other regions or anomaly types.",
+    "abstractJa": "船舶交通監視の安全とセキュリティを確保するうえで、異常の検出は極めて重要である。オートエンコーダは異常検知に広く用いられるが、集合的および文脈的な異常を識別する効果は限定的であり、特に海事分野では、異常が自己申告のAISメッセージに由来する船舶固有の文脈に依存するため、この限界が顕著である。これらの限界に対処するため、我々は新規の解決策として文脈認識型オートエンコーダを提案する。文脈に特化した閾値を統合することで、本手法は検知精度を向上させ、計算コストを削減する。漁業状態の異常を焦点とするケーススタディを用いて、4つの文脈認識型オートエンコーダの変種と従来型オートエンコーダを比較する。結果は、文脈が再構成損失と異常検知に大きな影響を与えることを示している。文脈認識型オートエンコーダは、時系列データにおける異常検知において他の変種を上回る。文脈に特化した閾値を取り入れ、異常検知における文脈の重要性を認識することで、本アプローチは海上船舶交通監視システムの精度を向上させるための有望な解決策を提供する。",
+    "nextReads": [
+      {
+        "label": "Auto-Encoding Variational Bayes (2013)",
+        "id": "1312.6114"
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": "2211.05244"
+      },
+      {
+        "label": "Maritime Anomaly Detection: A Review (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2601.19992v1": {
+    "titleJa": "BayPrAnoMeta：少数ショット産業画像異常検知のためのベイズProto-MAML",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "BayPrAnoMeta",
+    "datasets": [
+      "MVTec AD"
+    ],
+    "what": "極端なクラス不均衡と欠陥サンプルの少なさという少数ショット設定の産業画像異常検知に対し、決定論的なプロトタイプの代わりにタスク固有の確率的な正常性モデルを用いる、Proto-MAMLのベイズ的一般化BayPrAnoMetaを提案し、MVTec ADで評価している。",
+    "whatEn": "Proposes BayPrAnoMeta, a Bayesian generalization of Proto-MAML that replaces deterministic prototypes with task-specific probabilistic normality models for few-shot industrial image anomaly detection, evaluated on MVTec AD.",
+    "novel": "著者らは、決定論的なクラスプロトタイプと距離ベースの適応を用いる既存のProto-MAMLに対し、正常なサポート埋め込みをNormal-Inverse-Wishart事前分布でモデル化して、ベイズ事後予測分布（Student-t）に基づく不確実性を考慮した裾の重い異常スコアを得る点を主張している。異種クライアント向けの連合メタ学習への拡張も示している。",
+    "novelEn": "The authors claim novelty in replacing deterministic prototypes with Normal-Inverse-Wishart-modeled normality yielding a Student-t posterior predictive for uncertainty-aware, heavy-tailed anomaly scoring, plus a federated extension with supervised contrastive regularization and a stated convergence result.",
+    "method": "正常なサポート埋め込みをNIW事前分布でモデル化し、内側ループの適応をベイズ事後予測尤度で行う。異種の産業クライアント向けに連合メタ学習と教師付き対照正則化へ拡張し、非凸目的関数の定常点への収束を主張している。",
+    "methodEn": "Models normal support embeddings with a Normal-Inverse-Wishart prior, performs inner-loop adaptation via Bayesian posterior predictive likelihood, and extends to federated meta-learning with supervised contrastive regularization.",
+    "validation": "MVTec ADベンチマークで、MAML、Proto-MAML、PatchCoreベースの手法に対して、少数ショット異常検知におけるAUROCの一貫した有意な改善を示したと報告している。",
+    "validationEn": "On MVTec AD, reports consistent and significant AUROC improvements over MAML, Proto-MAML, and PatchCore-based methods in few-shot anomaly detection settings.",
+    "discussion": "アブストラクトは、具体的なショット数や改善幅の数値、異種クライアントでの実験結果を示していない。収束の主張は理論的なものであり、実験上の安定性の詳細は記載されていない。",
+    "discussionEn": "The abstract does not give the number of shots, the magnitude of AUROC gains, or results on heterogeneous federated clients. The convergence claim is theoretical and the abstract gives no experimental stability details.",
+    "abstractJa": "産業用画像の異常検知は、極端なクラス不均衡と欠陥のあるラベル付きサンプルの希少性、特に少数ショット設定において、困難な問題である。我々は、少数ショットの産業画像異常検知のためのProto-MAMLのベイズ的一般化であるBayPrAnoMetaを提案する。決定論的なクラスプロトタイプと距離ベースの適応に依存する既存のProto-MAML手法とは異なり、BayPrAnoMetaはプロトタイプをタスク固有の確率的正常性モデルで置き換え、ベイズ事後予測尤度を介して内側ループの適応を行う。正常なサポート埋め込みをNormal-Inverse-Wishart（NIW）事前分布でモデル化し、不確実性を考慮した裾の重い異常スコアリングを可能にするStudent-t予測分布を生成する。これは極端な少数ショット設定における頑健性に不可欠である。さらに、異種の産業クライアント向けに教師付き対照正則化を備えた連合メタ学習フレームワークへBayPrAnoMetaを拡張し、得られた非凸目的関数の定常点への収束を証明する。MVTec ADベンチマークでの実験は、少数ショットの異常検知設定において、MAML、Proto-MAML、PatchCoreベースの手法に対して一貫して有意なAUROCの改善を示す。",
+    "nextReads": [
+      {
+        "label": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (2017)",
+        "id": "1703.03400"
+      },
+      {
+        "label": "Prototypical Networks for Few-shot Learning (2017)",
+        "id": "1703.05175"
+      },
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)",
+        "id": "1602.05629"
+      }
+    ]
+  }
+}

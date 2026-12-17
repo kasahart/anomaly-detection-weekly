@@ -1,0 +1,279 @@
+{
+  "2605.11957v1": {
+    "titleJa": "KIND：SRF空洞の同調ずれ推定のためのカルマン風適応推定器",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "状態推定",
+    "taskEn": "State Estimation",
+    "proposedMethod": "KIND",
+    "datasets": [],
+    "what": "超伝導高周波空洞の同調ずれを推定するため、定常的なモード挙動を捉えるDynamic Mode Decompositionと過渡的な動特性を予測するTransformerを融合し、体制変化を示す不確実性信号も出力するKINDを提案している。",
+    "whatEn": "Proposes KIND, which fuses a Dynamic Mode Decomposition model for stationary modal behaviour with a Transformer-based predictor for transient dynamics to estimate detuning of superconducting RF cavities, and also outputs learned uncertainty signals that indicate regime changes.",
+    "novel": "著者らは、定常的な挙動と過渡的な挙動を一つの推定器で統合し、体制変化を示す学習された不確実性信号を異常検知にも利用できる点を主張している。古典的なカルマンフィルタとの比較を行うとしている。",
+    "novelEn": "The authors claim a single data-driven estimator that combines stationary modal modelling and transient prediction, with learned uncertainty signals that indicate regime changes and enable anomaly detection.",
+    "method": "定常的なモード挙動のためのDynamic Mode Decompositionモデルと、過渡的な動特性のためのTransformerベースの予測器を融合する。学習された不確実性信号から体制変化を検出する。",
+    "methodEn": "Fuses a Dynamic Mode Decomposition model for stationary modal behaviour with a Transformer-based predictor for transient dynamics, and derives learned uncertainty signals that indicate regime changes.",
+    "validation": "実運用のキャビティデータを用いて、KINDを古典的なカルマンフィルタのベースラインと比較したと述べている。",
+    "validationEn": "Compares KIND with a classical Kalman filtering baseline using operational cavity data.",
+    "discussion": "アブストラクトには比較の定量的な結果、精度の数値、データ量や期間は記載されていない。将来の不確実性を考慮した予測ベース制御への適用は可能性として論じられているのみである。",
+    "discussionEn": "The abstract gives no quantitative comparison results, accuracy figures, or dataset size. Use in uncertainty-aware forecast-based control is only discussed as potential.",
+    "abstractJa": "高い品質係数を持つ超伝導高周波空洞は、エネルギー効率の高い加速器運転を可能にするが、共振を変化させる機械的外乱に非常に敏感である。したがって、効率的な共振制御と安定したビーム条件のためには、正確な同調ずれ推定が不可欠である。本論文は、定常的なモード挙動のためのDynamic Mode Decompositionモデルと、過渡的な動特性のためのTransformerベースの予測器を融合する、データ駆動型の推定器Kalman-Inspired Neural Decomposition（KIND）を導入する。KINDはさらに、体制変化を示す学習された不確実性信号を出力し、異常検知を可能にする。実運用の空洞データを用いて、KINDを古典的なカルマンフィルタのベースラインと比較し、将来の不確実性を考慮した予測ベース制御の基盤としての可能性について論じる。",
+    "nextReads": [
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      },
+      {
+        "label": "Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems (2016)",
+        "id": null
+      },
+      {
+        "label": "A New Approach to Linear Filtering and Prediction Problems (1960)",
+        "id": null
+      }
+    ]
+  },
+  "2605.11749v1": {
+    "titleJa": "合成異常による特徴エンコーダの学習：弱教師付きグラフ異常検知",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "SAWGAD",
+    "datasets": [],
+    "what": "正常なグラフを様々な方法で摂動して合成異常を生成し、異常の種類ごとに専用の検知ヘッドを置くマルチタスク学習により、グラフ異常に適した特徴表現を学習する手法を提案している。",
+    "whatEn": "Proposes a graph anomaly detection method that generates synthetic anomalies by perturbing normal graphs, assigns a dedicated detection head to each anomaly type in a multi-task scheme, and learns features tailored to graph anomalies from limited labelled anomalies and abundant unlabelled data.",
+    "novel": "著者らは、自己教師あり特徴学習をグラフ異常に特化させた戦略を設計した点を主張している。合成異常による補助学習を、ImageNetで学習した特徴の転移になぞらえ、二段階の学習戦略で合成データと実データの影響を調整するとしている。",
+    "novelEn": "The authors claim a feature learning strategy specifically tailored to graph anomalies, built on synthetic anomalies with per-type detection heads and a two-phase training schedule that balances synthetic and real data.",
+    "method": "正常なグラフを摂動して合成異常を生成し、異常の種類ごとに検知ヘッドを割り当てるマルチタスク学習を行う。合成標本のみによるウォームアップ段階の後、両タスクを統合する全訓練段階に進む二段階の学習を用いる。",
+    "methodEn": "Generates synthetic anomalies by perturbing normal graphs, assigns a detection head to each anomaly type in a multi-task scheme, and uses a two-phase schedule with a synthetic-only warm-up followed by full training that integrates both tasks.",
+    "validation": "公開データセットでの実験により、競合手法に対して優れた性能を示したと述べている。",
+    "validationEn": "Reports extensive experiments on public datasets showing superior performance over competing methods.",
+    "discussion": "アブストラクトには使用した公開データセットの名称、比較した手法の具体名、定量的な数値は記載されていない。合成異常は実世界の異常パターンを完全には再現しないことを著者自身が認めている。",
+    "discussionEn": "The abstract does not name the public datasets or the compared methods, and gives no numerical results. The authors acknowledge that synthetic anomalies may not perfectly replicate real-world patterns.",
+    "abstractJa": "弱教師付きグラフ異常検知は、限られた数の注釈付き異常と、豊富なラベルなしの標本のみが与えられた状況で、振る舞いが正常と大きく異なるグラフの要素（例：ノード）という異常な対象を明らかにすることを目的とする。主要な課題は、異常への感度を保ちつつ、正常データ内のクラス内分散を減らす、意味のある潜在特徴表現を学習することである。近年の研究はグラフ異常検知に自己教師あり特徴学習を適用してきたが、その戦略はグラフ異常の固有の要件に特化しておらず、より領域特化的なアプローチを探究する動機となっている。本論文は、グラフ異常に合わせて調整された特徴学習戦略を活用する弱教師付きグラフ異常検知手法を導入する。本手法は、合成された異常を通じて頑健な特徴表現を抽出するマルチタスク学習の枠組みに基づく。正常なグラフを様々な方法で摂動して合成異常を生成し、異常の種類ごとに専用の検知ヘッドを割り当てることで、学習された特徴が正常パターンからの潜在的な逸脱に敏感であることを保証する。合成異常は実世界のパターンを完全には再現しないかもしれないが、ImageNet分類から学習された特徴が視覚タスクへ転移するのと同様に、効果的な特徴学習のための有用な補助データを提供するとされる。さらに、合成データと実データの影響のバランスを取るため、合成データのみを用いる初期のウォームアップ段階と、両タスクを統合する全訓練段階からなる二段階の学習戦略を採用する。公開データセットでの大規模な実験により、本手法が競合手法より優れた性能を示したとされる。コードはhttps://github.com/yj-zhou/SAWGADで公開されている。",
+    "nextReads": [
+      {
+        "label": "Deep Graph Infomax (2018)",
+        "id": "1809.10341"
+      },
+      {
+        "label": "Graph Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Contrastive Self-Supervised Learning for Graph Anomaly Detection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2605.11723v4": {
+    "titleJa": "CaC：階層的な時空間の集中による動画報酬モデルの高度化",
+    "domain": "video",
+    "setting": "supervised",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "CaC",
+    "datasets": [],
+    "what": "視覚言語モデルに基づき、時間方向の走査で異常な時間窓を特定し、空間的なグラウンディングと構造化された時空間の推論を行う粗から細への異常報酬モデルCaCを提案している。",
+    "whatEn": "Proposes CaC, a coarse-to-fine anomaly reward model based on vision-language models that first locates anomalous time windows, then performs fine-grained spatial grounding, and finally reasons with structured spatiotemporal chain-of-thought.",
+    "novel": "著者らは、フレーム単位のバウンディングボックス注釈と時間的な異常窓を備えた初の大規模な生成動画異常データセットを構築した点と、中間の局在化過程をIoU報酬で監督する点を主張している。",
+    "novelEn": "The authors claim the first large-scale generated video anomaly dataset with per-frame bounding boxes and temporal windows, and the use of temporal and spatial IoU rewards to supervise intermediate localization.",
+    "method": "単一フレームおよび複数フレームの教師ありファインチューニングで時空間のアンカリングを学習し、その後二ターンのGRPOに基づく強化学習で最適化する三段階の段階的訓練を行う。精度報酬に加えて時間・空間のIoU報酬を導入する。",
+    "methodEn": "Uses a three-stage progressive training: single- and multi-frame supervised fine-tuning for spatiotemporal anchoring, followed by reinforcement learning with two-turn Group Relative Policy Optimization, with accuracy plus temporal and spatial IoU rewards.",
+    "validation": "細粒度の異常ベンチマークで25.7%の精度向上を達成し、報酬信号として用いた場合には生成動画の異常を11.7%減少させつつ全体的な動画品質を向上させたと報告している。",
+    "validationEn": "Reports a 25.7% accuracy improvement on fine-grained anomaly benchmarks, and an 11.7% reduction in generated-video anomalies when used as a reward signal, with improved overall video quality.",
+    "discussion": "アブストラクトには構築したデータセットの規模、使用した基盤モデルの名称、評価に用いた細粒度ベンチマークの名称は記載されていない。また報酬設計の詳細と計算コストも明示されていない。",
+    "discussionEn": "The abstract does not give the size of the constructed dataset, the backbone model, or the names of the fine-grained benchmarks, nor the reward design details or compute cost.",
+    "abstractJa": "本論文では、視覚言語モデルに基づく粗から細への異常報酬モデルであるConcentrate and Concentrate（CaC）を提案する。推論時には、まず大域的な時間走査によって異常な時間窓を特定し、次に局所化された区間内で細粒度の空間的グラウンディングを行い、最後に構造化された時空間のChain-of-Thought推論により頑健な判定を導出する。これらの能力をモデルに備えさせるため、フレーム単位のバウンディングボックス注釈、時間的な異常窓、細粒度の帰属ラベルを備えた初の大規模な生成動画異常データセットを構築する。このデータセットに基づき、三段階の段階的な訓練パラダイムを設計する。モデルはまず単一フレームおよび複数フレームの教師ありファインチューニングを通じて空間的・時間的なアンカリングを学習し、その後、二ターンのGroup Relative Policy Optimization（GRPO）に基づく強化学習戦略によって最適化される。従来の精度報酬に加えて、中間的な局在化過程を監督するために時間・空間のIoU報酬を導入し、より根拠に基づき解釈可能な時空間推論へとモデルを導く。大規模な実験により、CaCが微妙な異常に安定して集中でき、細粒度の異常ベンチマークで25.7%の精度向上を達成し、報酬信号として用いた場合には生成動画の異常を11.7%減少させつつ全体的な動画品質を向上させることが示されたと報告している。",
+    "nextReads": [
+      {
+        "label": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (2024)",
+        "id": "2402.03300"
+      },
+      {
+        "label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)",
+        "id": "2501.12948"
+      },
+      {
+        "label": "Vad-R1: Towards Video Anomaly Reasoning via Perception-to-Cognition Chain-of-Thought (2025)",
+        "id": "2505.19877"
+      }
+    ]
+  },
+  "2605.11551v1": {
+    "titleJa": "VNDUQE：深層変分情報ボトルネックを用いた情報理論的新規性検知",
+    "domain": "general",
+    "setting": null,
+    "task": "新規性検知",
+    "taskEn": "Novelty Detection",
+    "proposedMethod": "VNDUQE",
+    "datasets": [
+      "MNIST"
+    ],
+    "what": "深層変分情報ボトルネック（VIB）で学習したモデルを用い、KLダイバージェンスと予測エントロピーという情報理論的指標で新規性を検知し、両者を組み合わせることで不確実性の較正を改善する手法を提案している。",
+    "whatEn": "Proposes VNDUQE, which uses Deep Variational Information Bottleneck models and information-theoretic metrics, KL divergence and prediction entropy, for novelty detection, combining them to improve calibration and uncertainty estimates.",
+    "novel": "著者らは、最大ソフトマックス確率に代わり、情報ボトルネックによる圧縮と情報理論的指標を用いることで、理論的根拠のある新規性検知と較正の改善が得られると主張している。遠方のOOD標本と近傍のOOD標本で相補的な指標が有効であることを示している。",
+    "novelEn": "The authors claim that information-theoretic constraints via the variational information bottleneck, with KL divergence and prediction entropy, yield better-grounded novelty detection and calibration than maximum softmax probability.",
+    "method": "MNISTで保留した数字クラスを用いてVIBモデルを学習し、KLダイバージェンスと予測エントロピーを指標として、両者を並列に組み合わせる検知戦略を用いる。情報ボトルネックによる圧縮（β=10^-3）も用いる。",
+    "methodEn": "Trains VIB models on MNIST with held-out digit classes, and evaluates novelty with KL divergence and prediction entropy, using a parallel strategy combining both, together with information bottleneck compression at beta = 10^-3.",
+    "validation": "MNISTで評価し、KLダイバージェンスは遠方のOOD（ノイズ、領域シフト）で100%のAUROCを達成し、予測エントロピーは未知の数字クラスの近傍OODで94.7%のAUROCを示した。両指標の組み合わせで平均AUROC 95.3%、偽陽性率5%で真陽性率92%、MSPに対して32ポイントの改善を報告している。期待較正誤差は38%低減したと述べている。",
+    "validationEn": "On MNIST, KL divergence reportedly achieves 100% AUROC on far-OOD noise, prediction entropy reaches 94.7% AUROC on novel digit classes, and the combined strategy reaches 95.3% average AUROC and 92% TPR at 5% FPR, a 32-point gain over the MSP baseline, with a 38% reduction in expected calibration error.",
+    "discussion": "アブストラクトに示された結果はMNISTという単純な画像データでの評価に限られ、より複雑な実データや安全性が重要な実環境での検証は記載されていない。計算オラクルを用いた能動学習への応用は示唆にとどまる。",
+    "discussionEn": "The reported results are limited to MNIST, and the abstract does not show validation on more complex real-world data or safety-critical deployments. The application to active learning with computational oracles is suggested rather than evaluated.",
+    "abstractJa": "安全性が重要な応用においてニューラルネットワークを安全に展開するためには、分布外（OOD）標本の検出が重要である。最大ソフトマックス確率（MSP）は単純なベースラインを提供するが、理論的な根拠を欠き、較正の不良に悩まされる。本研究は、学習された表現を通じた情報の流れを明示的に制約するDeep Variational Information Bottleneck（VIB）による新規性検知を検討する手法VNDUQE（Nondestructive Evaluationのための、VIBに基づく新規性検知と不確実性定量化）を提案する。MNISTで、保留した数字クラスを用いてVIBモデルを学習し、KLダイバージェンスと予測エントロピーという情報理論的指標でOOD検知を評価する。結果は相補的な検知信号が存在することを示す。KLダイバージェンスは遠方のOOD標本（ノイズ、領域シフト）に対して、ノイズで100%のAUROCという完全な検知を達成し、予測エントロピーは近傍のOOD検知（未知の数字クラス）で94.7%のAUROCにおいて優れる。両指標を組み合わせた並列の検知戦略は、平均AUROC 95.3%、偽陽性率5%での真陽性率92%を達成し、ベースラインのMSP（AUROC 85.0%、TPR 60.1%）に対して32ポイントの改善を示すと報告されている。情報ボトルネックの原理による圧縮（β=10^-3）は期待較正誤差を38%低減し、情報理論的制約がより信頼性の高い不確実性推定を生むことを示すとされる。これらの知見は、高価な計算オラクルを用いた能動学習を直接支えるもので、較正の良い新規性検知がオラクル照会のための原理的な閾値選択を可能にする。",
+    "nextReads": [
+      {
+        "label": "Deep Variational Information Bottleneck (2017)",
+        "id": "1612.00410"
+      },
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)",
+        "id": "1610.02136"
+      },
+      {
+        "label": "Enhancing the Reliability of Out-of-distribution Image Detection in Neural Networks (2018)",
+        "id": "1706.02690"
+      }
+    ]
+  },
+  "2605.11287v3": {
+    "titleJa": "時間演算子注意：時系列解析における一般的な演算子の回復",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列解析",
+    "taskEn": "Time-Series Analysis",
+    "proposedMethod": "TOA",
+    "datasets": [],
+    "what": "注意機構の混合重みに学習可能な密な残差演算子を組み込むTemporal Operator Attention（TOA）を提案し、四つの既存の時系列アーキテクチャに適用して予測・異常検知・分類における性能の向上を示している。",
+    "whatEn": "Proposes Temporal Operator Attention (TOA), which places learnable dense residual operators before and after the attention activation so that attention can realize arbitrary linear mixing operators, and applies it to four existing time-series architectures for forecasting, anomaly detection and classification.",
+    "novel": "著者らは、標準的な注意機構が単体制約付きの集約と対ごとのスコアに基づく構造的な制約を持つことを特定し、それを緩和する演算子の組み込みを新規性として主張している。恒等経路を保つ確率的な正則化も提案している。",
+    "novelEn": "The authors identify simplex-constrained aggregation and pairwise score parameterization as structural limits of standard attention, and claim novelty in adding learnable operators around the attention activation plus a stochastic operator regularization that preserves identity paths.",
+    "method": "注意機構の活性化の前後に学習可能な密な残差演算子を配置し、ソフトマックス、ReLU、乗算ゲーティングの三つの変種を用いる。訓練中は恒等経路を保ちつつ演算子のオフセットを摂動する確率的演算子正則化（SOR）を適用する。",
+    "methodEn": "Places learnable dense residual operators before and after the attention activation, studies softmax, ReLU and multiplicative-gating variants, and applies Stochastic Operator Regularization that perturbs operator offsets during training while preserving identity paths.",
+    "validation": "制御された合成実験で二つの演算子の相補的な役割を示し、Autoformer、PatchTST、iTransformer、DUETの四つのアーキテクチャ内で評価した。長期・短期の予測、異常検知、分類の多くの設定で性能が改善し、特に再構成が中心のタスクで顕著な利得があったと報告している。",
+    "validationEn": "Controlled synthetic experiments show the complementary roles of the two operators, and TOA is evaluated within Autoformer, PatchTST, iTransformer and DUET, improving most settings across forecasting, anomaly detection and classification, with strong gains on reconstruction-heavy tasks.",
+    "discussion": "アブストラクトでは「多くの設定で改善」とされ、全設定での改善ではない。具体的な改善幅、データセット名、計算コストの増加量は記載されていない。",
+    "discussionEn": "The abstract says TOA improves performance in most evaluated settings, not all of them. Specific gains, dataset names, and the added computational cost are not given.",
+    "abstractJa": "季節性の外挿、トレンドと異常の分離、チャンネル間の混合分離、レジーム変化の整列、過渡応答の回復を含む多くの時系列タスクは、観測信号の構造化された変換を伴う。線形およびMLPに基づく予測器は、パラメータ数がはるかに少ないにもかかわらず、標準ベンチマークで注意機構ベースのモデルと同等か、それを上回ることが多い。ソフトマックス注意が対の類似度から入力依存の混合重みを構成するのに対し、これらのモデルは符号に制約のない位置インデックス付きの重みを学習する。このことは、注意機構がそのような変換を混合機構に直接組み込むことで利益を得られるかという問いを提起する。本論文は、標準的な注意の二つの構造的性質、すなわち単体制約付きの集約と、対ごとのスコアのパラメータ化を特徴づける。その上で、注意の活性化の前後に学習可能な密な残差演算子を配置するTemporal Operator Attention（TOA）を導入する。ソフトマックス、ReLU、乗算ゲーティングを用いる三つの変種を検討し、それぞれが適切な位置特徴が与えられれば任意の固定線形混合演算子を正確に実現できることを示す。過学習を緩和するため、恒等経路を保ちつつ学習された演算子オフセットを訓練中に摂動させるStochastic Operator Regularization（SOR）を導入する。制御された合成実験により二つの演算子の相補的な役割を示し、TOAをAutoformer、PatchTST、iTransformer、DUETの四つの既存アーキテクチャ内で評価する。長期および短期の予測、異常検知、分類にわたり、TOAは評価した設定の大半で性能を改善し、特に再構成が中心のタスクで顕著な利得を示すとされる。",
+    "nextReads": [
+      {
+        "label": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (2022)",
+        "id": "2211.14730"
+      },
+      {
+        "label": "iTransformer: Inverted Transformers Are Effective for Time Series Forecasting (2023)",
+        "id": "2310.06625"
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      }
+    ]
+  },
+  "2605.11232v1": {
+    "titleJa": "不正検知とAMLのためのLLMOpsの再考：コンプライアンス水準のLLM提供基盤の構築",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "IBM AML",
+      "SAML-D"
+    ],
+    "what": "不正検知およびアンチマネーロンダリングのコンプライアンス用途に特化した、負荷を意識したLLMの提供スタックを提案し、自己ホスト型のオープンウェイトモデル上でスループットと遅延の改善を示している。",
+    "whatEn": "Proposes a workload-aware LLM serving stack for fraud and AML compliance workloads on self-hosted open-weight models, combining prefix caching, multi-adapter serving and speculative decoding, with an LLM-as-judge quality gate.",
+    "novel": "著者らは、コンプライアンス用のプロンプトが接頭辞の再利用や構造化出力を多く含むという負荷の特性を踏まえ、提供の最適化と品質ゲートを一体として設計する点を主張している。規制されたLLMの性能は、モデル選択だけでなく負荷設計と提供最適化の問題であるとしている。",
+    "novelEn": "The authors claim that serving compliance workloads is a workload-design, serving-optimization and quality-gating problem rather than only a model-selection problem, and they integrate prefix caching, adapter serving and an LLM-as-judge gate into one stack.",
+    "method": "vLLM風の実行時チューニング、PagedAttention、自動接頭辞キャッシュ、マルチアダプタ提供、アダプタとプロンプト長を考慮したバッチ処理、投機的デコーディング、任意のprefill/decode分離を組み合わせる。公開の合成AMLデータセットを接頭辞の多いコンプライアンスプロンプトに変換し、LLM-as-judgeの品質ゲートを用いる。",
+    "methodEn": "Combines vLLM-style runtime tuning, PagedAttention, automatic prefix caching, multi-adapter serving, adapter- and prompt-length-aware batching, speculative decoding and optional prefill/decode disaggregation, converting public synthetic AML datasets into prefix-heavy compliance prompts with an LLM-as-judge quality gate.",
+    "validation": "公開の合成AML負荷と制御された提供ベンチマークにおいて、スループットは612〜650から3,600リクエスト/時へ、P99遅延は31〜38秒から6.4〜8.7秒へ、GPU利用率は12%から78%へ改善したと報告している。",
+    "validationEn": "On public-synthetic AML workloads and controlled serving benchmarks, the authors report throughput rising from 612-650 to 3,600 requests per hour, P99 latency falling from 31-38 seconds to 6.4-8.7 seconds, and GPU utilization rising from 12% to 78%.",
+    "discussion": "アブストラクトには使用した自己ホスト型モデルの具体的な構成、ハードウェア構成、品質ゲートの判定精度は記載されていない。公開の合成データセットを用いた結果であり、実機関のデータへの一般化は示されていない点はアブストラクトからの推測である。",
+    "discussionEn": "The abstract does not specify the exact model configuration, hardware, or the accuracy of the quality gate. The results use public synthetic data, so generalization to institutional data is not shown; this caution is an inference from the abstract.",
+    "abstractJa": "不正検知とアンチマネーロンダリング（AML）のコンプライアンスは、大規模言語モデル（LLM）にとって価値の高い領域であるが、その提供要件は一般的なチャットの負荷とは大きく異なる。コンプライアンスのプロンプトは接頭辞が多く、スキーマで制約され、証拠が豊富であることが多く、再利用可能な方針の指示、リスク分類体系、取引や文書の文脈と、JSONラベルやリスク要因のような短い構造化された出力を組み合わせる。これらの性質により、接頭辞の再利用、KVキャッシュの効率、実行時のチューニング、モデルのオーケストレーション、出力の検証が第一級のシステム上の課題となる。本論文は、Meta LlamaやAlibaba Qwenのような自己ホスト型のオープンウェイトモデルを用いる、不正およびAMLの負荷を意識したLLMOpsスタックを導入する。機関固有のデータの露出を避けるため、再現性のトラックでは、IBM AMLやSAML-Dを含む公開の合成AMLデータセットを、再利用可能な方針テキスト、取引の証拠、類型の定義、スキーマで制約された出力を備えた接頭辞の多いコンプライアンスプロンプトに変換する。このスタックは、vLLM風の実行時チューニング、PagedAttention、自動接頭辞キャッシュ、マルチアダプタ提供、アダプタとプロンプト長を考慮したバッチ処理、スリープ/ウェイクのライフサイクル管理、投機的デコーディング、任意のprefill/decode分離を組み合わせる。さらに、決定論的なコンプライアンス検査、参照指標、利用可能な場合は専門家が判定した較正データ、複数審判のルーブリック採点を用いるLLM-as-judgeの品質ゲートを組み込む。公開の合成AML負荷と制御された提供ベンチマークにおいて、負荷を意識したチューニングにより、スループットは612〜650から3,600リクエスト/時へ向上し、P99遅延は31〜38秒から6.4〜8.7秒へ低減し、GPU利用率は12%から78%へ増加したと報告されている。これらの結果は、規制されたLLMの性能が、単なるモデル選択の問題ではなく、負荷設計、提供の最適化、品質ゲートの問題であることを示すとされる。",
+    "nextReads": [
+      {
+        "label": "Efficient Memory Management for Large Language Model Serving with PagedAttention (2023)",
+        "id": "2309.06180"
+      },
+      {
+        "label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)",
+        "id": "2106.09685"
+      },
+      {
+        "label": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (2023)",
+        "id": "2306.05685"
+      }
+    ]
+  },
+  "2605.11122v1": {
+    "titleJa": "FedSurrogate：層の重要度と代理置換によるフェデレーテッドラーニングのバックドア防御",
+    "domain": "general",
+    "setting": null,
+    "task": "バックドア防御",
+    "taskEn": "Backdoor Defense",
+    "proposedMethod": "FedSurrogate",
+    "datasets": [],
+    "what": "フェデレーテッドラーニングにおける悪意あるクライアントのバックドア攻撃に対し、双方向の勾配整合フィルタリングと層適応型の異常検知を組み合わせ、確認された悪意ある更新を正当なクライアントの代理更新で置き換える防御手法を提案している。",
+    "whatEn": "Proposes FedSurrogate, a defense against backdoor attacks in federated learning that combines bidirectional gradient alignment filtering with layer-adaptive anomaly detection, and replaces confirmed malicious updates with downscaled surrogate updates from benign clients.",
+    "novel": "著者らは、非独立同分布の条件下で偽陽性を大幅に減らすために、セキュリティ上重要な層に検知信号を集中させる点と、悪意ある更新を削除せず代理更新に置き換える点を主張している。",
+    "novelEn": "The authors claim novelty in concentrating detection on security-critical layers identified by directional divergence, and in replacing malicious updates with surrogate updates from structurally similar benign clients rather than removing them, to reduce false positives under non-IID data.",
+    "method": "方向的な乖離分析で特定したセキュリティ上重要な層に対して選択的クラスタリングを行う。双方向のソフトフィルタリングで信頼されたクライアントの残留汚染を検査し、疑わしいクライアントの偽陽性を救済する。確認された悪意ある更新は、構造的に類似した正当なクライアントからのダウンスケールされた代理更新で置き換える。",
+    "methodEn": "Performs selective clustering on security-critical layers identified by directional divergence analysis, applies bidirectional soft filtering to screen trusted clients and rescue false positives, and replaces confirmed malicious updates with downscaled surrogate updates from structurally similar benign clients.",
+    "validation": "大規模な評価により、すべてのデータセットと攻撃の種類で偽陽性率を10%未満に保ち、次善の比較可能なベースラインの31〜32%と比べて優れること、また厳しい非IID設定で攻撃成功率を2.1%未満に抑えつつ、より高い主タスク精度を達成したと報告している。",
+    "validationEn": "Extensive evaluations reportedly keep false-positive rates below 10% across all datasets and attack types, compared with 31-32% for the nearest comparable baseline, and keep attack success rates below 2.1% with superior main-task accuracy under non-IID settings.",
+    "discussion": "アブストラクトには使用したデータセットの名称、攻撃手法の具体名、ベースラインの名称は記載されていない。また、クライアント数や適応攻撃者を想定した場合の頑健性は明示されていない。",
+    "discussionEn": "The abstract does not name the datasets, attack methods or baselines, and does not state the number of clients or robustness against adaptive attackers.",
+    "abstractJa": "フェデレーテッドラーニングは、悪意あるクライアントが標的とした振る舞いをグローバルモデルに注入するバックドア攻撃に依然として極めて脆弱である。既存の防御は、現実的な非独立同分布（non-IID）データの下で大きな偽陽性率に悩まされ、正当なクライアントを誤ってフラグ付けし、攻撃者を正しく特定した場合でもモデル精度を低下させる。本論文は、双方向の勾配整合フィルタリングと層適応型の異常検知を組み合わせることでこの制約に対処する新規のバックドア防御FedSurrogateを提示する。FedSurrogateは、方向的な乖離分析によって特定されたセキュリティ上重要な層に対して選択的クラスタリングを行い、検知信号を低次元の部分空間に集中させる。双方向のソフトフィルタリング段階は、信頼されたクライアントの残留汚染を精査しつつ、疑わしいクライアントからの偽陽性を救済し、異質な条件下での誤分類を大幅に減らす。確認された悪意ある更新を削除するのではなく、構造的に類似した正当なクライアントからのダウンスケールされた代理更新で置き換え、勾配の多様性を保ちつつ敵対的影響を無効化する。大規模な評価により、FedSurrogateはすべてのデータセットと攻撃の種類にわたって偽陽性率を10%未満に保ち、比較可能な有効性を持つ最も近いベースラインの31〜32%と比べて優れること、そして厳しい非IID設定の下で、テストしたすべてのデータセットと攻撃の種類について攻撃成功率を2.1%未満に抑えつつ、より優れた主タスク精度を達成することが示されたと報告されている。",
+    "nextReads": [
+      {
+        "label": "How To Backdoor Federated Learning (2018)",
+        "id": "1807.00459"
+      },
+      {
+        "label": "FLTrust: Byzantine-robust Federated Learning via Trust Bootstrapping (2020)",
+        "id": "2012.13995"
+      },
+      {
+        "label": "Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2605.23955v4": {
+    "titleJa": "説明可能性から監査可能性へ：金融AIシステムにおける決定性のサーベイ",
+    "domain": "structured",
+    "setting": null,
+    "task": "再現性評価",
+    "taskEn": "Reproducibility Assessment",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "規制された金融環境で用いられる表形式モデル、グラフネットワーク、LLMベースのエージェントについて、再現性の失敗をシステムの観点から整理し、モダリティごとの指標を監査準備性に結びつける評価枠組みを提案している。",
+    "whatEn": "Surveys reproducibility failures in financial AI across tabular models, graph networks and LLM-based agentic workflows from a systems perspective, and proposes a layered evaluation framework linking modality-specific metrics to audit readiness.",
+    "novel": "著者らは、金融AIの三つのモダリティにわたる再現性の失敗を一つの視点で整理し、指標の重なりを報告した点を主張している。公開の金融データセットでの自身の実験により、各モダリティの不安定性を定量化したとしている。",
+    "novelEn": "The authors claim a single systems perspective on reproducibility failures across three financial AI modalities, and report that the measures overlap rather than complement one another, supported by their own experiments on public financial datasets.",
+    "method": "文献の分析に加え、信用スコアリングにおける説明順位の不安定性、GNNベースの不正検知における予測反転率、LLMによる実体抽出におけるテンソル並列に起因する出力の乖離を実験で定量化する。RBO、D_cos、TDI、PSDといった指標を監査準備性に結びつける階層的な評価枠組みを提案する。",
+    "methodEn": "Combines a literature analysis with the authors' own experiments quantifying explanation rank instability in credit scoring, prediction flip rates in GNN-based fraud detection, and tensor-parallel-induced output divergence in LLM entity extraction, and proposes a layered framework linking RBO, D_cos, TDI and PSD to audit readiness.",
+    "validation": "公開の金融データセットで、信用スコアリング、GNNベースの不正検知、LLMによる実体抽出の各モダリティにおける不安定性を実験により測定したと報告している。提案する指標の重なりも報告されている。",
+    "validationEn": "The authors report measuring instability on public financial datasets across credit scoring, GNN-based fraud detection and LLM entity extraction, and report where the proposed measures overlap.",
+    "discussion": "アブストラクトには使用した公開データセットの名称、実験の規模、提案する評価枠組みの実際の監査への適用例は記載されていない。サーベイと実験の範囲は限定的である可能性がある点は、アブストラクトからの推測である。",
+    "discussionEn": "The abstract does not name the public datasets, the scale of the experiments, or any applied audit case. That the scope of the survey and experiments may be limited is an inference from the abstract.",
+    "abstractJa": "信用リスク、不正検知、アンチマネーロンダリングといった規制された金融環境に機械学習を展開することは、アルゴリズムの再現性における重大な脆弱性を露呈させる。初期の金融MLは、バックテストの過学習のような統計的課題に対処していたが、深層ニューラルネットワークと生成AIは、ハードウェアとアーキテクチャに根差した機械的な非決定性をもたらした。本サーベイは、現在の金融AIで支配的な三つの形式、すなわち表形式モデル（事後説明の分散）、グラフネットワーク（確率的サンプリングと時間的非同期）、LLMに基づくエージェント型ワークフロー（バッチ依存の乖離と軌道のドリフト）にわたる再現性の失敗を、システムの観点から検討する。文献分析を補うため、公開の金融データセットでの著者ら自身の実験を加え、信用スコアリングにおける説明順位の不安定性、GNNベースの不正検知における予測反転率、LLMによる実体抽出におけるテンソル並列に起因する出力の乖離を定量化する。モダリティ固有の指標（RBO、D_cos、TDI、PSD）を監査準備性に結びつける階層的な評価枠組みを提案し、これらの指標が互いを補完するのではなく重なり合う箇所を報告する。",
+    "nextReads": [
+      {
+        "label": "Graph Neural Networks for Financial Fraud Detection: A Review (2023)",
+        "id": null
+      },
+      {
+        "label": "Explainability in Credit Scoring: Stability of Post-hoc Explanations (2021)",
+        "id": null
+      },
+      {
+        "label": "Nondeterminism and Reproducibility in LLM Inference (2024)",
+        "id": null
+      }
+    ]
+  }
+}

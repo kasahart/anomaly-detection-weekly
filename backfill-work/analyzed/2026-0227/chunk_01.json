@@ -1,0 +1,283 @@
+{
+  "2602.23013v3": {
+    "titleJa": "SubspaceAD：部分空間モデリングによる学習不要の少数ショット異常検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "少数ショット異常検知",
+    "taskEn": "Few-Shot Anomaly Detection",
+    "proposedMethod": "SubspaceAD",
+    "datasets": [
+      "MVTec AD",
+      "VisA"
+    ],
+    "what": "産業外観検査における少数の正常画像のみによる異常検知に対し、凍結DINOv2の特徴量とPCAによる正常変動の部分空間を用いる学習不要の手法SubspaceADを提案している。メモリバンクや補助データ、視覚言語モデルの調整を用いずに性能を出せるかを検証している。",
+    "whatEn": "Proposes SubspaceAD, a training-free method for few-shot visual anomaly detection in industrial inspection, which fits PCA to frozen DINOv2 patch features of a few normal images and scores anomalies by subspace reconstruction residuals, without memory banks, auxiliary data, or VLM tuning.",
+    "novel": "著者らは、基盤モデルの特徴表現が十分であれば、メモリバンクや補助データセット、マルチモーダル調整といった複雑な仕組みは必要ないのではないかと問い、その単純な手法で1ショットおよび少数ショット設定において最先端性能に達したと主張している。",
+    "novelEn": "The authors question whether the complexity of memory banks, auxiliary datasets, and multimodal tuning is necessary given strong vision foundation model features, and claim that their simple training-free subspace method achieves state-of-the-art results in one-shot and few-shot settings.",
+    "method": "凍結DINOv2バックボーンで少数の正常画像からパッチレベル特徴を抽出し、それらにPCAモデルを当てはめて正常変動の低次元部分空間を推定する。推論時には、この部分空間に対する再構成残差を異常スコアとして用いる。",
+    "methodEn": "Extracts patch-level features from a few normal images with a frozen DINOv2 backbone, fits a PCA model to estimate the low-dimensional subspace of normal variation, and computes anomaly scores from the reconstruction residual relative to this subspace at inference.",
+    "validation": "アブストラクトでは、1ショット設定でMVTec-ADの画像レベルAUROCが97.1%、ピクセルレベルAUROCが97.5%、VisAでそれぞれ93.2%と98.2%に達し、従来の最先端結果を上回ったと報告している。",
+    "validationEn": "The abstract reports one-shot image-level and pixel-level AUROC of 97.1% and 97.5% on MVTec-AD, and 93.2% and 98.2% on VisA, which it states surpass prior state-of-the-art results.",
+    "discussion": "アブストラクトには、少数ショット数を増やした場合の挙動、他のデータ種別への適用性、計算コストに関する記述はない。性能比較の詳細条件も本文を読まずには確認できない。",
+    "discussionEn": "The abstract does not discuss behavior with larger shot counts, applicability beyond the reported industrial benchmarks, or computational cost; detailed comparison conditions cannot be verified from the abstract alone.",
+    "abstractJa": "産業検査における視覚異常検知では、カテゴリごとに少数の正常画像だけで学習することがしばしば求められる。近年の少数ショット手法は、視覚基盤モデルの特徴量を用いて高い性能を達成しているが、通常はメモリバンク、補助データセット、あるいは視覚言語モデルのマルチモーダル調整に依存している。そこで本論文は、視覚基盤モデルの特徴表現があれば、そのような複雑さが本当に必要なのかを問う。この問いに答えるため、学習を必要としない手法SubspaceADを導入する。これは2段階の単純な処理で動作する。第一に、凍結されたDINOv2バックボーンにより、少数の正常画像からパッチレベルの特徴量を抽出する。第二に、これらの特徴量に主成分分析（PCA）モデルを当てはめ、正常な変動の低次元部分空間を推定する。推論時には、この部分空間に対する再構成残差によって異常を検出し、解釈可能で統計的に根拠のある異常スコアを生成する。単純であるにもかかわらず、SubspaceADは学習、プロンプトチューニング、メモリバンクを用いることなく、1ショットおよび少数ショット設定の両方で最先端の性能を達成する。1ショット異常検知の設定では、MVTec-ADデータセットにおいて画像レベルおよびピクセルレベルのAUROCがそれぞれ97.1%および97.5%、VisAデータセットにおいて93.2%および98.2%に達し、従来の最先端結果を上回ったとする。コードとデモはhttps://github.com/CLendering/SubspaceADで公開されている。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "DINOv2: Learning Robust Visual Features without Supervision (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2602.22747v2": {
+    "titleJa": "集合ベースと分布ベースの認識的不確実性表現の比較：比較研究",
+    "domain": "general",
+    "setting": null,
+    "task": "不確実性推定",
+    "taskEn": "Uncertainty Estimation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ニューラルネットワークの認識的不確実性を表す分布ベースと集合（クレダル集合）ベースの2つのパラダイムを、同一の予測分布集合から構築する統制された比較研究である。選択的予測や分布外検知を含む8つのベンチマークで評価している。",
+    "whatEn": "A controlled comparative study of distribution-based and set-based (credal set) representations of epistemic uncertainty in neural networks, built from the same predictive distributions so that the two paradigms can be compared like-for-like across 8 benchmarks including selective prediction and OOD detection.",
+    "novel": "著者らは、意味論や評価慣行の違いから比較不可能とみなされてきた2つの二次的不確実性表現について、予測モデルの差を排除した条件統一の比較を可能にし、有意義な比較が実現可能であると主張している。",
+    "novelEn": "The authors claim that the two second-order uncertainty paradigms, often considered non-comparable, can be meaningfully compared by constructing both from a shared set of predictive distributions, isolating representational effects from predictive accuracy.",
+    "method": "共有されたニューラルネットワークが生成する同一の有限な予測分布集合から、分布ベース表現と集合ベース表現の両方を構築する。3種類の不確実性指標を用い、6種の予測モデルと構成ごと10回の独立実行で評価する。",
+    "methodEn": "Constructs both distribution-based and credal set-based representations from the same finite collection of predictive distributions produced by a shared neural network, and evaluates them with 3 uncertainty measures across 6 predictive models with 10 independent runs per configuration.",
+    "validation": "8つのベンチマーク（選択的予測と分布外検知を含む）、6種の基礎予測モデル、構成ごと10回の独立実行による評価を行い、結果として両表現間の比較が有益であることを示したと報告している。",
+    "validationEn": "Evaluation spans 8 benchmarks including selective prediction and out-of-distribution detection, 6 underlying predictive models, and 10 independent runs per configuration, reportedly showing that meaningful comparison is feasible and informative.",
+    "discussion": "アブストラクトは個々の優劣の結論や具体的な数値差を示しておらず、どちらの表現が優れるかは明示されていない。使用したベンチマークの具体名も記載されていない。",
+    "discussionEn": "The abstract does not state which representation performs better or give numerical differences, and does not name the 8 benchmarks.",
+    "abstractJa": "ニューラルネットワークにおける認識的不確実性は、一般に2種類の二次的パラダイム、すなわち事後パラメータ分布に依拠する分布ベース表現と、クレダル集合（確率分布の凸集合）に基づく集合ベース表現によってモデル化されている。両フレームワークは意味・仮定・評価慣行が異なるため、基本的に比較不可能とみなされることが多く、相対的な利点は不明確なままである。実証的比較も基礎となる予測モデルの違いによって交絡している。この問題を明確にするため、本研究は2つのパラダイムを原理的かつ条件を揃えた形で評価できる、統制された比較研究を提示する。両表現は共有されたニューラルネットワークが生成する同一の有限な予測分布集合から構築され、予測精度の影響から表現の効果を切り離す。本研究は3つの不確実性指標を通じて、選択的予測や分布外検知を含む8つのベンチマークで各表現を評価し、6種の基礎予測モデルと各構成10回の独立実行にわたる。結果は、一見比較不可能に見えるこれら2つのフレームワークの間で意味のある比較が実現可能であり、有益であることを示し、二次表現の選択が不確実性を考慮した実用的性能にどう影響するかについての知見を与える。",
+    "nextReads": [
+      {
+        "label": "Credal Deep Ensembles for Uncertainty Quantification (2023)",
+        "id": null
+      },
+      {
+        "label": "Evidential Deep Learning to Quantify Classification Uncertainty (2018)",
+        "id": null
+      },
+      {
+        "label": "A Survey of Uncertainty in Deep Neural Networks (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2602.22179v2": {
+    "titleJa": "例外的な生存特性を持つ部分集団の発見",
+    "domain": "structured",
+    "setting": null,
+    "task": "部分集団発見",
+    "taskEn": "Subgroup Discovery",
+    "proposedMethod": "Sysurv",
+    "datasets": [],
+    "what": "例外的な生存特性を持つ部分集団を、人間が読めるルールとして発見するノンパラメトリックで完全微分可能な手法Sysurvを提案している。医療や予知保全における生存分析の応用を想定している。",
+    "whatEn": "Proposes Sysurv, a non-parametric, fully differentiable method that discovers human-readable rules selecting subgroups with exceptional survival characteristics, motivated by applications such as identifying patients who benefit from treatment and components likely to fail.",
+    "novel": "著者らは、既存手法が比例ハザード等の制約的仮定、事前離散化された特徴量、平均統計量の比較に依存して個体の異質性を見落としていた点を指摘し、これらの制約を持たない手法を提案したと主張している。",
+    "novelEn": "The authors argue that existing subgroup discovery methods rely on restrictive survival assumptions, require pre-discretized features, and overlook individual heterogeneity by comparing average statistics, and claim Sysurv addresses these limitations.",
+    "method": "ノンパラメトリックで完全微分可能な手法により、例外的な生存特性を持つ部分集団を選択する人間可読なルールを発見する。",
+    "methodEn": "Uses a non-parametric, fully differentiable approach to discover human-readable rules that select subgroups with exceptional survival characteristics.",
+    "validation": "多様なデータセットと設定にわたる実証評価、およびがんデータのケーススタディにより、Sysurvが洞察に富み実行可能な生存部分集団を明らかにし、最先端手法を上回ったと報告している。",
+    "validationEn": "Empirical evaluation on a range of datasets and settings, including a cancer data case study, reportedly shows Sysurv reveals insightful and actionable survival subgroups and outperforms the state of the art.",
+    "discussion": "アブストラクトは具体的なデータセット名や評価指標の数値、比較対象の手法名を示していない。「最先端手法を上回る」の程度も定量的には確認できない。",
+    "discussionEn": "The abstract does not name the datasets, report specific metric values, or identify the compared baselines; the magnitude of outperformance cannot be verified from the abstract.",
+    "abstractJa": "多くの応用では、母集団の残りより長く、または短く生存する部分集団を特定することが重要である。例えば医学では、どの患者が治療から利益を得るかを判定でき、予知保全では、どの部品が故障しやすいかを判定できる。既存の例外的な生存特性を持つ部分集団の発見手法は、生存モデルに関する制約的な仮定（例：比例ハザード）に依存し、事前に離散化された特徴量を必要とし、平均統計量を比較するため個体の異質性を見落としがちである。本論文は、人間が読めるルールを発見する、ノンパラメトリックで完全微分可能な手法Sysurvを提案する。ルールは例外的な生存特性を持つ部分集団を選択する。多様なデータセットと設定（がんデータのケーススタディを含む）における実証評価により、Sysurvは洞察に富み実行可能な生存部分集団を明らかにし、最先端手法を上回ることが示された。",
+    "nextReads": [
+      {
+        "label": "Subgroup Discovery for Survival Analysis (2020)",
+        "id": null
+      },
+      {
+        "label": "Interpretable Survival Analysis with Rule-Based Models (2021)",
+        "id": null
+      },
+      {
+        "label": "DeepSurv: Personalized Treatment Recommender System Using A Cox Proportional Hazards Deep Neural Network (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2602.22297v1": {
+    "titleJa": "報酬を学習し、ラベルは学習しない：機械の故障検知のための敵対的逆強化学習",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "故障検知",
+    "taskEn": "Fault Detection",
+    "proposedMethod": "AIRL",
+    "datasets": [
+      "HUMS2023",
+      "IMS",
+      "XJTU-SY"
+    ],
+    "what": "機械の故障検知を、健全な稼働系列のみから報酬のダイナミクスを学習するオフライン逆強化学習問題として定式化し、識別器が学習した報酬を異常スコアとして用いる手法を提案している。故障ラベルや手動の報酬設計を必要としないとしている。",
+    "whatEn": "Formulates machinery fault detection as an offline inverse reinforcement learning problem, learning reward dynamics from healthy operational sequences alone and using the discriminator's learned reward as an anomaly score, without fault labels or manual reward engineering.",
+    "novel": "著者らは、既存のRLベース故障検知の多くが文脈付きバンディットとして扱われ逐次的意思決定の強みを活かしていないと指摘し、敵対的逆強化学習を用いて時間構造に整合したRLベースの診断を実現したと主張している。",
+    "novelEn": "The authors claim that prior RL-based fault detection often treats the task as a contextual bandit and does not exploit sequential decision making, and that their adversarial inverse RL framework aligns RL reasoning with the temporal structure of machinery faults.",
+    "method": "敵対的逆強化学習を用い、正常（専門家）遷移と方策が生成した遷移を区別する識別器を学習する。識別器が学習した報酬を異常スコアとして用い、正常な稼働からの逸脱を評価する。",
+    "methodEn": "Employs Adversarial Inverse Reinforcement Learning to train a discriminator that separates normal (expert) transitions from policy-generated ones, using the learned reward as an anomaly score that reflects deviation from normal operating behavior.",
+    "validation": "3つの運転から故障に至るまでのベンチマークデータセット（HUMS2023、IMS、XJTU-SY）で評価し、正常サンプルには一貫して低い異常スコア、故障サンプルには高い異常スコアが割り当てられ、早期かつ頑健な故障検知が可能になったと報告している。",
+    "validationEn": "Evaluated on three run-to-failure benchmark datasets (HUMS2023, IMS, and XJTU-SY), reportedly assigning consistently low anomaly scores to normal samples and high scores to faulty ones, enabling early and robust fault detection.",
+    "discussion": "アブストラクトは評価指標の数値や比較対象の手法を示しておらず、正常と故障の区別の度合いは定量的に確認できない。異常の種類ごとの性能や計算コストについての記述もない。",
+    "discussionEn": "The abstract provides no numerical metrics or baseline comparisons, so the degree of separation is not quantified; it also does not discuss per-fault-type performance or computational cost.",
+    "abstractJa": "機械の故障検知（MFD）に対する強化学習（RL）は大きな可能性を持つ。しかし、既存のRLベースMFD手法の多くはRLの逐次的意思決定の強みを十分に活用しておらず、MFDを単純な推測ゲーム（文脈付きバンディット）として扱うことが多い。このギャップを埋めるため、本研究はMFDをオフラインの逆強化学習問題として定式化する。ここでエージェントは、手動の報酬設計や故障ラベルを必要とせず、健全な稼働系列から報酬のダイナミクスを直接学習する。本フレームワークは敵対的逆強化学習（Adversarial Inverse Reinforcement Learning）を用い、正常（専門家）遷移と方策によって生成された遷移を区別する識別器を学習する。識別器が学習した報酬は異常スコアとして機能し、正常な稼働挙動からの逸脱を示す。3つの運転から故障に至るまでのベンチマークデータセット（HUMS2023、IMS、XJTU-SY）で評価したところ、モデルは正常サンプルに一貫して低い異常スコアを、故障サンプルに高いスコアを割り当て、早期かつ頑健な故障検知を可能にしたという。RLの逐次的推論をMFDの時間構造に整合させることで、本研究はデータ駆動型の産業環境におけるRLベースの診断への道を開くとしている。",
+    "nextReads": [
+      {
+        "label": "Generative Adversarial Imitation Learning (2016)",
+        "id": null
+      },
+      {
+        "label": "Adversarial Inverse Reinforcement Learning (2018)",
+        "id": null
+      },
+      {
+        "label": "Bearing Fault Diagnosis Using Deep Learning: A Survey (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2602.22015v1": {
+    "titleJa": "スチューデントのt事前分布による関数空間経験ベイズ正則化",
+    "domain": "general",
+    "setting": null,
+    "task": "ベイズ深層学習",
+    "taskEn": "Bayesian Deep Learning",
+    "proposedMethod": "ST-FS-EB",
+    "datasets": [],
+    "what": "ベイズ深層学習の関数空間正則化において、ガウス事前分布の代わりに裾の重いスチューデントのt事前分布をパラメータ空間と関数空間の両方で用いる正則化フレームワークST-FS-EBを提案している。予測の信頼性と分布外検知の改善を目指している。",
+    "whatEn": "Proposes ST-FS-EB, a function-space empirical Bayes regularisation framework for Bayesian deep learning that uses heavy-tailed Student's t priors in both parameter and function spaces instead of Gaussian priors, with variational inference and an MC-dropout-based ELBO.",
+    "novel": "著者らは、既存の関数空間変分推論正則化がガウス事前分布に依存しニューラルネットワーク出力の裾の重い特性を捉えられない点を指摘し、スチューデントのt事前分布を両空間で用いることを新規性として主張している。",
+    "novelEn": "The authors argue that existing function-space variational inference regularisers rely on Gaussian priors that fail to capture heavy-tailed neural network outputs, and claim novelty in using Student's t priors in both parameter and function spaces.",
+    "method": "パラメータ空間と関数空間の両方にスチューデントのt事前分布を置き、変分推論で事後分布を近似する。モンテカルロ（MC）ドロップアウトに基づく証拠下界（ELBO）目的関数を導出する。",
+    "methodEn": "Places Student's t priors in both parameter and function spaces and approximates the posterior via variational inference, deriving an evidence lower bound (ELBO) objective based on Monte Carlo dropout.",
+    "validation": "様々なVIベースのBDLベースラインと比較し、分布内予測、分布外（OOD）検知、分布シフトへの対処において頑健な性能を示したと報告している。",
+    "validationEn": "Compared against various VI-based BDL baselines, reportedly showing robust performance on in-distribution prediction, out-of-distribution detection, and handling distribution shift.",
+    "discussion": "アブストラクトは使用したデータセット名、ベースラインの具体名、数値的な性能差を示していない。計算コストや事前分布の自由度（自由度パラメータの選び方）についての記述もない。",
+    "discussionEn": "The abstract does not name datasets or specific baselines, give numerical results, or describe computational cost or how the Student's t hyperparameters are chosen.",
+    "abstractJa": "ベイズ深層学習（BDL）は、深層ニューラルネットワークとベイズ推論を統合することで信頼性の高い不確実性推定を生み出す原理的アプローチとして登場した。その際、情報量のある事前分布の選択は依然として大きな課題である。予測値に意味のある事前分布を割り当てる関数空間変分推論（FSVI）正則化手法は様々提案されてきた。しかし、これらの手法は通常ガウス事前分布に依存しており、ニューラルネットワーク出力に固有の裾の重い統計的特性を捉えられない。これに対し本研究は、パラメータ空間と関数空間の両方でスチューデントのt事前分布を用いる、新しい関数空間経験ベイズ正則化フレームワーク、ST-FS-EBを提案する。また、変分推論（VI）により事後分布を近似し、モンテカルロ（MC）ドロップアウトに基づく証拠下界（ELBO）目的関数を導出する。さらに提案手法は、様々なVIベースBDLベースラインと比較評価され、その結果は分布内予測、分布外（OOD）検知、分布シフトへの対処において頑健な性能を示すという。",
+    "nextReads": [
+      {
+        "label": "Functional Variational Bayesian Neural Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2016)",
+        "id": null
+      },
+      {
+        "label": "Function-Space Variational Inference for Deep Bayesian Neural Networks (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2602.21766v1": {
+    "titleJa": "RAMSeS：時系列異常検知アルゴリズムのための頑健かつ適応的なモデル選択",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time-Series Anomaly Detection",
+    "proposedMethod": "RAMSeS",
+    "datasets": [],
+    "what": "時系列異常検知において、データセットごとに最適な検知器が異なる問題に対し、遺伝的アルゴリズムで最適化したスタッキングアンサンブルと、最良の単一検知器を選ぶ適応的モデル選択の二つの枝を組み合わせたRAMSeSを提案している。",
+    "whatEn": "Presents RAMSeS, a framework for time-series anomaly detection that combines a genetic-algorithm-optimized stacking ensemble with an adaptive model-selection branch that picks the best single detector, to handle dataset-dependent performance.",
+    "novel": "著者らは、文脈依存の異常定義により単一手法が領域間で転用しにくい問題に対し、アンサンブルと適応的モデル選択を組み合わせる二重戦略を提案し、データセット固有の特性に適応できると主張している。",
+    "novelEn": "The authors claim that combining an ensemble branch with an adaptive model-selection branch (using Thompson sampling, GAN-based robustness testing, and Monte Carlo simulation) lets the framework adapt to dataset-specific characteristics where single detectors transfer poorly.",
+    "method": "遺伝的アルゴリズムで最適化したスタッキングアンサンブルと、トンプソンサンプリング、敵対的生成ネットワークによる頑健性テスト、モンテカルロシミュレーションを用いて最良の単一検知器を選ぶ適応的モデル選択枝を並列に持つ。",
+    "methodEn": "Has two branches: a stacking ensemble optimized with a genetic algorithm to combine complementary detectors, and an adaptive model-selection branch that identifies the best single detector using Thompson sampling, GAN-based robustness testing, and Monte Carlo simulations.",
+    "validation": "F1スコアにおいて従来手法を上回ったと報告している。",
+    "validationEn": "Reportedly outperforms prior methods on F1 score.",
+    "discussion": "アブストラクトは評価に用いたデータセット、比較手法、F1の具体的数値を示しておらず、計算コストや適応の失敗条件についての記述もない。",
+    "discussionEn": "The abstract does not identify the datasets, baselines, or specific F1 values, and does not discuss computational cost or failure modes of the adaptive selection.",
+    "abstractJa": "時系列データは領域によって大きく異なるため、普遍的な異常検知器は非現実的である。あるデータセットで良好な性能を示す手法は、何が異常であるかが文脈依存であるため、他に転用されにくいことが多い。主要な課題は、特定の文脈で良好に動作しつつ、多様なデータ複雑性を持つ領域間で適応可能な手法を設計することである。本論文は、時系列異常検知のための頑健・適応型モデル選択フレームワークRAMSeSを提示する。RAMSeSは2つの枝からなる。(i) 遺伝的アルゴリズムで最適化された、相補的な検知器を活用するスタッキングアンサンブル。(ii) トンプソンサンプリング、敵対的生成ネットワークを用いた頑健性テスト、モンテカルロシミュレーションなどの手法により、最良の単一検知器を特定する適応的モデル選択枝。この二重の戦略は複数モデルの総合的な強みを活用し、データセット固有の特性に適応する。RAMSeSを評価し、F1スコアにおいて従来手法を上回ることを示す。",
+    "nextReads": [
+      {
+        "label": "TSB-UAD: An End-to-End Benchmark Suite for Univariate Time-Series Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Model Selection for Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Time Series: A Comprehensive Evaluation (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2602.22267v1": {
+    "titleJa": "物理ベースのデジタルツインに向けた熱水力プロセスのデータ駆動型監視",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "熱水力プロセスの監視を目的として、数値シミュレーションと機械学習を組み合わせた故障検知・診断のためのデジタルツインを開発している。プロセスパラメータの変化を検知しオンラインで推定するモジュールを提案している。",
+    "whatEn": "Develops a digital twin for fault detection and diagnosis in a thermal-hydraulic process, combining a numerical simulation of the system with machine learning modules that detect process parameter changes and estimate them online.",
+    "novel": "著者らは、物理シミュレーションと機械学習を組み合わせたデジタルツインの枠組みにより、プロセスパラメータ変化の検知と在線推定を行うモジュール群を提案したことを主な貢献として掲げている。",
+    "novelEn": "The authors position their contribution as a digital twin framework that couples physics-based simulation with machine learning, offering modules for detecting and estimating process parameter changes online.",
+    "method": "システムの数値シミュレーションと機械学習手法に基づき、プロセスパラメータ変化の検知とそのオンライン推定のための複数のモジュールを構成し、故障検知・診断アルゴリズムとして組み込む。",
+    "methodEn": "Builds several modules for detecting parameter changes and estimating them online, based on a numerical simulation of the system together with machine learning methods, forming the proposed fault detection and diagnosis algorithm.",
+    "validation": "単一の一回限りのパラメータ変化が生じる特定のテストシナリオで検証し、パラメータ変動の局在化と値の更新について良好な精度を示したと報告している。",
+    "validationEn": "Validated on one specific test scenario with a single one-off parameter change, reportedly showing good accuracy in localizing parameter variations and updating their values.",
+    "discussion": "アブストラクトは検証が単一のテストシナリオに限られる点を示しているが、他のシナリオや複数同時故障での挙動、数値的な精度指標については記述がない。",
+    "discussionEn": "The abstract validates only a single test scenario with one parameter change; behavior under other scenarios or simultaneous faults and specific accuracy values are not reported.",
+    "abstractJa": "生産プロセスのリアルタイム監視は、多くの産業に共通する課題である。これは、安全性、途切れない生産、高い効率水準の維持を確保するため、プロセス構成要素の監視とその予知保全を目的とする。物理システムをシミュレーションする高度なツールと機械学習モデルの台頭により、効率的なシステム監視のための数値ツールを設計する可能性が生まれている。この点において、デジタルツインの概念はこれらの課題に対する解決策を提供する適切な枠組みを示している。本論文の主な目的は、熱水力プロセスの監視の文脈において、故障検知と診断を対象とするそのようなデジタルツインを開発することである。システムの数値シミュレーションと機械学習手法に基づき、プロセスパラメータ変化の検知とそのオンライン推定のための様々なモジュールを提案する。提案する故障検知・診断アルゴリズムは、システム内の単一の一回限りのパラメータ変化が生じる特定のテストシナリオで検証された。数値結果は、パラメータ変動の局在化と値の更新に関して良好な精度を示した。",
+    "nextReads": [
+      {
+        "label": "Digital Twins: State of the Art Theory and Practice, Challenges, and Open Research Questions (2020)",
+        "id": null
+      },
+      {
+        "label": "Physics-Informed Machine Learning for Fault Diagnosis in Industrial Processes (2021)",
+        "id": null
+      },
+      {
+        "label": "Fault Detection and Diagnosis in Chemical Processes: A Review (2003)",
+        "id": null
+      }
+    ]
+  },
+  "2602.21459v1": {
+    "titleJa": "後方参照により引き起こされる正規表現のサービス拒否",
+    "domain": "structured",
+    "setting": null,
+    "task": "脆弱性検出",
+    "taskEn": "Vulnerability Detection",
+    "proposedMethod": "2PMFA",
+    "datasets": [
+      "Snort ruleset"
+    ],
+    "what": "後方参照を伴う正規表現（REwB）のサービス拒否脆弱性を初めて体系的に調べ、そのsemanticsを捉えるオートマトン2PMFAを導入して、超線形のバックトラッキングを引き起こす条件と脆弱性パターンを特定している。",
+    "whatEn": "The first systematic study of denial-of-service vulnerabilities in regular expressions with backreferences, introducing the Two-Phase Memory Automaton (2PMFA) to derive conditions for super-linear backtracking and to build detection and attack-construction algorithms.",
+    "novel": "著者らは、既存の検出器が脆弱性なしと報告する領域においても、後方参照がシンク曖昧性が線形であっても超線形の実行時間を引き起こす条件を導出した点を新規性として主張している。",
+    "novelEn": "The authors claim that backreferences can induce super-linear backtracking even when sink ambiguity is linear, a regime where existing detectors report no vulnerability, and derive necessary conditions for this behavior.",
+    "method": "REwBの意味論を正確に捉えるTwo-Phase Memory Automaton（2PMFA）を構築し、そこから必要条件を導出する。3つの脆弱性パターンに基づき、検出と攻撃構築のアルゴリズムを開発して実地で検証する。",
+    "methodEn": "Builds the Two-Phase Memory Automaton (2PMFA) to capture REwB semantics, derives necessary conditions for super-linear backtracking, identifies three vulnerability patterns, and develops detection and attack-construction algorithms.",
+    "validation": "Snortの侵入検知ルールセットを用いた評価で、二次以上の実行時間を持つ45件の未知のREwB脆弱性を特定した。さらにSnortに対する実用的な攻撃として、ルール評価の0.6〜1.2秒の遅延と、PCREのマッチング上限を利用したアラート回避を示したと報告している。",
+    "validationEn": "Evaluation on the Snort intrusion detection ruleset identifies 45 previously unknown REwB vulnerabilities with quadratic or worse runtime, and practical exploits slowing rule evaluation by 0.6-1.2 seconds and bypassing alerts via PCRE's matching limit.",
+    "discussion": "アブストラクトは評価対象をSnortのルールセットに限定しており、他の正規表現エンジンや実環境での影響範囲については記述がない。攻撃の実用性は報告された範囲に限られる。",
+    "discussionEn": "The abstract limits the evaluation to the Snort ruleset and does not address other regex engines or the broader real-world impact; the practicality of the exploits is limited to the reported scope.",
+    "abstractJa": "本論文は、後方参照を伴う正規表現（REwB）におけるサービス拒否（DoS）脆弱性に関する初の体系的研究を提示する。我々は、REwBの意味論を正確に捉えるオートマトンモデルであるTwo-Phase Memory Automaton（2PMFA）を導入する。このモデルを用いて、後方参照が、シンク曖昧性が線形であっても超線形のバックトラッキング実行時間を引き起こす必要条件を導出する。これは既存の検出器が脆弱性なしと報告する領域である。これらの条件に基づき、3つの脆弱性パターンを特定し、検出および攻撃構築のアルゴリズムを開発して、実地で検証する。Snort侵入検知ルールセットを用いた評価では、二次以上の実行時間を持つ45件のこれまで未知のREwB脆弱性を特定した。さらに、Snortに対する実用的な攻撃を示し、ルール評価を0.6〜1.2秒遅延させること、およびPCREのマッチング上限をトリガーしてアラートを回避することを実証した。",
+    "nextReads": [
+      {
+        "label": "ReDoS Detection with Ambiguity Analysis (2018)",
+        "id": null
+      },
+      {
+        "label": "Regular Expression Denial of Service (ReDoS) Attacks and Defenses (2018)",
+        "id": null
+      },
+      {
+        "label": "Snort: Lightweight Intrusion Detection for Networks (1999)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "2512.14935v1": {
+    "titleJa": "融合型AISOCによるクラウドセキュリティのAI活用：マルウェアとログ挙動の検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "AISOC",
+    "datasets": [],
+    "what": "クラウド環境のセキュリティオペレーションセンター（SOC）で大量かつ異種のテレメトリを効率的に処理するため、AWS上に構築したAI拡張型SOC（AISOC）を提案している。マルウェア検知器とログ異常検知器のスコアを較正・融合し、活動をNORMAL・SUSPICIOUS・HIGH_CONFIDENCE_ATTACKの3段階に振り分ける。",
+    "whatEn": "Proposes an AI-Augmented Security Operations Center (AISOC) on AWS that fuses calibrated scores from a malware detector and a log-anomaly detector to triage cloud activity into NORMAL, SUSPICIOUS, and HIGH_CONFIDENCE_ATTACK levels under tight budgets.",
+    "novel": "著者らは、クラウドネイティブな計測とML型検知を組み合わせ、単純で較正されたスコア融合によって、制約がありコストに敏感な環境でもクラウドSOCの能力を高められると主張している。",
+    "novelEn": "The authors claim that combining cloud-native instrumentation with ML-based detection, using simple calibrated score fusion, can enhance cloud SOC capabilities in constrained, cost-sensitive setups.",
+    "method": "AWS上のEC2インスタンス3台（攻撃者・防御者・監視）で構成し、Metasploitでリバースシェル侵入を模擬する。Filebeatが防御者のログをElasticsearchとKibanaに転送する。公開データセットで学習したマルウェア検知器と、敵対的バリアントを含む合成拡張ログで学習したログ異常検知器のスコアを較正して融合する。",
+    "methodEn": "Deploys three EC2 instances (attacker, defender, monitoring) on AWS and simulates a reverse-shell intrusion with Metasploit. Filebeat forwards defender logs to Elasticsearch and Kibana. Scores from a malware classifier trained on a public dataset and a log-anomaly detector trained on synthetically augmented logs with adversarial variants are calibrated and fused.",
+    "validation": "ホールドアウトテストにおいて、制御された条件下で融合によりマクロF1が最大1.00に達したと報告している。ただし、より雑多で多様な環境では性能が変動しうると述べている。",
+    "validationEn": "On held-out tests under controlled conditions, the fusion reportedly reaches a macro-F1 of up to 1.00, with the authors noting that performance may vary in noisier and more diverse environments.",
+    "discussion": "アブストラクトは結果が制御された条件下のものであり、より雑多で多様な環境では性能が変わりうることを明記している。公開マルウェアデータセットの名称、ログ異常検知器の具体的なモデル、評価環境の規模は記載されていない。",
+    "discussionEn": "The abstract states that the results are under controlled conditions and may vary in noisier, more diverse environments. It does not name the public malware dataset, specify the log-anomaly model, or describe the scale of the evaluated environment.",
+    "abstractJa": "クラウドセキュリティオペレーションセンター（SOC）は、洞察・可視性・制御を提供することで、クラウドガバナンス、リスク、コンプライアンスを実現する。クラウドSOCは、厳しい予算内に収めながら、弾力的かつ短命なリソースから生じる大量で異種混在のテレメトリを振り分けなければならない。本研究では、クラウドネイティブな計測とML型検知を組み合わせたAI拡張型SOC（AISOC）をAWS上に実装する。アーキテクチャは3台のAmazon EC2インスタンス（攻撃者、防御者、監視）で構成される。Metasploitでリバースシェル侵入を模擬し、Filebeatが防御者のログをElasticsearchとKibanaのスタックに転送して分析する。2つの分類器を学習する。1つは公開データセットで構築したマルウェア検知器、もう1つは敵対的バリアントを含む合成的に拡張されたログで学習したログ異常検知器である。スコアを較正して融合し、マルチモーダルな脅威インテリジェンスを生成するとともに、活動をNORMAL、SUSPICIOUS、HIGH_CONFIDENCE_ATTACKに振り分ける。ホールドアウトテストでは、制御された条件下で融合により高いマクロF1（最大1.00）が得られたが、より雑多で多様な環境では性能が変動しうる。これらの結果は、単純で較正された融合が、制約がありコストに敏感な環境においてクラウドSOCの能力を高めうることを示している。",
+    "nextReads": [
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning (2017)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2512.14615v2": {
+    "titleJa": "ネットワーク異常検知のための階層的永続速度：理論と暗号資産市場への応用",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "OW-HNPV",
+    "datasets": [
+      "Ethereum transaction networks"
+    ],
+    "what": "時変ネットワークにおける構造的異常を検知するため、永続図の変化速度に着目した位相的データ解析手法OW-HNPVを提案している。Ethereum取引ネットワークの暗号資産異常検知で、7日間の価格変動予測のAUCが最大10.4%向上したと報告している。",
+    "whatEn": "Introduces OW-HNPV, a topological data analysis method that uses the rate at which features appear and disappear in persistence diagrams to detect structural anomalies in time-varying networks, reporting up to a 10.4% AUC gain for 7-day cryptocurrency price-movement prediction on Ethereum transaction networks.",
+    "novel": "著者らは、累積的な位相的存在量ではなく永続図の速度に基づく視点を初めて導入したと主張し、重なりに基づく重み付けによって自動的にノイズを抑えられる点と、数学的な安定性を示した点を新規性として挙げている。",
+    "novelEn": "The authors claim to introduce the first velocity-based perspective on persistence diagrams, in contrast to cumulative topological presence, with overlap-based weighting that automatically downweights noise and a claimed mathematical stability result.",
+    "method": "永続図上で特徴の出現と消滅の速度を測り、重なりに基づく重みで重み付けして階層的に正規化したOW-HNPVを構成する。その安定性を理論的に示し、異なる特徴タイプのネットワーク間の比較にも適用できるとしている。",
+    "methodEn": "Constructs OW-HNPV by measuring the rate at which features appear and disappear on persistence diagrams, applying overlap-based weighting and hierarchical normalization. The authors state a theoretical stability property that holds even when comparing networks with different feature types.",
+    "validation": "2017年5月から2018年5月までのEthereum取引ネットワークで、7日間の価格変動予測においてベースラインに対しAUCが最大10.4%向上したと報告している。平均Betti数ベクトル、永続ランドスケープ、永続イメージとの比較では、速度ベースの要約が中長期（4〜7日）の予測に優れ、OW-HNPVが予測期間全体で最も安定した性能を示したとされる。",
+    "validationEn": "On Ethereum transaction networks (May 2017 to May 2018), OW-HNPV reportedly achieves up to a 10.4% AUC gain over baseline models for 7-day price-movement prediction. Against Vector of Averaged Bettis, persistence landscapes, and persistence images, the authors report that velocity-based summaries perform well at 4 to 7 day horizons, with OW-HNPV giving the most consistent performance across horizons.",
+    "discussion": "アブストラクトは、暗号資産の価格予測という下流タスクでの評価を示しており、一般的な異常検知ベンチマークでの評価は示されていない。ベースラインモデルの具体的な内容や、予測精度の絶対値は記載されていない。",
+    "discussionEn": "The abstract evaluates the method on a downstream cryptocurrency price-prediction task rather than on general anomaly-detection benchmarks. It does not specify the baseline models or report absolute predictive metrics.",
+    "abstractJa": "我々は、重なり重み付き階層的正規化永続速度（OW-HNPV）を導入する。これは時変ネットワークにおける異常検知のための新しい位相的データ解析手法である。累積的な位相的存在量を測定する既存手法とは異なり、我々は永続図に対する初の速度ベースの視点を導入し、特徴が出現・消滅する速度を測定する。重なりに基づく重み付けにより、ノイズを自動的に抑制する。また、OW-HNPVが数学的に安定であることを示す。異なる特徴タイプを持つネットワークの永続図を比較する場合でも、制御された予測可能な振る舞いを示す。2017年5月から2018年5月までのEthereum取引ネットワークに適用したところ、OW-HNPVは暗号資産の異常検知で優れた性能を示し、7日間の価格変動予測においてベースラインモデルに対しAUCが最大10.4%向上した。平均Betti数ベクトル（VAB）、永続ランドスケープ、永続イメージを含む確立された手法と比較すると、速度ベースの要約は中長期（4〜7日）の予測で優れており、OW-HNPVは予測期間全体で最も一貫して安定した性能を示した。結果は、動的ネットワークにおける構造的異常の検出にはトポロジーの速度をモデル化することが重要であることを示している。",
+    "nextReads": [
+      {"label": "Persistence Images: A Stable Vector Representation of Persistent Homology (2017)", "id": null},
+      {"label": "Persistence Landscapes: A Statistical Framework for Persistent Homology (2015)", "id": null},
+      {"label": "Ethereum: A Secure Decentralised Generalised Transaction Ledger (2014)", "id": null}
+    ]
+  },
+  "2512.14604v2": {
+    "titleJa": "LLmFPCA-detect：疎な縦断テキストにおける局所的根拠を伴う較正済み異常検知",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "LLmFPCA-detect",
+    "datasets": [
+      "Amazon customer reviews"
+    ],
+    "what": "時間的にまばらに観測される同一個体のテキストデータから、参照集団と比べて異常な履歴を持つ個体を検知し、その検知を支える期間を局所化する手法LLmFPCA-detectを提案している。各ウィンドウを局所的に採点し、全ウィンドウを同時に較正することで誤検知率の上限を保証すると主張している。",
+    "whatEn": "Proposes LLmFPCA-detect for sparse, longitudinal text data, which flags individuals whose histories are unusual relative to a reference population and localizes the periods supporting each flag, with calibration claimed to bound false flags in finite samples.",
+    "novel": "著者らは、履歴全体の再構成から証拠を求めると変化が無関係な期間にも波及する問題を指摘し、各ウィンドウを自身の観測だけで採点する設計と、全ウィンドウを参照個体の最大ウィンドウスコアで同時較正する手続きにより、有限標本でも誤検知の上限を保証できると主張している。",
+    "novelEn": "The authors argue that scoring from a reconstruction of the whole history lets localized changes leak into unchanged periods. They claim that window-local scoring combined with joint calibration via the maximum window score gives finite-sample guarantees on false flags without requiring a correctly specified trajectory model.",
+    "method": "大規模言語モデル（LLM）などの固定された測定器でテキストを数値ベクトルに変換し、疎な多変量関数型主成分分析を適用する。各事前指定ウィンドウを、そのウィンドウ内の観測のみで採点し、参照個体ごとの最大ウィンドウスコアを用いて全ウィンドウを同時に較正する。",
+    "methodEn": "Maps each text to a numerical vector with a fixed measurement instrument such as an LLM, then applies sparse multivariate functional PCA. Each prespecified window is scored using only observations inside it, and all windows are jointly calibrated using the maximum window score for each reference subject.",
+    "validation": "シミュレーションで、提案手法は検出力と変化のない期間の保護の両方で、ほぼ全ての設定において競合手法を上回ったと報告している。Amazonの顧客レビューへの応用では、どのレビュー担当者にフラグが立つか、各フラグを支える期間の特定、および判定を控える場合の扱いを示している。",
+    "validationEn": "Simulations reportedly show the method outperforming competing approaches in both power and protection of unchanged periods across nearly all settings. An application to Amazon customer reviews illustrates flagged reviewers, supporting periods for each flag, and abstention.",
+    "discussion": "アブストラクトは、交換可能性（異常のない参照対象と検査対象）を前提とした保証であることを示している。軌道モデルの正しい指定は不要とされるが、交換可能性が成り立たない場合の挙動は記載されていない。また、LLMの選択が結果に与える影響の詳細は記載されていない。",
+    "discussionEn": "The guarantees rely on exchangeability of anomaly-free reference and test subjects, which the abstract states as an assumption. The abstract does not discuss behavior when exchangeability fails or how the choice of LLM affects results in detail.",
+    "abstractJa": "臨床記録、社会福祉の事例記録、顧客レビューなど、同一個体についてまばらに観測されるテキスト値データはよく見られる。このような疎な縦断テキストをスクリーニングするには二つの推論課題がある。一つは、履歴が参照集団と比べて異常な個体を検知すること、もう一つは、各検知の根拠となる観測期間を局所化することである。証拠を、履歴全体の当てはめ再構成から計算すると、局所的な変化が変化のない期間にも波及し、正しい検知が誤った期間に帰属されてしまう。そこで我々は、大規模言語モデル（LLM）などの固定された測定器で各テキストを数値ベクトルに写像し、得られた測定値に疎な多変量関数型主成分分析を適用するLLmFPCA-detectを提案する。各事前指定ウィンドウは、そのウィンドウ内の観測のみで採点し、全ウィンドウは参照個体ごとの最大ウィンドウスコアを用いて同時に較正する。異常のない参照対象と検査対象が交換可能であるとき、異常のない対象に誤ってフラグを立てる確率は公称水準以下に抑えられる。履歴の一部のみが変化し、変化のない同じ履歴が参照対象と交換可能である場合には、変化のないウィンドウを報告する確率も同じ水準で抑えられる。これらの保証は、軌道モデルが正しく指定されていなくても有限標本で成り立つ。シミュレーションでは、提案手法がほぼすべての設定で、検出力と変化のない期間の保護の両面で競合手法を上回った。テキスト由来の測定値では、LLMパイプライン全体が、感情分析や埋め込みによるパイプラインよりも埋め込まれた変化をより頻繁に検出した。Amazonの顧客レビューへの応用では、レビュー担当者にどのようにフラグが立つか、各フラグを支える期間がどのように特定されるか、そして判定を控える場合について示す。",
+    "nextReads": [
+      {"label": "Functional Data Analysis (2005)", "id": null},
+      {"label": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification (2021)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2512.14477v1": {
+    "titleJa": "TACK Tunnel Data（TTD）：トンネル欠陥検出のための深層学習ベンチマークデータセット",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "TTD",
+    "datasets": [
+      "TACK Tunnel Data (TTD)"
+    ],
+    "what": "3種類のトンネル覆工の注釈付き画像からなる公開データセットTTDを提案している。ひび割れ、漏水、浸水といった典型的な欠陥を対象とし、教師あり・半教師あり・教師なしの各手法を支援することを狙っている。",
+    "whatEn": "Introduces TACK Tunnel Data (TTD), a publicly available dataset of annotated images of three tunnel linings with cracks, leaching, and water infiltration, designed to support supervised, semi-supervised, and unsupervised defect detection and segmentation.",
+    "novel": "著者らは、トンネル点検向けの領域固有データの不足を解消する、公開されたアノテーション付きデータセットを提供する点を新規性として主張している。また、質感や施工方法の多様性により、トンネル種別をまたぐ汎化や転移の検証が可能になるとしている。",
+    "novelEn": "The authors claim novelty in providing a new, publicly available annotated dataset addressing the scarcity of domain-specific tunnel data, with texture and construction diversity enabling studies of generalization and transferability across tunnel types.",
+    "method": "モバイルマッピングシステムで取得したトンネル覆工の画像を、ひび割れ、漏水、浸水の欠陥ごとに注釈付けしたデータセットとして構築する。欠陥検出とセグメンテーションに用いられることを想定している。",
+    "methodEn": "Builds a dataset of annotated tunnel lining images from three different tunnel linings, labeled for cracks, leaching, and water infiltration, intended for defect detection and segmentation research.",
+    "validation": "アブストラクトには、データセットを用いた手法の定量的な評価結果は記載されていない。データセットが多様な質感と施工方法を含み、モデルの汎化や転移の研究を可能にすると述べている。",
+    "validationEn": "The abstract does not report quantitative benchmark results. It states that the dataset's diversity in texture and construction techniques enables investigation of model generalization and transferability across tunnel types.",
+    "discussion": "アブストラクトには、データセットの画像枚数、撮影条件、注釈の方法、ベースライン手法の性能は記載されていない。データセットの利用は学習の枠組みに依存するため、学習設定は特定されていない。",
+    "discussionEn": "The abstract omits image counts, capture conditions, annotation protocol, and baseline performance. It does not specify a learning setting because the dataset is said to support several.",
+    "abstractJa": "トンネルは交通インフラの重要な要素であるが、ひび割れなどの経年劣化や損傷の影響を受けやすくなっている。安全性を確保するには定期的な点検が必要であるが、従来の手作業による手続きは時間がかかり、主観的で、費用も高い。移動計測システムと深層学習（DL）の最近の進歩により、自動化された外観点検が可能になってきている。しかし、トンネルデータセットの不足によってその有効性は制限されている。本論文は、典型的な欠陥であるひび割れ、漏水、浸水を捉えた、3種類の異なるトンネル覆工の注釈付き画像を含む、新たな公開データセットを紹介する。このデータセットは、欠陥検出とセグメンテーションのための教師あり、半教師あり、教師なしのDL手法を支援するよう設計されている。質感や施工技術の多様性により、モデルの汎化性とトンネル種別をまたぐ転移性の検討も可能になる。領域固有データの決定的な不足に対処することで、本データセットは自動化されたトンネル点検と、より安全で効率的なインフラ維持管理戦略の推進に貢献する。",
+    "nextReads": [
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2021)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2512.14422v1": {
+    "titleJa": "BATADALデータセットを用いた水道配水システムにおけるサイバー攻撃検知のためのハイブリッドアンサンブル手法",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "BATADAL"
+    ],
+    "what": "水道配水システム（WDS）の制御システムに対するサイバー攻撃を、ランダムフォレスト、XGBoost、LSTMを組み合わせたスタッキング型アンサンブルで検知する手法を提案している。アブストラクトでは、攻撃クラスのF1とAUCで単独モデルより高い性能を示したと報告している。",
+    "whatEn": "Proposes a hybrid ensemble for detecting cyber-attacks in water distribution systems on the BATADAL benchmark, combining Random Forest, XGBoost, and LSTM via averaging and stacking with a logistic-regression meta-learner, reporting higher attack-class F1 and AUC than the single base learners.",
+    "novel": "著者らは、機械学習と深層学習の補完的な能力を組み合わせた異種スタッキングにより、時間依存性のある産業システムで精度と汎化性を両立できると主張している。",
+    "novelEn": "The authors argue that heterogeneous stacking of machine learning and deep learning models, combining their complementary strengths, can balance precision and generalization for cyber-attack detection in time-dependent industrial systems.",
+    "method": "ランダムフォレストで重要な予測因子を選び、それを時間的・統計的特徴に変換する。クラス不均衡にはSMOTEを用いる。ランダムフォレスト、XGBoost、LSTMの三つの基本学習器を比較し、単純平均と、ロジスティック回帰をメタ学習器とするスタッキングの計七種類のアンサンブルを評価する。",
+    "methodEn": "Random Forest identifies top predictors, which are converted into temporal and statistical features. SMOTE addresses class imbalance. Three base learners (Random Forest, XGBoost, LSTM) are compared, and seven ensemble types using simple averaging and stacking with a logistic-regression meta-learner are evaluated.",
+    "validation": "アブストラクトによれば、単独のLSTMは性能が低く（F1 = 0.000、AUC = 0.4460）、XGBoostはF1 = 0.7470、AUC = 0.9684と良好であった。ランダムフォレスト、XGBoost、LSTMの階層的スタッキングアンサンブルは、攻撃クラスのF1が0.7205、AUCが0.9826で最も高かったと報告している。",
+    "validationEn": "According to the abstract, the single LSTM performs poorly (F1 = 0.000, AUC = 0.4460), while XGBoost performs well (F1 = 0.7470, AUC = 0.9684). The stacked ensemble of Random Forest, XGBoost, and LSTM reportedly scores highest on the attack class, with F1 of 0.7205 and AUC of 0.9826.",
+    "discussion": "アブストラクトは、クラス不均衡、多変量の時間依存性、巧妙な攻撃という課題を挙げている。評価は単一のベンチマークデータセットに限られ、他のWDSや実運用環境での汎化は示されていない。数値は論文のアブストラクトの記載に基づくものであり、ベースラインの詳細な条件は記載されていない。",
+    "discussionEn": "The abstract highlights class imbalance, multivariate temporal dependence, and stealthy attacks as challenges. The evaluation appears limited to one benchmark, and the abstract does not show generalization to other water systems or live deployment. The reported figures come from the abstract, and detailed baseline conditions are not given.",
+    "abstractJa": "重要なインフラを管理する産業用制御システム、とりわけ水道配水システム（WDS）のサイバーセキュリティは、デジタル接続の拡大とともにますます重要になっている。BATADALベンチマークデータは侵入検知技術を試験する良い情報源であるが、クラス数の不均衡、多変量の時間依存性、巧妙な攻撃など、いくつかの重要な問題を抱えている。本研究は、機械学習と深層学習モデルの補完的な能力を用いて、WDSにおけるサイバー攻撃の検知能力を高めるハイブリッドアンサンブル学習モデルを検討する。ランダムフォレスト、XGBoost、LSTMネットワークという三つの基本学習器を厳密に比較し、単純平均およびロジスティック回帰をメタ学習器とするスタッキングによる七種類のアンサンブルを評価する。ランダムフォレストによる分析で有力な予測因子を特定し、それを時間的・統計的特徴に変換した。クラス不均衡の克服にはSMOTE（Synthetic Minority Oversampling Technique）を用いた。分析によると、単独のLSTMモデルは性能が低く（F1 = 0.000、AUC = 0.4460）、木ベースのモデル、特にXGBoostは良好な性能（F1 = 0.7470、AUC = 0.9684）を示す。ランダムフォレスト、XGBoost、LSTMを積み上げたハイブリッドなスタッキングアンサンブルは、攻撃クラスのF1スコアが0.7205、AUCが0.9826で最も高く、モデル間の精度と汎化性のバランスを異種スタッキングによって達成できることを示している。提案するフレームワークは、時間依存性のある産業システムにおけるサイバー攻撃検知のための頑健で拡張可能な解決策を確立し、重要インフラの安全な運用を支えるため、時間的学習とアンサンブルの多様性を統合している。",
+    "nextReads": [
+      {"label": "Random Forests (2001)", "id": null},
+      {"label": "XGBoost: A Scalable Tree Boosting System (2016)", "id": null},
+      {"label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)", "id": null}
+    ]
+  },
+  "2512.14078v1": {
+    "titleJa": "FusAD：汎用時系列解析のための時間周波数融合と適応的ノイズ除去",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "時系列解析",
+    "taskEn": "Time Series Analysis",
+    "proposedMethod": "FusAD",
+    "datasets": [],
+    "what": "分類、予測、異常検知に共通して使える時系列の統一解析フレームワークFusADを提案している。フーリエ変換とウェーブレット変換を統合する適応的時間周波数融合と、適応的ノイズ除去、マスク事前学習を組み合わせている。",
+    "whatEn": "Proposes FusAD, a unified framework for time series analysis covering classification, forecasting, and anomaly detection. It combines adaptive time-frequency fusion of Fourier and Wavelet transforms, adaptive denoising, and masked pre-training.",
+    "novel": "著者らは、単一タスクや特定のデータ型に特化した従来の手法と異なり、多タスクに対応し、多様な時系列型を統合して扱える汎用的な統一フレームワークを主張している。",
+    "novelEn": "The authors claim that, unlike approaches tailored to single tasks or specific data types, FusAD offers a unified framework that handles multi-task modeling and integrates diverse time series types.",
+    "method": "フーリエ変換とウェーブレット変換を統合する適応的時間周波数融合で大域的・局所的かつ多スケールの特徴を捉え、適応的ノイズ除去機構で各種ノイズを自動的に検知・除去する。さらに、汎用的な情報融合・復号構造とマスク事前学習を組み合わせ、多粒度の表現を学習・転移する。",
+    "methodEn": "An adaptive time-frequency fusion mechanism integrates Fourier and Wavelet transforms to capture global-local and multi-scale features, and an adaptive denoising mechanism filters various noise types. A general fusion and decoding structure combined with masked pre-training learns and transfers multi-granularity representations.",
+    "validation": "主要な時系列ベンチマークにおける分類、予測、異常検知タスクで、最先端モデルを一貫して上回り、高い効率性とスケーラビリティを維持したと報告している。",
+    "validationEn": "Extensive experiments reportedly show FusAD consistently outperforming state-of-the-art models on mainstream time series benchmarks for classification, forecasting, and anomaly detection, while maintaining high efficiency and scalability.",
+    "discussion": "アブストラクトは、ベンチマーク名、数値的な結果、計算コストの詳細、異常検知の評価指標を記載していない。多タスク統一の主張は示されているが、タスク間の性能トレードオフについては触れていない。",
+    "discussionEn": "The abstract does not name the benchmarks, report numerical results, or give computational cost details. It does not discuss possible trade-offs between tasks in the unified model.",
+    "abstractJa": "時系列解析は金融、医療、産業、気象などの分野で重要な役割を果たし、分類、予測、異常検知といった主要なタスクを支えている。近年、深層学習モデルはこれらの分野で目覚ましい進歩を遂げているが、効率的で、多タスクに対応でき、汎化可能な時系列解析の統一フレームワークを構築することは依然として大きな課題である。既存の手法は単一のタスクや特定のデータ型に合わせて作られていることが多く、多タスクモデリングを同時に扱い、多様な時系列の種類にわたって情報を効果的に統合することが難しい。さらに、実世界のデータはノイズ、複雑な周波数成分、多スケールの動的パターンの影響を受けることが多く、頑健な特徴抽出と解析をより難しくしている。これらの課題に対処するため、多様な時系列タスクのために設計された統一解析フレームワークFusADを提案する。FusADは、大域的・局所的特徴と多スケールの動的特徴を効率的に捉えるために、フーリエ変換とウェーブレット変換を統合した適応的時間周波数融合機構を備える。適応的ノイズ除去機構により、各種ノイズを自動的に検知・除去し、重要な系列変動を強調して、複雑な環境での頑健な特徴抽出を可能にする。さらに、汎用的な情報融合・復号構造をマスク事前学習と組み合わせ、多粒度表現の効率的な学習と転移を促進する。主要な時系列ベンチマークにおける分類、予測、異常検知のタスクで、FusADが最先端モデルを一貫して上回り、高い効率性とスケーラビリティを維持することを示す。コードはhttps://github.com/zhangda1018/FusADで公開されている。",
+    "nextReads": [
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis (2022)", "id": null},
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": null}
+    ]
+  },
+  "2512.14023v1": {
+    "titleJa": "ハイブリッドなユークリッド・SPD多様体グラフニューラルネットワークによる多変量時系列予測",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列予測",
+    "taskEn": "Time Series Forecasting",
+    "proposedMethod": "HSMGNN",
+    "datasets": [],
+    "what": "多変量時系列（MTS）の予測のため、ユークリッド空間とリーマン空間（対称正定値多様体）を組み合わせたグラフニューラルネットワークHSMGNNを提案している。予測精度は最先端のベースラインに対し最大13.8%向上したと報告している。",
+    "whatEn": "Proposes HSMGNN, a graph neural network for multivariate time series forecasting that represents data in hybrid Euclidean and Riemannian (SPD manifold) spaces, reporting up to a 13.8% forecasting accuracy improvement over state-of-the-art baselines.",
+    "novel": "著者らは、ハイブリッドな幾何表現を用いてMTS予測を行った最初の研究であると主張している。",
+    "novelEn": "The authors claim to be the first to leverage hybrid geometric representations for multivariate time series forecasting.",
+    "method": "Submanifold-Cross-Segment（SCS）埋め込みで入力を両空間に写像し、Adaptive-Distance-Bank（ADB）層で学習可能なメモリを用いてリーマン距離の計算コストを抑える。さらに、Fusion Graph Convolutional Network（FGCN）で二つの空間の特徴を学習可能な融合演算子により統合する。",
+    "methodEn": "A Submanifold-Cross-Segment (SCS) embedding projects the input into Euclidean and Riemannian spaces. An Adaptive-Distance-Bank (ADB) layer with trainable memory reduces the cost of Riemannian distance, and a Fusion Graph Convolutional Network (FGCN) integrates the dual-space features with a learnable fusion operator.",
+    "validation": "三つのベンチマークデータセットで実験し、予測精度が最先端のベースラインに対し最大13.8%向上したと報告している。",
+    "validationEn": "Experiments on three benchmark datasets reportedly show up to a 13.8% improvement in forecasting accuracy over state-of-the-art baselines.",
+    "discussion": "アブストラクトは、ベンチマークの名称、評価指標、ベースラインの内訳、計算コストの詳細を記載していない。予測タスクの研究であり、異常検知の評価は示されていない。",
+    "discussionEn": "The abstract does not name the benchmark datasets, metrics, or baselines, and it gives no computational cost figures. The work addresses forecasting, and the abstract does not evaluate anomaly detection.",
+    "abstractJa": "多変量時系列（MTS）予測は、交通管理や予知保全などさまざまな実世界の応用で重要な役割を果たす。既存の手法は、MTSデータをユークリッド空間またはリーマン空間のいずれかでモデル化することが多く、実世界のデータに内在する多様な幾何構造や複雑な時空間依存性を捉える能力が制限されている。この制約を克服するため、我々は、ハイブリッドなユークリッド・リーマン空間の枠組みでデータの幾何を捉えるグラフニューラルネットワークモデル、ハイブリッド対称正定値多様体グラフニューラルネットワーク（HSMGNN）を提案する。我々の知る限り、本研究は、MTS予測においてハイブリッドな幾何表現を活用した最初の研究であり、幾何学的性質の表現力が高く包括的なモデル化を可能にする。具体的には、Submanifold-Cross-Segment（SCS）埋め込みを導入し、入力のMTSをユークリッド空間とリーマン空間の両方に写像することで、異なる幾何学的領域にわたる時空間変動を捉える。リーマン距離の高い計算コストを軽減するため、学習可能なメモリ機構を備えたAdaptive-Distance-Bank（ADB）層をさらに設計する。最後に、Fusion Graph Convolutional Network（FGCN）を考案し、学習可能な融合演算子を通じて二つの空間の特徴を統合し、正確な予測を行う。三つのベンチマークデータセットでの実験により、HSMGNNが予測精度において最先端のベースラインに対し最大13.8%の改善を達成することを示す。",
+    "nextReads": [
+      {"label": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling (2019)", "id": null},
+      {"label": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting (2017)", "id": null},
+      {"label": "A Riemannian Framework for Analysis of SPD Matrices in Machine Learning (2017)", "id": null}
+    ]
+  },
+  "2512.13671v2": {
+    "titleJa": "AgentIAD：適応的メモリ拡張によるエージェント型産業異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AgentIAD",
+    "datasets": [
+      "MMAD"
+    ],
+    "what": "産業用の外観検査における異常検知を、視覚言語モデルが反復的に証拠を集めて推論するエージェント型フレームワークAgentIADとして提案している。局所拡大、外部知識の検索、比較検索という複数のツールを、単一の行動空間で扱う。",
+    "whatEn": "Proposes AgentIAD, an agentic vision-language framework for industrial anomaly detection that iteratively gathers evidence through a unified action space of tools, including a perceptive zoomer for local analysis, a web searcher, and a comparative retriever.",
+    "novel": "著者らは、単一パスの視覚言語モデルと異なり、推論中に能動的に補完的な証拠を取得できる、ツールを用いた反復的な知覚・行動推論を新規性として主張している。",
+    "novelEn": "The authors claim novelty in enabling a vision-language model to actively acquire complementary evidence during inference through iterative perception-action reasoning with tools, rather than a single-pass prediction.",
+    "method": "視覚メモリ（Perceptive Zoomer）、取得メモリ（Web SearcherとComparative Retriever）をツールとして用いる。まずツール認識型の教師ありファインチューニングで構造化された推論と行動を獲得し、続いてエージェント型の強化学習で長い期間の意思決定方針を洗練する二段階学習を採用している。",
+    "methodEn": "The agent uses a visual memory tool (Perceptive Zoomer) and retrieved-memory tools (Web Searcher and Comparative Retriever). Training is two-stage: tool-aware supervised fine-tuning initializes reasoning and memory-access behaviors, followed by agentic reinforcement learning to refine long-horizon decision policies.",
+    "validation": "同じバックボーンの条件で、MMADベンチマークにおいて従来の最先端手法に対し分類精度が5.92%向上し、より信頼性が高く解釈可能な異常分析を提供したと報告している。",
+    "validationEn": "Under the same backbone, AgentIAD reportedly improves classification accuracy by 5.92% over the previous state-of-the-art method on the MMAD benchmark, while providing more reliable and interpretable anomaly analysis.",
+    "discussion": "アブストラクトは、疎な教師のもとで方針を学習する必要性を挙げているが、教師データの量や種類の詳細は記載されていない。外部の検索ツールを使う設計のため、推論時の遅延や運用上の制約は触れられていない。",
+    "discussionEn": "The abstract notes that policies must be learned under sparse supervision but does not describe the amount or type of labels. Because the agent uses external web search, inference latency and operational constraints are not discussed.",
+    "abstractJa": "産業異常検知（IAD）は、多くの欠陥が微細で局所化されているため困難であり、単一パスの視覚言語モデル（VLM）はそれを捉えきれないことが多い。さらに、既存の手法は推論中に補完的な証拠を能動的に取得する仕組みを欠いている。我々は、統一された行動空間を通じて反復的な産業検査を可能にするエージェント型視覚言語フレームワークAgentIADを提案する。エージェントは検査中に二種類のメモリに動的にアクセスする。微細な局所解析のための視覚メモリとしてPerceptive Zoomer（PZ）を、外部知識の取得と個体間の照合のための取得メモリとしてWeb Searcher（WS）とComparative Retriever（CR）を用いる。この設計により、モデルは多段階の知覚・行動推論を通じて証拠を段階的に集めることができる。疎な教師のもとでそのような方針を効果的に学習するため、AgentIADは二段階の学習戦略を採用する。まず、ツールを意識した教師ありファインチューニングにより構造化された推論とメモリアクセスの振る舞いを初期化し、その後、エージェント型の強化学習により長期的な意思決定方針を洗練する。大規模な実験により、同じバックボーンの条件で、AgentIADはMMADベンチマークにおいて従来の最先端手法に対して分類精度を5.92%向上させ、より信頼性が高く解釈可能な異常分析を提供することが示されている。",
+    "nextReads": [
+      {"label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2021)", "id": null},
+      {"label": "MMAD: A Comprehensive Benchmark for Multimodal Large Language Models in Industrial Anomaly Detection (2024)", "id": null},
+      {"label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)", "id": null}
+    ]
+  }
+}

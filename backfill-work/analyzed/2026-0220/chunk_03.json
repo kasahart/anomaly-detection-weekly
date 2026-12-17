@@ -1,0 +1,217 @@
+{
+  "2602.15552v1": {
+    "titleJa": "生成的テスト入力生成における潜在空間の正則化",
+    "domain": "image",
+    "setting": null,
+    "task": "テスト入力生成",
+    "taskEn": "Test Input Generation",
+    "proposedMethod": null,
+    "datasets": [
+      "MNIST",
+      "Fashion MNIST",
+      "CIFAR-10"
+    ],
+    "what": "スタイルベースGANの潜在空間をトランケーションで正則化したとき、深層学習画像分類器の境界テストに用いる生成テスト入力の品質（妥当性・多様性・故障検出能力）がどう変わるかを調べている。",
+    "whatEn": "Studies how truncation-based regularization of the latent space in style-based GANs affects the quality (validity, diversity, and fault detection) of generated test inputs for boundary testing of deep learning image classifiers.",
+    "novel": "著者らは、二分探索最適化を伴う潜在コードの混合が、ランダムな潜在トランケーションよりも高い故障検出率を示し、多様性と妥当性も改善すると主張している。",
+    "novelEn": "The authors claim that latent code mixing with binary-search optimization yields a higher fault detection rate than random latent truncation, while also improving diversity and validity.",
+    "method": "スタイルベースGANを生成器として用い、二分探索最適化を伴う潜在コードの混合と、ランダムな潜在トランケーションという2つのトランケーション戦略を比較して、境界テスト用の入力を生成する。",
+    "methodEn": "Uses style-based GANs as the generator and compares two truncation strategies, latent code mixing with binary-search optimization and random latent truncation, to produce inputs for boundary testing.",
+    "validation": "MNIST、Fashion MNIST、CIFAR-10の3つのデータセットで深層学習画像分類器の境界テストを行い、妥当性・多様性・故障検出率を評価したと報告されている。",
+    "validationEn": "Evaluates boundary testing of deep learning image classifiers on MNIST, Fashion MNIST, and CIFAR-10, assessing validity, diversity, and fault detection rate.",
+    "discussion": "アブストラクトには、具体的な故障検出率の数値、各データセットでの比較の詳細、評価に用いた分類器の構成、およびテスト入力の妥当性判定方法は記載されていない。",
+    "discussionEn": "The abstract does not report specific fault detection rates, per-dataset comparison details, the classifier architectures evaluated, or how input validity was judged.",
+    "abstractJa": "本研究は、トランケーションによる潜在空間の正則化が、深層学習分類器向けに生成されるテスト入力の品質に与える影響を調査する。最先端の生成手法であるスタイルベースGANを用い、妥当性、多様性、故障検出能力の3つの観点から品質を評価する。MNIST、Fashion MNIST、CIFAR-10の3つのデータセットにおいて、深層学習画像分類器の境界テストに本手法を適用する。二分探索最適化を伴う潜在コードの混合と、生成的探索のためのランダムな潜在トランケーションという2つのトランケーション戦略を比較する。実験の結果、潜在コードの混合を用いた手法はランダムなトランケーションより高い故障検出率を示し、同時に多様性と妥当性も改善することが示された。",
+    "nextReads": [
+      {"label": "Generative Test Input Generation for Deep Learning Classifiers (2023)", "id": null},
+      {"label": "Style-Based Generator Architecture for Generative Adversarial Networks (2019)", "id": null},
+      {"label": "DeepHyperion: Exploring the Feature Space of Deep Learning-Based Systems through Illumination Search (2021)", "id": null}
+    ]
+  },
+  "2603.13237v1": {
+    "titleJa": "ゼロデイ不正検知のための二経路生成フレームワーク（銀行システム）",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "銀行取引において、低遅延のリアルタイム異常検知と、オフラインの敵対的学習（WGAN-GP）による不正シナリオの合成を分離した二経路生成フレームワークにより、ゼロデイ不正への対応を目指している。",
+    "whatEn": "Proposes a dual-path generative framework for banking fraud detection that separates low-latency real-time anomaly detection from offline adversarial training, aiming to address zero-day fraud.",
+    "novel": "著者らは、再構成誤差に基づくVAEによる正当取引の多様体学習と、非同期のWGAN-GPによる不正シナリオの合成を組み合わせ、離散データにはGumbel-Softmaxを用い、不確実性の高い取引にのみSHAPを起動するトリガー型の説明可能性機構を導入した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining a VAE-based legitimate transaction manifold with asynchronous WGAN-GP scenario synthesis, using Gumbel-Softmax for discrete banking features, and activating SHAP explanations only for high-uncertainty transactions.",
+    "method": "VAEで再構成誤差に基づく正当取引の多様体を構築し、並行して勾配ペナルティ付きWGAN（WGAN-GP）で高エントロピーな不正シナリオを合成して検出境界をストレステストする。離散的な加盟店カテゴリコードの扱いにGumbel-Softmax推定量を用い、不確実性が高い取引についてのみSHAPによる説明を生成する。",
+    "methodEn": "A VAE models the legitimate transaction manifold via reconstruction error, while an asynchronous WGAN-GP synthesizes fraud scenarios to stress-test detection boundaries. A Gumbel-Softmax estimator handles discrete features such as Merchant Category Codes, and SHAP explanations are triggered only for high-uncertainty transactions.",
+    "validation": "アブストラクトでは、推論遅延が50ms未満に収まることが設計上の目標として述べられているが、検出精度に関する実験結果や比較評価の具体的な報告は示されていない。",
+    "validationEn": "The abstract states an inference latency target below 50 ms, but does not report detection accuracy or comparative experimental results.",
+    "discussion": "アブストラクトには、実データでの評価結果、使用したデータセット、検出精度、ベースラインとの比較、およびGDPR準拠性の具体的な検証は記載されていない。",
+    "discussionEn": "The abstract does not report empirical results, datasets used, detection accuracy, baseline comparisons, or concrete verification of GDPR compliance.",
+    "abstractJa": "高頻度の銀行取引環境では、低遅延の不正検知と、GDPRが求める説明可能性との間に重大なトレードオフが存在する。従来のルールベースおよび識別モデルは、極端なクラス不均衡と過去事例の欠如により「ゼロデイ」攻撃への対応に苦慮している。本論文は、リアルタイムの異常検知を、オフラインの敵対的学習から切り離す二経路生成フレームワーク（Dual-Path Generative Framework）を提案する。本アーキテクチャは、再構成誤差に基づいて正当な取引の多様体を構築する変分オートエンコーダ（VAE）を用い、50ミリ秒未満の推論遅延を確保する。並行して、勾配ペナルティ付きWasserstein GAN（WGAN-GP）を非同期に動かし、検出境界をストレステストするための高エントロピーな不正シナリオを合成する。さらに、加盟店カテゴリコード（Merchant Category Codes）など離散的な銀行データの微分不可能性に対処するため、Gumbel-Softmax推定量を統合する。加えて、不確実性の高い取引に対してのみSHAP（Shapley加法的説明）を起動するトリガー型の説明可能性機構を導入し、XAIの計算コストとリアルタイム処理量の要件を両立させる。",
+    "nextReads": [
+      {"label": "Variational Autoencoders for Anomaly Detection (2015)", "id": null},
+      {"label": "Wasserstein GAN with Gradient Penalty (2017)", "id": null},
+      {"label": "A Unified Approach to Interpreting Model Predictions (2017)", "id": null}
+    ]
+  },
+  "2602.15457v2": {
+    "titleJa": "イベントレベルのデータ拡張によるIoT時系列異常検知のベンチマーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "SWaT",
+      "WADI",
+      "SMD",
+      "SKAB",
+      "TEP"
+    ],
+    "what": "安全性が重要なIoT時系列の異常検知を、センサ欠損・ドリフト・ノイズ・ウィンドウシフトといった現実的な摂動の下でイベント単位に評価するプロトコルを提案し、14のモデルをベンチマークしている。",
+    "whatEn": "Proposes an event-level evaluation protocol for IoT time-series anomaly detection under realistic perturbations (sensor dropout, drift, noise, window shifts) and benchmarks 14 representative models.",
+    "novel": "著者らは、点単位の結果ではなく、統一的なイベントレベルの拡張による評価が実務上のモデル選択により有用であると主張し、センサ単位の影響推定による根本原因分析の支援も加えている。",
+    "novelEn": "The authors argue that event-level evaluation with unified augmentations is more useful than point-level results for practical model selection, and add per-channel influence estimation to support root-cause analysis.",
+    "method": "較正されたセンサ欠損、線形・対数ドリフト、加法的ノイズ、ウィンドウシフトを含む統一的なデータ拡張を適用し、マスク・ゼロ化によるセンサ単位の探索と影響度推定を組み合わせる。統一された分割とイベント集約を用いて14モデルを評価する。",
+    "methodEn": "Applies unified augmentations (calibrated sensor dropout, linear and log drift, additive noise, window shifts), performs sensor-level probing via mask-as-missing zeroing with per-channel influence estimation, and evaluates 14 models with unified splits and event aggregation.",
+    "validation": "SWaT、WADI、SMD、SKAB、TEPの5つの公開データセットと、蒸気タービンおよび原子力タービン発電機の2つの産業データセットで評価し、グラフ構造モデルは欠損や長いイベントの下で転移が良い一方、普遍的な勝者は存在しないと報告している。",
+    "validationEn": "Evaluated on five public anomaly datasets (SWaT, WADI, SMD, SKAB, TEP) and two industrial datasets (steam turbine, nuclear turbogenerator), reporting that graph-structured models transfer best under dropout and long events while no model wins universally.",
+    "discussion": "アブストラクトに基づく限り、普遍的な最良モデルが存在しないことが示されている。一方で、評価結果は選ばれたデータセットとイベント拡張の設定に依存しうるという点は、アブストラクトからの推論である。また、学習済みDAGの固定がドリフトへの感度を高めるという知見は、本研究のプロトコル条件下でのものである。",
+    "discussionEn": "Per the abstract, no universal winner exists. Inferred caution: results may depend on the chosen datasets and augmentation settings. The finding that fixing a learned DAG increases drift sensitivity holds under this protocol's conditions.",
+    "abstractJa": "安全性が重要なIoT時系列における異常検知（AD）は、現実的な摂動の下での信頼性と早期性という点で、イベント単位で評価されるべきである。しかし多くの研究は依然として、整理された基本データセット上の点単位の結果を重視しており、実務でのモデル選択への有用性は限られている。本研究では、現実世界の問題を模擬する統一的なイベントレベルのデータ拡張（較正されたセンサ欠損、線形および対数ドリフト、加法的ノイズ、ウィンドウシフト）を備えた評価プロトコルを提案する。また、根本原因分析を支援するため、欠損としてマスクするゼロ化とチャネルごとの影響度推定を用いたセンサ単位の探索も行う。統一された分割とイベント集約を用い、5つの公開異常データセット（SWaT、WADI、SMD、SKAB、TEP）と2つの産業用データセット（蒸気タービン、原子力タービン発電機）で14の代表的モデルを評価する。普遍的な勝者は存在しない。グラフ構造モデルは、欠損や長いイベントの下で最も良く転移する。例えばSWaTの加法的ノイズ下では、グラフオートエンコーダのF1が0.804から0.677に、グラフ注意機構の変種が0.759から0.680に、ハイブリッドグラフ注意モデルが0.762から0.756に低下する。密度・フローモデルは、クリーンで定常的なプラントではうまく機能するが、単調なドリフトには脆弱になりうる。周期性が強い場合はスペクトルCNNが優れる。基本的なセンサ検査の後には、再構成型オートエンコーダも競争力を持つ。予測型・ハイブリッド型の動的モデルは、故障が時間的依存関係を壊す場合に有効だが、ウィンドウ設定には敏感なままである。本プロトコルは設計選択にも示唆を与える。SWaTの対数ドリフト下では、正規化フローをガウス密度に置き換えると高ストレス時のF1が約0.75から約0.57に低下する。また、学習されたDAGを固定すると、クリーンデータでの利得は小さい（約0.5〜1.0ポイント）が、ドリフトへの感度は約8倍に増大する。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection in Time-Series Data: Review, Analysis, and Guidelines (2021)", "id": null},
+      {"label": "TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data (2022)", "id": null}
+    ]
+  },
+  "2602.15325v1": {
+    "titleJa": "AgriWorld：検証可能な農業推論のためのコード実行型LLMエージェント・ツールプロトコル枠組み",
+    "domain": "general",
+    "setting": null,
+    "task": "農業推論",
+    "taskEn": "Agricultural Reasoning",
+    "proposedMethod": "Agro-Reflective",
+    "datasets": [
+      "AgroBench"
+    ],
+    "what": "農業向け基盤モデルの予測能力とLLMの言語推論を橋渡しするため、農業データを扱うPython実行環境AgriWorldと、実行・観察・洗練のループを回す多ターンエージェントAgro-Reflectiveを提案している。",
+    "whatEn": "Bridges agricultural foundation models and LLM reasoning by proposing AgriWorld, a Python execution environment with agricultural tools, and Agro-Reflective, a multi-turn agent that iteratively writes code, observes results, and refines its analysis.",
+    "novel": "著者らは、農業データに対する地理空間・時系列・作物シミュレーション・予測器の統一ツール群を備えた実行環境と、実行結果に基づく内省型のエージェントにより、テキストのみや直接ツール利用のベースラインを上回る農業推論を実現したと主張している。また、多様な農業QAを生成するAgroBenchを導入している。",
+    "novelEn": "The authors claim that an execution environment with unified agricultural tools plus an execution-driven reflective agent outperforms text-only and direct tool-use baselines, and introduce AgroBench for diverse agricultural QA.",
+    "method": "Python実行環境AgriWorldにより、圃場の地理空間クエリ、リモートセンシング時系列分析、作物生育シミュレーション、収量・ストレス・病害リスクの予測器を提供する。その上で、コードを反復的に書き、結果を観察し、分析を洗練するエージェントAgro-Reflectiveを構成する。",
+    "methodEn": "AgriWorld, a Python execution environment, exposes tools for parcel geospatial queries, remote-sensing time-series analytics, crop growth simulation, and yield, stress, and disease-risk predictors. On top of it, the multi-turn agent Agro-Reflective writes code, observes results, and refines analysis.",
+    "validation": "AgroBenchにおける検索、予測、異常検知、反実仮想分析にわたる農業QAで、テキストのみおよび直接ツール利用のベースラインを上回ったと報告している。",
+    "validationEn": "Reports outperforming text-only and direct tool-use baselines on AgroBench agricultural QA spanning lookups, forecasting, anomaly detection, and counterfactual analysis.",
+    "discussion": "アブストラクトには、性能差の具体的な数値、ベースラインの詳細、AgroBenchの規模、およびLLMが生成したコードの信頼性の定量的評価は記載されていない。異常検知は評価するQAタスクの一つであり、異常検知そのものを主題とした手法ではない点に注意が必要である。",
+    "discussionEn": "The abstract does not give numeric performance gaps, baseline details, AgroBench size, or quantitative reliability measures for generated code. Anomaly detection is one of several QA task types rather than the paper's main focus.",
+    "abstractJa": "農業向けの基盤モデルは、大規模な時空間データ（マルチスペクトルのリモートセンシング、土壌グリッド、圃場の管理ログなど）で学習されることが増え、予測やモニタリングで高い性能を示している。しかし、これらのモデルは言語に基づく推論や対話機能を欠いており、現実の農学的ワークフローにおける有用性が限られている。一方、大規模言語モデル（LLM）はテキストの解釈と生成に優れるが、高次元で異種混合の農業データを直接推論することはできない。我々は、この隔たりを埋めるために農学向けのエージェント型フレームワークを提案する。Pythonの実行環境AgriWorldを提供し、圃場区画に対する地理空間クエリ、リモートセンシング時系列分析、作物生育シミュレーション、タスク固有の予測器（収量、ストレス、病害リスクなど）を統一されたツールとして公開する。この実行環境の上で、コードを反復的に記述し、実行結果を観察し、実行・観察・洗練のループを通じて分析を改善する多ターンLLMエージェントAgro-Reflectiveを設計する。さらに、検索、予測、異常検知、反実仮想的な「もしも」分析にわたる多様な農業QAをスケーラブルに生成するAgroBenchを導入する。実験では、テキストのみのベースラインおよび直接的なツール利用のベースラインを上回る結果が得られ、信頼性の高い農業推論のために実行に基づく内省が有効であることが検証された。",
+    "nextReads": [
+      {"label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)", "id": null},
+      {"label": "Toolformer: Language Models Can Teach Themselves to Use Tools (2023)", "id": null},
+      {"label": "Code as Policies: Language Model Programs for Embodied Control (2022)", "id": null}
+    ]
+  },
+  "2602.15315v1": {
+    "titleJa": "2次元基盤モデルを用いた3次元脳MRIにおける学習不要のゼロショット異常検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Zero-Shot Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "3次元脳MRIのゼロショット異常検知を、複数軸のスライスを2次元基盤モデルで処理して体積トークンを作る学習不要の枠組みで実現し、2次元エンコーダを3次元ボリュームへ拡張できることを示している。",
+    "whatEn": "Achieves zero-shot anomaly detection in 3D brain MRI with a fully training-free framework that aggregates multi-axis slices processed by 2D foundation models into volumetric tokens, extending 2D encoders to 3D volumes.",
+    "novel": "著者らは、2次元基盤モデルで得た多軸スライス特徴から局所的な3次元パッチトークンを構築し、ファインチューニングやプロンプトを用いずに距離ベースのバッチレベル異常検知へ統合する点が新規であると主張している。",
+    "novelEn": "The authors claim novelty in constructing local 3D patch tokens from multi-axis 2D foundation-model features and integrating them into distance-based batch-level anomaly detection without fine-tuning or prompts.",
+    "method": "複数の軸に沿ったスライスを2次元基盤モデルで処理し、その結果を集約して局所的な3次元体積トークンを構成する。これを距離ベースのバッチレベル異常検知パイプラインに入力する。",
+    "methodEn": "Processes slices along multiple axes with 2D foundation models, aggregates them into localized volumetric tokens, and feeds these to a distance-based, batch-level anomaly detection pipeline.",
+    "validation": "3次元脳MRIのボリュームに対して学習不要のバッチベースのゼロショット異常検知が有効に機能することを示したと報告しているが、具体的な指標や比較実験の詳細はアブストラクトには示されていない。",
+    "validationEn": "Reports that training-free, batch-based zero-shot anomaly detection can be effectively extended to full 3D MRI volumes, without specific metrics or comparison details in the abstract.",
+    "discussion": "アブストラクトには、具体的な検出性能の数値、使用した脳MRIデータセット、ベースラインとの比較、および標準GPU上での計算コストの実測値は記載されていない。",
+    "discussionEn": "The abstract gives no detection metrics, datasets used, baseline comparisons, or measured compute costs on standard GPUs.",
+    "abstractJa": "ゼロショット異常検知（ZSAD）は、タスク固有の教師情報なしで異常を特定する手段として、医用画像分野で注目を集めている。しかし、その進展の大部分は2次元データセットに限られている。ZSADを3次元医用画像へ拡張することは困難であることが示されており、既存手法はスライス単位の特徴量と視覚言語モデルに依存しているが、これらは体積構造を捉えられない。本論文では、3次元脳MRIにおけるZSADのための完全に学習不要な枠組みを提案する。本手法は、2次元基盤モデルで処理した複数軸のスライスを集約することで、局所的な体積トークンを構築する。これらの3次元パッチトークンは立方的な空間文脈を復元し、距離ベースかつバッチレベルの異常検知パイプラインに直接統合できる。本枠組みは、標準的なGPU上で計算しやすいコンパクトな3次元表現を提供し、ファインチューニング、プロンプト、教師情報を必要としない。結果は、学習不要でバッチベースのZSADが、2次元エンコーダから完全な3次元MRIボリュームへ効果的に拡張できることを示しており、体積的異常検知に対するシンプルで頑健なアプローチを提供する。",
+    "nextReads": [
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": null},
+      {"label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null},
+      {"label": "Deep One-Class Classification (2018)", "id": null}
+    ]
+  },
+  "2602.15283v1": {
+    "titleJa": "複素数値ユニタリ表現を分類ヘッドとした深層ニューラルネットワークの不確実性定量化の改善",
+    "domain": "general",
+    "setting": null,
+    "task": "不確実性定量化",
+    "taskEn": "Uncertainty Quantification",
+    "proposedMethod": null,
+    "datasets": [
+      "CIFAR-10",
+      "CIFAR-10H"
+    ],
+    "what": "バックボーン特徴量を複素数値ヒルベルト空間へ射影し、Cayley写像で表されたユニタリ変換で発展させる量子に着想を得た分類ヘッドにより、深層ネットワークの較正（キャリブレーション）を改善することを検討している。",
+    "whatEn": "Examines a quantum-inspired classification head that projects backbone features into a complex-valued Hilbert space and evolves them under a learned Cayley-parameterized unitary, to improve calibration of deep networks.",
+    "novel": "著者らは、同一バックボーン上で軽量な分類ヘッドを比較する制御実験により、複素数値ユニタリ表現が較正を改善することを示し、ボルン則測定層の利用は較正を悪化させたという否定的な結果も併せて報告している。",
+    "novelEn": "The authors claim that, in a controlled comparison of interchangeable heads on a shared backbone, complex-valued unitary representations improve calibration, while a Born-rule readout degrades it, and they report negative results for OOD detection and sentiment analysis.",
+    "method": "バックボーン特徴量を複素数値空間に写像し、Cayley写像でパラメータ化された学習可能なユニタリ変換を適用する。読み出しにはノルムに基づくソフトマックス、ソフトマックス、あるいはボルン則測定層を比較する。",
+    "methodEn": "Maps backbone features to a complex-valued space, applies a learned unitary transformation parameterized by the Cayley map, and compares readouts including magnitude-plus-softmax, standard softmax, and a Born-rule measurement layer.",
+    "validation": "CIFAR-10でのアブレーションにより、ユニタリ振幅ヘッドの期待較正誤差（ECE）が標準ソフトマックスおよび温度スケーリングより低いこと、CIFAR-10Hで波動関数ヘッドが人間のソフトラベルへのKLダイバージェンスを最も小さくしたことを報告している。",
+    "validationEn": "Ablations on CIFAR-10 report lower Expected Calibration Error for the unitary magnitude head than softmax and temperature scaling, and on CIFAR-10H the wave function head reports the lowest KL divergence to human soft labels.",
+    "discussion": "アブストラクトは、理論的分析は提示されるものの、その適用範囲は限定的だと示している。分布外検知と感情分析では否定的な結果を報告しており、主張の対象範囲は較正に限られる。また、安全性が重要な応用への含意は議論されているが、それを実証した記述はない。",
+    "discussionEn": "The abstract reports negative results on out-of-distribution detection and sentiment analysis, so the claimed benefit is scoped to calibration. Implications for safety-critical use are discussed but not empirically demonstrated in the abstract.",
+    "abstractJa": "現代の深層ニューラルネットワークは高い予測精度を達成するが、信頼度スコアが正しさの真の確率を確実に反映しないという点で、較正（キャリブレーション）が不十分なままである。本研究では、バックボーン特徴量を複素数値ヒルベルト空間へ射影し、Cayley写像によりパラメータ化された学習可能なユニタリ変換で発展させる、量子に着想を得た分類ヘッド構造を提案する。単一の共有バックボーンを学習し、軽量で交換可能なヘッドを比較する制御されたハイブリッド実験設計によって、複素数値ユニタリ表現が較正に与える効果を分離する。CIFAR-10でのアブレーション研究では、Cayleyユニタリで発展させた複素特徴量を振幅とソフトマックスで読み出すユニタリ振幅ヘッドが、期待較正誤差（ECE）0.0146を達成し、標準的なソフトマックスヘッド（0.0355）に対して2.4倍、温度スケーリング（0.0510）に対して3.5倍の改善を示した。意外なことに、ソフトマックス読み出しを量子力学に動機づけられたボルン則測定層に置き換えると、ECEは0.0819へと較正が悪化した。人間の不確実性を評価するCIFAR-10Hベンチマークでは、波動関数ヘッドが人間のソフトラベルに対するKLダイバージェンスが最も小さく（0.336）、比較した全手法の中で最良であった。これは、複素数値表現が人間の知覚的曖昧さの構造をよりよく捉えることを示唆する。本研究は、ノルムを保存するユニタリダイナミクスと較正を、特徴空間の幾何を通じて結びつける理論的分析を提供する。また、本手法の適用範囲を明らかにするため、分布外検知と感情分析に関する否定的な結果を報告し、安全性が重要な応用への実務的含意を議論する。コードは公開されている。",
+    "nextReads": [
+      {"label": "On Calibration of Modern Neural Networks (2017)", "id": null},
+      {"label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2016)", "id": null},
+      {"label": "Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift (2019)", "id": null}
+    ]
+  },
+  "2602.14939v1": {
+    "titleJa": "オートエンコーダを用いた配電系統の故障検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障検知",
+    "taskEn": "Fault Detection",
+    "proposedMethod": "Convolutional Autoencoder (CAE)",
+    "datasets": [],
+    "what": "電力系統の電圧・電流量を対象に、深層オートエンコーダによる異常ベースの故障検知を提案し、次元削減に畳み込みオートエンコーダを用いている。",
+    "whatEn": "Proposes an anomaly-based fault detection approach for electrical power systems using deep autoencoders, with convolutional autoencoders for dimensionality reduction.",
+    "novel": "著者らは、畳み込みオートエンコーダを次元削減に用いることで、従来のオートエンコーダより少ないパラメータで学習時間を短縮でき、既存の検知手法より優れた精度を達成すると主張している。",
+    "novelEn": "The authors claim that using convolutional autoencoders for dimensionality reduction cuts training time through fewer parameters and outperforms alternative detection approaches.",
+    "method": "深層オートエンコーダによる異常ベースの検知を行い、次元削減に畳み込みオートエンコーダ（CAE）を用いる。電圧・電流の線路量を対象とし、故障線路の検出・分類・局在化に用いることを想定している。",
+    "methodEn": "Performs anomaly-based detection with deep autoencoders, using convolutional autoencoders (CAE) for dimensionality reduction, targeting faulty voltage and current line magnitudes.",
+    "validation": "シミュレーションデータと公開データセットでそれぞれ97.62%および99.92%の精度を達成したと報告している。",
+    "validationEn": "Reports accuracies of 97.62% on simulated data and 99.92% on a publicly available dataset.",
+    "discussion": "アブストラクトには、使用した公開データセットの名称、ベースライン手法の詳細、誤警報率や検出遅延などの指標、および実系統での検証は記載されていない。",
+    "discussionEn": "The abstract does not name the public dataset, describe the baseline methods, report false-alarm or detection-delay metrics, or describe validation on real grids.",
+    "abstractJa": "近年、電力系統における故障検知への関心が、学術研究者と産業界の専門家の双方から高まっている。過去10年間に多数の故障検知手法とその改良が開発されてきたが、実用化は依然として極めて困難である。故障の発生やそのパラメータが確率的な性質を持つため、一部の意思決定タスクは確率的な観点からアプローチできる。保護システムは、故障した電圧および電流の線路量の検出、分類、局在化を担い、故障線路を切り離すための遮断器の作動に至る。効果的な故障検知システムを設計する上で本質的な側面は、信頼できる学習・試験データを得ることであるが、そのようなデータはしばしば不足している。深層学習技術、特にパターン分類器が学習、汎化、並列処理において持つ強力な能力は、知的な故障検知に有望な道筋を提供する。これに対処するため、本論文は深層オートエンコーダを用いた、電力系統における故障検知のための異常ベースの手法を提案する。さらに、次元削減のために畳み込みオートエンコーダ（CAE）を利用する。CAEは、従来のオートエンコーダに比べてパラメータが少ないため、学習時間が短くて済む。提案手法は、シミュレーションデータと公開データセットでそれぞれ97.62%および99.92%の精度を達成し、代替の検知手法と比べて優れた性能と精度を示すと報告している。",
+    "nextReads": [
+      {"label": "Deep Learning for Fault Detection in Power Systems: A Survey (2020)", "id": null},
+      {"label": "Reducing the Dimensionality of Data with Neural Networks (2006)", "id": null},
+      {"label": "Autoencoder-Based Anomaly Detection for Power Systems (2019)", "id": null}
+    ]
+  },
+  "2602.14934v2": {
+    "titleJa": "事前学習済みネットワーク向けの活性化空間不確実性定量化",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "不確実性定量化",
+    "taskEn": "Uncertainty Quantification",
+    "proposedMethod": "GAPA",
+    "datasets": [],
+    "what": "事前学習済みバックボーンに後付けで適用でき、予測平均を保ったまま活性化空間で閉形式の認識論的分散を得るガウス過程活性化（GAPA）を提案している。",
+    "whatEn": "Proposes Gaussian Process Activations (GAPA), a post-hoc method that replaces nonlinearities with Gaussian-process activations to obtain closed-form epistemic variances while preserving the frozen backbone's predictions.",
+    "novel": "著者らは、ベイズモデリングを重みから活性化へ移し、再学習やサンプリングなしに決定論的な一回のパスで不確実性を伝播できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in shifting Bayesian modeling from weights to activations, enabling deterministic single-pass uncertainty propagation without retraining or sampling.",
+    "method": "標準の非線形活性化をガウス過程活性化に置き換え、その事後平均を元の活性化と一致させる。キャッシュした学習時活性化へのスパースな変分的誘導点近似と、局所的なk近傍部分集合の条件付けを組み合わせる。",
+    "methodEn": "Replaces standard nonlinearities with Gaussian-process activations whose posterior mean matches the original activation, using a sparse variational inducing-point approximation over cached training activations combined with local k-nearest-neighbor subset conditioning.",
+    "validation": "回帰、分類、画像セグメンテーション、言語モデリングにわたり、較正および分布外検知で強力な事後的ベースラインと同等かそれを上回ったと報告している。",
+    "validationEn": "Reports matching or outperforming strong post-hoc baselines in calibration and out-of-distribution detection across regression, classification, image segmentation, and language modeling.",
+    "discussion": "アブストラクトには、具体的な数値結果、比較したベースラインの詳細、誘導点数などの設定、および大規模モデルでのメモリ・計算コストの実測値は記載されていない。",
+    "discussionEn": "The abstract gives no specific numeric results, baseline details, inducing-point settings, or measured memory and compute costs at large scale.",
+    "abstractJa": "事前学習済みモデルを展開するには信頼できる不確実性推定が不可欠であるが、強力な不確実性定量化手法の多くは、再学習、モンテカルロサンプリング、または高コストな二次計算を必要とし、凍結されたバックボーンの予測を変えてしまう可能性がある。これに対処するため、我々はガウス過程活性化（GAPA）を提案する。これは、ベイズモデリングを重みから活性化へと移す事後的（post-hoc）手法である。GAPAは標準的な非線形活性化関数を、事後平均が元の活性化と厳密に一致するガウス過程活性化に置き換えることで、構成上バックボーンの点予測を保ちつつ、活性化空間における閉形式の認識論的分散を提供する。現代のアーキテクチャへの拡張のため、キャッシュされた学習時の活性化に対してスパースな変分的誘導点近似を用い、局所的なk近傍部分集合の条件付けと組み合わせる。これにより、サンプリング、誤差逆伝播、二次情報を用いない決定論的な一回のパスでの不確実性伝播が可能になる。回帰、分類、画像セグメンテーション、言語モデリングにわたり、GAPAは較正および分布外検知において強力な事後的ベースラインと同等かそれを上回り、テスト時にも効率的であることを示している。",
+    "nextReads": [
+      {"label": "Laplace Redux: Effortless Bayesian Deep Learning (2021)", "id": null},
+      {"label": "Deep Ensembles: A Loss Landscape Perspective (2019)", "id": null},
+      {"label": "Sparse Gaussian Processes using Pseudo-inputs (2005)", "id": null}
+    ]
+  }
+}

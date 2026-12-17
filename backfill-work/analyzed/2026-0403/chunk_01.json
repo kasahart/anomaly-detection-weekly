@@ -1,0 +1,283 @@
+{
+  "2604.02328v1": {
+    "titleJa": "Modulate-and-Map：視点間変調を用いたクロスモーダル特徴写像による3D異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "3D異常検知",
+    "taskEn": "3D Anomaly Detection",
+    "proposedMethod": "ModMap",
+    "datasets": [
+      "SiM3D"
+    ],
+    "what": "3D異常検知・領域分割のための、本来的にマルチビューかつマルチモーダルなフレームワークModMapを提案している。視点を独立に処理する既存手法と異なり、特徴ごとの変調によって視点依存の関係を明示的にモデル化しながら、モダリティと視点をまたいだ特徴写像を学習する。",
+    "whatEn": "Proposes ModMap, a natively multiview and multimodal framework for 3D anomaly detection and segmentation that learns cross-modal, cross-view feature mapping while explicitly modelling view-dependent relationships through feature-wise modulation.",
+    "novel": "著者らは、視点を独立に処理する既存手法と異なり視点依存の関係を明示的にモデル化する点、全ての視点組み合わせを用いるクロスビュー学習戦略、そして産業データ向けに学習・公開した基盤的な深度エンコーダを新規性として主張している。",
+    "novelEn": "The authors claim novelty in explicitly modelling view-dependent relationships rather than processing views independently, a cross-view training strategy that uses all view combinations, and a publicly released foundational depth encoder tailored to industrial datasets.",
+    "method": "クロスモーダル特徴写像の考え方に基づき、特徴ごとの変調で視点依存性を表現しながら、モダリティと視点をまたいで特徴を写像するよう学習する。全視点組み合わせを用いるクロスビュー学習により、複数視点のアンサンブルと集約で異常スコアを算出し、高解像度の3Dデータには産業データ向けに学習した深度エンコーダを用いる。",
+    "methodEn": "Builds on crossmodal feature mapping, using feature-wise modulation to model view-dependent relationships while learning to map features across modalities and views. A cross-view training strategy over all view combinations supports multiview ensembling and aggregation for anomaly scoring, with a depth encoder trained for industrial high-resolution 3D data.",
+    "validation": "3D異常検知・領域分割のための初のマルチビュー・マルチモーダル設定を導入する新しいベンチマークSiM3Dでの実験により、既存手法を大差で上回り最先端の性能を達成したと報告している。",
+    "validationEn": "Experiments on SiM3D, a recent benchmark introducing the first multiview and multimodal setup for 3D anomaly detection and segmentation, reportedly show ModMap attains state-of-the-art performance by surpassing previous methods by wide margins.",
+    "discussion": "アブストラクトには明示的な制約事項の記載はない。上回った差の具体的な数値や、比較対象となった既存手法の詳細も示されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. It also does not give the specific numerical margins or the detailed comparison baselines.",
+    "abstractJa": "我々はModMapを提示する。これは3D異常検知および領域分割のための、本来的にマルチビューかつマルチモーダルなフレームワークである。視点を独立に処理する既存手法とは異なり、本手法はクロスモーダル特徴写像のパラダイムに着想を得て、両モダリティと複数の視点にまたがって特徴を写像することを学習し、特徴ごとの変調を通じて視点依存の関係を明示的にモデル化する。全ての可能な視点組み合わせを活用するクロスビュー学習戦略を導入し、複数視点のアンサンブルと集約によって効果的な異常スコアリングを可能にする。高解像度の3Dデータを処理するため、産業用データセット向けに調整された基盤的な深度エンコーダを学習し、公開する。3D異常検知・領域分割のための初のマルチビュー・マルチモーダル設定を導入する最近のベンチマークであるSiM3Dでの実験により、ModMapが従来手法を大差で上回り、最先端の性能を達成することを示す。",
+    "nextReads": [
+      {
+        "label": "Multimodal Industrial Anomaly Detection by Crossmodal Feature Mapping (2024)",
+        "id": null
+      },
+      {
+        "label": "Real3D-AD: A Dataset of Point Cloud Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "MVTec 3D-AD: A Comprehensive Real-World Dataset for Unsupervised 3D Anomaly Detection and Segmentation (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2604.02327v2": {
+    "titleJa": "Steerable Visual Representations：自然言語で誘導可能な視覚表現",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "視覚表現学習",
+    "taskEn": "Visual Representation Learning",
+    "proposedMethod": "Steerable Visual Representations",
+    "datasets": [],
+    "what": "グローバルおよびローカルな特徴を自然言語で誘導できる新しい種類の視覚表現を提案している。事前学習ViTが目立つ視覚的手がかりに偏る問題に対し、テキストを軽量なクロスアテンションで視覚エンコーダの層内へ早期融合させる。",
+    "whatEn": "Introduces Steerable Visual Representations, a class of visual features whose global and local components can be steered with natural language, by injecting text into the layers of the visual encoder through lightweight cross-attention (early fusion).",
+    "novel": "著者らは、エンコード後にテキストと視覚特徴を融合する従来の視覚言語モデル（後期融合）と異なり、エンコーダ内部へテキストを早期融合させることで、表現の品質を保ちつつ任意の対象への誘導を可能にする点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in early fusion of text into the visual encoder layers, unlike late-fusion vision-language models such as CLIP, enabling steering toward arbitrary objects while preserving representation quality.",
+    "method": "テキストを軽量なクロスアテンションによって視覚エンコーダの層に直接注入し、表現の誘導可能性を測定するベンチマークを導入する。これにより、画像内の任意の対象に焦点を当てた特徴を得る。",
+    "methodEn": "Injects text directly into the visual encoder layers via lightweight cross-attention, and introduces benchmarks for measuring representational steerability so that features can focus on desired objects.",
+    "validation": "表現の誘導可能性を測るベンチマークでの実証に加え、異常検知と個人化された物体識別において専用のアプローチに匹敵するか、それを上回り、分布外タスクへのゼロショット汎化を示したと報告している。",
+    "validationEn": "Beyond steerability benchmarks, the paper reports that the method matches or outperforms dedicated approaches on anomaly detection and personalized object discrimination, with zero-shot generalization to out-of-distribution tasks.",
+    "discussion": "アブストラクトには、表現品質がどの程度維持されるかの定量的な程度、異常検知で用いたデータセットや数値、比較対象の詳細は記載されていない。",
+    "discussionEn": "The abstract does not quantify how much representation quality is preserved, and does not name the anomaly detection datasets or report their numbers or comparison details.",
+    "abstractJa": "DINOv2やMAEのような事前学習済みのVision Transformer（ViT）は、検索、分類、セグメンテーションなど多様な下流タスクに適用できる汎用的な画像特徴を提供する。しかし、そうした表現は画像中で最も目立つ視覚的手がかりに注目しがちで、関心のあるより目立たない概念へ向けることができない。対照的に、マルチモーダルLLMはテキストプロンプトで誘導できるが、得られる表現は言語中心になりやすく、汎用的な視覚タスクでの有効性を失う。これに対処するため、我々は新しい種類の視覚表現であるSteerable Visual Representationsを導入する。そのグローバルおよびローカルな特徴は自然言語で誘導できる。多くの視覚言語モデル（例：CLIP）がエンコード後に視覚特徴とテキストを融合する（後期融合）のに対し、我々は軽量なクロスアテンションを介して視覚エンコーダの層内に直接テキストを注入する（早期融合）。表現の誘導可能性を測定するためのベンチマークを導入し、本手法の誘導可能な視覚特徴が、基礎となる表現品質を保ちつつ、画像内の任意の望ましい物体に焦点を当てられることを示す。さらに、本手法は異常検知と個人化された物体識別において専用のアプローチに匹敵するか、それを上回り、分布外タスクへのゼロショット汎化を示す。",
+    "nextReads": [
+      {
+        "label": "DINOv2: Learning Robust Visual Features without Supervision (2023)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      },
+      {
+        "label": "Masked Autoencoders Are Scalable Vision Learners (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2604.02299v1": {
+    "titleJa": "PARD-SSM：変分切り替え状態空間モデルによる確率的サイバー攻撃レジーム検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "PARD-SSM",
+    "datasets": [
+      "CICIDS2017",
+      "UNSW-NB15"
+    ],
+    "what": "ネットワークテレメトリを4つの隠れレジームを持つ切り替え線形動的系としてモデル化し、攻撃の段階的な振る舞いを確率的に検知するフレームワークPARD-SSMを提案している。",
+    "whatEn": "Proposes PARD-SSM, a probabilistic framework that models network telemetry as a regime-dependent switching linear dynamical system with four hidden regimes to detect multi-stage cyber-attack behaviour.",
+    "novel": "著者らは、攻撃の段階構造を捉えられない既存の侵入検知システムに対し、レジーム依存の切り替えモデルと構造化変分近似による確率的な検知、攻撃の段階の帰属、そして攻撃開始前の予測的な警告が可能である点を新規性として主張している。",
+    "novelEn": "The authors claim novelty over existing intrusion detection systems through a regime-dependent switching model with structured variational inference, stage attribution of anomalies, and predictive alerts issued before attack onset.",
+    "method": "ネットワークテレメトリをK=4の隠れレジームを持つ切り替え線形動的系としてモデル化し、構造化変分近似により推論の計算量を指数から O(TK^2) に削減する。オンラインEMでパラメータを適応させ、KLダイバージェンスに基づくゲーティングで誤検知を抑制する。",
+    "methodEn": "Models network telemetry as a switching linear dynamical system with K = 4 hidden regimes, reducing inference complexity to O(TK^2) with a structured variational approximation. An online EM algorithm adapts parameters, and KL-divergence gating suppresses false positives.",
+    "validation": "CICIDS2017およびUNSW-NB15での評価において、F1スコア98.2%および97.1%を報告し、フローあたりの遅延は1.2ミリ秒未満で、攻撃開始の約8分前に予測的な警告を出せたと述べている。",
+    "validationEn": "Evaluated on CICIDS2017 and UNSW-NB15, the paper reports F1 scores of 98.2% and 97.1%, latency below 1.2 ms per flow on standard CPU hardware, and predictive alerts about 8 minutes before attack onset.",
+    "discussion": "アブストラクトには、比較対象となった具体的な手法、攻撃種別ごとの結果、未知の攻撃への汎化や誤検知率の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the specific baseline methods, report per-attack-type results, or describe generalization to unseen attacks or false-positive rates.",
+    "abstractJa": "現代の敵対的キャンペーンは、偵察、横方向移動、侵入、情報流出といった振る舞いの段階の連なりとして展開し、それぞれは単独で見ると正規のトラフィックと区別がつかないことが多い。既存の侵入検知システム（IDS）はこの構造を捉えられない。シグネチャベースの手法はゼロデイ攻撃を検出できず、深層学習モデルは段階の帰属を伴わない不透明な異常スコアを出し、標準的なカルマンフィルタは非定常で多峰性のダイナミクスをモデル化できない。我々はPARD-SSMを提示する。これは、ネットワークテレメトリを、K=4の隠れレジームを持つレジーム依存の切り替え線形動的系としてモデル化する確率的フレームワークである。構造化変分近似により推論の計算量を指数時間からO(TK^2)へ削減し、標準的なCPUハードウェア上でのリアルタイム検知を可能にする。オンラインEMアルゴリズムがモデルパラメータを適応させ、KLダイバージェンスに基づくゲーティングが誤検知を抑制する。CICIDS2017およびUNSW-NB15で評価した結果、PARD-SSMはF1スコア98.2%と97.1%を達成し、フローあたりの遅延は1.2ミリ秒未満である。本モデルは攻撃開始の約8分前に予測的な警告を発することもでき、これは先行システムには見られない能力である。",
+    "nextReads": [
+      {
+        "label": "Switching Kalman Filter Models for Multi-regime Time Series (2019)",
+        "id": null
+      },
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2604.02128v1": {
+    "titleJa": "SEAL：AIネイティブ6G向けの公開可能・監査可能・公平な データ生成フレームワーク",
+    "domain": "general",
+    "setting": null,
+    "task": "合成データ生成",
+    "taskEn": "Synthetic Data Generation",
+    "proposedMethod": "SEAL",
+    "datasets": [],
+    "what": "AIネイティブ6G向けに、倫理・規制コンプライアンス監査ループを備えた合成データ生成フレームワークSEALを提案している。合成データに伴う偏り、監査可能性、規制適合性の課題に対処することを目的とする。",
+    "whatEn": "Proposes SEAL, a synthetic data generation framework for AI-native 6G networks that adds an ethics audit loop, addressing bias, auditability and regulatory compliance of generated data.",
+    "novel": "著者らは、公平性・バイアス検出・監査証跡を組み込む倫理的・規制的コンプライアンス設計のモジュールと、実テストベッドの集約された知見を用いるプライバシー保護型の連合学習フィードバックを組み合わせ、現実とシミュレーションの差を縮める点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining an ethics and regulatory compliance module with fairness, bias detection and audit trails, with a privacy-preserving federated learning feedback loop that uses aggregated real-testbed insights to narrow the reality-simulation gap.",
+    "method": "既存のモジュール型パイプラインを拡張し、公平性・バイアス検出・規制対応の監査証跡を統合するERCDモジュールと、プライバシーを保護しながらシミュレーションを校正する連合学習フィードバックシステムを組み込む。",
+    "methodEn": "Extends a baseline modular pipeline with an Ethical and Regulatory Compliance by Design (ERCD) module for fairness, bias detection and standardized audit trails, and a federated learning feedback system for privacy-preserving calibration.",
+    "validation": "Frechet Inception Distance、equalized odds、精度の指標で既存手法を上回ったと報告し、監査可能でバイアスを軽減された合成データを生成できることを示したと述べている。",
+    "validationEn": "The paper reports that SEAL outperforms existing methods on Frechet Inception Distance, equalized odds and accuracy, and states that these results validate its ability to generate auditable and bias-mitigated synthetic data.",
+    "discussion": "アブストラクトには、比較した既存手法の具体名、数値的な改善幅、評価に用いたデータセットや実テストベッドの詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the compared existing methods, give numerical improvements, or describe the datasets and testbeds used in evaluation.",
+    "abstractJa": "AIネイティブ6Gネットワークは、動的な資源配分、予知保全、全レイヤにわたる超高信頼・低遅延通信を可能にすることで、通信業界を変革すると期待されている。これは、スマートシティ、自動運転車、没入型XRといった応用に不可欠である。しかし、6Gシステムの展開は深刻なデータ不足を生み、効率的なAIモデルの学習を妨げている。合成データ生成がこの欠落を埋めるために広く用いられているが、データセットの偏り、監査可能性、規制枠組みへの適合性に関する課題をもたらす。この点を踏まえ、我々は倫理監査ループ付き合成データ生成（SEAL）フレームワークを提案する。これは、基本的なモジュール型パイプラインを、設計段階から倫理的・規制的コンプライアンスを組み込むモジュール（ERCD）と連合学習（FL）によるフィードバックシステムで拡張するものである。ERCDは公平性、バイアス検出、規制への対応付けのための標準化された監査証跡を統合する。一方FLは、実テストベッドから集約された知見を用い、プライバシーを保護した較正を可能にして現実とシミュレーションの差を縮める。結果として、SEALフレームワークはFrechet Inception Distance、equalized odds、精度の観点で既存手法を上回ることが示される。これらの結果は、責任あるAIネイティブ6G開発のために、監査可能でバイアスを軽減された合成データを生成する本フレームワークの能力を裏付けている。",
+    "nextReads": [
+      {
+        "label": "Federated Learning for Privacy-Preserving Intrusion Detection in 6G Networks (2023)",
+        "id": null
+      },
+      {
+        "label": "Fairness and Bias in Synthetic Data Generation: A Survey (2024)",
+        "id": null
+      },
+      {
+        "label": "AI-Native Air Interface for 6G Networks (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2604.02118v2": {
+    "titleJa": "TSQueryBench：時系列説明のためのLLM-as-a-Judge評価",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列説明の評価",
+    "taskEn": "Time Series Explanation Evaluation",
+    "proposedMethod": "TSQueryBench",
+    "datasets": [
+      "TSQueryBench"
+    ],
+    "what": "時系列データに関する自然言語の説明の事実的正しさを、LLM-as-a-Judgeで評価できるかを検証するため、500の合成時系列インスタンスからなるベンチマークTSQueryBenchを提案している。",
+    "whatEn": "Introduces TSQueryBench, a controlled synthetic benchmark of 500 time series instances across 10 query types, to test whether LLM-as-a-Judge can reliably evaluate numerically grounded time series explanations.",
+    "novel": "著者らは、数値的根拠のある時系列説明に対するLLM-as-a-Judgeの適用性が未検討であった点を取り上げ、説明の生成は評価よりも信頼性が低いという生成・評価の非対称性を見出したと主張している。",
+    "novelEn": "The authors claim novelty in studying LLM-as-a-Judge for numerically grounded time series explanations and in identifying a consistent generation-evaluation asymmetry.",
+    "method": "10種類のクエリ型ごとに、正しい・部分的に正しい・誤った説明を組み合わせた合成ベンチマークを構築し、6つのLLMを説明生成、相対ランキング、個別採点、複数異常検知の4タスクで評価する。",
+    "methodEn": "Constructs a synthetic benchmark across 10 query types, each paired with correct, partially correct and incorrect explanations, and evaluates six LLMs on explanation generation, relative ranking, independent scoring and multi anomaly detection.",
+    "validation": "6つの大規模言語モデルによる4タスクの評価において、数値的に正しい説明を生成できないモデルでも、正しい説明を確実に識別・採点できる傾向が一貫して見られ、ルーブリックに基づくLLM評価が生成より信頼性が高いと報告している。",
+    "validationEn": "Across four tasks and six LLMs, the paper reports a consistent pattern in which models that fail to generate numerically correct explanations still reliably identify or score correct ones, supporting rubric-guided LLM evaluation.",
+    "discussion": "アブストラクトは明示的な制約事項を述べていない。合成ベンチマークである点から、実データへの一般化は推論にとどまり、アブストラクトでは検証されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Because the benchmark is synthetic, generalization to real-world data is an inference that the abstract does not test.",
+    "abstractJa": "時系列データの自然言語による説明は、高リスク領域で基盤モデルによってますます生成されており、事実としての正確性が極めて重要である。このような説明の評価は、標準的な自然言語生成とは根本的に異なる。正しさは、参照テキストとの類似性ではなく、数値的な主張を構造化データに照らして検証することを必要とする。LLM-as-a-Judgeはテキスト評価のためのスケーラブルな枠組みとして登場したが、数値的根拠のある時系列説明への適用可能性は未検討のままである。我々は、TSQueryBenchを導入する。これは10種類のクエリ型にわたる500の時系列インスタンスからなる、統制された合成ベンチマークであり、各インスタンスには正しい、部分的に正しい、誤った説明が対応している。説明生成、相対ランキング、個別採点、複数異常検知という4つのタスクで6つの大規模言語モデルを評価する。中心的な知見は、一貫した生成と評価の非対称性である。すなわち、数値的に正しい説明を生成できないモデルであっても、正しい説明を確実に識別したり採点したりできる。これらの結果は、ルーブリックに基づくLLM評価が時系列推論の生成よりも大幅に信頼性が高く、数値的根拠のある設定においてLLM評価者がスケーラブルな評価者として有望であることを示している。コードとデータはhttps://github.com/Prxxthxm/TSQueryBench/で公開されている。",
+    "nextReads": [
+      {
+        "label": "LLM-as-a-Judge: Evaluating Large Language Models Using LLMs (2023)",
+        "id": null
+      },
+      {
+        "label": "Can Large Language Models Describe Time Series? (2024)",
+        "id": null
+      },
+      {
+        "label": "TimeSeriesExam: A Benchmark for Time Series Reasoning in Language Models (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2604.01997v2": {
+    "titleJa": "GenGait：歩行異常検知と正常ツイン生成のためのTransformerモデル",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "歩行異常検知",
+    "taskEn": "Gait Anomaly Detection",
+    "proposedMethod": "GenGait",
+    "datasets": [],
+    "what": "疾患ラベルを用いず、正常歩行のみで学習したTransformerマスクドオートエンコーダによって、関節単位の異常検知と運動学的補正を行う枠組みGenGaitを提案している。",
+    "whatEn": "Proposes GenGait, a label-free framework for joint-level gait anomaly detection and kinematic correction, based on a Transformer masked autoencoder trained only on normative gait sequences.",
+    "novel": "著者らは、疾患ラベルなしで関節レベルの不整合を局在化し、個別化された正常な再構成を生成できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in localizing joint-level inconsistencies with normative gait patterns and generating individualized normative reconstructions without disease labels.",
+    "method": "正常歩行のみで学習したTransformerマスクドオートエンコーダを用いる。二段階の推論により、各関節を遮蔽して偏差から不整合スコアを求め、フラグの立った関節を除いて残りの時空間文脈から全身骨格を再構成する。",
+    "methodEn": "Uses a Transformer masked autoencoder trained only on normative sequences. A two-pass procedure first estimates joint inconsistency scores by occluding joints, then withholds flagged joints and reconstructs the full skeleton from the remaining spatiotemporal context.",
+    "validation": "概念実証評価として、保留した10名の正常被験者が7種の模擬異常歩行を行ったデータにおいて、全解析関節で角度偏差が大きな効果量を伴って有意に減少し、正常な運動学が保たれたと報告している。",
+    "validationEn": "In a proof-of-concept evaluation with 10 held-out normative participants performing seven simulated abnormal gait patterns, the paper reports significant reductions in angular deviation with large effect sizes across all analyzed joints and preservation of normative kinematics.",
+    "discussion": "本研究は概念実証評価であるとアブストラクト自身が位置づけている。実際の病的歩行データでの検証、模擬異常と実際の疾患との対応、より大規模な被験者集団での結果は記載されていない。",
+    "discussionEn": "The abstract frames the work as a proof-of-concept evaluation. It does not report validation on real pathological gait data, the correspondence between simulated and clinical abnormalities, or results in larger cohorts.",
+    "abstractJa": "歩行解析は、移動機能の客観的な特徴づけを提供し、神経疾患や整形外科疾患にわたる診断やリハビリテーションのモニタリングの支援に広く用いられている。深層学習もこの領域への適用が増えているが、多くの手法は疾患ラベル付きデータで学習された教師あり分類器に依存しており、不均一な病態の提示への汎化を制限している。本研究の方法論的目的は、マーカーレスの多カメラモーションキャプチャシステムで取得した150名の成人の正常な歩行系列のみで学習されたTransformerマスクドオートエンコーダに基づき、関節単位の異常検知と運動学的補正を行うラベル不要の枠組みを開発することである。推論時には、病的な可能性のある入力系列に対して二段階の手順を適用する。まず、個々の関節を遮蔽し、学習された正常の事前分布からの偏差を測定することで、関節の不整合スコアを推定する。次に、フラグの立った関節をエンコーダ入力から除外し、残りの時空間文脈から全身骨格を再構成して、フラグ位置における補正された運動学的軌跡を得る。検証の目的は、この枠組みが未見の正常歩行を保持し、模擬された異常歩行パターンにおける角度偏差を減少させるかを評価することである。この概念実証評価では、7種の模擬異常歩行パターンを行った10名の保留された正常被験者のデータにおいて、全解析関節で大きな効果量を伴う有意な角度偏差の減少と、正常な運動学の保持が示された。提案手法は、学習された正常歩行パターンと矛盾する関節の解釈可能で被験者固有の局在化と、疾患ラベルを必要としない個別化された正常な再構成の生成を可能にする。動画はhttps://youtu.be/Rcm3jqR5pN4で公開されている。",
+    "nextReads": [
+      {
+        "label": "Markerless Motion Capture for Clinical Gait Analysis (2020)",
+        "id": null
+      },
+      {
+        "label": "Masked Autoencoders Are Scalable Vision Learners (2021)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Human Motion Using Autoencoders (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2604.01845v1": {
+    "titleJa": "CANDI：分布シフト下の多変量時系列異常検知のためのキュレーションされたテスト時適応",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CANDI",
+    "datasets": [],
+    "what": "分布シフト下で性能が劣化する多変量時系列異常検知に対し、ラベルなしのテストデータのみを用いてテスト時に事前学習モデルを適応させるTTAフレームワークCANDIを提案している。",
+    "whatEn": "Proposes CANDI, a test-time adaptation framework for multivariate time-series anomaly detection under distribution shift that updates a pre-trained detector using only unlabeled test data.",
+    "novel": "著者らは、誤検知になりやすいサンプルを選択的に特定して適応させ、事前学習知識を保持する点を新規性として主張している。偽陽性マイニング（FPM）と、時空間を考慮した正常性適応（SANA）モジュールの組み合わせによる。",
+    "novelEn": "The authors claim novelty in selectively identifying and adapting to likely false positives while preserving pre-trained knowledge, through a False Positive Mining strategy and a plug-and-play Spatiotemporally-Aware Normality Adaptation module.",
+    "method": "異常スコアと潜在空間での類似性に基づき、偽陽性マイニング（FPM）で適応用サンプルを選別する。プラグアンドプレイの時空間認識正常性適応（SANA）モジュールにより、構造を考慮したモデル更新を行う。",
+    "methodEn": "A False Positive Mining (FPM) strategy curates adaptation samples based on anomaly scores and latent similarity. A plug-and-play Spatiotemporally-Aware Normality Adaptation (SANA) module performs structurally informed model updates.",
+    "validation": "分布シフト下での多変量時系列異常検知において、適応サンプル数を減らしつつAUROCを最大14%向上させたと、アブストラクトは報告している。",
+    "validationEn": "The abstract reports that CANDI improves AUROC for multivariate time-series anomaly detection under distribution shift by up to 14% while using fewer adaptation samples.",
+    "discussion": "アブストラクトには、適応が失敗する条件、比較対象の詳細、使用したデータセット名や分布シフトの種類ごとの結果は記載されていない。",
+    "discussionEn": "The abstract does not describe conditions under which adaptation may fail, the baselines compared, the datasets used, or results per type of distribution shift.",
+    "abstractJa": "多変量時系列異常検知（MTSAD）は、多変量時系列における正常からの逸脱を特定することを目的とし、実世界の応用において重要である。しかし、実際の運用では分布シフトが至る所で生じ、事前学習された異常検知器の性能を深刻に劣化させる。テスト時適応（TTA）は、ラベルのないテストデータのみを用いて、事前学習済みモデルを逐次的に更新するものであり、この課題への対処として有望である。本研究では、分布シフト下の多変量時系列異常検知のためのキュレーションされたテスト時適応フレームワークCANDIを提案する。これは、事前学習された知識を保持しつつ、潜在的な誤検知を選択的に特定して適応する新規のTTAフレームワークである。CANDIは、異常スコアと潜在的な類似性に基づいて適応サンプルをキュレーションする偽陽性マイニング（FPM）戦略を導入し、構造を考慮したモデル更新のためのプラグアンドプレイ可能な時空間認識正常性適応（SANA）モジュールを組み込む。広範な実験により、CANDIが分布シフト下でのMTSADの性能を大幅に改善し、AUROCを最大14%向上させつつ、より少ない適応サンプルを用いることが示される。",
+    "nextReads": [
+      {
+        "label": "Test-Time Adaptation for Time Series Forecasting (2024)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      },
+      {
+        "label": "Tent: Fully Test-Time Adaptation by Entropy Minimization (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2604.01725v1": {
+    "titleJa": "LiteInception：一般航空機の故障診断のための軽量かつ解釈可能な深層学習フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "LiteInception",
+    "datasets": [
+      "NGAFID"
+    ],
+    "what": "エッジデバイスへの展開を想定した、軽量で解釈可能な航空機故障診断フレームワークLiteInceptionを提案している。高再現率の故障検知と細粒度の故障分類からなる二段階のカスケード構成を採用している。",
+    "whatEn": "Proposes LiteInception, a lightweight and interpretable fault diagnosis framework for general aviation aimed at edge deployment, using a two-stage cascade of high-recall fault detection followed by fine-grained fault classification.",
+    "novel": "著者らは、相互情報量・勾配解析・SEアテンション重みによる多手法融合でセンサーチャネルを削減する圧縮戦略、知識蒸留による適合率と再現率の切り替え、四つの帰属手法を統合した二層の解釈可能性の枠組みを組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining a multi-method sensor-channel reduction strategy, knowledge distillation for switching precision-recall trade-offs, and a dual-layer interpretability framework that integrates four attribution methods.",
+    "method": "相互情報量、勾配、SEアテンション重みを組み合わせて入力センサーチャネルを23から15に削減し、1+1分岐のLiteInceptionによりInceptionTimeのパラメータを70%圧縮する。知識蒸留で精度と再現率のバランスを調整し、四つの帰属手法で「どのセンサーのどの時間帯か」の根拠を示す。",
+    "methodEn": "Combines mutual information, gradient analysis and SE attention weights to reduce input sensor channels from 23 to 15, and uses a 1+1 branch LiteInception architecture that compresses InceptionTime parameters by 70%. Knowledge distillation adjusts precision-recall behaviour, and four attribution methods provide sensor-and-time evidence chains.",
+    "validation": "NGAFIDデータセットで、故障検知精度81.92%、再現率83.24%、故障識別精度77.00%を報告している。CPU推論は8倍超に加速し、F1の損失は3%未満だったと述べている。",
+    "validationEn": "On the NGAFID dataset, the paper reports fault detection accuracy of 81.92%, recall of 83.24% and fault identification accuracy of 77.00%, with over 8x faster CPU inference and less than 3% F1 loss.",
+    "discussion": "アブストラクトでは、NGAFID以外のデータセットへの汎化、実機のエッジ環境での検証、知識蒸留による精度変化の定量的な内訳は示されていない。",
+    "discussionEn": "The abstract does not report generalization beyond NGAFID, validation on real edge hardware in operational settings, or a quantitative breakdown of accuracy changes from knowledge distillation.",
+    "abstractJa": "航空機の故障診断と効率的な整備は飛行の安全にとって重要であるが、資源が限られたエッジデバイスに深層学習モデルを展開することは、計算能力と解釈可能性の双方で二重の課題を生む。本論文は、エッジ展開のために設計された軽量で解釈可能な故障診断フレームワークLiteInceptionを提案する。本フレームワークは、標準的な整備作業の流れに沿った二段階のカスケード構成を採用している。第1段階は高再現率の故障検知を行い、第2段階は異常と判定されたサンプルに対して細粒度の故障分類を行う。これにより最適化目標を分離し、計算資源をオンデマンドで配分できる。モデル圧縮については、相互情報量、勾配解析、SEアテンション重みに基づく多手法融合戦略を提案し、入力センサーチャネルを23から15へ削減する。また、1+1分岐のLiteInception構造を導入し、InceptionTimeのパラメータを70%圧縮して、CPU推論を8倍超加速し、F1の損失は3%未満に抑える。さらに、知識蒸留を適合率と再現率の調整機構として導入し、学習戦略を切り替えることで、同一の軽量モデルを安全重視や補助診断といった異なる場面に適応させる。最後に、四つの帰属手法を統合した二層の解釈可能性フレームワークを構築し、「どのセンサーのどの時間帯か」という追跡可能な根拠の連鎖を提供する。NGAFIDデータセットでの実験では、81.92%の故障検知精度と83.24%の再現率、77.00%の故障識別精度が示され、効率、精度、解釈可能性の間の良好なバランスが検証された。",
+    "nextReads": [
+      {
+        "label": "InceptionTime: Finding AlexNet for Time Series Classification (2020)",
+        "id": null
+      },
+      {
+        "label": "Knowledge Distillation: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Fault Diagnosis of Aircraft Systems Using Deep Learning on Flight Data (2021)",
+        "id": null
+      }
+    ]
+  }
+}

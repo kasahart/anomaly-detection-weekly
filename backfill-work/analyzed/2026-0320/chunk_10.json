@@ -1,0 +1,209 @@
+{
+  "2603.13683v4": {
+    "titleJa": "物語生成における分布外バイアス除去のための前処理付きテスト時適応",
+    "domain": "general",
+    "setting": null,
+    "task": "テスト時適応",
+    "taskEn": "Test-Time Adaptation",
+    "proposedMethod": "CAP-TTA",
+    "datasets": [],
+    "what": "既知または低バイアスのプロンプトには強いが、未知の高バイアスプロンプトでは性能が落ちる脱バイアス済みLLMに対し、バイアスリスクスコアが閾値を超えたときだけ文脈対応のLoRA更新を行うテスト時適応枠組みCAP-TTAを提案している。",
+    "whatEn": "Proposes CAP-TTA, a test-time adaptation framework for debiased LLMs that performs context-aware LoRA updates only when a bias-risk score exceeds a threshold, to handle high-bias prompts that cause distribution shift.",
+    "novel": "著者らは、高バイアスプロンプトによる分布シフトをOOD検知で示し、事前計算した対角前処理子を用いて低遅延で安定した実時間の補正を行う点を新規性として主張している。",
+    "novelEn": "The authors claim to show distribution shift from high-bias prompts via OOD detection, and to use an offline precomputed diagonal preconditioner for fast and stable real-time correction.",
+    "method": "バイアスリスクスコアが閾値を超えた場合にのみ、文脈に応じたLoRA更新を実行する。オフラインで事前計算した対角前処理子を用いて最適化を高速かつ安定にする。",
+    "methodEn": "Triggers context-aware LoRA updates only when a bias-risk score exceeds a set threshold, using an offline precomputed diagonal preconditioner for fast and stable optimization.",
+    "validation": "複数のベンチマークと人間評価により、AdamWやSGDなどの標準的な最適化手法より低い遅延で毒性・バイアススコアを低減し、破滅的忘却を防ぎ、ベースラインより物語の流暢さを大きく改善しつつ脱バイアス性能を損なわないと報告している。",
+    "validationEn": "Across multiple benchmarks and human evaluations, CAP-TTA reportedly reduces toxicity and bias scores with significantly lower latency than standard optimizers such as AdamW or SGD, prevents catastrophic forgetting, and improves narrative fluency over state-of-the-art baselines without compromising debiasing performance.",
+    "discussion": "アブストラクトにはベンチマーク名、閾値の設定方法、遅延や毒性スコアの具体的な数値は記載されていない。バイアスリスクスコアの算出方法の詳細も示されていない。",
+    "discussionEn": "The abstract does not name the benchmarks, specify how the threshold is set, or give numerical latency or toxicity values. How the bias-risk score is computed is also not detailed.",
+    "abstractJa": "脱バイアス済みの大規模言語モデル（LLM）は、既知または低バイアスのプロンプトの処理には優れているが、未知で高バイアスのプロンプトではしばしば失敗する。我々は、OOD検知を通じて、これらの高バイアスプロンプトが分布シフトを引き起こし、静的なモデル性能を劣化させることを示す。リアルタイムでの補正を可能にするため、テスト時適応の枠組みであるCAP-TTAを提案する。CAP-TTAは、バイアスリスクスコアが設定した閾値を超えた場合にのみ、文脈を考慮したLoRA更新を発動させる。オフラインで事前計算された対角前処理子を利用することで、高速かつ安定した最適化を保証する。複数のベンチマークと人間による評価を通じて、CAP-TTAは、AdamWやSGDといった標準的な最適化手法と比べて大幅に低い遅延で、毒性・バイアススコアを効果的に低減することが示される。さらに、破滅的忘却を防ぎ、脱バイアス性能を損なうことなく、最先端のベースラインに対して物語の流暢さを大幅に改善する。",
+    "nextReads": [
+      {"label": "Tent: Fully Test-Time Adaptation by Entropy Minimization (2021)", "id": null},
+      {"label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2603.13647v1": {
+    "titleJa": "PLUME：プロトコル認識トークナイズによるワイヤレストレース向けネットワークネイティブ基盤モデル",
+    "domain": "structured",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Plume",
+    "datasets": [],
+    "what": "無線パケットトレースを平坦な文字列ではなくプロトコル構造に沿って扱うため、802.11トレース向けの1億4000万パラメータ規模の基盤モデルPlumeと、フィールド木に基づくプロトコル認識トークナイザを提案している。",
+    "whatEn": "Presents Plume, a 140M-parameter foundation model for 802.11 wireless traces, trained on structured PDML dissections with a protocol-aware tokenizer that follows the dissector field tree.",
+    "novel": "著者らは、ヘッダ、型付きフィールド、タイミング、パケット間の状態遷移といった無線トレースのネイティブな構造に即して扱う基盤モデルを主張している。同じ予測課題でフロンティアLLMと同程度の性能を、600倍以上少ないパラメータ数で実現する点も挙げている。",
+    "novelEn": "The authors claim a foundation model that respects the native structure of wireless traces (layered headers, typed fields, timing gaps, cross-packet state), reporting comparable performance to frontier LLMs on the same prediction task with over 600x fewer parameters.",
+    "method": "PDMLで得られる構造化された解析結果を入力とし、プロトコルのフィールド木に沿って分割するトークナイザでタイミングのギャップトークンを挿入し、識別子を正規化する。BPEと比べて系列長を6.2倍短くしている。",
+    "methodEn": "Trains on structured PDML dissections. A protocol-aware tokenizer splits along the dissector field tree, emits gap tokens for timing, and normalizes identifiers, yielding sequences 6.2x shorter than BPE.",
+    "validation": "5種類の実世界の故障カテゴリにわたり次パケットのトークン精度74〜97%を達成し、ゼロショットの異常検知でAUROC 0.99以上を報告している。同じ予測課題ではフロンティアLLM（Claude Opus 4.6、GPT-5.4）と同程度のスコアを示したとしている。",
+    "validationEn": "Reports 74–97% next-packet token accuracy across five real-world failure categories and AUROC of at least 0.99 for zero-shot anomaly detection. On the same prediction task, frontier LLMs (Claude Opus 4.6, GPT-5.4) reportedly score comparably.",
+    "discussion": "アブストラクトは、学習コーパスの詳細や評価に用いた故障カテゴリの内容を十分に示していない。LLMとの「同程度」という比較がどの指標に基づくかも明示されていない。",
+    "discussionEn": "The abstract gives limited detail on the training corpus and the failure categories, and does not specify the metric underlying the claim of comparable performance to LLMs.",
+    "abstractJa": "基盤モデルは、言語におけるモルフォロジーを尊重したトークンや、視覚におけるピクセルのように、モダリティ固有のネイティブな構造の中で学習するときに成功する。無線パケットトレースも同様の扱いに値する。意味は、フラットな文字列ではなく、階層化されたヘッダ、型付きフィールド、タイミングの間隔、パケットをまたぐ状態遷移から生まれるからである。我々は、Plume（Protocol Language Understanding Model for Exchanges）を提示する。これは、構造化されたPDMLの解析結果から学習する、802.11トレース向けのコンパクトな1億4000万パラメータの基盤モデルである。プロトコル認識トークナイザは、ディセクタのフィールド木に沿って分割し、タイミングのためのギャップトークンを出力し、識別子を正規化する。これによりBPEと比べて系列長が6.2倍短くなり、トークンあたりの情報密度が高くなる。キュレーションされたコーパスで学習したPlumeは、5種類の実世界の故障カテゴリにわたって74〜97%の次パケットトークン精度を達成し、ゼロショット異常検知においてAUROCが0.99以上となる。同じ予測課題において、フロンティアLLM（Claude Opus 4.6、GPT-5.4）は同一のプロトコル文脈を与えられているにもかかわらず同程度のスコアを示すが、Plumeは600倍以上少ないパラメータで同等の結果を実現する。Plumeは単一のGPUに収まり、クラウドAPIの価格と比べて実質的に限界費用がゼロであるため、オンプレミスでのプライバシーを保護した根本原因分析を可能にする。",
+    "nextReads": [
+      {"label": "Attention Is All You Need (2017)", "id": null},
+      {"label": "Neural Machine Translation of Rare Words with Subword Units (2016)", "id": null},
+      {"label": "Deep learning (2015)", "id": null}
+    ]
+  },
+  "2603.13617v1": {
+    "titleJa": "NVIDIA FLAREを用いたプライバシー保護型連合学習による決済取引の不正検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "規制やデータ主権の制約により中央集約が難しい金融機関間の不正検知に対し、NVIDIA FLAREフレームワークとFedAvgで学習する深層ニューラルネットワークを用いた連合異常検知の概念実証を行っている。",
+    "whatEn": "A multi-institution proof-of-concept study of federated anomaly detection for payment transactions using NVIDIA FLARE, with a deep neural network trained by FedAvg across simulated heterogeneous financial institutions.",
+    "novel": "著者らは、非IIDな金融データ分布の下での連合学習の実用的な有効性を、複数機関の現実的なシミュレーションで検証した点を主張している。さらに、解釈可能性の評価とサンプル単位の差分プライバシーの評価を組み合わせている。",
+    "novelEn": "The authors frame their contribution as validating the practical effectiveness of federated learning under realistic non-IID financial data across multiple institutions, combined with interpretability assessment and sample-level differential privacy evaluation.",
+    "method": "各機関が異なる不正類型を観測し、データを隔離した状態で、FedAvgにより深層ニューラルネットワークを協調学習する。解釈性はShapley値による特徴量寄与で評価し、DP-SGDによりサンプル単位の差分プライバシーを組み込む。",
+    "methodEn": "Simulates heterogeneous institutions that each observe distinct fraud typologies under strict data isolation. A deep neural network is trained with FedAvg; interpretability is assessed with Shapley-based feature attribution, and sample-level differential privacy is incorporated via DP-SGD.",
+    "validation": "連合モデルの平均F1スコアは0.903で、ローカル学習モデル（0.643）を大きく上回り、集中学習（0.925）に近いと報告している。約10回の連合通信ラウンド以内で高い性能に到達し、DP-SGDでもプライバシーと有用性のトレードオフが良好だとしている。",
+    "validationEn": "The federated model reportedly achieves a mean F1-score of 0.903, versus 0.643 for locally trained models and 0.925 for centralized training. Strong performance is reportedly reached within 10 communication rounds, with favorable privacy-utility trade-offs under DP-SGD.",
+    "discussion": "アブストラクトは差分プライバシーのパラメータ値や、プライバシーの強さと精度の具体的な関係を示していない。シミュレーションで用いたデータの出典や規模も記載されていない。",
+    "discussionEn": "The abstract does not report privacy budget values or the exact privacy-accuracy relationship, nor the source or scale of the simulated data.",
+    "abstractJa": "不正による金銭的損失は増加を続けている一方で、規制、プライバシー、データ主権の制約により、中央集約型の不正検知システムの実現可能性は次第に限られてきている。連合学習（FL）は、生の取引データを共有することなく複数の機関にまたがる協調的なモデル学習を可能にする有望なパラダイムとして登場した。しかし、現実的で非IIDな金融データ分布の下での実用的な有効性は、いまだ十分に検証されていない。本研究では、NVIDIA FLAREフレームワークを用いて、決済取引における連合異常検知を評価する、複数機関にまたがる産業志向の概念実証研究を提示する。それぞれが異なる不正類型を観測し、厳格なデータ隔離のもとで運用される、異種の金融機関からなる現実的な連合をシミュレーションする。連合平均化（FedAvg）によって学習された深層ニューラルネットワークを用いて、連合モデルは平均F1スコア0.903を達成し、ローカルに学習されたモデル（0.643）を大きく上回り、集中学習の性能（0.925）に近づくことを示す。さらに収束挙動を分析し、10回の連合通信ラウンド以内で強い性能が得られることを示す。これは、遅延やコストに敏感な金融環境におけるFLの運用上の実現可能性を強調する。規制された環境への展開を支えるため、Shapley値に基づく特徴量寄与を用いて解釈可能性を評価し、連合モデルが意味的に一貫した、領域に関連する判断の根拠に依拠していることを確認する。最後に、DP-SGDを介してサンプル単位の差分プライバシーを組み込み、有利なプライバシーと有用性のトレードオフを示す。",
+    "nextReads": [
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)", "id": null},
+      {"label": "Deep Learning with Differential Privacy (2016)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2603.13566v2": {
+    "titleJa": "EmDT：不正検知における表形式データ生成のための埋め込み拡散Transformer",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "EmDT",
+    "datasets": [
+      "Credit card fraud detection dataset"
+    ],
+    "what": "不正取引の希少性によりデータが不均衡となり分類器が多数派に偏る問題に対し、UMAPクラスタリングで不正パターンを識別し、Transformerのノイズ除去ネットワークを備えた拡散モデルで不正サンプルを生成するEmDTを提案している。",
+    "whatEn": "Proposes EmDT, a clustered embedding diffusion-Transformer that uses UMAP clustering to identify fraud patterns and generates synthetic fraudulent samples to counter class imbalance.",
+    "novel": "著者らは、UMAPクラスタリングで識別した明確に異なる不正パターンを用いて拡散Transformerを学習させることで、既存のオーバーサンプリングや生成手法と比べた下流の分類性能の改善を主張している。",
+    "novelEn": "The authors claim that using UMAP clustering to identify distinct fraudulent patterns before training a diffusion Transformer improves downstream classification relative to existing oversampling and generative methods.",
+    "method": "UMAPで不正パターンをクラスタ化し、正弦波位置埋め込みを備えたTransformerのノイズ除去ネットワークにより拡散過程を学習して合成データを生成する。その後、決定木系の分類器（XGBoostなど）で分類する。",
+    "methodEn": "Uses UMAP clustering to identify fraud patterns and trains a Transformer denoising network with sinusoidal positional embeddings in a diffusion process to generate synthetic fraud samples. A decision-tree-based classifier such as XGBoost performs the final classification.",
+    "validation": "クレジットカード不正検知データセットでの実験により、既存のオーバーサンプリング法や生成手法と比べて下流の分類性能が大幅に改善し、同程度のプライバシー保護と元データの特徴相関の保持を維持したと報告している。",
+    "validationEn": "Experiments on a credit card fraud detection dataset reportedly show significant downstream classification improvements over existing oversampling and generative methods, while maintaining comparable privacy protection and preserving feature correlations.",
+    "discussion": "アブストラクトは、データセットの規模や不均衡比、評価指標、プライバシー保護の定量的な評価方法を示していない。「同程度のプライバシー保護」の基準も明記されていない。",
+    "discussionEn": "The abstract does not give the dataset size, imbalance ratio, evaluation metrics, or how privacy protection is quantified. The benchmark for comparable privacy is not specified.",
+    "abstractJa": "不均衡なデータセットは不正検知における困難の一つである。分類器は多数派クラスに偏りがちで、希少な不正取引に対して性能が低いためである。そのため、この問題を緩和するために合成データの生成が一般的に用いられている。本研究では、不正サンプルを生成するように設計された拡散モデル、Clustered Embedding Diffusion-Transformer（EmDT）を提案する。我々の重要な工夫は、UMAPクラスタリングを活用して明確に異なる不正パターンを特定し、拡散過程を通じて特徴間の関係を捉えるために、正弦波位置埋め込みを備えたTransformerのノイズ除去ネットワークを学習させることである。合成データが生成された後、表形式データにはなお決定木系のモデルがより適しているため、標準的な決定木ベースの分類器（例：XGBoost）で分類を行う。クレジットカード不正検知データセットでの実験により、EmDTは既存のオーバーサンプリングや生成手法と比べて下流の分類性能を大幅に向上させ、同時に同程度のプライバシー保護を維持し、元データに存在する特徴の相関を保つことが示される。",
+    "nextReads": [
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": null},
+      {"label": "XGBoost: A Scalable Tree Boosting System (2016)", "id": null},
+      {"label": "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction (2018)", "id": null}
+    ]
+  },
+  "2603.13507v1": {
+    "titleJa": "MIRAGE：視覚異常検知のためのモデル非依存な産業用現実的異常生成と評価",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "異常画像生成",
+    "taskEn": "Anomaly Image Generation",
+    "proposedMethod": "MIRAGE",
+    "datasets": [
+      "MVTec AD",
+      "VisA"
+    ],
+    "what": "産業用の視覚異常検知で異常データが不足する課題に対し、学習や実異常画像を必要とせず、任意の生成モデルをブラックボックスとして用いて現実的な異常画像とピクセル単位マスクを自動生成するパイプラインMIRAGEを提案している。",
+    "whatEn": "Proposes MIRAGE, a fully automated pipeline that generates realistic anomalous images and pixel-level masks by using any black-box generative model, without requiring training or real anomalous examples.",
+    "novel": "著者らは、学習不要で生成モデルに依存しない異常画像生成の自動化パイプラインと、テキスト条件付きの学習不要な二重分岐の意味的変化検出によるマスク生成を新規性として主張している。また、大規模な公開データセットも提供している。",
+    "novelEn": "The authors claim a training-free, model-agnostic pipeline for anomaly image generation, a lightweight training-free dual-branch semantic change detection module for mask generation at scale, and a publicly released large-scale dataset.",
+    "method": "生成モデルをAPI経由でブラックボックスとして利用し、VLMで欠陥のプロンプトを自動生成する。CLIPベースの品質フィルタで整合性の高い画像のみを残し、テキスト条件付きGrounding DINOの特徴と細粒度のYOLOv26-Segの構造特徴を組み合わせてマスクを生成する。",
+    "methodEn": "Accesses any generative model as a black box via API, uses a VLM to generate defect prompts, applies a CLIP-based quality filter, and creates masks by combining text-conditioned Grounding DINO features with fine-grained YOLOv26-Seg structural features.",
+    "validation": "Gemini 2.5 Flash Image（Nano Banana）を生成バックボーンとして4つの生成手法を比較し、MVTec ADとVisAで下流の異常セグメンテーションと生成画像の視覚品質を評価したと報告している。視覚品質はIS、IC-LPIPSと、31名・1,550組の対比較投票による人間の知覚評価で測定している。",
+    "validationEn": "Benchmarks four generation methods using Gemini 2.5 Flash Image (Nano Banana) on MVTec AD and VisA, evaluating downstream anomaly segmentation and visual quality via IS, IC-LPIPS, and a human perceptual study with 31 participants and 1,550 pairwise votes.",
+    "discussion": "アブストラクトは、生成された異常が実際の欠陥の分布をどの程度再現しているかの定量的比較や、下流検出器の性能差の大きさを示していない。生成バックボーンへの依存性についても明示されていない。",
+    "discussionEn": "The abstract does not quantify how closely generated defects match real defect distributions or report effect sizes for downstream detectors. Sensitivity to the choice of generative backbone is not discussed.",
+    "abstractJa": "産業用の視覚異常検知（VAD）手法は、通常、正常サンプルのみで学習されるが、わずかでも異常データが利用可能であれば性能は大きく向上する。既存の異常生成アプローチは、実際の異常例を必要とするか、高価なハードウェアを要するか、現実味に欠ける合成欠陥を生み出すかのいずれかである。我々は、学習も異常画像も不要で、現実的な異常画像の生成とピクセル単位のマスク作成を全自動で行うパイプラインMIRAGE（Model-agnostic Industrial Realistic Anomaly Generation and Evaluation）を提示する。本パイプラインは、任意の生成モデルをAPI呼び出しを介してブラックボックスとして利用し、欠陥のプロンプトを自動生成するためにVLMを用い、整合性の高い生成画像のみを残すためのCLIPベースの品質フィルタを備える。大規模なマスク生成のために、テキスト条件付きのGrounding DINOの特徴と、細粒度のYOLOv26-Segの構造特徴を組み合わせた、軽量で学習を必要としない二重分岐の意味的変化検出モジュールを導入する。生成バックボーンとしてGemini 2.5 Flash Image（Nano Banana）を用い、4種の生成手法をベンチマークし、MVTec ADとVisAにおいて2つの異なるタスクで評価する。すなわち、(i)下流の異常セグメンテーションと、(ii)生成画像の視覚的品質であり、後者は標準的な指標（IS、IC-LPIPS）と、31名の参加者と1,550組の対比較投票による人間の知覚評価によって評価する。結果は、MIRAGEが実際の欠陥データを必要としない、産業検査のための拡張可能でアクセスしやすい基盤を提供することを示す。最後の貢献として、MVTec ADおよびVisAの各カテゴリについて、カテゴリごとに500組の画像とマスクのペア、全体で13,000組を超える大規模データセットを、すべての生成プロンプトとパイプラインのコードとともに公開する。",
+    "nextReads": [
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null},
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null}
+    ]
+  },
+  "2603.13068v1": {
+    "titleJa": "GeoChemAD：鉱物探査のための教師なし地球化学異常検知ベンチマーク",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "GeoChemFormer",
+    "datasets": [
+      "GeoChemAD"
+    ],
+    "what": "単一地域の範囲に限られ、非公開データのため再現性がない地球化学異常検知に対し、政府系地質調査由来の複数地域・8サブセットからなるオープンなベンチマークGeoChemADと、自己教師あり事前学習を用いるトランスフォーマーGeoChemFormerを提案している。",
+    "whatEn": "Introduces GeoChemAD, an open benchmark of eight subsets from government geological surveys for unsupervised geochemical anomaly detection, along with GeoChemFormer, a transformer that uses self-supervised pretraining.",
+    "novel": "著者らは、複数地域・複数のサンプリング源と対象元素をカバーする公開データセットの整備と、対象元素を考慮した地球化学表現を自己教師あり事前学習で学習するトランスフォーマーの提案を新規性として主張している。",
+    "novelEn": "The authors claim an open multi-region benchmark covering diverse sampling sources and target elements, and a transformer (GeoChemFormer) that learns target-element-aware representations through self-supervised pretraining.",
+    "method": "統計モデル、生成モデル、トランスフォーマーベースの手法など、複数の教師なし異常検知手法を再現してベースラインを構築する。さらに、自己教師あり事前学習によりターゲット元素を考慮した表現を学習するGeoChemFormerを提案する。",
+    "methodEn": "Reproduces and benchmarks a range of unsupervised anomaly detection methods, including statistical, generative, and transformer-based approaches, and proposes GeoChemFormer, which learns target-element-aware representations via self-supervised pretraining.",
+    "validation": "8つのサブセット全体で、GeoChemFormerが既存の教師なし手法より異常検知の精度と汎化性能の両方で一貫して優れ、頑健な性能を示したと報告している。",
+    "validationEn": "GeoChemFormer reportedly achieves consistently superior and robust performance across all eight subsets, outperforming existing unsupervised methods in both detection accuracy and generalization.",
+    "discussion": "アブストラクトには評価指標の具体的な値、各サブセットの規模、ベースラインごとの差分は記載されていない。異なる地域間で結果が転移する条件の詳細も明示されていない。",
+    "discussionEn": "The abstract gives no specific metric values, subset sizes, or per-baseline differences, and does not detail the conditions under which results transfer across regions.",
+    "abstractJa": "地球化学的異常検知は、地域の地球化学的ベースラインからの逸脱が鉱化作用を示唆しうるため、鉱物探査において重要な役割を果たす。既存の研究には2つの主要な制約がある。(1)単一地域のシナリオであり、モデルの汎化性を制限すること、(2)非公開のデータセットであり、結果の再現を不可能にすること、である。本研究では、政府主導の地質調査から収集され、複数の地域、サンプリング源、対象元素をカバーするオープンソースのベンチマークデータセットGeoChemADを導入する。このデータセットは、多様な空間スケールとサンプリング条件を表す8つのサブセットからなる。強力なベースラインを確立するため、統計モデル、生成モデル、トランスフォーマーベースのアプローチを含む一連の教師なし異常検知手法を再現し、ベンチマークを行う。さらに、空間サンプルに対して対象元素を考慮した地球化学的表現を学習するために自己教師あり事前学習を活用する、トランスフォーマーベースの枠組みGeoChemFormerを提案する。広範な実験により、GeoChemFormerが8つのサブセットすべてにわたって一貫して優れた頑健な性能を達成し、異常検知の精度と汎化能力の両方で既存の教師なし手法を上回ることが示される。提案するデータセットと枠組みは、この方向性における再現可能な研究と今後の発展の基盤を提供する。",
+    "nextReads": [
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Attention Is All You Need (2017)", "id": null}
+    ]
+  },
+  "2603.13014v1": {
+    "titleJa": "FraudFox：実世界で適応可能な不正検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "FraudFox",
+    "datasets": [],
+    "what": "敵対的攻撃とリソース制約のある環境で、複数のリスク評価モジュール（オラクル）のスコアを統合し、調査件数や不正損失の上限といった業務制約のもとで、どの取引を通過させどの取引を人間の調査に回すかを決定する手法FraudFoxを提案している。",
+    "whatEn": "Proposes FraudFox, a system that merges risk scores from multiple oracles under adversarial conditions and decides which transactions to pass and which to send to investigators under business constraints such as investigation capacity or loss limits.",
+    "novel": "著者らは、拡張カルマンフィルタによるオラクルの動的な重み付け、業務制約下での最適な決定面とパレート最適集合の導出、そして不正者の行動変化への適応を新規性として主張している。また、Amazonの本番環境で運用されているとしている。",
+    "novelEn": "The authors claim adaptive oracle weighting via Extended Kalman Filters, an optimal decision surface and Pareto-optimal sets under business constraints, and adaptation to fraudsters' changing behavior, reportedly deployed in production at Amazon.",
+    "method": "拡張カルマンフィルタで各オラクルの重みを継続的に更新する。業務制約（調査件数の上限、不正損失の上限）のもとで最適な決定面を導出し、パレート最適集合を計算する。過去の判断に応じた不正者の行動変化にも適応させる。",
+    "methodEn": "Continuously updates oracle weights with Extended Kalman Filters using dynamic importance weights. Derives an optimal decision surface and computes the Pareto-optimal set under business constraints (investigation budget and loss limit), adapting to fraudster responses.",
+    "validation": "摘要では具体的な実験結果は示されていない。Amazonの不正防止サブシステムを補完し、大きな性能向上につながったと述べている。",
+    "validationEn": "The abstract does not report specific experimental metrics. It states that FraudFox augments a fraud prevention subsystem at Amazon and has led to significant performance gains.",
+    "discussion": "アブストラクトには評価データ、具体的な性能指標、ベースラインとの比較は示されていない。本番環境での効果は定性的な記述にとどまり、再現可能な条件は記載されていない。",
+    "discussionEn": "The abstract gives no evaluation data, metrics, or baseline comparisons, and the production gains are described only qualitatively without reproducible conditions.",
+    "abstractJa": "提案手法（FraudFox）は、資源に制約のある環境における敵対的攻撃への解決策を提供する。我々は次のような問いに焦点を当てる。月曜日の午前3時に500ドルの靴を買おうとしている「Smith」はどの程度疑わしいか。敵対的な環境において、リスク評価を行ういくつかのモジュール（「オラクル」）からのリスクスコアをどのように統合するか。さらに重要なのは、過去のデータ（注文、価格、その後に起きたこと）と業務目標・制約が与えられたとき、上記の「Smith」の取引のような取引のうち、どれを「通過」させ、どれを人間の調査員に回すべきか、である。業務上の制約は、「調査できる件数は最大x件まで」や「不正による損失は最大yドルまで」といったものでありうる。本研究ではこれら2つの研究課題に取り組む。1つ目の課題へのアプローチ（「オラクルの重み付け」）の一つは、各オラクルの重みを動的な重要度重みとともに継続的に自動更新する拡張カルマンフィルタを用いることである。2つ目の課題については、最適な決定面の導出方法と、パレート最適集合の計算方法を示し、もし〜なら（what-if）の問いに答えられるようにする。重要な考慮事項は適応性である。不正者は我々の過去の判断に応じて行動を変えるため、それに合わせて適応する必要がある。結果として得られるシステムは、スケーラブルで、変化する不正者の行動に適応し、効果的であり、Amazonにおいてすでに本番運用されている。FraudFoxは不正防止サブシステムを補完し、大きな性能向上をもたらしている。",
+    "nextReads": [
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)", "id": null}
+    ]
+  },
+  "2603.13003v2": {
+    "titleJa": "受動的監視から能動的防御へ：サイバー攻撃下のマニピュレータの頑健な制御",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "攻撃耐性制御",
+    "taskEn": "Resilient Control",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "残差ベースの受動的異常検知器を回避する隠密な虚偽データ注入攻撃（FDIA）に対し、異常スコアの単調関数で制御入力を減衰させる能動的な制御レベルの防御を提案し、確率的保証と閉ループ安定性を与えている。",
+    "whatEn": "Advances defense of redundant manipulators from passive monitoring to active defence against stealthy false data injection attacks, attenuating control input via a monotone function of an anomaly score from a measurement-free state predictor, with probabilistic guarantees and closed-loop stability.",
+    "novel": "著者らは、執行器投影型かつ計測を用いない新規の状態予測器による異常スコアに基づく能動的防御を主張している。名目的な執行器損失に関する確率的保証と閉ループ安定性を両立させる点も挙げている。",
+    "novelEn": "The authors claim a novel actuation-projected, measurement-free state predictor that drives an active control-level defence, with probabilistic guarantees on nominal actuation loss and preserved closed-loop stability.",
+    "method": "特徴線形化されたマニピュレータ、定常カルマンフィルタ、カイ二乗検定に基づく異常検知器からなる閉ループモデルを構築する。異常スコアの単調関数で制御入力を減衰させ、攻撃者側の視点では凸QCQPにより一段先の最適な隠密攻撃を求める。",
+    "methodEn": "Formulates a closed-loop model with a feedback-linearized manipulator, a steady-state Kalman filter, and a chi-squared anomaly detector. Control input is attenuated via a monotone function of the anomaly score; from the attacker's perspective, a convex QCQP computes one-step optimal stealthy attacks.",
+    "validation": "6自由度の平面マニピュレータのシミュレーションで、提案する防御が攻撃による手先の偏差を大幅に低減し、攻撃がない場合の名目的なタスク性能を維持できたと報告している。",
+    "validationEn": "Simulations on a 6-DOF planar manipulator reportedly show that the defence significantly reduces attack-induced end-effector deviation while preserving nominal task performance in the absence of attacks.",
+    "discussion": "検証はシミュレーションのみで、実機実験は言及されていない。確率的保証の具体的な条件や、攻撃者の知識に関する仮定は限定的にしか記載されておらず、アブストラクトからの推察として前提条件の影響は不明である。",
+    "discussionEn": "Validation is reported only in simulation, with no hardware experiments mentioned. The conditions of the probabilistic guarantees and the assumptions about attacker knowledge are described only briefly, so from the abstract alone the impact of these preconditions is unclear.",
+    "abstractJa": "サイバー物理ロボットシステムは虚偽データ注入攻撃（FDIA）に対して脆弱であり、攻撃者はセンサー信号を改ざんしつつ、カイ二乗検定などの残差ベースの受動的異常検知器を回避しうる。このような隠密な攻撃は、警報を発することなく手先の大きな偏差を引き起こしうる。本論文は、冗長マニピュレータの隠密なFDIAに対するレジリエンスを検討し、その構造を受動的監視から能動的防御へと発展させる。我々は、特徴線形化されたマニピュレータ、定常カルマンフィルタ、カイ二乗に基づく異常検知器からなる閉ループモデルを定式化する。この受動的監視層の上に、新規の執行器投影型かつ計測を用いない状態予測器によって生成される異常スコアの単調関数によって制御入力を減衰させる、能動的な制御レベルの防御を提案する。提案設計は、名目的な執行器損失に関する確率的保証を与え、閉ループの安定性を維持する。攻撃者の視点からは、一段先の最適な隠密攻撃を計算するための凸QCQPを導出する。6自由度の平面マニピュレータに対するシミュレーションは、提案する防御が攻撃による手先の偏差を大幅に低減しつつ、攻撃がない場合の名目的なタスク性能を維持することを示している。",
+    "nextReads": [
+      {"label": "False Data Injection Attacks against State Estimation in Electric Power Grids (2011)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Attention Is All You Need (2017)", "id": null}
+    ]
+  }
+}

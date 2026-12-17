@@ -1,0 +1,217 @@
+{
+  "2603.04146v1": {
+    "titleJa": "スパース符号化と注意機構に基づくLISTA-Transformerモデルとその故障診断への応用",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "LISTA-Transformer",
+    "datasets": [
+      "CWRU"
+    ],
+    "what": "振動信号を連続ウェーブレット変換で時間周波数マップに変換し、学習可能反復収縮閾値アルゴリズム（LISTA）によるスパース符号化をVision Transformerに統合したLISTA-Transformerで、産業用の故障認識を行う手法を提案している。",
+    "whatEn": "Proposes LISTA-Transformer, which integrates LISTA-based sparse encoding into a visual Transformer and applies it to time-frequency maps obtained by continuous wavelet transform of vibration signals for industrial fault recognition.",
+    "novel": "著者らは、CNNの局所受容野の制約とTransformerの局所構造モデル化の弱さを同時に補うため、LISTAのスパース符号化とTransformerを深く統合し、局所と大域の特徴を適応的に協調させる構造を設計した点を主張している。",
+    "novelEn": "The authors claim novelty in deeply integrating LISTA sparse encoding with a visual Transformer to achieve adaptive collaboration between local and global features, addressing limitations of both CNNs and Transformers.",
+    "method": "振動信号を連続ウェーブレット変換により時間周波数マップへ変換し、LISTA-Transformerに入力して特徴を抽出する。局所と大域の特徴協調機構を備えたモデル構造を用いる。",
+    "methodEn": "Converts vibration signals into time-frequency maps via continuous wavelet transform, then feeds them into LISTA-Transformer, whose architecture combines sparse LISTA encoding with self-attention for adaptive local-global feature collaboration.",
+    "validation": "CWRUデータセットにおいて、故障認識率98.5%を達成し、従来手法より3.3%高く、既存のTransformerベース手法に対しても一定の優位性を示したと報告している。",
+    "validationEn": "On the CWRU dataset, the authors report a fault recognition rate of 98.5%, which is 3.3% higher than traditional methods and shows some superiority over existing Transformer-based approaches.",
+    "discussion": "アブストラクトでは、CWRU以外のデータセットでの検証、比較対象の具体的な手法名、モデルの計算コストや解釈可能性の定量的評価は示されていない。解釈可能性の課題に言及しているが、その改善の度合いは示されていない。",
+    "discussionEn": "The abstract reports evaluation only on CWRU and does not name the Transformer baselines or quantify computational cost or interpretability gains, even though it motivates the work by citing interpretability limitations.",
+    "abstractJa": "MLP、畳み込みニューラルネットワーク（CNN）、Transformerなどのモデルの継続的な発展に伴い、深層学習はコンピュータビジョンや自然言語処理などの分野で画期的な進展を遂げ、画像分類や産業用故障診断などの実用的なシナリオにも応用されている。しかし、既存のモデルには局所特徴のモデル化と大域的依存関係の捕捉において依然として限界がある。具体的には、CNNは局所受容野に制約され、Transformerは局所構造を効果的にモデル化することに欠点があり、どちらも高いモデル複雑性と不十分な解釈可能性という課題に直面している。上記の問題に対処するため、我々は以下の革新的な取り組みを提案する。学習可能反復収縮閾値アルゴリズム（LISTA）に基づくスパースTransformer（LISTA-Transformer）を設計した。これはLISTAのスパース符号化と視覚Transformerを深く統合し、適応的な局所・大域特徴協調機構を備えたモデル構造を構築するものである。本手法は連続ウェーブレット変換を用いて振動信号を時間周波数マップに変換し、それをLISTA-Transformerに入力することで、より効果的な特徴抽出を行う。CWRUデータセットにおいて、本手法の故障認識率は98.5%に達し、従来手法より3.3%高く、既存のTransformerベース手法に対しても一定の優位性を示した。",
+    "nextReads": [
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (2020)", "id": null},
+      {"label": "Learning Fast Approximations of Sparse Coding (2010)", "id": null}
+    ]
+  },
+  "2603.03939v1": {
+    "titleJa": "2D-3Dマルチモーダル産業異常検知のためのクロスモーダル写像とデュアルブランチ再構成",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CMDR-IAD",
+    "datasets": [
+      "MVTec 3D-AD"
+    ],
+    "what": "RGB外観と3D表面形状を双方向のクロスモーダル写像とデュアルブランチ再構成で統合し、メモリバンクを使わずに2D+3Dおよび単一モダリティの設定で頑健な異常箇所の局在化を行う軽量な教師なしフレームワークCMDR-IADを提案している。",
+    "whatEn": "Proposes CMDR-IAD, a lightweight, modality-flexible unsupervised framework that fuses bidirectional 2D-3D cross-modal mapping and dual-branch reconstruction for anomaly localization in 2D+3D and single-modality settings, without memory banks.",
+    "novel": "著者らは、メモリバンクや教師-生徒構造、脆弱な融合方式に依存せず、深度がまばらな領域や低テクスチャ領域にも対応できるモダリティ柔軟な教師なし異常検知を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in a memory-bank-free unsupervised framework that stays robust under sparse depth, low texture, or missing modalities, using reliability-gated mapping and confidence-weighted reconstruction anomalies.",
+    "method": "外観と形状の一貫性を捉える双方向の2D⇔3Dクロスモーダル写像と、正常なテクスチャと幾何構造をそれぞれ独立に捉えるデュアルブランチ再構成を組み合わせる。信頼性ゲート付きの写像異常と信頼度重み付きの再構成異常を融合する。",
+    "methodEn": "Combines bidirectional 2D-3D cross-modal mapping with dual-branch reconstruction that separately models normal texture and geometry, and fuses a reliability-gated mapping anomaly with a confidence-weighted reconstruction anomaly.",
+    "validation": "MVTec 3D-ADベンチマークにおいて、メモリバンクを使わずに最先端の性能を達成し、画像レベルAUROC 97.3%、画素レベルAUROC 99.6%、AUPRO 97.6%に到達したと報告している。実世界のポリウレタン切断データセットでは、3Dのみの変種がI-AUROC 92.6%、P-AUROC 92.5%を達成したとしている。",
+    "validationEn": "On MVTec 3D-AD, the authors report state-of-the-art results without memory banks, with image-level AUROC 97.3%, pixel-level AUROC 99.6%, and AUPRO 97.6%; on a real-world polyurethane cutting dataset, the 3D-only variant reportedly reaches 92.6% I-AUROC and 92.5% P-AUROC.",
+    "discussion": "アブストラクトでは実世界データセットの詳細（規模、欠陥の種類、公開状況）は説明されていない。ノイズや欠損モダリティ下の性能の定量的な評価は示されていない。",
+    "discussionEn": "The abstract does not describe the size, defect types, or availability of the real-world polyurethane dataset, and does not quantify performance under noisy depth or missing modalities.",
+    "abstractJa": "マルチモーダルな産業異常検知は、RGBの外観と3D表面形状を統合することで恩恵を受けるが、既存の教師なし手法は、メモリバンク、教師-生徒アーキテクチャ、または脆弱な融合方式に依存することが多く、ノイズの多い深度、弱いテクスチャ、欠損したモダリティの下での頑健性が制限されている。本論文は、2D+3Dのマルチモーダルおよび単一モダリティ（2Dのみまたは3Dのみ）の設定において信頼性の高い異常検知を行う、軽量でモダリティ柔軟性のある教師なしフレームワークCMDR-IADを提案する。CMDR-IADは、外観と幾何の整合性をモデル化する双方向の2D⇔3Dクロスモーダル写像と、正常なテクスチャと幾何構造をそれぞれ独立に捉えるデュアルブランチ再構成を組み合わせる。これらの手がかりを統合するために二部構成の融合戦略を用いる。信頼性ゲート付きの写像異常は空間的に整合したテクスチャと幾何の不一致を強調し、信頼度重み付きの再構成異常は外観と幾何の偏差を適応的に均衡させる。これにより、深度がまばらな領域や低テクスチャ領域においても安定かつ精密な異常箇所の局在化を実現する。MVTec 3D-ADベンチマークにおいて、CMDR-IADはメモリバンクを使用せずに最先端の性能を達成し、画像レベルAUROC（I-AUROC）97.3%、画素レベルAUROC（P-AUROC）99.6%、AUPRO 97.6%に到達した。実世界のポリウレタン切断データセットでは、3Dのみの変種がI-AUROC 92.6%、P-AUROC 92.5%を達成し、実用的な産業条件下での高い有効性を示した。これらの結果は、本フレームワークの頑健性とモダリティ柔軟性、および提案する融合戦略の有効性を示しており、産業用外観検査に有効であることを強調している。ソースコードは https://github.com/ECGAI-Research/CMDR-IAD/ で公開されている。",
+    "nextReads": [
+      {"label": "MVTec 3D-AD: A Comprehensive Real-World Dataset for Unsupervised 3D Anomaly Detection and Segmentation (2021)", "id": null},
+      {"label": "Multi-modal Industrial Anomaly Detection via Hybrid Fusion (2023)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2603.03903v1": {
+    "titleJa": "誤分類から外れ値へ：分類における統合的な信頼性評価",
+    "domain": "general",
+    "setting": null,
+    "task": "信頼性評価",
+    "taskEn": "Reliability Assessment",
+    "proposedMethod": "SURE+",
+    "datasets": [
+      "OpenOOD"
+    ],
+    "what": "分布外（OOD）検知と分布内の誤分類予測を統合した評価枠組みと新指標（DS-F1、DS-AURC）を提案し、二重スコアリング関数とその拡張手法SURE+により信頼できる分類器を構築することを示している。",
+    "whatEn": "Proposes a unified evaluation framework that jointly assesses OOD detection and in-distribution failure prediction with new metrics DS-F1 and DS-AURC, and a method SURE+ that extends the reliable classifier SURE using double scoring functions.",
+    "novel": "著者らは、OOD検知と失敗予測を別々の問題として扱ってきた従来研究の前提に対し、信頼性には両者を共同で評価する必要があると主張し、その評価指標と改良手法SURE+を提示した点を新規性として挙げている。",
+    "novelEn": "The authors argue that reliability requires evaluating OOD detection and failure prediction jointly, and claim novelty in the DS-F1 and DS-AURC metrics and the SURE+ method.",
+    "method": "二重スコアリング関数を用いてOOD検知と分布内の誤分類予測を同時に扱う評価フレームワークを構築し、既存の信頼性の高い分類器SUREを拡張したSURE+を提案する。",
+    "methodEn": "Builds an evaluation framework that handles OOD detection and in-distribution misclassification prediction together using double scoring functions, and extends the reliable classifier SURE into SURE+.",
+    "validation": "OpenOODベンチマークでの実験により、二重スコアリング関数は従来の単一スコアリング手法よりも実質的に信頼性の高い分類器をもたらすと報告している。OOD由来の手法は単純または遠方のOODシフトでは利得があるが、近傍OODでは利得が限定的であることも示されたとしている。",
+    "validationEn": "Experiments on the OpenOOD benchmark reportedly show that double scoring functions yield substantially more reliable classifiers than single scoring approaches; OOD-based methods help under simple or far-OOD shifts but only marginally under near-OOD conditions.",
+    "discussion": "アブストラクトでは、近傍OODの条件で利得が小さいことが示されており、その改善策は明示されていない。SURE+の改善幅の具体的な数値は示されていない。",
+    "discussionEn": "The abstract notes only marginal benefits under near-OOD conditions without offering a remedy, and does not give the numerical improvement of SURE+.",
+    "abstractJa": "信頼できる分類器を構築することは、実世界の応用において機械学習を展開するうえでの根本的な課題である。信頼できるシステムは、分布外（OOD）入力を検知するだけでなく、分布内（ID）の誤りを予測し、誤分類の可能性がある標本に低い信頼度を割り当てる必要がある。しかし、既存研究の多くはOOD検知と失敗予測を別個の問題として扱い、両者の密接な関係を見落としている。我々は、信頼性を得るにはこの両者を共同で評価する必要があると主張する。この目的のため、OOD検知と失敗予測を統合する統一評価フレームワークを提案する。これは新たな指標DS-F1およびDS-AURCによって定量化され、DSは二重スコアリング関数を意味する。OpenOODベンチマークでの実験により、二重スコアリング関数は従来の単一スコアリング手法よりも実質的に信頼性の高い分類器をもたらすことが示された。さらに分析により、OODに基づく手法は単純または遠方のOODシフトの下では顕著な利得をもたらすが、より困難な近傍OOD条件下ではわずかな利益しかないことが明らかになった。評価にとどまらず、信頼性の高い分類器SUREを拡張し、多様なシナリオにおいて信頼性を大きく向上させる新手法SURE+を導入する。本フレームワーク、指標、手法を合わせて、信頼できる分類のための新たなベンチマークを確立し、実世界で頑健なモデルを展開するための実践的な指針を提供する。ソースコードは https://github.com/Intellindust-AI-Lab/SUREPlus で公開されている。",
+    "nextReads": [
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2016)", "id": null},
+      {"label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2017)", "id": null}
+    ]
+  },
+  "2603.03486v2": {
+    "titleJa": "DKD-KAN：MLPとKANに基づく知識蒸留された軽量KAN侵入検知フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "DKD-KAN",
+    "datasets": [
+      "WADI",
+      "SWaT"
+    ],
+    "what": "Kolmogorov-Arnoldネットワーク（KAN）の教師モデルから分離型知識蒸留（DKD）により小型のMLP生徒モデルを学習し、WADIおよびSWaTの攻撃検知においてパラメータ数を大幅に削減しつつ性能を維持する軽量な侵入検知フレームワークを提案している。",
+    "whatEn": "Proposes a lightweight intrusion detection framework in which a high-capacity KAN teacher guides a much smaller MLP student via decoupled knowledge distillation, retaining detection performance on WADI and SWaT with far fewer parameters.",
+    "novel": "著者らは、KANを知識豊富な教師として用い、分離型知識蒸留でMLPの生徒モデルを学習することで、資源制約のある環境に適した小型モデルで精度低下を抑えられることを主張している。",
+    "novelEn": "The authors claim novelty in using a KAN as a knowledge-rich teacher to train a much smaller MLP student via decoupled knowledge distillation, achieving compact models without considerable accuracy loss.",
+    "method": "まずテストベッド上の攻撃を検知するように高容量のKANを学習し、その教師モデルから分離型知識蒸留（DKD）を通じて小型のMLP生徒モデルを学習する。",
+    "methodEn": "First trains a high-capacity KAN to detect attacks on the testbed, then uses it as a teacher to guide a small MLP student through decoupled knowledge distillation (DKD).",
+    "validation": "2つの公開データセット（WADIおよびSWaT）で検証し、DKD-MLPモデルは素の生徒モデルと比べてWADIでF1が4.18%、SWaTで3.07%向上したと報告している。DKD-MLPのパラメータ数はWADIで2,522、SWaTで1,622である。",
+    "validationEn": "Validated on the public WADI and SWaT datasets, the DKD-MLP reportedly improves F1-score by 4.18% on WADI and 3.07% on SWaT over the bare student, with only 2,522 and 1,622 parameters respectively.",
+    "discussion": "アブストラクトでは、教師であるKANのパラメータ数の具体的な値、推論時間やハードウェア上の実測値は示されていない。精度の低下が「大きくない」とする記述は定性的である。",
+    "discussionEn": "The abstract does not give the KAN teacher's parameter count or measured inference time on target hardware, and the claim of no considerable accuracy drop is stated qualitatively.",
+    "abstractJa": "サイバーセキュリティのシステムは、エッジ環境やリアルタイム監視システムなど、リソースが制約された環境で動作することが多く、そこではモデルのサイズと推論時間が極めて重要である。Kolmogorov-Arnoldネットワーク（KAN）を用いてデータ中の複雑な特徴を捉えつつ、分離型知識蒸留（DKD）学習の効率性を活かす軽量な侵入検知フレームワークを提案する。まず、テストベッド上で実施された攻撃を検知するように高容量のKANネットワークを学習する。このモデルは教師として機能し、DKDを介して、はるかに小型の多層パーセプトロン（MLP）の生徒モデルを導く。得られたDKD-MLPモデルは、WADIおよびSWaTデータセットに対してそれぞれ2,522個および1,622個のパラメータしか含まず、これはKAN教師モデルのパラメータ数よりも大幅に少ない。これは計算資源の限られたデバイスへの展開に非常に適している。その小ささにもかかわらず、生徒モデルは高い性能を維持する。本手法は、KANを知識豊富な教師として用いることで、侵入検知フレームワークにおいて精度の大きな低下なしに、はるかに小型の生徒モデルを学習できることを示している。2つの公開データセットで本手法を検証した。DKD-MLPモデルを用いると、素の生徒モデルと比べて、WADIでF1スコア4.18%、SWaTで3.07%の向上が報告されている。本論文の実装はGitHubリポジトリで公開されている。",
+    "nextReads": [
+      {"label": "KAN: Kolmogorov-Arnold Networks (2024)", "id": null},
+      {"label": "Decoupled Knowledge Distillation (2022)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2603.03106v1": {
+    "titleJa": "グラフ不正検知のためのマルチスケール適応近傍認識Transformer",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "MANDATE",
+    "datasets": [],
+    "what": "GNNの帰納バイアスを緩和するため、多スケールの位置符号化、同質・異質結合に応じた埋め込み戦略、多関係グラフ向けの埋め込み融合を備えたTransformerであるMANDATEを提案し、グラフ上の不正ノード検知を行っている。",
+    "whatEn": "Proposes MANDATE, a Transformer for graph fraud detection that mitigates GNN inductive biases using multi-scale positional encoding, homophily-aware embedding strategies, and embedding fusion for multi-relation graphs.",
+    "novel": "著者らは、GNNの同質性の仮定と大域的モデル化の限界を、多スケール位置符号化と自己注意の組み合わせで緩和し、良性ノードと不正ノードの同質性分布の差に対処する点を主張している。",
+    "novelEn": "The authors claim novelty in mitigating GNN inductive biases by combining multi-scale positional encoding with self-attention, and in handling distinct homophily distributions of benign and fraudulent nodes.",
+    "method": "中心ノードからの多様な距離の位置情報を符号化する多スケール位置符号化を自己注意と組み合わせる。同質的結合と異質的結合に対して異なる埋め込み戦略を用い、多関係グラフには埋め込み融合戦略を適用する。",
+    "methodEn": "Combines multi-scale positional encoding of distances from the central node with self-attention, applies different embedding strategies to homophilic and heterophilic connections, and uses an embedding fusion strategy for multi-relation graphs.",
+    "validation": "3つの不正検知データセットでの実験により、MANDATEの優位性が示されたと報告している。",
+    "validationEn": "Experiments on three fraud detection datasets are reported to demonstrate the superiority of MANDATE.",
+    "discussion": "アブストラクトでは、使用したデータセットの名称、比較対象のベースライン、具体的な評価指標の数値が示されていない。優位性の程度も定量化されていない。",
+    "discussionEn": "The abstract does not name the three datasets or the baselines, nor give metric values, so the extent of the claimed superiority cannot be assessed from it.",
+    "abstractJa": "グラフ不正検知（GFD）は、金融ネットワークやソーシャルメディアなど様々な領域において、グラフ内の不正行為を識別するうえで極めて重要である。グラフニューラルネットワーク（GNN）に基づく既存手法は、グラフ構造データに対する効果的な表現能力により大きな成功を収めてきた。しかし、GNNの本来の帰納バイアス（同質性の仮定や大域的モデル化能力の限界を含む）が、これらのモデルの有効性を妨げている。これらの課題に対処するため、GNNの帰納バイアスを緩和するMulti-scale Neighborhood Awareness Transformer（MANDATE）を提案する。具体的には、中心ノードからの様々な距離の位置情報を符号化する多スケール位置符号化戦略を設計する。これを自己注意機構と組み合わせることで、大域的モデル化能力を大きく高めることができる。同時に、同質的な結合と異質的な結合に対して異なる埋め込み戦略を設計し、良性ノードと不正ノードの間の同質性分布の差を緩和する。さらに、多関係グラフのための埋め込み融合戦略を設計し、異なる関係性によって生じる分布の偏りを緩和する。3つの不正検知データセットでの実験により、MANDATEの優位性が示されている。",
+    "nextReads": [
+      {"label": "Semi-Supervised Classification with Graph Convolutional Networks (2016)", "id": null},
+      {"label": "Graph Transformer Networks (2019)", "id": null},
+      {"label": "Do Transformers Really Perform Bad for Graph Representation? (2021)", "id": null}
+    ]
+  },
+  "2603.03101v2": {
+    "titleJa": "MoECLIP：ゼロショット異常検知のためのパッチ特化型エキスパート",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MoECLIP",
+    "datasets": [],
+    "what": "CLIPを未知カテゴリの異常検知に適応させるため、各画像パッチを専門化されたLoRAエキスパートへ動的にルーティングするMixture-of-Experts構造のMoECLIPを提案し、産業および医療分野の14データセットで評価している。",
+    "whatEn": "Proposes MoECLIP, a Mixture-of-Experts architecture that routes each image patch to a specialized LoRA expert to adapt CLIP for zero-shot anomaly detection on unseen categories, evaluated across 14 industrial and medical benchmarks.",
+    "novel": "著者らは、既存手法のパッチを区別しない一括処理の限界に対し、パッチ単位の動的ルーティングとエキスパート間の冗長性を抑える直交特徴分離およびETF損失を導入した点を主張している。",
+    "novelEn": "The authors claim novelty in patch-level expert routing to overcome patch-agnostic designs, together with Frozen Orthogonal Feature Separation and a simplex ETF loss to reduce redundancy among LoRA experts.",
+    "method": "各パッチを特性に応じて専門化されたLoRAエキスパートへ動的にルーティングし、直交的な特徴空間分離（FOFS）でエキスパートの情報を分担させ、simplex ETF損失でエキスパート出力の等角性を制御する。",
+    "methodEn": "Dynamically routes each patch to a specialized LoRA expert, uses Frozen Orthogonal Feature Separation to make experts focus on distinct information, and applies a simplex ETF loss to regulate expert outputs toward maximally equiangular representations.",
+    "validation": "産業分野と医療分野にまたがる14のベンチマークデータセットでの包括的な実験により、MoECLIPが既存の最先端手法を上回ることが報告されている。",
+    "validationEn": "Comprehensive experiments on 14 benchmark datasets spanning industrial and medical domains are reported to show that MoECLIP outperforms existing state-of-the-art methods.",
+    "discussion": "アブストラクトでは、14データセットの個別名や数値的な結果が示されていない。ゼロショット設定の前提となる学習データの扱いも明示されていない。",
+    "discussionEn": "The abstract does not name the 14 datasets or give numerical results, and does not state what auxiliary data, if any, is used before the zero-shot evaluation.",
+    "abstractJa": "CLIPモデルの卓越した汎化能力は、未知カテゴリの異常を検知するゼロショット異常検知（ZSAD）の近年の成功を牽引してきた。ZSADにおける中核的な課題は、CLIPの強力な汎化能力を保ちつつ、異常検知タスクに向けてモデルを特化させることである。この課題に取り組む既存のアプローチは、すべてのパッチを独自の特性を考慮せずに一括して処理するという、パッチ非依存的設計の根本的な限界を共有している。この限界に対処するため、ZSADタスクのためのMixture-of-Experts（MoE）アーキテクチャであるMoECLIPを提案する。これは各画像パッチを、その固有の特性に基づいて専門化されたLow-Rank Adaptation（LoRA）エキスパートへ動的にルーティングすることで、パッチレベルの適応を実現する。さらに、LoRAエキスパート間の機能的冗長性を防ぐため、(1) 入力特徴空間を直交的に分離し、エキスパートを異なる情報へ集中させるFrozen Orthogonal Feature Separation（FOFS）、(2) エキスパートの出力を最大限に等角的な表現を形成するよう制御するsimplex equiangular tight frame（ETF）損失を導入する。産業分野と医療分野にまたがる14の標準的なベンチマークデータセットでの包括的な実験結果は、MoECLIPが既存の最先端手法を上回ることを示している。コードは https://github.com/CoCoRessa/MoECLIP で公開されている。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)", "id": null},
+      {"label": "Mixture-of-Experts with Expert Choice Routing (2022)", "id": null}
+    ]
+  },
+  "2603.02974v2": {
+    "titleJa": "教師なし異常検知のためのDINOv3埋め込みの空間自己回帰モデリング",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "BMAD",
+      "VisA"
+    ],
+    "what": "DINOv3のパッチ埋め込みを2D自己回帰（AR）CNNでモデル化し、正常画像のみから規範分布のコンパクトなパラメトリックモデルを学習することで、高速かつメモリ効率の高い教師なし異常検知を行う手法を提案している。",
+    "whatEn": "Models DINOv3 patch embeddings with a 2D autoregressive CNN trained on normal images, learning a compact parametric model of the normative distribution for fast, memory-efficient unsupervised anomaly detection.",
+    "novel": "著者らは、パッチ埋め込み間の空間的・近傍的依存関係を明示的にモデル化する点と、メモリバンクやプロトタイプの保存を不要にして推論の負担を減らす点を主張している。",
+    "novelEn": "The authors claim novelty in explicitly modeling spatial dependencies between patch embeddings and removing the need for memory banks or prototypes, reducing inference cost.",
+    "method": "正常画像からパッチ埋め込みを抽出し、2D自己回帰モデルを畳み込みニューラルネットワークとして学習して規範分布を表現する。テスト時は単一の順伝播により異常を判定する。",
+    "methodEn": "Extracts patch embeddings from normal images and trains a 2D autoregressive CNN to represent the normative distribution, so that at test time anomaly detection reduces to a single forward pass.",
+    "validation": "BMADの3つの医用画像データセットおよびVisAの12の産業対象カテゴリで評価し、既存手法（DINOベースの最近の手法を含む）と比較して、競争力のある異常検知性能を示すとともに推論時間とメモリ要件を大幅に削減したと報告している。",
+    "validationEn": "Evaluated on the three medical datasets of BMAD and the 12 industrial categories of VisA, the authors report competitive detection performance against existing methods, including recent DINO-based approaches, with substantially reduced inference time and memory.",
+    "discussion": "アブストラクトでは、精度の具体的な数値が示されておらず、「競争力のある」性能という定性的な表現にとどまる。既存の最良手法を上回るとは明示されていない。",
+    "discussionEn": "The abstract describes performance only as competitive, without numerical metrics, and does not claim to surpass the best existing methods.",
+    "abstractJa": "DINOモデルは豊かなパッチレベルの表現を提供し、近年、教師なし異常検知（UAD）において高い性能を実現可能にしてきた。既存手法の多くは正常画像からパッチ埋め込みを抽出し、それらを独立にモデル化しており、パッチ間の空間的・近傍的関係を無視している。これは、自己注意と位置符号化が各パッチ埋め込み内の文脈情報を十分に符号化しているという暗黙の仮定に基づいている。加えて、規範的分布はメモリバンクやプロトタイプベースの表現としてモデル化されることが多く、大量の特徴量を保存し、推論時に高コストな比較を行う必要があるため、メモリと計算の大きな負担を生じさせる。本研究では、2D自己回帰（AR）モデルを用いてパッチ埋め込み間の空間的・文脈的依存関係を明示的にモデル化し、規範的モデリングに単純で効率的なモデルを用いることを可能にする。埋め込みを保存したりプロトタイプをクラスタリングしたりする代わりに、本手法はAR畳み込みニューラルネットワーク（CNN）を通じて規範分布のコンパクトなパラメトリックモデルを学習する。テスト時には、異常検知はネットワークの単一の順伝播に還元され、高速でメモリ効率の高い推論を可能にする。3つの医用画像データセットからなるBMADベンチマーク、および12の産業対象カテゴリからなるVisAデータセットで本手法を評価し、DINOベースの最近の手法を含む既存手法と比較した。実験結果は、空間依存性を明示的にモデル化することで、推論時間とメモリ要件を大幅に削減しつつ、競争力のある異常検知性能を達成することを示している。コードはプロジェクトページ https://eerdil.github.io/spatial-ar-dinov3-uad/ で公開されている。",
+    "nextReads": [
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2021)", "id": null},
+      {"label": "DINOv2: Learning Robust Visual Features without Supervision (2023)", "id": null}
+    ]
+  },
+  "2603.02964v1": {
+    "titleJa": "基盤モデル合成とウェーブレット領域注意機構による異常検知の改善",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "FMAS",
+    "datasets": [
+      "MVTec AD",
+      "VisA"
+    ],
+    "what": "ファインチューニングやクラス固有の学習なしに現実的な異常サンプルを生成する基盤モデルベースの異常合成パイプラインFMASと、周波数領域の特性を利用するWavelet Domain Attention Module（WDAM）を組み合わせ、産業異常検知の感度を向上させる手法を提案している。",
+    "whatEn": "Proposes a foundation-model-based anomaly synthesis pipeline (FMAS) that generates realistic anomalous samples without fine-tuning, together with a Wavelet Domain Attention Module (WDAM) that enhances anomaly feature extraction for industrial anomaly detection.",
+    "novel": "著者らは、ファインチューニングやクラス固有の学習を必要とせずに高い現実感を持つ異常サンプルを生成する点と、異常の周波数領域特性に着想を得たWDAMを、プラグアンドプレイのモジュールとして提示した点を主張している。",
+    "novelEn": "The authors claim novelty in generating realistic anomalous samples without fine-tuning or class-specific training, and in WDAM, a plug-and-play module motivated by the frequency-domain characteristics of anomalies.",
+    "method": "基盤モデルを用いて異常サンプルを合成するFMASと、適応的なサブバンド処理により異常特徴を強化するWDAMを組み合わせる。",
+    "methodEn": "Combines FMAS, which synthesizes anomalous samples with a foundation model, and WDAM, which enhances anomaly feature extraction through adaptive sub-band processing.",
+    "validation": "MVTec ADおよびVisAデータセットでの包括的な実験により、プラグアンドプレイ型のWDAMが既存のベースラインに対して大きな性能向上を達成したと報告している。FMASとWDAMの組み合わせにより、異常検知の感度が計算効率を保ったまま大きく向上したとしている。",
+    "validationEn": "Comprehensive experiments on MVTec AD and VisA are reported to show that WDAM, as a plug-and-play module, achieves substantial gains over existing baselines, and that FMAS combined with WDAM significantly improves detection sensitivity while maintaining computational efficiency.",
+    "discussion": "アブストラクトでは、FMASとWDAMのそれぞれの寄与を分離した数値や、使用した基盤モデルの名称は示されていない。性能向上の具体的な大きさも定量化されていない。",
+    "discussionEn": "The abstract does not separate the contributions of FMAS and WDAM, name the foundation model used, or quantify the size of the gains.",
+    "abstractJa": "産業異常検知は、異常サンプルの不足と実世界の異常の複雑さにより大きな課題に直面している。本論文では、ファインチューニングやクラス固有の学習なしに非常に現実的な異常サンプルを生成する基盤モデルベースの異常合成パイプライン（FMAS）を提案する。異常の特徴的な周波数領域特性に着想を得て、適応的なサブバンド処理により異常特徴の抽出を強化するWavelet Domain Attention Module（WDAM）を導入する。FMASとWDAMの組み合わせは、計算効率を維持しつつ異常検知の感度を大きく向上させる。MVTec ADおよびVisAデータセットでの包括的な実験により、プラグアンドプレイ型のモジュールであるWDAMが既存のベースラインに対して大きな性能向上を達成することが示された。",
+    "nextReads": [
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2021)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  }
+}

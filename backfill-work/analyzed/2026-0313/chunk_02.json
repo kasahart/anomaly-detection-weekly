@@ -1,0 +1,278 @@
+{
+  "2603.11045v3": {
+    "titleJa": "ニューラル場熱トモグラフィ：非破壊評価のための微分可能な物理フレームワーク",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "非破壊評価",
+    "taskEn": "Non-Destructive Evaluation",
+    "proposedMethod": "NeFTY",
+    "datasets": [],
+    "what": "拡散率を座標ベースのニューラル場で表し、微分可能な陰的オイラー熱ソルバーを通してラベルなしで3次元の逆熱伝導問題を解くNeFTYを提案している。実際のサーモグラフィーデータへの適用では欠陥セグメンテーションと深さ推定を行っている。",
+    "whatEn": "Proposes NeFTY, a hard-constrained neural field framework that represents diffusivity as a coordinate-based network and solves label-free 3D inverse heat conduction through a differentiable implicit-Euler heat solver, also applied to real thermography for defect segmentation and depth estimation.",
+    "novel": "著者らは、ソフト制約のPINNが境界データには適合するものの内部場をほとんど変えない問題に対し、熱方程式をハード制約として満たす手法を提示し、単一GPU上でのテスト時逆解析を実用的にした点を主張している。",
+    "novelEn": "The authors claim that enforcing the discretized heat equation as a hard constraint, rather than as a soft residual penalty, recovers interior structure that soft-constrained PINNs leave essentially untouched, while keeping test-time inversion tractable on a single GPU.",
+    "method": "拡散率を連続的な座標ベースのニューラルネットワークで表現し、各最適化ステップで候補場を調和平均界面フラックスを用いた微分可能な陰的オイラー熱ソルバーに通す。表面の再構成誤差は随伴勾配によりネットワークの重みへ伝播される。",
+    "methodEn": "Represents diffusivity with a coordinate-based neural network and, at each optimization step, passes the candidate field through a differentiable implicit-Euler heat solver with harmonic-mean interface flux; surface reconstruction error is propagated to the weights via adjoint gradients.",
+    "validation": "合成3次元ベンチマークでソフト制約PINNの変種、ボクセルグリッドのベースライン、古典的なL-BFGSによるボクセル逆解析を上回ったと報告している。実際のサーモグラフィーデータでは欠陥セグメンテーションと深さ推定で古典的な信号処理ベースラインを上回ったとされる。",
+    "validationEn": "On synthetic 3D benchmarks, the abstract reports outperforming soft-constrained PINN variants, a voxel-grid baseline, and classical L-BFGS voxel inversion. On real thermography data, it reportedly surpasses classical signal-processing baselines in defect segmentation and depth estimation. No specific metrics are given.",
+    "discussion": "アブストラクトには具体的な精度数値、合成ベンチマークの構成、実データの規模が記載されていない。ラベルを使わない定式化であるが、解析は物理モデル（熱方程式）の仮定に依存すると推測される。",
+    "discussionEn": "The abstract gives no specific metrics and does not describe the synthetic benchmark composition or the size of the real data. Dependence on the assumed heat-equation physics is an inference.",
+    "abstractJa": "剛性を持つ放物型偏微分方程式の逆問題（例えば逆熱伝導問題（IHCP））は、深刻に不適切（ill-posed）である。順写像は内部の高周波構造が境界に到達する前に急速に減衰させるためである。PDEを残差ペナルティとして埋め込むソフト制約の物理情報ニューラルネットワーク（PINN）は、標準的な二ネットワーク逆問題の定式化において拡散率を表面データから切り離すが、評価された変種は境界の測定値に適合する一方で、内部場をほとんど変化させないままである。本研究では、ラベルを必要としない3次元逆熱伝導問題のための、ハード制約付きニューラル場フレームワークであるNeFTY（Neural Field Thermal Tomography）を提案する。NeFTYは未知の拡散率を連続的な座標ベースのニューラルネットワークとして表現し、最適化の各ステップで、候補となる場を調和平均界面フラックスを用いた微分可能な陰的オイラー熱ソルバーに通す。これにより、シミュレートされた温度は、ソルバーの許容誤差の範囲で離散化された熱方程式を満たす。随伴勾配により表面の再構成誤差がネットワークの重みへ逆伝播され、ソルバーレベルのメモリコストで伝播するため、単一のGPU上でテスト時の逆解析が実用的になる。合成3次元ベンチマークにおいて、NeFTYは、同じソルバーを通じたソフト制約PINNの変種、ボクセルグリッドのベースライン、古典的なL-BFGSによるボクセル逆解析を、ラベルのない体積再構成において上回る。さらに、実際のサーモグラフィーデータにも適用可能であり、欠陥のセグメンテーションと深さ推定の両方で古典的な信号処理ベースラインを上回ることが示されている。追加情報は https://cab-lab-princeton.github.io/nefty/ を参照。",
+    "nextReads": [
+      {
+        "label": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations (2019)",
+        "id": null
+      },
+      {
+        "label": "Active infrared thermography for non-destructive evaluation (2014)",
+        "id": null
+      },
+      {
+        "label": "Neural fields in visual computing and beyond (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2603.10926v2": {
+    "titleJa": "ECoLAD：計算量削減評価による車載向け異常検知器の選定",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ECoLAD",
+    "datasets": [],
+    "what": "車載の時系列異常検知を対象に、CPUスレッド上限や整数のみのハイパーパラメータ縮小を用いて計算量を段階的に削減する展開指向の評価プロトコルECoLADを提案している。",
+    "whatEn": "Proposes ECoLAD, a deployment-oriented evaluation protocol for automotive time-series anomaly detection that uses a monotone compute-reduction ladder with CPU thread caps and integer-only hyperparameter scaling to screen detectors under deployment constraints.",
+    "novel": "著者らは、精度のみに基づく検知器選定では展開不能な手法が選ばれうる問題に対し、精度の安定性と展開可能性が乖離しうることを示す評価手続きを主張している。",
+    "novelEn": "The authors claim that accuracy-only benchmarks can select detectors infeasible for deployment, and that their compute-reduction ladder provides a practical screening procedure that exposes the divergence between accuracy stability and deployment feasibility.",
+    "method": "CPUスレッド上限、機械的な整数のみのハイパーパラメータ縮小、推論時間と全体実行時間の分離計測、監査可能な実行ログを備えた単調な計算削減の階段を定義する。",
+    "methodEn": "Defines a monotone compute-reduction ladder with explicit CPU thread caps, mechanical integer-only hyperparameter scaling, separated inference and full-run timing, and auditable run logs.",
+    "validation": "独自の車載テレメトリデータと2つの公開ベンチマークに適用し、一部の深層検知器はAUC-PRを維持しつつ実行可能なスループットを失う一方、軽量な古典的検知器は高い採点レートとランダムベースラインを上回る正の向上を維持したと報告している。",
+    "validationEn": "Applied to proprietary in-vehicle telemetry and two public benchmarks, the abstract reports that some deep detectors keep AUC-PR while losing feasible throughput, whereas lightweight classical detectors sustain high scoring rates with positive lift over the random baseline.",
+    "discussion": "アブストラクトには、公開ベンチマークの名称、対象とした検知器の一覧、具体的な数値は記載されていない。独自データが含まれるため、結果の再現性には制約がある（推測）。",
+    "discussionEn": "The abstract does not name the public benchmarks, list the evaluated detectors, or give numerical results. Because it uses proprietary data, reproducibility may be limited (inference).",
+    "abstractJa": "自動車向けの異常検知器は、ワークステーション級のハードウェア上での精度のみのベンチマークに基づいて選定されることが多い一方、車載監視では限られたCPU並列性の下で予測可能な採点レイテンシが求められる。この不一致により、オフラインでは競争力があるように見える手法が、展開には実現不可能となりうる。本研究では、自動車の時系列異常検知（TSAD）のための展開指向の評価プロトコルであるECoLAD（Efficiency Compute Ladder for Anomaly Detection）を提案する。ECoLADは、明示的なCPUスレッド上限、機械的な整数のみのハイパーパラメータのスケーリング、推論時間と全体実行時間の分離計測、そして監査可能な実行ログを備えた、単調な計算削減の階段を定義する。独自の車載テレメトリデータと2つの公開ベンチマークに適用した結果、精度の安定性と展開可能性は乖離しうることが示された。一部の深層検知器はAUC-PRを維持しつつ実行可能なスループットを失う一方、軽量な古典的検知器は、ランダムベースラインを上回る正の向上を伴って高い採点レートを維持する。これは展開に関連する制約の下で検知器を選定するための、実用的なスクリーニング手続きを提供する。",
+    "nextReads": [
+      {
+        "label": "Isolation forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Time series anomaly detection: A survey (2021)",
+        "id": null
+      },
+      {
+        "label": "TimeSeAD: Benchmarking deep multivariate time-series anomaly detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2603.10776v2": {
+    "titleJa": "IoTネットワークにおける進化する脅威環境下の侵入検知のための増分連合学習",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICIoMT2024"
+    ],
+    "what": "連合学習の設定でLSTMによる侵入検知モデルを用い、概念ドリフト下での増分学習手法を比較し、長期的な性能と遅延のトレードオフを分析している。",
+    "whatEn": "Analyzes incremental federated learning with LSTM-based intrusion detection models under concept drift, comparing data- and model-based incremental strategies on CICIoMT2024 for binary and multiclass classification and their latency trade-offs.",
+    "novel": "著者らは、IoT環境における非定常な侵入検知モデルの長期性能について、増分学習戦略の性能と遅延の相互作用を包括的に分析した点を主張している。",
+    "novelEn": "The authors claim a comprehensive analysis of how incremental training strategies affect long-term performance and latency of non-stationary intrusion detection models in resource-constrained IoT settings.",
+    "method": "連合学習の設定にLSTMモデルを組み込み、データベースおよびモデルベースの増分学習手法を、ドリフト下での破滅的忘却に対抗する手段として評価する。二値分類と多クラス分類の両方を実施する。",
+    "methodEn": "Embeds LSTM models in a federated learning setting and evaluates data- and model-based incremental learning approaches against catastrophic forgetting under drift, performing both binary and multiclass classification.",
+    "validation": "CICIoMT2024データセットの多様な攻撃種別を用いて評価し、累積的な増分学習と代表的な学習がドリフト下で最も安定した性能を示し、保持ベースの手法が精度と遅延の良好なトレードオフを示したと報告している。",
+    "validationEn": "Evaluated on the CICIoMT2024 dataset with attack variants across five major categories, the abstract reports that cumulative and representative incremental learning are most stable under drift, while retention-based methods offer a strong accuracy-latency trade-off.",
+    "discussion": "アブストラクトには明示的な限界の記載はなく、具体的な精度数値は記載されていない。IoT機器の計算資源制約を踏まえた設計目標が述べられている。",
+    "discussionEn": "The abstract does not explicitly state limitations and gives no specific accuracy values. It frames the work around the computational constraints of IoT devices.",
+    "abstractJa": "モノのインターネット（IoT）機器の拡大により、ネットワークの攻撃対象領域が増大しており、頑健で適応的な侵入検知システムが必要とされている。機械学習に基づくシステムは検知性能の向上に有望と考えられてきた。連合学習の設定により、プライバシーを保護した形でクライアントから収集されたネットワーク侵入データを用いてモデルを学習できる。しかし、攻撃者が新たな手法を開発するにつれデータのパターンが変化する概念ドリフトにより、これらのシステムの有効性は時間とともに低下しうる。現実的な検知モデルは非定常的であるべきで、古いデータに対する検知能力を維持しながら、新しい侵入データで継続的に更新できる必要がある。IoT環境は計算資源に制約があるため、更新は最小限の計算資源しか消費すべきではない。本研究は、IoTネットワークにおける非定常なIDSモデルの長期的性能を高めるための増分連合学習に関する包括的な性能分析を提供する。具体的には、ドリフト条件下で破滅的な忘却に対抗するための、データ・モデルベースの手法を利用する増分学習アプローチを評価するために、連合学習の設定におけるLSTMモデルを提案する。五つの主要カテゴリにわたる多様な攻撃の種類を含むCICIoMT2024データセットを用い、侵入検知タスクをきめ細かく分析するために二値分類と多クラス分類の両方を行う。結果として、累積的な増分学習と代表的な学習がドリフト下で最も安定した性能を示し、保持ベース（retention-based）の手法は精度と遅延の良好なトレードオフを提供することが示された。本研究は、動的なIoT環境における学習戦略の性能と遅延の相互作用について新たな知見を提供し、IoT機器の資源制約を考慮したより強靭なIDSソリューションの開発に資することを目指している。",
+    "nextReads": [
+      {
+        "label": "Federated learning for intrusion detection in IoT networks (2020)",
+        "id": null
+      },
+      {
+        "label": "Continual learning for intrusion detection under concept drift (2021)",
+        "id": null
+      },
+      {
+        "label": "Communication-efficient learning of deep networks from decentralized data (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2603.10745v1": {
+    "titleJa": "CUPID：単一モデルで偶然的不確実性と認識的不確実性を同時推定するプラグインフレームワーク",
+    "domain": "general",
+    "setting": null,
+    "task": "不確実性推定",
+    "taskEn": "Uncertainty Estimation",
+    "proposedMethod": "CUPID",
+    "datasets": [],
+    "what": "学習済みネットワークの任意の層に挿入でき、ベースモデルを改変せずに偶然的不確実性と認識的不確実性を同時に推定するプラグインモジュールCUPIDを提案している。",
+    "whatEn": "Proposes CUPID, a plug-in module that can be inserted into any layer of a pretrained network to jointly estimate aleatoric and epistemic uncertainty without modifying or retraining the base model.",
+    "novel": "著者らは、単一の不確実性の種類のみを扱う、あるいはベースモデルの改変や再学習を必要とする既存手法の制約に対し、モジュール的かつモデル非依存に両種の不確実性を推定できる点を主張している。",
+    "novelEn": "The authors claim that CUPID is the first to jointly estimate both uncertainty types in a modular, model-agnostic way without retraining, in contrast to methods that address only one type or require modifying the base model.",
+    "method": "偶然的不確実性は学習されたベイズ的恒等写像によりモデル化し、認識的不確実性はモデルの内部応答を構造化された摂動に対して分析することで推定する。",
+    "methodEn": "Models aleatoric uncertainty through a learned Bayesian identity mapping and estimates epistemic uncertainty by analyzing the model's internal responses to structured perturbations.",
+    "validation": "分類、回帰、分布外検知を含む複数のタスクで評価し、競争力のある性能と層ごとの不確実性の起源に関する洞察を一貫して示したと報告している。具体的な数値はアブストラクトには記載されていない。",
+    "validationEn": "Evaluated on classification, regression, and out-of-distribution detection, the abstract reports consistently competitive performance and layer-wise insights into the origins of uncertainty. No specific numbers are given.",
+    "discussion": "アブストラクトには明示的な限界の記載はなく、「最初である」といった主張の根拠や比較対象の詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, and it gives no details on the comparison set behind its competitiveness claims.",
+    "abstractJa": "深層学習における不確実性の正確な推定は、過信した予測が有害な結果を招きうる医療診断や自律的な意思決定などの高リスク領域にモデルを展開する上で重要である。実際には、モデルの不確実性の理由と、それが表す不確実性の種類を理解することは、リスクを考慮した意思決定を支え、ユーザーの信頼を高め、追加のデータ収集を導くことができる。しかし、既存の多くの手法は単一の種類の不確実性のみに対処するか、ベースモデルの改変や再学習を必要とし、実世界のシステムへの導入が困難である。本研究では、ベースモデルを改変または再学習することなく、偶然的不確実性（aleatoric）と認識的不確実性（epistemic）を同時に推定する汎用モジュールであるCUPID（Comprehensive Uncertainty Plug-in estImation moDel）を提案する。CUPIDは事前学習済みネットワークの任意の層に柔軟に挿入できる。偶然的不確実性は学習されたベイズ的恒等写像によってモデル化し、認識的不確実性はモデルの内部応答を構造化された摂動に対して分析することで捉える。分類、回帰、分布外検知を含む複数のタスクでCUPIDを評価した。その結果、層ごとの不確実性の起源に関する洞察を提供しつつ、一貫して競争力のある性能を発揮することが示された。不確実性推定をモジュール化し、解釈可能で、モデル非依存にすることで、CUPIDはより透明で信頼できるAIを支える。関連するコードとデータは https://github.com/a-Fomalhaut-a/CUPID で利用可能である。",
+    "nextReads": [
+      {
+        "label": "Simple and scalable predictive uncertainty estimation using deep ensembles (2017)",
+        "id": null
+      },
+      {
+        "label": "What uncertainties do we need in Bayesian deep learning for computer vision? (2017)",
+        "id": null
+      },
+      {
+        "label": "Dropout as a Bayesian approximation: Representing model uncertainty in deep learning (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2603.10676v2": {
+    "titleJa": "時空間アテンショングラフニューラルネットワーク：アテンションによる因果関係の説明",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "STA-GNN",
+    "datasets": [],
+    "what": "産業制御システム（ICS）において、センサ・コントローラ・ネットワーク機器をグラフのノードとして表し、時間的ダイナミクスと関係構造の両方を捉える教師なしで説明可能な異常検知手法STA-GNNを提案している。",
+    "whatEn": "Proposes STA-GNN, an unsupervised and explainable anomaly detection approach for industrial control systems that models sensors, controllers, and network entities as nodes in a dynamically learned graph, capturing both temporal dynamics and relational structure.",
+    "novel": "著者らは、注意機構により検知事象の背後にある影響力の大きい関係性と潜在的な因果経路を示せる点、ならびにコンフォーマル予測により誤警報率を制御し環境ドリフト下の性能劣化を監視する点を主張している。",
+    "novelEn": "The authors claim that attention weights expose influential relationships and possible causal pathways behind detected events, and that conformal prediction controls false alarm rates while monitoring degradation under drift.",
+    "method": "センサ、コントローラ、ネットワーク機器を動的に学習されるグラフのノードとして表現し、注意機構で関係性の影響度を示す。SCADAの点計測値、ネットワークフロー特徴量、ペイロード特徴量を統合し、コンフォーマル予測戦略で誤警報率を制御する。",
+    "methodEn": "Represents sensors, controllers, and network entities as nodes in a dynamically learned graph, uses attention to expose influential relationships, integrates SCADA measurements, network flow features, and payload features, and applies conformal prediction to control false alarm rates.",
+    "validation": "アブストラクトには定量的な評価結果、使用したデータセット、比較対象は記載されておらず、ICSにおける異常検知の評価上の可能性と限界、および一般的な落とし穴を議論していると述べるにとどまる。",
+    "validationEn": "The abstract reports no quantitative results, datasets, or baselines; it only states that the findings discuss the possibilities and limitations of model evaluation and common pitfalls in ICS anomaly detection.",
+    "discussion": "アブストラクトは、モデル評価の限界と一般的な落とし穴に言及しており、説明可能でドリフトを考慮した評価の重要性を強調している。具体的な限界内容は記載されていない。",
+    "discussionEn": "The abstract refers to limitations of model evaluation and common pitfalls and emphasizes explainable, drift-aware evaluation, without specifying the concrete limitations.",
+    "abstractJa": "産業制御システム（ICS）は重要インフラを支えており、制御技術（OT）とネットワーク化された環境の融合により、サイバー物理的な脅威の増大に直面している。ICSにおける機械学習ベースの異常検知手法は強い理論的性能を示すものの、説明可能性の乏しさ、高い偽陽性率、そして進化するシステム挙動（すなわちベースラインのドリフト）への感度により、展開が制限されることが多い。本研究では、システムの時間的ダイナミクスと関係構造の両方をモデル化する、教師なしかつ説明可能なICSの異常検知のためのSpatio-Temporal Attention Graph Neural Network（STA-GNN）を提案する。センサ、コントローラ、ネットワーク機器は動的に学習されるグラフのノードとして表現され、物理プロセスと通信パターンにまたがる相互依存関係を捉えることができる。注意機構は影響力の大きい関係性を示し、検知された事象の背後にある相関や潜在的な因果経路の検証を支援する。このアプローチはSCADAの点計測値、ネットワークフロー特徴量、ペイロード特徴量を含む複数のデータモダリティに対応し、統一されたサイバー物理的分析を可能にする。運用上の要件に対処するため、誤警報率を制御するためのコンフォーマル予測の戦略を組み込み、環境のドリフト下での性能劣化を監視する。本研究の知見は、ICSにおける異常検知のモデル評価の可能性と限界、および一般的な落とし穴を浮き彫りにする。説明可能でドリフトを考慮した評価の重要性は、学習ベースのセキュリティ監視システムを信頼性高く展開するうえで重要であることを強調している。",
+    "nextReads": [
+      {
+        "label": "Graph neural network-based anomaly detection in multivariate time series (2021)",
+        "id": null
+      },
+      {
+        "label": "Conformal prediction: A gentle introduction (2023)",
+        "id": null
+      },
+      {
+        "label": "Anomaly detection in industrial control systems: A survey (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2603.10641v1": {
+    "titleJa": "活性経路によるニューラルネットワークのバックドアの検出と除去：侵入検知への応用",
+    "domain": "structured",
+    "setting": null,
+    "task": "バックドア検知",
+    "taskEn": "Backdoor Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ニューラルネットワーク内の活性経路に基づき、入力中の特定のトリガーを検出して除去する説明可能な手法を提案し、侵入検知モデルにバックドアを注入した実験でその有望性を示している。",
+    "whatEn": "Presents an explainable approach that uses active paths in neural networks to detect and eliminate backdoor triggers, with experimental evidence from backdoors injected into a machine learning model used for intrusion detection.",
+    "novel": "著者らは、トリガーの検出が極めて困難であるとされる問題に対し、活性経路に基づく説明可能な検出・除去手法を提案した点を主張している。",
+    "novelEn": "The authors claim a novel and explainable approach to detecting and eliminating backdoor triggers, based on active paths, for a problem they describe as extremely difficult.",
+    "method": "ニューラルネットワーク内の活性経路を解析して、バックドアのトリガーを検出し、それを除去する。",
+    "methodEn": "Analyzes active paths within a neural network to detect backdoor triggers and then eliminate them.",
+    "validation": "侵入検知に用いる機械学習モデルにバックドアを注入した実験で、提案手法の有望性を示す実験的証拠を提示したと報告している。具体的な数値はアブストラクトには記載されていない。",
+    "validationEn": "Experiments inject backdoors into a machine learning model used for intrusion detection, and the abstract reports promising experimental evidence. No specific metrics are given.",
+    "discussion": "アブストラクトには明示的な限界の記載はなく、検出精度や誤検知率、対象とした侵入検知モデルの構成、他のモデルへの一般化可能性は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, and it gives no detection accuracy, false positive rate, model architecture, or evidence of generalization beyond the intrusion detection setting.",
+    "abstractJa": "機械学習のバックドアは、モデルが通常の入力に対しては期待どおりに動作する一方で、入力に特定の「トリガー」が含まれると攻撃者の望む挙動を示すという性質を持つ。そのようなトリガーの検出は極めて困難であることが示されている。本論文では、ニューラルネットワーク内の活性経路（active paths）に基づき、そのようなバックドアのトリガーを検出して除去する、新規で説明可能なアプローチを提示する。本手法の有望性を示す実験的証拠を提示する。実験では、侵入検知に用いられる機械学習モデルにバックドアを注入する。",
+    "nextReads": [
+      {
+        "label": "Neural cleanse: Identifying and mitigating backdoor attacks in neural networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Spectral signatures in backdoor attacks (2018)",
+        "id": null
+      },
+      {
+        "label": "BadNets: Identifying vulnerabilities in the machine learning model supply chain (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2603.11106v1": {
+    "titleJa": "RC-NF：ロボット操作における実時間異常検知のためのロボット条件付き正規化フロー",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "ロボット異常検知",
+    "taskEn": "Robotic Anomaly Detection",
+    "proposedMethod": "RC-NF",
+    "datasets": [
+      "LIBERO-Anomaly-10"
+    ],
+    "what": "VLAモデルで動作するロボットの状態と物体の運動軌道がタスクに整合しているかを、正規化フローにより実時間で監視するRC-NFを提案し、異常時の再計画やロールバックを可能にするOOD信号を提供している。",
+    "whatEn": "Proposes RC-NF, a real-time monitor based on a normalizing flow that checks whether robot states and object trajectories align with the task in VLA-controlled robots, providing an OOD signal for rollback or replanning.",
+    "novel": "著者らは、ロボットとオブジェクトの状態をタスクを考慮して正規化フロー内で分離して処理し、正常サンプルのみで教師なし学習する点、ならびにVLAモデルのプラグアンドプレイモジュールとして動作する点を主張している。",
+    "novelEn": "The authors claim that RC-NF decouples task-aware robot and object states within the normalizing flow, trains unsupervised on positive samples only, and works as a plug-and-play module for VLA models.",
+    "method": "正規化フロー内でタスクを考慮したロボットの状態と物体の状態の処理を分離し、正のサンプルのみで教師なし学習を行う。推論時には確率密度関数により異常スコアを算出する。",
+    "methodEn": "Decouples task-aware robot and object states within a normalizing flow, trains unsupervised on positive samples only, and computes anomaly scores at inference from the probability density function.",
+    "validation": "シミュレーション用に3カテゴリのロボット異常を含むLIBERO-Anomaly-10で評価し、すべての異常の種類で以前の手法より高い性能を達成したと報告している。実世界実験では、pi0 VLAに対して100ミリ秒未満の応答遅延で動作したとされる。",
+    "validationEn": "On the LIBERO-Anomaly-10 benchmark with three categories of robotic anomalies, the abstract reports state-of-the-art performance across all anomaly types. Real-world experiments with pi0 reportedly show response latency under 100 ms.",
+    "discussion": "アブストラクトには明示的な限界の記載はない。シミュレーションのベンチマークと少数の実世界実験に基づく主張であり、評価の範囲や具体的な精度数値は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Its claims rest on a simulation benchmark and real-world experiments, and it gives no specific metrics or evaluation scope.",
+    "abstractJa": "Vision-Language-Action（VLA）モデルの近年の進展により、ロボットはますます複雑なタスクを実行できるようになった。しかし、模倣学習によって学習されたVLAモデルは、動的な環境で信頼性高く動作することに苦労し、分布外（OOD）条件下で失敗することが多い。この課題に対処するため、本研究では、ロボットの状態と物体の運動軌道がタスクに整合していることを保証する、ロボット異常検知と介入のためのリアルタイム監視モデルであるRobot-Conditioned Normalizing Flow（RC-NF）を提案する。RC-NFは、正規化フロー内でタスクを考慮したロボットと物体の状態の処理を分離する。教師なし学習には正の（正常な）サンプルのみを必要とし、推論時には確率密度関数を通じて正確なロボット異常スコアを算出する。さらに、シミュレーション評価のための、三つのカテゴリのロボット異常を含むベンチマークであるLIBERO-Anomaly-10を提示する。RC-NFは、ロボットタスクの監視において、以前の手法と比較して、すべての異常の種類にわたって最先端の性能を達成する。実世界での実験では、RC-NFがVLAモデル（例えばpi0）のためのプラグアンドプレイのモジュールとして動作し、必要に応じて状態レベルのロールバックやタスクレベルの再計画を可能にするリアルタイムのOOD信号を、100ミリ秒未満の応答遅延で提供することが示された。これらの結果は、RC-NFが動的な環境におけるVLAベースのロボットシステムの頑健性と適応性を顕著に高めることを示している。",
+    "nextReads": [
+      {
+        "label": "Vision-language-action models: Concepts, progress, applications and challenges (2025)",
+        "id": null
+      },
+      {
+        "label": "Learning to detect failures in robotic manipulation (2018)",
+        "id": null
+      },
+      {
+        "label": "LIBERO: Benchmarking knowledge transfer for lifelong robot learning (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2603.10549v1": {
+    "titleJa": "視覚テキスト手がかりを用いた能動赤外線サーモグラフィーにおける認知的欠陥分析に向けて",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "AIRT-VLM Adapter",
+    "datasets": [],
+    "what": "能動赤外線サーモグラフィー（AIRT）の画像に対し、事前学習済みの視覚言語モデル（VLM）と軽量なアダプタを組み合わせ、学習データセットなしでCFRPの内部欠陥をゼロショットで理解・局在化する枠組みを提案している。",
+    "whatEn": "Proposes a language-guided framework for defect analysis in CFRP using active infrared thermography, pairing pretrained VLM encoders with a lightweight AIRT-VLM adapter to achieve zero-shot understanding and localization of subsurface defects without training a defect detector.",
+    "novel": "著者らは、大規模な学習データセットを必要としない点と、熱画像の領域と自然画像で学習されたVLMの表現との間のドメインギャップを埋めるアダプタを提案した点を主張している。",
+    "novelEn": "The authors claim that their framework needs no training dataset for defect detectors and that the AIRT-VLM adapter bridges the domain gap between thermographic data and the natural-image representations of VLMs.",
+    "method": "事前学習済みのマルチモーダルVLMエンコーダと軽量なAIRT-VLMアダプタを組み合わせ、熱画像パターンの生成的なゼロショット理解と内部欠陥の自動検出を行う。アダプタは欠陥の視認性を高め、熱データのドメインをVLMの表現に整合させる。",
+    "methodEn": "Combines pretrained multimodal VLM encoders with a lightweight AIRT-VLM adapter that enhances defect visibility and aligns the thermographic domain with the VLM representations, enabling generative zero-shot understanding and automatic detection of subsurface defects.",
+    "validation": "GroundingDINO、Qwen-VL-Chat、CogVLMの3つのVLMを用い、異なるエネルギーレベルで衝撃を与えた25のCFRP検査シーケンスで検証したと報告している。従来の熱画像の次元削減手法と比べてSNRが10 dBを超えて改善し、ゼロショット欠陥検出でIoUが70%に達したとされる。",
+    "validationEn": "Validated with three VLMs (GroundingDINO, Qwen-VL-Chat, CogVLM) on 25 CFRP inspection sequences with impacts at different energy levels. The abstract reports SNR gains exceeding 10 dB over conventional thermographic dimensionality-reduction methods and zero-shot detection IoU reaching 70%.",
+    "discussion": "アブストラクトには明示的な限界の記載はない。検証は25の検査シーケンスに限られ、評価は衝撃で導入された欠陥に基づく点が推測として挙げられる。アダプタの学習量や推論コストは記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Validation is limited to 25 inspection sequences with impact-induced defects (inference), and the adapter's training requirements and inference cost are not described.",
+    "abstractJa": "能動赤外線サーモグラフィー（AIRT）では、高性能な炭素繊維強化ポリマー（CFRP）の内部欠陥を自動分析するために、人工知能（AI）の手法が導入されつつある。CFRPを検査するためにAIベースのAIRT手法を展開するには、ニューラルネットワークを学習させるための、時間のかかり高価なCFRP検査シーケンスのデータセットを作成する必要がある。この課題に対処するため、本研究はAIRTと視覚言語モデル（VLM）を用いたCFRPの認知的な欠陥分析のための、新規な言語誘導型フレームワークを導入する。大規模な欠陥検出器を学習させるための学習データセットを必要とする従来の学習ベースのアプローチと異なり、提案するフレームワークは、事前学習済みのマルチモーダルVLMエンコーダと軽量なアダプタのみに依存し、内部欠陥の生成的なゼロショット理解と局在化を可能にする。事前学習済みのマルチモーダルエンコーダを活用することで、提案システムは熱画像のパターンの生成的ゼロショット理解と、内部欠陥の自動検出を可能にする。VLMを学習させた自然画像と熱データとの間のドメインギャップを考慮し、欠陥の視認性を高めつつ、熱データのドメインをVLMの学習済み表現に整合させるため、AIRT-VLMアダプタを提案する。提案するフレームワークは、GroundingDINO、Qwen-VL-Chat、CogVLMという三つの代表的なVLMを用いて検証される。検証は、産業シナリオで遭遇する実際の欠陥を反映して、異なるエネルギーレベルで衝撃を与えた25のCFRP検査シーケンスで行われる。実験結果は、AIRT-VLMアダプタが、従来の熱画像の次元削減手法と比較して10 dBを超える信号対雑音比（SNR）の改善を達成し、同時に70%に達する交差領域比（IoU）値でのゼロショット欠陥検出を可能にすることを示している。",
+    "nextReads": [
+      {
+        "label": "Grounding DINO: Marrying DINO with grounded pre-training for open-set object detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Learning transferable visual models from natural language supervision (2021)",
+        "id": null
+      },
+      {
+        "label": "Thermographic signal reconstruction for defect detection in composites (2014)",
+        "id": null
+      }
+    ]
+  }
+}

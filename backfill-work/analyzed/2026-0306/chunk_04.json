@@ -1,0 +1,290 @@
+{
+  "2603.01713v1": {
+    "titleJa": "少数ショット異常検知のためのデュアル蒸留",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "異常検知",
+    "taskEn": "Few-Shot Anomaly Detection",
+    "proposedMethod": "D²4FAD",
+    "datasets": [
+      "Self-curated medical benchmark (13,084 images)"
+    ],
+    "what": "わずかな正常参照画像のみを用いて、未見タスクの異常を検出する少数ショット異常検知のためのデュアル蒸留枠組みD²4FADを提案している。医用画像における早期の病変特定を主な応用として想定している。",
+    "whatEn": "Proposes D²4FAD, a dual distillation framework for few-shot anomaly detection that identifies anomalies in unseen tasks using only a small number of normal reference images, motivated by early pathology detection in medical imaging.",
+    "novel": "著者らは、クエリ画像に条件付けて各サポート画像の参照価値を動的に評価する学習型重み付け機構を新規性として主張している。あわせて、クエリ画像への蒸留とサポート画像への自己蒸留を組み合わせた点も挙げている。",
+    "novelEn": "The authors claim novelty in a learn-to-weight mechanism that assesses each support image's reference value conditioned on the query, together with distillation on query images and self-distillation on support images.",
+    "method": "事前学習済みエンコーダを教師ネットワークとして多スケール特徴を抽出し、生徒デコーダがクエリ画像では教師から知識を蒸留し、サポート画像では自己蒸留を行う。さらに、クエリに条件付けたサポート画像の重み付けを学習する。",
+    "methodEn": "A pretrained encoder serves as teacher to extract multi-scale features; a student decoder distills from the teacher on query images and self-distills on support images, with a learned, query-conditioned weighting of support images.",
+    "validation": "4臓器、4種類の画像モダリティ、5種類の疾患カテゴリにまたがる13,084枚の画像からなる自作ベンチマークでの大規模な実験により、既存手法を大幅に上回り、少数ショット医用異常検知における新たな最先端性能を確立したと報告している。",
+    "validationEn": "Extensive experiments on a self-curated benchmark of 13,084 images spanning four organs, four imaging modalities, and five disease categories reportedly significantly outperform existing approaches, establishing new state-of-the-art few-shot medical anomaly detection.",
+    "discussion": "アブストラクトには自作ベンチマークの分割方法や、具体的な評価指標の数値は記載されていない。検証は医用画像に限定されている点も示されている。",
+    "discussionEn": "The abstract does not give the benchmark splits or specific metric values. Its validation is limited to medical imaging, and the abstract states no explicit limitations.",
+    "abstractJa": "異常検知は、医用画像において病変を早期に特定することが患者の予後に直接影響しうるため、コンピュータビジョンにおける重要な課題である。近年の教師なし異常検知手法は有望であるが、大量の正常訓練データを必要とし、解剖学的文脈をまたいで汎化することに苦労している。本研究では、わずかな数の正常参照画像のみを用いて未見のタスクにおける異常を特定する、少数ショット異常検知のための新しいデュアル蒸留枠組みD²4FADを提案する。本手法は、事前学習済みエンコーダを教師ネットワークとして用いて、サポート画像とクエリ画像の双方から多スケールの特徴を抽出し、一方で生徒デコーダは、クエリ画像に対しては教師からの知識を蒸留し、サポート画像に対しては自己蒸留を行うことを学習する。さらに、クエリに条件付けられた各サポート画像の参照価値を動的に評価し、異常検知性能を最適化する学習型重み付け機構を提案する。本手法を評価するため、4臓器、4種類の画像モダリティ、5種類の疾患カテゴリにまたがる13,084枚の画像からなる包括的なベンチマークデータセットを構築した。大規模な実験により、D²4FADが既存手法を大幅に上回り、少数ショット医用異常検知における新たな最先端性能を確立したことが示されている。コードは https://github.com/ttttqz/D24FAD で公開されている。",
+    "nextReads": [
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Reverse Distillation: Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": null
+      },
+      {
+        "label": "Knowledge Distillation: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2603.01702v1": {
+    "titleJa": "加工プロセス監視におけるセキュリティリスク：CNC軸位置再構成のための系列対系列学習",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "状態監視セキュリティ",
+    "taskEn": "Condition Monitoring Security",
+    "proposedMethod": null,
+    "datasets": [
+      "Industrial milling dataset (accelerometer)"
+    ],
+    "what": "加工機械の加速度センサによる状態監視データから、CNC軸と工具の位置を再構成できることを示し、後付けや防御の弱いセンサシステムにおける情報漏えいの脅威を指摘している。",
+    "whatEn": "Shows that accelerometer-based condition monitoring data from machining can be used to reconstruct CNC axis and tool positions, highlighting a security threat for retrofitted or weakly protected sensor systems.",
+    "novel": "著者らは、産業用の状態監視加速度データから学習ベースでCNC位置を再構成した初めての研究であると主張している。",
+    "novelEn": "To the authors' knowledge, this is the first study demonstrating learning-based CNC position reconstruction from industrial condition-monitoring accelerometer data.",
+    "method": "LSTMベースの系列対系列モデルを用い、加速度信号から軸と工具の位置を再構成する。その結果を、二重積分による従来手法と比較する。",
+    "methodEn": "Uses LSTM-based sequence-to-sequence models to reconstruct CNC axis and tool positions from accelerometer signals, compared against double integration.",
+    "validation": "産業用フライス加工データセットで評価し、低複雑度の運動プロファイルでは二重積分に比べて再構成誤差を最大98%、複雑な加工シーケンスでは最大85%低減したと報告している。工具軌跡の主要な幾何学的特徴も保持されるとしている。",
+    "validationEn": "Evaluated on an industrial milling dataset, the models reportedly reduce reconstruction error relative to double integration by up to 98% for low-complexity motion profiles and up to 85% for complex machining sequences, while preserving key geometric features of tool trajectories.",
+    "discussion": "アブストラクトには、データセットの規模、学習条件、他の機械や加工条件への一般化についての具体的な記載はない。セキュリティ上の脅威としての位置づけは、示された実験に基づく主張である。",
+    "discussionEn": "The abstract does not describe dataset size, training conditions, or generalization to other machines or machining conditions. The threat framing rests on the experiments it reports.",
+    "abstractJa": "加速度センサによるプロセス監視は、現代の加工システムに広く導入されている。移動する機械部品に取り付けられた場合、このセンサは工作機械の運動や工具軌跡に関連する運動学的情報を暗黙的に捉える。この情報を再構成できれば、状態監視データは、特に後付けされた、あるいは防御の弱いセンサシステムにとって深刻なセキュリティ脅威となる。従来の信号処理手法は、センサや加工プロセスに固有の非理想性（雑音やセンサ設置位置の影響など）のため、広帯域の加速度信号からの位置再構成には適さない。本研究では、系列対系列の機械学習モデルがこれらの非理想性を克服し、CNC軸および工具位置の再構成を可能にすることを示す。本手法はLSTMベースの系列対系列モデルを用い、産業用のフライス加工データセットで評価する。低複雑度の運動プロファイルに対しては二重積分と比べて再構成誤差を最大98%、複雑な加工シーケンスに対しては最大85%低減することを示す。さらに、工具軌跡の主要な幾何学的特徴と、ワークに関連する運動特徴が保持されることを示す。我々の知る限り、産業用の状態監視加速度データからの学習ベースのCNC位置再構成を示した初めての研究である。",
+    "nextReads": [
+      {
+        "label": "Sequence to Sequence Learning with Neural Networks (2014)",
+        "id": null
+      },
+      {
+        "label": "Long Short-Term Memory (1997)",
+        "id": null
+      },
+      {
+        "label": "Neural Machine Translation by Jointly Learning to Align and Translate (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2603.01621v1": {
+    "titleJa": "産業制御システムにおけるステルス攻撃検知のための情報理論的デジタルツイン：閉形式KLダイバージェンスによるアプローチ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "IT-DT",
+    "datasets": [
+      "SWaT",
+      "WADI"
+    ],
+    "what": "産業制御システムにおいて、正常な物理範囲内で状態を操作するステルス型の偽データ注入攻撃を、デジタルツインの残差分布のシフトとして検知するリアルタイムの閉ループ枠組みIT-DTを提案している。",
+    "whatEn": "Proposes IT-DT, a closed-loop digital-twin framework that detects stealthy false data injection attacks in industrial control systems as shifts in residual distributions, quantified via closed-form KL divergence.",
+    "novel": "著者らは、平均偏差と悪意ある相互共分散のシフトの両方を閉形式KLダイバージェンスで捉える点を新規性として主張している。さらに、深層学習ベースラインより高い適合率と、大幅な推論の高速化を示したとしている。",
+    "novelEn": "The authors claim novelty in capturing both mean deviations and malicious cross-covariance shifts via closed-form KL divergence, with better precision than deep baselines and large inference speedups.",
+    "method": "N4SID同定と定常カルマンフィルタリングを組み合わせ、残差分布の変化を閉形式のKLダイバージェンスで定量化する。",
+    "methodEn": "Combines N4SID system identification with steady-state Kalman filtering and quantifies residual distribution shifts with closed-form KL divergence.",
+    "validation": "SWaTおよびWADIデータセットでF1スコア0.832および0.615を報告し、TranADなどの深層学習ベースラインより高い適合率を示したとしている。CPU上でのプロファイリングでは、Transformerベースの手法に比べて約600倍の推論高速化を報告している。",
+    "validationEn": "On SWaT and WADI, F1 scores of 0.832 and 0.615 are reported, with better precision than deep baselines such as TranAD; CPU profiling reportedly shows roughly 600x faster inference than transformer-based methods.",
+    "discussion": "アブストラクトには閾値の設定方法や、攻撃の種類ごとの検知性能は記載されていない。GPUを持たない産業用エッジ制御器への適合性は計算量の測定に基づく主張であり、実機での検証は示されていない。",
+    "discussionEn": "The abstract does not describe threshold selection or per-attack detection performance. Suitability for edge controllers is claimed from computational profiling, and no field deployment is reported.",
+    "abstractJa": "デジタルツイン（DT）は産業制御システム（ICS）の監視と防御にますます利用されているが、正常な物理範囲内でシステム状態を操作する巧妙な偽データ注入攻撃（FDIA）の検知は依然として困難である。深層学習による異常検知器はこうした微妙な操作を過度に一般化してしまうことが多く、従来の故障検知手法は高度に相関した多変量システムに対して十分にスケールしない。本研究では、リアルタイム異常検知のための閉ループの情報理論的デジタルツイン（IT-DT）枠組みを提案する。N4SID同定と定常カルマンフィルタリングを組み合わせ、閉形式のKLダイバージェンスを用いて残差分布のシフトを定量化し、平均偏差と悪意ある相互共分散のシフトの両方を捉える。SWaTおよびWADIデータセットでの評価では、IT-DTがそれぞれ0.832および0.615のF1スコアを達成し、TranADなどの深層学習ベースラインより高い適合率を示すことが示されている。計算プロファイリングの結果、この解析的手法は必要とするメモリが少なく、CPUハードウェア上でTransformerベースの手法と比べて約600倍の推論高速化をもたらすことが示されている。これにより、本枠組みはGPUアクセラレーションのない、資源が限られた産業用エッジコントローラにも適していることが示唆される。",
+    "nextReads": [
+      {
+        "label": "TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data (2022)",
+        "id": null
+      },
+      {
+        "label": "SWaT: A Water Treatment Testbed for Research and Training on ICS Security (2016)",
+        "id": null
+      },
+      {
+        "label": "Subspace Identification for Linear Systems (1996)",
+        "id": null
+      }
+    ]
+  },
+  "2603.01409v1": {
+    "titleJa": "MIST-RL：強化学習による変異ベースの漸増的テストスイート生成",
+    "domain": "general",
+    "setting": null,
+    "task": "テスト生成",
+    "taskEn": "Test Generation",
+    "proposedMethod": "MIST-RL",
+    "datasets": [
+      "HumanEval+",
+      "MBPP+"
+    ],
+    "what": "LLMが生成したコードの検証に用いる単体テストについて、テスト数の増加による冗長性を抑えるため、変異ベースの増分的な欠陥発見を報酬とする強化学習でテストを生成するMIST-RLを提案している。異常検知ではなくコード生成の検証を扱う研究である。",
+    "whatEn": "Proposes MIST-RL, which trains a model with reinforcement learning to generate unit tests rewarded for incremental mutation-based fault discovery, reducing redundancy when verifying LLM-generated code. This is a code-generation study rather than anomaly detection.",
+    "novel": "著者らは、テスト数を増やす「量による拡張」から、有用性を重視する「効用による拡張」への転換を提案し、増分的な変異報酬と動的なペナルティを導入した点を新規性として主張している。",
+    "novelEn": "The authors frame a shift from scaling-by-quantity to scaling-by-utility and claim novelty in an incremental mutation reward combined with dynamic penalties.",
+    "method": "テスト生成を逐次的意思決定問題として定式化し、Group Relative Policy Optimizationで最適化する。新たな欠陥の発見を報酬とし、機能的に等価なアサーションを抑制する。",
+    "methodEn": "Formulates test generation as a sequential decision process optimized with Group Relative Policy Optimization, rewarding newly discovered faults and suppressing functionally equivalent assertions.",
+    "validation": "HumanEval+およびMBPP+での実験により、変異スコアが28.5%高く、テストケース数が19.3%少ないと報告している。HumanEval+の下流のコード再ランキングでは、10個の候補を用いた場合にSOTAベースラインに対して精度が3.05%向上したとしている。",
+    "validationEn": "On HumanEval+ and MBPP+, the method reportedly achieves a 28.5% higher mutation score with 19.3% fewer test cases, and improves downstream reranking accuracy on HumanEval+ by 3.05% over the SOTA baseline with 10 candidate samples.",
+    "discussion": "アブストラクトには異常検知に関する内容は含まれておらず、適用範囲は単体テスト生成に限られる。計算コストや学習条件の詳細は記載されていない。",
+    "discussionEn": "The abstract contains no anomaly-detection content; its scope is unit-test generation. It does not describe compute cost or training details.",
+    "abstractJa": "大規模言語モデル（LLM）は、最初の試行で正しいコードを生成できないことが多く、解を検証するために生成された単体テストを検証器として用いる必要がある。近年の検証手法は成功を収めているものの、依然として「量による拡張（scaling-by-quantity）」というパラダイムに制約されている。この力任せのアプローチには重大な限界がある。すなわち、欠陥検出の効果が逓減する一方で、テストの冗長性が深刻になる。これに対処するため、本研究では、焦点を「効用による拡張（scaling-by-utility）」へ移す枠組みMIST-RL（強化学習による変異ベースの漸増的テストスイート生成）を提案する。テスト生成を逐次的意思決定過程として定式化し、Group Relative Policy Optimization（GRPO）で最適化する。具体的には、新たな漸増的変異報酬と動的ペナルティを導入し、機能的に等価なアサーションを抑制しつつ、モデルが新たな欠陥を発見するよう促す。HumanEval+およびMBPP+での実験により、MIST-RLは最先端のベースラインを上回ることが示されている。変異スコアは28.5%高く、テストケース数は19.3%削減されている。さらに、これらの簡潔で効用の高いテストは優れた検証器として機能し、10個の候補サンプルを用いた場合に、HumanEval+における下流のコード再ランキング精度をSOTAベースラインに対して3.05%向上させることを示す。ソースコードとデータは補足資料に含まれている。",
+    "nextReads": [
+      {
+        "label": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation (2023)",
+        "id": null
+      },
+      {
+        "label": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "Mutation Testing Advances: An Analysis and Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2603.01404v2": {
+    "titleJa": "D-GVIO：マルチエージェントシステム向けのバッファ駆動型で効率的な分散GNSS・視覚・慣性状態推定器",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "協調自己位置推定",
+    "taskEn": "Cooperative Localization",
+    "proposedMethod": "D-GVIO",
+    "datasets": [],
+    "what": "協調探索や捜索救助などの群ロボット応用に向けて、資源が限られたプラットフォーム上でも動く、バッファ戦略に基づく完全分散型のGNSS・視覚・慣性オドメトリ枠組みD-GVIOを提案している。",
+    "whatEn": "Proposes D-GVIO, a fully decentralized GNSS-visual-inertial odometry framework with a buffer-driven strategy, aimed at real-time, robust, and efficient cooperative localization on resource-constrained multi-agent platforms.",
+    "novel": "著者らは、共分散分割、共分散交差、バッファリングを組み合わせて分散推定の伝搬と更新を分離し、バッファベースの再伝搬によって遅延した観測を再計算なしに扱う点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in modularizing propagation and update via covariance segmentation, covariance intersection, and buffering, and in handling delayed measurements by buffer-based re-propagation without costly recomputation.",
+    "method": "左不変拡張カルマンフィルタ（L-IEKF）で情報融合を行い、バッファに基づく再伝搬で遅延観測を扱う。さらに、適応的なバッファ駆動型の外れ値検出によりGNSSの外れ値を除去する。",
+    "methodEn": "Uses a left-invariant extended Kalman filter (L-IEKF) for information fusion, buffer-based re-propagation for delayed measurements, and an adaptive buffer-driven outlier detection to cull GNSS outliers.",
+    "validation": "アブストラクトには定量的な実験結果や比較の詳細は記載されていない。リアルタイム性、頑健性、計算効率の向上を目指した設計であると主張している。",
+    "validationEn": "The abstract gives no quantitative results or comparison details; it claims improved real-time capability, robustness, and computational efficiency.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。GNSSが利用しにくい環境での性能は、設計上の主張にとどまる。",
+    "discussionEn": "The abstract does not explicitly state limitations. Performance in GNSS-challenged environments is stated as a design claim only.",
+    "abstractJa": "協調的な自己位置推定は、共同探索や捜索救助任務といった群ロボットの応用にとって不可欠である。しかし、資源が限られたプラットフォーム上でリアルタイム性、頑健性、計算効率を維持することは大きな課題である。これらの課題に対処するため、本研究では、新しいバッファリング戦略を活用して効率的かつ頑健な分散状態推定を支える、バッファ駆動型の完全分散GNSS・視覚・慣性オドメトリ（GVIO）枠組みD-GVIOを提案する。本枠組みは4つの中核的な仕組みによって特徴づけられる。第一に、共分散分割、共分散交差、バッファリング戦略を通じて、分散状態推定における伝搬と更新のステップをモジュール化し、計算負荷と通信負荷を大幅に低減する。第二に、情報融合に左不変拡張カルマンフィルタ（L-IEKF）を採用する。その状態遷移行列はシステム状態に依存しないため、従来の拡張カルマンフィルタ（EKF）よりも優れた状態推定性能を示す。第三に、L-IEKFを活用したバッファベースの再伝搬戦略を用いることで、高コストな再計算を不要にしつつ、遅延した観測を効率的かつ正確に扱う。最後に、GNSSの外れ値を動的に除去するため、適応的なバッファ駆動型の外れ値検出手法を提案し、GNSSが困難な環境における頑健性を高める。",
+    "nextReads": [
+      {
+        "label": "VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator (2018)",
+        "id": null
+      },
+      {
+        "label": "The Invariant Extended Kalman Filter as a Stable Observer (2017)",
+        "id": null
+      },
+      {
+        "label": "Decentralized Cooperative Localization for Multi-robot Systems (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2603.01305v2": {
+    "titleJa": "AG-VAS：大規模マルチモーダルモデルによるアンカー誘導型ゼロショット視覚異常セグメンテーション",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Zero-Shot Anomaly Segmentation",
+    "proposedMethod": "AG-VAS",
+    "datasets": [
+      "Anomaly-Instruct20K"
+    ],
+    "what": "大規模マルチモーダルモデルの語彙に3つの学習可能な意味アンカートークンを加え、抽象的な異常概念を空間的に定位された視覚的実体に結びつける、アンカー誘導型のゼロショット異常セグメンテーション枠組みAG-VASを提案している。",
+    "whatEn": "Proposes AG-VAS, which adds three learnable semantic anchor tokens ([SEG], [NOR], [ANO]) to a large multimodal model's vocabulary to link abstract anomaly concepts to spatially grounded visual entities for zero-shot anomaly segmentation.",
+    "novel": "著者らは、絶対的アンカーと相対的アンカーを組み合わせた統一的なアンカー誘導セグメンテーションのパラダイムを新規性として主張している。あわせて、言語の意味埋め込みと画素レベルの特徴を整合させる意味－画素整合モジュールも挙げている。",
+    "novelEn": "The authors claim novelty in a unified anchor-guided segmentation paradigm that combines an absolute semantic anchor with relative normal/abnormal anchors, together with a semantic-pixel alignment module.",
+    "method": "[SEG]で異常の意味を空間的に定位された視覚的実体へ変換し、[NOR]と[ANO]で正常と異常の文脈的な対比をモデル化する。SPAMで言語埋め込みを高解像度の視覚特徴に整合させ、AGMDでアンカー条件付きのマスク予測を行う。",
+    "methodEn": "[SEG] grounds abstract anomaly semantics into spatially defined visual entities, while [NOR] and [ANO] model the normal-versus-abnormal contrast; SPAM aligns language embeddings with high-resolution visual features, and AGMD predicts anchor-conditioned masks.",
+    "validation": "6つの産業用および医用のベンチマークでの大規模な実験により、ゼロショット設定で一貫して最先端の性能を達成したと報告している。",
+    "validationEn": "Extensive experiments on six industrial and medical benchmarks reportedly achieve consistent state-of-the-art performance in the zero-shot setting.",
+    "discussion": "アブストラクトには6つのベンチマークの具体名、具体的な指標値、推論コストは記載されていない。また、構築した指示データセットAnomaly-Instruct20Kへの依存度も明示されていない。",
+    "discussionEn": "The abstract does not name the six benchmarks, give metric values, or report inference cost. It also does not state how much the approach depends on the Anomaly-Instruct20K instruction data.",
+    "abstractJa": "大規模マルチモーダルモデル（LMM）は強いタスク汎化能力を示し、ゼロショット視覚異常セグメンテーション（ZSAS）に新たな可能性をもたらしている。しかし、既存のLMMベースのセグメンテーション手法は依然として根本的な限界に直面している。異常の概念は本質的に抽象的で文脈依存であり、安定した視覚的プロトタイプを欠いている。また、高レベルの意味埋め込みと画素レベルの空間特徴との間の弱い整合性が、正確な異常局在化を妨げている。これらの課題に対処するため、本研究では、LMMの語彙を3つの学習可能な意味アンカートークン（[SEG]、[NOR]、[ANO]）によって拡張し、統一的なアンカー誘導セグメンテーションのパラダイムを確立する新たな枠組みAG-VAS（Anchor-Guided Visual Anomaly Segmentation）を提案する。具体的には、[SEG]は抽象的な異常の意味を、穴や傷などの明示的で空間的に定位された視覚的実体へと変換する絶対的な意味アンカーとして機能する。一方、[NOR]と[ANO]は、カテゴリをまたいで正常パターンと異常パターンの文脈的対比をモデル化する相対的アンカーとして機能する。さらにクロスモーダルの整合性を高めるため、言語レベルの意味埋め込みを高解像度の視覚特徴に整合させる意味－画素整合モジュール（SPAM）と、正確な異常局在化のためにアンカー条件付きのマスク予測を行うアンカー誘導マスクデコーダ（AGMD）を導入する。加えて、異常の知識を外観・形状・空間属性の構造化された記述に整理した大規模な指示データセットAnomaly-Instruct20Kを構築し、提案する意味アンカーの効果的な学習と統合を促進する。6つの産業用およびメディカルのベンチマークでの大規模な実験により、AG-VASがゼロショット設定において一貫して最先端の性能を達成することが示されている。",
+    "nextReads": [
+      {
+        "label": "Segment Anything (2023)",
+        "id": null
+      },
+      {
+        "label": "LISA: Reasoning Segmentation via Large Language Model (2024)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2603.01173v1": {
+    "titleJa": "侵入検知システムを組み込んだ適応型クルーズコントロールの拡張",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "ACC-IDS",
+    "datasets": [],
+    "what": "適応型クルーズコントロールの速度測定に対する故障注入攻撃を対象に、カルマンフィルタが有界な閾値を超える注入値には対処できないことを示している。そのうえで、侵入検知システムの二値フラグで制御則を緊急ブレーキへ切り替えるACC-IDSを提案している。",
+    "whatEn": "Shows that a Kalman filter tolerates injected speed values only up to a bounded threshold, and proposes ACC-IDS, which augments a PID-based adaptive cruise controller with a binary intrusion flag that switches the control law to emergency braking.",
+    "novel": "著者らは、侵入検知の出力をPIDベースの制御則に組み込み、想定される検知性能と遅延の制約の下で衝突回避の保証を維持できることを解析的に示した点を主要な貢献として主張している。",
+    "novelEn": "The authors claim their main contribution is integrating IDS outputs into the PID-based control law and proving that, under assumed detection and latency constraints, collision-avoidance guarantees can be preserved.",
+    "method": "PIDベースの適応型クルーズコントロール制御器に、侵入検知システムの二値フラグを組み込む。侵入が検知されたときには、制御則を緊急ブレーキへ切り替える。",
+    "methodEn": "Augments a PID-based adaptive cruise controller with a binary IDS flag that switches the control law to emergency braking when an intrusion is flagged.",
+    "validation": "解析的証明とシミュレーション結果により、カルマンフィルタの限界を示している。想定される検知性能と遅延の制約の下で、ACC-IDSが攻撃を緩和し、衝突回避の保証を維持できることを証明したと述べている。",
+    "validationEn": "Analytical proofs and simulation results show the Kalman-filter limitation and, under assumed detection-performance and latency constraints, prove that ACC-IDS can mitigate the attacks while preserving collision-avoidance guarantees.",
+    "discussion": "保証は想定される検知性能と遅延の制約が成り立つことを前提としている。アブストラクトには実車データによる評価や、具体的な検知率は記載されていない。",
+    "discussionEn": "The guarantees rest on assumed detection-performance and latency constraints. The abstract reports no real-vehicle data or concrete detection rates.",
+    "abstractJa": "適応型クルーズコントロール（ACC）システムは、先行車両からの安全な車間距離を維持するために、自車の速度を自動的に調整する。典型的な実装では、比例・積分・微分（PID）制御器などのフィードバック制御器が、目標速度と車間誤差（測定された車間距離と望ましい安全距離との差）を用いて、自車の加速度を算出する。ACCは、カルマンフィルタ（KF）がノイズの多い速度測定を平滑化できるため、故障注入攻撃に対して頑健であると想定されることが多い。しかし、我々は解析的証明とシミュレーション結果を通じて、KFが注入された速度値を有界な閾値までしか許容できないことを示す。注入値がこの閾値を超えると、フィルタは軌道から外れてしまい、ACC制御器が安全でない加速判断を下し、衝突につながる可能性がある。本研究の主要な貢献は、PIDベースの制御器を侵入検知システム（IDS）の出力で拡張し、侵入検知システムベース適応型クルーズコントロール（ACC-IDS）を得ることである。ACC-IDS制御器は単純で実装が容易であり、二値の侵入フラグによって制御則を緊急ブレーキへと切り替える。我々は、想定される検知性能と遅延の制約の下で、ACCにIDSを組み込むことにより、これらの攻撃を緩和し、ACCの衝突回避の保証を維持できることを証明する。",
+    "nextReads": [
+      {
+        "label": "A New Approach to Linear Filtering and Prediction Problems (1960)",
+        "id": null
+      },
+      {
+        "label": "Kalman Filtering and Neural Networks (2001)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2603.01029v1": {
+    "titleJa": "道路異常セグメンテーションのための視覚言語特徴の整合",
+    "domain": "image",
+    "setting": null,
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": "VL-Anomaly",
+    "datasets": [
+      "RoadAnomaly",
+      "SMIYC",
+      "Fishyscapes"
+    ],
+    "what": "道路上の未知の障害物を特定するため、事前学習済みの視覚言語モデルの意味的事前知識を取り入れ、空や植生などの背景領域での偽陽性を抑える視覚言語異常セグメンテーション枠組みVL-Anomalyを提案している。",
+    "whatEn": "Proposes VL-Anomaly, a vision-language framework that injects semantic priors from pretrained VLMs into road anomaly segmentation to suppress false positives on background regions such as sky and vegetation.",
+    "novel": "著者らは、プロンプト学習による整合モジュールによって、Mask2Formerの視覚特徴を既知カテゴリのCLIPテキスト埋め込みに合わせる点を新規性として主張している。また、テキスト誘導型類似度、画像－テキスト類似度、検出器の確信度を統合する推論戦略も挙げている。",
+    "novelEn": "The authors claim novelty in a prompt-learning-driven module that aligns Mask2Former visual features with CLIP text embeddings of known categories, and a multi-source inference strategy combining text-guided similarity, image-text similarity, and detector confidence.",
+    "method": "Mask2Formerの視覚特徴を既知カテゴリのCLIPテキスト埋め込みに整合させるプロンプト学習駆動のモジュールを設計する。推論時には、テキスト誘導型類似度、CLIPの画像－テキスト類似度、検出器の確信度を統合する。",
+    "methodEn": "Designs a prompt-learning-driven module to align Mask2Former visual features with CLIP text embeddings of known categories, and at inference integrates text-guided similarity, CLIP image-text similarity, and detector confidence.",
+    "validation": "RoadAnomaly、SMIYC、Fishyscapesを含むベンチマークデータセットで最先端の性能を達成したと報告している。",
+    "validationEn": "Reportedly achieves state-of-the-art performance on benchmark datasets including RoadAnomaly, SMIYC, and Fishyscapes.",
+    "discussion": "アブストラクトには具体的な指標値、学習に用いるデータの詳細、推論コストは記載されていない。背景領域の偽陽性の抑制は、視覚言語モデルの意味的事前知識の質に依存するという点も推測として挙げられる。",
+    "discussionEn": "The abstract gives no metric values, training-data details, or inference cost. Inferred from the abstract: suppression of background false positives likely depends on the quality of the VLM semantic priors.",
+    "abstractJa": "安全な自律システムが複雑な環境で機能するためには、未知の障害物を特定するための頑健な道路異常セグメンテーションが必要である。しかし、既存の手法は、ある領域が異常に見えるかどうかを判定するために画素レベルの統計量に依存することが多い。この依存により、空や植生などの意味的には正常な背景領域で偽陽性率が高くなり、真の分布外（OOD）インスタンスの再現率が低くなる。その結果、ロボットの知覚と意思決定に安全上のリスクが生じる。これらの課題に対処するため、本研究では、事前学習済みの視覚言語モデル（VLM）の意味的事前知識を取り入れた視覚言語異常セグメンテーション枠組みVL-Anomalyを提案する。具体的には、Mask2Formerの視覚特徴を既知カテゴリのCLIPテキスト埋め込みに適合させるプロンプト学習駆動の整合モジュールを設計し、背景領域における擬似的な異常応答を効果的に抑制する。推論時には、テキスト誘導型類似度、CLIPに基づく画像－テキスト類似度、および検出器の確信度を統合する多元推論戦略をさらに導入し、相補的な情報源を活用することで、より信頼性の高い異常予測を可能にする。大規模な実験により、VL-AnomalyがRoadAnomaly、SMIYC、Fishyscapesを含むベンチマークデータセットで最先端の性能を達成することが示されている。コードは https://github.com/NickHezhuolin/VL-aligner-Road-anomaly-segment で公開されている。",
+    "nextReads": [
+      {
+        "label": "Masked-attention Mask Transformer for Universal Image Segmentation (2022)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      },
+      {
+        "label": "Fishyscapes: A Benchmark for Safe Semantic Segmentation in Autonomous Driving (2019)",
+        "id": null
+      }
+    ]
+  }
+}

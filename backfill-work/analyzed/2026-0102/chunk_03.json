@@ -1,0 +1,282 @@
+{
+  "2512.24290v2": {
+    "titleJa": "CYGNO光学TPCにおける異常検知に基づく再構成ベースの高速ROIトリガリング",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CYGNO optical TPC prototype data"
+    ],
+    "what": "メガピクセル規模の光読み出し型時間投影チェンバー（TPC）画像から、リアルタイムのデータ選別に用いる関心領域（ROI）を高速に抽出するため、ペデスタル画像のみで学習させた畳み込みオートエンコーダによる教師なしの再構成ベース異常検知手法を提案している。",
+    "whatEn": "Proposes an unsupervised, reconstruction-based anomaly-detection strategy for fast Region-of-Interest (ROI) extraction from minimally processed camera frames of optical-readout TPCs, where a convolutional autoencoder trained only on pedestal images flags particle-induced structures for real-time data reduction.",
+    "novel": "著者らは、ラベル・シミュレーション・精細な校正を用いずに検出器ノイズの形態を学習するペデスタル学習オートエンコーダにより、粒子由来の構造を再構成残差から特定できると主張している。さらに、学習目的のみが異なる2つの構成を比較し、学習目的の設計が手法の有効性にとって重要であることを示したとしている。",
+    "novelEn": "The authors claim that a convolutional autoencoder trained only on pedestal (detector noise) images can localize particle-induced structures via reconstruction residuals without labels, simulation, or fine calibration, and that the choice of training objective is critical, based on a controlled comparison of two configurations.",
+    "method": "ペデスタル画像のみで学習させた畳み込みオートエンコーダで標準的なデータ取得フレームを再構成し、局所的な再構成残差から粒子由来の構造を特定する。その後、しきい値処理と空間クラスタリングによりコンパクトなROIを抽出する。",
+    "methodEn": "A convolutional autoencoder trained exclusively on pedestal images reconstructs standard data-taking frames; localized reconstruction residuals identify particle-induced structures, from which compact ROIs are extracted via thresholding and spatial clustering.",
+    "validation": "CYGNO光学TPCプロトタイプの実データを用いて2種類のペデスタル学習オートエンコーダ構成を比較し、最良の構成で再構成信号強度の(93.0 ± 0.2)%を保持しつつ画像面積の(97.8 ± 0.1)%を破棄したと報告している。コンシューマ向けGPU上での推論時間は1フレームあたり約25ミリ秒とされる。",
+    "validationEn": "On real data from the CYGNO optical TPC prototype, the best of two pedestal-trained autoencoder configurations reportedly retains (93.0 ± 0.2)% of reconstructed signal intensity while discarding (97.8 ± 0.1)% of image area, with about 25 ms inference per frame on a consumer GPU.",
+    "discussion": "アブストラクトは信号強度の保持率と画像面積の削減、推論時間のみを示しており、他の再構成ベース手法との直接比較や、他の検出器条件・事象種別への汎化性は記載されていない。学習目的関数の具体的な定式化もアブストラクトには記載されていない。",
+    "discussionEn": "The abstract reports only signal retention, area reduction, and inference time; it does not compare against other reconstruction-based baselines or test generalization to other detector conditions or event types, and does not specify the training objectives in detail.",
+    "abstractJa": "光読み出し型時間投影チェンバー（TPC）は、希少事象探索に不可欠な微細な位相情報を含むメガピクセル規模の画像を生成するが、そのサイズはリアルタイムのデータ選別を困難にしている。本研究では、最小限の処理を施したカメラフレームに直接適用する、高速な関心領域（ROI）抽出のための教師なし再構成ベース異常検知手法を提案する。ペデスタル画像のみで学習させた畳み込みオートエンコーダは、ラベル、シミュレーション、または精密な校正を用いることなく検出器のノイズ形態を学習する。標準的なデータ取得フレームに適用すると、局所的な再構成残差により粒子由来の構造が特定され、そこからしきい値処理と空間クラスタリングによってコンパクトなROIが抽出される。CYGNO光学TPCプロトタイプの実データを用い、学習目的のみが異なる2つのペデスタル学習オートエンコーダ構成を比較し、その影響を制御された形で検討した。最良の構成は、再構成された信号強度の(93.0 ± 0.2)%を保持しつつ、画像面積の(97.8 ± 0.1)%を破棄し、コンシューマ向けGPU上でフレームあたり約25ミリ秒の推論時間を示す。これらの結果は、再構成ベース異常検知を効果的に行うには学習目的の慎重な設計が重要であること、またペデスタル学習オートエンコーダが光学TPCにおけるオンラインデータ削減のための透明性の高く検出器に依存しないベースラインを提供することを示している。",
+    "nextReads": [
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2021)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      },
+      {
+        "label": "An Introduction to Autoencoders (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2512.24088v1": {
+    "titleJa": "FedLiTeCAN：高速かつ頑健なCANバス侵入検知のための連合軽量Transformer",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "FedLiTeCAN",
+    "datasets": [],
+    "what": "コネクテッド・自動運転車両の分野における侵入検知システム（IDS）のための軽量Transformerモデルを実装している。アブストラクトは一文のみで、詳細な構成や評価は記載されていない。",
+    "whatEn": "Implements a lightweight Transformer model for intrusion detection systems (IDS) in the domain of Connected and Autonomous Vehicles. The abstract is a single sentence and does not describe the architecture or evaluation in detail.",
+    "novel": "アブストラクトでは、著者らが主張する新規性は明示されていない。タイトルから連合学習とCANバスを対象とすることが読み取れるが、その新規性の内容はアブストラクトからは確認できない。",
+    "novelEn": "The abstract does not explicitly state the novelty claimed by the authors. The title indicates a federated approach targeting CAN bus intrusion detection, but the claimed contribution cannot be confirmed from the abstract.",
+    "method": "アブストラクトによれば、コネクテッド・自動運転車両向けの侵入検知のための軽量Transformerモデルを実装するものである。モデルの構成や学習手順はアブストラクトには記載されていない。",
+    "methodEn": "According to the abstract, the work implements a lightweight Transformer model for IDS in connected and autonomous vehicles. The model architecture and training procedure are not described in the abstract.",
+    "validation": "アブストラクトには評価データセット、比較手法、性能指標、および結果の記載はない。",
+    "validationEn": "The abstract does not report evaluation datasets, baselines, performance metrics, or results.",
+    "discussion": "アブストラクトが一文のみであるため、モデル構成、学習設定、評価条件、性能指標、制約事項はいずれも記載されていない。",
+    "discussionEn": "The abstract is a single sentence, so the model configuration, training setup, evaluation conditions, performance metrics, and limitations are not stated.",
+    "abstractJa": "本研究は、コネクテッドおよび自動運転車両の分野におけるIDSのための軽量Transformerモデルを実装するものである。",
+    "nextReads": [
+      {
+        "label": "Federated Learning for Intrusion Detection in Connected Vehicles (2023)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      },
+      {
+        "label": "CAN Bus Intrusion Detection: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2512.23986v1": {
+    "titleJa": "時間的インペインティングによる衛星画像の異常検知",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Sentinel-2"
+    ],
+    "what": "衛星画像の時系列において、変化がない場合に地表がどう見えるべきかを予測するインペインティングモデルを学習し、予測と観測の差から突発的な地表変化を検出する手法を提案している。2023年トルコ・シリア地震に伴う地表破断で検証し、従来手法より低い検出閾値を報告している。",
+    "whatEn": "Trains an inpainting model, built on the SATLAS foundation model, to predict the last frame of a Sentinel-2 time series from preceding acquisitions, so that discrepancies between prediction and observation reveal sudden surface changes, validated on earthquake-triggered ruptures from the 2023 Turkey-Syria earthquake sequence.",
+    "novel": "著者らは、衛星時系列の時間的冗長性を利用し、地表が変化していない場合の見え方を予測することで、従来の変化検出手法が見逃す異常を検出できる点を主張している。また、地震による地表破断を検出する際に、時間的中央値やReed-Xiaoli異常検知器より高い感度と特異度を示したとしている。",
+    "novelEn": "The authors claim that leveraging the temporal redundancy of satellite time series through predicting the expected surface appearance enables detection of anomalies that traditional change detection methods miss, with higher sensitivity and specificity than temporal median and Reed-Xiaoli detectors on the Tepehan rift case.",
+    "method": "SATLAS基盤モデルを基にしたインペインティングモデルを、全球に分布し多様な気候帯や土地被覆を含む学習データで訓練し、先行する取得データからSentinel-2時系列の最後のフレームを再構成する。予測と観測の差異を異常の指標として用いる。",
+    "methodEn": "An inpainting model built on the SATLAS foundation model is trained on globally distributed data spanning diverse climate zones and land cover types to reconstruct the last frame of a Sentinel-2 time series from preceding acquisitions; the prediction-observation discrepancy serves as the anomaly signal.",
+    "validation": "2023年トルコ・シリア地震に伴う地表破断を対象に、テペハン（Tepehan）における断層状の特徴を検出できることを示し、時間的中央値およびReed-Xiaoli異常検知器より高い感度と特異度を得たと報告している。検出閾値はベースライン手法よりおよそ3分の1低いとされる。",
+    "validationEn": "Validated on earthquake-triggered surface ruptures from the 2023 Turkey-Syria earthquake sequence, reportedly detecting a rift feature in Tepehan with higher sensitivity and specificity than temporal median and Reed-Xiaoli detectors, and reaching detection thresholds about three times lower than baselines.",
+    "discussion": "アブストラクトは単一の地震事例による検証を示しており、他の地域や他種の地表変化への汎化性、季節変動や大気ノイズへの耐性の詳細、学習データの具体的な規模は記載されていない。",
+    "discussionEn": "The abstract validates on a single earthquake case; generalization to other regions or change types, detailed robustness to seasonal and atmospheric noise, and the scale of training data are not reported.",
+    "abstractJa": "地表の変化を衛星画像から検出することは、迅速な災害対応や環境モニタリングにとって重要であるが、大気ノイズ、季節変動、センサーのアーティファクトが複雑に絡み合うため、依然として困難である。本研究では、変化が存在しない場合に地表がどのように見えるべきかを予測することを学習させることで、深層学習が衛星時系列の時間的冗長性を活用し、前例のない感度で異常を検出できることを示す。SATLAS基盤モデルをベースとしたインペインティングモデルを訓練し、気候帯や土地被覆の種類を幅広く含む全球に分布した学習データを用いて、先行する観測からSentinel-2時系列の最終フレームを再構成する。突発的な地表変化が生じた地域に適用すると、予測と観測の差異により、従来の変化検出手法では見逃される異常が明らかになる。2023年のトルコ・シリア地震に伴う地表破断で検証を行い、テペハン（Tepehan）における断層状の特徴を、時間的中央値やReed-Xiaoli異常検知器よりも高い感度と特異度で検出できることを示す。本手法は、ベースラインのアプローチより約3分の1低い検出閾値に到達すると報告している。本手法は、自由に入手可能な多重分光衛星データから地表変化を自動的かつ全球規模で監視する道筋を提供するものである。",
+    "nextReads": [
+      {
+        "label": "Masked Autoencoders Are Scalable Vision Learners (2021)",
+        "id": "2111.06377"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      },
+      {
+        "label": "Change Detection in Satellite Imagery: A Review (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2512.23977v1": {
+    "titleJa": "Causify DataFlow：機械学習のための高性能ストリーム計算フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "ストリーム計算",
+    "taskEn": "Stream Computing",
+    "proposedMethod": "DataFlow",
+    "datasets": [],
+    "what": "非有界な時系列データに対して機械学習システムを構築、テスト、展開するための計算フレームワークDataFlowを提示している。バッチ型の試作からストリーミング本番への移行で生じる因果性違反や再現性の問題を、時点冪等性を持つDAG実行モデルで解決するとしている。",
+    "whatEn": "Presents DataFlow, a computational framework for building, testing, and deploying machine learning systems on unbounded time-series data, using a DAG-based execution model with point-in-time idempotency to eliminate causality violations and batch-streaming discrepancies.",
+    "novel": "著者らは、時点冪等性を持つ有向非巡回グラフ（DAG）に基づく統一的な実行モデルにより、バッチで開発したモデルをコード変更なしでストリーミング本番環境で同一に実行できる点を主張している。また、全変換にわたる知識時刻の自動追跡により未来参照のバグを排除するとしている。",
+    "novelEn": "The authors claim novelty in a unified DAG execution model with point-in-time idempotency, under which models developed in batch mode run identically in streaming production, combined with automatic knowledge-time tracking that eliminates future-peeking bugs.",
+    "method": "各時刻tの出力が、tに先立つ固定長のコンテキストウィンドウのみに依存するよう、DAGに基づく統一実行モデルを構成する。時間方向と特徴方向の柔軟なタイリング、Pythonデータサイエンススタックとの統合、オンライン学習向けのfit/predict意味論、キャッシュと増分計算、DAGに基づく自動並列化を備える。",
+    "methodEn": "Structures computation as a unified DAG execution model in which outputs at time t depend only on a fixed-length preceding context window, with flexible temporal and feature tiling, fit/predict semantics for online learning, caching and incremental computation, and DAG-based automatic parallelization.",
+    "validation": "金融取引、IoT、不正検知、リアルタイム分析を含む領域にわたってその有効性を示したと述べている。ただし、具体的なデータセット、比較対象、性能指標はアブストラクトには記載されていない。",
+    "validationEn": "States effectiveness is demonstrated across domains including financial trading, IoT, fraud detection, and real-time analytics; specific datasets, baselines, and performance metrics are not given in the abstract.",
+    "discussion": "アブストラクトには、性能の定量的比較、スループットやメモリ使用量の数値、既存のストリーム処理基盤との比較、対象とする制約事項の記載はない。",
+    "discussionEn": "The abstract provides no quantitative comparison, throughput or memory figures, comparison with existing streaming systems, or stated limitations.",
+    "abstractJa": "本論文は、非有界な時系列データ上で高性能な機械学習システムを構築、テスト、展開するための計算フレームワークDataFlowを提示する。従来のデータサイエンスのワークフローは有限のデータセットを前提としており、バッチによる試作からストリーミングによる本番システムへ移行する際には大幅な再実装が必要となる。このギャップは、因果性の違反、バッチ境界のアーティファクト、リアルタイム障害の再現性の低さを引き起こす。DataFlowは、時点冪等性（point-in-time idempotency）を備えた有向非巡回グラフ（DAG）に基づく統一的な実行モデルによりこれらの問題を解決する。すなわち、任意の時刻tにおける出力は、tに先立つ固定長のコンテキストウィンドウのみに依存する。この保証により、バッチモードで開発されたモデルはコード変更なしでストリーミング本番環境において同一に実行される。本フレームワークは、すべての変換にわたって知識時刻を自動的に追跡することで厳密な因果性を強制し、未来参照のバグを排除する。DataFlowは時間方向と特徴方向にわたる柔軟なタイリングをサポートし、同一のモデルを設定のみによって異なる頻度とメモリプロファイルで動作させることを可能にする。Pythonのデータサイエンススタックとネイティブに統合され、オンライン学習のためのfit/predictの意味論、キャッシングと増分計算、DAGベースのスケジューリングによる自動並列化を提供する。金融取引、IoT、不正検知、リアルタイム分析を含む領域でその有効性を示す。",
+    "nextReads": [
+      {
+        "label": "Apache Flink: Stream Processing Systems (2015)",
+        "id": null
+      },
+      {
+        "label": "TS2Vec: Towards Universal Representation of Time Series (2022)",
+        "id": "2106.10466"
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": "2211.05244"
+      }
+    ]
+  },
+  "2512.23849v2": {
+    "titleJa": "検知なきセキュリティ：エッジ・IoT防御の基本要素としての経済的拒否",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "Economic Denial Security (EDS)",
+    "datasets": [],
+    "what": "検知ベースのセキュリティが暗号化やステルス戦術により回避されうる問題に対し、攻撃を検知せず経済的に実行不可能にする枠組みEDSを提案している。適応計算パズル、デコイ、時間的引き伸ばし、帯域税の4機構で攻撃コストを超線形に増幅するとしている。",
+    "whatEn": "Proposes Economic Denial Security (EDS), a framework that makes attacks economically infeasible instead of detecting them, using four mechanisms (adaptive computational puzzles, decoy-driven interaction entropy, temporal stretching, and bandwidth taxation) to amplify attack costs superlinearly for IoT and edge devices.",
+    "novel": "著者らは、防御者が自環境を制御でき攻撃者はそれができないという非対称性を利用し、攻撃の識別を必要としない検知非依存の防御を提示した点を主張している。ゲーム理論により最適構成を数学的に証明したとし、複数機構の組み合わせは個別利用の約2.1倍のコストを要すると述べている。",
+    "novelEn": "The authors claim novelty in an attack-identification-free defense that exploits defender-attacker control asymmetry, with game-theoretic proof of the optimal configuration and a reported finding that combining mechanisms costs about 2.1 times as much as using them separately.",
+    "method": "防御者の環境制御の非対称性を前提に、適応計算パズル、デコイによる相互作用エントロピー、時間的引き伸ばし、帯域税からなる4つの機構を組み合わせる。これにより攻撃コストを超線形に増大させ、攻撃の速度と成功率を低下させる設計である。",
+    "methodEn": "Builds on the asymmetry that defenders control their own environment by combining four mechanisms (adaptive computational puzzles, decoy-driven interaction entropy, temporal stretching, bandwidth taxation) that superlinearly amplify attack costs, without requiring attack identification.",
+    "validation": "4つの攻撃シナリオの下で20種類のIoT機器を用いて試験し、攻撃の大幅な遅延、コストの非対称化、攻撃成功率の低下、20ミリ秒の追加遅延のみ、偽陽性なしを報告している。実マルウェア（Mirai、Torii、Hajime）に対しては、EDSと機械学習検知の併用により保護率が67%から88%に、両手法の併用で94%に達したとされる。",
+    "validationEn": "Tested on 20 IoT devices under four attack scenarios, reportedly showing significant attack slowdown, cost asymmetry, reduced attack success, 20 ms added latency, and no false positives; against Mirai, Torii, and Hajime, reported protection rose from 67% to 88% with ML detection and to 94% with both combined.",
+    "discussion": "アブストラクトは、機構の組み合わせにはコストが伴う（約2.1倍）というトレードオフを挙げているが、攻撃者が適応的にパズルの難度に対応した場合の挙動や、大規模展開時の性能は記載されていない。保護率の数値の評価条件の詳細もアブストラクトには示されていない。",
+    "discussionEn": "The abstract names a cost trade-off in combining mechanisms (about 2.1 times) but does not examine adaptive attackers responding to puzzle difficulty or large-scale deployment; the test conditions behind the protection figures are not detailed.",
+    "abstractJa": "高度な攻撃者は、暗号化、ステルス手法、低速度の攻撃パターンを用いることで、検知ベースのセキュリティを回避しうる。この課題は、資源が限られ機械学習基盤の侵入検知システムが非現実的となるIoTおよびエッジ環境において特に深刻である。本研究では、攻撃を検知しようとするのではなく、攻撃を経済的に実行不可能にする枠組みである経済的拒否セキュリティ（EDS）を提示する。EDSは根本的な非対称性を利用する。防御者は自らの環境を制御できるが、攻撃者はそれができない。本枠組みにおける4つの機構は、攻撃コストを超線形に増幅させる。これらの機構には、適応的計算パズル、デコイによる相互作用エントロピー、時間的引き伸ばし、帯域税が含まれる。本論文はゲーム理論を用いてEDSの最適な構成を数学的に証明しており、複数の安全機構を組み合わせると、個別に用いる場合の約2.1倍のコストがかかることを見出した。これは設計時に考慮すべき重要なトレードオフである。一方、EDSは極めて効率的であり、12KB未満のメモリしか使用しないため、高価なサーバではなくマイクロコントローラのような小型の組込み機器上でも実行可能である。EDSは4つの攻撃シナリオの下で20種類のIoT機器において検証された。その結果、攻撃は大幅に遅延し、コストは非対称になり、攻撃成功率は低下し、システムの追加遅延は20ミリ秒のみで偽陽性は見られなかったことが示された。実際のマルウェア（Mirai、Torii、Hajime）に対して試験した際、EDSと機械学習検知を組み合わせることで保護率は67%から88%に向上した。両手法を併用すると94%の保護率に達し、全体で27%の改善となった。検知ベースのアプローチとは異なり、EDSは攻撃の識別を必要とせずに独立して動作するため、他の手法が機能しない資源制約のあるIoT機器に実用的である。",
+    "nextReads": [
+      {
+        "label": "Moving Target Defense for Cyber-Physical Systems: A Survey (2020)",
+        "id": null
+      },
+      {
+        "label": "Client Puzzles: Protecting Against Denial-of-Service Attacks (2003)",
+        "id": null
+      },
+      {
+        "label": "Mirai botnet analysis of IoT attacks (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2512.23809v1": {
+    "titleJa": "セキュアなIIoT防御システムのためのゼロトラスト・エージェント型連合学習",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "ZTA-FL",
+    "datasets": [
+      "Edge-IIoTset",
+      "CIC-IDS2017",
+      "UNSW-NB15"
+    ],
+    "what": "産業用IoT（IIoT）における協調的な侵入検知を、プライバシーを保護しつつ行うため、TPMに基づく暗号学的構成証明、SHAP重み付きのビザンチン検知集約、オンデバイスの敵対的学習を組み合わせたゼロトラスト型連合学習フレームワークZTA-FLを提案している。",
+    "whatEn": "Proposes Zero-Trust Agentic Federated Learning (ZTA-FL), combining TPM-based cryptographic attestation, a SHAP-weighted aggregation algorithm for explainable Byzantine detection under non-IID conditions, and privacy-preserving on-device adversarial training for collaborative intrusion detection in Industrial IoT.",
+    "novel": "著者らは、TPMによる構成証明で誤受入率を極めて低く抑えつつ、非IID条件下で説明可能なビザンチン検知を理論的保証とともに提供する新規のSHAP重み付き集約アルゴリズムを提示した点を主張している。",
+    "novelEn": "The authors claim novelty in a SHAP-weighted aggregation algorithm providing explainable Byzantine detection under non-IID conditions with theoretical guarantees, combined with TPM-based agent attestation and on-device adversarial training.",
+    "method": "TPMに基づく暗号学的構成証明でエージェントを認証し、SHAP値で重み付けした集約アルゴリズムによりビザンチン的な攻撃を検知しながら連合学習を行う。各デバイスではプライバシーを保護した敵対的学習を実施する。",
+    "methodEn": "Authenticates agents via TPM-based cryptographic attestation, performs federated learning with a SHAP-weighted aggregation algorithm that detects Byzantine behavior, and applies privacy-preserving adversarial training on-device.",
+    "validation": "Edge-IIoTset、CIC-IDS2017、UNSW-NB15の3つの侵入検知ベンチマークで検証し、検知精度97.8%、30%のビザンチン攻撃下で精度93.2%（FLAMEを3.1%上回り、p<0.01）、敵対的堅牢性89.3%を報告している。通信オーバーヘッドは34%削減されたとされる。",
+    "validationEn": "Experiments on Edge-IIoTset, CIC-IDS2017, and UNSW-NB15 reportedly achieve 97.8% detection accuracy, 93.2% accuracy under 30% Byzantine attacks (outperforming FLAME by 3.1%, p<0.01), 89.3% adversarial robustness, and 34% lower communication overhead.",
+    "discussion": "アブストラクトは故障モードの特性化と理論解析に言及しているが、その詳細は記載されていない。TPM構成証明の誤受入率の前提条件や、データ分布の偏りの程度ごとの性能差は示されていない（推測を含む）。",
+    "discussionEn": "The abstract mentions failure mode characterization and theoretical analysis without detail; assumptions behind the TPM false acceptance rate and performance across degrees of non-IID skew are not shown (partly inferred).",
+    "abstractJa": "2021年のOldsmar浄水場への侵入事件や2023年のデンマークのエネルギー分野における侵害など、重要インフラへの最近の攻撃は、産業用IoT（IIoT）の展開におけるセキュリティ上の緊急の欠陥を浮き彫りにしている。連合学習（FL）はプライバシーを保護した協調的な侵入検知を可能にするが、既存の枠組みはビザンチン型のポイズニング攻撃に対して脆弱であり、堅牢なエージェント認証を欠いている。本研究では、深層防御の枠組みとして、ゼロトラスト・エージェント型連合学習（ZTA-FL）を提案する。これは、(1) 0.0000001未満の誤受入率を達成するTPMベースの暗号学的構成証明、(2) 非IID条件下で理論的保証を伴う説明可能なビザンチン検知を提供する新規のSHAP重み付き集約アルゴリズム、(3) プライバシーを保護するオンデバイスの敵対的学習、を組み合わせたものである。Edge-IIoTset、CIC-IDS2017、UNSW-NB15の3つの侵入検知ベンチマークにわたる包括的な実験により、ZTA-FLが97.8%の検知精度、30%のビザンチン攻撃下で93.2%の精度（FLAMEを3.1%上回り、p<0.01）、89.3%の敵対的堅牢性を達成し、通信オーバーヘッドを34%削減することが示された。本研究は理論的分析、故障モードの特性化を提供し、再現性のためにコードを公開している。",
+    "nextReads": [
+      {
+        "label": "Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates (2018)",
+        "id": null
+      },
+      {
+        "label": "Federated Learning-Based Intrusion Detection for Industrial IoT (2022)",
+        "id": null
+      },
+      {
+        "label": "Entente: Cross-silo Intrusion Detection on Network Log Graphs with Federated Learning (2025)",
+        "id": "2503.14284v2"
+      }
+    ]
+  },
+  "2512.23602v1": {
+    "titleJa": "共形予測による分布非依存の工程監視",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Conformal-Enhanced Process Monitoring",
+    "datasets": [],
+    "what": "統計的工程管理（SPC）が依存する統計的仮定が現代の製造環境では成り立たないという問題に対し、分布非依存の保証を持つ共形予測でSPCを強化するハイブリッド枠組みを提案している。不確実性を可視化する管理図と、多変量管理をp値チャートによる異常検知として再定式化する手法の2つを示している。",
+    "whatEn": "Proposes a hybrid framework that enhances Statistical Process Control (SPC) with distribution-free Conformal Prediction, introducing Conformal-Enhanced Control Charts for uncertainty visualization and Conformal-Enhanced Process Monitoring, which reframes multivariate control as anomaly detection using a p-value chart.",
+    "novel": "著者らは、共形予測を用いることで、従来のSPCが依存する分布仮定を避けつつ、不確実性の急増などの先行的な信号を得られる点を主張している。多変量管理を形式的な異常検知問題として扱い、p値チャートで直感的に示す点も新規性として挙げている。",
+    "novelEn": "The authors claim novelty in applying conformal prediction to SPC to avoid distributional assumptions, enabling proactive 'uncertainty spike' signals and framing multivariate control as a formal anomaly detection problem visualized with a p-value chart.",
+    "method": "共形予測による分布非依存かつモデル非依存の保証をSPCに組み込み、プロセスの不確実性を示す管理図と、多変量監視を表す p値チャートの2つの応用を構成する。古典的管理図と同程度の解釈性と使いやすさを保つことを目指す。",
+    "methodEn": "Integrates the distribution-free, model-agnostic guarantees of conformal prediction into SPC through two applications: control charts that visualize process uncertainty and a p-value chart for multivariate monitoring, aiming to preserve the interpretability of classic methods.",
+    "validation": "アブストラクトには、実データやシミュレーションによる実験、評価指標の報告はない。提案枠組みが堅牢で統計的に厳密なアプローチを提供すると述べているが、その実証の詳細は示されていない。",
+    "validationEn": "The abstract reports no experiments, datasets, or evaluation metrics; it states the framework offers a more robust and statistically rigorous approach but does not detail any empirical validation.",
+    "discussion": "アブストラクトは実証結果を示しておらず、共形予測の校正データの要件、製造プロセスの時間的な変化（ドリフト）への対応、多変量時の計算コストに関する記載はない。",
+    "discussionEn": "The abstract provides no empirical results and does not address calibration data requirements for conformal prediction, handling of process drift over time, or computational cost in the multivariate case.",
+    "abstractJa": "従来の統計的工程管理（SPC）は、品質管理にとって不可欠であるが、しばしば侵害される統計的仮定に依存するため、現代の複雑な製造環境では監視の信頼性が損なわれるという制約がある。本論文は、分布に依存しないモデル非依存の保証を持つ共形予測（Conformal Prediction）を統合することでSPCを強化するハイブリッド枠組みを提示する。2つの新しい応用を提案する。1つは、プロセスの不確実性を可視化し「不確実性スパイク」のような先行的な信号を可能にするConformal-Enhanced Control Chartsであり、もう1つは、直感的なp値チャートを用いて多変量管理を形式的な異常検知問題として再定式化するConformal-Enhanced Process Monitoringである。本枠組みは、古典的手法の解釈性と使いやすさを保ちつつ、品質管理に対してより頑健で統計的に厳密なアプローチを提供する。",
+    "nextReads": [
+      {
+        "label": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification (2021)",
+        "id": "2107.07511"
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": "2211.05244"
+      },
+      {
+        "label": "Statistical Process Control with Multivariate Charts: A Review (2010)",
+        "id": null
+      }
+    ]
+  },
+  "2512.23585v1": {
+    "titleJa": "稀な運転シナリオ検出のための教師なし学習",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "自然運転データから、車両の動力学と環境条件を示す知覚モジュールの統計的特徴を用いて、希少かつ危険な運転シナリオを教師なしで検出する枠組みを検討している。Deep Isolation Forestを利用し、t-SNEによる可視化で検出結果の解釈性を高めるとしている。",
+    "whatEn": "Explores an unsupervised framework for detecting rare and hazardous driving scenarios from naturalistic driving data, using statistical features from sliding windows of perception-module outputs, Deep Isolation Forest for anomaly detection, and t-SNE for visualization.",
+    "novel": "アブストラクトは、既存のDeep Isolation Forestを非線形で複雑な運転異常の検出に適用する枠組みを示している。著者らが主張する新規性は、自然運転データに対する枠組みの提示と可視化による解釈性の向上であるが、新たなアルゴリズムの提案はアブストラクトには明記されていない。",
+    "novelEn": "The abstract applies the existing Deep Isolation Forest to detecting non-linear driving anomalies in naturalistic data, with t-SNE visualization for interpretability. It does not clearly claim a new algorithm; the contribution is described as an application framework.",
+    "method": "知覚モジュールから得た車両動力学と環境条件のデータを、スライディングウィンドウで統計的特徴に変換し、ニューラルネットワーク表現とIsolation Forestを組み合わせたDeep Isolation Forestで異常を検出する。t-SNEで次元を削減して可視化する。",
+    "methodEn": "Converts perception-module data on vehicle dynamics and environmental conditions into statistical features over sliding windows, detects anomalies with Deep Isolation Forest, and applies t-SNE for dimensionality reduction and visualization.",
+    "validation": "定量指標と映像フレームの定性的検査を組み合わせ、代理的な正解（proxy ground truth）を用いて評価したと述べ、希少かつ危険な運転シナリオを効果的に特定できると報告している。",
+    "validationEn": "Evaluated against a proxy ground truth combining quantitative metrics with qualitative video frame inspection, reportedly showing that the approach effectively identifies rare and hazardous driving scenarios.",
+    "discussion": "著者らは、代理的な正解への依存と、手動で定義した特徴の組み合わせを制約として明記している。これらは実世界の運転異常の全範囲や文脈依存性を網羅しないとしている。定量的な指標の数値はアブストラクトには記載されていない。",
+    "discussionEn": "The authors explicitly note reliance on proxy ground truth and manually defined feature combinations, which they state do not cover the full range of real-world driving anomalies or their contextual dependencies. Quantitative metric values are not given in the abstract.",
+    "abstractJa": "希少かつ危険な運転シナリオの検出は、自律システムの安全性と信頼性を確保するうえで重要な課題である。本研究は、自然運転データ（NDD）を用いて希少かつ極端な運転シナリオを検出するための教師なし学習の枠組みを検討する。非線形で複雑な異常を特定するため、ニューラルネットワーク由来の特徴表現とIsolation Forest（IF）を組み合わせた異常検知アルゴリズムであるDeep Isolation Forest（DIF）を利用する。車両の動力学と環境条件を捉えた知覚モジュールのデータは、スライディングウィンドウから抽出された構造化された統計的特徴に前処理される。枠組みには、次元削減と可視化のためのt分布確率的近傍埋め込み（t-SNE）が組み込まれており、検出された異常の解釈性を高めている。評価は、定量的指標と映像フレームの定性的検査を組み合わせた代理的な正解（proxy ground truth）を用いて行われる。結果は、提案手法が希少かつ危険な運転シナリオを効果的に特定し、自動運転システムにおける異常検知に拡張可能な解決策を提供することを示している。本研究の方法論上、代理的な正解と手動で定義された特徴の組み合わせに依存せざるを得なかったことは避けられず、これらは実世界の運転異常の全範囲やその微妙な文脈依存性を網羅していない。",
+    "nextReads": [
+      {
+        "label": "Deep Isolation Forest for Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Visualizing Data using t-SNE (2008)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": "2211.05244"
+      }
+    ]
+  }
+}

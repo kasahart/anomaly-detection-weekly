@@ -1,0 +1,213 @@
+{
+  "2604.19240v1": {
+    "titleJa": "拡散生成と非対称な教師-生徒ネットワークによる産業用表面欠陥検出",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MVTecAD"
+    ],
+    "what": "限られた欠陥サンプル、長尾分布、複雑な背景下での微細な欠陥の局在化という課題に対し、DDPMと非対称な教師-生徒構造を統合した教師なしの欠陥検出手法を提案している。",
+    "whatEn": "Proposes an unsupervised defect detection method that integrates a Denoising Diffusion Probabilistic Model (DDPM) with an asymmetric teacher-student architecture to address scarce defect samples and subtle defect localization.",
+    "novel": "著者らは、正常サンプルのみで学習したDDPMから、一定分散のガウス摂動とPerlinノイズによるマスクを用いて、画素レベルのアノテーション付きの欠陥サンプルを生成するデータレベルの工夫を主張している。さらに、正常領域と異常領域の差異を増幅する非対称デュアルストリームネットワークを新規性として挙げている。",
+    "novelEn": "The authors claim novelty in generating high-fidelity defect samples with pixel-level annotations from a DDPM trained only on normal samples, using constant-variance Gaussian perturbations and Perlin noise masks, combined with an asymmetric dual-stream teacher-student network.",
+    "method": "正常サンプルのみで学習したDDPMを用いて欠陥データを生成する。教師ネットワークは正常特徴の安定した表現を与え、生徒ネットワークは正常パターンを再構成して異常領域との差異を増幅する。コサイン類似度損失と画素単位のセグメンテーション監督を組み合わせて学習する。",
+    "methodEn": "A DDPM trained on normal samples generates defect samples; the teacher gives stable normal-feature representations while the student reconstructs normal patterns and amplifies discrepancies in anomalous regions, trained with a cosine similarity loss and pixel-wise segmentation supervision.",
+    "validation": "MVTecADデータセットにおいて、画像レベルAUROC 98.4%、画素レベルAUROC 98.3%を達成し、既存の教師なし手法および主流の深層学習手法を大きく上回ると報告している。",
+    "validationEn": "On MVTecAD, reports 98.4% image-level and 98.3% pixel-level AUROC, claimed to significantly outperform existing unsupervised and mainstream deep learning methods.",
+    "discussion": "アブストラクトは、生成された欠陥サンプルの品質の定量評価、計算コスト、MVTecAD以外のデータセットへの汎化を記載していない。実欠陥サンプルを大量に必要としない点は主張されているが、比較の条件は明記されていない。",
+    "discussionEn": "The abstract does not quantify generated-sample quality, compute cost, or generalization beyond MVTecAD; the claim of not needing many real defect samples is stated without detailed comparison conditions.",
+    "abstractJa": "産業用表面欠陥検出は、限られた欠陥サンプル、深刻な長尾分布、複雑な背景下での微細な欠陥の正確な局在化の困難さにしばしば直面する。これらの課題に対処するため、本論文はDenoising Diffusion Probabilistic Model（DDPM）と非対称な教師-生徒構造を統合した教師なし欠陥検出手法を提案する。第一に、データレベルでは、DDPMは正常サンプルのみで学習される。一定分散のガウス摂動とPerlinノイズに基づくマスクを導入することで、画素レベルのアノテーションを伴う高忠実度かつ物理的に一貫した欠陥サンプルを生成し、データ不足の問題を効果的に緩和する。第二に、モデルレベルでは、非対称なデュアルストリームネットワークを構築する。教師ネットワークは正常特徴の安定した表現を提供し、生徒ネットワークは正常パターンを再構成するとともに、正常領域と異常領域の差異を増幅する。最後に、コサイン類似度損失と画素単位のセグメンテーション監督を組み合わせた共同最適化戦略を採用し、微細な欠陥の精密な局在化を実現する。MVTecADデータセットでの実験結果は、提案手法が画像レベルAUROC 98.4%、画素レベルAUROC 98.3%を達成し、既存の教師なし手法および主流の深層学習手法を顕著に上回ることを示している。提案手法は実欠陥サンプルを大量に必要とせず、正確で頑健な産業用欠陥の検出と局在化を可能にする。",
+    "nextReads": [
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": "2106.08265"},
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": "2006.11239"},
+      {"label": "Student-Teacher Feature Pyramid Matching for Anomaly Detection (2021)", "id": null}
+    ]
+  },
+  "2604.19219v2": {
+    "titleJa": "ノイズのある識別子に対する交差開示なしのSherpa.ai秘匿多者間エンティティ整合",
+    "domain": "structured",
+    "setting": null,
+    "task": "プライバシー保護エンティティ整合",
+    "taskEn": "Privacy-Preserving Entity Alignment",
+    "proposedMethod": "Sherpa.ai multi-party PSU protocol",
+    "datasets": [],
+    "what": "垂直型連合学習（VFL）の前提となる、プライバシーを保護したエンティティ整合のための多者間PSU（私的集合和）プロトコルを提案している。交差集合の所属情報を明かさず、厳密な一致と表記ゆれを許容する一致の両方に対応する。",
+    "whatEn": "Proposes a multi-party private set union (PSU) protocol for vertical federated learning that hides intersection membership and supports both exact and noisy identifier matching.",
+    "novel": "著者らは、従来の私的集合積（PSI）が交差の所属を漏らす問題に対し、識別子の和集合に基づいて整合させるPSUを複数当事者に一般化した点を主張している。タイプミスや書式の違いに頑健な変種も提供するとしている。",
+    "novelEn": "The authors claim to generalize two-party PSU approaches to multiple parties, hiding intersection membership, with two variants: an order-preserving version for exact alignment and an unordered version tolerant to typographical and formatting discrepancies.",
+    "method": "低い通信オーバーヘッドで多者間PSUを構成し、通信量と指数演算による計算量を解析する。さらに、局所レコードから共有インデックス空間への普遍的なインデックス写像を定式化する。",
+    "methodEn": "Constructs a multi-party PSU with low communication overhead, analyzes communication and computational (exponentiation) complexity, and formalizes a universal index mapping from local records to a shared index space.",
+    "validation": "プロトコルの正しさとプライバシーを証明したと述べ、通信および計算量の解析を行ったと記載している。実験的な評価結果は報告されていない。",
+    "validationEn": "The abstract states that the authors prove correctness and privacy and analyze communication and computational complexity; no experimental evaluation results are reported.",
+    "discussion": "アブストラクトは、実験的な性能、実環境での遅延、脅威モデルの詳細を記載していない。挙げられている応用例（医療、金融、通信）は動機づけとして示されており、評価済みの展開例ではない。",
+    "discussionEn": "The abstract reports no experimental performance, real-world latency, or threat-model details, and the listed application scenarios (healthcare, banking, telecom) are presented as motivations rather than evaluated deployments.",
+    "abstractJa": "連合学習（FL）は、生データを集中させることなく複数の当事者間で協調的なモデル学習を可能にする。FLには主に水平型（HFL）と垂直型（VFL）の二つのパラダイムがある。VFLの学習には、どのサンプルが当事者間で共有されているかを明かさずに、当事者間で共通のサンプル索引を確立する、プライバシー保護エンティティ整合（PPEA）が前提となる。従来の私的集合積（PSI）は整合を実現するが、交差集合の所属関係を漏らし、データセット間の機微な関係を露呈させる。標準的な私的集合和（PSU）は、交差ではなく識別子の和集合で整合させることでこのリスクを軽減する。しかし、既存手法は二当事者に限られることが多く、表記ゆれに頑健な照合をサポートしていない。本論文では、交差の所属を隠し、厳密な照合と雑音を含む照合の両方を可能にするVFL向けのSherpa.ai多者間PSUプロトコルを提案する。本プロトコルは二当事者手法を低い通信オーバーヘッドで複数当事者へ一般化し、厳密な整合のための順序保存版と、タイプミスや書式の不一致に頑健な順序非保存版の二つの変種を提供する。プロトコルの正しさとプライバシーを証明し、通信量と計算量（指数演算）を解析するとともに、局所レコードから共有インデックス空間への普遍的なインデックス写像を定式化する。この多者間PSUは、実環境のVFL展開、たとえば複数機関による医療疾病検出、銀行と保険会社による共同リスクモデリング、通信会社と金融機関の間の横断的な不正検知において、交差のプライバシーを保ちながら、拡張性があり数理的に裏付けられたPPEAのプロトコルを提供する。",
+    "nextReads": [
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)", "id": null},
+      {"label": "Vertical Federated Learning: Concepts, Advances and Challenges (2022)", "id": null},
+      {"label": "Private Set Union from Multi-Party Private Set Intersection (2021)", "id": null}
+    ]
+  },
+  "2604.19206v1": {
+    "titleJa": "ニューラルネットワークをいつ信頼できるか：解釈性ガイドによる産業用途の信頼性の高い展開に向けて",
+    "domain": "image",
+    "setting": null,
+    "task": "偽陰性検出",
+    "taskEn": "False Negative Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "二値の欠陥検出ネットワークにおける偽陰性を、事後的な説明ベースの指標によって検出する手法を提案している。クラス固有の判別ヒートマップとクラス非依存のヒートマップとの差異を用いる。",
+    "whatEn": "Proposes a post-hoc explanation-based indicator to detect false negatives in binary defect detection networks, using the difference between class-specific discriminative heatmaps and class-agnostic heatmaps.",
+    "novel": "著者らは、誤った出力を事前に識別する初めての手法であると主張している。クラス固有ヒートマップとクラス非依存ヒートマップのIoUの差を信頼性スコアとし、敵対的拡張によってこの差を増幅する点を新規性として挙げている。",
+    "novelEn": "The authors claim this is the first method to proactively identify potentially erroneous network outputs, computing a reliability score from the IoU difference between class-specific and class-agnostic heatmaps, amplified by an adversarial enhancement method.",
+    "method": "二値欠陥検出ネットワークの出力に対し、クラス固有の判別ヒートマップとクラス非依存のヒートマップのIoUの差を算出して信頼性スコアとし、敵対的拡張によって差を強調する。",
+    "methodEn": "For a binary defect detection network, computes the IoU difference between class-specific discriminative heatmaps and class-agnostic heatmaps as a reliability score, with an adversarial enhancement to amplify the disparity.",
+    "validation": "二つの産業用欠陥検出ベンチマークで評価し、偽陰性を効果的に特定したと報告している。敵対的拡張を用いると再現率100%を達成するが、真陰性とのトレードオフがあるとしている。",
+    "validationEn": "Evaluated on two industrial defect detection benchmarks, the method reportedly identifies false negatives effectively; with adversarial enhancement it achieves 100% recall at a trade-off for true negatives.",
+    "discussion": "敵対的拡張による真陰性の低下というトレードオフが明示されている。アブストラクトでは、用いたベンチマークの名称、誤検知の具体的な割合、実環境での運用コストは記載されていない。",
+    "discussionEn": "The abstract explicitly notes a trade-off where adversarial enhancement reduces true negatives. It does not name the benchmarks, give specific false-alarm rates, or describe operational costs in deployment.",
+    "abstractJa": "AIシステムの安全性が重要な産業欠陥検査、自動運転、医療診断といった領域への展開は、信頼性の欠如によって大きく妨げられている。単一の検出されない誤予測が破局的な結果を招きうる。しかし、学習済みAIシステムの出力を信頼する以外に選択肢がないことが多く、そのシステムは高い精度であっても、信頼できない予測を知らせる内部の安全装置を持たずに動作している。本論文は、二値欠陥検出ネットワークにおける偽陰性を検出するための、事後的な説明ベースの指標を提案する。我々の中核的な発想は、クラス固有の判別ヒートマップとクラス非依存のヒートマップの差を利用することである。両者の交差領域と和集合領域の比（IoU）の差を信頼性スコアとして算出する。さらに、この不一致を増幅するための敵対的拡張手法を導入する。二つの産業用欠陥検出ベンチマークでの評価により、本手法が偽陰性を効果的に特定することが示された。敵対的拡張を用いると再現率100%を達成するが、真陰性にはトレードオフがある。したがって本研究は、新たな信頼できる展開パラダイムであるデータ-モデル-説明-出力を提唱し、従来のエンドツーエンドのシステムを超えて、実世界の応用における信頼できるAIへの重要な支援を提供する。",
+    "nextReads": [
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": "2106.08265"},
+      {"label": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization (2017)", "id": "1610.02391"},
+      {"label": "Learning Deep Features for Discriminative Localization (2016)", "id": null}
+    ]
+  },
+  "2604.19191v2": {
+    "titleJa": "モダリティ非依存の医用画像異常検知に向けて：学習不要な多様体精緻化アプローチ",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "医用画像異常検知",
+    "taskEn": "Medical Image Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MedIAnomaly"
+    ],
+    "what": "事前学習済みエンコーダの埋め込みに対し、再学習なしで多様体精緻化段階を挿入する学習不要な手法を提案し、X線、MRI、眼底、皮膚鏡、病理など複数の画像モダリティにわたる医用画像異常検知に適用する。",
+    "whatEn": "Proposes a training-free, modality-agnostic framework that inserts a manifold-refinement stage between feature extraction and anomaly scoring, applicable to clinical images across several imaging modalities.",
+    "novel": "著者らは、特徴抽出と異常スコアリングの間に、UMAPに由来する近傍グラフから推定した経験的密度重みに導かれる明示的な多様体精緻化段階を挿入する点を主張している。学習パラメータやアーキテクチャの変更を加えず、任意の事前学習エンコーダに適用できるとしている。",
+    "novelEn": "The authors claim an explicit manifold-refinement stage between feature extraction and anomaly scoring, guided by empirical density weights from a UMAP-derived neighborhood graph, adding no trainable parameters and applicable to any pretrained encoder.",
+    "method": "UMAPに由来する近傍グラフから推定した経験的密度重みに導かれ、埋め込みを局所的に密な領域へ反復的にシフトさせ、正常サンプルを凝縮させる。その後、ガウス密度推定とマハラノビス距離に基づくスコアリングを行う。",
+    "methodEn": "Empirical density weights estimated from a UMAP-derived neighborhood graph guide an iterative shift of embeddings toward locally dense regions, compacting normal samples before Gaussian density estimation and Mahalanobis-based scoring.",
+    "validation": "MedIAnomalyベンチマークの7データセット（5種類の画像モダリティ）で評価し、ベンチマーク内の比較手法のうち、AUCでは4データセット、平均適合率では5データセットで最良を達成したと報告している。単一の固定ハイパーパラメータ設定で、特化した再構成法や拡散ベースの手法を上回るとしている。",
+    "validationEn": "Evaluated on the MedIAnomaly benchmark across seven datasets and five modalities, reports best AUC on four datasets and best Average Precision on five datasets among benchmark methods, using a single fixed hyperparameter configuration.",
+    "discussion": "アブストラクトは、固定ハイパーパラメータへの感度、モダリティごとの性能差、臨床現場の運用上の制約を明示的に論じていない。最良とならなかったデータセットの内容も示されていない。",
+    "discussionEn": "The abstract does not explicitly address hyperparameter sensitivity, per-modality performance variation, or clinical deployment constraints, and does not describe the datasets where the method was not best.",
+    "abstractJa": "多様な臨床画像設定にわたってAIに基づく異常検知を展開することは依然として困難である。既存の手法の多くは、モダリティ固有のアーキテクチャ、解剖学的な事前情報、あるいは大規模な再学習に依存しており、汎用的なスクリーニングツールとしての利用が制限されている。一クラス分類（OCC）は、正常データのみで学習するため、ラベル効率の良い代替手段を提供する。しかし従来の二段階のパイプラインは、事前学習済み埋め込みの生の表現に直接密度推定器を当てはめるため、潜在空間に残る判別的な構造が活用されないままとなる。本研究では、特徴抽出と異常スコアリングの間に明示的な多様体精緻化段階を挿入する、学習不要でモダリティに依存しない枠組みを提案する。UMAPに由来する近傍グラフを通じて推定した経験的密度重みが、埋め込みを局所的に密な領域へと反復的にシフトさせ、正常サンプルを凝縮させる一方、異常は相対的に孤立した状態となる。この精緻化の後に、ガウス密度推定とマハラノビス距離に基づくスコアリングを行う。この精緻化は学習可能なパラメータを追加せず、アーキテクチャの変更も伴わないため、任意の事前学習エンコーダの上に重ねることができる。X線、MRI、眼底、皮膚鏡、病理という五種類の画像モダリティにまたがる七つのデータセットからなるMedIAnomalyベンチマークで評価した結果、本枠組みはベンチマーク内の比較手法の中で、四つのデータセットで最良のAUC、五つのデータセットで最良の平均適合率を達成した。すべてのモダリティにわたって単一の固定ハイパーパラメータ構成を用いながら、特化した再構成法や拡散ベースの手法を上回った。これらの結果は、特化したエンコーダではなく、既存の表現に対する事後的な幾何学的精緻化によって意味のある改善が得られることを示しており、再学習や異常例の注釈付けが高コストまたは不可能な実世界の多モダリティ臨床ワークフローに向けて、実用的かつ拡張可能なAIスクリーニング枠組みを提供する。",
+    "nextReads": [
+      {"label": "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction (2018)", "id": "1802.03426"},
+      {"label": "Deep One-Class Classification (2018)", "id": null},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": "2106.08265"}
+    ]
+  },
+  "2604.19118v1": {
+    "titleJa": "DP-FLogTinyLLM：小型LLMを用いた差分プライバシー付き連合ログ異常検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "ログ異常検知",
+    "taskEn": "Log Anomaly Detection",
+    "proposedMethod": "DP-FLogTinyLLM",
+    "datasets": [
+      "Thunderbird",
+      "BGL"
+    ],
+    "what": "複数組織に分散したログデータを共有せずに、パラメータ効率の良い小型LLMを用いて異常検知を行う、差分プライバシーを備えた連合学習フレームワークDP-FLogTinyLLMを提案している。",
+    "whatEn": "Proposes DP-FLogTinyLLM, a privacy-preserving federated framework for log anomaly detection that fine-tunes parameter-efficient Tiny LLMs with differential privacy, without sharing raw logs.",
+    "novel": "著者らは、連合最適化と差分プライバシーを統合し、各クライアントでLoRAにより小型LLMを効率的に微調整する枠組みを提示している。プライバシー機構による追加の計算コストを伴うものの、集中型LLM手法と同等の性能を実現するとしている。",
+    "novelEn": "The authors present a framework integrating federated optimization with differential privacy and LoRA fine-tuning of Tiny LLMs at each client, claimed to match centralized LLM-based methods at the cost of extra computation from privacy mechanisms.",
+    "method": "各クライアントでLoRAを用いてTiny LLMを効率的に微調整し、連合最適化と差分プライバシーを組み合わせて、生のログデータを共有せずに協調学習を行う。",
+    "methodEn": "Each client fine-tunes Tiny LLMs efficiently using low-rank adaptation (LoRA), and federated optimization integrated with differential privacy enables collaborative learning without sharing raw logs.",
+    "validation": "ThunderbirdとBGLのデータセットで評価し、集中型LLM手法と同等の性能を示したと報告している。既存の連合学習ベースラインと比べて適合率とF1スコアが一貫して高く、特にThunderbirdで大きな改善が得られたとしている。",
+    "validationEn": "On Thunderbird and BGL, reports matching centralized LLM-based performance and consistently higher precision and F1 than federated baselines, with particularly strong gains on Thunderbird.",
+    "discussion": "アブストラクトは、プライバシー機構による追加の計算オーバーヘッドの大きさを数値で示していない。差分プライバシーのパラメータ（プライバシー予算など）や比較したベースラインの名称も記載されていない。",
+    "discussionEn": "The abstract notes additional computational overhead from privacy mechanisms without quantifying it, and does not give differential privacy parameters or name the federated baselines.",
+    "abstractJa": "現代の分散システムは、異常やサイバー脅威の検出に重要な大量のログデータを生成する。しかし実世界では、これらのログは複数の組織に分散しており、プライバシーとセキュリティの制約から集中化することができない。大規模言語モデル（LLM）に基づく手法を含む既存のログ異常検知手法の多くは、集中学習に依存しており、このような環境には適していない。本論文では、パラメータ効率の良いLLMを用いたログ異常検知のためのプライバシー保護型連合学習フレームワークDP-FLogTinyLLMを提案する。本手法は、連合最適化と差分プライバシーを統合することで、生のログデータを共有せずに協調学習を可能にする。資源が限られた環境でのスケーラビリティを確保するため、各クライアントにおけるTiny LLMの効率的な微調整に低ランク適応（LoRA）を用いる。ThunderbirdおよびBGLデータセットでの実験結果は、提案フレームワークが集中型LLM手法の性能と同等であり、プライバシー機構による追加の計算オーバーヘッドを伴うことを示している。既存の連合学習ベースラインと比べ、DP-FLogTinyLLMは適合率とF1スコアを一貫して高くし、特にThunderbirdデータセットで強い改善を示す。これは、偽陽性を最小化しつつ異常を検出する有効性を裏付けている。",
+    "nextReads": [
+      {"label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)", "id": "2106.09685"},
+      {"label": "Deep Learning for Anomaly Detection in Log Data: A Survey (2022)", "id": null},
+      {"label": "Differentially Private Federated Learning: A Systematic Review (2021)", "id": null}
+    ]
+  },
+  "2604.19101v1": {
+    "titleJa": "閉ループ化：粒子加速器向け自動生成デジタルツインの展開",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "デジタルツイン",
+    "taskEn": "Digital Twin",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "粒子加速器の物理ハードウェアを模倣する仮想制御系を自動生成し、シミュレーションモデルを更新して、その結果を仮想診断にフィードバックするデジタルツインのアーキテクチャを提示している。",
+    "whatEn": "Presents an auto-generating digital twin architecture for particle accelerators, in which a virtual control system mirrors the hardware and updates a simulation model whose results feed back into virtual diagnostics.",
+    "novel": "著者らは、加速器のラティス情報を単一の基準情報源から伝搬させることで、シミュレーションモデルと仮想ハードウェア間のパラメータ命名の曖昧さを除去する設計を主張している。モジュール性により、他機関が機械学習モデルなど独自のモデルを組み込めるとしている。",
+    "novelEn": "The authors claim that cascading accelerator lattice information from a single source of truth removes naming ambiguity between simulation and virtual hardware, and that the modular design lets other institutions integrate their own models, such as machine learning models.",
+    "method": "基準となる情報源から加速器のラティス情報を伝搬させ、仮想制御系を自動生成する。生成された仮想制御系でシミュレーションモデルを更新し、その結果を仮想診断へフィードバックするモジュラー構造を採る。",
+    "methodEn": "Cascades lattice information down from a ground source of truth to auto-generate a virtual control system, which updates a simulation model whose results feed back into virtual diagnostics in a modular architecture.",
+    "validation": "CLARA、ISISインジェクタ、提案されている英国XFELの三つの加速器施設でアーキテクチャを試験したと報告している。アブストラクトには定量的な結果は記載されていない。",
+    "validationEn": "The architecture is reported as tested at three accelerator facilities (CLARA, the ISIS injector, and the proposed UK XFEL); no quantitative results are given in the abstract.",
+    "discussion": "アブストラクトは定量的な性能指標を示していない。英国XFELは提案段階として記述されており、実運用の状況は明らかではない。予知保全との関係も一般的な利点として触れられているにとどまる。",
+    "discussionEn": "The abstract gives no quantitative performance metrics; the UK XFEL is described as proposed rather than operational, and predictive maintenance is mentioned only as a general benefit.",
+    "abstractJa": "物理システムを仮想的な複製として模擬したものはデジタルツインと呼ばれ、システムを非侵襲的に調べる有用な手段であり、予知保全や監視を可能にし、システムを乱すことなく新たな構成を検討する能力を提供する。本論文は、粒子加速器向けの自動生成デジタルツインのアーキテクチャの実装を提示する。すなわち、物理的な加速器ハードウェアを反映する仮想制御系を生成し、それを用いてシミュレーションモデルを更新し、その結果を仮想診断にフィードバックする。加速器のラティスに関するすべての情報は、基準となる情報源から階層的に伝搬されるため、シミュレーションモデルと仮想ハードウェアの間でパラメータの命名に関する曖昧さが生じない。本設計はモジュール的で拡張可能であり、異なる機関の研究者が独自のモデル（たとえば機械学習モデル）や加速器ラティスを用いながら、デジタルツイン全体の構造的な整合性を維持できる。本アーキテクチャは、CLARA、ISISインジェクタ、提案中の英国XFELという三つの加速器施設で試験されており、共有技術を開発する共同体的な取り組みの基盤となり、汎用的なデジタルツインの解決策へ向けた歩みを目指している。",
+    "nextReads": [
+      {"label": "Digital Twin: Values, Challenges and Enablers (2019)", "id": null},
+      {"label": "Digital Twins: State of the Art Theory and Practice, Challenges, and Open Research Questions (2020)", "id": null},
+      {"label": "Machine Learning for Particle Accelerator Control and Diagnostics: A Review (2022)", "id": null}
+    ]
+  },
+  "2604.18970v2": {
+    "titleJa": "機能的帰属による機構的異常検知",
+    "domain": "general",
+    "setting": null,
+    "task": "機構的異常検知",
+    "taskEn": "Mechanistic Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "BackdoorBench"
+    ],
+    "what": "出力が正常な内部機構によって生じたか異常な内部機構によって生じたかを判定する機構的異常検知（MAD）を、信頼できる参照集合による機能的帰属の問題として再定式化し、影響関数によって実装している。",
+    "whatEn": "Reframes mechanistic anomaly detection as a functional attribution problem, using influence functions to measure how well a trusted reference set explains a model's output, with attribution failure signaling anomalous behavior.",
+    "novel": "著者らは、潜在空間の分析に依存せず、アーキテクチャやモダリティに特化しない手法として、機能的帰属に基づくMADを主張している。バックドア、敵対的サンプル、分布外サンプルを検出でき、単一モデル内の複数の異常機構を区別できるとしている。",
+    "novelEn": "The authors claim a modality-agnostic functional attribution approach that does not depend on latent-space analysis, and that it can detect backdoors, adversarial and out-of-distribution samples, and distinguish multiple anomalous mechanisms within one model.",
+    "method": "信頼できる参照集合との機能的な結合を、パラメータ空間のサンプリングを伴う影響関数によって測定する。参照集合が試験サンプルの出力を説明できない場合を、異常な振る舞いとして検出する。",
+    "methodEn": "Measures the functional coupling between test samples and a small reference set using influence functions with parameter-space sampling; attribution failure flags anomalous behavior.",
+    "validation": "視覚モデルのバックドアについてBackdoorBenchで最先端の検知を達成し、7種の攻撃と4データセットにわたる平均Defense Effectiveness Rating（DER）が0.93（次点は0.83）だったと報告している。LLMでも、明示的に難読化されたモデルを含む複数のバックドア型で有意な改善を示したとしている。",
+    "validationEn": "Reports state-of-the-art backdoor detection on BackdoorBench for vision models, with average DER 0.93 across seven attacks and four datasets (next best 0.83), and significant improvements for several LLM backdoor types including obfuscated models.",
+    "discussion": "アブストラクトは、計算コスト、参照集合の大きさや選び方への感度、影響関数の近似に伴う限界を示していない。異常な機構を区別することの精度についての具体的な記載もない。",
+    "discussionEn": "The abstract does not address computational cost, sensitivity to the size or selection of the reference set, approximation limits of influence functions, or the accuracy of distinguishing anomalous mechanisms.",
+    "abstractJa": "ニューラルネットワークの出力は、正解ラベルを用いて正しさを検証できることが多いが、その出力が正常な内部機構によって生じたのか異常な内部機構によって生じたのかを確実に判定することはできない。機構的異常検知（MAD）はこうした事例を検出することを目指すが、既存の手法は、難読化に対して脆弱な潜在空間の分析に依存するか、特定のアーキテクチャやモダリティに限定される。我々はMADを機能的帰属の問題として再定式化する。すなわち、信頼できる集合からのサンプルがモデルの出力をどの程度説明できるかを問い、帰属の失敗を異常な振る舞いの信号とみなす。これを、影響関数を用いてパラメータ空間のサンプリングにより、テストサンプルと少数の参照集合との間の機能的な結合を測定することで実装する。複数の異常タイプと様態にわたって評価を行った。視覚モデルのバックドアについては、本手法はBackdoorBenchにおいて最先端の検知を達成し、四つのデータセットと七つの攻撃にわたる平均Defense Effectiveness Rating（DER）は0.93（次点は0.83）である。LLMについても、明示的に難読化されたモデルを含む複数のバックドア型でベースラインを有意に上回る改善を示す。バックドア以外にも、本手法は敵対的サンプルや分布外サンプルを検出でき、単一モデル内の複数の異なる異常機構を区別できる。本研究の結果は、機能的帰属が展開済みモデルの異常な振る舞いを検出するための、効果的でモダリティに依存しない手段であることを示している。",
+    "nextReads": [
+      {"label": "Understanding Black-box Predictions via Influence Functions (2017)", "id": "1703.04730"},
+      {"label": "BackdoorBench: A Comprehensive Benchmark of Backdoor Learning (2022)", "id": "2206.12654"},
+      {"label": "Mechanistic Interpretability for AI Safety: A Review (2024)", "id": null}
+    ]
+  },
+  "2604.18765v1": {
+    "titleJa": "産業用故障診断のための局所-大域融合を備えた多階層時間的グラフネットワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "Multi-Level Temporal Graph Networks with Local-Global Fusion",
+    "datasets": [
+      "Tennessee Eastman process (TEP)"
+    ],
+    "what": "大規模システムにおけるセンサ間の局所・大域・動的な関係を捉えるため、ピアソン相関に基づいて動的に構成する相関グラフと、LSTM・グラフ畳み込み・多階層プーリングを組み合わせた故障診断モデルを提案している。",
+    "whatEn": "Proposes a structure-aware multi-level temporal graph network with local-global feature fusion for industrial fault diagnosis, using a dynamically constructed Pearson-correlation graph, LSTM encoding, graph convolution, and multi-level pooling.",
+    "novel": "著者らは、従来のGNNが見落としがちな多階層のセンサ間関係を捉える必要性を主張している。多階層プーリングで段階的にグラフを粗くしつつ故障に関する詳細を保持し、局所特徴と大域パターンを融合して最終予測に用いる点を新規性として挙げている。",
+    "novelEn": "The authors claim that traditional GNNs overlook multi-level sensor structures, and that a multi-level pooling mechanism that coarsens graphs while keeping fault-related details, combined with local-global fusion, captures higher-level patterns.",
+    "method": "ピアソン相関係数に基づいて相関グラフを動的に構成し、LSTMベースのエンコーダで時間的特徴を抽出し、グラフ畳み込み層でセンサ間の空間的依存関係を学習する。多階層プーリングと融合の段階を経て最終予測を行う。",
+    "methodEn": "Dynamically constructs a Pearson-correlation graph, extracts temporal features with an LSTM-based encoder, learns spatial dependencies with graph convolution, then applies multi-level pooling and a fusion step before final prediction.",
+    "validation": "Tennessee Eastman process（TEP）での実験評価により、特に複雑な故障シナリオにおいて、各種ベースライン手法を上回る故障診断性能を示したと報告している。",
+    "validationEn": "Experiments on the Tennessee Eastman process (TEP) are reported to show superior fault diagnosis performance over various baselines, particularly for complex fault scenarios.",
+    "discussion": "アブストラクトは、比較したベースラインの具体的な名称、定量的な評価指標の値、大規模システムにおける計算コストを記載していない。ピアソン相関に基づく動的グラフが非線形な依存関係を十分に捉えられるかについても述べていない。",
+    "discussionEn": "The abstract does not name the baselines, give quantitative metrics, or discuss computational cost for large systems, and does not address whether Pearson-correlation graphs capture nonlinear dependencies.",
+    "abstractJa": "故障検出と故障診断は、産業プロセスの最適かつ安全な運転にとって重要である。センサ間の相関はしばしば非ユークリッド構造を示し、そこではグラフニューラルネットワーク（GNN）が広く用いられている。しかし、大規模システムでは、センサ間に局所的、大域的、動的な関係が広く存在するにもかかわらず、従来のGNNは故障診断を含む様々な問題においてこうした複雑で多階層的な構造を見落とすことが多い。この課題に対処するため、本論文は産業用故障診断のための、局所-大域特徴融合を備えた構造を意識した多階層時間的グラフネットワークを提案する。まず、プロセス変数間の関係を捉えるために、ピアソン相関係数を用いて相関グラフを動的に構成する。次に、長短期記憶（LSTM）ベースのエンコーダを通じて時間的特徴を抽出し、グラフ畳み込み層によってセンサ間の空間的依存関係を学習する。多階層プーリング機構により、グラフを段階的に粗くして意味のある構造を学習し、故障に関連する重要な詳細を保ちつつ、より高次のパターンを捉える。最後に、最終予測の前に、詳細な局所特徴と全体的な大域パターンを統合する融合段階を適用する。Tennessee Eastman process（TEP）での実験的評価により、提案モデルが、特に複雑な故障シナリオにおいて、各種ベースライン手法を上回る優れた故障診断性能を達成することが示されている。",
+    "nextReads": [
+      {"label": "Semi-Supervised Classification with Graph Convolutional Networks (2016)", "id": "1609.02907"},
+      {"label": "Graph U-Nets (2019)", "id": "1905.05178"},
+      {"label": "Deep Learning for Fault Diagnosis of the Tennessee Eastman Process: A Review (2021)", "id": null}
+    ]
+  }
+}

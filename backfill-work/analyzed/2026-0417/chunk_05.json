@@ -1,0 +1,215 @@
+{
+  "2604.13125v1": {
+    "titleJa": "合成表形式データ生成器は行動的な不正パターンを保持できない：時間・速度・複数アカウント信号に関するベンチマーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "合成データ評価",
+    "taskEn": "Synthetic Data Evaluation",
+    "proposedMethod": null,
+    "datasets": [
+      "IEEE-CIS Fraud Detection",
+      "Amazon Fraud Dataset"
+    ],
+    "what": "合成表形式データが実世界のエンティティの行動の時間的・逐次的・構造的パターンを保持するかを測る「行動忠実度」を第三の評価軸として提案し、CTGAN・TVAE・GaussianCopula・TabularARGNをIEEE-CIS Fraud DetectionおよびAmazon Fraud Datasetで評価している。",
+    "whatEn": "Introduces 'behavioral fidelity' as a third evaluation dimension for synthetic tabular data, testing whether generated data preserves temporal, sequential, and structural behavioral patterns, and benchmarks four generators (CTGAN, TVAE, GaussianCopula, TabularARGN) on IEEE-CIS Fraud Detection and the Amazon Fraud Dataset.",
+    "novel": "著者らは、統計的忠実度や下流の分類器AUROCでは捉えられない行動的信号を評価する第三の軸として行動忠実度を定式化し、4つの行動不正パターン（P1–P4）の分類体系と、実データのノイズ床に較正した劣化比率指標を提示している。また、行独立型の生成器はP3のグラフモチーフを構造的に再現できないことを命題として示したと主張している。",
+    "novelEn": "The authors claim a third evaluation axis, 'behavioral fidelity', with a taxonomy of four behavioral fraud patterns (P1–P4), a degradation ratio metric calibrated to a real-data noise floor, and propositions stating that row-independent generators structurally cannot reproduce P3 graph motifs.",
+    "method": "イベント間の時間間隔、バースト構造、複数アカウントのグラフモチーフ、速度ルールの発火率という4つの行動パターンを定義し、実データのばらつきを基準とした劣化比率（1.0は実データと同等、kはk倍悪いことを示す）によって各生成器を評価する。",
+    "methodEn": "Defines four behavioral fraud patterns covering inter-event timing, burst structure, multi-account graph motifs, and velocity-rule trigger rates, and evaluates each generator with a degradation ratio calibrated to a real-data noise floor, where 1.0 matches real variability and k means k-times worse.",
+    "validation": "IEEE-CISおよびAmazon Fraud Datasetで4つの生成器を評価し、いずれも深刻に失敗したと報告している。IEEE-CISでは複合劣化比率がTVAEの24.4倍からGaussianCopulaの39.0倍であり、Amazon FDBでは行独立型生成器が81.6–99.7倍、TabularARGNが17.2倍であったとしている。",
+    "validationEn": "Benchmarks on IEEE-CIS Fraud Detection and the Amazon Fraud Dataset report that all four generators fail severely, with composite degradation ratios from 24.4x (TVAE) to 39.0x (GaussianCopula) on IEEE-CIS, and 81.6–99.7x for row-independent generators versus 17.2x for TabularARGN on Amazon FDB.",
+    "discussion": "アブストラクトは生成器固有の失敗モードとその解決策を文書化したと述べるが、具体的内容は示されていない。P1–P4の枠組みは医療やネットワークセキュリティなどにも拡張できると述べているが、それらの領域での検証はアブストラクトには記載されていない。",
+    "discussionEn": "The abstract mentions documenting generator-specific failure modes and their resolutions without detailing them, and states the P1–P4 framework extends to domains such as healthcare and network security, but reports no validation in those domains.",
+    "abstractJa": "行動忠実度（behavioral fidelity）は、合成表形式データの第三の評価軸であり、生成されたデータが実世界のエンティティの活動を区別する時間的・逐次的・構造的な行動パターンを保持しているかを測定する。既存の枠組みは統計的忠実度（周辺分布や相関）と下流の有用性（合成データで学習したモデルの分類器AUROC）を評価するが、どちらも運用上の検知・分析システムが実際に依拠する行動信号は検証しない。我々は、イベント間の時間間隔、バースト構造、複数アカウントのグラフモチーフ、および速度ルールの発火率を扱う4つの行動不正パターン（P1–P4）の分類体系を定式化し、実データのノイズ床に較正した劣化比率指標（1.0は実際のばらつきに一致し、kはk倍悪いことを示す）を定義する。さらに、支配的なパラダイムである行独立型の生成器は、構造的にP3のグラフモチーフを再現できず（命題1）、エンティティ内のイベント間時間（IET）の自己相関を非正にしてしまう（命題2）ため、アーキテクチャや学習データ量にかかわらず、不正系列に特有の正のバースト指紋は達成不可能であると主張する。我々はCTGAN、TVAE、GaussianCopula、TabularARGNをIEEE-CIS Fraud DetectionおよびAmazon Fraud Datasetでベンチマークした。4つすべてが深刻に失敗した。IEEE-CISでは複合劣化比率がTVAEの24.4倍からGaussianCopulaの39.0倍の範囲であり、Amazon FDBでは行独立型生成器が81.6–99.7倍を記録したのに対し、TabularARGNは17.2倍であった。生成器固有の失敗モードとその解決策を文書化する。P1–P4の枠組みは、医療やネットワークセキュリティを含む、エンティティ単位の逐次的表形式データを持つあらゆる領域に拡張できる。評価フレームワークはオープンソースとして公開する。",
+    "nextReads": [
+      {"label": "CTGAN: Modeling Tabular Data using Conditional GAN (2019)", "id": null},
+      {"label": "Generative Adversarial Networks (2014)", "id": null},
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null}
+    ]
+  },
+  "2604.11631v1": {
+    "titleJa": "対数尤度比によるダイナミカルシステムの微小異常の検出可能性",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "産業制御における異常検知を対象に、対数尤度比（LLR）に基づくリアルタイム異常検出器の誤り率を線形ガウスシステムについて理論的に特徴づけ、どの異常が検出されやすいかを分析するとともに、その結果がオブザーバ設計に活用できることを示している。",
+    "whatEn": "Provides a theoretical characterization of the error rate of a real-time log-likelihood ratio (LLR) anomaly detector for linear Gaussian systems, analyzes which anomalies are more or less prone to detection, and shows how the result can be used for observer design.",
+    "novel": "著者らは、対数尤度比法が多様なシステムに適用されてきたにもかかわらず、どのような異常が検出されやすいかについての形式的な解析が存在しなかった点に着目し、線形ガウスシステムに対する誤り率の理論的特徴づけを与えたと主張している。",
+    "novelEn": "The authors point to the absence of a formal analysis of what makes anomalies detectable, despite wide use of the LLR method, and claim to provide a theoretical error-rate characterization for linear Gaussian systems.",
+    "method": "異常ごとに対応する複数のプラントモデルの中から最も正確なモデルを選ぶ対数尤度比法に基づくリアルタイム異常検出器を解析し、線形ガウスシステムに対する誤り率の理論的特徴づけを導出している。",
+    "methodEn": "Analyzes a real-time anomaly detector based on the log-likelihood ratio, which selects the most accurate of several plant models each linked to a different anomaly, and derives a theoretical error-rate characterization for linear Gaussian systems.",
+    "validation": "アルゴリズムの性能と得られた特徴づけを示し、後者がオブザーバ設計に利用できることを実証したと述べている。具体的な数値結果や実験条件はアブストラクトに記載されていない。",
+    "validationEn": "The abstract states the authors showcase the algorithm's performance and the obtained characterization and demonstrate its use for observer design; specific numerical results and experimental settings are not given in the abstract.",
+    "discussion": "アブストラクトは線形ガウスシステムを対象としており、非線形系への適用や具体的な制限事項には触れていない。アブストラクトに制限事項の記載はない。",
+    "discussionEn": "The analysis is stated for linear Gaussian systems; the abstract does not explicitly state limitations or discuss extension to nonlinear systems.",
+    "abstractJa": "産業制御アプリケーションでは、保全を迅速に行えるよう、システムの異常をできるだけ正確かつ迅速に検出することが求められる。この文脈では、異常ごとに異なるプラントモデルを複数想定し、対数尤度比法を用いて最も正確なモデルを特定することで、どの異常が発生したか（あるいは何も発生していないか）を分類するのが一般的である。この手法は多様なシステムに適用されてきたが、どのような異常が検出されやすい、またはされにくいのかについての形式的な解析は存在しない。本論文では、対数尤度比に基づくリアルタイム異常検出器を検討し、それを線形ガウスシステムに適用した場合の誤り率の理論的特徴づけを与える。このアルゴリズムの性能と得られた特徴づけを示し、後者がオブザーバ設計にどのように活用できるかを実証する。",
+    "nextReads": [
+      {"label": "Gaussian Processes for Machine Learning (2006)", "id": null},
+      {"label": "Sequential Analysis (1947)", "id": null},
+      {"label": "A New Approach to Linear Filtering and Prediction Problems (1960)", "id": null}
+    ]
+  },
+  "2604.11629v1": {
+    "titleJa": "ガウス過程によるダイナミカルシステムのモデルフリー異常検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "正常運転の履歴データのみからガウス過程（GP）をオフラインで学習し、オンラインでシステム状態の計測値が正常動作と整合するか逸脱するかを判定するモデルフリー手法を提案している。品質管理や劣化・修理による動特性の変化の検出を対象としている。",
+    "whatEn": "Proposes a model-free approach based on Gaussian processes (GPs), trained offline on nominal operating data and deployed online to determine whether system state measurements are consistent with nominal operation, targeting quality control and detection of dynamic changes due to degradation or repairs.",
+    "novel": "著者らは、正常データのみに基づいてGPを学習するモデルフリーな異常検知を提案し、プロセスノイズと計測ノイズの存在下でも、閾値によって特定の偽陽性率を保証する検出を行う点を主張している。",
+    "novelEn": "The authors claim a model-free detection approach using GPs trained only on nominal data, with a threshold designed to guarantee a specified false positive rate despite process and measurement noise.",
+    "method": "正常データを用いてGPをオフラインで学習し、オンラインで計測値をGPと照合して逸脱を判定する。判定は、特定の偽陽性率を実現する閾値に基づく。",
+    "methodEn": "A GP is trained offline on nominal data and deployed online, where deviations from nominal behavior are detected by a threshold that ensures a specific false positive rate.",
+    "validation": "2つのシステムを用いて提案手法の有望な性能を示したと報告している。具体的な指標や比較対象はアブストラクトに記載されていない。",
+    "validationEn": "The authors report promising performance on two systems; specific metrics and baselines are not given in the abstract.",
+    "discussion": "プロセスノイズと計測ノイズが動特性の逸脱を見えにくくするため、検出が難しくなる点が挙げられている。アブストラクトはいくつかの今後の研究課題に言及しているが、具体的内容は示されていない。",
+    "discussionEn": "Process and measurement noise can obscure dynamic deviations and make detection harder; the abstract mentions several future research questions without specifying them.",
+    "abstractJa": "本論文は、正常運転の履歴データに基づいて、ダイナミカルシステムの差異や異常を検出する問題に取り組む。この問題には、新たに製造されたシステムを望ましい正常動作と照合する品質管理や、劣化や修理による動特性の変化の検出が含まれる。我々は、ガウス過程（GP）に基づくモデルフリーなアプローチを提案する。その考え方は、正常データに基づいてGPをオフラインで学習し、それをオンラインに展開してシステム状態の計測値が正常動作と整合するか、あるいは逸脱しているかを検出するものである。この逸脱の検出は、プロセスノイズと計測ノイズの存在によって困難になり、それらが動特性の逸脱を見えにくくする可能性がある。検出は、特定の偽陽性率を保証する閾値に基づいて行われる。提案手法の有望な性能を2つのシステムを用いて示し、いくつかの興味深い今後の研究課題を提示する。",
+    "nextReads": [
+      {"label": "Gaussian Processes for Machine Learning (2006)", "id": null},
+      {"label": "Kernel Methods for Pattern Analysis (2004)", "id": null},
+      {"label": "A New Approach to Linear Filtering and Prediction Problems (1960)", "id": null}
+    ]
+  },
+  "2604.11410v1": {
+    "titleJa": "センサへの偽データ注入攻撃下でのロバスト制御のための能動ベイズ推論",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "攻撃検知",
+    "taskEn": "Attack Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "サイバーフィジカルシステムにおけるセンサ攻撃の検知と回復を結びつける枠組みを提案し、知覚パイプラインを二部グラフでモデル化してベイズネットワークにより侵害されたセンサを推論する。攻撃仮説を区別するための能動プロービングと、侵害センサの選択的無効化による状態推定の維持を行う。",
+    "whatEn": "Proposes a framework bridging sensor attack detection and recovery in cyber-physical systems, modeling perception pipelines as bipartite graphs and combining them with anomaly detector alerts into a Bayesian network to infer compromised sensors, with active probing and selective disabling of compromised sensors to maintain state estimation.",
+    "novel": "著者らは、攻撃検知と回復を一つの枠組みで結びつける点を主張している。また、システムの非線形性を利用して攻撃仮説の識別性を最大化する能動プロービング戦略を提案している。",
+    "novelEn": "The authors claim a single framework linking attack detection and recovery, and an active probing strategy that exploits system nonlinearities to maximize distinguishability between attack hypotheses.",
+    "method": "知覚パイプラインを二部グラフでモデル化し、異常検知器のアラートと組み合わせてベイズネットワークを構成して侵害センサを推論する。閾値に基づくプロービング戦略を、簡略化された部分観測マルコフ決定過程（POMDP）として定式化している。",
+    "methodEn": "Models perception pipelines as bipartite graphs and combines them with anomaly detector alerts into a Bayesian network for inferring compromised sensors; uses a threshold-based probing strategy formulated via a simplified POMDP, with selective disabling of compromised sensors.",
+    "validation": "単一および複数センサへの攻撃下での倒立振子の実験で、提案手法が外れ値に頑健な手法や予測ベースのベースラインを大きく上回り、特に攻撃が長期化する場合に顕著だと報告している。",
+    "validationEn": "Experiments on an inverted pendulum under single- and multi-sensor attacks report that the method significantly outperforms outlier-robust and prediction-based baselines, especially under prolonged attacks.",
+    "discussion": "アブストラクトには、攻撃モデルの詳細、ベースラインの具体的構成、数値的な性能指標、簡略化したPOMDPと実システムとの差異に関する記述はない。",
+    "discussionEn": "The abstract does not detail the attack models, baseline configurations, numerical metrics, or how the simplified POMDP differs from the full system.",
+    "abstractJa": "本研究は、サイバーフィジカルシステムにおけるセンサ攻撃の検知と回復の間のギャップを埋める枠組みを提示する。提案する枠組みは、現代の複雑な知覚パイプラインを二部グラフとしてモデル化し、それを異常検知器のアラートと組み合わせることで、侵害されたセンサを推論するためのベイズネットワークを定義する。能動的なプロービング戦略は、システムの非線形性を利用して攻撃仮説間の識別性を最大化し、侵害されたセンサは信頼性の高い状態推定を維持するために選択的に無効化される。我々は閾値に基づくプロービング戦略を提案し、簡略化された部分観測マルコフ決定過程（POMDP）による定式化を通じてその有効性を示す。単一および複数センサへの攻撃下での倒立振子を用いた実験では、提案手法が外れ値に頑健な手法および予測ベースのベースラインを大きく上回ることが示され、特に攻撃が長期化する場合にその差が顕著であった。",
+    "nextReads": [
+      {"label": "Planning and Acting in Partially Observable Stochastic Domains (1998)", "id": null},
+      {"label": "A New Approach to Linear Filtering and Prediction Problems (1960)", "id": null},
+      {"label": "Bayesian Data Analysis (2013)", "id": null}
+    ]
+  },
+  "2604.11394v1": {
+    "titleJa": "スマートシティ向けフォレンジックにおけるIoT侵入検知の最適化のための表形式基盤モデル",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "TabPFNv2.5",
+    "datasets": [
+      "TON IoT"
+    ],
+    "what": "IoT侵入検知において、Transformerベースの基盤モデルTabPFNv2.5を従来のアンサンブル分類器と比較して体系的に評価し、TabPFNv2.5による迅速な脅威スクリーニングと、アンサンブルモデルによる詳細な分類を組み合わせたハイブリッドパイプラインを提案している。",
+    "whatEn": "Systematically evaluates the transformer-based foundation model TabPFNv2.5 against ensemble classifiers for IoT intrusion detection and proposes a hybrid pipeline in which TabPFNv2.5 performs rapid threat screening while ensemble models handle detailed classification.",
+    "novel": "著者らは、IoT侵入検知に対するTabPFNv2.5の初の体系的評価を提示し、基盤モデルが時間的制約のあるIoTセキュリティ運用の実用的な構成要素となりうると主張している。",
+    "novelEn": "The authors claim the first systematic evaluation of TabPFNv2.5 for IoT intrusion detection and argue that foundation models can be viable components for time-sensitive IoT security operations.",
+    "method": "迅速なスクリーニングにはTabPFNv2.5を用い、詳細な分類にはアンサンブルモデルを用いるハイブリッド構成を取る。デバイス横断の汎化は特徴量の類似性に大きく依存すると分析している。",
+    "methodEn": "Uses TabPFNv2.5 for rapid threat screening and ensemble models for detailed classification in a hybrid configuration, and analyzes that cross-device generalization depends critically on feature similarity.",
+    "validation": "TON IoTデータセットで、TabPFNv2.5はRandom Forestより40倍速い推論を達成しつつ、97%の二値分類精度を維持したと報告している。スキャン攻撃が最も検出しにくい（F1: 69.8%）とし、デバイス横断の汎化は特徴量の類似性に依存すると述べている。",
+    "validationEn": "On the TON IoT dataset, TabPFNv2.5 reportedly achieves 40x faster inference than Random Forest while maintaining 97% binary classification accuracy; scanning attacks are reported as the hardest to detect (F1: 69.8%).",
+    "discussion": "スキャン攻撃の検出が難しいこと、デバイス横断の汎化が特徴量の類似性に依存することが示されている。ハイブリッドパイプライン全体の定量評価は記載されておらず、特徴量の類似性が低いデバイスへの一般化の弱さは、アブストラクトからの推論である。",
+    "discussionEn": "The abstract notes that scanning attacks are hardest to detect and that cross-device generalization depends on feature similarity. It gives no end-to-end quantitative evaluation of the hybrid pipeline; weaker generalization to dissimilar devices is an inference from the abstract.",
+    "abstractJa": "スマートシティにおけるセキュリティ運用には、精度と応答時間のバランスを取る検知システムが求められる。Random Forestのようなアンサンブル手法は高い精度を達成するが、その計算負荷がリアルタイムのフォレンジックトリアージを阻害する。我々は、IoT侵入検知に対して、Transformerベースの基盤モデルであるTabPFNv2.5を従来のアンサンブル分類器と比較する初の体系的評価を提示する。TON IoTデータセットを用いて、TabPFNv2.5がRandom Forestより40倍速い推論を達成しつつ、97%の二値分類精度を維持することを示す。我々は、TabPFNv2.5が迅速な脅威スクリーニングを担い、詳細な分類はアンサンブルモデルが担うハイブリッドパイプラインを提案する。分析の結果、スキャン攻撃は依然として最も検出が難しく（F1: 69.8%）、デバイス横断の汎化は特徴量の類似性に大きく依存することが明らかになった。これらの知見は、時間的制約のあるIoTセキュリティ運用において、基盤モデルが実用的な構成要素となりうることを示している。",
+    "nextReads": [
+      {"label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2022)", "id": null},
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null},
+      {"label": "Random Forests (2001)", "id": null}
+    ]
+  },
+  "2604.11390v4": {
+    "titleJa": "再構成を拡張する：ハイパースペクトル異常検知のための再構成からベクトルへの拡散",
+    "domain": "image",
+    "setting": null,
+    "task": "ハイパースペクトル異常検知",
+    "taskEn": "Hyperspectral Anomaly Detection",
+    "proposedMethod": "R2VD",
+    "datasets": [],
+    "what": "ハイパースペクトル異常検知（HAD）において、スカラー残差に基づく「再構成を終点とする」パラダイムの問題（サブピクセル異常の消失と、浄化されていない異常による確証バイアス）に対処するため、再構成を多様体浄化の起点とみなす再構成-ベクトル拡散（R2VD）を提案している。",
+    "whatEn": "Proposes Reconstruction-to-Vector Diffusion (R2VD) for hyperspectral anomaly detection, which reframes reconstruction as the origin of manifold purification to address sub-pixel anomaly vanishing and confirmation bias caused by scalar residuals.",
+    "novel": "著者らは、スカラー残差に依存する「再構成を終点とする」パラダイムから離れ、残差誘導型の生成ダイナミクスという新たなパラダイムを確立したと主張している。",
+    "novelEn": "The authors claim to establish a novel residual-guided generative dynamics paradigm that replaces the reconstruction-as-endpoint view with reconstruction as the origin of manifold purification.",
+    "method": "（1）二重ストリーム統計ガイダンスによる物理的事前抽出（PPE）、（2）OmniContext Autoencoder（OCA）を用いた誘導型多様体浄化（GMP）、（3）物理的スペクトル防火壁（PSF）で保護されたDiffusion Transformer（DiT）による残差スコアモデリング（RSM）、（4）高次元ベクトルの干渉パターンを評価するベクトル動力学推論（VDI）の4段階パイプラインからなる。",
+    "methodEn": "A four-stage pipeline: Physical Prior Extraction (PPE) with dual-stream statistical guidance; Guided Manifold Purification (GMP) using an OmniContext Autoencoder (OCA); Residual Score Modeling (RSM) with a Diffusion Transformer (DiT) guarded by a Physical Spectral Firewall (PSF); and Vector Dynamics Inference (VDI) evaluating high-dimensional vector interference patterns.",
+    "validation": "8つのデータセットでの包括的な評価により、R2VDが新たなstate-of-the-artを確立し、優れた標的検出性能と背景抑制を示したと報告している。",
+    "validationEn": "Comprehensive evaluations on eight datasets reportedly confirm that R2VD establishes a new state-of-the-art, with exceptional target detectability and background suppression.",
+    "discussion": "アブストラクトには8つのデータセットの名称、具体的な指標値、比較対象の詳細は記載されていない。各段階の寄与を分離した評価や計算コストについての記述もない。",
+    "discussionEn": "The abstract does not name the eight datasets, give numerical metrics or baseline details, or report per-stage ablations or computational cost.",
+    "abstractJa": "ハイパースペクトル異常検知（HAD）は複雑なシーンにおける疎な標的の特定に優れるが、既存のモデルは依然としてスカラーの「再構成を終点とする」パラダイムに囚われている。曖昧なスカラー残差への依存は、空間的ダウンサンプリング中のサブピクセル異常の消失を一貫して引き起こすとともに、浄化されていない異常が学習の重みを汚染する場合には深刻な確証バイアスを生じさせる。本論文では、再構成を多様体浄化の起点として根本から再定義し、新たな残差誘導型の生成ダイナミクスのパラダイムを確立する、再構成-ベクトル拡散（R2VD）を提案する。我々の枠組みは4段階のパイプラインを導入する。（1）二重ストリームの統計的ガイダンスにより早期の確証バイアスを緩和する物理的事前抽出（PPE）段階、（2）OmniContext Autoencoder（OCA）を用いて、脆弱なサブピクセルの位相構造を保ちながら浄化された残差マップを抽出する誘導型多様体浄化（GMP）段階、（3）物理的スペクトル防火壁（PSF）によって守られたDiffusion Transformer（DiT）が、クロススペクトルの漏れを効果的に分離する残差スコアモデリング（RSM）段階、（4）従来のスカラー誤差ではなく高次元のベクトル干渉パターンを評価することで、標的を背景から頑健に切り離すベクトル動力学推論（VDI）段階。8つのデータセットでの包括的な評価により、R2VDが新たなstate-of-the-artを確立し、優れた標的検出性能と背景抑制を実現することが確認された。コードはhttps://github.com/Bondojijun/R2VD で公開されている。",
+    "nextReads": [
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": null},
+      {"label": "Scalable Diffusion Models with Transformers (2023)", "id": null},
+      {"label": "Deep Learning for Hyperspectral Image Classification: An Overview (2019)", "id": null}
+    ]
+  },
+  "2604.11324v1": {
+    "titleJa": "BRIDGEとTCH-Net：クロスドメインIoTボットネット検知のための異種ベンチマークとマルチブランチベースライン",
+    "domain": "structured",
+    "setting": null,
+    "task": "ボットネット検知",
+    "taskEn": "Botnet Detection",
+    "proposedMethod": "TCH-Net",
+    "datasets": [
+      "CICIDS-2017",
+      "CIC-IoT-2023",
+      "Bot-IoT",
+      "Edge-IIoTset",
+      "N-BaIoT"
+    ],
+    "what": "5つのIoT侵入検知データセットを46特徴量の正準語彙で統一した異種マルチデータセットベンチマーク「BRIDGE」を提案し、Leave-one-dataset-outプロトコルでデータセット間の汎化を評価する。あわせて、時間・文脈・統計の3分岐を融合する多分岐ネットワーク「TCH-Net」を提案している。",
+    "whatEn": "Introduces BRIDGE, a heterogeneous multi-dataset benchmark for IoT intrusion detection that unifies five datasets through a 46-feature canonical vocabulary and a leave-one-dataset-out (LODO) protocol, and proposes TCH-Net, a multi-branch network for cross-domain botnet detection.",
+    "novel": "著者らは、異種の特徴空間を持つ複数データセットにまたがる、形式的に規定され再現可能な方法論がこれまで存在しなかった点に取り組み、初の形式的に規定された異種マルチデータセットベンチマークと、初のコミュニティ向け汎化ベースラインを提示したと主張している。また、CB-GAFによる分岐間の動的な特徴量融合を提案している。",
+    "novelEn": "The authors claim the first formally specified heterogeneous multi-dataset benchmark for IoT intrusion detection and the first community generalisation baseline, along with a Cross-Branch Gated Attention Fusion (CB-GAF) mechanism for dynamic feature-wise mixing across branches.",
+    "method": "CICFlowMeterの命名に基づく46特徴量の意味的正準語彙で各データセットを統一し、真の同等性のある対応付けのみを用い、欠損は明示的にゼロ埋めする。TCH-Netは、3経路の時間分岐、来歴条件付きの文脈分岐、統計分岐を、学習可能なシグモイドゲートを持つCB-GAFで融合する。",
+    "methodEn": "Unifies datasets via a 46-feature semantic canonical vocabulary grounded in CICFlowMeter nomenclature, with genuine-equivalence-only mapping and explicit zero-filling; TCH-Net fuses a three-path temporal branch, a provenance-conditioned contextual branch, and a statistical branch via CB-GAF with learnable sigmoid gates.",
+    "validation": "5つの乱数シードで、TCH-NetはF1 = 0.8296 ± 0.0028、AUC = 0.9380 ± 0.0025、MCC = 0.6972 ± 0.0056を達成し、12のベースラインを上回った（Wilcoxon検定、p < 0.05）と報告している。LODOでは5つのアーキテクチャの平均F1が0.39–0.47で、コミュニティ汎化ベースラインは平均LODO F1 = 0.5577と報告している。",
+    "validationEn": "Across five random seeds, TCH-Net reportedly achieves F1 = 0.8296 ± 0.0028, AUC = 0.9380 ± 0.0025, MCC = 0.6972 ± 0.0056, outperforming all twelve baselines (p < 0.05, Wilcoxon) and recording the highest LODO F1; under LODO, the five evaluated architectures achieve mean F1 between 0.39 and 0.47, with a community baseline of 0.5577.",
+    "discussion": "データセットごとの特徴カバレッジは15%から93%と幅があり、それが結果に与える影響の詳細はアブストラクトに記載されていない。個々の分岐の寄与（アブレーション）やデータセットごとの内訳も示されていない。",
+    "discussionEn": "Per-dataset feature coverage ranges from 15% to 93%, and the abstract does not detail how this affects results; per-branch ablations and per-dataset breakdowns are not described.",
+    "abstractJa": "IoTボットネット検知は進展しているが、公開されている多くのシステムは単一のデータセットで検証されており、環境をまたいだ汎化はほとんど行われていない。異種の特徴空間では、意味的な解釈可能性を捨てるか、データの整合性を損なうことなしには複数データセットでの学習は事実上不可能である。形式的に規定され再現可能な方法論によって両問題に同時に取り組んだ先行研究は存在しない。本論文はそれを行う。我々はBRIDGE（Benchmark Reference for IoT Domain Generalisation Evaluation）を導入する。これは、CICFlowMeterの命名に基づく46特徴量の意味的な正準語彙を通じて、CICIDS-2017、CIC-IoT-2023、Bot-IoT、Edge-IIoTset、N-BaIoTを統合する、IoT侵入検知のための初の形式的に規定された異種マルチデータセットベンチマークである。特徴量の対応付けは真の同等性のみを用い、欠損は明示的にゼロ埋めし、データセットごとのカバレッジは15%から93%に及ぶ。Leave-one-dataset-out（LODO）プロトコルにより、汎化ギャップを正確に測定可能にした。評価した5つのアーキテクチャはすべて、平均LODO F1が0.39から0.47の間にあり、我々はコミュニティの汎化ベースラインとして平均LODO F1 = 0.5577を初めて確立した。この結果は、議論の焦点を単一ベンチマークへの最適化から、環境横断の汎化へと移すものである。我々はまた、TCH-Netを提案する。これは、3経路の時間分岐（残差畳み込み-BiGRU、ストライド付きダウンサンプリングBiGRU、LayerNorm前置きのTransformer）、来歴条件付きの文脈分岐、統計分岐を統合する多分岐ネットワークであり、Cross-Branch Gated Attention Fusion（CB-GAF）により、学習可能なシグモイドゲートを用いて特徴量ごとの動的な混合を行う。5つの乱数シードにわたって、TCH-NetはF1 = 0.8296 ± 0.0028、AUC = 0.9380 ± 0.0025、MCC = 0.6972 ± 0.0056を達成し、12のベースライン全てを上回り（Wilcoxon検定、p < 0.05）、全体で最高のLODO F1を記録した。BRIDGEと完全なパイプラインはhttps://github.com/Ammar-ss/TCH-Net で公開されている。",
+    "nextReads": [
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null},
+      {"label": "N-BaIoT: Network-Based Detection of IoT Botnet Attacks Using Deep Autoencoders (2018)", "id": null},
+      {"label": "Edge-IIoTset: A New Comprehensive Realistic Cyber Security Dataset of IoT and IIoT Applications (2022)", "id": null}
+    ]
+  },
+  "2604.11171v1": {
+    "titleJa": "低有病率設定におけるCADeシステムの開発と評価：バレット食道の早期発見のためのRARE25チャレンジ",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "病変検出",
+    "taskEn": "Lesion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "RARE25"
+    ],
+    "what": "バレット食道における早期腫瘍性病変のコンピュータ支援検出（CADe）を、有病率の低い現実的条件で評価するための大規模ベンチマーク「RARE25」チャレンジを紹介している。公開の学習データと、実際の発生率を反映した非公開テストセットを提供する。",
+    "whatEn": "Introduces the RARE25 challenge, a large-scale, prevalence-aware benchmark for computer-aided detection (CADe) of early neoplasia in Barrett's esophagus, with a public training set and a hidden test set reflecting real-world incidence.",
+    "novel": "著者らは、CADeシステムがバランスの取れた、あるいは富化されたデータセットで報告されることが多い点に対し、現実的な有病率の下で、有病率を考慮した動作点特有の指標を用いて評価するベンチマークを提示したと主張している。",
+    "novelEn": "The authors aim to address the gap that CADe systems are often reported on balanced or enriched datasets, by introducing a prevalence-aware benchmark with operating-point-specific metrics emphasizing high sensitivity.",
+    "method": "公開の学習データと、実際の発生率を反映した非公開テストセットを用い、高感度を重視し有病率を考慮した動作点特有の指標で手法を評価する。11チームが7か国から、多様なアーキテクチャ、事前学習、アンサンブル、キャリブレーション戦略を用いた手法を提出したとしている。",
+    "methodEn": "Methods are evaluated on a hidden test set reflecting real-world incidence, using operating-point-specific metrics that emphasize high sensitivity and account for prevalence; eleven teams from seven countries submitted diverse architectures, pretraining, ensembling, and calibration approaches.",
+    "validation": "いくつかの手法は強い識別性能を示したが、陽性的中率は低いままだったと報告している。低有病率での検出の難しさと、有病率を無視した場合に臨床的有用性を過大評価する危険性が示されている。",
+    "validationEn": "While several methods achieved strong discriminative performance, positive predictive values remained low, highlighting the difficulty of low-prevalence detection and the risk of overestimating clinical utility when prevalence is ignored.",
+    "discussion": "正常所見が支配的であるにもかかわらず、全手法が完全教師あり分類に依存しており、異常検知や一クラス学習のような有病率に依存しないアプローチが不足していると指摘している。",
+    "discussionEn": "All methods relied on fully supervised classification despite the dominance of normal findings, and the authors note a lack of prevalence-agnostic approaches such as anomaly detection or one-class learning.",
+    "abstractJa": "バレット食道における早期腫瘍性病変のコンピュータ支援検出（CADe）は、臨床的に重要な所見が稀である低有病率の監視問題である。多くのCADeシステムはバランスの取れた、あるいは富化されたデータセットで高い性能を報告しているが、現実的な有病率の下での挙動は十分に明らかになっていない。RARE25チャレンジは、この隔たりに対処するため、腫瘍性病変検出のための大規模で有病率を考慮したベンチマークを導入する。それは公開の学習データセットと、実際の発生率を反映した非公開のテストセットを含む。手法は、高い感度を重視し有病率を考慮した、動作点特有の指標を用いて評価された。7か国から11チームが、多様なアーキテクチャ、事前学習、アンサンブル、キャリブレーション戦略を用いた手法を提出した。いくつかの手法は強い識別性能を達成したが、陽性的中率は低いままであり、低有病率の検出の難しさと、有病率を無視した場合に臨床的有用性を過大評価する危険性を浮き彫りにした。正常所見が支配的であるにもかかわらず、すべての手法は完全教師ありの分類に依存しており、異常検知や一クラス学習のような、有病率に依存しないアプローチが欠如していることが示された。公開データセットと再現可能な評価枠組みを公開することで、RARE25は有病率のずれに頑健で、臨床的なサーベイランスのワークフローに適したCADeシステムの開発を支援することを目指している。",
+    "nextReads": [
+      {"label": "U-Net: Convolutional Networks for Biomedical Image Segmentation (2015)", "id": null},
+      {"label": "Deep Residual Learning for Image Recognition (2016)", "id": null},
+      {"label": "Focal Loss for Dense Object Detection (2017)", "id": null}
+    ]
+  }
+}

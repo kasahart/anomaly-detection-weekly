@@ -1,0 +1,212 @@
+{
+  "2604.18745v1": {
+    "titleJa": "構造欠陥マルチクラスセグメンテーションのための階層型注意機構と深層デルタ学習（DeltaSeg）",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥領域セグメンテーション",
+    "taskEn": "Defect Segmentation",
+    "proposedMethod": "DeltaSeg",
+    "datasets": [
+      "S2DS",
+      "Culvert-Sewer Defect Dataset (CSDD)"
+    ],
+    "what": "目視検査画像からの構造欠陥の領域分割という課題に対し、SE注意・Coordinate Attention・Deep Delta Attention（DDA）を組み込んだU字型エンコーダ・デコーダ構造DeltaSegを提案し、S2DS（7クラス）およびCSDD（9クラス）で評価している。",
+    "whatEn": "Proposes DeltaSeg, a U-shaped encoder-decoder with tiered attention and a Deep Delta Attention module in the skip connections, for multi-class structural defect segmentation from visual inspection imagery, evaluated on S2DS (7 classes) and CSDD (9 classes).",
+    "novel": "著者らは、スキップ接続において、無関係な特徴を抑制する学習型デルタ演算子と、デコーダ信号に条件付けられた空間注意ゲートを組み合わせた新規のDeep Delta Attention（DDA）機構を主張している。",
+    "novelEn": "The authors claim a novel Deep Delta Attention (DDA) mechanism that combines a learned delta operator for suppressing nuisance features with decoder-conditioned spatial attention gates in the skip connections.",
+    "method": "エンコーダにSEチャネル注意、ボトルネックとデコーダにCoordinate Attention、スキップ接続にDDAを配置したU字型構造であり、深さ方向分離畳み込みと拡張畳み込み、ボトルネックのASPPによるマルチスケール文脈の取得、マルチスケール補助ヘッドによる深層教師あり学習を用いる。",
+    "methodEn": "A U-shaped encoder-decoder using SE channel attention in the encoder, Coordinate Attention at the bottleneck and decoder, and DDA in the skip connections, with depthwise separable dilated convolutions, ASPP at the bottleneck, and deep supervision through multi-scale auxiliary heads.",
+    "validation": "S2DS（7クラス）およびCSDD（9クラス）の2つのベンチマークで、U-Net、SegFormer、Swin-UNetなど12の競合アーキテクチャを一貫して上回ったと報告しており、損傷の種類、撮影条件、構造形状を越えた強い汎化性能を主張している。",
+    "validationEn": "Evaluated on S2DS (7 classes) and CSDD (9 classes); the authors report consistent outperformance over 12 competing architectures on both benchmarks and claim strong generalization across damage types, imaging conditions and structural geometries.",
+    "discussion": "アブストラクトには具体的な精度指標の数値、計算コスト、学習条件の詳細、および比較手法に対する改善幅の大きさは記載されていない。",
+    "discussionEn": "The abstract does not report numerical metrics, computational cost, training details, or the magnitude of improvement over the baselines.",
+    "abstractJa": "構造物の目視検査画像からの欠陥の自動セグメンテーションは、損傷種類の多様性、極端なクラス不均衡、および精密な境界描画の必要性のため、依然として困難である。本論文は、エンコーダにSqueeze-and-Excitation（SE）チャネル注意、ボトルネックおよびデコーダにCoordinate Attention、スキップ接続に新規のDeep Delta Attention（DDA）機構を統合した、階層型注意戦略を持つU字型エンコーダ・デコーダ構造DeltaSegを提案する。エンコーダは、拡張（dilated）ステージを備えた深さ方向分離畳み込みを用い、空間解像度を維持しつつ受容野を拡大する。ボトルネックのAtrous Spatial Pyramid Pooling（ASPP）はマルチスケールの文脈を捉える。DDAモジュールは、無関係な特徴を抑制する学習済みデルタ演算子と、デコーダ信号によって条件付けられた空間注意ゲートを組み合わせた二経路方式により、スキップ接続を精緻化する。マルチスケール補助ヘッドによる深層教師あり学習は、勾配の流れをさらに強化し、中間のデコーダ段において意味的に有意義な特徴を促す。DeltaSegを2つのデータセット、すなわちS2DSデータセット（7クラス）とCulvert-Sewer Defect Dataset（CSDD、9クラス）で評価する。両ベンチマークにおいて、DeltaSegは、U-Net、SA-UNet、UNet3+、SegFormer、Swin-UNet、EGE-UNet、FPN、Mobile-UNETRを含む12の競合アーキテクチャを一貫して上回り、損傷の種類、撮影条件、構造形状にわたる強い汎化性能を示している。",
+    "nextReads": [
+      {"label": "U-Net: Convolutional Networks for Biomedical Image Segmentation (2015)", "id": null},
+      {"label": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers (2021)", "id": null},
+      {"label": "Squeeze-and-Excitation Networks (2018)", "id": null}
+    ]
+  },
+  "2604.18393v1": {
+    "titleJa": "教師なし産業異常検知のための逆残差場を用いたワンステップ拡散モデル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "OSD-IRF",
+    "datasets": [],
+    "what": "拡散モデルによる教師なし産業異常検知は高精度だが反復的な推論のため遅いという課題に対し、正常データのみで学習したDDPMから予測した逆残差場（IRF）の確率密度を評価する、単一ステップ拡散の手法OSD-IRFを提案している。",
+    "whatEn": "Proposes OSD-IRF, which performs unsupervised industrial anomaly detection with a single diffusion step by evaluating the probability density of inverse residual fields (IRF) predicted from a DDPM trained on normal data only, addressing the slow inference of iterative diffusion-based methods.",
+    "novel": "著者らは、逆残差場（IRF）の空間において異常が区別可能になるという観察を主張しており、これは先行研究ではほとんど報告されていない知見だとしている。また、蒸留を用いずに約2倍の推論高速化が得られると述べている。",
+    "novelEn": "The authors claim that anomalies become distinguishable in the inverse residual field (IRF) space, a finding they say has seldom been reported in prior work, and that single-step diffusion yields roughly 2x inference speedup without distillation.",
+    "method": "条件付けを行わずに正常データ上で学習したDDPMの雑音推定関数から、テスト試料の逆残差場を予測し、そのIRFの確率密度をガウス分布のもとで評価して閾値と比較する。IRFは近接する時間ステップに対して成り立つため、単一ステップの拡散で足りる。",
+    "methodEn": "Trains an unconditional DDPM on normal data, predicts the inverse residual field of each test sample from the noise estimated by the learned noise function, scores it by Gaussian probability density, and compares it with a threshold; a single diffusion step suffices because the IRF holds across neighboring denoising time steps.",
+    "validation": "3つの広く用いられるuIADベンチマークで実験を行い、6つの指標にわたってSOTAまたは競合的な性能を達成し、約2倍の推論速度向上を示したと報告している。",
+    "validationEn": "Experiments on three widely used uIAD benchmarks reportedly show SOTA or competitive performance across six metrics, with roughly 2x inference speedup. The benchmark names are not given in the abstract.",
+    "discussion": "アブストラクトにはベンチマーク名、6指標の具体的な値、比較対象の手法名が記載されていない。また「約2倍」の速度向上の計測条件（ハードウェアなど）も明記されていない。",
+    "discussionEn": "The abstract does not name the benchmarks or metrics, give numerical scores, or specify the baselines and the hardware used for the reported roughly 2x speedup.",
+    "abstractJa": "拡散モデルは、正常データの多様体を学習し、多様体から外れた異常は生成されにくいという一般的な仮定のもとで、教師なし産業異常検知（uIAD）において優れた性能を達成してきた。その結果、データ空間での再構成誤差が大きくなるか、扱いやすい潜在空間での確率密度が低くなる。しかし、反復的なノイズ除去とノイズ付加の性質のため、推論が遅い。本論文では、この制約に対処するためにuIADタスク向けの、逆残差場を用いたワンステップ拡散モデルOSD-IRFを提案する。まず、条件付けを行わずに正常データ上で深層拡散確率モデル（DDPM）を学習する。次に、テスト試料について、学習済みDDPMのパラメトリックなノイズ関数が推定したノイズに基づき、その逆残差場（IRF）を予測する。最後に、IRFの確率密度をガウス分布のもとで評価し、閾値と比較することでuIADを行う。我々の重要な観察は、異常がこのIRF空間において区別可能になるという点であり、この知見は先行研究ではほとんど報告されていない。さらに、IRFはノイズ除去過程における任意の近接する時間ステップに対して成り立つという性質のため、OSD-IRFではuIADに単一ステップの拡散のみが必要である。3つの広く用いられるuIADベンチマークでの大規模な実験により、本モデルは6つの指標にわたってSOTAまたは競合的な性能を達成し、蒸留を用いなくても約2倍の推論高速化が得られることが示された。",
+    "nextReads": [
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": "2006.11239"},
+      {"label": "DiffusionAD: Norm-guided One-step Denoising Diffusion for Anomaly Detection (2023)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2604.18266v2": {
+    "titleJa": "表形式データ異常検知のための特徴量希少性誘導型異常合成（FRAS）",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "FRAS",
+    "datasets": [],
+    "what": "表形式データの異常検知において、真の異常ラベルが少ない問題に対し、特徴量値の希少性に基づいて大規模言語モデルに候補異常を生成させ、ファジィ粗集合で選別した合成異常で検出器の識別能力を高めるFRASを提案している。",
+    "whatEn": "Proposes FRAS, a feature-rarity-guided framework that uses an LLM to generate candidate anomalies from feature-level guidance, screens them with fuzzy rough sets, and uses the retained synthetic anomalies to strengthen tabular anomaly detectors.",
+    "novel": "著者らは、サンプル全体の表現ではなく少数の特徴値に集中する異常の手がかりを捉えるため、特徴量の希少性を合成のガイダンスに用いる点と、ファジィ粗集合による参照較正型のスクリーニングを新規性として挙げている。",
+    "novelEn": "The authors position as novel the use of feature-value rarity to guide anomaly synthesis, rather than whole-sample representations, together with reference-calibrated screening based on fuzzy rough sets.",
+    "method": "未ラベルのテストバッチから抽出した疑似異常参照における局所的な偏差を特徴量希少性で評価し、LLMへの特徴レベルのガイダンスとして候補異常を生成する。次に、正常サンプルと疑似異常を参照としてファジィ粗集合により候補を評価・選別し、残った合成異常で検出器を学習する。",
+    "methodEn": "Uses feature-value rarity over pseudo-anomaly references drawn from the unlabeled test batch to guide an LLM in generating candidate anomalies; candidates are screened with fuzzy rough sets against normal samples and pseudo-anomalies, and the retained synthetic anomalies are used to train the detector.",
+    "validation": "8つのデータセットで、9つのベースラインのうち最強のGReaTを、平均AUC-ROC、AUC-PR、F1でそれぞれ1.52、1.48、3.21ポイント上回ったと報告している。また8つの基盤検出器と組み合わせると、3つのクロスデータセット平均指標すべてが改善したとしている。",
+    "validationEn": "Across eight datasets, FRAS reportedly outperforms GReaT, the strongest of nine baselines, by 1.52, 1.48 and 3.21 percentage points in mean AUC-ROC, AUC-PR and F1; pairing FRAS with eight base detectors improved all three cross-dataset mean metrics.",
+    "discussion": "アブストラクトには使用したLLMの種類、データセットの名称、LLM生成の計算コスト、スクリーニング閾値の具体的な設定は記載されていない。",
+    "discussionEn": "The abstract does not identify the LLM used, name the datasets, or report the generation cost or the screening threshold settings.",
+    "abstractJa": "表形式データの異常検知は、データの信頼性とシステムの安定性の維持に役立つが、真の異常ラベルが少ないため、検出器が異常パターンを学習する能力が制限される。教師なし手法は直接の異常の参照を欠くことが多く、少数のラベル付き異常で学習を補う手法はそのようなラベルの有無に依存する。合成異常は学習の教師信号を補うことができるが、サンプル全体の表現に基づく合成では、少数の特徴値に集中する異常の手がかりを見逃す可能性がある。これらの課題に対処するため、我々は表形式異常検知のための特徴量希少性誘導型異常合成フレームワークFRASを提案する。FRASは、特徴量希少性に基づく候補生成、参照較正による候補スクリーニング、合成異常を用いた識別学習の3つの構成要素からなる。生成の構成要素では、未ラベルのテストバッチから抽出した疑似異常参照における局所的な偏差を特徴量値の希少性で特徴づけ、大規模言語モデルが候補異常を生成するための特徴レベルのガイダンスを与える。スクリーニングの構成要素では、ファジィ粗集合を用いて、正常サンプルと疑似異常を参照として候補を評価し、その評価に基づいてスクリーニング基準を較正する。このサンプルレベルの評価により、同じ希少性の水準で異なる特徴の組み合わせを持つ候補を区別できる。最後に、残された合成異常を用いて検出器の識別能力を高める。8つのデータセットにおいて、FRASは9つのベースラインのうち最強のGReaTを、平均AUC-ROC、AUC-PR、F1でそれぞれ1.52、1.48、3.21パーセントポイント上回った。FRASを8つの基盤検出器それぞれと組み合わせると、単独で実行した場合と比べて、3つのクロスデータセット平均指標すべてが改善した。",
+    "nextReads": [
+      {"label": "GReaT: Generation of Realistic Tabular data (2023)", "id": null},
+      {"label": "Fuzzy rough sets: theory and applications (2014)", "id": null},
+      {"label": "ADBench: Anomaly Detection Benchmark (2022)", "id": null}
+    ]
+  },
+  "2604.18066v1": {
+    "titleJa": "プロセスマイニングによる異常ベース侵入検知システムの強化",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常ベース侵入検知",
+    "taskEn": "Anomaly-based Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "USB-IDS-TC"
+    ],
+    "what": "深層学習ベースの異常ベース侵入検知システム（IDS）が持つブラックボックス性による信頼性の限界に対し、プロセスマイニングを用いてアラートに重大度評価と系列ベースの説明を付与する手法を提案し、USB-IDS-TCデータセットで評価している。",
+    "whatEn": "Proposes applying process mining to anomaly-based intrusion detection systems to provide process-based alarm severity ratings and explanations, evaluated on the USB-IDS-TC dataset.",
+    "novel": "著者らは、パケットレベルの系列分析に根ざしたプロセスベースの説明を提供する点を新規性として挙げており、既存の説明可能性手法はこの種の説明を欠くと述べている。",
+    "novelEn": "The authors claim that process-based explanations grounded in packet-level sequencing analysis are missing from existing explainable IDS techniques.",
+    "method": "プロセスマイニング技術を用いて、アラートに対するプロセスベースの重大度評価と説明を与え、重大なアラートを優先する。誤って良性と判定されたトラフィックは通過させることで、運用への影響を抑える。",
+    "methodEn": "Applies process mining techniques to assign process-based severity ratings and explanations to alarms, prioritizing critical alerts while letting misclassified benign traffic pass to minimize disruption.",
+    "validation": "Slowloris DoS攻撃の異なる亜種を含むUSB-IDS-TCデータセットに適用し、低から極めて高い重大度のアラートを識別しつつ、最大99.94%の再現率と99.99%の適合率を維持したと報告している。",
+    "validationEn": "Applied to the USB-IDS-TC dataset, which includes variants of the Slowloris DoS attack, the method reportedly discriminates alarms from low to very high severity while preserving up to 99.94% recall and 99.99% precision.",
+    "discussion": "アブストラクトには比較対象の手法、データセットの規模、計算コスト、およびSlowloris以外の攻撃種別での検証結果は記載されていない。",
+    "discussionEn": "The abstract does not describe comparison baselines, dataset scale, computational overhead, or results on attack types other than the Slowloris variants.",
+    "abstractJa": "異常ベースの侵入検知システム（IDS）は、ネットワーク化されたシステムに対する悪意ある攻撃から保護を提供する。深層学習ベースのIDSは効果的な性能を達成するが、ブラックボックス構造のため信頼性に限界があることが重大な制約となっている。既存の説明可能性技術はIDSが発するアラートについての洞察を与えるものの、パケットレベルの系列分析に根ざしたプロセスベースの説明を欠いている。本論文では、プロセスマイニング技術を用いて異常ベースのIDSを強化する手法を提案する。これは、プロセスに基づくアラートの重大度評価とアラートに対する説明を与える。本手法は重大なアラートを優先し、ネットワーク挙動の可視性を保つとともに、誤って良性と判定されたトラフィックの通過を許すことで運用への影響を最小限にする。異なる亜種のSlowloris DoS攻撃の影響を受けた異常なトラフィックを含む、公開されているUSB-IDS-TCデータセットに本手法を適用する。結果は、本手法が低から極めて高い重大度のアラートを識別しつつ、最大99.94%の再現率と99.99%の適合率を維持し、誤検知を効果的に破棄しながら真陽性に対して異なる程度の重大度を与えられることを示している。",
+    "nextReads": [
+      {"label": "Process Mining: Data Science in Action (2016)", "id": null},
+      {"label": "Slowloris DoS attack analysis and detection (2019)", "id": null},
+      {"label": "Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges (2020)", "id": null}
+    ]
+  },
+  "2604.18064v2": {
+    "titleJa": "実行可能な行動表現による人間動作ワールドモデルに向けて",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "動作異常検知",
+    "taskEn": "Human Action Anomaly Detection",
+    "proposedMethod": "ExAct",
+    "datasets": [],
+    "what": "人間の動作を実行可能なプログラムとして表現するドメイン固有言語ExActを提案し、その合成性を用いて個々の方策を組み合わせた実行可能な行動表現を構成する。人間のモーションキャプチャデータに対して行動セグメンテーションと行動異常検知で有用性を評価している。",
+    "whatEn": "Introduces ExAct, a domain-specific language that represents human motion as underspecified programs compiled to reward models for zero-shot policy inference, and combines policies into executable behaviour representations evaluated on human action segmentation and action anomaly detection from motion capture.",
+    "novel": "著者らは、人間動作を実行可能な形で表現するドメイン固有言語ExActと、そのプログラムの合成性を利用して個々の方策を組み合わせ、実行可能な行動表現を構成する点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in ExAct, a domain-specific language whose compositional programs combine individual policies into executable behaviour representations for human motion.",
+    "method": "人間の動作を不完全に指定されたExActプログラムとして記述し、報酬モデルへコンパイルしてゼロショットの方策推論に用いる。プログラムの合成性を利用して個別の方策を統合する。",
+    "methodEn": "Represents human motions as underspecified ExAct programs that are compiled into reward models for zero-shot policy inference, and composes individual policies via the compositional structure of these programs.",
+    "validation": "人間のモーションキャプチャの解析において、行動セグメンテーションと行動異常検知に適用し、タスク特化型モデルと比べてデータ効率が向上し、人間行動間の直感的な関係をよく捉えると述べている。アブストラクトに具体的な数値結果は示されていない。",
+    "validationEn": "Applied to human motion capture for action segmentation and action anomaly detection, the authors suggest better data efficiency and better capture of intuitive relationships between actions than task-specific models; no numerical results are given in the abstract.",
+    "discussion": "アブストラクトには具体的な数値結果、比較したタスク特化型モデルの名称、使用したデータセットが記載されていない。タスク特化型モデルに対する優位性の定量的な裏付けは、要約からは確認できない。",
+    "discussionEn": "The abstract gives no numerical results and names neither the task-specific baselines nor the datasets, so the claimed advantage over task-specific models cannot be checked from the abstract alone.",
+    "abstractJa": "人間の動作ワールドモデルは、行動に応じて適応可能であり、動作の質を評価できるという意味で実行可能であることにより、動作の意図性を捉える必要がある。これを達成するため、我々はドメイン固有言語ExActを導入する。ExActは、人間の動作を不完全に指定されたプログラムとして表現し、ゼロショットの方策推論のための報酬モデルへとコンパイルできる。ExActプログラムの合成的性質を活用することで、個々の方策を組み合わせて実行可能な行動表現を構成する。人間の動作キャプチャを解析し、人間の行動セグメンテーションと人間の行動異常検知のタスクにおいて、提案手法の有用性を評価する。結果は、データ効率の向上と人間の行動間の直感的な関係の捉え方が、タスク特化型モデルよりも優れていることを示唆している。",
+    "nextReads": [
+      {"label": "World Models (2018)", "id": "1803.10122"},
+      {"label": "Human Motion Diffusion Model (2022)", "id": null},
+      {"label": "Action Segmentation with Temporal Convolutional Networks (2017)", "id": null}
+    ]
+  },
+  "2604.18052v1": {
+    "titleJa": "ExAI5G：5Gネットワークにおける侵入検知のための論理ベース説明可能AIフレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "ExAI5G",
+    "datasets": [
+      "5G IoT intrusion dataset"
+    ],
+    "what": "5Gネットワークの侵入検知において、Transformerベースの深層学習IDSと論理ベースのXAI技術（Integrated Gradientsによる特徴量寄与と代理決定木による論理規則抽出）を統合し、解釈可能性を重視したフレームワークを提案している。",
+    "whatEn": "Proposes ExAI5G, an interpretable intrusion detection framework that integrates a Transformer-based IDS with logic-based XAI, using Integrated Gradients for feature attribution and a surrogate decision tree to extract logical rules.",
+    "novel": "著者らは、LLMが生成する説明の実行可能性（actionability）を評価用LLMにより評価し、意味的類似度と忠実性を測定する新規の評価手法を挙げている。",
+    "novelEn": "The authors claim a novel evaluation methodology for LLM-generated explanations that assesses actionability with an evaluator LLM and measures semantic similarity and faithfulness.",
+    "method": "Transformerベースの深層学習IDSを、Integrated Gradientsによる特徴量寄与の算出と、代理決定木による論理規則の抽出を組み合わせた論理ベースXAIで説明する。さらにLLMが生成した説明を評価する。",
+    "methodEn": "A Transformer-based deep IDS is explained using Integrated Gradients for feature attribution and a surrogate decision tree that derives logical rules, with LLM-generated explanations evaluated for actionability, semantic similarity and faithfulness.",
+    "validation": "5G IoT侵入検知データセットで、精度99.9%、マクロF1 0.854を達成し、99.7%の忠実度を持つ16の論理規則を抽出したと報告している。LLM生成の説明は忠実かつ実行可能であるとしている。",
+    "validationEn": "On a 5G IoT intrusion dataset, the system reportedly achieves 99.9% accuracy and 0.854 macro F1, extracts 16 logical rules with 99.7% fidelity, and the authors state that LLM-generated explanations are both faithful and actionable.",
+    "discussion": "アブストラクトには比較対象のベースラインモデル、評価用に用いたLLMの種類、データセットの名称が記載されておらず、0.854というマクロF1が他手法と比べて高いかどうかは示されていない。",
+    "discussionEn": "The abstract does not name baselines, the evaluator LLM, or the dataset, and does not state how the 0.854 macro F1 compares with other methods.",
+    "abstractJa": "5Gネットワークの侵入検知システム（IDS）は、複雑で大量のトラフィックを扱う必要がある。不透明な「ブラックボックス」モデルは高い精度を達成できるものの、透明性が欠けるため信頼性と効果的な運用対応が妨げられる。我々は、Transformerベースの深層学習IDSと論理ベースの説明可能AI（XAI）技術を統合し、解釈可能性を重視するフレームワークExAI5Gを提案する。このフレームワークは、Integrated Gradientsにより特徴量の重要度を帰属させ、代理決定木を抽出して論理規則を導出する。さらに、LLMが生成した説明の評価について新しい評価手法を導入する。強力な評価用LLMを用いて説明の実行可能性を評価し、その意味的類似度と忠実性を測定する。5G IoT侵入データセットにおいて、本システムは99.9%の精度と0.854のマクロF1スコアを達成し、強い性能を示す。さらに重要なことは、99.7%の忠実度を持つ16の論理規則を抽出し、モデルの推論を透明にしている点である。評価は、現代のLLMが忠実かつ実行可能な説明を生成できることを示しており、わずかな性能向上のために不透明なモデルを用いることなく、信頼性が高く効果的なIDSを構築できることを示している。",
+    "nextReads": [
+      {"label": "Axiomatic Attribution for Deep Networks (2017)", "id": "1703.01365"},
+      {"label": "Explainable AI for intrusion detection systems: a survey (2022)", "id": null},
+      {"label": "Intrusion detection in 5G and beyond networks: a survey (2023)", "id": null}
+    ]
+  },
+  "2604.17998v2": {
+    "titleJa": "時系列異常検知のための因果制約付き確率的予測",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CGT",
+    "datasets": [
+      "ASD",
+      "SMD"
+    ],
+    "what": "多変量時系列の異常検知において、因果発見により得られた時間遅れ因果グラフを事前知識として組み込んだCausally Guided Transformer（CGT）を提案し、異常の検出と根本原因変数の特定を行う。",
+    "whatEn": "Proposes the Causally Guided Transformer (CGT), a probabilistic forecasting model for multivariate time-series anomaly detection that imposes a time-lagged causal graph prior and supports root-cause attribution.",
+    "novel": "著者らは、因果発見によるハード親マスクで主要な予測経路を因果的な候補に制限する点、および因果表現を保ったまま残差の相関情報を停止勾配の補助経路と安全ゲート付きブレンディングで利用する点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in restricting the main prediction pathway to graph-supported causes via a hard parent mask, and in using residual correlations through a stop-gradient shadow path with safety-gated blending.",
+    "method": "対象変数ごとに因果発見由来のハード親マスクで予測経路を制限し、潜在ガウスヘッドで予測の不確実性を捉える。異常は負の対数尤度スコアと適応的ストリーミング閾値で識別し、変数ごとの確率的寄与と反事実クランピングにより根本原因変数を特定する。",
+    "methodEn": "Each target variable uses a forecasting block with a hard parent mask from causal discovery and a latent Gaussian head for uncertainty; anomalies are flagged by negative log-likelihood scores with adaptive streaming thresholds, and root-cause variables are found by per-dimension probabilistic attribution and counterfactual clamping.",
+    "validation": "ASDおよびSMDベンチマークで、F1スコアはASDで96.19%、SMDで95.32%と報告され、最先端の検出性能と変数レベルの寄与の改善を主張している。",
+    "validationEn": "On the ASD and SMD benchmarks, the authors report F1-scores of 96.19% and 95.32% respectively, claim state-of-the-art detection performance, and report improved variable-level attribution quality.",
+    "discussion": "アブストラクトは、因果グラフ推定の誤りが検出性能に与える影響、計算コスト、根本原因の評価指標の詳細を記載していない。最先端性の主張は報告された2つのベンチマークに限られる。",
+    "discussionEn": "The abstract does not analyze sensitivity to errors in the causal graph, computational cost, or the metric used for root-cause evaluation; the state-of-the-art claim is limited to the two reported benchmarks.",
+    "abstractJa": "多変量時系列における異常検知は、産業監視における中心的な課題であり、故障は複雑な時間的ダイナミクスやセンサ間の相互作用から頻繁に生じる。グラフニューラルネットワークやTransformerを含む近年の深層学習モデルは強い経験的性能を示してきたが、多くのアプローチは依然として相関に基づいており、因果的解釈や根本原因の局在化への支援は限られている。本研究では、多変量時系列異常検知のための因果制約付き確率的予測フレームワークを導入する。これはCausally Guided Transformer（CGT）モデルであり、明示的な時間遅れ因果グラフの事前知識を深い系列モデリングと統合する。各目標変数について、専用の予測ブロックが因果発見から導出されたハード親マスクを用いて、主要な予測経路をグラフが支持する原因に制限し、一方で潜在ガウスヘッドが予測の不確実性を捉える。因果表現を損なうことなく残差の相関情報を活用するため、停止勾配による分離を備えたシャドウ補助経路と安全ゲート付きブレンディング機構を組み込み、信頼性が低い場合には非因果的な寄与を抑制する。異常は適応的なストリーミング閾値処理を伴う負の対数尤度スコアにより識別され、根本原因の変数は次元ごとの確率的寄与と反事実的クランピングにより決定される。ASDおよびSMDベンチマークでの実験は、提案手法が最先端の検出性能を達成し、ASDでは96.19%、SMDでは95.32%のF1スコアを示し、変数レベルの寄与の品質を向上させることを示している。これらの知見は、因果的構造の事前知識が、多変量センサシステムにおける深い異常の検出において頑健性と解釈可能性の両方を改善しうることを示唆している。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null},
+      {"label": "Causal discovery with time-lagged graphs: PCMCI (2019)", "id": null},
+      {"label": "Root cause analysis for microservice systems with causal inference (2022)", "id": null}
+    ]
+  },
+  "2604.17949v1": {
+    "titleJa": "ZSG-IAD：ゼロショット根拠付き産業異常検知のためのマルチモーダルフレームワーク",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ZSG-IAD",
+    "datasets": [],
+    "what": "RGB画像、センサ画像、3D点群を入力として、構造化された異常レポートとピクセル単位の異常マスクを生成する、ゼロショットの視覚言語フレームワークZSG-IADを提案している。",
+    "whatEn": "Proposes ZSG-IAD, a vision-language framework that takes RGB images, sensor images and 3D point clouds to generate structured anomaly reports and pixel-level anomaly masks in a zero-shot manner.",
+    "novel": "著者らは、言語誘導型の二段階グラウンディングモジュールと、検証可能な報酬を用いたExecutable-Rule GRPOによる構造化出力・異常領域の一貫性・推論と結論の整合性の促進を新規性として挙げている。",
+    "novelEn": "The authors claim a language-guided two-hop grounding module and Executable-Rule GRPO with verifiable rewards that promote structured outputs, anomaly-region consistency and reasoning-conclusion coherence.",
+    "method": "異常に関連する文が多モーダル特徴から蒸留された潜在スロットを選択して粗い空間的支持を得て、選択されたスロットがチャネル・空間ゲーティングと軽量デコーダを通じて特徴マップを変調し、細粒度のマスクを生成する。学習にはExecutable-Rule GRPOを用いる。",
+    "methodEn": "Anomaly-related sentences select latent slots distilled from multimodal features to give coarse spatial support; the selected slots then modulate feature maps through channel-spatial gating and a lightweight decoder to produce fine masks, with training via Executable-Rule GRPO.",
+    "validation": "複数の産業異常検知ベンチマークで、強いゼロショット性能と、従来手法よりも透明で物理的に根拠のある説明を示したと報告している。",
+    "validationEn": "Experiments across multiple industrial anomaly benchmarks reportedly show strong zero-shot performance and more transparent, physically grounded explanations than prior methods.",
+    "discussion": "アブストラクトには具体的なベンチマーク名、評価指標の数値、「物理的に根拠がある」説明の評価方法が記載されていない。コードとアノテーションは今後公開予定と述べられている。",
+    "discussionEn": "The abstract does not name the benchmarks, report metric values, or describe how explanation quality was assessed; the authors state that code and annotations will be released.",
+    "abstractJa": "深層学習ベースの産業異常検知器は、ブラックボックスとして振る舞うことが多く、物理的に意味のある欠陥の根拠で判断を正当化することが難しい。我々は、ゼロショットで根拠を持つ産業異常検知のための多モーダル視覚言語フレームワークZSG-IADを提案する。RGB画像、センサ画像、3D点群が与えられると、ZSG-IADは構造化された異常レポートとピクセルレベルの異常マスクを生成する。ZSG-IADは、言語誘導型の二段階グラウンディングモジュールを導入する。(1)異常に関連する文が、多モーダル特徴から蒸留された根拠に似た潜在スロットを選択し、粗い空間的支持を与える。(2)選択されたスロットがチャネル・空間ゲーティングと軽量デコーダを通じて特徴マップを変調し、細粒度のマスクを生成する。信頼性を高めるため、検証可能な報酬を用いたExecutable-Rule GRPOをさらに適用し、構造化された出力、異常領域の一貫性、推論と結論の整合性を促進する。複数の産業異常検知ベンチマークでの実験は、強いゼロショット性能と、従来手法よりも透明で物理的に根拠のある説明を示している。我々は、信頼できる産業異常検知システムに関する今後の研究を支援するため、コードとアノテーションを公開する予定である。",
+    "nextReads": [
+      {"label": "CLIP: Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": "2103.00020"},
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": null},
+      {"label": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (GRPO) (2024)", "id": "2402.03300"}
+    ]
+  }
+}

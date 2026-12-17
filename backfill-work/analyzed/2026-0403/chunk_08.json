@@ -1,0 +1,102 @@
+{
+  "2603.25956v2": {
+    "titleJa": "ARTA：疎性制約付き摂動による、敵対的に頑健な多変量時系列異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "ARTA",
+    "datasets": ["TSB-AD"],
+    "what": "深層学習型の時系列異常検知器が局所的な入力の破損や構造化されたノイズに敏感である問題に対し、異常検知器と疎性制約付きマスク生成器を同時に学習するミニマックス枠組みにより、検知器の頑健性を高める手法を提案している。",
+    "whatEn": "Proposes ARTA, a joint min-max training framework in which a sparsity-constrained mask generator finds minimal temporal perturbations that increase the detector's anomaly score, while the detector is trained to remain stable under them.",
+    "novel": "著者らは、疎なマスクによる敵対的な時間的摂動の下で検知器を同時に学習させることで、脆弱な判断経路を露呈させ、局所的な偽の手がかりではなく分散した安定な時間パターンに依拠させる点を主張している。マスクは説明信号としても利用できるとしている。",
+    "novelEn": "The authors claim that adversarially training the detector against sparse temporal masks exposes brittle decision pathways and encourages reliance on distributed, stable temporal patterns, with the masks usable as explanatory signals.",
+    "method": "異常検知器と疎性制約付きマスク生成器を同時に学習する。生成器は異常スコアを最大化する最小限の時間的摂動を特定し、検知器はそれらの摂動の下でも安定であるように最適化される。",
+    "methodEn": "Trains an anomaly detector and a sparsity-constrained mask generator simultaneously; the generator finds minimal temporal perturbations that maximally increase the anomaly score, and the detector is optimized to remain stable under them.",
+    "validation": "TSB-ADベンチマークでの広範な実験により、多様なデータセットにわたって異常検知性能が一貫して改善し、ノイズレベルの増加の下で最先端のベースラインよりも緩やかな性能劣化を示したと報告している。",
+    "validationEn": "Extensive experiments on the TSB-AD benchmark are reported to show consistent improvement across diverse datasets and more graceful degradation under increasing noise than state-of-the-art baselines.",
+    "discussion": "アブストラクトには、具体的な評価指標の数値、比較したベースラインの名称、学習コストについての記載はない。マスクが忠実な説明信号として妥当かどうかの検証も、アブストラクトでは詳しく述べられていない。",
+    "discussionEn": "The abstract does not give specific metric values, name the baselines, or report training cost, and does not detail how well the masks serve as faithful explanations.",
+    "abstractJa": "時系列異常検知（TSAD）は、複雑なシステムの監視において重要な要素であるが、現代の深層学習ベースの検知器は、局所的な入力の破損や構造化されたノイズに対して非常に敏感であることが多い。本論文では、ARTA（Adversarially Robust multivariate Time-series Anomaly detection via sparsity-constrained perturbations）を提案する。これは、原理に基づくミニマックス最適化の目的関数を通じて検知器の頑健性を高める共同学習の枠組みである。ARTAは異常検知器と疎性制約付きマスク生成器から成り、両者は同時に学習される。生成器は、検知器の異常スコアを最大限に増大させる、最小限でタスクに関連する時間的摂動を特定する。一方で検知器は、これらの構造化された摂動の下でも安定であるように最適化される。得られるマスクは、敵対的な時間的破損に対する検知器の感度を特徴づけ、検知器の判断の説明信号として機能しうる。この敵対的学習戦略は、脆弱な判断経路を露呈させ、検知器が局所的な偽のアーティファクトではなく、分散した安定な時間パターンに依拠するよう促す。TSB-ADベンチマークで広範な実験を行い、ARTAが多様なデータセットにわたって異常検知性能を一貫して改善すること、また最先端のベースラインと比べ、ノイズレベルの増加の下でより緩やかな性能劣化を示すことを実証している。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": "2110.02642"},
+      {"label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)", "id": "2211.05244"},
+      {"label": "Explaining and Harnessing Adversarial Examples (2014)", "id": "1412.6572"}
+    ]
+  },
+  "2603.25955v1": {
+    "titleJa": "EngineAD：実世界の車両エンジン異常検知データセット",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": ["EngineAD"],
+    "what": "交通分野の異常検知のための大規模な実世界ベンチマークの不足に対し、25台の商用車両から6か月間に収集した高解像度のセンサテレメトリに専門家の注釈を付与した多変量データセットEngineADを公開し、初期ベンチマークを示している。",
+    "whatEn": "Releases EngineAD, a real-world multivariate dataset of expert-annotated sensor telemetry from 25 commercial vehicles over six months, together with an initial benchmark using nine one-class anomaly detection models.",
+    "novel": "著者らは、合成ではなく実際の運用データに専門家による注釈を付与した、大規模な実世界の車両エンジン異常検知ベンチマークを提供する点を主張している。",
+    "novelEn": "The authors claim novelty in providing a large-scale, real-world vehicle engine anomaly detection benchmark built from authentic operational data with expert annotations rather than synthetic data.",
+    "method": "高解像度のセンサテレメトリを8つの主成分に縮約し、300タイムステップのセグメントに分割する。その上で、9つの one-class 異常検知モデルを評価する。",
+    "methodEn": "Preprocesses sensor telemetry into 300-timestep segments of eight principal components and benchmarks nine one-class anomaly detection models.",
+    "validation": "車両群の間で性能に大きなばらつきがあり、車両間の汎化が難しいことを示したと報告している。また、このセグメントベースの評価では、K-Means や One-Class SVM といった単純な古典的手法が、深層学習手法と互角であるか、それを上回ることが多いとしている。",
+    "validationEn": "Reports significant performance variability across the vehicle fleet, highlighting the difficulty of cross-vehicle generalization, and finds that classical methods such as K-Means and One-Class SVM are often competitive with or better than deep learning in this segment-based evaluation.",
+    "discussion": "アブストラクトは、車両間の汎化の難しさを挙げている。一方で、ベンチマークに用いた各モデルの具体的な設定、評価指標の数値、専門家による注釈の基準の詳細は記載されていない。",
+    "discussionEn": "The abstract highlights the difficulty of cross-vehicle generalization. Model configurations, specific metric values, and the criteria behind the expert annotations are not detailed.",
+    "abstractJa": "交通などの安全性が重要な領域における異常検知（AD）の進展は、大規模で実世界のベンチマークの欠如によって深刻に制約されている。これに対処するため、我々はEngineADを導入する。これは、25台の商用車両から6か月間にわたって収集された高解像度のセンサテレメトリを含む、新規の多変量データセットである。合成データセットとは異なり、EngineADは専門家による注釈が付与された実際の運用データを特徴とし、正常な状態とエンジンの初期的な故障の微細な兆候とを区別する。データを8つの主成分からなる300タイムステップのセグメントに前処理し、9つの多様な one-class 異常検知モデルを用いて初期ベンチマークを確立する。実験では、車両群全体で顕著な性能のばらつきが見られ、車両間の汎化の難しさが浮き彫りになった。さらに、本研究の結果は最近の文献の知見を裏付け、このセグメントベースの評価においては、K-Means や One-Class SVM といった単純な古典的手法が、深層学習手法と互角であるか、それを上回ることが多いことを示している。EngineADを公開することにより、自動車産業向けの頑健で現場展開可能な異常検知および異常予測のソリューションを開発するための、現実的で挑戦的な資源を提供することを目指す。",
+    "nextReads": [
+      {"label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)", "id": "2211.05244"},
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": "2110.02642"},
+      {"label": "TSB-AD: Towards a Reliable Time-Series Anomaly Detection Benchmark (2024)", "id": null}
+    ]
+  },
+  "2603.25946v2": {
+    "titleJa": "VLAAD：自動運転の失敗事例から衝突を認識する表現を学習し、クローズドループ運転を改善",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "衝突検知",
+    "taskEn": "Collision Detection",
+    "proposedMethod": "VLAAD",
+    "datasets": ["CARLA-Collide", "CARLA Leaderboard"],
+    "what": "エンドツーエンド自動運転における衝突による違反を減らすため、記録された運転失敗のクリップで学習する衝突認識モジュールVLAADを提案している。これを、凍結した事前学習済みの運転エージェントに追加入力として与える方法を示している。",
+    "whatEn": "Proposes VLAAD, a collision-aware module trained on recorded driving failures that provides additional input to frozen pretrained end-to-end driving agents to reduce collision-related infractions.",
+    "novel": "著者らは、衝突による違反の大半を占める運転失敗を、運転方策の学習信号として活用する点を主張している。また、衝突と通常走行のクリップからなる大規模なマルチモーダルデータセットCARLA-Collideを導入している。",
+    "novelEn": "The authors claim novelty in using recorded closed-loop driving failures as a learning signal for driving policies, and introduce CARLA-Collide, a large-scale multimodal dataset of collision and normal-driving clips.",
+    "method": "凍結されたPE-Coreの特徴量と0.5Mパラメータの学習可能なヘッドを用い、マルチインスタンス学習（MIL）と補助的なキャプションによる教師信号によって、動画内の衝突関連事象を局所化する。同じ凍結モデルを、方策ごとの入力を通じて複数の運転方策に与える。",
+    "methodEn": "Uses frozen PE-Core features and a 0.5M-parameter trainable head, with multiple-instance learning (MIL) and auxiliary caption supervision to localize collision-related events in video; the same frozen model conditions several driving policies via policy-specific inputs.",
+    "validation": "CARLA-Collideの保留されたTown 13の1,245クリップでフレームAUROC 0.918を報告し、同じ凍結特徴量を用いた最も強いベースラインの0.898と比較している。LEADでは、VLAADを用いない一致した微調整と比べて、運転スコアが8.27から11.08に上昇し、km当たりの衝突回数が0.507から0.403に減少したとしている。TF++とSimLingoでも同様の改善を観察したと述べている。",
+    "validationEn": "On 1,245 held-out Town 13 clips, VLAAD reports 0.918 frame AUROC versus 0.898 for the strongest baseline with the same frozen features. With LEAD, the mean driving score rises from 8.27 to 11.08 and collisions per km fall from 0.507 to 0.403 relative to matched fine-tuning without VLAAD; similar improvements are reported for TF++ and SimLingo.",
+    "discussion": "アブストラクトは、フレーム単位の注釈が評価にのみ用いられ学習には用いられていないことを明記している。一方で、実験はCARLAシミュレータ上のものであり、実車での検証や、保留されたTown 13以外への汎化についての記載はない。",
+    "discussionEn": "The abstract states that frame-level annotations are used only for evaluation. The experiments are in the CARLA simulator, and real-vehicle validation or generalization beyond the held-out Town 13 clips is not described.",
+    "abstractJa": "エンドツーエンド（E2E）の自動運転において、高い違反率は依然として大きな障壁であり、CARLAリーダーボードにおけるオープンループ性能の強さと、クローズドループの運転性能の限界との間の持続的な差がそれを示している。衝突関連の違反はクローズドループの失敗の大半を占めるが、こうした失敗を運転方策の学習信号として用いることは十分に検討されていない。本論文では、記録された運転失敗に基づいて学習する衝突認識モジュールVLAAD（Video-Language-Augmented Anomaly Detector）を提案する。これは事前学習済みのE2E運転エージェントに追加入力を与えるものである。VLAADは凍結されたPE-Coreの特徴量と、0.5Mパラメータの学習可能なヘッドを用い、マルチインスタンス学習（MIL）と補助的なキャプションによる教師信号により、動画内の衝突関連事象を局所化する。また、CARLA-Collideを導入する。これは、多様なCARLAリーダーボードのシナリオにわたり、クローズドループのTransFuser++（TF++）のロールアウトから収集した、衝突および通常運転のクリップからなる大規模なマルチモーダルデータセットである。フレーム単位の注釈は学習ではなく評価に用いられる。CARLA-Collideの保留されたTown 13の1,245クリップでは、VLAADは0.918のフレームAUROCを得ており、同じ凍結特徴量を用いた最も強いベースラインの0.898と比べられる。同じ凍結VLAADモデルを用いて、方策ごとの入力を通じてTF++、LEAD、SimLingoを条件付けする。LEADでは、VLAADを用いない一致した微調整と比べて、平均運転スコア（Leaderboard 2.1）が8.27から11.08に上昇し、km当たりの衝突回数が0.507から0.403に減少した。TF++とSimLingoでも同様の改善が見られた。",
+    "nextReads": [
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": "1801.04264"},
+      {"label": "CARLA: An Open Urban Driving Simulator (2017)", "id": "1711.03938"},
+      {"label": "TransFuser: Imitation with Transformer-Based Sensor Fusion for Autonomous Driving (2021)", "id": "2105.14203"}
+    ]
+  },
+  "2603.25826v1": {
+    "titleJa": "侵入検知と暗号の情報漏えいに関するAI手法の検討",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": ["NSL-KDD", "CIC-IDS"],
+    "what": "機械学習によるネットワーク侵入検知と、暗号実装におけるサイドチャネル由来の情報漏えいの特定について、NSL-KDDとCIC-IDSを用いて評価している。データ環境が変化した場合の性能低下も検討している。",
+    "whatEn": "Evaluates machine learning for network intrusion detection and for identifying potential information leakage in cryptographic implementations, using NSL-KDD and CIC-IDS under controlled and shifted data environments.",
+    "novel": "本アブストラクトは、既存の機械学習手法の評価と傾向の観察を主な内容としており、新たな手法の提案は明示されていない。著者らは、学習されたモデルがサイドチャネル漏えいと整合するパターンを識別できることを観察し、AIが実装レベルの脆弱性の発見を支援しうることを示唆している。",
+    "novelEn": "The abstract does not explicitly propose a new method; it mainly evaluates existing ML approaches. The authors observe that learned models identify patterns consistent with side-channel leakage, suggesting AI may help uncover implementation-level vulnerabilities.",
+    "method": "NSL-KDDとCIC-IDSの両データセットを用い、制御された環境と分布が変化した環境で侵入検知性能を評価する。また、学習済みモデルが暗号実装の情報漏えいと整合するパターンを識別するかを検討する。",
+    "methodEn": "Runs experiments on NSL-KDD and CIC-IDS under controlled and shifted data environments to evaluate intrusion detection, and examines whether learned models identify patterns consistent with cryptographic information leakage.",
+    "validation": "安定したネットワーク環境ではAIモデルがほぼ完璧な検知精度を達成しうるが、変動する、または以前には見られなかったトラフィックパターンに直面すると性能が低下すると報告している。",
+    "validationEn": "AI models are reported to achieve near-perfect detection accuracy in stable network environments, but performance declines with fluctuating or previously unseen traffic patterns.",
+    "discussion": "アブストラクトは、未知のトラフィックパターンに対する性能低下を挙げている。一方で、具体的な精度の数値、用いたモデルの種類、サイドチャネル漏えいの観察に対する定量的な裏付けについては記載されていない。",
+    "discussionEn": "The abstract notes performance declines under unseen traffic. It does not report specific accuracy numbers, model types, or quantitative support for the side-channel leakage observation.",
+    "abstractJa": "本研究は、サイバーセキュリティにおける人工知能の役割を検討するため、機械学習技術が悪意あるネットワーク活動を検知し、暗号実装における潜在的な情報漏えいを特定できるかを評価する。NSL-KDDとCIC-IDSのデータセットを用いた一連の実験により、管理された環境と分布の変化した環境の双方で侵入検知の性能を評価する。結果は、AIモデルが安定したネットワーク環境内では、ほぼ完璧な検知精度を達成しうることを示す。しかし、変動する、あるいは以前には見られなかったトラフィックパターンに直面すると、その性能は低下する。また、学習されたモデルがサイドチャネル漏えいと整合するパターンを識別することも観察され、AIが実装レベルの脆弱性の発見を支援しうることが示唆される。",
+    "nextReads": [
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": "1901.03407"},
+      {"label": "NSL-KDD: A New Data Set for Intrusion Detection (2009)", "id": null},
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null}
+    ]
+  }
+}

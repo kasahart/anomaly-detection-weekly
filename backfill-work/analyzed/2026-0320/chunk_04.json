@@ -1,0 +1,215 @@
+{
+  "2603.17570v1": {
+    "titleJa": "FoMo-X：外れ値検出基盤モデルのためのモジュール型説明可能性シグナル",
+    "domain": "structured",
+    "setting": "zero_shot",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "FoMo-X",
+    "datasets": [
+      "ADBench"
+    ],
+    "what": "表形式データの外れ値検出に用いられるPFN系の基盤モデルに、軽量な診断ヘッドを付加するモジュール型フレームワークFoMo-Xを提案している。重大度の段階と校正された不確実性を単一パスの推論で得られるようにすることを目指している。",
+    "whatEn": "Proposes FoMo-X, a modular framework that attaches lightweight diagnostic heads to the frozen embeddings of PFN-based outlier detection foundation models, providing single-pass severity tiers and calibrated uncertainty.",
+    "novel": "著者らは、凍結したPFN埋め込みに補助的な診断ヘッドを付加し、MCドロップアウトに基づく認識論的不確実性を決定的な単一パス推論へ蒸留する点を主張している。また、重大度ヘッド（Severity Head）と不確実性ヘッド（Uncertainty Head）という2つの新しいヘッドを導入した点も新規性として挙げている。",
+    "novelEn": "The authors claim novelty in attaching auxiliary diagnostic heads to frozen PFN embeddings, distilling Monte Carlo dropout-based epistemic uncertainty into deterministic single-pass inference, and introducing a Severity Head and an Uncertainty Head.",
+    "method": "事前学習済みPFNバックボーンの凍結埋め込みに補助ヘッドを接続し、バックボーンと同じ生成シミュレータの事前分布を用いてオフラインで学習する。重大度ヘッドは偏差を解釈可能なリスク段階に離散化し、不確実性ヘッドは校正された信頼度を出力する。",
+    "methodEn": "Attaches auxiliary heads to the frozen embeddings of a pretrained PFN backbone, trained offline with the same generative simulator prior. A Severity Head discretizes deviations into interpretable risk tiers, and an Uncertainty Head outputs calibrated confidence.",
+    "validation": "合成データおよびADBenchを含む実データのベンチマークで評価し、真の診断信号を高い忠実度で回復し、推論時のオーバーヘッドがほぼ無視できる水準であったと報告している。",
+    "validationEn": "Evaluated on synthetic and real-world benchmarks including ADBench, reporting that FoMo-X recovers ground-truth diagnostic signals with high fidelity and negligible inference overhead.",
+    "discussion": "アブストラクトは具体的な数値指標、比較対象の手法、ADBenchのうちどのデータセットを用いたかを記載していない。シミュレータ事前分布への依存に起因する限界も明示されていない。",
+    "discussionEn": "The abstract does not give numerical metrics, baseline comparisons, or which ADBench datasets were used. Limitations of relying on the simulator prior are not explicitly discussed.",
+    "abstractJa": "表形式データの基盤モデルである事前データ適合ネットワーク（PFN）は、学習なしで新しいデータセットへ教師なしのゼロショット適応を可能にすることで、外れ値検出（OD）に革命をもたらした。しかし、その予測力にもかかわらず、これらのモデルは通常、不透明なブラックボックスとして機能し、安全性が重要な意思決定に必要な運用上の文脈を欠くスカラー値の外れ値スコアを出力する。既存の事後的な説明手法は、リアルタイム展開には計算コストが高すぎるか、ゼロショット推論に内在する認識論的不確実性を捉えられないことが多い。本研究では、外れ値検出の基盤モデルに、本質的で軽量な診断機能を付与するモジュール型フレームワークFoMo-Xを提案する。事前学習されたPFNバックボーンの凍結された埋め込みには、文脈条件付きの関係情報が既に豊富に符号化されているという知見を活用する。FoMo-Xは、これらの埋め込みに補助的な診断ヘッドを付加し、バックボーンと同じ生成シミュレータの事前分布を用いてオフラインで学習する。これにより、モンテカルロ・ドロップアウトに基づく認識論的不確実性のような計算コストの高い性質を、決定的な単一パス推論へと蒸留することが可能となる。FoMo-Xは、2つの新しいヘッドによって実装される。偏差を解釈可能なリスク段階に離散化する重大度ヘッド（Severity Head）と、校正された信頼度尺度を提供する不確実性ヘッド（Uncertainty Head）である。合成データおよび実世界のベンチマーク（ADBench）による広範な評価により、FoMo-Xが高い忠実度で真の診断信号を回復し、推論オーバーヘッドがほぼ無視できる水準であることが示された。基盤モデルの性能と運用上の説明可能性の間の隔たりを埋めることで、FoMo-Xは信頼性の高いゼロショット外れ値検出へのスケーラブルな道筋を提供する。",
+    "nextReads": [
+      {"label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2022)", "id": null},
+      {"label": "Monte Carlo Dropout: Dropout as a Bayesian Approximation (2016)", "id": null},
+      {"label": "ADBench: Anomaly Detection Benchmark (2022)", "id": null}
+    ]
+  },
+  "2603.17554v1": {
+    "titleJa": "PF-RPN：プロンプト不要の汎用領域提案ネットワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "領域提案",
+    "taskEn": "Region Proposal",
+    "proposedMethod": "PF-RPN",
+    "datasets": [
+      "MS COCO"
+    ],
+    "what": "画像内の物体候補領域を、画像例、既定のカテゴリ、テキスト記述といった外部プロンプトに依存せずに特定する汎用の領域提案ネットワークPF-RPNを提案している。",
+    "whatEn": "Proposes PF-RPN, a prompt-free universal region proposal network that identifies potential objects without relying on exemplar images, predefined categories, or text prompts.",
+    "novel": "著者らは、学習可能なクエリ埋め込みを用いる疎な画像認識アダプタ（SIA）、自己プロンプトされた埋め込みで残りの候補を段階的に特定するカスケード機構（CSP）、中心性スコアによるクエリ選択（CG-QS）の3つのモジュールを組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining three modules: a Sparse Image-Aware Adapter with learnable query embeddings, a Cascade Self-Prompt module that finds remaining candidates through self-prompted embeddings, and Centerness-Guided Query Selection.",
+    "method": "疎な画像認識アダプタ（SIA）により、視覚特徴で更新される学習可能なクエリを用いて初期の候補位置を特定する。カスケード自己プロンプト（CSP）で残りの候補を段階的に特定し、中心性誘導のクエリ選択（CG-QS）で中心性スコアリングネットワークにより高品質なクエリを選ぶ。",
+    "methodEn": "The Sparse Image-Aware Adapter performs initial localization with learnable queries updated by visual features; Cascade Self-Prompt identifies the remaining candidates; and Centerness-Guided Query Selection picks high-quality queries via a centerness scoring network.",
+    "validation": "MS COCOの約5%のデータで最適化でき、水中物体検出、産業欠陥検出、リモートセンシング画像の物体検出などにファインチューニングなしで直接適用できると述べている。19のデータセットでの実験により有効性を検証したと報告している。",
+    "validationEn": "Reports that the method can be optimized with about 5% of MS COCO and applied directly, without fine-tuning, to domains such as underwater object detection, industrial defect detection, and remote sensing image object detection; experiments across 19 datasets are reported as validating effectiveness.",
+    "discussion": "アブストラクトは19のデータセットの内訳、比較対象の手法、定量的な検出精度の数値を記載していない。ファインチューニングなしで適用した場合の性能の限界も明示されていない。",
+    "discussionEn": "The abstract does not list the 19 datasets, name baselines, or give quantitative detection results. Performance limits when applying the model without fine-tuning are not explicitly stated.",
+    "abstractJa": "潜在的な物体を特定することは、様々なコンピュータビジョンの応用における物体認識と解析にとって重要である。既存の手法は、通常、例示画像、事前定義されたカテゴリ、またはテキスト記述に頼って潜在的な物体を局在化するが、画像やテキストのプロンプトへの依存は柔軟性を制限し、実世界のシナリオにおける適応性を制約することが多い。本論文では、外部プロンプトに依存せずに潜在的な物体を特定する新しいプロンプト不要の汎用領域提案ネットワーク（PF-RPN）を紹介する。まず、疎な画像認識アダプタ（SIA）モジュールが、視覚特徴によって動的に更新される学習可能なクエリ埋め込みを用いて、潜在的な物体の初期局在化を行う。次に、カスケード自己プロンプト（CSP）モジュールが、自己プロンプトされた学習可能な埋め込みを活用し、視覚特徴をカスケード的に自律的に集約しながら、残りの潜在的な物体を特定する。最後に、中心性誘導型クエリ選択（CG-QS）モジュールが、中心性スコアリングネットワークを用いて高品質なクエリ埋め込みの選択を促進する。本手法は、限られたデータ（例：MS COCOデータの5%）で最適化でき、ファインチューニングなしで水中物体検出、産業欠陥検出、リモートセンシング画像の物体検出などの様々な物体検出の応用領域に直接適用できる。19のデータセットにわたる実験結果は、本手法の有効性を検証している。コードは https://github.com/tangqh03/PF-RPN で公開されている。",
+    "nextReads": [
+      {"label": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks (2015)", "id": null},
+      {"label": "Microsoft COCO: Common Objects in Context (2014)", "id": null},
+      {"label": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection (2023)", "id": null}
+    ]
+  },
+  "2603.17530v2": {
+    "titleJa": "AdapTS：多クラスおよび継続学習型の視覚的異常検知のための軽量な教師-生徒アプローチ",
+    "domain": "image",
+    "setting": null,
+    "task": "外観検査",
+    "taskEn": "Visual Anomaly Detection",
+    "proposedMethod": "AdapTS",
+    "datasets": [
+      "MVTec AD"
+    ],
+    "what": "単一の凍結バックボーンを教師と生徒で共有し、カテゴリごとの軽量アダプタを推論時にプロトタイプベースのタスク識別で選択することで、多クラスおよび継続学習の設定に対応する教師-生徒型の視覚的異常検知手法AdapTSを提案している。",
+    "whatEn": "Proposes AdapTS, a unified teacher-student framework for multi-class and continual visual anomaly detection, using a shared frozen backbone with lightweight per-category adapters selected at inference by prototype-based task identification.",
+    "novel": "著者らは、教師-生徒型の手法をリプレイバッファを必要とせずに継続学習の設定へ拡張し、カテゴリごとの知識を個別のアダプタに保持する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in extending teacher-student methods to the continual setting without a replay buffer, by storing each category's knowledge in separate lightweight adapters.",
+    "method": "単一の凍結バックボーンを教師と生徒の両方として用い、軽量な学習可能アダプタでカテゴリごとの知識を保持する。推論時にはプロトタイプベースのタスク識別で適切なアダプタを選択する。学習にはPerlinノイズ上のセグメンテーション誘導目的関数を用いる。",
+    "methodEn": "A shared frozen backbone serves as teacher and student, with lightweight trainable adapters storing per-category knowledge; prototype-based task identification selects the adapter at inference, and training uses a segmentation-guided objective on synthetic Perlin noise.",
+    "validation": "MVTec ADでAdapTS-MはI-ROCでSTFPMを11ポイント上回り、Dinomalyと比べて4.3倍少ないメモリしか必要としないと報告している。また、継続学習ではAdapTS-Mが最良のピクセルレベルAPを示し、忘却は0.1%でリプレイバッファを用いない。MobileNetV2を用いた軽量版は6〜7MBで、全指標においてエッジ向けのSTFPMを上回るとしている。",
+    "validationEn": "On MVTec AD, AdapTS-M improves I-ROC by 11 points over STFPM and needs 4.3 times less memory than Dinomaly, which the abstract says is 4 points ahead. In the continual setting AdapTS-M reaches the best pixel-level AP with 0.1% forgetting and no replay buffer; AdapTS-S needs 23 MB, and a MobileNetV2 variant needs 6-7 MB while outperforming STFPM on all metrics.",
+    "discussion": "アブストラクトはタスク識別の精度が99%であることを示しているが、タスク識別の誤りがもたらす影響、合成Perlinノイズによる学習への感度、MVTec AD以外のデータセットでの結果については記載していない。",
+    "discussionEn": "The abstract reports 99% task-identification accuracy but does not discuss the effect of identification errors, sensitivity to the synthetic Perlin-noise training, or results on datasets other than MVTec AD.",
+    "abstractJa": "視覚的異常検知（VAD）は工業的な外観検査にとって極めて重要である。しかし、ほとんどの手法は単一カテゴリのモデル向けに設計されており、教師-生徒（TS）アプローチは効率的であるものの、リプレイバッファを必要とする継続学習の設定向けには設計されていない。このギャップを埋めるため、我々は多クラスおよび継続学習の設定に対応する統一的なTSフレームワークであるAdapTSを提案する。これは資源制約のある展開に最適化されている。単一の共有凍結バックボーンが教師と生徒の両方として機能し、軽量な学習可能アダプタが、プロトタイプベースのタスク識別（精度99%）によって推論時に選択される。これにより、過去のデータを保持することなく各カテゴリの知識が保存される。学習は、合成Perlinノイズに対するセグメンテーション誘導型の目的関数によって強化される。MVTec ADにおいて、AdapTS-MはI-ROCでSTFPMを11ポイント上回り、Dinomalyと比べて4.3倍少ないメモリしか必要としない。Dinomalyは4ポイント先行している。継続学習の設定では、AdapTS-Mは忘却率0.1%とリプレイバッファなしで最良のピクセルレベルAPに到達する。AdapTS-Sは23MBしか必要とせず、MobileNetV2バックボーンを用いたAdapTSは6〜7MBで、エッジ指向のSTFPMを全指標で上回る。したがって、AdapTSは資源制約のある展開にとって実行可能な解決策である。",
+    "nextReads": [
+      {"label": "Student-Teacher Feature Pyramid Matching for Anomaly Detection (2021)", "id": null},
+      {"label": "Dinomaly: The Less Is More Philosophy in Multi-Class Unsupervised Anomaly Detection (2024)", "id": null},
+      {"label": "Continual Anomaly Detection (2022)", "id": null}
+    ]
+  },
+  "2603.18093v2": {
+    "titleJa": "O2MAG：注意制御による学習不要で高忠実度なフューショット異常生成",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "異常合成",
+    "taskEn": "Anomaly Synthesis",
+    "proposedMethod": "O2MAG",
+    "datasets": [],
+    "what": "1枚の異常画像の自己注意を利用して、学習を必要とせずに現実的な異常を合成する手法O2MAGを提案している。合成されたデータによって、下流の異常検知モデルの性能向上を目指している。",
+    "whatEn": "Proposes O2MAG, a training-free few-shot anomaly generation method that uses self-attention from a single reference anomalous image to synthesize realistic, text-guided anomalies for augmenting data for downstream anomaly detection.",
+    "novel": "著者らは、異常マスクを用いた3つの並列拡散過程への自己注意の移植、テキスト誘導の合成を実際の異常分布に合わせるAnomaly-Guided Optimization、マスク内の薄い異常を強化するDual-Attention Enhancementを新規性として主張している。",
+    "novelEn": "The authors claim novelty in self-attention grafting across three parallel diffusion processes with anomaly masks, Anomaly-Guided Optimization to align text-guided synthesis with real anomaly distributions, and Dual-Attention Enhancement for faint anomalies inside masked regions.",
+    "method": "3つの並列拡散過程に自己注意の移植を適用し、異常マスクにより前景と背景のクエリの混同を抑える。異常誘導最適化によって生成を目標の異常分布に合わせ、二重注意強化によってマスク領域の自己注意と交差注意を強める。",
+    "methodEn": "Manipulates three parallel diffusion processes via self-attention grafting, uses anomaly masks to mitigate foreground-background query confusion, applies Anomaly-Guided Optimization to align synthesis with the target anomaly distribution, and Dual-Attention Enhancement to reinforce self- and cross-attention in masked regions.",
+    "validation": "下流の異常検知タスクにおいて、既存の最先端の異常合成手法より優れた性能を示したと述べている。具体的なデータセット名や指標値は記載されていない。",
+    "validationEn": "The abstract states that O2MAG shows superior performance over prior state-of-the-art methods on downstream anomaly detection tasks; specific datasets and metrics are not named.",
+    "discussion": "アブストラクトには、学習不要の手法の計算時間、生成された異常の品質を評価する指標、異常マスクの取得方法、使用した拡散バックボーンの詳細は記載されていない。",
+    "discussionEn": "The abstract does not report generation time, quality metrics for the synthesized anomalies, how anomaly masks are obtained, or the diffusion backbone used.",
+    "abstractJa": "産業用の異常検知（AD）は、正常画像が大量にある一方で異常画像が乏しいという特徴を持つ。多くのフューショット異常合成手法が、下流のADタスクのために異常データを拡張する目的で提案されてきたが、既存のアプローチの多くは時間のかかる学習を必要とし、実際の異常に忠実な分布を学習するのに苦労しているため、そのようなデータで学習されたADモデルの有効性が制限されている。これらの制約に対処するため、我々は、1枚の異常参照画像の自己注意を利用してより現実的な異常を合成し、効果的な下流の異常検知を支援する、学習不要のフューショット異常生成手法O2MAGを提案する。具体的には、O2MAGは自己注意の移植によって3つの並列拡散過程を操作し、異常マスクを組み込んで前景と背景のクエリの混同を緩和することで、実際の異常分布に忠実に従うテキスト誘導型の異常を合成する。符号化された異常テキストプロンプトと実際の異常の意味との間の意味的なギャップを埋めるため、さらに異常誘導最適化（Anomaly-Guided Optimization）を導入し、合成過程を目標の異常分布に合わせる。また、異常マスク内での異常合成が薄くなる問題を緩和するため、生成中に二重注意強化（Dual-Attention Enhancement）を採用し、マスクされた領域の自己注意と交差注意の両方を強化する。広範な実験により、O2MAGの有効性が検証されており、下流のADタスクにおいて従来の最先端手法より優れた性能を示している。",
+    "nextReads": [
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2021)", "id": null},
+      {"label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)", "id": null},
+      {"label": "Prompt-to-Prompt Image Editing with Cross Attention Control (2022)", "id": null}
+    ]
+  },
+  "2603.17325v1": {
+    "titleJa": "MedSAD-CLIP：医療異常検知およびセグメンテーションのための、トークン-パッチ交差注意を用いた教師ありCLIP",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "医用異常検知",
+    "taskEn": "Medical Anomaly Detection",
+    "proposedMethod": "MedSAD-CLIP",
+    "datasets": [
+      "Brain",
+      "Retina",
+      "Lung",
+      "Breast"
+    ],
+    "what": "ラベル付きの異常データが限られる臨床的な設定を想定し、トークン-パッチ交差注意、軽量な画像アダプタ、学習可能なプロンプトトークンを用いてCLIPを医用画像の異常検知と病変領域の局在化に適応させる手法MedSAD-CLIPを提案している。",
+    "whatEn": "Proposes MedSAD-CLIP, a supervised adaptation of CLIP for medical anomaly detection and segmentation under limited labeled abnormal data, using Token-Patch Cross-Attention for lesion localization together with lightweight image adapters and learnable prompt tokens.",
+    "novel": "著者らは、グローバルな表現と弱い教師信号に依存していた従来のCLIPベースの手法に対し、細粒度なテキストと視覚の対応を捉える交差注意と、正常・異常表現の識別を高めるマージンベースの画像-テキスト対照損失を導入した点を主張している。",
+    "novelEn": "The authors claim novelty over prior CLIP-based approaches that rely on global representations and weak supervision, through Token-Patch Cross-Attention for fine-grained text-visual cues and a Margin-based image-text Contrastive Loss that improves normal-abnormal discrimination.",
+    "method": "CLIPエンコーダに軽量な画像アダプタと学習可能なプロンプトトークンを加えて医療領域に適応させる。トークン-パッチ交差注意によって病変の局在化を高め、マージンベースの画像-テキスト対照損失によって正常と異常の大域的な識別を強化する。",
+    "methodEn": "Lightweight image adapters and learnable prompt tokens adapt the pretrained CLIP encoder to the medical domain; Token-Patch Cross-Attention improves lesion localization, and a Margin-based image-text Contrastive Loss enhances global discrimination between normal and abnormal representations.",
+    "validation": "脳、網膜、肺、乳房の4つの多様なデータセットで評価し、ピクセルレベルのセグメンテーションと画像レベルの分類の両方で最先端手法を上回る性能を示したと報告している。",
+    "validationEn": "Evaluated on four diverse benchmarks (Brain, Retina, Lung, and Breast datasets), reporting superior pixel-level segmentation and image-level classification over state-of-the-art methods.",
+    "discussion": "アブストラクトには具体的な指標値、ラベル付き異常データの量、比較した具体的な手法名、各データセットの画像モダリティや症例数の記載がない。臨床現場での検証についても述べられていない。",
+    "discussionEn": "The abstract gives no specific metric values, labeled-abnormal sample sizes, named baselines, or dataset modalities and case counts, and it does not describe clinical validation.",
+    "abstractJa": "医療異常検知（MAD）およびセグメンテーションは、医用画像内の異常領域を特定し病変領域を局在化することで、臨床診断を支援する重要な役割を担う。近年のCLIPベースの研究は、ゼロショットやフューショットの設定での異常検知に有望であるが、一般に大域的な表現と弱い教師信号に依存しているため、粗い局在化やセグメンテーションの質の限界を生じることが多い。本研究では、限られているものの意味のある量のラベル付き異常データが利用できる現実的な臨床設定の下で、MADのためのCLIPの教師あり適応を検討する。我々のモデルMedSAD-CLIPは、トークン-パッチ交差注意（TPCA）を介して細粒度のテキスト-視覚の手がかりを活用し、CLIP表現の汎化能力を保ちながら病変の局在化を改善する。軽量な画像アダプタと学習可能なプロンプトトークンにより、事前学習済みのCLIPエンコーダを医療領域に効率的に適応させ、その豊かな意味的整合性を保持する。さらに、正常表現と異常表現の大域的な特徴の識別を強化するために、マージンベースの画像-テキスト対照損失を設計する。脳、網膜、肺、乳房のデータセットという4つの多様なベンチマークによる広範な実験により、本手法の有効性が示され、最先端の手法を上回り、ピクセルレベルのセグメンテーションと画像レベルの分類の両方で優れた性能を達成している。我々の結果は、教師ありCLIP適応が医療的な異常理解のための統一的かつ拡張可能なパラダイムとして有望であることを強調している。コードは https://github.com/thuy4tbn99/MedSAD-CLIP で公開される予定である。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": null},
+      {"label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)", "id": null}
+    ]
+  },
+  "2603.17176v1": {
+    "titleJa": "RAGシステムにおける教師なし敵対的文書検知に向けて",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "敵対的文書検知",
+    "taskEn": "Adversarial Document Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "検索拡張生成（RAG）システムに混入した悪意ある文脈文書を、ラベル付きデータを必要とせずに検知するため、生成器の活性、出力埋め込み、エントロピーに基づく不確実性指標を用いた教師なしのアプローチを検討している。",
+    "whatEn": "Explores an unsupervised approach to detect adversarial context documents in retrieval-augmented generation systems, using generator activations, output embeddings, and an entropy-based uncertainty measure with elementary statistical outlier detection, aiming to also catch zero-day attacks.",
+    "novel": "著者らは、生成器の活性、出力埋め込み、エントロピーに基づく指標が敵対的な文脈の補完的な指標になることを示し、攻撃者の目標プロンプトを必要とせずに検知できる点を主張している。また、文脈の要約生成が操作された文脈の発見において優れている可能性も示唆している。",
+    "novelEn": "The authors claim that generator activations, output embeddings and an entropy-based measure are complementary indicators, that detection does not require the attacker's target prompt, and that a simple context-summary generation may even be superior for finding manipulated contexts.",
+    "method": "生成器の活性、出力埋め込み、エントロピーに基づく不確実性指標を指標として用い、単純な統計的外れ値検出によって各指標の検知能力を比較する予備的研究を行う。",
+    "methodEn": "A preliminary study uses generator activations, output embeddings, and an entropy-based uncertainty measure as indicators, with elementary statistical outlier detection to compare their detection abilities.",
+    "validation": "予備的研究として、指標の検知能力を比較し、攻撃対象の目標プロンプトが検知に不要であることを示したと述べている。文脈の要約生成が有効である可能性も示唆している。",
+    "validationEn": "Described as a preliminary study comparing the detection abilities of the indicators; the abstract states that the target prompt is not required for detection and suggests that context-summary generation may be superior. Datasets and metrics are not specified.",
+    "discussion": "アブストラクトは予備的研究であると明示しており、使用したデータセット、攻撃の種類、検知精度の数値、ゼロデイ攻撃に対する有効性の検証範囲は記載されていない。",
+    "discussionEn": "The abstract frames the work as preliminary and does not specify datasets, attack types, detection metrics, or the extent to which zero-day detection was tested.",
+    "abstractJa": "検索拡張生成（RAG）システムは、日常生活に欠かせない存在になりつつある。インターネット検索エンジン、メールシステム、サービスのチャットボットのいずれにおいても、これらのシステムは文脈の検索と大規模言語モデルによる回答生成に基づいている。その普及に伴い、セキュリティ上の脆弱性も増大している。攻撃者はこれらのシステムへの標的化を強めており、様々な攻撃手法が開発されている。文脈文書を操作することは、攻撃を持続させ、すべてのユーザーに影響を及ぼす手段の一つである。したがって、侵害された敵対的な文脈文書を早期に検知することはセキュリティ上きわめて重要である。教師あり手法は大量のラベル付き敵対的文脈を必要とするが、我々はゼロデイ攻撃も検知できる教師なしのアプローチを提案する。予備的研究として、敵対的文脈の適切な指標を示す。その目的で、生成器の活性、出力埋め込み、エントロピーに基づく不確実性尺度が、適切で相補的な量であることが明らかになる。単純な統計的外れ値検出により、これらの検知能力を提案し比較する。さらに、攻撃者が操作しようとする目標プロンプトは、検知の成功に必要ないことを示す。また、我々の結果は、単純な文脈要約の生成が、操作された文脈の発見においてむしろ優れている可能性があることを示している。",
+    "nextReads": [
+      {"label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)", "id": null},
+      {"label": "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models (2024)", "id": null},
+      {"label": "Poisoning Retrieval Corpora by Injecting Adversarial Passages (2023)", "id": null}
+    ]
+  },
+  "2604.13056v1": {
+    "titleJa": "Text-as-Signal：埋め込み・logprobsとノイズ低減を用いた定量的意味スコアリング",
+    "domain": "general",
+    "setting": null,
+    "task": "意味スコアリング",
+    "taskEn": "Semantic Scoring",
+    "proposedMethod": "Text-as-Signal",
+    "datasets": [
+      "Portuguese AI news corpus (11,922 articles)"
+    ],
+    "what": "ニュース記事などのテキストコーパスを定量的な意味シグナルへ変換する実用的なパイプラインを提案している。文書全体の埋め込み、設定可能な位置辞書に基づくlogprob評価、UMAPによる低次元化、3段階の異常検知を組み合わせ、AI関連の11,922件のポルトガル語ニュースに適用する事例研究を示している。",
+    "whatEn": "Presents a practical pipeline that converts text corpora into quantitative semantic signals, combining full-document embeddings, logprob-based scoring over a configurable positional dictionary, UMAP projection and a three-stage anomaly-detection procedure, illustrated on 11,922 Portuguese AI news articles.",
+    "novel": "著者らは、設定可能な識別子の層を備え、テキストシグナルのワークフローを固定の普遍的なスキーマではなく、異なる分析ストリームの要件に合わせて適応させられる点を主張している。",
+    "novelEn": "The authors claim novelty in an operational text-as-signal workflow whose configurable identity layer lets it be adapted to different analytical streams rather than a fixed universal schema.",
+    "method": "各ニュース記事を文書全体の埋め込みで表し、設定可能な位置辞書（本事例では6つの意味次元）に基づくlogprob評価でスコア化し、ノイズを低減した低次元多様体へ射影する。モデル出力空間から直接導かれる意味指標と3段階の異常検知手順を組み合わせる。",
+    "methodEn": "Represents each article with a full-document embedding, scores it via logprob-based evaluation over a configurable positional dictionary instantiated as six semantic dimensions, projects it onto a noise-reduced low-dimensional manifold, and combines model-output semantic indicators with a three-stage anomaly-detection procedure.",
+    "validation": "11,922件のポルトガル語AIニュースを対象とした事例研究で、文書単位の意味的位置づけとコーパス単位の集計プロファイルが得られることを示し、コーパス検査や監視などの実務的な分析支援のワークフローとして提示している。定量的な精度評価は示されていない。",
+    "validationEn": "In a case study on 11,922 Portuguese AI news articles, the authors show document-level semantic positioning and corpus-level aggregated profiles, presenting the workflow for corpus inspection, monitoring and analytical support; the abstract reports no quantitative accuracy evaluation.",
+    "discussion": "アブストラクトは定量的な精度評価や既存の意味スコアリング手法との比較を示していない。3段階の異常検知手順の詳細、6つの意味次元の妥当性検証、ポルトガル語のAIニュース以外への一般化については記載されていない。",
+    "discussionEn": "The abstract provides no quantitative accuracy evaluation or comparison with other semantic scoring methods. Details of the three-stage anomaly procedure, validation of the six dimensions, and generalization beyond Portuguese AI news are not described.",
+    "abstractJa": "本論文は、テキストのコーパスを定量的な意味シグナルへ変換するための実用的なパイプラインを提示する。各ニュース記事は文書全体の埋め込みとして表現され、設定可能な位置辞書に基づくlogprobベースの評価によってスコア化され、構造的な解釈のためにノイズを低減した低次元多様体へ射影される。本事例研究では、この辞書は6つの意味次元として具体化され、AIに関するポルトガル語のニュース記事11,922件のコーパスに適用される。得られた識別空間は、文書単位の意味的位置づけと、集計されたプロファイルによるコーパス単位の特徴づけの両方を支える。Qwen埋め込み、UMAP、モデル出力空間から直接導かれる意味指標、3段階の異常検知手順が組み合わさり、コーパス検査、監視、下流の分析支援といったAIエンジニアリング作業のための、運用可能なテキストシグナルのワークフローを形成する方法を示す。識別層は設定可能であるため、同じフレームワークを、固定された普遍的なスキーマではなく、異なる分析ストリームの要件に合わせて適応させることができる。",
+    "nextReads": [
+      {"label": "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction (2018)", "id": null},
+      {"label": "Text Embeddings by Weakly-Supervised Contrastive Pre-training (2022)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null}
+    ]
+  },
+  "2603.17100v1": {
+    "titleJa": "機能情報を埋め込んだプロベナンスグラフの構築と脅威解釈のためのエンドツーエンドフレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "攻撃検知",
+    "taskEn": "Attack Detection",
+    "proposedMethod": "Auto-Prov",
+    "datasets": [],
+    "what": "LLMを用いて、異種かつ変化するシステムログからプロベナンスグラフを自動構築し、システムエンティティの機能的な文脈をグラフに埋め込み、検知された攻撃を分析者の調査を支援するため自然言語で要約するフレームワークAuto-Provを提案している。",
+    "whatEn": "Proposes Auto-Prov, an adaptive end-to-end framework that uses LLMs to automatically construct provenance graphs from heterogeneous logs, embed system functional context, and summarize detected attacks in natural language for analyst investigation.",
+    "novel": "著者らは、手作業で作られた脆い規則への依存を減らし、既知および未知のシステムエンティティの機能的文脈をLLM推論と振る舞いに基づく推定の組み合わせで推論する点を主張している。また、検知された攻撃を分析者向けに自然言語で要約する点も新規性として挙げている。",
+    "novelEn": "The authors claim novelty in reducing reliance on brittle hand-crafted rules by generating extraction rules automatically, inferring functional context for known and unseen entities via LLM inference and behavior-based estimation, and summarizing detected attacks in natural language.",
+    "method": "未知のログ種別をクラスタリングし、自動生成された規則によってプロベナンスの辺とエンティティ情報を抽出する。LLM推論と振る舞いに基づく推定を組み合わせてシステムエンティティの機能的文脈を推定し、プロベナンスグラフ型の異常検知器が検出した攻撃を自然言語で要約する。",
+    "methodEn": "Clusters unseen log types, extracts provenance edges and entity information via automatically generated rules, infers functional context for system entities using LLM inference plus behavior-based estimation, and summarizes attacks flagged by provenance-graph-based anomaly detectors in natural language.",
+    "validation": "4つの最先端のプロベナンスグラフ型検知器と多様なログを用いて評価し、検知性能を一貫して向上させ、異種のログ形式への汎化、システムの変化の下でも安定し解釈可能な攻撃要約を生成したと報告している。",
+    "validationEn": "Evaluated with four state-of-the-art provenance-graph-based detectors across diverse logs, reporting consistent detection improvement, generalization across heterogeneous log formats, and stable, interpretable attack summaries under system evolution.",
+    "discussion": "アブストラクトは使用したログのデータセット名、検知性能の定量的な改善値、使用したLLMの種類や推論コスト、要約の品質の評価方法を記載していない。",
+    "discussionEn": "The abstract does not name the log datasets, give quantitative detection gains, specify the LLM used or its inference cost, or describe how summary quality was assessed.",
+    "abstractJa": "プロベナンスグラフは、ログから因果的なシステムレベルの相互作用をモデル化し、異常検知器が通常の振る舞いを学習して逸脱を攻撃として検知することを可能にする。しかし、既存の手法はプロベナンスグラフを構築するために脆く手作業で設計された規則に依存しており、システムエンティティの機能的文脈を欠き、分析者による調査の支援も限られている。本論文では、異種かつ進化するログからLLMを活用してプロベナンスグラフを自動構築し、システムレベルの機能的属性をグラフに埋め込み、プロベナンスグラフベースの異常検知器がこの拡充されたグラフから学習できるようにし、検知された攻撃を分析者の調査を支援するために要約する、適応的なエンドツーエンドのフレームワークであるAuto-Provを提示する。Auto-Provは、未知のログ種別をクラスタリングし、自動生成された規則によってプロベナンスの辺とエンティティレベルの情報を効率的に抽出する。さらに、LLM推論と振る舞いに基づく推定を組み合わせることで、既知および未知のシステムエンティティの両方について、システムレベルの機能的文脈を推論する。Auto-Provのグラフで学習したプロベナンスグラフベースの異常検知器によって検知された攻撃は、自然言語の文章として要約される。我々は、多様なログにわたる4つの最先端のプロベナンスグラフベース検知器でAuto-Provを評価する。結果は、Auto-Provが検知性能を一貫して向上させ、異種のログ形式にわたって汎化し、システムの進化の下でも頑健に保たれる、安定して解釈可能な攻撃要約を生成することを示している。",
+    "nextReads": [
+      {"label": "Unicorn: Runtime Provenance-Based Detector for Advanced Persistent Threats (2020)", "id": null},
+      {"label": "ProvDetector: Detecting Advanced Persistent Threats with Provenance Graph Analysis (2020)", "id": null},
+      {"label": "SLEUTH: Real-time Attack Scenario Reconstruction from COTS Audit Data (2017)", "id": null}
+    ]
+  }
+}

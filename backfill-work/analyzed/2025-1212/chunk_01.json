@@ -1,0 +1,217 @@
+{
+  "2512.10715v2": {
+    "titleJa": "CheXmask-U：胸部X線画像におけるランドマークベース解剖学的セグメンテーションの不確実性定量化",
+    "domain": "image",
+    "setting": null,
+    "task": "不確実性推定",
+    "taskEn": "Uncertainty Estimation",
+    "proposedMethod": null,
+    "datasets": [
+      "CheXmask",
+      "CheXmask-U"
+    ],
+    "what": "胸部X線画像のランドマークベース解剖学的セグメンテーションにおいて、ハイブリッドな畳み込み・グラフ生成モデルの変分潜在空間を用いた不確実性推定を検討し、その信号が信頼できない予測の特定や分布外検知に役立つことを示すとともに、ノードごとの不確実性を付与した657,566件のセグメンテーションからなる大規模データセットCheXmask-Uを公開している。",
+    "whatEn": "Studies uncertainty estimation for landmark-based anatomical segmentation of chest X-rays, using the variational latent space of a hybrid convolutional-graph generative model, and releases CheXmask-U, a dataset of 657,566 landmark segmentations with per-node uncertainty estimates.",
+    "novel": "著者らは、畳み込みエンコーダとグラフベース生成デコーダを組み合わせたハイブリッド構造の変分潜在空間から、潜在不確実性と予測不確実性という2種類の相補的な尺度を導出した点、およびノードごとの不確実性を付与した大規模データセットを公開した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in deriving two complementary uncertainty measures (latent and predictive) from the variational latent space of a hybrid convolutional-graph generative model, and in releasing a large-scale dataset with per-node uncertainty estimates.",
+    "method": "ハイブリッドモデルの学習済み分布パラメータから潜在不確実性を直接求め、潜在サンプルから複数の確率的な出力予測を生成して予測不確実性を算出する。さらに、制御された劣化実験によって両尺度の振る舞いを解析する。",
+    "methodEn": "Derives latent uncertainty from the learned distribution parameters of a hybrid encoder-graph decoder model, and predictive uncertainty from multiple stochastic predictions sampled from the latent space, analyzed under controlled corruption experiments.",
+    "validation": "制御された劣化実験で、両方の不確実性尺度が劣化の強度とともに増加することを示し、手動の正解データとの比較により信頼できない予測を特定できること、およびCheXmaskデータセットにおける分布外検知を支援することを報告している。",
+    "validationEn": "Controlled corruption experiments show both uncertainty measures increase with perturbation severity; comparison with manual ground truth and out-of-distribution detection on the CheXmask dataset are reported as supporting evidence.",
+    "discussion": "アブストラクトには、定量的な評価指標の数値、比較対象の手法、劣化の種類や強度の詳細、分布外検知の定量的な性能は記載されていない。",
+    "discussionEn": "The abstract does not report quantitative metrics, baseline comparisons, corruption specifics, or detailed out-of-distribution detection performance.",
+    "abstractJa": "本研究では、胸部X線画像におけるランドマークベースの解剖学的セグメンテーションの不確実性推定を検討する。標準的な画像畳み込みエンコーダとグラフベースの生成デコーダを組み合わせたハイブリッドなニューラルネットワーク・アーキテクチャに着想を得て、その変分潜在空間を活用し、2つの相補的な尺度を導出する。すなわち、(i) 学習された分布パラメータから直接捉えられる潜在不確実性と、(ii) 潜在サンプルから複数の確率的な出力予測を生成して得られる予測不確実性である。制御された劣化実験により、両方の不確実性尺度は摂動の強度とともに増加し、大域的および局所的な劣化の両方を反映することを示す。手動の正解データとの比較により、これらの不確実性信号が信頼できない予測を特定できることを実証し、CheXmaskデータセットにおける分布外検知を支援することを示す。さらに重要な点として、我々はCheXmask-U（huggingface.co/datasets/mcosarinsky/CheXmask-U）を公開する。これは、ノードごとの不確実性推定を付与した657,566件の胸部X線ランドマークセグメンテーションからなる大規模データセットであり、研究者がこれらの解剖学的マスクを用いる際にセグメンテーション品質の空間的変動を考慮できるようにする。本研究の知見は、胸部X線におけるランドマークベースの解剖学的セグメンテーション手法の頑健性と安全な展開を高めるための有望な方向として不確実性推定を位置づけるものである。本手法の完全に動作するインタラクティブなデモはhuggingface.co/spaces/matiasky/CheXmask-Uで、ソースコードはgithub.com/mcosarinsky/CheXmask-Uで利用可能である。",
+    "nextReads": [
+      {"label": "Auto-Encoding Variational Bayes (2013)", "id": "1312.6114"},
+      {"label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2016)", "id": "1506.02142"},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": "1901.03407"}
+    ]
+  },
+  "2512.10659v3": {
+    "titleJa": "DCFO：外れ値に対する密度ベースの反実仮想説明（補足資料）",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "DCFO",
+    "datasets": [
+      "OpenML"
+    ],
+    "what": "局所外れ値因子（LOF）による外れ値判定を説明するため、LOFが滑らかに振る舞う領域にデータ空間を分割し、勾配ベースの最適化によって効率的に反実仮想説明を生成する手法DCFOを提案している。",
+    "whatEn": "Proposes DCFO, a counterfactual explanation method for the Local Outlier Factor (LOF), which partitions the data space into regions where LOF behaves smoothly to enable efficient gradient-based optimisation.",
+    "novel": "著者らは、既存の反実仮想説明手法の多くが外れ値検出特有の課題を見落とし、古典的で広く使われる外れ値検出アルゴリズムを対象としていないと指摘し、LOFに特化して設計した新規手法DCFOを提案する点を主張している。",
+    "novelEn": "The authors argue that most existing counterfactual methods overlook outlier-specific challenges and do not target classical outlier detectors, and claim novelty in DCFO, a method designed specifically to explain LOF.",
+    "method": "データ空間をLOFが滑らかに振る舞う領域に分割し、各領域内で勾配ベースの最適化を行うことで、外れ値と判定されたデータ点の予測を変えるための最小限の変更を探索する。",
+    "methodEn": "Partitions the data space into regions where LOF behaves smoothly and performs gradient-based optimisation within them to find minimal changes that alter an outlier prediction.",
+    "validation": "OpenMLの50データセットでの広範な実験的検証により、生成される反実仮想の近接性と妥当性において、ベンチマーク対象の競合手法を一貫して上回ったことを報告している。",
+    "validationEn": "Extensive experiments on 50 OpenML datasets are reported to show DCFO consistently outperforms benchmarked competitors in the proximity and validity of generated counterfactuals.",
+    "discussion": "アブストラクトには、計算コスト、LOFのパラメータ設定に対する感度、LOF以外の外れ値検出器への適用可能性についての記載はない。",
+    "discussionEn": "The abstract does not discuss computational cost, sensitivity to LOF hyperparameters, or applicability to other outlier detectors.",
+    "abstractJa": "外れ値検出とは、データ分布の大部分から著しく逸脱するデータ点を特定することである。外れ値を説明することは、その検出に寄与している根本的な要因を理解し、その重要性を検証し、潜在的な偏りや誤りを特定するために重要である。効果的な説明は実行可能な知見をもたらし、将来同様の外れ値を回避するための予防措置を促す。反実仮想説明は、予測を変えるために必要な最小限の変化を特定することによって、特定のデータ点が外れ値と分類される理由を明らかにする。価値はあるものの、既存の反実仮想説明手法の多くは外れ値検出特有の課題を見落としており、広く採用されている古典的な外れ値検出アルゴリズムを対象としていない。局所外れ値因子（LOF）は、相対的な局所密度によって外れ値らしさを定量化する、最も広く使われている教師なし外れ値検出手法の一つである。LOFは多様な応用において広く用いられているにもかかわらず、解釈可能性を欠いている。この限界に対処するため、我々はLOFに対する反実仮想説明を生成するために特別に設計された新規手法である外れ値のための密度ベース反実仮想（DCFO）を導入する。DCFOは、LOFが滑らかに振る舞う領域へとデータ空間を分割し、効率的な勾配ベースの最適化を可能にする。50のOpenMLデータセットに対する広範な実験的検証により、DCFOが、生成される反実仮想の近接性と妥当性の点でベンチマーク対象の競合手法を一貫して上回ることが示される。",
+    "nextReads": [
+      {"label": "LOF: Identifying Density-Based Local Outliers (2000)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Counterfactual Explanations without Opening the Black Box: Automated Decisions and the GDPR (2017)", "id": "1711.00399"}
+    ]
+  },
+  "2512.10637v2": {
+    "titleJa": "5G/6Gネットワーク向け動的ニューラルモデルと敵対的学習を用いた適応型侵入検知システム",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "NSL-KDD"
+    ],
+    "what": "5G/6Gネットワークにおける多クラスのネットワーク攻撃分類を対象に、敵対的学習・増分学習・少数の特徴量を組み合わせた侵入検知フレームワークを提案し、多クラス分類の精度とデータセットポイズニングへの耐性を評価している。",
+    "whatEn": "Presents an intrusion detection framework for 5G/6G networks that combines adversarial training, incremental learning, and a reduced feature set, evaluated on multiclass attack classification and resistance to dataset poisoning.",
+    "novel": "著者らは、再学習のコストを抑える増分学習を取り入れ、敵対的学習によってポイズニングされたデータに対するIDSの耐性を高めた点を提案し、動的な環境における頑健でリアルタイムな脅威検知を可能にすると主張している。",
+    "novelEn": "The authors claim novelty in integrating incremental learning to reduce retraining and adversarial training to fortify the IDS against poisoned data, enabling robust real-time threat detection in dynamic 5G/6G settings.",
+    "method": "敵対的学習で訓練した動的ニューラルネットワークに増分学習アルゴリズムを組み合わせ、より少ない特徴量と統計的性質を利用して脅威を効率的に検出する。",
+    "methodEn": "Combines adversarially trained dynamic neural networks with incremental learning algorithms, using fewer features and statistical properties to detect threats efficiently.",
+    "validation": "NSL-KDDデータセットでの評価において、多様なネットワーク攻撃の多クラス分類で82.33%の精度を報告し、データセットポイズニング下でも耐性を示したとしている。",
+    "validationEn": "Evaluation on the NSL-KDD dataset reports 82.33% accuracy for multiclass classification of network attacks while resisting dataset poisoning.",
+    "discussion": "アブストラクトには、比較対象のベースライン、特徴量の選択手順、ポイズニング手法と割合、リアルタイム性能の定量的評価に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify baselines, the feature selection procedure, poisoning methods or rates, or quantitative real-time performance.",
+    "abstractJa": "5G/6Gネットワークは、内部および外部のサイバー脅威から保護するうえで、侵入検知システム（IDS）が重要な構成要素である。従来のIDS手法はシグネチャベースの手法に大きく依存しており、新規かつ進化する攻撃を検知することに苦慮している。本論文では、5G/6Gネットワークにおいて敵対的学習と動的ニューラルネットワークを活用し、頑健でリアルタイムの脅威検知と対応能力を提供することでネットワークセキュリティを強化する高度なIDSフレームワークを提示する。知識を更新するために高コストな再学習を必要とする従来のモデルとは異なり、提案フレームワークは増分学習アルゴリズムを統合し、頻繁な再学習の必要性を減らす。敵対的学習は、ポイズニングされたデータに対してIDSを強化するために用いられる。より少ない特徴量を用い、統計的性質を取り入れることで、本システムは潜在的な脅威を効率的に検出できる。NSL-KDDデータセットを用いた広範な評価により、提案手法がデータセットのポイズニングに耐えつつ、様々なネットワーク攻撃の多クラス分類において82.33%の精度を達成することが示される。本研究は、堅牢なIDSソリューションを構築するための、敵対的学習を施された動的ニューラルネットワークの可能性を浮き彫りにしている。",
+    "nextReads": [
+      {"label": "Explaining and Harnessing Adversarial Examples (2014)", "id": "1412.6572"},
+      {"label": "Towards Evaluating the Robustness of Neural Networks (2017)", "id": "1608.04644"},
+      {"label": "iCaRL: Incremental Classifier and Representation Learning (2016)", "id": "1611.07725"}
+    ]
+  },
+  "2512.10470v1": {
+    "titleJa": "不正アクセスポイント攻撃におけるステルス性と回避：最新の検知・回避技術の分析",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "Evil Twin型の不正アクセスポイント攻撃を仮想化環境で構築し、オープンソースのNIDSであるSuricataで検知できるかを検証した研究であり、無線管理フレーム攻撃に対する検知の死角を指摘している。",
+    "whatEn": "Builds an Evil Twin rogue access point attack in a virtualized environment and evaluates whether the Suricata NIDS detects it, reporting that the attack was not flagged and highlighting a detection blind spot for wireless management frame attacks.",
+    "novel": "著者らは、無線のレイヤ2脅威に対する既存のNIDSの有効性を実証的に検討し、無線管理フレームへの攻撃に対する検知の死角を示した点を貢献として挙げている。",
+    "novelEn": "The authors frame their contribution as an empirical examination of NIDS effectiveness against Layer 2 wireless threats, pointing to a detection blind spot for wireless management frame attacks.",
+    "method": "Wifipumpkin3を用いてキャプティブポータルを展開し、接続した端末から認証情報を収集する攻撃を構築したうえで、Suricataによる検知の有無を確認する。",
+    "methodEn": "Deploys a captive portal with Wifipumpkin3 to harvest credentials from connected devices, then checks whether Suricata flags the attack.",
+    "validation": "仮想化環境において攻撃により利用者の認証情報を収集できたこと、そしてSuricataが攻撃を検知できなかったことを報告している。定量的な検知率の評価はアブストラクトには記載されていない。",
+    "validationEn": "Reports that the captive-portal attack successfully harvested user credentials in a virtualized setup and that Suricata failed to flag it; no quantitative detection rates are given in the abstract.",
+    "discussion": "アブストラクトは、ハードウェア環境の互換性問題により仮想化環境へ移行したことに言及し、現行NIDSの局所的な無線脅威検知における限界を挙げている。一般化可能性に関する詳細は記載されていない。",
+    "discussionEn": "The abstract notes the move from Raspberry Pi hardware to a virtualized environment due to compatibility problems and cites limitations of current NIDS for localized wireless threats; generalizability details are not provided.",
+    "abstractJa": "ワイヤレスネットワークは現代のデジタル接続の基盤であり、サイバー攻撃者の主要な標的となっている。不正アクセスポイント（Rogue AP）攻撃、特にEvil Twin型は、攻撃者が正規の無線ネットワーク識別子を複製して利用者を欺き、接続させることを可能にする。接続が確立されると、攻撃者はトラフィックを傍受し、機密性の高い認証情報を収集できる。現代の防御アーキテクチャはネットワーク侵入検知システム（NIDS）を用いて悪意ある活動を特定することが多いが、レイヤ2の無線脅威に対するこれらのシステムの有効性は依然として重要な検討課題である。本プロジェクトは、ステルス性を備えた不正APを設計し、オープンソースのNIDS/IPSであるSuricataに対する検知可能性を評価することを目的とした。当初はRaspberry Piプラットフォームを用いたハードウェアベースの展開に焦点を当てたが、深刻なシステム互換性の問題により仮想化環境へ移行した。Wifipumpkin3を用いて、研究チームは接続された端末から利用者の認証情報を収集するキャプティブポータルの展開に成功した。しかし、Suricata NIDSは攻撃を検知できず、無線管理フレーム攻撃に関する従来の侵入検知における重大な死角を浮き彫りにした。本論文では、攻撃の構築、用いた回避技術、ならびに局所的な無線脅威を検知する現行NIDSソリューションの限界を詳述する。",
+    "nextReads": [
+      {"label": "A Detailed Analysis of the KDD CUP 99 Data Set (2009)", "id": null},
+      {"label": "Suricata: Open Source Network Threat Detection Engine", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": "1901.03407"}
+    ]
+  },
+  "2512.10280v1": {
+    "titleJa": "クラウドID・アクセス管理ログに対するグラフニューラルネットワークベースの適応型脅威検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "脅威検知",
+    "taskEn": "Threat Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IAM監査ログを異種動的グラフとしてモデル化し、アテンションに基づく集約と埋め込みの更新により、ユーザー・ロール・セッション・アクセス行動の関係から異常な振る舞いを検知する適応型フレームワークを提案している。",
+    "whatEn": "Models IAM audit logs as heterogeneous dynamic graphs and uses attention-based aggregation with embedding updates to detect threats from relations among users, roles, sessions and access actions.",
+    "novel": "著者らは、IAMログを異種動的グラフとして扱い、時間的・関係的・文脈的な依存関係を同時に捉えるとともに、変化するクラウド環境に継続的に適応させる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in modeling IAM logs as heterogeneous dynamic graphs that capture temporal, relational and contextual dependencies, with continual adaptation to changing cloud environments.",
+    "method": "ユーザー、ロール、セッション、アクセス行動をエンティティとする異種動的グラフを構築し、アテンションに基づく集約とグラフ埋め込みの更新によって学習する。",
+    "methodEn": "Builds heterogeneous dynamic graphs over users, roles, sessions and access actions, learning via attention-based aggregation and graph embedding updates.",
+    "validation": "合成および実世界のIAMデータセットでの実験において、ベースラインのLSTMおよびGCN分類器より高い検知の精度と再現率を達成し、マルチテナントのクラウド環境全体で拡張性を維持したと報告している。",
+    "validationEn": "Experiments on synthesized and real-world IAM datasets are reported to achieve higher detection precision and recall than LSTM and GCN baselines, with scalability across multi-tenant cloud environments.",
+    "discussion": "アブストラクトには、使用したデータセットの名称と規模、具体的な数値結果、実運用での遅延や計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not name the datasets or give their size, specific numerical results, or operational latency and compute costs.",
+    "abstractJa": "クラウドインフラストラクチャと分散型IDシステムの急速な拡大により、現代企業の複雑性と攻撃対象領域は著しく増大している。従来のルールベースまたはシグネチャ駆動型の検知システムは、統計的には無害に見えても文脈的には悪意がありうる異常な振る舞いが現れるID・アクセス管理（IAM）ログ内の新規または進化する脅威を特定することに、しばしば不十分である。本論文は、IAM監査証跡からユーザーとリソースの潜在的な相互作用パターンをリアルタイムで学習する、グラフニューラルネットワークベースの適応型脅威検知フレームワークを提示する。IAMログを異種動的グラフとしてモデル化することにより、提案システムはユーザー、ロール、セッション、アクセス行動といったエンティティ間の時間的、関係的、文脈的な依存関係を捉える。モデルは、変化するクラウド環境への継続的な適応を可能にするため、アテンションに基づく集約とグラフ埋め込みの更新を組み込んでいる。合成および実世界のIAMデータセットでの実験的評価により、提案手法がベースラインのLSTMおよびGCN分類器よりも高い検知精度と再現率を達成し、マルチテナントのクラウド環境全体で拡張性を維持することが示される。本フレームワークの適応性は、内部脅威、権限昇格、横展開攻撃の先回りした軽減を可能にし、AI駆動型ゼロトラストアクセス分析の基盤に寄与する。本研究は、グラフベースの機械学習と運用上のクラウドセキュリティインテリジェンスの間のギャップを埋めるものである。",
+    "nextReads": [
+      {"label": "Inductive Representation Learning on Large Graphs (2017)", "id": "1706.02216"},
+      {"label": "Graph Attention Networks (2017)", "id": "1710.10903"},
+      {"label": "Semi-Supervised Classification with Graph Convolutional Networks (2016)", "id": "1609.02907"}
+    ]
+  },
+  "2512.09446v3": {
+    "titleJa": "DAPO：ゼロショット多種類異常検知・領域分割のための段階的チューニングによる欠陥認識型ハイブリッドプロンプト最適化",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "DAPO",
+    "datasets": [
+      "MPDD",
+      "VisA",
+      "MVTec-AD",
+      "MAD",
+      "Real-IAD"
+    ],
+    "what": "CLIPなどの視覚言語モデルを用い、欠陥種類の記述と学習可能なトークン埋め込みを組み合わせたハイブリッドプロンプトによって、分布シフト下でのゼロショットの多種類・二値の異常検知と領域分割を行うDAPOを提案している。",
+    "whatEn": "Proposes DAPO, which uses hybrid prompts combining human-readable defect descriptions and learnable token embeddings on vision-language models such as CLIP, for zero-shot multi-type and binary anomaly detection and segmentation under distribution shift.",
+    "novel": "著者らは、「異常」という粗い概念を欠陥種類の構造化された意味情報で強化し、固定のテキストアンカーと学習可能なトークン埋め込みを組み合わせたハイブリッドプロンプト機構により、画像特徴とテキスト意味を整合させる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a hybrid prompting mechanism that structures the notion of 'abnormal' with defect-type semantics, combining fixed textual anchors with trainable token embeddings.",
+    "method": "固定のテキストアンカーと学習可能なトークン埋め込みを組み合わせた欠陥認識型プロンプトを学習し、異常に関連する視覚特徴をテキストの意味と整合させる。",
+    "methodEn": "Learns defect-aware prompts that combine fixed textual anchors with trainable token embeddings to align anomaly-relevant visual features with textual semantics.",
+    "validation": "MPDD、VisA、MVTec-AD、MAD、Real-IADの公開ベンチマークおよび社内データセットでの実験において、分布シフト下の画像レベルのAUROCおよびAPで平均3.6%、ゼロショットで新規の異常種類を局在化する際のAUROCおよびF1で平均5.2%の改善を報告している。",
+    "validationEn": "Experiments on public benchmarks (MPDD, VisA, MVTec-AD, MAD, Real-IAD) and an internal dataset report average gains over baselines of 3.6% (image-level AUROC and AP under distribution shift) and 5.2% (AUROC and F1 for localizing novel anomaly types, zero-shot).",
+    "discussion": "アブストラクトには、社内データセットの内容、ベースラインの具体的な名称、学習に要する計算コスト、プロンプト学習の詳細は記載されていない。",
+    "discussionEn": "The abstract does not describe the internal dataset, name the baselines, or specify training compute or prompt-learning details.",
+    "abstractJa": "CLIPなどの最近の視覚言語モデル（VLM）は、テキストプロンプトを通じて高次の意味情報を利用することにより、大きな分布シフトの下でも印象的な異常検知性能を示している。しかし、これらのモデルは、穴、切れ、傷といった、異常の性質を理解するために不可欠な微細な欠陥の手がかりを見落としがちである。さらに、画像とテキストの間のモダリティギャップにより、微妙な視覚的証拠がテキストによる記述に十分に捉えられない場合がある。このギャップに対処するため、我々は「異常」の表現を構造化された意味情報で強化し、粗い異常信号と微細な欠陥カテゴリを橋渡しする。我々は、欠陥タイプの人間が読める記述と学習可能なトークン埋め込みを組み合わせるハイブリッドプロンプティング機構を提案する。これらの考えに基づき、分布シフト下でのゼロショットの多種類および二値の異常検知と領域分割のための欠陥認識型プロンプト最適化フレームワークDAPOを導入する。DAPOは、固定されたテキストアンカーと学習可能なトークン埋め込みを組み合わせたハイブリッドな欠陥認識型プロンプトを学習することにより、異常に関連する視覚特徴をそれに対応するテキスト意味と整合させる。公開ベンチマーク（MPDD、VisA、MVTec-AD、MAD、Real-IAD）および社内データセットで実験を行った。結果は、ベースラインモデルと比較して、DAPOが分布シフト下での画像レベルのAUROCおよび平均適合率（average precision）で平均3.6%の改善を達成し、ゼロショット設定で新規の異常種類を局在化する際にAUROCおよびF1で平均5.2%の改善を達成することを示唆している。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": "2103.00020"},
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": "2303.14814"},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2512.09319v1": {
+    "titleJa": "資源制約のある製造向け効率志向の計算知能：エッジ展開に向けて",
+    "domain": "general",
+    "setting": null,
+    "task": "状態監視",
+    "taskEn": "Condition Monitoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "産業用サイバーフィジカルシステムにおける不完全・未ラベル・不均衡・ドメインシフトしたデータに対し、データ効率的でエッジ展開に適した知能を実現するための研究枠組みを示す博士論文であり、生成手法、半教師あり学習、物理情報を用いた表現学習、グラフベースの代理モデル、エッジ・クラウド協調圧縮、ゼロショット視覚言語推論を統合している。",
+    "whatEn": "A dissertation framework for data-efficient, physics-aware and edge-deployable intelligence in manufacturing, combining generative strategies, semi-supervised learning, physics-informed representation learning, graph-based surrogate modeling, edge-cloud compression and zero-shot vision-language reasoning.",
+    "novel": "著者らは、データの不足と不均衡、アノテーションの負担、資源制約といった製造現場の複数のボトルネックを一つの効率志向の枠組みとしてまとめ、研究室での学習と産業展開を橋渡しする統一的パラダイムを提示することを主張している。",
+    "novelEn": "The authors frame the contribution as a unified paradigm of data-efficient and resource-aware intelligence that addresses several manufacturing bottlenecks together and bridges laboratory learning with industrial deployment.",
+    "method": "生成的手法、半教師あり学習、物理情報を組み込んだ表現学習、空間を考慮したグラフベースの代理モデル、エッジ・クラウド協調の圧縮方式、ドメイン固有の検索を併用したゼロショット視覚言語推論を組み合わせる。",
+    "methodEn": "Combines generative strategies, semi-supervised learning, physics-informed representation learning, spatially aware graph-based surrogate modeling, an edge-cloud collaborative compression scheme, and zero-shot vision-language reasoning with domain-specific retrieval.",
+    "validation": "アブストラクトでは個別の実験結果や定量的な評価は示されておらず、各手法が取り組む課題を統合した枠組みとして提示されている。",
+    "validationEn": "The abstract reports no specific experimental results or quantitative evaluation; the contributions are presented as an integrated framework.",
+    "discussion": "アブストラクトには、個々の手法の評価指標、対象データセット、エッジデバイス上での実測性能、産業現場での検証の範囲に関する記載はない。",
+    "discussionEn": "The abstract provides no evaluation metrics, datasets, measured edge-device performance, or extent of industrial validation.",
+    "abstractJa": "産業用サイバーフィジカルシステムは、異種のセンシング、確率的なダイナミクス、変化するプロセス条件のもとで稼働しており、しばしば不完全、未ラベル、不均衡、ドメインシフトしたデータを生成する。高精度のデータセットは取得にコストがかかり、機密性が高く、入手に時間がかかる一方で、エッジデバイスは遅延、帯域幅、エネルギーに厳しい制約を受ける。これらの要因により、集中型の深層学習の実用性が制限され、信頼性の高いデジタルツインの開発が妨げられ、安全性が重要な応用における誤りの見逃しのリスクが高まる。こうした課題に動機づけられ、本論文は、現代の製造環境においてデータ効率的で、物理を考慮し、展開可能な知能を実現する効率志向の計算フレームワークを開発する。本研究は、多モーダルかつ多スケールの産業シナリオ全体にわたる中核的なボトルネックに対処する手法を発展させる。生成的戦略はデータの不足と不均衡を緩和し、半教師あり学習は未ラベル情報を統合して、アノテーションおよびシミュレーションの要求を低減する。物理情報を組み込んだ表現学習は、解釈可能性を強化し、小規模データの条件下での状態監視を改善する。空間を考慮したグラフベースの代理モデリングは、複雑なプロセスの効率的な近似を提供し、エッジとクラウドの協調的な圧縮方式は、資源制約下でのリアルタイム信号分析を支援する。本論文はさらに、ドメイン固有の検索によって拡張されたゼロショット視覚言語推論を通じて視覚理解を拡張し、これまで見たことのないシナリオにおける汎化可能な評価を可能にする。これらの成果は、データ効率的かつ資源を意識した知能の統一的パラダイムを確立し、研究室での学習と産業展開を橋渡しして、多様な製造システムにわたる信頼性の高い意思決定を支える。",
+    "nextReads": [
+      {"label": "Physics-Informed Neural Networks: A Deep Learning Framework for Solving Forward and Inverse Problems Involving Nonlinear PDEs (2019)", "id": null},
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": "2303.14814"},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": "1901.03407"}
+    ]
+  },
+  "2512.09103v1": {
+    "titleJa": "頑健なデータ帰属の自然幾何：凸モデルから深層ネットワークまで",
+    "domain": "general",
+    "setting": null,
+    "task": "データ帰属",
+    "taskEn": "Data Attribution",
+    "proposedMethod": "Natural W-TRAK",
+    "datasets": [
+      "CIFAR-10"
+    ],
+    "what": "学習データのどの事例が予測に寄与したかを示すデータ帰属について、凸モデルから深層ネットワークまでを対象に、分布的摂動に対して認証可能な頑健性を持つ枠組みを提案し、モデル自身の特徴共分散から誘導される自然なWasserstein計量を導入している。",
+    "whatEn": "Presents a framework for certified robust data attribution from convex models to deep networks, introducing a Natural Wasserstein metric induced by the model's own feature covariance to eliminate spectral amplification and stabilize attribution estimates.",
+    "novel": "著者らは、モデル自身の特徴共分散から誘導される自然なWasserstein計量を導入することで、深層表現の条件の悪さに起因する感度増幅を解消し、著者らの知る限りニューラルネットワーク帰属に対する初の非自明な認証境界を得た点を主張している。",
+    "novelEn": "The authors claim that the Natural Wasserstein metric, derived from the model's feature covariance, eliminates spectral amplification and, to their knowledge, yields the first non-vacuous certified bounds for neural network attribution.",
+    "method": "凸設定ではWasserstein頑健影響関数（W-RIF）を導出し、深層ネットワークでは自然Wasserstein計量のもとで摂動に対する感度を評価してTRAKスコアの安定性を向上させる。さらに、本解析から生じる自己影響項が帰属の安定性を支配するリプシッツ定数に等しいことを証明し、レバレッジに基づく異常検知の理論的根拠を与えるとしている。",
+    "methodEn": "For convex models, derives Wasserstein-Robust Influence Functions (W-RIF); for deep networks, uses the Natural Wasserstein metric to reduce the sensitivity of TRAK scores. The authors prove that the Self-Influence term equals the Lipschitz constant governing attribution stability.",
+    "validation": "CIFAR-10とResNet-18での実験において、自然W-TRAKは順位ペアの68.7%を認証できたのに対し、ユークリッド基準のベースラインは0%であったと報告している。また、自己影響によるラベルノイズ検出はAUROC 0.970に達し、学習データの上位20%を調べるだけで破損ラベルの94.1%を特定したとしている。",
+    "validationEn": "On CIFAR-10 with ResNet-18, Natural W-TRAK certifies 68.7% of ranking pairs versus 0% for Euclidean baselines; Self-Influence reaches 0.970 AUROC for label noise detection, identifying 94.1% of corrupted labels within the top 20% of training data.",
+    "discussion": "アブストラクトには、他のデータセットやアーキテクチャへの一般化、計算コスト、報告された設定を超える認証保証の範囲に関する記載はない。",
+    "discussionEn": "The abstract does not address generalization to other datasets or architectures, computational cost, or the scope of the certification guarantees beyond the reported setting.",
+    "abstractJa": "データ帰属手法は、モデルの予測に対してどの学習事例が責任を負っているかを特定するが、分布的摂動に対する感度は実用上の信頼性を損なう。本論文では、凸モデルから深層ネットワークまでを対象とする、認証付き頑健な帰属のための統一的枠組みを提示する。凸設定に対しては、証明可能なカバレッジ保証を備えたWasserstein頑健影響関数（W-RIF）を導出する。深層ネットワークについては、ユークリッド認証がスペクトル増幅によって無意味になることを示す。スペクトル増幅とは、深層表現が本来持つ条件の悪さによってリプシッツ境界が10,000倍以上に膨らむメカニズムである。これは、標準的なTRAKスコアが点推定としては正確であるにもかかわらず、幾何学的には脆弱である理由を説明する。単純なユークリッド頑健性解析では認証率が0%となる。我々の主要な貢献は、モデル自身の特徴共分散によって誘導される幾何学において摂動を測る自然Wasserstein計量である。これによりスペクトル増幅が解消され、最悪ケースの感度が76倍削減され、帰属推定が安定化する。ResNet-18を用いたCIFAR-10では、自然W-TRAKは順位ペアの68.7%を認証できるのに対し、ユークリッド基準のベースラインは0%である。我々の知る限り、これはニューラルネットワークの帰属に対する初の非自明な認証境界である。さらに、本解析から生じる自己影響項が、帰属の安定性を支配するリプシッツ定数に等しいことを証明し、レバレッジに基づく異常検知に理論的根拠を与える。経験的には、自己影響はラベルノイズ検出においてAUROC 0.970を達成し、学習データの上位20%を調べるだけで破損ラベルの94.1%を特定する。",
+    "nextReads": [
+      {"label": "Understanding Black-box Predictions via Influence Functions (2017)", "id": "1703.04730"},
+      {"label": "TRAK: Attributing Model Behavior at Scale (2023)", "id": "2303.14186"},
+      {"label": "Wasserstein Distributionally Robust Optimization: Theory and Applications in Machine Learning (2019)", "id": null}
+    ]
+  }
+}

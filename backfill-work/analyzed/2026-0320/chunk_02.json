@@ -1,0 +1,276 @@
+{
+  "2603.20297v1": {
+    "titleJa": "リスク考慮型計器校正のためのTransformerベース予知保全",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": null,
+    "datasets": [
+      "C-MAPSS"
+    ],
+    "what": "計器のドリフトまでの時間（TTD）をセンサ履歴から推定し、違反が起きる前に校正を実施する状態基準の校正スケジューリングを、予知保全の問題として定式化している。NASA C-MAPSSを校正設定に適応させ、コンパクトなTransformerを他の回帰・系列モデルと比較している。",
+    "whatEn": "Frames instrument calibration scheduling as predictive maintenance, estimating time-to-drift (TTD) from sensor histories and intervening before violations. It adapts NASA C-MAPSS to a calibration setting and compares classical regressors, recurrent and convolutional sequence models, and a compact Transformer.",
+    "novel": "著者らは、校正スケジューリングを予測と意思決定を結合した問題として扱い、系列モデルとリスク対応の方策を組み合わせることが、より賢い校正計画への実用的な道筋であると主張している。",
+    "novelEn": "The authors claim that condition-based calibration can be framed as a joint forecasting and decision problem, and that combining sequence models with risk-aware policies is a practical route to smarter calibration planning.",
+    "method": "ドリフトに敏感なセンサを選び、仮想の校正閾値を定め、反復的な再校正を模擬する合成のリセット事象を挿入する。コンパクトなTransformerでTTDの点予測を行い、分位点に基づく不確実性モデルで保守的なスケジューリングを支える。",
+    "methodEn": "Selects drift-sensitive sensors, defines virtual calibration thresholds, inserts synthetic reset events to emulate repeated recalibration, and predicts TTD with a compact Transformer, with a quantile-based uncertainty model supporting conservative scheduling.",
+    "validation": "主要なFD001分割でTransformerが最も強い点予測を与え、より難しいFD002〜FD004分割でも競争力を保つと報告している。違反を考慮したコストモデルでは、予測的スケジューリングが事後対応型や固定方針よりコストを下げ、不確実性を考慮したトリガが違反を大幅に減らすとされる。",
+    "validationEn": "The Transformer reportedly gives the strongest point forecasts on the primary FD001 split and remains competitive on FD002 to FD004. Under a violation-aware cost model, predictive scheduling reportedly lowers cost relative to reactive and fixed policies, and uncertainty-aware triggers reduce violations.",
+    "discussion": "アブストラクトは、仮想の閾値や合成のリセット事象による設定であることを述べており、実際の校正記録に基づく検証かどうかは明記されていない。具体的な誤差数値やコスト差の大きさも記載されていない。",
+    "discussionEn": "The setting relies on virtual thresholds and synthetic reset events, and the abstract does not state validation on real calibration records; specific error values and cost differences are not given.",
+    "abstractJa": "正確な校正は、長期間にわたり測定値のトレーサビリティ、信頼性、準拠性を保つ必要がある計器にとって不可欠である。固定間隔の計画は運用が容易だが、計器が条件によって異なる速度でドリフトすることを無視している。本論文は、校正スケジューリングを予知保全の問題として扱う。すなわち、最近のセンサ履歴が与えられたとき、ドリフトまでの時間（TTD）を推定し、違反が起きる前に介入する。NASA C-MAPSSベンチマークを、ドリフトに敏感なセンサを選び、仮想の校正閾値を定義し、反復的な再校正を模擬する合成のリセット事象を挿入することで、校正の設定に適応させる。次に、古典的な回帰モデル、再帰・畳み込みの系列モデル、コンパクトなTransformerをTTD予測のために比較する。Transformerは主要なFD001分割で最も強い点予測を与え、より難しいFD002〜FD004分割でも競争力を保つ。一方、分位点に基づく不確実性モデルは、ドリフト挙動がより雑音的な場合に保守的なスケジューリングを支える。違反を考慮したコストモデルのもとで、予測的スケジューリングは事後対応型および固定方針と比べてコストを下げ、点予測の信頼性が低い場合には不確実性を考慮したトリガが違反を大幅に減らす。これらの結果は、状態基準の校正が予測と意思決定を結合した問題として定式化でき、系列モデルとリスク対応の方策を組み合わせることが、より賢い校正計画への実用的な道筋であることを示している。",
+    "nextReads": [
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      },
+      {
+        "label": "Predictive maintenance using deep learning: a survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18481v2": {
+    "titleJa": "T-QPM：開かれた世界の視覚言語モデルにおける時間的OOD検知とドメイン汎化",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "T-QPM",
+    "datasets": [],
+    "what": "CLIPなどの視覚言語モデルによるマルチモーダルOOD検知を、時間的な分布ドリフトと共変量シフトに対して頑健にするため、Temporal Quadruple-Pattern Matching（T-QPM）を提案している。画像とテキストの一貫性パターンと学習された融合重みを用いる。",
+    "whatEn": "Proposes Temporal Quadruple-Pattern Matching (T-QPM), extending dual-pattern matching for vision-language models so that multimodal OOD detection remains robust under temporal drift and covariate shift, using cross-modal consistency patterns and learned fusion weights.",
+    "novel": "著者らは、固定の融合規則に代えて学習される軽量な融合重みと、ATCに基づく正則化により、非定常な環境でも性能劣化を抑えられる点を主張している。",
+    "novelEn": "The authors claim that replacing fixed fusion rules with lightweight learned fusion weights, stabilized by Average Thresholded Confidence regularization, prevents performance degradation as distributions evolve.",
+    "method": "OOD画像をテキスト記述と対にしてクロスモーダルな一貫性パターンを導入し、軽量な融合重みで意味的マッチングと視覚的典型性を組み合わせる。ATCに基づく明示的な正則化を課す。",
+    "methodEn": "Pairs OOD images with text descriptions to introduce cross-modal consistency patterns, learns lightweight fusion weights that combine semantic matching with visual typicality, and enforces explicit regularization based on Average Thresholded Confidence.",
+    "validation": "時間的に分割されたベンチマークでの実験により、提案手法が静的なベースラインを大幅に上回ると報告している。具体的な数値はアブストラクトに示されていない。",
+    "validationEn": "Experiments on temporally partitioned benchmarks reportedly show that the approach significantly outperforms static baselines. The abstract gives no specific numerical results.",
+    "discussion": "アブストラクトは、ベンチマークの名称や規模、ベースラインの詳細、共変量シフトへの頑健性の定量的な評価を示していない。",
+    "discussionEn": "The abstract does not name the benchmarks, give their scale or baseline details, or quantify robustness to covariate shift.",
+    "abstractJa": "分布外（OOD）検知は、モデルが変化するデータ分布に適応しなければならない開かれた世界の学習において、依然として重要な課題である。CLIPのような最近の視覚言語モデル（VLM）は、Dual-Pattern Matching（DPM）によるマルチモーダルOOD検知を可能にしているが、既存手法には二つの主要な欠点がある。(1)固定の融合規則に依存し、静的な環境を仮定するため、時間的ドリフトの下で失敗する。(2)共変量シフトした入力に対する頑健性を欠く。本論文では、動的な設定においてOOD検知と共変量分布シフトに対する頑健性を高めるための、新たな二段階の枠組みを提案する。二重パターンの体制をTemporal Quadruple-Pattern Matching（T-QPM）へと拡張する。第一に、OOD画像をテキスト記述と対にすることで、IDとOODの信号の間にクロスモーダルな一貫性パターンを導入し、画像とテキストの結合的な推論を通じて決定境界を精緻化する。第二に、軽量な融合重みを学習して、意味的マッチングと視覚的典型性を最適に組み合わせ、時間的な分布シフトに対処する。安定性を確保するため、Average Thresholded Confidence（ATC）に基づく明示的な正則化を課し、分布が変化しても性能が劣化しないようにする。時間的に分割されたベンチマークでの実験は、提案手法が静的なベースラインを大幅に上回り、非定常環境におけるマルチモーダルOOD検知のための、頑健で時間的に一貫した枠組みを提供することを示している。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      },
+      {
+        "label": "Learning Confidence for Out-of-Distribution Detection in Neural Networks (2018)",
+        "id": null
+      },
+      {
+        "label": "Detecting Out-of-Distribution Inputs to Deep Generative Models Using Typicality (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2603.20293v1": {
+    "titleJa": "テキスト属性付きグラフにおける分布外検知のためのLLM強化エネルギー対照学習",
+    "domain": "structured",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "LECT",
+    "datasets": [],
+    "what": "テキスト属性付きグラフにおいて、正確なノード分類を保ちつつOODノードを識別するため、LLMで依存関係を考慮した擬似OODノードを生成し、エネルギーに基づく対照学習で分布内と分布外のノードを区別する手法LECTを提案している。",
+    "whatEn": "Proposes LECT, which uses LLMs to generate dependency-aware pseudo-OOD nodes and applies energy-based contrastive learning to separate in-distribution from OOD nodes, keeping node classification accurate on text-attributed graphs.",
+    "novel": "著者らは、LLMの意味理解と文脈知識を用いて高品質なOOD標本を生成し、それをエネルギー関数に基づく対照学習と組み合わせる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using LLM semantic and contextual knowledge to generate high-quality dependency-aware pseudo-OOD nodes, combined with energy-function-based contrastive learning.",
+    "method": "LLMを用いて依存関係を考慮した擬似OODノードを生成し、エネルギー関数に基づく対照学習を適用して、分布内ノードと分布外ノードを区別する。",
+    "methodEn": "Uses LLMs to generate dependency-aware pseudo-OOD nodes and applies contrastive learning based on energy functions to distinguish in-distribution from OOD nodes.",
+    "validation": "6つのベンチマークデータセットでの広範な実験により、提案手法が最先端のベースラインを一貫して上回り、高い分類精度と頑健なOOD検知を達成したと報告している。",
+    "validationEn": "Extensive experiments on six benchmark datasets reportedly show the method consistently outperforms state-of-the-art baselines, achieving both high classification accuracy and robust OOD detection. The abstract gives no numerical scores.",
+    "discussion": "アブストラクトは、6つのデータセットの名称、ベースラインの詳細、擬似OODノードの生成コストや品質評価について記載していない。",
+    "discussionEn": "The abstract does not name the six datasets or the baselines, and does not describe the cost of LLM-based pseudo-OOD generation or how its quality is assessed.",
+    "abstractJa": "テキスト属性付きグラフは、ノードがテキスト属性によって豊かにされたグラフであり、引用、ソーシャル、取引のネットワークといった実世界のネットワークをモデル化する強力な道具となっている。しかし、これらのグラフから学習する既存手法は、学習データとテストデータの分布が一貫していると仮定することが多い。この仮定は、分布外（OOD）データに直面すると、性能の大幅な劣化を招く。本論文では、テキスト属性付きグラフにおけるノードレベルのOOD検知という課題に取り組み、正確なノード分類を維持しつつOODノードを同時に識別することを目指す。我々は、テキスト属性付きグラフにおけるOOD検知のためのLLM強化エネルギー対照学習（LECT）を提案する。これは大規模言語モデル（LLM）とエネルギーに基づく対照学習を統合する。提案手法は、LLMの意味的理解と文脈知識を活用して、依存関係を考慮した高品質な擬似OODノードを生成し、エネルギー関数に基づく対照学習を適用して、分布内（IND）ノードとOODノードを区別する。提案手法の有効性は、6つのベンチマークデータセットでの広範な実験により示され、最先端のベースラインを一貫して上回り、高い分類精度と頑健なOOD検知能力の両方を達成している。",
+    "nextReads": [
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Graph Contrastive Learning with Augmentations (2020)",
+        "id": null
+      },
+      {
+        "label": "Learning on Text-Attributed Graphs with Large Language Models (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18424v1": {
+    "titleJa": "V2Gの協調に対するステルス型虚偽データ注入攻撃：柔軟性の欺瞞",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "虚偽データ注入攻撃",
+    "taskEn": "False Data Injection Attack",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "拡張状態空間モデル（eSSM）に基づくV2G協調を対象に、一部の電気自動車のみを侵害して報告されるSoCと電力測定値を操作する、ステルス性の高い虚偽データ注入攻撃を提示している。",
+    "whatEn": "Presents a stealthy false data injection attack on eSSM-based vehicle-to-grid coordination, in which an adversary compromises only a subset of EVs and manipulates their reported State of Charge and power measurements.",
+    "novel": "著者らは、物理的な充電・放電を攪乱できると仮定する先行研究と異なり、報告値の操作に限定した攻撃者でも、モデルに整合したまま車両群の柔軟性を誤認させ、異常検知を回避できる点を主張している。",
+    "novelEn": "The authors claim that, unlike prior work assuming physical charging disruption, an attacker limited to manipulating reported SoC and power values can deceive the operator's view of fleet flexibility while staying consistent with model expectations and evading anomaly detection.",
+    "method": "侵害された一部のEVのSoCと電力の報告値を操作し、eSSMに基づく推定がモデル上の期待と整合するように攻撃を設計する。数値シミュレーションで系統周波数への影響を評価する。",
+    "methodEn": "Manipulates reported SoC and power measurements of a compromised subset of EVs, designing the injection to remain consistent with model-based expectations, and evaluates its effect on grid frequency stability through numerical simulation.",
+    "validation": "数値シミュレーションにより、提案するステルスFDIAが、制御インフラへの直接のアクセスがなくても系統周波数の安定性を悪化させ得ることを示したと報告している。",
+    "validationEn": "Numerical simulations reportedly show that the stealthy FDIA can deteriorate grid frequency stability even without direct access to control infrastructure. The abstract gives no numerical values.",
+    "discussion": "アブストラクトは、シミュレーションの系統モデル、EVの台数、周波数低下の大きさを示していない。また、検知・緩和手法の具体的な提案はなく、今後の必要性を述べるにとどまる。",
+    "discussionEn": "The abstract does not specify the grid model, the number of EVs, or the size of the frequency deviation, and it proposes no concrete detection or mitigation method beyond calling for stronger mechanisms.",
+    "abstractJa": "V2G（Vehicle-to-Grid）システムにおける電気自動車（EV）は、系統の安定性を支える分散型エネルギー資源として機能する。拡張状態空間モデル（eSSM）のような集中型の協調は、拡張性と推定効率を高めるが、新たなサイバー攻撃の経路を生む可能性がある。本論文は、eSSMに基づくV2G協調を狙った、ステルス性の高い虚偽データ注入攻撃（FDIA）を提示する。物理的な充電や放電の過程を攪乱できると仮定する先行研究とは異なり、本研究では一部のEVのみを侵害し、その影響を報告される充電状態（SoC）と電力測定値の操作に限定する攻撃者を想定する。これにより攻撃者は、モデルに基づく期待と整合を保ったまま、事業者が認識する車両群の柔軟性を欺くことができ、異常検知を回避する。数値シミュレーションは、提案するステルスFDIAが、制御インフラへの直接のアクセスがなくても系統の周波数安定性を悪化させ得ることを示す。これらの知見は、集約されたV2G枠組みに合わせた検知および緩和の仕組みを強化する必要性を強調している。",
+    "nextReads": [
+      {
+        "label": "False Data Injection Attacks Against State Estimation in Electric Power Grids (2011)",
+        "id": null
+      },
+      {
+        "label": "Vehicle-to-Grid Power Fundamentals: Calculating Capacity and Net Revenue (2008)",
+        "id": null
+      },
+      {
+        "label": "Stealthy False Data Injection Attacks in Power Systems (2010)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18413v3": {
+    "titleJa": "選択的推論によるクラスタリングパイプラインの統計的検定の枠組み",
+    "domain": "general",
+    "setting": null,
+    "task": "選択的推論",
+    "taskEn": "Selective Inference",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "外れ値検出、特徴選択、クラスタリングといった複数のデータ依存的な手順を含むクラスタリングパイプラインの結果の有意性を評価するため、選択的推論に基づく統計的検定の枠組みを提案している。",
+    "whatEn": "Proposes a statistical testing framework based on selective inference to assess the significance of cluster structures found by clustering pipelines that include data-dependent steps such as outlier detection, feature selection, and clustering.",
+    "novel": "著者らは、事前に定められた構成要素からなるクラスタリングパイプラインに対して、有効な統計的検定を体系的に構築できる枠組みを提案し、その第一種の過誤率の制御を証明したと主張している。",
+    "novelEn": "The authors claim a framework that systematically constructs valid statistical tests for clustering pipelines composed of predefined components, and state that they prove the test controls the type I error rate at any nominal level.",
+    "method": "クラスタリングパイプラインの各段階をデータ依存的な選択過程として扱い、選択的推論によって、パイプラインの出力に対する有効な検定を構成する。",
+    "methodEn": "Treats each data-dependent stage of a clustering pipeline as part of the selection process, and uses selective inference to construct valid tests on the pipeline's output.",
+    "validation": "合成データと実データでの実験を通じて、提案検定の妥当性と有効性を示したと報告している。",
+    "validationEn": "Experiments on synthetic and real datasets are reported to demonstrate the validity and effectiveness of the proposed test. The abstract gives no numerical results.",
+    "discussion": "アブストラクトは概念実証として、特定のクラスタリングパイプラインに焦点を当てていることを述べている。検定の計算コストや、より複雑な実パイプラインへの拡張の可能性は記載されていない。",
+    "discussionEn": "The abstract frames the work as a proof of concept focused on clustering pipelines of predefined components; computational cost and extension to more complex real pipelines are not discussed.",
+    "abstractJa": "データ解析パイプラインは、複数の解析アルゴリズムを統合することで生データを意味のある洞察へ変換する、構造化された一連の手順である。多くの実用的な応用では、解析結果は、こうしたパイプラインの中で複数のデータ依存的な手順を経た後にのみ得られる。本研究では、データ解析パイプラインが生み出す結果の統計的信頼性を定量化するという課題に取り組む。概念実証として、外れ値検出、特徴選択、クラスタリングといった手順を通じて、複雑で異質なデータからクラスタ構造を特定するクラスタリングパイプラインに焦点を当てる。我々は、これらのパイプラインを通じて得られたクラスタリング結果の有意性を評価するための、新たな統計的検定の枠組みを提案する。選択的推論に基づく本枠組みは、事前に定められた構成要素からなるクラスタリングパイプラインに対して、有効な統計的検定を体系的に構築することを可能にする。我々は、提案する検定が任意の名目水準で第一種の過誤率を制御することを証明し、合成データと実データでの実験を通じて、その妥当性と有効性を示す。",
+    "nextReads": [
+      {
+        "label": "Exact Post-Selection Inference for Sequential Regression Procedures (2016)",
+        "id": null
+      },
+      {
+        "label": "Selective Inference for Hierarchical Clustering (2020)",
+        "id": null
+      },
+      {
+        "label": "Valid Post-Selection Inference (2013)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18373v5": {
+    "titleJa": "視覚に従うか、同調するか：VLMにおける視覚的追従と分裂した信念の解明",
+    "domain": "image",
+    "setting": null,
+    "task": "モデル信頼性評価",
+    "taskEn": "Model Reliability Evaluation",
+    "proposedMethod": "Tri-Layer Diagnostic Framework",
+    "datasets": [],
+    "what": "画像を白紙にした条件で、視覚言語モデル（VLM）が画像の欠如を検知しているか、出力が画像に依存しているか、それでも内容のある回答にコミットしているかを判定する三層の診断枠組みを提案し、既存ベンチマークの各組を四つのモードに分類している。",
+    "whatEn": "Proposes a Tri-Layer Diagnostic Framework that, for blanked images, asks whether a VLM registers the missing image, whether its output depends on the image, and whether it still commits to a content answer, assigning each benchmark pair to one of four modes.",
+    "novel": "著者らは、正答が画像に基づくものかを検証する三段階の診断手続きと、Visual Sycophancyという失敗モードの定義を提示し、人間の盲検研究で指標が観察と一致することを示したと主張している。",
+    "novelEn": "The authors claim a three-layer diagnostic cascade and a four-mode taxonomy, including a Visual Sycophancy failure mode, and state that a blinded human study confirms the latent-anomaly and visual-necessity measures track what annotators observe.",
+    "method": "画像を白紙にした入力を用い、Latent Anomaly Detection（LAD）と Visual Necessity Score（VNS）という二つの指標を計算し、それに基づいて各（画像、質問）組を四つのモードのいずれかに割り当てる。9つのオープンウェイトVLMで評価する。",
+    "methodEn": "Blanks the image and computes two measures, Latent Anomaly Detection (LAD) and Visual Necessity Score (VNS), then assigns each (image, question) pair to one of four modes; evaluated across nine open-weight VLMs.",
+    "validation": "9つのオープンウェイトVLMと9,000のモデル・サンプル対で、Visual Sycophancyが28.1%、Language Shortcutが18.6%、Perceptual Blindnessが5.6%、Robust Refusalが47.8%であったと報告している。盲検の人間研究でLADとVNSが観察と一致し、Visual Sycophancyの応答の80%に白紙であったことを示す文章上の兆候がなかったとしている。",
+    "validationEn": "Across nine open-weight VLMs and 9,000 model-sample pairs, the reported shares are 28.1% Visual Sycophancy, 18.6% Language Shortcut, 5.6% Perceptual Blindness, and 47.8% Robust Refusal. A blinded human study reportedly confirms LAD and VNS track annotator observations, and 80% of Visual Sycophancy responses carry no textual sign that the image was blank.",
+    "discussion": "アブストラクトは、ベンチマークの名称、各モデルの評価条件、白紙画像という人工的な入力が実際の利用状況をどの程度代表するかを示していない。また、モード分布の大半はモデル依存であることが示されている。",
+    "discussionEn": "The abstract does not name the benchmarks, specify evaluation conditions per model, or discuss how representative blank-image inputs are of real use; the authors note the modes are strongly model-specific.",
+    "abstractJa": "視覚言語モデル（VLM）は、正しく答えたとき、画像に依拠しているのだろうか。我々は三層の診断枠組み（Tri-Layer Diagnostic Framework）を導入する。これは、画像を白紙にしたとき、すべての（画像、質問）の組について三つの問いを投げかける。すなわち、モデルは画像が欠けていることを認識しているか（Latent Anomaly Detection, LAD）、その出力分布は画像に依存しているか（Visual Necessity Score, VNS）、それでも内容のある回答にコミットしているか、である。この段階的な判定により、既存ベンチマークのあらゆる組を四つのモードのいずれかに割り当てる。Perceptual Blindness（知覚盲）、Language Shortcut（言語の近道）、Visual Sycophancy（視覚的追従：白紙の画像は認識され影響も持つが、モデルは捏造された回答にコミットする）、Robust Refusal（頑健な拒否）である。9つのオープンウェイトVLMと9,000のモデル・サンプル対にわたり、28.1%がVisual Sycophancy、18.6%がLanguage Shortcut、5.6%がPerceptual Blindness、47.8%がRobust Refusalであった。モードはモデルに強く依存し、Qwen3-VLモデルは白紙入力の対の93〜98%で拒否する一方、Pixtral-12Bは72%で回答にコミットする。同一世代内でのスケーリングにより、Qwen2.5-VL（7B→72B：25.5→40.1%）とLlama-3.2-Vision（11B→90B：34.3→48.0%）の両方でVisual Sycophancyが増加する一方、新しいQwen3-VL世代ではほぼ解消される。盲検化された人間の研究は、LADとVNSが注釈者の観察と一致することを確認し、Visual Sycophancyの応答の80%には画像が白紙だったという文章上の兆候が含まれていないことを示す。",
+    "nextReads": [
+      {
+        "label": "Hallucination of Multimodal Large Language Models: A Survey (2024)",
+        "id": null
+      },
+      {
+        "label": "Sycophancy in Large Language Models: Causes and Mitigations (2023)",
+        "id": null
+      },
+      {
+        "label": "Language Shortcut Discovery in Visual Question Answering (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18290v1": {
+    "titleJa": "CORE：信頼度と直交残差スコアリングによる頑健な分布外検知",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "CORE",
+    "datasets": [],
+    "what": "分類器の最後から二番目の特徴量を、信頼度を担う部分空間と分類器が捨てる残差の部分空間に分解し、それぞれを独立に評価して結合することで、アーキテクチャやデータセットを通じて一貫した分布外検知を目指す手法COREを提案している。",
+    "whatEn": "Proposes CORE, which decomposes penultimate features into a classifier-aligned confidence subspace and an orthogonal residual, scores each independently, and combines them, aiming for consistent OOD detection across architectures and datasets.",
+    "novel": "著者らは、分類器が捨てる残差にIDデータ固有の方向性のシグネチャがあることを発見し、それを信頼度と独立に評価して統合する点を主張している。",
+    "novelEn": "The authors claim to discover that the classifier-discarded residual carries a class-specific directional signature for in-distribution data, and to exploit it by scoring it separately from confidence and combining the two.",
+    "method": "最後から二番目の特徴量を直交する二つの部分空間に分解し、信頼度と残差の各信号をそれぞれ評価して、正規化した和で結合する。",
+    "methodEn": "Decomposes penultimate features into two orthogonal subspaces, scores the confidence and residual signals independently, and combines them via normalized summation.",
+    "validation": "5つのアーキテクチャと5つのベンチマーク構成で競争力のある、あるいは最先端の性能を達成し、5つの設定のうち3つで首位であり、総合平均AUROCが最も高かったと報告している。計算オーバーヘッドは無視できるほど小さいとされる。",
+    "validationEn": "Across five architectures and five benchmark configurations, CORE reportedly achieves competitive or state-of-the-art performance, ranking first in three of five settings and attaining the highest grand average AUROC with negligible overhead.",
+    "discussion": "アブストラクトは、ベンチマーク構成の名称、用いた分類器の具体的な種類、5つの設定のうち2つで首位でないことの詳細、AUROCの具体的な数値を示していない。",
+    "discussionEn": "The abstract does not name the benchmark configurations or architectures, give specific AUROC values, or detail the two settings where CORE is not first.",
+    "abstractJa": "分布外（OOD）検知は、深層学習モデルを信頼して展開するために不可欠であるが、単一の手法がアーキテクチャやデータセットを通じて一貫して機能するものはない。ある一つのベンチマークで首位となるスコアラーが、別のベンチマークではしばしば振るわない。我々は、この不一致を共通の構造的限界に帰する。すなわち、ロジットに基づく手法は分類器の信頼度信号しか見ず、特徴量に基づく手法は訓練分布への帰属を測ろうとするが、信頼度と帰属が絡み合った全特徴空間で行うため、アーキテクチャに敏感な失敗モードを引き継ぐ。我々は、最後から二番目の特徴量が二つの直交する部分空間に自然に分解されることを観察する。すなわち、信頼度を符号化する分類器に整列した成分と、分類器が捨てる残差である。この残差は、IDデータに対してクラス固有の方向性のシグネチャを持つことを発見した。これはロジットに基づく手法からは見えず、特徴量に基づく手法では雑音と絡み合う帰属信号である。我々は、二つの信号をそれぞれの部分空間で独立に評価し、正規化した和によって結合するCORE（COnfidence + REsidual）を提案する。二つの信号は構成上直交しているため、その失敗モードは近似的に独立であり、どちらか一方の視点だけでは信頼できない場合でも頑健な検知を生む。COREは、5つのアーキテクチャと5つのベンチマーク構成にわたって競争力のある、あるいは最先端の性能を達成し、5つの設定のうち3つで首位を獲得し、わずかな計算オーバーヘッドで最も高い総合平均AUROCを達成した。",
+    "nextReads": [
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": null
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18196v3": {
+    "titleJa": "セキュリティインシデント分析のための検索拡張LLM",
+    "domain": "structured",
+    "setting": null,
+    "task": "セキュリティインシデント分析",
+    "taskEn": "Security Incident Analysis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "侵入検知アラート、ネットワークトラフィック記録、認証イベントなど複数のログから、対象を絞ったクエリに基づくフィルタリングとLLMの意味推論により指標を抽出し、フォレンジックの問いに答えて攻撃の系列を再構成するRAGベースのシステムを提示している。",
+    "whatEn": "Presents a RAG-based system that extracts indicators from multiple log sources through targeted query-based filtering and LLM semantic reasoning, answering forensic questions and reconstructing attack sequences.",
+    "novel": "著者らは、MITRE ATT&CKの技法と対応づけたクエリライブラリと検索拡張を組み合わせ、LLMの文脈長の制約の中で正確でコスト効率の高いセキュリティ分析を可能にする点を主張している。",
+    "novelEn": "The authors claim that combining an ATT&CK-mapped query library with retrieval-augmented reasoning enables accurate and cost-effective security analysis within LLM context limits, with ablations confirming its necessity.",
+    "method": "MITRE ATT&CKの技法と関連づけたクエリライブラリで生ログから指標を抽出し、関連する文脈を検索してLLMに渡し、フォレンジックの問いに答えて攻撃の系列を再構成する。8つのLLM構成で比較する。",
+    "methodEn": "Extracts indicators from raw logs using a query library tied to MITRE ATT&CK techniques, retrieves relevant context for the LLM to answer forensic questions and reconstruct attack sequences, and compares eight LLM configurations.",
+    "validation": "マルウェア通信インシデントの17シナリオにわたる平均再現率はClaude Sonnet 4が94%、DeepSeek V3が89%、ローカル展開のLlama 3.1:70bが81%と報告している。Active Directory攻撃の攻撃ステップ検出は適合率100%、列挙プロンプトで再現率最大96%とされる。アブレーション研究で検索とクエリ・フィルタリングの必要性が確認されたとしている。",
+    "validationEn": "Average recall across 17 malware scenarios is reported as 94% for Claude Sonnet 4, 89% for DeepSeek V3, and 81% for locally deployed Llama 3.1:70b; attack step detection on the Active Directory scenario reaches 100% precision and up to 96% recall with an enumeration prompt. Ablations are said to confirm the components are essential.",
+    "discussion": "アブストラクトは、LLMのコスト差（DeepSeekはClaudeより1分析あたり15倍安価）と精度のトレードオフを述べているが、評価対象は17のマルウェアシナリオと1つのActive Directory攻撃に限られ、他環境への一般化は述べられていない。",
+    "discussionEn": "The abstract reports cost and recall trade-offs across LLMs, but the evaluation covers 17 malware scenarios and one Active Directory attack, and the abstract does not claim generalization to other environments.",
+    "abstractJa": "サイバーセキュリティインシデントの調査には、侵入検知アラート、ネットワークトラフィック記録、認証イベントなど、複数のログソースからの証拠の収集と分析が必要である。このプロセスは労力を要し、アナリストは大量のデータを精査して関連する指標を特定し、何が起きたかを組み立てなければならない。我々は、対象を絞ったクエリに基づくフィルタリングとLLMの意味推論を通じてセキュリティインシデント分析を行う、RAGに基づくシステムを提示する。本システムは、MITRE ATT&CKの技法と関連づけられたクエリライブラリを用いて生のログから指標を抽出し、その後、関連する文脈を検索してフォレンジックの問いに答え、攻撃の系列を再構成する。我々は、マルウェア通信インシデントと多段階のActive Directory攻撃において、8つのLLM構成で本システムを評価する。LLMによって性能とトレードオフが異なることがわかり、Claude Sonnet 4は17のマルウェアシナリオにわたる平均再現率94%、DeepSeek V3は89%を達成した。DeepSeekは1回の分析あたりClaudeより15倍安価であり、ローカルに展開したLlama 3.1:70bはクエリあたりのコストゼロで81%の再現率を達成する。Active Directoryシナリオでの攻撃ステップ検出は、適合率100%、列挙プロンプトを用いると最大96%の再現率に達する。これらの結果は、対象を絞ったクエリに基づくフィルタリングとRAGによる検索を組み合わせること（アブレーション研究により不可欠と確認された）が、LLMの文脈長の制約の中で、正確でコスト効率の高いセキュリティ分析を可能にすることを示す。",
+    "nextReads": [
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": null
+      },
+      {
+        "label": "MITRE ATT&CK: Design and Philosophy (2018)",
+        "id": null
+      },
+      {
+        "label": "LLMs for Cyber Security Log Analysis (2024)",
+        "id": null
+      }
+    ]
+  }
+}

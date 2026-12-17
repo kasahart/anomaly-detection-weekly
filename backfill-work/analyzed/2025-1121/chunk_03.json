@@ -1,0 +1,211 @@
+{
+  "2511.14422v2": {
+    "titleJa": "U字型分割連合学習におけるサーバ強制型電子透かし",
+    "domain": "general",
+    "setting": null,
+    "task": "モデル透かし",
+    "taskEn": "Model Watermarking",
+    "proposedMethod": "Sigil",
+    "datasets": [],
+    "what": "U字型分割連合学習（U-SFL）において、クライアント機器上に置かれるプロプライエタリなモデルのセグメントが不正に複製・再配布されるリスクに対し、サーバ側から強制できる電子透かし枠組みSigilを提案している。",
+    "whatEn": "Proposes Sigil, a server-enforced watermarking framework for U-shaped split federated learning (U-SFL), to protect proprietary model segments residing on client devices against unauthorized copying and redistribution.",
+    "novel": "著者らは、サーバがクライアントの生データ・ラベル・モデルパラメータに直接アクセスできず、悪意のあるクライアントが透かし埋め込みを拒否しうる状況でも、サーバ側だけで透かしを強制できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in enforcing watermarks from the server side, without access to client data, labels, or parameters and without client-side watermarking operations, even when malicious clients may refuse to embed watermarks.",
+    "method": "サーバから見える活性化空間に秘密の透かし制約を定義し、学習中にクライアントへ返す勾配へ透かし勾配を注入して透かしを埋め込む。透かし勾配は主タスクの勾配に対して適応的にクリップされ、主タスクへの干渉と勾配異常検知器による検出可能性を抑える。",
+    "methodEn": "Defines a secret watermark constraint in the server-visible activation space and injects a watermark gradient into the gradients returned to clients during training. The watermark gradient is adaptively clipped relative to the main-task gradient to limit interference and detectability.",
+    "validation": "2つのデータセットと4つのモデルアーキテクチャでの実験において、主タスクの精度への影響は限定的なまま高い透かし検出率を示し、評価した除去攻撃に対する頑健性と、評価した勾配異常検知器に対する秘匿性があると報告している。",
+    "validationEn": "Experiments on two datasets and four model architectures reportedly show high watermark detection rates with limited impact on task accuracy, robustness against the evaluated removal attacks, and stealthiness against the evaluated gradient anomaly detector.",
+    "discussion": "アブストラクトでは、評価した除去攻撃と勾配異常検知器の範囲を超える攻撃への頑健性は扱われていない。使用したデータセットやモデル構造の具体名、数値的な結果も記載されていない。",
+    "discussionEn": "The abstract does not address robustness to attacks beyond the evaluated removal attacks and gradient anomaly detector, and does not name the datasets or architectures or give numerical results.",
+    "abstractJa": "U字型分割連合学習（U-SFL）は、資源が限られたIoT機器が、生データとラベルをローカルに保持したままエッジサーバと協調してモデルを学習することを可能にする。本研究では、提供者が独自のモデルを供給し、そのクライアント側セグメントが参加機器上に置かれるモデルサービス配備を想定する。これにより、不正な複製や再配布のリスクが生じる。これらのセグメントを保護することは困難である。サーバはクライアントのデータ、ラベル、モデルパラメータに直接アクセスできず、また悪意のあるクライアントが透かしの埋め込みを拒否する可能性があるためである。この課題に対処するため、我々はU-SFL向けのサーバ強制型電子透かし枠組みであるSigilを提案する。Sigilはサーバから見える活性化空間に秘密の透かし制約を定義し、学習中に返される勾配へ透かし勾配を注入することで、クライアント側のモデルに透かしを埋め込む。この仕組みは、クライアントの生データやラベルへのアクセスも、クライアント側での透かし操作も必要としない。主タスクへの干渉を抑え、勾配異常検知器による検出可能性を下げるため、Sigilは主タスクの勾配に対する相対量に応じて透かし勾配を適応的にクリップする。2つのデータセットと4つのモデルアーキテクチャでの実験は、主タスクの精度への影響を限定的に保ちつつ高い透かし検出率を示し、評価した除去攻撃に対する頑健性と、評価した勾配異常検知器に対する秘匿性を示している。",
+    "nextReads": [
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)", "id": null},
+      {"label": "Protecting Intellectual Property of Deep Neural Networks with Watermarking (2018)", "id": null},
+      {"label": "Split Learning for Health: Distributed Deep Learning without Sharing Raw Patient Data (2019)", "id": null}
+    ]
+  },
+  "2511.14276v2": {
+    "titleJa": "表形式データ向けタスク非依存埋め込みモデルの比較",
+    "domain": "structured",
+    "setting": null,
+    "task": "表現学習",
+    "taskEn": "Representation Learning",
+    "proposedMethod": null,
+    "datasets": [
+      "ADBench",
+      "TabArena Lite"
+    ],
+    "what": "表形式基盤モデル（TabPFN、TabICL、TabSTAR）から抽出したタスク非依存の表現を、古典的な特徴量エンジニアリングと比較し、外れ値検出と教師あり学習での性能と計算資源を評価している。",
+    "whatEn": "Systematically compares task-agnostic representations from tabular foundation models (TabPFN, TabICL, TabSTAR) with classical feature engineering (TableVectorizer and a sphere model) on outlier detection (ADBench) and supervised learning (TabArena Lite).",
+    "novel": "著者らは、予測性能だけでなく転移可能なタスク非依存の表現そのものに焦点を当て、単純な特徴量エンジニアリングが基盤モデルと同等以上の性能を、大幅に少ない計算資源で達成しうることを示した点を主張している。",
+    "novelEn": "The authors focus on transferable task-agnostic representations rather than direct prediction, and claim that simple feature engineering can match or exceed tabular foundation models while requiring significantly fewer computational resources.",
+    "method": "3種類の表形式基盤モデルから抽出した埋め込みと、古典的な特徴量エンジニアリング（TableVectorizerと球面モデル）による埋め込みを、外れ値検出と教師あり学習のタスクで体系的に比較する。",
+    "methodEn": "Systematically compares embeddings extracted from three tabular foundation models with embeddings from classical feature engineering (TableVectorizer and a sphere model) across outlier detection and supervised learning tasks.",
+    "validation": "外れ値検出（ADBench）と教師あり学習（TabArena Lite）において、単純な特徴量エンジニアリング手法が同等か優れた性能を、表形式基盤モデルより大幅に少ない計算資源で達成したと報告している。",
+    "validationEn": "On outlier detection (ADBench) and supervised learning (TabArena Lite), simple feature engineering methods reportedly achieve comparable or superior performance while requiring significantly fewer computational resources than tabular foundation models.",
+    "discussion": "アブストラクトには、性能差の大きさ、タスクごとの内訳、計算資源の具体的な測定条件は記載されていない。結果は評価に用いたベンチマークとモデル群に限られる。",
+    "discussionEn": "The abstract does not report the magnitude of performance differences, per-task breakdowns, or the exact compute measurement conditions, and the findings are limited to the evaluated benchmarks and models.",
+    "abstractJa": "表形式データ向けの最近の基盤モデルは、文脈内学習によってタスク固有の高い性能を達成している。しかし、これらは表現学習と、タスク固有の推論を単一の資源集約的なネットワークに内包させることで、直接予測に焦点を当てている。本研究は、転移可能でタスク非依存な埋め込み、すなわち表現学習に特に焦点を当てる。表形式基盤モデル（TabPFN、TabICL、TabSTAR）から抽出したタスク非依存の表現を、古典的な特徴量エンジニアリング（TableVectorizerと球面モデル）と体系的に比較し、外れ値検出（ADBench）や教師あり学習（TabArena Lite）といった多様な応用タスクで評価する。単純な特徴量エンジニアリング手法が、表形式基盤モデルよりも大幅に少ない計算資源で、同等または優れた性能を達成することを示す。",
+    "nextReads": [
+      {"label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2022)", "id": null},
+      {"label": "Why do tree-based models still outperform deep learning on typical tabular data? (2022)", "id": null},
+      {"label": "Attention Is All You Need (2017)", "id": null}
+    ]
+  },
+  "2511.14062v1": {
+    "titleJa": "LogPurge：ルール強化フィルタリングによる異常検知のためのログデータ浄化",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "ログ異常検知",
+    "taskEn": "Log Anomaly Detection",
+    "proposedMethod": "LogPurge",
+    "datasets": [],
+    "what": "異常が混入したログ系列から正常な系列の十分な部分集合を自動選択し、異常検知モデルの学習データを作る、コスト考慮型・ルール強化型の浄化枠組みLogPurgeを提案している。",
+    "whatEn": "Proposes LogPurge, a cost-aware, rule-enhanced purification framework that automatically selects a sufficient subset of normal log sequences from contaminated logs to train a log anomaly detection model.",
+    "novel": "著者らは、既存の自動クリーニング手法がログ固有の特性や意味を浄化過程に十分組み込めていない点に対し、LLMとシステムルールを組み合わせた2段階フィルタリングと分割統治戦略によって、この課題を解決できると主張している。",
+    "novelEn": "The authors claim that existing automatic cleaning methods do not fully integrate log-specific characteristics and semantics, and that combining an LLM with system rules in a two-stage, divide-and-conquer filtering process addresses this gap.",
+    "method": "第1段階では、LLMを用いてクラスタ化された異常パターンを除去し、システムルールで LLMによるログ理解を補助する。第2段階では、残った汚染領域を小さな部分問題に分割し、それぞれに第1段階の手順を適用して浄化する。",
+    "methodEn": "In the first stage, an LLM removes clustered anomalous patterns while system rules enhance its understanding of logs. In the second stage, the remaining contaminated regions are decomposed into smaller subproblems, each purified by the first-stage procedure.",
+    "validation": "2つの公開データセットと1つの産業データセットでの実験において、平均98.74％の異常を除去しつつ82.39％の正常サンプルを保持し、公開データセットではF1スコアが従来の教師なしログサンプル選択アルゴリズムに対して35.7％と84.11％向上し、非公開データセットでは149.72％向上したと報告している。",
+    "validationEn": "Experiments on two public datasets and one industrial dataset reportedly remove an average of 98.74% of anomalies while retaining 82.39% of normal samples, with F1 improvements of 35.7% and 84.11% on the public datasets and 149.72% on the private dataset over the latest unsupervised log sample selection algorithms.",
+    "discussion": "アブストラクトには、使用したデータセットの名称、LLMの種類、計算コストの詳細は記載されていない。また、産業データセットの内容や、異常の種類ごとの挙動についての記述はない。",
+    "discussionEn": "The abstract does not name the datasets, the LLM used, or the computational cost, and does not describe the industrial dataset or per-anomaly-type behavior.",
+    "abstractJa": "ログ異常検知は、システム障害を特定し、セキュリティ侵害を未然に防ぐうえで重要であり、大量のログデータ内の不規則なパターンを検出する。サービスの信頼性、性能最適化、データベースのログ分析などの領域に影響を与える。現代のログ異常検知手法は、異常を含まないクリーンなログ系列で深層学習モデルを学習することに依存している。しかし、そのようなクリーンなログを得るには、高コストで手間のかかる人手によるラベル付けが必要であり、既存の自動クリーニング手法は、浄化過程でログ固有の特性と実際の意味を十分に統合できていない。本論文では、コストを考慮したルール強化型の浄化枠組みLogPurgeを提案する。これは汚染されたログ系列から、異常検知モデルを学習させるのに十分な正常ログ系列の部分集合を自動選択する。提案手法は2段階のフィルタリングアルゴリズムからなる。第1段階では、大規模言語モデル（LLM）を用いてクラスタ化された異常パターンを除去し、システムルールを強化してLLMによるシステムログの理解を高める。第2段階では、分割統治戦略を用いて残りの汚染領域をより小さな部分問題に分解し、それぞれを第1段階の手順によって効果的に浄化する。2つの公開データセットと1つの産業データセットでの実験では、平均98.74％の異常を除去しつつ、82.39％の正常サンプルを保持することが示されている。最新の教師なしログサンプル選択アルゴリズムと比較して、公開データセットではF1スコアがそれぞれ35.7％と84.11％向上し、非公開の産業データセットでは149.72％のF1改善を達成しており、本手法の有効性を示している。",
+    "nextReads": [
+      {"label": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning (2017)", "id": null},
+      {"label": "LogBERT: Log Anomaly Detection via BERT (2021)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2511.14040v1": {
+    "titleJa": "ドローン画像における橋梁欠陥検出のための顕著性誘導型深層学習",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ドローン撮影によるコンクリート橋梁画像から、顕著性による欠陥領域の候補提案とYOLOXベースの検出器を組み合わせ、欠陥の検出・局在化・分類を行う2段階の枠組みを提案している。",
+    "whatEn": "Proposes a two-stage framework that detects, localizes, and classifies defects in concrete bridge structures from drone imagery, combining saliency-based defect region proposals with a YOLOX-based detector.",
+    "novel": "著者らは、欠陥が周囲の正常な表面パターンに対して局所的な不連続を示す性質を利用した顕著性による領域提案と、顕著な領域に対する明るさ拡張を組み合わせることで、精度と計算効率を両立させた点を主張している。",
+    "novelEn": "The authors claim novelty in combining saliency-based region proposals, which exploit local discontinuities of defects, with bounding-box level brightness augmentation on salient regions, achieving both accuracy and computational efficiency.",
+    "method": "第1段階では顕著性によって欠陥領域の候補を提案する。第2段階では、顕著な欠陥領域に明るさ拡張を施して得た顕著性強調画像に対し、YOLOXベースの深層学習検出器を適用する。",
+    "methodEn": "The first stage proposes defect region candidates using saliency. The second stage applies a YOLOX-based deep learning detector to saliency-enhanced images, obtained by brightness augmentation of the salient defect regions.",
+    "validation": "標準的なデータセットでの実験結果により、本枠組みの性能と、精度および計算効率の観点での適合性が確認されたと報告しており、自己給電型の点検システムへの実装可能性を示唆している。",
+    "validationEn": "Experimental results on standard datasets are reported to confirm the framework's performance, accuracy, and computational efficiency, suggesting potential for implementation in a self-powered inspection system.",
+    "discussion": "アブストラクトでは、使用した標準データセットの名称、比較対象の手法、具体的な精度や計算時間の数値は記載されていない。また、実際の自己給電型システムでの検証は示されていない。",
+    "discussionEn": "The abstract does not name the standard datasets, comparison methods, or specific accuracy and runtime figures, and does not report validation in an actual self-powered inspection system.",
+    "abstractJa": "異常物体の検出と分類は、コンピュータビジョンおよびパターン認識における主要な困難課題の一つである。本論文では、ドローン画像を用いてコンクリート橋梁構造の欠陥を自動的に検出・局在化・分類する新しい手法を提案する。本枠組みは2段階で構成される。第1段階では、欠陥が周囲に対して正常な表面パターンの局所的な不連続を示すことが多いという性質を利用し、顕著性（サリエンシー）によって欠陥領域の候補を提案する。第2段階では、YOLOXに基づく深層学習検出器を用いる。これは、顕著な欠陥領域に対してバウンディングボックス単位の明るさ拡張を施して得た、顕著性で強調された画像上で動作する。標準的なデータセットでの実験結果は、本枠組みの性能と、精度および計算効率の観点での適合性を裏付けており、自己給電型の点検システムへ実装される大きな可能性を示している。",
+    "nextReads": [
+      {"label": "YOLOX: Exceeding YOLO Series in 2021 (2021)", "id": null},
+      {"label": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks (2015)", "id": null},
+      {"label": "Training Region-based Object Detectors with Online Hard Example Mining (2016)", "id": null}
+    ]
+  },
+  "2511.13541v2": {
+    "titleJa": "二重動的辞書によるテスト時較正を用いたグラフ分布外検知",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "BaCa",
+    "datasets": [],
+    "what": "学習時に真のOODサンプルが得られないグラフ分布外検知の課題に対し、事前学習済みモデルを微調整せず、二重の動的辞書を用いてテスト時にOODスコアを較正する手法BaCaを提案している。",
+    "whatEn": "Proposes BaCa, a test-time graph OOD detection method that calibrates OOD scores using dual dynamically updated dictionaries without fine-tuning the pre-trained model, addressing the absence of ground-truth OOD samples during training.",
+    "novel": "著者らは、補助的なデータセットを外れ値として露出させることなく、テストサンプルのみを用いたグラフォンベースのmix-upと、優先度キューおよび注意機構による二重辞書によって、境界を意識したOODスコアの較正が可能になる点を主張している。",
+    "novelEn": "The authors claim novelty in performing boundary-aware OOD score calibration using only test samples, through graphon-based mix-up and dual dictionaries built with priority queues and attention, without exposing auxiliary datasets as outliers.",
+    "method": "事前学習済みモデルを変更せず、グラフォンを推定してテストサンプルのみにmix-upを適用し、境界を意識した多様なトポロジーを生成する。優先度キューと注意機構で構築した二重の動的辞書により、潜在的なIDおよびOODの表現を捉え、OODスコアを較正する。",
+    "methodEn": "Without modifying the pre-trained model, estimates graphons and applies mix-up only to test samples to generate boundary-aware topologies. Dual dynamic dictionaries built with priority queues and attention capture latent ID and OOD representations to calibrate OOD scores.",
+    "validation": "実世界のデータセットでの大規模な実験により、BaCaが既存の最先端手法をOOD検知において大きく上回ることを示したと報告している。",
+    "validationEn": "Extensive experiments on real-world datasets are reported to show that BaCa significantly outperforms existing state-of-the-art methods in OOD detection.",
+    "discussion": "アブストラクトでは、使用した実世界データセットの名称、比較した具体的な手法、定量的な指標の数値は記載されていない。また、辞書の更新コストや計算量についての言及はない。",
+    "discussionEn": "The abstract does not name the real-world datasets, specific baselines, or quantitative metrics, and does not discuss the cost of updating the dictionaries or overall computation.",
+    "abstractJa": "グラフの分布外（OOD）検知における重要な課題は、学習時に真のOODサンプルが得られないことである。既存手法は通常、分布内（ID）データの特徴を捉えてOODスコアを算出するよう最適化されるが、そのために事前学習済みモデルが分布の境界を表現できず、信頼性の低いOOD検知につながることが多い。さらに、グラフデータの潜在構造は複数の基礎的要因に支配されることが多いが、これはあまり検討されていない。これらの課題に対処するため、我々はテスト時グラフOOD検知手法BaCaを提案する。BaCaは、事前学習済みモデルを微調整することなく、動的に更新される二重の辞書を用いてOODスコアを較正する。具体的には、BaCaはグラフォンを推定し、テストサンプルのみに対してmix-up戦略を適用して、境界を意識した多様な判別的トポロジーを生成する。これにより、補助データセットを外れ値として露出させる必要がなくなる。優先度キューと注意機構を介して二重の動的辞書を構築し、潜在的なIDおよびOODの表現を適応的に捉え、境界を意識したOODスコアの較正に利用する。我々の知る限り、実世界データセットでの大規模な実験により、BaCaがOOD検知において既存の最先端手法を大きく上回ることが示されている。",
+    "nextReads": [
+      {"label": "Energy-based Out-of-distribution Detection (2020)", "id": null},
+      {"label": "GOOD: A Graph Out-of-Distribution Benchmark (2022)", "id": null},
+      {"label": "Test-Time Training with Self-Supervision for Generalization under Distribution Shifts (2020)", "id": null}
+    ]
+  },
+  "2511.13539v2": {
+    "titleJa": "BootOOD：神経崩壊下での合成サンプル露出による自己教師あり分布外検知",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "BootOOD",
+    "datasets": [
+      "CIFAR-10",
+      "CIFAR-100",
+      "ImageNet-200"
+    ],
+    "what": "分布内データのみから自己ブートストラップし、分布内特徴の単純な変換で擬似OOD特徴を合成する完全自己教師あり型の分布外検知枠組みBootOODを提案している。",
+    "whatEn": "Presents BootOOD, a fully self-supervised OOD detection framework that bootstraps only from in-distribution data by synthesizing pseudo-OOD features through simple transformations of ID representations.",
+    "novel": "著者らは、OOD特徴を崩壊したID平均に直交する部分空間へ拘束する従来のアプローチと異なり、特徴ノルムに対する半径ベースの分類を行う軽量な補助ヘッドを導入し、意味的に近いOODにも満たしやすい緩和された要件を課す点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in replacing subspace constraints on OOD features with a lightweight auxiliary head performing radius-based classification on feature norms, which decouples OOD detection from the primary classifier and imposes a relaxed requirement.",
+    "method": "ID特徴の単純な変換によって擬似OOD特徴を合成し、神経崩壊によりIDの特徴ノルムが一貫することを利用する。主分類器から切り離された補助ヘッドが、OODサンプルがIDより小さい特徴ノルムを持つように学習する。",
+    "methodEn": "Synthesizes pseudo-OOD features through simple transformations of ID representations and leverages Neural Collapse. A decoupled auxiliary head learns that OOD samples have smaller feature norms than ID features.",
+    "validation": "CIFAR-10、CIFAR-100、ImageNet-200での実験により、事後（post-hoc）手法を上回り、外れ値露出を用いない学習ベース手法を超え、最先端の外れ値露出手法と競合しつつ、ID精度を維持または改善したと報告している。",
+    "validationEn": "Experiments on CIFAR-10, CIFAR-100, and ImageNet-200 reportedly show outperforming prior post-hoc methods, surpassing training-based methods without outlier exposure, being competitive with state-of-the-art outlier-exposure approaches, and maintaining or improving ID accuracy.",
+    "discussion": "アブストラクトでは、意味的に近いOODサンプルへの性能の詳細、比較対象の具体的な数値、補助ヘッドの計算コストの評価は示されていない。",
+    "discussionEn": "The abstract does not detail performance on semantically close OOD samples, give specific comparison numbers, or evaluate the computational cost of the auxiliary head.",
+    "abstractJa": "分布外（OOD）検知は、安全性が重要な環境で画像分類器を展開するために不可欠である。しかし既存の検知器は、OODサンプルが分布内（ID）クラスと意味的に類似している場合にしばしば困難に直面する。本研究では、ID データのみから自己ブートストラップする完全自己教師あり型のOOD検知枠組みBootOODを提案する。BootOODは、IDの表現を単純な変換により加工して擬似OOD特徴量を合成し、ID特徴が類の平均の周りに強く集まり一貫した特徴ノルムを持つ神経崩壊（Neural Collapse）の性質を活用する。先行手法がOOD特徴を崩壊したID平均に直交する部分空間へ拘束することを目指すのに対し、BootOODは特徴ノルムに対する半径ベースの分類を行う軽量な補助ヘッドを導入する。この設計により、OOD検知は主分類器から切り離され、より緩やかな要件が課される。すなわち、OODサンプルはIDの特徴より小さい特徴ノルムを持つように学習されるが、これはIDとOODが意味的に近い場合でも満たしやすい。CIFAR-10、CIFAR-100、ImageNet-200での実験では、BootOODが事後（post-hoc）手法を上回り、外れ値露出を用いない学習ベース手法を超え、最先端の外れ値露出手法と競合しつつ、ID精度を維持または改善することが示されている。",
+    "nextReads": [
+      {"label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)", "id": null},
+      {"label": "Deep Anomaly Detection with Outlier Exposure (2019)", "id": null},
+      {"label": "Prevalence of neural collapse during the terminal phase of deep learning training (2020)", "id": null}
+    ]
+  },
+  "2511.13204v2": {
+    "titleJa": "RefineVAD：弱教師あり動画異常検知のための意味誘導型特徴再較正",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "RefineVAD",
+    "datasets": [
+      "WVAD"
+    ],
+    "what": "動画単位のラベルのみを用いる弱教師あり動画異常検知において、異常を多様な意味カテゴリとして扱い、時間的な動きの注目と意味カテゴリのプロトタイプへの整合を組み合わせたRefineVADを提案している。",
+    "whatEn": "Proposes RefineVAD for weakly supervised video anomaly detection, which models diverse anomaly categories by combining motion-aware temporal attention with alignment of segment features to learnable category prototypes.",
+    "novel": "著者らは、すべての異常を単一カテゴリとして扱う既存手法の単純化を退け、時間的な動きの情報と意味的なカテゴリ構造を同時に利用することで、異常の「どのように動くか」と「どの種類か」を明示的にモデル化する点を主張している。",
+    "novelEn": "The authors argue against treating all anomalies as a single category and claim novelty in explicitly modeling both how motion evolves and which semantic category an anomaly resembles, by jointly using temporal dynamics and semantic structure.",
+    "method": "MoTARモジュールは動きの顕著性を推定し、シフトベースの注意機構と大域的なTransformerで時間的な注目を調整する。COREモジュールは、クロスアテンションによってセグメント特徴を学習可能なカテゴリ・プロトタイプに整合させ、表現に意味的な事前情報を注入する。",
+    "methodEn": "The MoTAR module estimates motion salience and adjusts temporal focus via shift-based attention and global Transformer modeling. The CORE module aligns segment-level features with learnable category prototypes via cross-attention to inject soft category priors.",
+    "validation": "WVADベンチマークでの大規模な実験により、RefineVADの有効性が検証され、異常に関連するパターンへ特徴を精緻化するうえで意味的文脈を統合することの重要性が示されたと報告している。",
+    "validationEn": "Extensive experiments on the WVAD benchmark are reported to validate RefineVAD's effectiveness and to highlight the importance of integrating semantic context for refining features toward anomaly-relevant patterns.",
+    "discussion": "アブストラクトでは、WVAD上の具体的なAUCなどの数値、比較した手法、カテゴリ数や学習コストは記載されていない。",
+    "discussionEn": "The abstract does not give specific metrics such as AUC, the compared methods, the number of categories, or training cost.",
+    "abstractJa": "弱教師あり動画異常検知は、動画単位のラベルのみを用いて異常事象を特定することを目的とし、アノテーションの効率と実用性のバランスを取る。しかし既存手法は、すべての異常事象を単一のカテゴリとして扱うことで異常空間を単純化しすぎており、実世界の異常が持つ多様な意味的・時間的特性を見落としている。人間が異常を知覚する仕方に着想を得て、異なる異常種類の背後にある時間的な動きのパターンと意味構造を同時に解釈することで、本研究はこの二重過程の推論を模倣する枠組みRefineVADを提案する。本枠組みは2つの中核モジュールを統合する。第1のMotion-aware Temporal Attention and Recalibration（MoTAR）は、動きの顕著性を推定し、シフトベースの注意機構と大域的なTransformerベースのモデリングによって時間的な注目を動的に調整する。第2のCategory-Oriented Refinement（CORE）は、クロスアテンションを通じてセグメント単位の特徴を学習可能なカテゴリ・プロトタイプに整合させ、表現空間に柔らかい異常カテゴリの事前情報を注入する。時間的ダイナミクスと意味構造を共同で活用することにより、動きがどのように変化するか（how）と、それがどの意味カテゴリに似ているか（what）を明示的にモデル化する。WVADベンチマークでの大規模実験は、RefineVADの有効性を検証し、異常に関連するパターンへ特徴を精緻化するために意味的文脈を統合することの重要性を示している。",
+    "nextReads": [
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": null},
+      {"label": "Learning Temporal Regularity in Video Sequences (2016)", "id": null},
+      {"label": "Deep Learning for Video Anomaly Detection: A Review (2024)", "id": null}
+    ]
+  },
+  "2511.13162v1": {
+    "titleJa": "単点計測を用いたインバータ主体マイクログリッドのサイバー耐性故障診断手法",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "FO-MADS",
+    "datasets": [],
+    "what": "1点のVPQ（電圧・有効電力・無効電力）計測のみを用いて、サイバー攻撃下でも故障箇所の特定とIGBT故障の切り分けを行う分数階メモリ強化型攻撃診断方式FO-MADSを提案している。",
+    "whatEn": "Proposes FO-MADS, a fractional-order memory-enhanced attack-diagnosis scheme that localizes faults and isolates faulty IGBT switches in IBR-dominated microgrids using only one VPQ measurement point, including under cyber-attacks.",
+    "novel": "著者らは、多点計測や厳しいモデル化の仮定を必要とせずに、単点計測だけでサイバー攻撃下の故障診断を可能にし、分数階特徴量と攻撃を意識した敵対的学習を組み合わせた点を主張している。",
+    "novelEn": "The authors claim novelty in enabling cyber-resilient fault diagnosis from a single measurement point without multi-point instrumentation or stringent modeling assumptions, combining fractional-order features with attack-aware adversarial training.",
+    "method": "CaputoおよびGrünwald-Letnikov分数階微分を併用して二重の特徴ライブラリを構築し、二段階の階層型分類器で影響を受けたインバータと故障IGBTを特定する。PMR-ATとOHEMにより、攻撃を意識した損失を動的に重み付けして頑健性を高める。",
+    "methodEn": "Builds a dual fractional-order feature library using Caputo and Grünwald-Letnikov derivatives, then uses a two-stage hierarchical classifier to identify the affected inverter and faulty IGBT. Progressive Memory-Replay Adversarial Training with OHEM-based re-weighting strengthens robustness.",
+    "validation": "4台のインバータからなるIBR主体マイクログリッド試験系で、1つの正常クラスと24の故障クラスを用い、4種類の攻撃シナリオ下で、バイアス攻撃96.6％、ノイズ94.0％、データ置換92.8％、リプレイ95.7％の診断精度を示し、攻撃がない条件では96.7％を維持したと報告している。",
+    "validationEn": "On a four-inverter IBR-dominated microgrid testbed with 1 normal and 24 fault classes, diagnostic accuracies are reported as 96.6% (bias), 94.0% (noise), 92.8% (data replacement), and 95.7% (replay) under four attack scenarios, and 96.7% under attack-free conditions.",
+    "discussion": "アブストラクトでは、試験系が実機か模擬環境か、クラス不均衡の具体的な比率、対象外の攻撃形態への一般化については明示されていない。また、比較対象の手法との数値比較は記載されていない。",
+    "discussionEn": "The abstract does not state whether the testbed is physical or simulated, the specific class imbalance ratios, generalization to attack types outside the evaluated scenarios, or numerical comparisons with baseline methods.",
+    "abstractJa": "インバータ主体の資源（IBR）が支配的なマイクログリッドは、サイバー攻撃によって安全な運用が脅かされている。同時に、既存の診断手法は、高価な多点計測に依存するか、単点計測の制約下では成り立たない厳しいモデル化の仮定に依存している。本論文は、VPQ（電圧、有効電力、無効電力）の測定点を1つだけ用いて、タイムリーな故障箇所特定とサイバー耐性を持つ故障診断を実現する分数階メモリ強化型攻撃診断方式（FO-MADS）を提案する。FO-MADSはまず、CaputoおよびGrünwald-Letnikov微分を併用して二重の分数階特徴ライブラリを構築し、VPQ信号中の微小な摂動と緩やかなドリフトを増幅する。次に二段階の階層型分類器が、影響を受けたインバータを特定し、故障したIGBTスイッチを切り分ける。これによりクラス不均衡を効果的に緩和する。さらに、攻撃を意識した損失を、オンライン困難事例マイニング（OHEM）によって動的に重み付けし、最も困難なサンプルを優先するProgressive Memory-Replay Adversarial Training（PMR-AT）によって頑健性を高める。1つの正常クラスと24の故障クラスを含む、4台のインバータからなるIBR主体マイクログリッド試験系での、4つの攻撃シナリオ下の実験では、バイアス攻撃で96.6％、ノイズで94.0％、データ置換で92.8％、リプレイで95.7％の診断精度を示し、攻撃がない条件では96.7％を維持したと報告している。これらの結果から、FO-MADSは費用対効果が高く、容易に展開可能な解決策であり、IBR主体マイクログリッドのサイバー物理的な耐性を大きく高めると位置づけられる。",
+    "nextReads": [
+      {"label": "Towards Deep Learning Models Resistant to Adversarial Attacks (2018)", "id": null},
+      {"label": "Training Region-based Object Detectors with Online Hard Example Mining (2016)", "id": null},
+      {"label": "Adversarial Machine Learning at Scale (2016)", "id": null}
+    ]
+  }
+}

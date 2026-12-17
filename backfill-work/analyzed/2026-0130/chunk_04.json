@@ -1,0 +1,274 @@
+{
+  "2601.19833v1": {
+    "titleJa": "クラス汎化可能な異常検知のための多方向メタ学習フレームワーク",
+    "domain": "general",
+    "setting": "semi_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "大量の正常データと少量の異常データで学習し、学習時に見ていない未知の異常クラス（OOD）を検知するため、正常データの多様体を学習する内側ループと、少数の異常サンプルで決定境界を校正する外側ループからなる多方向メタ学習アルゴリズムを提案している。",
+    "whatEn": "Proposes a multidirectional meta-learning algorithm for class-generalizable anomaly detection: the inner loop learns the normal-data manifold, while the outer loop meta-tunes with a few anomaly samples to widen the softmax confidence margin between normal and anomalous inputs.",
+    "novel": "著者らは、正常データを学習する内側ループと、少数の異常サンプルで決定面を校正する外側ループを、主に正常データからなる複数のエピソードにわたって反復する多方向メタ学習の枠組みを主張しており、これにより未知の異常クラスへの汎化が強まるとしている。",
+    "novelEn": "The authors claim novelty in a two-level, multidirectional meta-learning framework, iterated over episodes of predominantly normal and few anomaly samples, which they say yields stronger generalization to unseen anomaly classes.",
+    "method": "内側レベルでは正常データの多様体（表現）を学習し、外側レベルでは少数の異常サンプルを用いてソフトマックス信頼度のマージンを最大化するよう決定面を調整する。正常を分布内、異常を分布外とみなし、これを複数のエピソードで反復する。",
+    "methodEn": "The inner level learns a representation of the normal-data manifold; the outer level meta-tunes the decision surface with a few anomaly samples to maximize the softmax confidence margin, treating normal samples as in-distribution and anomalies as out-of-distribution, iterated over episodes.",
+    "validation": "アブストラクトは、提案した二段階最適化と多方向学習が未知の異常クラスへのより強い汎化を可能にすると述べているが、具体的なデータセット、比較手法、数値結果は記載されていない。",
+    "validationEn": "The abstract states that the two-level optimization with multidirectional training enables stronger generalization to unseen anomaly classes, but does not name datasets, baselines, or numerical results.",
+    "discussion": "アブストラクトにはデータの形式（画像・時系列など）、使用した異常サンプルの数、学習コスト、未知クラスへの汎化の限界に関する記載がない。",
+    "discussionEn": "The abstract does not specify the data modality, the number of anomaly samples used, training cost, or the limits of generalization to unseen classes.",
+    "abstractJa": "本論文では、クラス汎化可能な異常検知の問題に取り組む。その目的は、利用可能な正常データと少量の異常データに学習を集中させることで統一モデルを開発し、分布外（OOD）クラスとも呼ばれる完全に未知の異常を検知することである。さらに、異常データは希少であり、ラベル付けに費用がかかるという課題もある。これを達成するため、多方向メタ学習アルゴリズムを提案する。内側レベルでは、モデルは正常データの多様体（表現）を学習することを目指す。外側レベルでは、少数の異常サンプルでモデルをメタ調整し、正常サンプルを分布内（ID）、異常サンプルを分布外（OOD）とみなして、正常と異常サンプルの間のソフトマックス信頼度マージンを最大化する（決定面の較正）。主に正常で少数の異常サンプルからなる複数のエピソードにわたって、このプロセスを反復することで、多方向メタ学習フレームワークを実現する。この多方向学習によって強化された二段階の最適化により、未知の異常クラスに対するより強い汎化が可能になる。",
+    "nextReads": [
+      {
+        "label": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (2017)",
+        "id": "1703.03400"
+      },
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2019)",
+        "id": "1812.04606"
+      },
+      {
+        "label": "Prototypical Networks for Few-shot Learning (2017)",
+        "id": "1703.05175"
+      }
+    ]
+  },
+  "2603.13234v1": {
+    "titleJa": "RFX-Fuse：Breiman と Cutler による統合機械学習エンジンとネイティブな説明可能類似度",
+    "domain": "structured",
+    "setting": null,
+    "task": "表形式学習",
+    "taskEn": "Tabular Learning",
+    "proposedMethod": "RFX-Fuse",
+    "datasets": [],
+    "what": "Breiman と Cutler が構想した統合型ランダムフォレストの機能（分類・回帰・教師なし学習・近接度に基づく類似度・外れ値検出・欠損値補完・可視化）を一組の木で実現するRFX-Fuseを提案している。GPUおよびCPUをネイティブにサポートする。",
+    "whatEn": "Presents RFX-Fuse, a unified random-forest engine that aims to provide classification, regression, unsupervised learning, proximity-based similarity, outlier detection, imputation, and visualization from one set of trees, with native GPU/CPU support.",
+    "novel": "著者らは、近接度の重要度（Proximity Importance）により類似性の理由を説明できるネイティブな説明可能類似度と、正解ラベルなしで補完データの現実らしさによって補完手法を順位付けする、データセット固有の補完検証を新規性として主張している。",
+    "novelEn": "The authors claim novelty in Proximity Importance, a native explainable similarity measure, and in dataset-specific imputation validation that ranks imputation methods by how realistic the imputed data look, without ground-truth labels.",
+    "method": "ランダムフォレストの木群を一度学習し、近接度から類似性を算出して、近接度重要度によりその理由を説明する。また、補完されたデータの見かけの現実性によって補完手法を順位付けする。",
+    "methodEn": "Grows a single set of trees once, derives proximity measures for similarity, explains them via Proximity Importance, and ranks imputation methods by how realistic the imputed data appear without ground truth.",
+    "validation": "アブストラクトは、5つ以上の別個のツールを使う従来のパイプラインを1〜2個のモデルオブジェクトで置き換えられると主張しているが、性能の定量的なベンチマークや評価データセットは示していない。",
+    "validationEn": "The abstract argues that a single model object can replace a pipeline of five or more separate tools, but reports no quantitative benchmark or evaluation datasets.",
+    "discussion": "アブストラクトは、予測精度、類似度検索の速度、説明の質について定量的な比較を示していない。また、外れ値検出の性能が専用手法（Isolation Forestなど）と比べてどうかは記載されていない。",
+    "discussionEn": "The abstract provides no quantitative comparison of predictive accuracy, retrieval speed, or explanation quality, and does not compare outlier detection with dedicated methods such as Isolation Forest.",
+    "abstractJa": "Breiman と Cutler による元のランダムフォレストは、単なるアンサンブル予測器ではなく、統合された機械学習エンジンとして設計されていた。その実装には、分類、回帰、教師なし学習、近接度に基づく類似性、外れ値検出、欠損値補完、可視化が含まれており、scikit-learn などの現代的なライブラリが実装してこなかった機能である。RFX-Fuse（Random Forests X [X=compression] — Forest Unified Learning and Similarity Engine）は、ネイティブな GPU/CPU サポートを備え、Breiman と Cutler の完全なビジョンを実現する。現代の機械学習パイプラインでは、予測に XGBoost、類似度検索に FAISS、説明に SHAP、外れ値に Isolation Forest、重要度のためのカスタムコードなど、5つ以上の別個のツールが必要になる。RFX-Fuse は、一度育てた一組の木からなる、1〜2 個のモデルオブジェクトという代替手段を提供する。新規の貢献は次の二点である。(1) 近接度重要度（Proximity Importance）：類似のサンプルを測る近接度に対するネイティブな説明可能な類似性であり、近接度重要度はなぜ類似するのかを説明する。(2) 一般的な表形式データに対するデータセット固有の補完検証：正解ラベルなしに、補完されたデータがどれほど実在らしく見えるかによって補完手法を順位付けする。",
+    "nextReads": [
+      {
+        "label": "Random Forests (2001)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Learning with Random Forest Predictors (2006)",
+        "id": null
+      }
+    ]
+  },
+  "2601.19684v3": {
+    "titleJa": "LLM支援による認証と不正検知",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "厳密な文字列一致を要する知識ベース認証の硬直性と、再学習を要する不正検知パイプラインの課題に対し、意味的な正しさを評価するLLM支援認証と、キュレーションされた証拠に基づくRAG型の不正検知という2つの手法を提案している。",
+    "whatEn": "Introduces two LLM-enabled solutions: an authentication mechanism that judges semantic correctness of answers by combining LLM judgement with cosine similarity, and a RAG-based fraud-detection pipeline that grounds reasoning in curated evidence without model retraining.",
+    "novel": "著者らは、語句の完全一致ではなく意味的な正しさを評価する認証方式と、キュレーションされた証拠に基づいて幻覚を抑えつつ、再学習なしで新たな詐欺パターンに適応するRAG型の不正検知を組み合わせる点を主張している。",
+    "novelEn": "The authors claim novelty in semantic-correctness authentication with hybrid LLM-plus-cosine scoring, and in a RAG fraud pipeline that adapts to new scam patterns without retraining.",
+    "method": "文書を分割したうえで、LLMの判定とコサイン類似度指標を組み合わせたハイブリッドスコアにより、回答の意味的な正しさを判定する。不正検知では、キュレーションされた証拠に基づくRAGでLLMの推論を支える。",
+    "methodEn": "Segments documents and scores answers with a hybrid of LLM judgement and cosine similarity; the fraud pipeline uses retrieval-augmented generation over curated evidence to ground LLM reasoning.",
+    "validation": "認証システムは正当な非完全一致の回答の99.5%を受け入れつつ誤受入率0.1%を維持し、RAGを加えた不正検知は誤検知率を17.2%から3.5%に下げたと報告している。",
+    "validationEn": "The authentication system reportedly accepts 99.5% of legitimate non-exact answers at a 0.1% false-acceptance rate, and RAG-enhanced fraud detection reduces false positives from 17.2% to 3.5%.",
+    "discussion": "アブストラクトは使用したデータセットや比較対象のベースラインを特定しておらず、攻撃者による敵対的な回避の評価も示していない。また、幻覚を減らしたという主張をどのように測定したかも記載されていない。",
+    "discussionEn": "The abstract does not identify the datasets or baselines, evaluate adversarial evasion, or describe how hallucination reduction was measured.",
+    "abstractJa": "ユーザー認証と不正検知は、デジタルシステムが拡大し、攻撃者がますます高度な手口を採用するにつれ、増大する課題に直面している。従来の知識ベース認証は硬直的なままであり、人間の記憶や言語的な揺らぎに対応できず、語句が一字一句一致することを要求する。一方、不正検知パイプラインは急速に進化する詐欺行為に追随するのが難しく、偽陽性率の高さと頻繁な再学習サイクルの必要性を招いている。本研究では、2つの相補的なLLM対応ソリューションを紹介する。1つ目は、正確な語句ではなく意味的な正しさを評価するLLM支援の認証メカニズムであり、文書セグメンテーションと、LLMの判定とコサイン類似度指標を組み合わせたハイブリッドなスコアリング手法に支えられる。2つ目は、キュレーションされた証拠に基づいてLLMの推論を根拠づけ、幻覚を減らし、モデルの再学習なしに新たな詐欺パターンに適応するRAG基盤の不正検知パイプラインである。実験により、認証システムは正当な非完全一致の回答の99.5%を受け入れつつ、誤受入率0.1%を維持することが示された。また、RAGを強化した不正検知は偽陽性を17.2%から3.5%へ減らす。これらの知見を合わせると、LLMがセキュリティワークフローの使いやすさと頑健性の双方を大幅に改善できることが示され、認証と不正検知に対してより適応的で、説明可能で、人間に整合したアプローチを提供する。",
+    "nextReads": [
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": "2005.11401"
+      },
+      {
+        "label": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks (2019)",
+        "id": "1908.10084"
+      },
+      {
+        "label": "A Survey of Hallucination in Natural Language Generation (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2604.03233v1": {
+    "titleJa": "文化遺産保全のための人工知能・物理・IoTの統合フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "文化財の監視と予知保全のため、IoTとAIに物理知識を組み合わせる4層のフレームワークを提案している。物理情報ニューラルネットワーク（PINN）と適正直交分解（POD）による縮約モデルを用い、環境や材料のパラメータに影響される劣化過程を効率的にモデル化するとしている。",
+    "whatEn": "Proposes a four-layer framework that combines IoT, AI and physical knowledge for cultural heritage conservation, using Physics-Informed Neural Networks (PINNs) and Proper Orthogonal Decomposition (POD) reduced-order models to simulate degradation influenced by environmental and material parameters.",
+    "novel": "著者らは、信頼できるシミュレーションのための文化財の3Dモデル処理手法、データ駆動型と物理ベースのアプローチを組み合わせるPINNの適用、およびPINNと縮約次数モデルを統合して劣化過程を効率的にモデル化する点を主要な貢献として主張している。",
+    "novelEn": "The authors claim three contributions: a methodology for processing 3D models of cultural assets for reliable simulation, the application of PINNs combining data-driven and physics-based approaches, and integrating PINNs with reduced-order models to model degradation efficiently.",
+    "method": "文化財の3Dモデルを処理してシミュレーションに使える形にし、PINNでデータと物理法則を統合して劣化過程をモデル化する。PODによる縮約次数モデルで計算効率を高め、古典的な有限要素法とも互換性があるとしている。",
+    "methodEn": "Processes 3D models of cultural assets into simulation-ready form, uses PINNs to combine data and physical laws for degradation modeling, and applies POD-based reduced-order models for efficiency, while remaining compatible with classical finite element methods.",
+    "validation": "シミュレーションされたシナリオと複雑な実世界の形状を用いて各構成要素の有効性を検証し、直接問題と逆問題の双方に対応できると述べている。アブストラクトには定量的な誤差や精度の数値は示されていない。",
+    "validationEn": "Tests each component on simulated scenarios and complex real-life geometries, stating the framework can address both direct and inverse problems; the abstract gives no quantitative error or accuracy figures.",
+    "discussion": "アブストラクトの検証は主にシミュレーションに基づき、異常検知の評価や現場のセンサデータとの照合については記載がない（推測）。コードの公開については記載がある。",
+    "discussionEn": "The abstract validates mainly on simulated scenarios and does not describe anomaly detection or validation against field sensor data (inference). Code availability is stated.",
+    "abstractJa": "文化遺産の保全は、効果的な監視と予知保全を確実にするために、技術革新と領域の専門知識の統合にますます依存している。本論文は、IoTとAIの技術を組み合わせ、現象の物理的知識で強化して、文化的資産の保存を支援する新しいフレームワークを提示する。このフレームワークは4つの機能層で構成され、文化的資産の3Dモデルの分析と、データと物理から得た知識に基づく精緻なシミュレーションを可能にする。提案フレームワークの中核は、物理法則を深層学習モデルに組み込む物理情報ニューラルネットワーク（PINN）を含む科学機械学習である。計算効率を高めるため、フレームワークは縮約次数法（ROM）、特に適正直交分解（POD）を統合し、古典的な有限要素（FE）法とも互換性がある。さらに、3Dデジタル複製を自動的に管理・処理し、シミュレーションで直接使用できるようにするツールも含む。提案するアプローチは3つの主要な貢献を持つ。信頼できるシミュレーションのために文化的資産の3Dモデルを処理する方法論、データ駆動型と物理ベースのアプローチを組み合わせるための文化遺産保存におけるPINNの適用、および環境・材料パラメータに影響される劣化過程を効率的にモデル化するためのPINNとROMの統合である。再現可能でオープンアクセスの実験段階では、複雑で実世界の形状に対するシミュレーションシナリオを用いて、各主要構成要素におけるフレームワークの有効性を検証し、直接問題と逆問題の双方に対処できる可能性を示す。コードの公開先：https://github.com/valc89/PhysicsInformedCulturalHeritage",
+    "nextReads": [
+      {
+        "label": "Physics-Informed Neural Networks: A Deep Learning Framework for Solving Forward and Inverse Problems (2019)",
+        "id": null
+      },
+      {
+        "label": "Reduced Basis Methods for Partial Differential Equations (2016)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Predictive Maintenance: A Review (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2601.19345v1": {
+    "titleJa": "スマートシティにおけるUAVのためのAIベース侵入検知：包括的サーベイ",
+    "domain": "general",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "スマートシティにおけるUAVの応用と、その通信基盤へのサイバー攻撃および無許可の物理的侵入という二種類のセキュリティ課題を、過去10年の文献（特に2019〜2025年）から体系的に整理したサーベイである。",
+    "whatEn": "A survey that systematically synthesizes UAV applications in smart cities and their security challenges (cyber-attacks on communication infrastructure and unauthorized physical intrusions) reported over the last decade, emphasizing 2019–2025.",
+    "novel": "著者らは、サイバー攻撃と物理的侵入という二つの脅威を統一的に扱う検知システムの観点からAI手法の役割を整理し、ネットワークトラフィックと映像の双方に対応する公開UAVデータセットを統合した点を主張している。",
+    "novelEn": "The authors frame AI-based detection as a unified approach spanning cyber and physical threats and consolidate publicly available UAV datasets across network traffic and vision modalities.",
+    "method": "文献に基づくサーベイとして、UAVの応用とセキュリティ課題を分類し、機械学習・深層学習による異常検知やコンピュータビジョンによる物体認識の可能性を整理する。公開データセットを統合し、今後の研究方向を10項目挙げる。",
+    "methodEn": "A literature-based survey that categorizes UAV applications and security challenges, reviews AI approaches such as ML/DL anomaly detection and computer vision, consolidates public datasets, and identifies ten research directions.",
+    "validation": "本研究はサーベイであり、提案手法の実験的検証は行っていない。文献と公開データセットを整理することで、研究の方向性と課題を示すものとしている。",
+    "validationEn": "This is a survey and does not report experimental validation of a new method; it consolidates literature and public datasets to outline research directions.",
+    "discussion": "アブストラクトは、既存文献の質の評価や、データセットごとの性能比較の結果については記載していない。挙げられた課題（スケーラビリティ、頑健性、説明可能性など）に対する解決策も示されていない。",
+    "discussionEn": "The abstract does not assess the quality of surveyed studies or compare performance across datasets, and does not offer solutions to the listed challenges such as scalability, robustness, and explainability.",
+    "abstractJa": "UAVは都市管理に革命をもたらし、市民に価値あるサービスを提供する潜在力を持つ。交通監視、災害対応、環境監視など多様な応用に展開できる。しかし、この統合は、安全で信頼できる都市運営を確保するために対処すべき新たなセキュリティ課題をもたらす。本論文は、過去10年間に文献で報告された、スマートシティにおけるUAVの応用とそれに関連するセキュリティ課題について、構造化された根拠に基づく統合を提供し、特に2019年から2025年の進展を重視する。我々はこれらの課題を2つの主要なクラスに分類する。1) UAVの通信基盤を狙うサイバー攻撃、2) UAV自体による望まれない、または許可されていない物理的侵入である。我々は、侵入検知機構を開発するための人工知能（AI）技術の可能性を検討する。異常検知のための機械学習・深層学習や、物体認識のためのコンピュータビジョンといったAIベースの手法が、サイバーと物理の双方の脅威に対処する統合検知システムを通じてUAVセキュリティを高める上で重要な役割を果たし得ることを分析する。さらに、侵入検知システム（IDS）の開発と評価に適した、ネットワークトラフィックと視覚の両モダリティにわたる公開UAVデータセットを統合する。本論文は、スケーラビリティ、頑健性、説明可能性、データの希少性、自動化、ハイブリッド検知、大規模言語モデル、マルチモーダルアプローチ、連合学習、プライバシー保護を含む10の重要な研究方向を特定して締めくくる。最後に、現実のスマートシティ環境でUAV IDSソリューションを実装する際の実践的な課題を議論する。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": "2211.05244"
+      }
+    ]
+  },
+  "2601.19341v1": {
+    "titleJa": "差分再構成によるデータ分布シフト下の頑健な不確実性推定",
+    "domain": "image",
+    "setting": null,
+    "task": "不確実性推定",
+    "taskEn": "Uncertainty Estimation",
+    "proposedMethod": "DRUE",
+    "datasets": [],
+    "what": "医療画像のような高リスク用途で求められる深層学習の不確実性推定に対し、補助モデルによる入力と再構成の差ではなく、二つの中間層からの再構成の不一致を不確実性スコアとするDRUEを提案している。緑内障検出を課題として、OOD検知の枠組みで評価している。",
+    "whatEn": "Proposes Difference Reconstruction Uncertainty Estimation (DRUE), which reconstructs inputs from two intermediate layers and uses the discrepancy between them as the uncertainty score, evaluated with OOD detection on glaucoma detection.",
+    "novel": "著者らは、入力と再構成を直接比較すると情報損失や表面的な細部の影響を受けるという限界に対し、中間層から得た二つの再構成の不一致を不確実性スコアとして用いる点を主張している。",
+    "novelEn": "The authors claim novelty in measuring uncertainty by the discrepancy between two intermediate-layer reconstructions rather than comparing reconstruction with the raw input, which they argue mitigates information loss and sensitivity to superficial details.",
+    "method": "補助モデルの中間層の二つから入力を再構成し、その出力間の不一致を不確実性スコアとする。評価では、分布内の学習データと、ドメインシフトが増大する複数のOODデータセットを比較する。",
+    "methodEn": "Reconstructs inputs from two intermediate layers of an auxiliary model and uses the discrepancy between their outputs as the uncertainty score, evaluated by comparing in-distribution training data with progressively shifted OOD datasets.",
+    "validation": "緑内障検出を分布内課題として、複数のOODデータセットにおいてDRUEがAUCおよびAUPRで一貫して優れた結果を示したと報告している。",
+    "validationEn": "Using glaucoma detection as the ID task, DRUE reportedly achieves consistently superior AUC and AUPR across multiple OOD datasets.",
+    "discussion": "アブストラクトは使用したOODデータセットの名称、比較対象の不確実性推定手法、具体的なAUC値を記載していない。補助モデルの構造や学習の計算コストについても述べられていない。",
+    "discussionEn": "The abstract does not name the OOD datasets or baselines, report specific AUC values, or describe the auxiliary model architecture or training cost.",
+    "abstractJa": "高リスクな応用、例えば医療画像において、深層学習モデルの不確実性を推定することは信頼できる意思決定に不可欠である。先行研究は、入力サンプルと補助モデルによって生成された再構成との差が、不確実性の有用な代理指標になり得ることを示している。しかし、再構成を元の入力と直接比較すると、情報損失と表面的な細部への感度によって性能が低下し、その有効性が制限される。本研究では、Difference Reconstruction Uncertainty Estimation（DRUE）を提案する。これは、二つの中間層から入力を再構成し、それらの出力間の不一致を不確実性スコアとして測定することで、この限界を緩和する手法である。実際に不確実性推定を評価するため、広く用いられる分布外（OOD）検知の枠組みに従い、学習データである分布内（ID）と、ドメインシフトが段階的に増大するデータセットを比較する。緑内障検出をID課題として用いることで、DRUEが複数のOODデータセットにわたって一貫してより優れたAUCとAUPRを達成し、分布シフト下での頑健性と信頼性を示すことを実証する。本研究は、不確実な環境におけるモデルの信頼性を高めるための、原理的で効果的な枠組みを提供する。",
+    "nextReads": [
+      {
+        "label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2017)",
+        "id": "1612.01474"
+      },
+      {
+        "label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2016)",
+        "id": "1506.02142"
+      },
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": "1807.03888"
+      }
+    ]
+  },
+  "2601.19255v1": {
+    "titleJa": "LLM支援による論理ルール学習：時系列異常検知への専門知識の拡張",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "サプライチェーンの時系列異常検知において、データパターンに基づく教師なし手法は業務要件とずれやすく、専門家による分析は製品数に対して拡張できないという課題に対し、LLMで専門知識を解釈可能な論理ルールへ符号化するフレームワークを提案している。",
+    "whatEn": "Proposes a framework that uses LLMs to encode human expertise into interpretable, logic-based rules for supply chain time series anomaly detection, through LLM-based labeling, iterative symbolic rule generation, and augmentation with business anomaly categories.",
+    "novel": "著者らは、LLMを用いて専門知識を解釈可能な論理ルールへ体系的に変換し、ルールを反復的に改善しつつ業務上意味のある異常カテゴリを加える点を主張している。直接LLMを運用する方式に比べ、結果が一貫して決定的で低コストだとしている。",
+    "novelEn": "The authors claim novelty in systematically encoding expert knowledge into symbolic rules via LLM-driven generation and refinement, which they state gives deterministic, low-latency, low-cost results compared with directly deploying an LLM for detection.",
+    "method": "三段階で構成する。第一に、ドメイン知識に基づきLLMで訓練データにラベルを付与する。第二に、LLMによる最適化を通じて記号的ルールを自動生成し反復的に改善する。第三に、業務上関連する異常カテゴリでルールを拡張し、解釈性を高める。",
+    "methodEn": "Three stages: LLM-based labeling of training data guided by domain knowledge, automated generation and iterative refinement of symbolic rules through LLM-driven optimization, and rule augmentation with business-relevant anomaly categories.",
+    "validation": "実験の結果、提案手法は教師なし学習手法よりも検知精度と解釈性の双方で優れていると報告している。直接LLMを使う方法と比べると、一貫した決定的な結果を低い計算遅延とコストで得られるとしている。",
+    "validationEn": "Experiments reportedly show the approach outperforms unsupervised learning methods in both detection accuracy and interpretability, and, compared with direct LLM deployment, yields consistent deterministic results with low latency and cost.",
+    "discussion": "アブストラクトは、データセットの規模や業種、比較した教師なし手法の具体名、精度や解釈性の評価方法を示していない。LLMが生成したラベルの品質が検知結果に与える影響も記載されていない（推測）。",
+    "discussionEn": "The abstract does not specify dataset size, the baseline unsupervised methods, numerical metrics, or how interpretability was assessed. The effect of LLM-generated label quality on results is not discussed (inference).",
+    "abstractJa": "時系列異常検知はサプライチェーン管理において、先回りした業務運営を行うために重要であるが、課題がある。データパターンを活用する古典的な教師なし異常検知は、業務要件やドメイン知識と食い違う結果をしばしば生み、一方で専門家による手作業の分析は、サプライチェーン内の数百万の製品へスケールできない。我々は、大規模言語モデル（LLM）を活用して、人間の専門知識を、サプライチェーンの時系列データにおける異常パターンを検知するための解釈可能な論理ベースのルールへと体系的に符号化するフレームワークを提案する。我々のアプローチは3つの段階で動作する。1）ドメイン知識によって指示されたLLMによる訓練データのラベル付け、2）LLM駆動の最適化による記号的ルールの自動生成と反復的改善、3）解釈性を高めるためのLLMの支援による業務上関連する異常カテゴリを用いたルールの拡張である。実験結果は、我々のアプローチが検知精度と解釈性の両方において教師なし学習手法を上回ることを示している。さらに、時系列異常検知にLLMを直接展開する方法と比べて、我々のアプローチは一貫した決定論的な結果を、低い計算遅延とコストで提供し、本番運用に適している。提案するフレームワークは、LLMが拡張可能な自動化と専門家主導の意思決定の間のギャップをいかに埋められるかを、運用の場で示している。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": "2110.02642"
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": "2211.05244"
+      },
+      {
+        "label": "Large Language Models for Time Series: A Survey (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2601.19102v2": {
+    "titleJa": "OWLEYE：クロスドメイングラフデータ異常検知のためのゼロショット学習器",
+    "domain": "structured",
+    "setting": "zero_shot",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "OWLEYE",
+    "datasets": [],
+    "what": "異なる領域のグラフデータは特徴の意味と次元が異なるため、グラフ基盤モデルの構築が難しいという課題に対し、学習時に見ていないグラフでも再学習なしで異常を検知するゼロショットのグラフ異常検知フレームワークOWLEYEを提案している。",
+    "whatEn": "Proposes OWLEYE, a zero-shot graph anomaly detection framework that learns transferable normal-behavior patterns across multiple graphs, enabling detection on unseen graphs without retraining.",
+    "novel": "著者らは、ドメイン固有の意味を保ちながら特徴分布を揃えるクロスドメイン特徴整列モジュール、共有の構造・属性パターンを符号化する多ドメイン多パターン辞書学習、および未知グラフでラベルを使わずに異常を検出する切り詰めアテンションによる再構成モジュールの三つを主張している。",
+    "novelEn": "The authors claim three contributions: a cross-domain feature alignment module preserving domain-specific semantics, multi-domain multi-pattern dictionary learning for continual learning, and a truncated attention-based reconstruction module for in-context, label-free detection on unseen graphs.",
+    "method": "クロスドメイン特徴整列により特徴分布を調和させ、整列後の特徴に対して多ドメイン多パターン辞書学習で共有パターンを符号化する。切り詰めアテンションによる再構成モジュールで、未知グラフに対してラベル不要の異常検知を行う。",
+    "methodEn": "Harmonizes feature distributions with cross-domain alignment, encodes shared structural and attribute patterns via multi-domain multi-pattern dictionary learning, and detects anomalies on unseen graphs through a truncated attention-based reconstruction module.",
+    "validation": "実世界のデータセットでの広範な実験により、最先端のベースラインと比べて優れた性能と汎化性を示したと報告している。",
+    "validationEn": "Extensive experiments on real-world datasets reportedly show superior performance and generalizability compared with state-of-the-art baselines.",
+    "discussion": "アブストラクトは、使用した具体的なデータセット名、ベースライン手法、AUCなどの定量値を示していない。また、継続学習能力の評価方法や、グラフ規模の拡大に伴う計算コストについても述べられていない。",
+    "discussionEn": "The abstract does not name the datasets or baselines, give quantitative metrics, or describe how continual learning or computational cost at scale were evaluated.",
+    "abstractJa": "グラフデータは、口座間の取引、デバイス間の通信、機械やプロセス間の依存関係といった複雑な関係を表すのに有益である。これに対応して、グラフ異常検知（GAD）は、金融、サイバーセキュリティ、製造などさまざまな領域にわたって異常を特定する上で重要な役割を果たす。大量かつ多ドメインのグラフデータに直面して、近年の取り組みは、再学習なしに未知のグラフで異常を検出できる基盤的な汎用モデルを開発しようとしている。我々の知る限り、クロスドメインのグラフデータの特徴の意味と次元は異なるため、グラフ基盤モデルの開発を大きく妨げており、さらに深い継続学習と推論能力は未解決の問題として残されている。そこで我々は、複数のグラフから転移可能な正常な振る舞いのパターンを学習する、新規のゼロショットGADフレームワークOWLEYEを提案する。その貢献は3つある。第一に、OWLEYEは特徴分布を調和させるクロスドメイン特徴整列モジュールを提案し、整列の過程でドメイン固有の意味を保持する。第二に、整列された特徴を用いて、継続学習能力を可能にするため、共有の構造的・属性ベースのパターンを符号化する多ドメイン多パターン辞書学習を設計する。第三に、文脈内学習能力を実現するため、OWLEYEは切り詰められたアテンションに基づく再構成モジュールを開発し、未知のグラフ構造データに対してラベルを必要とせずに異常を頑健に検出する。実世界データセットでの広範な実験により、OWLEYEが最先端のベースラインと比べて優れた性能と汎化性を達成し、拡張可能でラベル効率の高い異常検知のための強固な基盤を確立することが示された。",
+    "nextReads": [
+      {
+        "label": "Inductive Representation Learning on Large Graphs (2017)",
+        "id": "1706.02216"
+      },
+      {
+        "label": "DOMINANT: Deep Anomaly Detection on Attributed Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep Graph Anomaly Detection: A Survey (2024)",
+        "id": null
+      }
+    ]
+  }
+}

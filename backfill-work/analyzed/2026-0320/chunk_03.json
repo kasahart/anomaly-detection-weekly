@@ -1,0 +1,212 @@
+{
+  "2603.18178v2": {
+    "titleJa": "VLM-AutoDrive：安全重大な自動運転イベントのための視覚言語モデルの事後学習",
+    "domain": "video",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "VLM-AutoDrive",
+    "datasets": [
+      "Nexar dashcam videos"
+    ],
+    "what": "自車視点ドライブレコーダー映像における衝突・近接衝突などの安全重大イベントの検知に向けて、事前学習済みの視覚言語モデル（VLM）をメタデータ由来キャプション、LLM生成記述、VQAペア、CoT推論の教師信号で適応させる、モジュール型の事後学習フレームワークVLM-AutoDriveを提案している。",
+    "whatEn": "Proposes VLM-AutoDrive, a modular post-training framework that adapts pretrained Vision-Language Models to detect safety-critical events such as collisions and near-collisions in ego-centric dashcam footage, using metadata-derived captions, LLM-generated descriptions, VQA pairs, and chain-of-thought supervision.",
+    "novel": "著者らは、一般用途のMLLMが運転文脈ではドメインと時間的な不整合のために性能が低いという課題に対し、衝突・近接衝突の検知においてドメインに整合し解釈可能な学習を実現する、拡張可能な適応手法を示した点を新規性として主張している。",
+    "novelEn": "The authors frame the novelty as a scalable post-training recipe that aligns general-purpose VLMs with the domain and temporal requirements of safety-critical driving perception and produces interpretable reasoning traces.",
+    "method": "メタデータ由来キャプション、LLM生成記述、VQAペア、CoT推論の教師信号を組み合わせ、Cosmos-Reason1 7Bなどの事前学習済みVLMをファインチューニングする。",
+    "methodEn": "Fine-tunes pretrained VLMs (for example Cosmos-Reason1 7B) using metadata-derived captions, LLM-generated descriptions, VQA pairs, and chain-of-thought reasoning supervision.",
+    "validation": "実世界のNexarドライブレコーダー映像で評価し、ゼロショット設定の Cosmos-Reason1 7B では衝突F1が0.00、全体精度が35.35%であったのに対し、ファインチューニングにより衝突F1は0.69、全体精度は77.27%に向上したと報告している。",
+    "validationEn": "Evaluated on real-world Nexar dashcam videos. The abstract reports that fine-tuning raises Collision F1 for Cosmos-Reason1 7B from 0.00 to 0.69 and overall accuracy from 35.35% to 77.27%, with gains in collision and near-collision detection.",
+    "discussion": "アブストラクトには学習データの規模、評価に用いた映像本数、近接衝突の詳細な指標値、推論コストは記載されていない。評価はNexar映像での報告に限られており、他の映像源への一般化についてアブストラクトは述べていない。",
+    "discussionEn": "The abstract does not report training data size, the number of evaluation videos, detailed Near-Collision metric values, or inference cost. Generalization beyond the reported Nexar dashcam evaluation is not stated in the abstract.",
+    "abstractJa": "自車視点（ego-centric）のドライブレコーダー映像が急増しており、衝突や近接衝突（ニアミス）といった安全上重大なイベントの検知には大きな課題がある。これらのイベントは短時間かつ稀にしか起こらず、汎用の視覚モデルでは捉えにくい。マルチモーダル大規模言語モデル（MLLM）は一般的な推論能力に優れる一方、ドメインと時間的な不整合のため運転文脈では性能が低い。本研究では、事前学習済みの視覚言語モデル（VLM）を高精度な異常検知に適応させるためのモジュール型の事後学習フレームワークVLM-AutoDriveを提案する。本フレームワークは、メタデータ由来のキャプション、LLM生成の記述、視覚的質問応答（VQA）ペア、思考連鎖（CoT）推論の教師信号を統合し、ドメインに整合した解釈可能な学習を可能にする。NVIDIAのCosmos-Reason1 7B（CR1）などの既製VLMは、ゼロショット設定では衝突の再現率がほぼゼロである。VLM-AutoDriveによるファインチューニングにより、衝突F1は0.00から0.69に、全体精度は35.35%から77.27%に向上する。VLM-AutoDriveは、汎用のVLMを安全上重要で時間的に局在化した知覚タスクに適応させるための拡張可能な手法を提供する。実世界のNexarドライブレコーダー映像で評価したところ、衝突および近接衝突の検知で大幅な改善を達成するとともに、解釈可能な推論過程を生成し、自動運転における知覚・因果関係・意思決定の推論の間の隔たりを埋めるものとなっている。",
+    "nextReads": [
+      {"label": "Cosmos-Reason1: From Physical Common Sense To Embodied Reasoning (2025)", "id": null},
+      {"label": "Vad-R1: Towards Video Anomaly Reasoning via Perception-to-Cognition Chain-of-Thought (2025)", "id": null},
+      {"label": "Deep Learning for Video Anomaly Detection: A Review (2024)", "id": null}
+    ]
+  },
+  "2603.17914v1": {
+    "titleJa": "環境ノイズを考慮した協調DNN推論における誤分類攻撃の検知",
+    "domain": "image",
+    "setting": null,
+    "task": "敵対的攻撃検知",
+    "taskEn": "Adversarial Attack Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "リソース制約のある端末が途中まで処理したデータをエッジサーバへ委譲する協調DNN推論において、環境ノイズ下で検出が難しい悪意あるデータ注入による誤分類を検知するため、変分オートエンコーダ（VAE）に基づく半グレーボックスかつノイズ考慮型の異常検知フレームワークを提案している。",
+    "whatEn": "Proposes a semi-gray-box, noise-aware anomaly detection framework built on a variational autoencoder (VAE) to detect stealthy misclassifications caused by malicious data injection in collaborative edge-offloaded DNN inference under environmental noise.",
+    "novel": "著者らは、環境ノイズの特性的な挙動を捉える頑健なノイズ考慮型特徴量をフレームワークに組み込むことで、ノイズのある条件下での検知精度を高めつつ誤警報率を下げられる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in incorporating a robust noise-aware feature that captures the characteristic behavior of environmental noise, which they state improves detection accuracy while reducing false alarm rates.",
+    "method": "変分オートエンコーダ（VAE）を用いて、敵対的な操作によって生じる逸脱を捉える異常検知器を構成し、環境ノイズの特性を表す頑健なノイズ考慮型特徴量と組み合わせる。",
+    "methodEn": "Builds a VAE-based anomaly detector to capture deviations caused by adversarial manipulation and combines it with a robust noise-aware feature that represents environmental noise characteristics.",
+    "validation": "一般的な物体分類DNNを用いた評価で、現実的なノイズ条件下においてDNN構成により最大90%のAUROCを示し、提案検知の頑健性を示したと報告している。同時に、特徴量の類似性や高いノイズレベルに起因する限界も示している。",
+    "validationEn": "Evaluated with popular object classification DNNs under realistic noisy conditions, reporting up to 90% AUROC across DNN configurations, while also revealing limitations caused by feature similarity and elevated noise levels.",
+    "discussion": "アブストラクトは、特徴量の類似性や高いノイズレベルによって検知が制限されることを明記している。評価に用いたDNNの名称、データセット、攻撃手法の詳細は記載されていない。",
+    "discussionEn": "The abstract explicitly notes limitations from feature similarity and elevated noise levels. It does not name the DNN architectures, datasets, or attack methods used.",
+    "abstractJa": "物体分類用のディープニューラルネットワーク（DNN）の協調推論では、リソースの制約された端末が部分的に処理したデータをリモートのエッジサーバへオフロードし、エンドツーエンドの処理を完了させる。これはエッジAIの重要な実現手段になりつつある。しかし、このようなエッジへのオフロードは、悪意あるデータ注入によってひそかな誤分類を引き起こされやすく、特に環境ノイズが存在する場合には検知が難しい。本論文では、敵対的な操作によって生じる逸脱を捉えるため、変分オートエンコーダ（VAE）を基盤とした半グレーボックスかつノイズ考慮型の異常検知フレームワークを提案する。提案フレームワークは、環境ノイズの特性的な挙動を捉える頑健なノイズ考慮型特徴量を組み込み、誤警報率を抑えつつ検知精度を向上させる。一般的な物体分類DNNを用いた評価により、現実的なノイズ条件下においても提案検知が頑健であること（DNN構成全体で最大90%のAUROC）を示す一方、特徴量の類似性や高いノイズレベルに起因する限界も明らかにしている。",
+    "nextReads": [
+      {"label": "Auto-Encoding Variational Bayes (2013)", "id": null},
+      {"label": "Towards Evaluating the Robustness of Neural Networks (2017)", "id": null},
+      {"label": "Adversarial Examples Are Not Bugs, They Are Features (2019)", "id": null}
+    ]
+  },
+  "2603.17795v1": {
+    "titleJa": "RangeAD：モデル内蔵型の高速な異常検知",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RangeAD",
+    "datasets": [],
+    "what": "機械学習モデルが入力のフィルタリングや分布変化の検知のために別個の異常検知モデルを併走させる従来の構成に対し、主モデルが持つ対象分布の情報を利用する「On-Model AD」という設定を提案し、そのアルゴリズムRangeADを示している。",
+    "whatEn": "Introduces On-Model AD, an anomaly detection setting that leverages a related primary machine learning model instead of running a separate detector, and proposes RangeAD, which uses neuron-wise output ranges derived from that model.",
+    "novel": "著者らは、主モデルが既に対象分布に関する情報を符号化している点に着目し、それを明示的に利用する異常検知の設定（On-Model AD）と、その上に構築されたアルゴリズムRangeADを新規性として主張している。",
+    "novelEn": "The authors claim novelty in the On-Model AD setting, which explicitly exploits the information the primary model already encodes about the target distribution, and in the RangeAD algorithm built on it.",
+    "method": "主モデルから導出したニューロンごとの出力範囲を用いて異常を判定するRangeADを提案する。別個の異常検知モデルを併走させない構成である。",
+    "methodEn": "RangeAD detects anomalies using neuron-wise output ranges derived from the primary model, avoiding a separate anomaly detection model running alongside it.",
+    "validation": "アブストラクトは、RangeADが高次元タスクにおいても優れた性能を達成し、推論コストを大幅に抑えられると述べている。具体的な数値やベンチマーク名は記載されていない。",
+    "validationEn": "The abstract states that RangeAD achieves superior performance even on high-dimensional tasks while incurring substantially lower inference costs; specific metrics and benchmarks are not named.",
+    "discussion": "アブストラクトには比較対象とした手法、使用したデータセット、性能の具体的な数値、主モデルが満たすべき条件に関する記載はない。",
+    "discussionEn": "The abstract does not name baseline methods or datasets, give quantitative results, or state the conditions a primary model must satisfy.",
+    "abstractJa": "実務では、機械学習手法は入力をフィルタリングしたり分布変化を検知したりするために異常検知（AD）を必要とすることが多い。通常これは、主モデルと並行して別個のADモデルを動かすことで実現される。しかし、この分離は、主モデルが既に対象分布に関するかなりの情報を符号化しているという事実を無視している。本論文では、関連する機械学習モデルへのアクセスを明示的に利用する異常検知の設定であるOn-Model ADを導入する。この設定の中で、主モデルから導出されるニューロンごとの出力範囲を利用するアルゴリズムRangeADを提案する。RangeADは、高次元タスクにおいても優れた性能を達成し、推論コストを大幅に抑える。我々の結果は、効率的な異常検知のための実用的な枠組みとしてのOn-Model AD設定の可能性を示している。",
+    "nextReads": [
+      {"label": "Deep Anomaly Detection with Outlier Exposure (2019)", "id": null},
+      {"label": "A Unifying Review of Deep and Shallow Anomaly Detection (2021)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null}
+    ]
+  },
+  "2603.18111v1": {
+    "titleJa": "BoundAD：時系列異常検知のための境界を考慮した負例生成",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "BoundAD",
+    "datasets": [],
+    "what": "時系列異常検知の対照学習で重要な負例の質の問題に対し、正常サンプルの再構成過程から正常データ多様体の境界付近の難しい負例を自動生成するフレームワークBoundADを提案している。",
+    "whatEn": "Proposes BoundAD, a reconstruction-driven framework that automatically generates boundary hard negatives near the normal data manifold from the reconstruction process of normal time series, to supervise contrastive representation learning for time series anomaly detection.",
+    "novel": "著者らは、既存の摂動や疑似異常注入に依存せず、正常サンプル自身の再構成の軌跡から境界付近の負例を生成する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in generating boundary negatives directly from normal samples along their reconstruction trajectory, without predefined anomaly injection or anomaly patterns.",
+    "method": "再構成ネットワークで正常な時間パターンを捉え、強化学習戦略によって現在の再構成状態に応じて最適化の更新量を適応的に調整する。これにより再構成の軌跡に沿って正常データ多様体に近い境界シフトサンプルを誘導し、対照表現学習に用いる。",
+    "methodEn": "A reconstruction network captures normal temporal patterns, and a reinforcement learning strategy adaptively adjusts the optimization update magnitude based on the current reconstruction state to induce boundary-shifted samples along the reconstruction trajectory for contrastive representation learning.",
+    "validation": "アブストラクトは、提案手法が異常の表現学習を効果的に改善し、現在のデータセットで競争力のある検知性能を達成したと述べている。具体的な指標値やデータセット名は記載されていない。",
+    "validationEn": "The abstract reports that the method effectively improves anomaly representation learning and achieves competitive detection performance on the current dataset; specific metrics and dataset names are not given.",
+    "discussion": "アブストラクトにはデータセット名、定量的な性能値、特定の既存手法との比較結果、計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not name the dataset, give quantitative results, compare against specific baselines, or report computational cost.",
+    "abstractJa": "時系列異常検知（TSAD）のための対照学習手法は、負例の構築の質に大きく依存する。しかし、ランダム摂動や疑似異常注入に基づく既存の戦略は、時間的な意味的一貫性を保ちつつ効果的な決定境界の教師信号を与えることが難しいことが多い。既存手法の多くは事前の異常注入に依存しており、正常サンプル自体からデータ多様体の境界付近にある難しい負例を直接生成する可能性を見過ごしている。この課題に対処するため、本論文では、正常サンプルの再構成過程を通じて難しい負例を自動的に構築する再構成駆動型の境界負例生成フレームワークを提案する。具体的には、まず再構成ネットワークで正常な時間パターンを捉え、次に現在の再構成状態に応じて最適化の更新量を適応的に調整する強化学習戦略を導入する。これにより、再構成の軌跡に沿って正常データ多様体に近い境界シフトサンプルを誘導し、その後の対照表現学習に用いることができる。既存手法が明示的な異常注入に依存するのとは異なり、提案フレームワークは事前に定義された異常パターンを必要とせず、モデル自身の学習過程からより困難な境界負例を抽出する。実験結果は、提案手法が異常の表現学習を効果的に改善し、現在のデータセットにおいて競争力のある検知性能を達成することを示している。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null},
+      {"label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis (2022)", "id": null},
+      {"label": "A Simple Framework for Contrastive Learning of Visual Representations (2020)", "id": null}
+    ]
+  },
+  "2603.17717v4": {
+    "titleJa": "ネットワーク攻撃分類のための機械学習と、合成データ生成のための敵対的学習手法の統計的評価",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Network Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CIC-IDS-2017",
+      "CIC-IoT-2023",
+      "UNSW-NB15",
+      "CIC-DDoS-2019"
+    ],
+    "what": "CIC-IDS-2017、CIC-IoT-2023、UNSW-NB15、CIC-DDoS-2019を同一の特徴空間で再加工して統合した多モーダルNIDSデータセットを構築し、機械学習によるネットワーク攻撃の検知と、敵対的学習による合成データの忠実性・有用性・プライバシーの統計的評価を行っている。",
+    "whatEn": "Constructs a unified multimodal NIDS dataset from reprocessed CIC-IDS-2017, CIC-IoT-2023, UNSW-NB15 and CIC-DDoS-2019 with a shared feature space, and evaluates machine learning intrusion detection with stratified cross-validation alongside adversarial-learning-based synthetic data generation assessed for fidelity, utility, and privacy.",
+    "novel": "著者らは、フロー単位のデータ、パケットのペイロード情報、時間的文脈特徴を含む統一的な多モーダルNIDSデータセットを初めて提示した点と、合成データの評価にSDVフレームワーク、f-ダイバージェンス、識別可能性、ノンパラメトリック検定を組み合わせた点を主張している。",
+    "novelEn": "The authors claim a first unified multimodal NIDS dataset combining flow-level data, packet payload information and temporal contextual features, and an evaluation of synthetic data that combines the SDV framework, f-divergences, distinguishability and non-parametric tests.",
+    "method": "複数の再加工済みNIDSデータセットを共通の特徴空間に統合し、機械学習アルゴリズムを層化交差検証で評価する。また、敵対的学習アルゴリズムで合成データを生成し、実データと比較して評価する。",
+    "methodEn": "Integrates reprocessed NIDS datasets into a shared feature space, evaluates machine learning classifiers with stratified cross-validation, and generates synthetic data with adversarial learning, compared against real data.",
+    "validation": "層化交差検証により安定したMLベースの侵入検知モデルが得られたとし、TRTS・TSTR検定、ノンパラメトリック統計検定、f-ダイバージェンス尺度を組み合わせた評価で、忠実性と有用性の高い生成モデルが得られたと報告している。具体的な数値は示されていない。",
+    "validationEn": "Reports stable ML intrusion detection models under stratified cross-validation and generative models with high fidelity and utility, based on TRTS/TSTR tests, non-parametric tests and f-divergence measures. No specific figures are given in the abstract.",
+    "discussion": "アブストラクトには具体的な検知精度、合成データの定量的な結果、使用したMLアルゴリズムの名称、プライバシー評価の具体的な結果は記載されていない。",
+    "discussionEn": "The abstract gives no specific detection scores, quantitative synthetic-data results, names of the ML algorithms used, or concrete privacy evaluation outcomes.",
+    "abstractJa": "ネットワーク攻撃の教師あり検知は、常にネットワーク侵入検知システム（NIDS）の重要な構成要素であり続けてきた。人工知能（AI）が重要な局面を迎えた現在、生成AI（GenAI）や強化学習などの高度な技術を用いたより洗練された攻撃が出現しており、Web上に分散する個人データを守ろうとするならば、これは不可欠な要素となっている。本論文では2つのタスクに取り組む。第1に、再加工したCIC-IDS-2017、CIC-IoT-2023、UNSW-NB15、CIC-DDoS-2019を同一の特徴空間で統合した、初の統一多モーダルNIDSデータセットを構築する。これはフロー単位のデータ、パケットのペイロード情報、時間的文脈特徴を含む。第1のタスクでは、安定性と信頼性を確保するため、層化交差検証を用いた機械学習（ML）アルゴリズムによりネットワーク攻撃を防ぐ。第2のタスクでは、敵対的学習アルゴリズムにより合成データを生成し、実データと比較して忠実性、有用性、プライバシーを、SDVフレームワーク、f-ダイバージェンス、識別可能性、ノンパラメトリック統計検定を用いて評価する。得られた結果は、侵入検知のための安定したMLモデルと、高い忠実性と有用性を持つ生成モデルを提供するものであり、Synthetic Data Vaultフレームワーク、TRTS・TSTR検定、ノンパラメトリック統計検定、f-ダイバージェンス尺度を組み合わせている。",
+    "nextReads": [
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null},
+      {"label": "The UNSW-NB15 Dataset (2015)", "id": null},
+      {"label": "The Synthetic Data Vault (2016)", "id": null}
+    ]
+  },
+  "2603.18103v1": {
+    "titleJa": "STEP：安定性に基づくトリガー露出プロファイリングによる音声バックドア攻撃の検知",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "バックドア検知",
+    "taskEn": "Backdoor Attack Detection",
+    "proposedMethod": "STEP",
+    "datasets": [],
+    "what": "深層学習ベースの音声モデルに対し、隠れたトリガーによって出力を制御するバックドア攻撃を、ブラックボックスかつ再学習不要で、ハードラベルのみへのアクセスという条件のもとで検知する推論時防御手法STEPを提案している。",
+    "whatEn": "Proposes STEP, a black-box, retraining-free inference-time detector for backdoor attacks on speech models that requires only hard-label access, exploiting the dual anomaly of backdoor triggers.",
+    "novel": "著者らは、バックドアトリガーに特徴的な二重の異常性、すなわち意味を壊す摂動の下でのラベルの異常な安定性と、意味を保つ摂動の下でのラベルの異常な脆弱性を利用する点を主張している。画像やテキストに固有の性質に依存しない音声向けの防御を示した点も新規性として挙げている。",
+    "novelEn": "The authors claim novelty in exploiting a dual anomaly of backdoor triggers, namely anomalous label stability under semantic-breaking perturbations and anomalous label fragility under semantic-preserving perturbations, for audio without relying on image- or text-specific properties.",
+    "method": "2つの相補的な摂動分岐により各テストサンプルをプロファイルし、得られた安定性特徴を、正常な参照データで学習した一クラス異常検知器でスコア化する。2つのスコアは教師なしの重み付けによって融合する。",
+    "methodEn": "Profiles each test sample with two complementary perturbation branches, scores the resulting stability features with one-class anomaly detectors trained on benign references, and fuses the two scores via unsupervised weighting.",
+    "validation": "7種類のバックドア攻撃にわたる実験で、平均AUROC 97.92%、EER 4.54%を達成し、最先端のベースラインを大きく上回ると報告している。さらに、モデルアーキテクチャ、音声タスク、オープンセットの検証シナリオ、無線伝搬による物理世界の設定への汎化を示したとしている。",
+    "validationEn": "Across seven backdoor attacks, reports an average AUROC of 97.92% and EER of 4.54%, substantially outperforming state-of-the-art baselines, and generalization across model architectures, speech tasks, an open-set verification scenario, and over-the-air physical-world settings.",
+    "discussion": "アブストラクトは比較対象とした具体的な手法名や音声データセットの名称を記載していない。計算コスト、失敗条件に関する詳細も示されていない。",
+    "discussionEn": "The abstract does not name the baseline methods or speech datasets, nor report computational cost or failure conditions.",
+    "abstractJa": "深層学習ベースの音声モデルがセキュリティ上重要な用途に広く展開されるにつれ、バックドア攻撃が深刻な脅威として浮上している。攻撃者は訓練データのごく一部を汚染することで、通常の入力に対する挙動を保ったまま、モデルの出力を制御する隠れたトリガーを埋め込むことができる。既存の推論時防御は、トリガーが過度に頑健であるという仮定に依存しているため、変換ベースや意味的なトリガーには機能しないことが多く、あるいは画像やテキストのモダリティに固有の性質に依存しているため、音声領域には適していない。本論文では、ブラックボックスかつ再学習不要で、ハードラベルのみへのアクセス下で動作するバックドア検知器STEP（Stability-based Trigger Exposure Profiling）を提案する。その中核的な発想は、バックドアトリガーに特徴的な二重の異常性を利用することである。すなわち、意味を壊す摂動の下での異常なラベルの安定性と、意味を保つ摂動の下での異常なラベルの脆弱性である。STEPは、これら2つの性質をそれぞれ狙う2つの相補的な摂動分岐によって各テストサンプルをプロファイルし、得られた安定性特徴を、正常な参照データで学習した一クラス異常検知器でスコア化し、2つのスコアを教師なしの重み付けによって融合する。7種類のバックドア攻撃にわたる広範な実験により、STEPは平均AUROC 97.92%、EER 4.54%を達成し、最先端のベースラインを大きく上回ること、また、モデルアーキテクチャ、音声タスク、オープンセットの検証シナリオ、およびオーバー・ジ・エア（無線伝搬）による物理世界の設定に汎化することを示す。",
+    "nextReads": [
+      {"label": "BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain (2017)", "id": null},
+      {"label": "Neural Cleanse: Identifying and Mitigating Backdoor Attacks in Neural Networks (2019)", "id": null},
+      {"label": "STRIP: A Defence Against Trojan Attacks on Deep Neural Networks (2019)", "id": null}
+    ]
+  },
+  "2603.20288v1": {
+    "titleJa": "エッジにおける高効率な視覚的異常検知：資源制約デバイス上でのリアルタイム外観検査の実現",
+    "domain": "image",
+    "setting": null,
+    "task": "外観検査",
+    "taskEn": "Visual Anomaly Detection",
+    "proposedMethod": "PatchCore-Lite",
+    "datasets": [
+      "MVTec AD",
+      "VisA"
+    ],
+    "what": "工業的な外観検査をエッジデバイス上で実行するため、メモリや計算資源が限られた環境に向けて、PatchCoreとPaDiMを軽量化したPatchCore-LiteとPadim-Liteを提案している。",
+    "whatEn": "Proposes PatchCore-Lite and Padim-Lite, lightweight variants of PatchCore and PaDiM designed for real-time industrial visual anomaly detection on resource-constrained edge devices.",
+    "novel": "著者らは、積量子化されたメモリバンク上での粗い探索と復号部分集合上での厳密探索を組み合わせる方式（PatchCore-Lite）、および対角共分散によりマハラノビス距離を要素ごとの計算に置き換える方式（Padim-Lite）によって、エッジ向けの効率化を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in efficient edge variants: a coarse search over a product-quantized memory bank followed by an exact search on a decoded subset (PatchCore-Lite), and diagonal covariance that turns the Mahalanobis distance into element-wise computation (Padim-Lite).",
+    "method": "PatchCore-Liteは積量子化されたメモリバンクに対して粗い探索を行い、復号した部分集合で厳密探索を行う。Padim-Liteは対角共分散を用いて、マハラノビス距離を効率的な要素ごとの計算に変換する。",
+    "methodEn": "PatchCore-Lite performs a coarse search over a product-quantized memory bank followed by an exact search on a decoded subset; Padim-Lite uses diagonal covariance to turn the Mahalanobis distance into efficient element-wise computation.",
+    "validation": "MVTec ADおよびVisAで評価し、PatchCore-Liteは総メモリ使用量を79%削減、PaDiM-Liteは総メモリを77%、推論時間を31%削減したと報告している。効率面の指標が中心に示されている。",
+    "validationEn": "Evaluated on MVTec AD and VisA, reporting a 79% reduction in total memory footprint for PatchCore-Lite and a 77% reduction in total memory and 31% reduction in inference time for PaDiM-Lite. The evaluation summarized in the abstract centers on efficiency metrics.",
+    "discussion": "アブストラクトは、軽量化によって検知精度が変化したかどうか（元のPatchCoreおよびPaDiMとの比較）を明記していない。絶対的な推論遅延や使用したエッジ機器の種類も記載されていない。",
+    "discussionEn": "The abstract does not state whether detection accuracy changes relative to the original PatchCore and PaDiM, nor the absolute latency or the edge hardware used.",
+    "abstractJa": "視覚的異常検知（VAD）は、製造における欠陥の自動検出を可能にし、工業的な品質管理に不可欠である。実際の生産ラインでは、VADシステムは厳格なリアルタイム性とプライバシー要件を満たす必要があり、クラウドベースの処理からローカルのエッジ展開への移行が求められる。しかし、エッジデバイス上でデータをローカルに処理することは、エッジハードウェアのメモリと計算資源が限られているため、新たな課題をもたらす。これらの制約を克服するため、人気のあるPatchCoreおよびPaDiMモデルを基盤とし、エッジ展開向けに設計された2つの効率的なVAD手法、PatchCore-LiteとPadim-Liteを提案する。PatchCore-Liteはまず積量子化されたメモリバンク上で粗い探索を行い、その後、復号された部分集合上で厳密な探索を行う。Padim-Liteは対角共分散を用いることで高速化され、マハラノビス距離を効率的な要素ごとの計算に変換する。MVTec ADおよびVisAベンチマークで手法を評価し、エッジ環境への適合性を示す。PatchCore-Liteは総メモリ使用量を79%削減する顕著な効果を達成し、PaDiM-Liteは総メモリを77%、推論時間を31%削減する大幅な効率向上を達成する。これらの結果は、VADがエッジデバイス上で効果的に展開可能であり、リアルタイムかつプライベートで費用対効果の高い工業検査を実現できることを示している。",
+    "nextReads": [
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2021)", "id": null},
+      {"label": "PaDiM: a Patch Distribution Modeling Framework for Anomaly Detection and Localization (2020)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2603.17575v1": {
+    "titleJa": "教師なし記号的異常検知",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SYRAN",
+    "datasets": [],
+    "what": "正常データ上でほぼ一定となる関数（記号的不変量）を、記号回帰により人間が読める方程式のアンサンブルとして学習し、その逸脱を異常スコアとする教師なし異常検知手法SYRANを提案している。",
+    "whatEn": "Proposes SYRAN, an unsupervised anomaly detection method based on symbolic regression that learns an ensemble of human-readable equations describing symbolic invariants, which are approximately constant on normal data, and uses deviations from them as anomaly scores.",
+    "novel": "著者らは、正常パターンを不透明な高次元モデルに符号化する代わりに、人間が読める方程式によって検知ロジックを構成する点を主張している。解釈性を事後的な説明ではなく、構造上の性質として得られるものとしている点も新規性として挙げている。",
+    "novelEn": "The authors claim novelty in encoding normal patterns as human-readable equations rather than an opaque high-dimensional model, so that interpretability holds by construction rather than via post-hoc explanation.",
+    "method": "記号回帰により、正常データ上でほぼ一定の値をとる関数（記号的不変量）のアンサンブルを表す方程式を学習し、その方程式からの逸脱を異常スコアとして用いる。",
+    "methodEn": "Uses symbolic regression to learn an ensemble of equations representing functions approximately constant on normal data, and computes anomaly scores from deviations of these invariants.",
+    "validation": "実験により、SYRANは高い解釈性を示し、既知の科学的・医学的関係に対応する方程式を提供すること、また最先端手法に匹敵する強い異常検知性能を維持することを報告している。評価に用いたベンチマークや指標はアブストラクトでは明示されていない。",
+    "validationEn": "Experiments reportedly show high interpretability, with equations corresponding to known scientific or medical relationships, and anomaly detection performance comparable to state-of-the-art methods. Benchmarks and metrics are not specified in the abstract.",
+    "discussion": "アブストラクトは使用したデータセットや比較した具体的手法を明示しておらず、定量的な性能値も示していない。記号回帰の計算コストやスケーラビリティに関する記載もない。",
+    "discussionEn": "The abstract does not name datasets or baseline methods, give quantitative scores, or discuss the computational cost or scalability of symbolic regression.",
+    "abstractJa": "我々はSYRANを提案する。これは記号回帰に基づく教師なし異常検知手法である。正常パターンを不透明な高次元モデルに符号化する代わりに、本手法は正常データ上でほぼ一定となる関数、すなわち記号的不変量を記述する、人間が読める方程式のアンサンブルを学習する。これらの不変量からの逸脱が異常スコアをもたらすため、検知のロジックは事後的な説明によってではなく、構造によって解釈可能である。実験結果は、SYRANが高い解釈性を示し、既知の科学的または医学的関係に対応する方程式を提供すること、また最先端手法に匹敵する強力な異常検知性能を維持することを示している。",
+    "nextReads": [
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Discovering Symbolic Models from Deep Learning with Inductive Biases (2020)", "id": null},
+      {"label": "PySR: Fast & Parallel Symbolic Regression in Julia (2023)", "id": null}
+    ]
+  }
+}

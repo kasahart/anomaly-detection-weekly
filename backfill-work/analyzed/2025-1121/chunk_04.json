@@ -1,0 +1,215 @@
+{
+  "2511.13115v2": {
+    "titleJa": "回転不変特徴を用いた軽量な3次元異常検知手法",
+    "domain": "image",
+    "setting": null,
+    "task": "3次元異常検知",
+    "taskEn": "3D Anomaly Detection",
+    "proposedMethod": "RIF",
+    "datasets": [
+      "Anomaly-ShapeNet",
+      "Real3D-AD"
+    ],
+    "what": "向きや位置の変化に頑健な点群表現を得るため、各点を回転不変な空間へ写像し、軽量な畳み込みネットワークで回転不変特徴をメモリバンクに用いる3次元異常検知枠組みRIFを提案している。",
+    "whatEn": "Proposes RIF, a 3D anomaly detection framework that maps points into a rotation-invariant space and uses a lightweight convolutional network to extract rotation-invariant features for a memory bank, improving robustness to changes in orientation and position.",
+    "novel": "著者らは、点群の向きや位置の変化による特徴の大きな変動を、回転不変な点座標写像によって取り除く点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in removing the effect of orientation and position variation on point cloud features through a point coordinate mapping into a rotation-invariant space.",
+    "method": "点座標写像（PCM）で各点を回転不変な空間へ写像し、軽量なCTF-Netで回転不変特徴を抽出してメモリバンクに用いる。3Dデータ拡張を用いた事前学習によって特徴抽出器の能力を高める。",
+    "methodEn": "A Point Coordinate Mapping (PCM) step maps each point into a rotation-invariant space, a lightweight CTF-Net extracts rotation-invariant features for a memory bank, and the extractor is pre-trained with 3D data augmentation.",
+    "validation": "Anomaly-ShapeNetデータセットでP-AUROCが平均17.7％向上し、Real3D-ADデータセットでもP-AUROCが平均1.6％向上して最良の性能を示したと報告している。従来の特徴抽出手法と組み合わせた際の汎化性も検証したとしている。",
+    "validationEn": "Reportedly achieves an average P-AUROC improvement of 17.7% on Anomaly-ShapeNet and 1.6% on Real3D-AD, with the best reported performance on Real3D-AD, and generalization when combined with traditional feature extraction methods.",
+    "discussion": "アブストラクトでは、メモリバンクの規模、推論時間、点群の密度や欠損などの条件への頑健性については記載されていない。また、比較対象の手法名は挙げられていない。",
+    "discussionEn": "The abstract does not describe memory bank size, inference time, robustness to point density or missing points, or name the compared baseline methods.",
+    "abstractJa": "3次元異常検知（AD）は、点群データから異常な点や領域を特定することを目的とする、コンピュータビジョンにおける重要なタスクである。しかし既存手法は、向きや位置が変化する点群を扱う際に、結果として得られる特徴が大きく変動するため困難に直面することがある。この問題に対処するため、我々は3D ADのための新しい回転不変特徴（RIF）枠組みを提案する。まず、点群データの変動による悪影響を除去するため、各点を回転不変な空間へ写像して表現の一貫性を保つ点座標写像（PCM）技術を開発する。次に、頑健で判別的な特徴を学習するため、回転不変特徴を抽出してメモリバンクに用いる軽量な畳み込み変換特徴ネットワーク（CTF-Net）を設計する。特徴抽出器の能力を高めるため、3Dデータ拡張を用いて特徴抽出器を事前学習する転移学習の考え方を導入する。実験結果は、提案手法がAnomaly-ShapeNetデータセットで先進的な性能を達成し、P-AUROCが平均17.7％向上したことを示す。また、Real3D-ADデータセットでも最良の性能を示し、P-AUROCが平均1.6％向上した。RIFの強い汎化能力は、従来の特徴抽出手法と組み合わせることで異常検知タスクにおいて検証され、産業応用への大きな可能性を示している。",
+    "nextReads": [
+      {"label": "Real3D-AD: A Dataset of Point Cloud Anomaly Detection (2023)", "id": null},
+      {"label": "Shape-Guided Dual-Memory Learning for 3D Anomaly Detection (2023)", "id": null},
+      {"label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null}
+    ]
+  },
+  "2511.12951v1": {
+    "titleJa": "金融時系列の異常検知とリスク予測のためのFEDformerベースのハイブリッド枠組み",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "S&P 500",
+      "NASDAQ Composite",
+      "Brent Crude Oil"
+    ],
+    "what": "金融時系列において、周波数強化型の分解Transformer（FEDformer）と残差ベースの異常検知器、リスク予測ヘッドを統合し、異常な変動の検出と市場の苦境の予測を同時に行う枠組みを提案している。",
+    "whatEn": "Integrates the Frequency Enhanced Decomposed Transformer (FEDformer) with a residual-based anomaly detector and a risk forecasting head to detect abnormal fluctuations and predict financial distress in financial time series.",
+    "novel": "著者らは、時間領域と周波数領域の両方で時間的ダイナミクスをモデル化するFEDformerに、予測誤差に基づく異常検知とリスク予測を組み合わせることで、金融の変動と早期警戒の双方に対応する点を主張している。",
+    "novelEn": "The authors claim novelty in combining FEDformer's time- and frequency-domain modeling with residual-based anomaly detection and risk forecasting, addressing both financial volatility and early warning.",
+    "method": "FEDformerで信号を傾向成分と季節成分に分解して時間的ダイナミクスをモデル化する。残差ベースの検知器が予測誤差から異常な変動を特定し、リスクヘッドが潜在埋め込みから潜在的な金融的苦境を予測する。",
+    "methodEn": "FEDformer decomposes signals into trend and seasonal components to model temporal dynamics. A residual-based detector identifies abnormal fluctuations from prediction errors, and a risk head predicts potential financial distress from learned latent embeddings.",
+    "validation": "S&P 500、NASDAQ総合指数、ブレント原油のデータセット（2000年から2024年）での実験において、ベンチマーク手法に対してRMSEが15.7％減少し、異常検知のF1スコアが11.5％向上したと報告している。",
+    "validationEn": "Experiments on S&P 500, NASDAQ Composite, and Brent Crude Oil datasets (2000 to 2024) are reported to show a 15.7% reduction in RMSE and an 11.5% improvement in anomaly detection F1-score over benchmark methods.",
+    "discussion": "アブストラクトでは、ベンチマーク手法の具体名、学習や検証の分割方法、市場危機以外の局面での性能は記載されていない。また、早期警戒の有効性を示す具体的な予測リードタイムの記述はない。",
+    "discussionEn": "The abstract does not name the benchmark methods, describe the train/test split, or report performance outside market-crash periods, and does not specify the lead time of the early-warning predictions.",
+    "abstractJa": "金融市場は本質的に変動しやすく、市場の暴落、急激な崩壊、流動性危機などの突発的な混乱を起こしやすい。したがって、金融時系列における正確な異常検知と早期のリスク予測は、システミックな不安定化を防ぎ、適切な投資判断を支えるうえで極めて重要である。LSTMやGRUなどの従来の深層学習モデルは、非定常性の高い金融データにおける長期依存性や複雑な周期パターンを捉えるのに失敗することが多い。この制約に対処するため、本研究は、周波数強調分解型Transformer（FEDformer）を、残差ベースの異常検知器およびリスク予測ヘッドと統合した、金融時系列における異常検知とリスク予測のためのFEDformerベースのハイブリッド枠組みを提案する。FEDformerモジュールは、時間領域と周波数領域の両方で時間的ダイナミクスをモデル化し、信号を解釈可能性向上のために傾向成分と季節成分に分解する。残差ベースの検知器は予測誤差を分析して異常な変動を特定し、リスクヘッドは学習された潜在埋め込みを用いて潜在的な金融的苦境を予測する。S&P 500、NASDAQ総合指数、ブレント原油のデータセット（2000年から2024年）での実験は、提案モデルがベンチマーク手法に対して優れていることを示し、RMSEが15.7％減少し、異常検知のF1スコアが11.5％向上したと報告している。これらの結果は、金融変動を捉え、市場暴落の予測やリスク管理のための信頼できる早期警戒システムを可能にする点で、本モデルの有効性を裏付けている。",
+    "nextReads": [
+      {"label": "FEDformer: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting (2022)", "id": null},
+      {"label": "Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting (2021)", "id": null},
+      {"label": "Attention Is All You Need (2017)", "id": null}
+    ]
+  },
+  "2511.12938v1": {
+    "titleJa": "ProtoAnomalyNCD：産業シーンにおける多クラス新規異常発見のためのプロトタイプ学習",
+    "domain": "image",
+    "setting": null,
+    "task": "新規異常発見",
+    "taskEn": "Novel Anomaly Discovery",
+    "proposedMethod": "ProtoAnomalyNCD",
+    "datasets": [
+      "MVTec AD",
+      "MTD",
+      "Real-IAD"
+    ],
+    "what": "産業画像において異常の有無の判定を超え、未知の異常クラスを発見・クラスタ化し、複数種類の異常を分類するプロトタイプ学習枠組みProtoAnomalyNCDを提案している。",
+    "whatEn": "Proposes ProtoAnomalyNCD, a prototype-learning framework for discovering, clustering, and classifying unseen anomaly classes of multiple types in industrial images, beyond simply determining whether an anomaly is present.",
+    "novel": "著者らは、Grounded SAMによる物体領域の事前情報と、異常マップを用いたAnomaly-Map-Guided Attentionにより、背景・物体・異常領域を区別して微細な異常特徴を強調する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using Grounded SAM object priors and an Anomaly-Map-Guided Attention block with a Region Guidance Factor to distinguish background, object, and anomalous regions and enhance subtle anomaly features.",
+    "method": "テキストプロンプト付きのGrounded SAMで物体領域を局在化し、異常マップと合わせて事前情報とする。Anomaly-Map-Guided Attentionブロックで異常特徴を強調し、統一されたプロトタイプ学習で未知の異常クラスを発見・クラスタ化する。",
+    "methodEn": "Localizes object regions using Grounded SAM with text prompts and uses them together with anomaly maps as priors. An Anomaly-Map-Guided Attention block enhances anomalous features, and unified prototype learning discovers and clusters unseen anomaly classes.",
+    "validation": "MVTec AD、MTD、Real-IADデータセットで、最先端手法を上回る性能を示したと報告している。未知の外れ値の検出への拡張も示したとしている。",
+    "validationEn": "Reportedly outperforms state-of-the-art approaches on MVTec AD, MTD, and Real-IAD, and the method is extended to detect unseen outliers.",
+    "discussion": "アブストラクトでは、比較した具体的な指標の数値、未知クラス数の設定、Grounded SAMの推論コストや誤局在化の影響は記載されていない。",
+    "discussionEn": "The abstract does not give specific metric values, the number of unseen classes used, or the inference cost of Grounded SAM and the effect of mislocalization.",
+    "abstractJa": "既存の産業用異常検知手法は、主に異常が存在するかどうかを判定する。しかし実世界の応用では、複数の異常種類を発見し分類することも求められる。産業上の異常は意味的に微妙であり、現行手法は画像の事前情報を十分に活用していないため、直接のクラスタリング手法はしばしば性能が低い。これらの課題に対処するため、我々は、さまざまな異常検知手法と統合可能で、複数種類の未知の異常クラスを発見するためのプロトタイプ学習ベースの枠組みProtoAnomalyNCDを提案する。まず、背景の乱雑さを抑えるため、テキストプロンプト付きのGrounded SAMを用いて物体領域を局在化し、異常分類ネットワークの事前情報とする。次に、異常はしばしば製品上の微細で細かな粒度のパターンとして現れるため、Anomaly-Map-Guided Attentionブロックを導入する。このブロック内では、注意モジュールが背景、物体領域、異常領域を区別するのを助けるRegion Guidance Factorを設計する。局在化された製品領域と異常マップの両方を事前情報として用いることで、本モジュールは異常特徴を強調し、背景ノイズを抑制し、対照学習のために正常特徴を保持する。最後に、統一されたプロトタイプ学習枠組みの下で、ProtoAnomalyNCDは未知の異常クラスを発見してクラスタ化し、同時に複数種類の異常分類を可能にする。さらに、本手法を拡張して未知の外れ値を検出し、タスクレベルの統合を達成する。本手法は、MVTec AD、MTD、Real-IADデータセットにおいて、最先端手法を上回る性能を示している。",
+    "nextReads": [
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "Segment Anything (2023)", "id": null},
+      {"label": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection (2023)", "id": null}
+    ]
+  },
+  "2511.12916v1": {
+    "titleJa": "Fault2Flow：故障からワークフローへの自動化のための、AlphaEvolve最適化を用いた人間介在型マルチエージェントシステム",
+    "domain": "structured",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "Fault2Flow",
+    "datasets": [],
+    "what": "電力系統の故障診断において、規程から抽出した推論ロジックと専門家知識を統合し、検証済みで実行可能なワークフローを生成するLLMベースのマルチエージェントシステムFault2Flowを提案している。",
+    "whatEn": "Proposes Fault2Flow, an LLM-based multi-agent system that integrates regulatory logic and expert knowledge for power grid fault diagnosis and synthesizes a verified, executable workflow.",
+    "novel": "著者らは、規程という非構造化テキストと暗黙の専門家知識という2種類の知識源を、検証済みで実行可能な単一のワークフローに統合する既存の枠組みがなかった点を指摘し、本システムがそれを初めて行うと主張している。",
+    "novelEn": "The authors note that no existing framework integrates regulatory text and tacit expert knowledge into a single verified, executable workflow, and claim that Fault2Flow addresses this gap.",
+    "method": "規程のロジックをPASTA形式の故障木に抽出・構造化し、人間を介在させるインターフェースで専門家知識を統合・検証する。AlphaEvolveモジュールで推論ロジックを最適化し、n8nで実行可能なワークフローに統合する。",
+    "methodEn": "Extracts and structures regulatory logic into PASTA-formatted fault trees, integrates and verifies expert knowledge through a human-in-the-loop interface, optimizes the reasoning logic with an AlphaEvolve module, and synthesizes an n8n-executable workflow.",
+    "validation": "変圧器の故障診断データセットでの実験的検証により、100％のトポロジー的一貫性と高い意味的忠実性が確認されたと報告している。",
+    "validationEn": "Experimental validation on transformer fault diagnosis datasets is reported to confirm 100% topological consistency and high semantic fidelity.",
+    "discussion": "アブストラクトでは、使用した変圧器データセットの内容や規模、専門家による検証の被験者数、故障診断の精度指標は記載されていない。また、運用環境での効果は示されていない。",
+    "discussionEn": "The abstract does not describe the size or content of the transformer datasets, the number of expert reviewers, or diagnostic accuracy metrics, and does not report effects in operational environments.",
+    "abstractJa": "電力系統の故障診断は重要なプロセスであるが、手作業による誤りやすい方法に依存しているため、妨げられている。技術者は、密度の高い規程から推論ロジックを手作業で抽出し、それを暗黙の専門家知識と組み合わせようとしなければならない。これは非効率で誤りやすく、規程の改定や経験の蓄積に伴って保守性にも欠ける。大規模言語モデル（LLM）は非構造化テキストの解析において有望性を示しているが、これら2種類の異なる知識源を、検証済みで実行可能な単一のワークフローに統合する既存の枠組みは存在しない。このギャップを埋めるため、我々はLLMベースのマルチエージェントシステムであるFault2Flowを提案する。Fault2Flowは、(1)規程のロジックをPASTA形式の故障木に抽出・構造化する、(2)人間を介在させるインターフェースを通じて専門家知識を統合し検証する、(3)新規のAlphaEvolveモジュールで推論ロジックを最適化する、(4)検証済みの最終ロジックをn8nで実行可能なワークフローに統合する。変圧器の故障診断データセットでの実験的検証は、100％のトポロジー的一貫性と高い意味的忠実性を確認している。Fault2Flowは、故障分析から運用自動化への再現可能な道筋を確立し、専門家の作業負荷を大幅に低減する。",
+    "nextReads": [
+      {"label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)", "id": null},
+      {"label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)", "id": null},
+      {"label": "Self-Refine: Iterative Refinement with Self-Feedback (2023)", "id": null}
+    ]
+  },
+  "2511.12909v1": {
+    "titleJa": "CASL：3次元異常検知のための曲率拡張型自己教師あり学習",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "3次元異常検知",
+    "taskEn": "3D Anomaly Detection",
+    "proposedMethod": "CASL",
+    "datasets": [],
+    "what": "U-Netに基づく再構成型の自己教師あり学習に、マルチスケールの曲率プロンプトを導入し、異常分類の微調整により3次元異常検知を行うCASLを提案している。",
+    "whatEn": "Proposes CASL, a reconstruction-based self-supervised framework built on U-Net with multi-scale curvature prompts, which achieves 3D anomaly detection through simple anomaly classification fine-tuning.",
+    "novel": "著者らは、各点の曲率のみでも既存の自己教師ありモデルや専用の異常検知モデルを上回ることを示し、曲率を用いた事前情報を自己教師あり学習に組み込むことで、異常検知専用の設計なしに汎用的な表現を獲得できると主張している。",
+    "novelEn": "The authors show that curvature alone can outperform several self-supervised and dedicated anomaly detection models, and claim that incorporating curvature prompts into self-supervised learning yields a general-purpose representation without anomaly-specific design.",
+    "method": "U-Netを基盤に、マルチスケールの曲率プロンプトを用いてデコーダが各点の空間座標を予測するよう導く。その後、異常分類の微調整によって異常検知を行う。",
+    "methodEn": "Built on U-Net, multi-scale curvature prompts guide the decoder to predict the spatial coordinates of each point. Anomaly detection is then achieved through straightforward anomaly classification fine-tuning.",
+    "validation": "異常検知において先進的な検出性能を示し、点群分類などの標準的な3次元理解タスクへの汎化性を示したと報告している。",
+    "validationEn": "Reportedly achieves leading detection performance through straightforward anomaly classification fine-tuning, and the learned representations generalize to standard 3D understanding tasks such as point cloud classification.",
+    "discussion": "アブストラクトでは、使用したデータセットの名称、比較対象の具体的な手法、数値的な性能差は記載されていない。また、曲率の計算コストや大規模点群での挙動についての言及はない。",
+    "discussionEn": "The abstract does not name the datasets, the specific compared methods, or numerical performance differences, and does not discuss the computational cost of curvature or behavior on large point clouds.",
+    "abstractJa": "深層学習に基づく3次元異常検知手法は、産業製造において大きな可能性を示してきた。しかし、多くの手法は異常検知タスク専用に設計されており、他の3次元理解タスクへの汎化性が制限される。対照的に、自己教師あり点群モデルは汎用的な表現学習を目指すが、我々の調査では、これら古典的モデルは統一的な微調整パラダイムの下では異常検知に最適ではないことが明らかになった。このことから、タスク固有の設計に頼らずに異常を効果的に検出できる、より汎化性の高い3Dモデルを開発する動機が生まれる。興味深いことに、各点の曲率のみを異常スコアとして用いるだけで、いくつかの古典的な自己教師ありモデルや専用の異常検知モデルを既に上回ることが分かった。これは3次元異常検知において曲率が重要な役割を果たすことを強調している。本論文では、再構成パラダイムに基づくCurvature-Augmented Self-supervised Learning（CASL）枠組みを提案する。古典的なU-Netアーキテクチャを基盤とし、本手法はマルチスケールの曲率プロンプトを導入して、デコーダが各点の空間座標を予測するのを導く。専用の異常検知機構に頼ることなく、直接的な異常分類の微調整によって先進的な検出性能を達成する。さらに、学習された表現は、点群分類などの標準的な3次元理解タスクにもよく汎化する。コードはhttps://github.com/zyh16143998882/CASLで公開されている。",
+    "nextReads": [
+      {"label": "Point-BERT: Pre-training 3D Point Cloud Transformers with Masked Point Modeling (2022)", "id": null},
+      {"label": "Masked Autoencoders Are Scalable Vision Learners (2022)", "id": null},
+      {"label": "Deep Learning for 3D Point Clouds: A Survey (2019)", "id": null}
+    ]
+  },
+  "2511.12899v2": {
+    "titleJa": "FDP：脳MRIの教師なし異常検知のための周波数分解前処理パイプライン",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "FDP",
+    "datasets": [],
+    "what": "脳MRIの教師なし異常検知において、周波数領域の再構成によって病変を抑制しつつ解剖構造を保存する前処理枠組みFDPを提案し、既存の異常模擬手法と組み合わせて検出性能を高めている。",
+    "whatEn": "Proposes FDP, a frequency-decomposition preprocessing framework for unsupervised brain MRI anomaly detection that suppresses pathology while preserving anatomy via frequency-domain reconstruction, and integrates with existing anomaly simulation methods.",
+    "novel": "著者らは、病理の周波数領域特徴に関する初めての体系的な分析に基づき、周波数領域の再構成を用いて病変の抑制と解剖構造の保存を同時に行う最初のUAD手法だと主張している。",
+    "novelEn": "Based on the first systematic frequency-domain analysis of pathological signatures, the authors claim FDP is the first UAD method to use frequency-domain reconstruction for simultaneous pathology suppression and anatomical preservation.",
+    "method": "健常MRIを対象に、周波数領域の再構成によって病変的な成分を抑えつつ低周波の解剖構造を保つ前処理を行う。既存の異常模擬技術と統合し、生成モデルの再構成残差による検出を改善する。",
+    "methodEn": "Applies a frequency-domain reconstruction preprocessing to MRI scans that suppresses pathology-related components while preserving low-frequency anatomy, and integrates with existing anomaly simulation techniques to improve residual-based detection with generative models.",
+    "validation": "既存手法と統合した際に、FDPが異常検知性能を一貫して改善したと報告している。LDMとの組み合わせではDICEスコアが17.63％増加し、複数のベースラインで頑健な改善を維持したとしている。",
+    "validationEn": "Reportedly improves anomaly detection performance consistently when integrated with existing methods, with a 17.63% DICE increase with LDM and robust improvements across multiple baselines.",
+    "discussion": "アブストラクトでは、使用した脳MRIデータセットの名称や規模、評価した病変の種類、臨床的な診断精度についての検討は記載されていない。また、DICEの改善が他の指標でも同様かどうかは示されていない。",
+    "discussionEn": "The abstract does not name the brain MRI datasets, their size, the lesion types evaluated, or clinical diagnostic accuracy, and does not show whether DICE gains hold for other metrics.",
+    "abstractJa": "脳解剖の多様性と注釈付きデータの不足のため、脳MRIにおける教師あり異常検知は依然として困難であり、教師なし異常検知（UAD）手法の開発を促している。現行のUAD手法は通常、健常なMRIに人工的に生成したノイズ摂動を加えて、正常な解剖構造の再構成を行う生成モデルを学習し、残差マップによって異常を検出する。しかし、このような模擬異常は、真の臨床病変が持つ生体物理学的な忠実性や形態的な複雑さを欠いている。脳MRIにおけるUADを前進させるため、我々は病理の周波数領域特徴について初めての体系的な周波数領域分析を行い、2つの重要な性質を明らかにした。すなわち、(1)異常は正常な解剖構造と区別可能な固有の周波数パターンを示すこと、(2)低周波成分は健常スキャン間で一貫した表現を保つことである。これらの知見から、Frequency-Decomposition Preprocessing（FDP）枠組みを提案する。これは、病変の抑制と解剖構造の保存を同時に行うために周波数領域の再構成を利用する、最初のUAD手法である。FDPは既存の異常模擬技術とシームレスに統合でき、診断的忠実性を維持しつつ、多様なアーキテクチャにわたって検出性能を一貫して向上させる。実験結果は、既存手法と統合した際に、FDPが異常検知性能を一貫して改善することを示している。特に、LDMとの組み合わせではDICEスコアが17.63％増加し、複数のベースラインにわたって頑健な改善を維持する。コードはhttps://github.com/ls1rius/MRI_FDPで公開されている。",
+    "nextReads": [
+      {"label": "f-AnoGAN: Fast Unsupervised Anomaly Detection with Generative Adversarial Networks (2019)", "id": null},
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": null},
+      {"label": "High-Resolution Image Synthesis with Latent Diffusion Models (2022)", "id": null}
+    ]
+  },
+  "2511.12846v1": {
+    "titleJa": "RoS-Guard：遅延最適保証を備えた頑健でスケーラブルなオンライン変化検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "オンライン変化検知",
+    "taskEn": "Online Change Detection",
+    "proposedMethod": "RoS-Guard",
+    "datasets": [],
+    "what": "不確実性を伴う線形システムのストリーミングデータに対し、変化点を迅速かつ頑健に検出するオンライン変化検知アルゴリズムRoS-Guardを提案し、GPU加速による大規模システムでの計算高速化を図っている。",
+    "whatEn": "Proposes RoS-Guard, a robust online change detection algorithm for linear systems with uncertainty that uses neural unrolling and GPU acceleration for efficient computation on large-scale systems.",
+    "novel": "著者らは、OCD最適化問題の厳密な緩和と再定式化により、ニューラルアンローリングを用いた並列計算を可能にし、誤報率と最悪ケースの検知遅延に関する理論的保証を備えた点を主張している。",
+    "novelEn": "The authors claim novelty in a tight relaxation and reformulation of the OCD problem that enables parallel computation via neural unrolling, with theoretical guarantees on expected false alarm rate and worst-case average detection delay.",
+    "method": "OCD最適化問題を緩和・再定式化し、ニューラルアンローリングによってGPU上で効率的な並列計算を実現する。不確実性のある線形システムに対して頑健な変化検知を行う。",
+    "methodEn": "Relaxes and reformulates the OCD optimization problem and employs neural unrolling for efficient parallel computation on GPUs, performing robust change detection for linear systems with uncertainty.",
+    "validation": "広範な実験により有効性が検証され、大規模システムのシナリオで大幅な計算の高速化が示されたと報告している。理論的には期待誤報率と最悪ケースの平均検知遅延の保証を提供するとしている。",
+    "validationEn": "Extensive experiments are reported to validate effectiveness and show significant computational speedup in large-scale system scenarios, with theoretical guarantees on expected false alarm rate and worst-case average detection delay.",
+    "discussion": "アブストラクトでは、実験に用いたデータやシステムの具体的な設定、速度向上の倍率、モデル化の不確実性の大きさに対する感度については記載されていない。",
+    "discussionEn": "The abstract does not specify the datasets or system settings used, the magnitude of the speedup, or sensitivity to the size of model uncertainty.",
+    "abstractJa": "オンライン変化検知（OCD）は、ストリーミングデータ中の変化点を迅速に特定することを目的としており、電力系統監視、無線ネットワークのセンシング、金融の異常検知などの応用において重要である。既存のOCD手法は通常、正確なシステムの知識を仮定しているが、推定誤差や環境の変動のため、これは非現実的である。さらに、既存のOCD手法は大規模システムでは効率化に苦労することが多い。これらの課題を克服するため、我々は不確実性を伴う線形システム向けに調整された、頑健で最適なOCDアルゴリズムRoS-Guardを提案する。OCD最適化問題の厳密な緩和と再定式化を通じて、RoS-Guardはニューラルアンローリングを用い、GPU加速によって効率的な並列計算を可能にする。本アルゴリズムは、期待誤報率や最悪ケースの平均検知遅延を含む、性能に関する理論的保証を提供する。広範な実験により、RoS-Guardの有効性が検証され、大規模システムのシナリオにおいて大幅な計算の高速化が示されている。",
+    "nextReads": [
+      {"label": "Learned ISTA (LISTA): Learning Fast Approximations of Sparse Coding (2010)", "id": null},
+      {"label": "Deep Unfolding: Model-Based Inspiration of Novel Deep Architectures (2014)", "id": null},
+      {"label": "Bayesian Online Changepoint Detection (2007)", "id": null}
+    ]
+  },
+  "2511.12766v1": {
+    "titleJa": "高高度プラットフォーム局のサイバーセキュリティ：脅威分類、攻撃と防御、標準対応付け（DDoS攻撃事例）",
+    "domain": "structured",
+    "setting": null,
+    "task": "脅威分析",
+    "taskEn": "Threat Analysis",
+    "proposedMethod": null,
+    "datasets": [
+      "OMNeT++/INET"
+    ],
+    "what": "高高度プラットフォーム局（HAPS）の構成要素と通信リンクを整理し、成層圏を考慮した脅威分類を提案するとともに、OMNeT++/INETによるDDoS攻撃のシミュレーション事例で可用性への影響を検証している。",
+    "whatEn": "Structures HAPS subsystems and links, proposes a stratosphere-aware threat taxonomy, discusses feasible defenses, and reports an OMNeT++/INET simulation of DDoS impact on service and control-plane availability.",
+    "novel": "著者らは、HAPSの制約と成層圏の環境を考慮した脅威分類体系と、それを規制・標準化の指針に対応付けた点を主張している。",
+    "novelEn": "The authors claim novelty in a stratosphere-aware threat taxonomy for HAPS and in mapping its threats and defenses to emerging regulatory and standardization guidance.",
+    "method": "HAPSのサブシステムと通信リンクを整理し、通信・制御・電源の各サブシステムにおける露出を対応付ける。その上で、HAPSの制約下で実現可能な防御策を論じ、OMNeT++/INETでDDoS攻撃のシミュレーションを行う。",
+    "methodEn": "Structures HAPS subsystems and links, maps exposure across communication, control, and power subsystems, discusses feasible defenses, and runs an OMNeT++/INET simulation of DDoS attacks.",
+    "validation": "OMNeT++/INETを用いたシミュレーションに基づくケーススタディにより、DDoS攻撃がサービスと制御プレーンの可用性に与える影響を評価したと報告している。実空中での検証ではないことも明記している。",
+    "validationEn": "A simulation-based case study with OMNeT++/INET is reported to characterize the impact of DDoS attacks on service and control-plane availability, and the authors state it is not an on-air validation.",
+    "discussion": "アブストラクトでは、シミュレーションの具体的なパラメータ、攻撃規模、実機での挙動は示されていない。防御策の有効性は定量的に評価されていない。",
+    "discussionEn": "The abstract does not give simulation parameters, attack scale, or real-hardware behavior, and the effectiveness of the defenses is not quantitatively evaluated.",
+    "abstractJa": "高高度プラットフォーム局（HAPS）は、非地上系ネットワーク内に現れつつある成層圏のノードである。本論文では、HAPSの各サブシステムと主要な通信リンクの構造化された概観を示し、通信、制御、電源の各サブシステムにわたるサイバーセキュリティとプライバシーの露出を対応付け、成層圏を考慮した脅威分類体系を提案する。次に、HAPSの制約下で実現可能な防御策について論じる。これには、暗号化と認証、周波数アジリティ、指向性およびビーム操舵アンテナ、侵入検知、セキュアブート、ソフトウェアおよびサプライチェーンの保証が含まれ、これらが新たな規制や標準化の指針とどのように整合するかを強調する。最後に、OMNeT++/INETを用いたシミュレーションに基づくケーススタディを報告し、分散型サービス拒否（DDoS）攻撃がサービスおよび制御プレーンの可用性に与える影響を明らかにする。また、導入に関連する規制と標準化の検討事項をまとめる。最後に、具体的な今後の研究の方向性を示す。本研究はシミュレーションに基づくものであり、実際の空中での検証ではなく、実世界のHAPS導入における工学的なトレードオフを検討することを目的としている。",
+    "nextReads": [
+      {"label": "Anomaly-Based Network Intrusion Detection: Techniques, Systems and Challenges (2009)", "id": null},
+      {"label": "Adversarial Machine Learning at Scale (2016)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  }
+}

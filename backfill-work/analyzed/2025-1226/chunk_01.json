@@ -1,0 +1,212 @@
+{
+  "2512.22291v1": {
+    "titleJa": "マルチヘッド・スペクトル適応型グラフ異常検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MHSA-GNN",
+    "datasets": [],
+    "what": "金融詐欺やリスク管理向けのグラフ異常検知において、固定された大域的フィルタが高周波の異常信号を失わせる問題に対し、各インスタンスに応じたChebyshevフィルタを生成するマルチヘッドのスペクトル適応型グラフニューラルネットワーク（MHSA-GNN）を提案している。",
+    "whatEn": "Proposes MHSA-GNN, a multi-head spectral-adaptive graph neural network for graph anomaly detection in financial fraud and risk control, addressing the over-smoothing caused by fixed, globally shared spectral filters.",
+    "novel": "著者らは、スペクトル指紋（構造統計量とRayleigh商特徴量）に条件付けた軽量なハイパーネットワークにより、各ノードと局所部分グラフに個別化されたChebyshevフィルタを生成する点を新規性として主張している。また、教師-生徒コントラスト学習とBarlow Twins多様性損失を組み合わせた二重正則化により、マルチヘッドのモード崩壊を防ぐ点も挙げている。",
+    "novelEn": "The authors claim novelty in a lightweight hypernetwork that generates instance-specific Chebyshev filter parameters conditioned on a spectral fingerprint, together with a dual regularization that combines teacher-student contrastive learning and a Barlow Twins diversity loss to prevent mode collapse across heads.",
+    "method": "構造統計量とRayleigh商から成るスペクトル指紋を入力としてハイパーネットワークがChebyshevフィルタのパラメータを生成し、各ノードの局所部分グラフに適用する。マルチヘッド化した表現に対し、教師-生徒コントラスト学習（TSC）で表現精度を保ち、Barlow Twins損失（BTD）でヘッド間の直交性を促す。",
+    "methodEn": "A hypernetwork takes a spectral fingerprint built from structural statistics and Rayleigh quotient features and outputs Chebyshev filter parameters applied to each node's local subgraph. A multi-head representation is trained with teacher-student contrastive learning (TSC) for accuracy and a Barlow Twins-style loss (BTD) to enforce orthogonality among heads.",
+    "validation": "アブストラクトによれば、4つの実世界データセットでの広範な実験により、高周波の異常信号を保持し既存の最先端手法を大きく上回ること、特に異質性の高いデータセットで頑健性を示すと報告されている。個別の数値や比較条件はアブストラクトには示されていない。",
+    "validationEn": "According to the abstract, extensive experiments on four real-world datasets show that the method preserves high-frequency abnormal signals and significantly outperforms existing state-of-the-art methods, with notable robustness on highly heterogeneous datasets. Specific metrics and comparison conditions are not given in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。計算コストや、より多くのデータセットへの一般化可能性については言及がない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Computational cost and generalization beyond the four evaluated datasets are not discussed.",
+    "abstractJa": "グラフ異常検知技術は金融詐欺やリスク管理において広範な応用を持つ。しかし、既存のグラフ異常検知手法は、異常ノードが巧妙に偽装されて正常ノードと混在するため、複雑で変化する異常パターンへの対応に大きな課題を抱えることが多い。これにより、グラフ領域では同質性（ホモフィリー）と異質性（ヘテロフィリー）が共存する。近年のスペクトルグラフニューラルネットワークはこの問題への対処で顕著な進展を遂げているが、現在の手法は一般に固定された大域的に共有されるフィルタを用いている。この「一つの方式で全てに対応する」アプローチは過剰平滑化を招きやすく、不正検知に必要な重要な高周波信号を消去してしまい、グラフのインスタンスごとに適応する能力を欠いている。この問題を解決するため、我々はMulti-Head Spectral-Adaptive Graph Neural Network（MHSA-GNN）を提案する。中核的な革新は、構造統計量およびRayleigh商特徴量を含む「スペクトル指紋」を条件として、各インスタンスに合わせたChebyshevフィルタのパラメータを動的に生成する軽量なハイパーネットワークの設計にある。これにより、各ノードとその局所部分グラフに対して個別化されたフィルタリング戦略が可能になる。さらに、マルチヘッド機構におけるモード崩壊を防ぐため、表現精度を確保する教師-生徒コントラスト学習（TSC）と、ヘッド間の直交性を強制するBarlow Twins多様性損失（BTD）を組み合わせた新規の二重正則化戦略を導入する。4つの実世界データセットでの大規模な実験により、本手法は高周波の異常信号を効果的に保持し、既存の最先端手法を大幅に上回ること、特に高度に異質なデータセットで優れた頑健性を示すことが示された。",
+    "nextReads": [
+      {"label": "Beyond Homophily in Graph Neural Networks: Current Limitations and Effective Designs (2020)", "id": null},
+      {"label": "Beyond Low-frequency Information in Graph Convolutional Networks (2021)", "id": null},
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null}
+    ]
+  },
+  "2512.21650v2": {
+    "titleJa": "Physic-HM：階層的変調による物理的生成論理の復元を伴うマルチモーダル異常検知",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Physic-HM",
+    "datasets": [
+      "Weld-4M"
+    ],
+    "what": "ロボット溶接などのスマート製造工程で、映像・音・センサといったプロセスデータと溶接後画像などの結果データを、一方向の物理的生成論理を組み込んで扱うマルチモーダル教師なし異常検知フレームワーク（Physic-HM）を提案している。",
+    "whatEn": "Proposes Physic-HM, a multimodal unsupervised anomaly detection framework for smart manufacturing such as robotic welding, which incorporates a unidirectional physical generative logic between process modalities (video, audio, sensors) and result modalities (post-weld images).",
+    "novel": "著者らは、センサ信号を文脈として高次元の音響・視覚特徴量の抽出を導く「センサ誘導PHM変調」と、一方向の生成写像を強制する「Physic-Hierarchical」アーキテクチャを新規性として挙げている。これにより物理的整合性に反する異常を特定できると主張している。",
+    "novelEn": "The authors claim novelty in a Sensor-Guided PHM Modulation mechanism that uses low-dimensional sensor signals to guide high-dimensional audio-visual feature extraction, and a Physic-Hierarchical architecture that enforces a unidirectional generative mapping to identify anomalies that violate physical consistency.",
+    "method": "低次元のセンサ信号を文脈として用い、高次元の音響・映像特徴量の抽出を変調する。さらにプロセスから結果への一方向の生成写像を階層的に構成し、その整合性からの逸脱を異常として検出する。",
+    "methodEn": "Low-dimensional sensor signals serve as context to modulate the extraction of high-dimensional audio-visual features. A hierarchical architecture then enforces a unidirectional generative mapping from process to result modalities, and deviations from this physical consistency are treated as anomalies.",
+    "validation": "Weld-4Mベンチマークでの大規模な実験により、I-AUROC 90.7%というSOTAの性能を達成したとアブストラクトで報告されている。比較対象の詳細や他の指標は記載されていない。",
+    "validationEn": "The abstract reports extensive experiments on the Weld-4M benchmark, where the method achieves a state-of-the-art I-AUROC of 90.7%. Details of the baselines and other metrics are not given in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。ソースコードは論文採択後に公開予定とされており、現時点では再現性の確認に制約がある。",
+    "discussionEn": "The abstract does not explicitly state limitations. The source code is said to be released only after acceptance, which may limit reproducibility at present.",
+    "abstractJa": "マルチモーダル教師なし異常検知（UAD）は、ロボット溶接のような複雑なプロセスにおけるスマート製造の品質保証に不可欠である。しかし既存手法はしばしば「プロセス論理の盲目性」に陥り、リアルタイム映像・音・センサなどのプロセスモダリティと溶接後画像などの結果モダリティを対称的な特徴量源として扱い、本来存在する一方向の物理的生成論理を無視している。さらに、高次元の視覚データと低次元のセンサ信号との間のヘテロジェニティギャップにより、重要なプロセス文脈が埋もれてしまうことが頻繁に生じる。本論文では、プロセスから結果への依存関係をモデル化するために物理的帰納バイアスを明示的に組み込んだマルチモーダルUADフレームワークPhysic-HMを提案する。具体的には、低次元のセンサ信号を文脈として用い高次元の音響・視覚特徴量抽出を導く「センサ誘導PHM変調」機構と、一方向の生成写像を強制して物理的整合性に違反する異常を特定する「Physic-Hierarchical」アーキテクチャという二つの主要な革新を組み込んでいる。Weld-4Mベンチマークでの大規模な実験により、Physic-HMはI-AUROC 90.7%というSOTAを達成することが示された。Physic-HMのソースコードは論文採択後に公開される予定である。",
+    "nextReads": [
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2512.21459v1": {
+    "titleJa": "CCAD：圧縮された大域特徴量を条件とした異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CCAD",
+    "datasets": [
+      "DAGM 2007"
+    ],
+    "what": "再構成ベースの手法と教師なし表現ベースの手法の利点を組み合わせるため、圧縮した大域特徴量を再構成モデルのモダリティ条件として用いる異常検知手法CCADを提案している。",
+    "whatEn": "Proposes CCAD, an anomaly detection method that combines reconstruction-based and unsupervised representation-based paradigms by using compressed global features as a modality condition for the reconstruction model.",
+    "novel": "著者らは、大域特徴量を再構成モデルの新たなモダリティ条件として適応させる点と、汎化性能と訓練効率を高める適応的圧縮機構を新規性として挙げている。また、再編成・再アノテーションしたDAGM 2007の版を提供している。",
+    "novelEn": "The authors claim novelty in adapting global features as a new modality condition for the reconstruction model and in an adaptive compression mechanism to improve generalization and training efficiency. They also contribute a reorganized and re-annotated version of DAGM 2007.",
+    "method": "大域特徴量を圧縮し、再構成モデルの条件入力として与える。適応的圧縮機構により汎化性能と訓練効率の両立を図る。",
+    "methodEn": "Global features are compressed and fed to the reconstruction model as a condition, with an adaptive compression mechanism intended to balance generalization and training efficiency.",
+    "validation": "広範な実験により、AUCの点で最先端手法を一貫して上回り、より速い収束を示したと報告されている。DAGM 2007の再アノテーション版でも有効性を検証したとされる。具体的な数値はアブストラクトには示されていない。",
+    "validationEn": "Extensive experiments reportedly show consistent AUC gains over state-of-the-art methods with faster convergence, and the re-annotated DAGM 2007 version is used to further validate the method. Specific numbers are not given in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。ドメインシフト下での挙動や、他のデータセットへの一般化については言及がない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Behavior under domain shift and generalization to other datasets are not discussed.",
+    "abstractJa": "異常検知は、特に異常データが限られた場面で産業上の重要性が高い。現在は再構成ベースの手法と教師なし表現ベースの手法が主要な研究対象である。しかし、教師なし表現ベースの手法はドメインシフトの下で頑健な特徴を抽出しにくく、再構成ベースの手法は制約が不十分なため訓練効率が低く性能が低下しやすい。これらの課題に対処するため、我々はCompressed Global Feature Conditioned Anomaly Detection（CCAD）という新規手法を提案する。CCADは、大域特徴量を再構成モデルの新たなモダリティ条件として適応させることで、両パラダイムの強みを相乗的に統合する。さらに、汎化性能と訓練効率の双方を高める適応的圧縮機構を設計した。広範な実験により、CCADはAUCの点で最先端手法を一貫して上回り、より速い収束も達成することが示された。加えて、DAGM 2007データセットを再編成し新たなアノテーションを付与した版を提供し、本手法の有効性をさらに検証している。主要な結果を再現するためのコードは https://github.com/chloeqxq/CCAD で利用可能である。",
+    "nextReads": [
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null},
+      {"label": "Reverse Distillation for Anomaly Detection (2022)", "id": null},
+      {"label": "DRAEM - A discriminatively trained reconstruction embedding for surface anomaly detection (2021)", "id": null}
+    ]
+  },
+  "2512.21452v1": {
+    "titleJa": "道路下部の隠れた欠陥のGPR画像に対する、特徴融合と注意機構に基づく知的認識",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "MCGA-Net",
+    "datasets": [
+      "MS COCO"
+    ],
+    "what": "探査レーダ（GPR）による道路下の欠陥画像の解釈を自動化するため、DCGANによるデータ拡張、特徴融合と大域注意機構を備えたMCGA-Net、MS COCOによる転移学習を組み合わせた枠組みを提案している。",
+    "whatEn": "Proposes a framework for automating the interpretation of road subsurface defect images from ground penetrating radar (GPR), combining DCGAN-based data augmentation, the MCGA-Net network with multi-modal chain feature fusion and global attention, and MS COCO transfer learning.",
+    "novel": "著者らは、複雑な背景下で欠陥形状を保持した合成GPR画像を生成する点、多モーダル連鎖特徴融合と大域注意機構を統合したMCGA-Netを提案する点を新規性として挙げている。また、騒音や弱信号、小物体に対する頑健性も主張している。",
+    "novelEn": "The authors claim novelty in DCGAN-based synthesis of high-fidelity GPR images that preserve defect morphology, and in MCGA-Net, which integrates multi-modal chain feature fusion and a global attention mechanism, with claimed robustness to noise, weak signals, and small targets.",
+    "method": "DCGANで合成したGPR画像でデータ不足を補い、Multi-modal Chain Feature Fusionで多スケールの欠陥表現を構成し、Global Attention Mechanismで文脈的な特徴を強調する。MS COCOで事前に学習したバックボーンを微調整する。",
+    "methodEn": "DCGAN-generated GPR images mitigate data scarcity. MCGA-Net builds hierarchical multi-scale defect representations via multi-modal chain feature fusion and enhances context-aware features with a global attention mechanism, with the backbone fine-tuned from MS COCO transfer learning.",
+    "validation": "アブレーション実験と比較実験により枠組みの有効性を検証し、Precision 92.8%、Recall 92.5%、mAP@50 95.9%を達成したと報告されている。ガウス雑音や弱信号、小物体の検出においても他モデルを上回るとされる。",
+    "validationEn": "Ablation and comparison experiments are reported to validate the framework, with MCGA-Net achieving Precision 92.8%, Recall 92.5%, and mAP@50 95.9%. It is also reported to outperform other models under Gaussian noise, weak signals, and small targets.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。合成画像が実際のGPR計測の多様性をどこまで再現するかについては言及がない。",
+    "discussionEn": "The abstract does not explicitly state limitations. How well the synthetic images represent the variability of real GPR measurements is not discussed.",
+    "abstractJa": "探査レーダ（GPR）は、道路の地中欠陥を非破壊で評価する重要なツールとして登場した。しかし、従来のGPR画像の解釈は依然として主観的な専門知識に大きく依存しており、非効率さと不正確さを招いている。本研究はこれらの限界に対処する包括的な枠組みを提示する。(1) DCGANベースのデータ拡張戦略により、複雑な背景下でも欠陥形状を保持した高忠実度のGPR画像を合成し、データ不足を緩和する。(2) 階層的な多スケール欠陥表現のためのMulti-modal Chain Feature Fusion（MCFF）と、文脈認識的な特徴強調のためのGlobal Attention Mechanism（GAM）を統合した新規のMulti-modal Chain and Global Attention Network（MCGA-Net）を提案する。(3) MS COCOによる転移学習でバックボーンネットワークを微調整し、収束を加速して汎化性能を向上させる。アブレーション実験および比較実験により、本枠組みの有効性が検証されている。MCGA-Netは、Precision 92.8%、Recall 92.5%、mAP@50 95.9%を達成する。ガウス雑音、弱信号、小物体の検出において、MCGA-Netは頑健性を保持し、他のモデルを上回る。本研究は、複雑な地中環境において計算効率と高精度を両立させる、GPRに基づく自動欠陥検出の新たなパラダイムを確立するものである。",
+    "nextReads": [
+      {"label": "Microsoft COCO: Common Objects in Context (2014)", "id": null},
+      {"label": "Generative Adversarial Nets (2014)", "id": null},
+      {"label": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization (2017)", "id": null}
+    ]
+  },
+  "2512.21264v1": {
+    "titleJa": "AnyAD：不完全な多系列MRIにおける任意モダリティの統一的異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AnyAD",
+    "datasets": [
+      "BraTS2018",
+      "MU-Glioma-Post",
+      "Pretreat-MetsToBrain-Masks"
+    ],
+    "what": "脳MRIにおいて、利用可能なモダリティの組み合わせが任意でも頑健に異常を検知・局在化する統一的なAny-Modality異常検知フレームワーク（AnyAD）を提案している。",
+    "whatEn": "Proposes AnyAD, a unified any-modality anomaly detection and localization framework for brain MRI that remains robust under arbitrary availability of imaging modalities.",
+    "novel": "著者らは、不完全なモダリティの特徴量を完全なモダリティ表現へ統計的に整合させる分布アライメントと、正常な解剖学的パターンのみを再構成するINP誘導デコーダを新規性として挙げている。再訓練なしに全モダリティ構成へ適応できる点も主張している。",
+    "novelEn": "The authors claim novelty in a feature distribution alignment mechanism that aligns incomplete-modality features with full-modality representations, and an INP-guided decoder that reconstructs only normal anatomical patterns, enabling adaptation to all modality configurations without retraining.",
+    "method": "二経路のDINOv2エンコーダと特徴分布アライメントを用い、Intrinsic Normal Prototypes（INP）抽出器とINP誘導デコーダで正常パターンを再構成する。訓練時のランダムなモダリティマスキングと間接的な特徴補完により、モダリティ欠落への適応を学習する。",
+    "methodEn": "A dual-pathway DINOv2 encoder with feature distribution alignment is combined with an Intrinsic Normal Prototypes (INP) extractor and an INP-guided decoder that reconstruct normal anatomy. Randomized modality masking and indirect feature completion during training teach the model to handle missing modalities.",
+    "validation": "BraTS2018、MU-Glioma-Post、Pretreat-MetsToBrain-Masksでの実験により、7つのモダリティ組み合わせにわたって産業用および医療用のADベースラインを一貫して上回り、優れた汎化性能を示したと報告されている。具体的な数値はアブストラクトには示されていない。",
+    "validationEn": "Experiments on BraTS2018, MU-Glioma-Post, and Pretreat-MetsToBrain-Masks are reported to consistently surpass industrial and medical AD baselines across seven modality combinations. Specific numbers are not given in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。重度のモダリティ欠落や、臨床現場への実運用における課題については詳しく述べられていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Clinical deployment challenges and performance under severe modality dropout beyond the reported settings are not detailed.",
+    "abstractJa": "脳MRIにおける信頼性の高い異常検知は、注釈付きの異常症例の不足と、実際の臨床ワークフローで主要な撮像モダリティが頻繁に欠けることから、依然として困難である。既存の単一クラスまたは多クラスの異常検知（AD）モデルは、通常、固定されたモダリティ構成に依存し、反復的な再訓練を必要とし、または未知のモダリティ組み合わせへ汎化できず、臨床への拡張性が制限されている。本研究では、任意のMRIモダリティ可用性の下で頑健な異常検知と局在化を行う統一的なAny-Modality ADフレームワークを提示する。本フレームワークは、二経路DINOv2エンコーダと、不完全モダリティの特徴量を完全モダリティの表現へ統計的に整合させる特徴分布アライメント機構を統合し、重度のモダリティ欠落の下でも安定した推論を可能にする。さらに意味的一貫性を高めるため、Intrinsic Normal Prototypes（INP）抽出器と、INP誘導デコーダを導入する。これは正常な解剖学的パターンのみを再構成し、異常な逸脱を自然に増幅させる。訓練時のランダムなモダリティマスキングと間接的な特徴補完により、モデルは再訓練なしにすべてのモダリティ構成へ適応することを学習する。BraTS2018、MU-Glioma-Post、Pretreat-MetsToBrain-Masksでの広範な実験により、本手法は7つのモダリティ組み合わせにわたり、最先端の産業用および医療用ADベースラインを一貫して上回り、優れた汎化性能を達成することが示された。本研究は、現実世界の不完全なモダリティ条件下におけるマルチモーダル医療ADのための拡張可能なパラダイムを確立するものである。ソースコードは https://github.com/wuchangw/AnyAD で公開されている。",
+    "nextReads": [
+      {"label": "The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS) (2015)", "id": null},
+      {"label": "DINOv2: Learning Robust Visual Features without Supervision (2023)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2512.20964v1": {
+    "titleJa": "外部IMUセンサとフィードバック手法によるIMUベースGPSスプーフィング検知の無効化",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "攻撃検知",
+    "taskEn": "Attack Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "自動運転車の内部IMUセンサに基づくGPSスプーフィング検知を回避するため、外部IMUから内部の動的状態を取得してGPS値を注入する攻撃モデルを提案し、EKFセンサフュージョン下での影響を実験的に分析している。",
+    "whatEn": "Proposes a spoofing attack system that neutralizes IMU-based GPS spoofing detection in autonomous vehicles by stealing internal dynamic state information through an external IMU, and experimentally analyzes its effect under EKF sensor fusion.",
+    "novel": "著者らは、外部IMUを用いて内部の動的状態情報を取得し、それによりGPSスプーフィングの値を検知されずに注入できる攻撃モデルを提示した点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in an attack model that performs GPS spoofing by stealing internal dynamic state information via an external IMU, so that spoofed values can be injected without triggering the internal IMU-based detection.",
+    "method": "攻撃モデル化の手法を示し、EKFセンサフュージョンのもとで、GPSスプーフィング値が対象システム内部に与える影響と、提案手法が内部の異常検知をどれだけ低減するかを実験的に分析する。",
+    "methodEn": "The paper presents an attack modeling approach and experimentally analyzes, under EKF sensor fusion, the impact of spoofed GPS values on the target system and how the proposed methodology reduces anomaly detection inside the system.",
+    "validation": "実験結果では、攻撃値が検知されずに注入できることが示されたと報告されている。実験の具体的な設定や数値はアブストラクトには示されていない。",
+    "validationEn": "The experimental results reportedly show that attack values can be injected without being detected. Specific experimental setups and numbers are not given in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。攻撃の実施条件や、防御側が取りうる対策については示されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Preconditions for the attack and possible countermeasures on the defender side are not described.",
+    "abstractJa": "自動運転車（AV）とは、人間の介入なしに自らの状態を知覚して移動できるシステムを指す。モビリティにおける自律的な意思決定に必要な要素の中で、車両自身の位置把握が最も重要である。そのため、位置認識を妨害することでAVを脅かすGPSスプーフィング攻撃に対する防御機構について、広範な研究が行われてきた。これらのうち、内部のIMUセンサに基づく検知手法は、最も効果的なものの一つとみなされている。本論文では、IMUセンサに基づく検知を無効化するよう設計されたスプーフィング攻撃システムを提案する。まず、そのような検知を回避するための攻撃モデル化手法を提示する。次に、EKFセンサフュージョンに基づき、GPSスプーフィング値が対象システム内部に与える影響と、提案手法が対象システム内の異常検知をどのように低減するかを実験的に分析する。このために、本論文は外部のIMUセンサを用いて内部の動的状態情報を盗むことでGPSスプーフィングを行う攻撃モデルを提案する。実験結果は、攻撃値が検知されることなく注入できることを示している。",
+    "nextReads": [
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Robust Principal Component Analysis (2011)", "id": null}
+    ]
+  },
+  "2512.20432v1": {
+    "titleJa": "テクスチャ画像の異常検知のための高次元データ分解",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TBSD",
+    "datasets": [],
+    "what": "滑らかな背景とまばらな異常を持つテクスチャ画像に対し、テクスチャ基底を統合した滑らかな分解（TBSD）により準周期的なテクスチャを推定し、異常を検出する手法を提案している。",
+    "whatEn": "Proposes texture basis integrated smooth decomposition (TBSD), which estimates quasi-periodic textures in images with smooth backgrounds and sparse anomalies and uses the learned texture basis as prior knowledge to detect anomalies.",
+    "novel": "著者らは、準周期性の数学的定式化と理論的性質を検討し、それに基づくテクスチャ基底を異常検知の事前知識として用いる点を新規性として挙げている。少ない訓練データで動作する点も主張している。",
+    "novelEn": "The authors claim novelty in a mathematical formulation of quasi-periodicity with its theoretical properties for texture estimation, and in using the learned texture basis as prior knowledge for anomaly detection, with the claim of requiring less training data.",
+    "method": "第一段階でテクスチャ基底関数を学習して準周期的なテクスチャパターンを抽出し、第二段階でその基底を事前知識として用いて異常を検出する。",
+    "methodEn": "The first stage learns texture basis functions that extract quasi-periodic texture patterns. The second stage uses this basis as prior knowledge to prevent texture misidentification and detect anomalies.",
+    "validation": "模擬データと実世界データの両方で、誤認識が少なく、訓練データセットをより小さくできて、異常検知性能が高いとしてベンチマークを上回ったと報告されている。具体的な数値はアブストラクトには示されていない。",
+    "validationEn": "On both simulation and real-world datasets, the method is reported to surpass benchmarks with fewer misidentifications, smaller training dataset requirements, and superior anomaly detection performance. Specific numbers are not given in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。対象が滑らかな背景とまばらな異常を持つテクスチャ画像に限られる点は、適用範囲の制約となりうる（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations. The scope appears limited to textured images with smooth backgrounds and sparse anomalies (inference from the abstract).",
+    "abstractJa": "多様な高次元データの中でも、画像は製造システムの様々な工程で重要な役割を果たしており、効率的な画像異常検知は極めて重要な中核技術として登場している。しかし、テクスチャのある欠陥画像に従来の異常検知手法を適用すると、無視できない誤認識、低い頑健性、大規模で構造化されたデータセットへの過度の依存といった限界がある。本論文では、滑らかな背景とまばらな異常を持つテクスチャ画像の効率的な異常検知を対象とした、テクスチャ基底統合型スムース分解（TBSD）手法を提案する。画像テクスチャ推定のため、準周期性の数学的定式化と理論的性質を検討する。TBSD手法は二つの主要な過程からなる。第一の過程はテクスチャ基底関数を学習し、準周期的なテクスチャパターンを効果的に抽出する。後続の異常検知過程では、そのテクスチャ基底を事前知識として利用し、テクスチャの誤認識を防ぎ、潜在的な異常を高精度に捉える。提案手法は、誤認識の少なさ、より小さい訓練データセットの必要性、そして模擬データと実世界データの両方における優れた異常検知性能により、ベンチマークを上回ることが示された。",
+    "nextReads": [
+      {"label": "Robust Principal Component Analysis (2011)", "id": null},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null},
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null}
+    ]
+  },
+  "2512.20417v1": {
+    "titleJa": "大規模視覚言語モデルによるChain-of-Anomaly Thoughts",
+    "domain": "video",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CoAT",
+    "datasets": [],
+    "what": "大規模視覚言語モデルによる映像監視が正常性に偏る問題に対し、異常に焦点を当てた最終分類層を持つマルチエージェント推論フレームワーク（CoAT）で、犯罪に対する帰納的バイアスを推論過程に導入する手法を提案している。",
+    "whatEn": "Proposes Chain-of-Anomaly-Thoughts (CoAT), a multi-agent reasoning framework for video surveillance with large vision-language models that introduces an inductive criminal bias through a final anomaly-focused classification layer to counter the models' bias toward normality.",
+    "novel": "著者らは、推論過程に異常志向の最終分類層を置いて帰納的な犯罪バイアスを導入する点を新規性として挙げている。低解像度映像での異常検知と高解像度映像での異常分類の双方で改善を示したと主張している。",
+    "novelEn": "The authors claim novelty in introducing an inductive criminal bias into the reasoning process through a final anomaly-focused classification layer, reporting improvements on both low-resolution anomaly detection and high-resolution anomaly classification.",
+    "method": "大規模視覚言語モデルを用いたマルチエージェント推論の連鎖に、異常に焦点を当てた最終分類層を加え、正常な解釈へ偏る推論を異常の方向へ誘導する。",
+    "methodEn": "A multi-agent chain-of-thought reasoning process over a large vision-language model is extended with a final anomaly-focused classification layer that steers the reasoning away from normal interpretations.",
+    "validation": "困難な低解像度の映像でF1スコアを11.8ポイント、高解像度映像での異常分類を3.78ポイント向上させたと報告されている。使用データセットや比較条件はアブストラクトには示されていない。",
+    "validationEn": "The abstract reports F1-score gains of 11.8 percentage points on challenging low-resolution footage and 3.78 percentage points for anomaly classification on high-resolution videos. Datasets and comparison conditions are not specified in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。マルチエージェント推論に伴う計算コストや、実時間監視への適用可能性については言及がない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Computational cost of the multi-agent reasoning and suitability for real-time monitoring are not discussed.",
+    "abstractJa": "大規模視覚言語モデルを用いた自動映像監視は、正常性へ偏る固有のバイアスにより制限されており、犯罪を検出できない場合が多い。Chain-of-Thought推論戦略は言語タスクの性能向上に大きな可能性を示しているが、その推論過程に帰納的な異常バイアスが欠如しているため、モデルはさらに正常な解釈へと導かれてしまう。これに対処するため、我々はChain-of-Anomaly-Thoughts（CoAT）を提案する。これは、異常に焦点を当てた最終的な分類層を通じて推論過程に帰納的な犯罪バイアスを導入する、マルチエージェント推論フレームワークである。本手法は異常検知を大きく改善し、低解像度の困難な映像でのF1スコアを11.8ポイント、高解像度映像での異常分類を3.78ポイント向上させる。",
+    "nextReads": [
+      {"label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)", "id": null},
+      {"label": "Visual Instruction Tuning (2023)", "id": null},
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": null}
+    ]
+  }
+}

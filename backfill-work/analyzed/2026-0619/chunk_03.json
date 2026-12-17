@@ -1,0 +1,212 @@
+{
+  "2606.18771v1": {
+    "titleJa": "低レート型サイバー攻撃の早期検知のための予測型ニューラルネットワークアーキテクチャ",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "IDQS",
+    "datasets": [
+      "SDN-SlowRate-DDoS",
+      "CIC-IDS2017"
+    ],
+    "what": "IoTネットワークにおける低レートDoS（LDoS）攻撃は持続的で目立ちにくく、従来の侵入検知システムをすり抜けやすいという課題に対し、過去のトラフィックパターンから将来のQoSを予測するRTP-QoSと、予測値と実測値の差異から攻撃を判定するPDMを組み合わせた軽量で先回り型の検知フレームワークIDQSを提案している。",
+    "whatEn": "Proposes IDQS, a lightweight proactive framework for early detection of Low-Rate DoS (LDoS) attacks in IoT networks, combining RTP-QoS, a recurrent trend predictor of future Quality of Service (QoS) based on historical traffic, with PDM, a pairwise decision model that flags discrepancies between predicted and actual QoS.",
+    "novel": "著者らは、微細で長期間にわたるLDoS攻撃を、将来のQoSを予測してその予測と実測の乖離を評価することで検知できる点を新規性として主張している。",
+    "novelEn": "The authors claim that subtle, prolonged LDoS attacks can be detected by forecasting future QoS and evaluating the discrepancy between predicted and observed QoS, rather than relying only on conventional intrusion detection.",
+    "method": "RTP-QoSはトラフィック履歴からQoSの将来値を学習・予測する再帰型トレンド予測ニューラルネットワークであり、PDMは予測QoSと実QoSの差異を評価して潜在的な攻撃を識別する。",
+    "methodEn": "RTP-QoS is a recurrent trend-predictive neural network that learns and forecasts future QoS from historical traffic, and PDM is a pairwise decision model that evaluates discrepancies between predicted and actual QoS to flag potential attacks.",
+    "validation": "公開データセットSDN-SlowRate-DDoSおよびCIC-IDS2017での評価で、多くの攻撃シナリオにおいてそれぞれ79%超と91%超の検知精度を達成し、高い再現率と低い偽陰性率を示したと報告している。エンドツーエンドの推論時間は0.28秒とされている。",
+    "validationEn": "Evaluated on SDN-SlowRate-DDoS and CIC-IDS2017, reportedly achieving over 79% and 91% detection accuracy respectively across most attack scenarios, with high recall, low false negatives, and an end-to-end inference time of 0.28 seconds.",
+    "discussion": "アブストラクトには、精度が十分でなかった攻撃シナリオの内容や、実ネットワーク環境での検証結果は記載されていない。「ほとんどの攻撃シナリオ」という表現から、一部シナリオでは性能が下がる可能性が示唆される（推測）。",
+    "discussionEn": "The abstract does not describe the scenarios with lower accuracy or any validation on live network deployments. The phrasing 'across most attack scenarios' suggests some scenarios may perform worse (inference).",
+    "abstractJa": "低レート型サービス拒否（LDoS）攻撃は、その微細で長期にわたる性質ゆえにIoTネットワークに重大な課題をもたらし、従来の侵入検知システムをしばしばすり抜ける。本論文は、早期のLDoS攻撃検知のための軽量で先回り型のフレームワークであるIDQS（QoS予測による侵入検知）を提案する。IDQSは2つの新しい主要コンポーネントを統合する。(i) 過去のトラフィックパターンに基づいて将来のサービス品質（QoS）を学習・予測する再帰型トレンド予測ニューラルネットワークRTP-QoS、および(ii) 予測されたQoSと実際のQoSとの差異を評価して潜在的な攻撃を特定するペアワイズ判定モデルPDM。公開データセットSDN-SlowRate-DDoSとCIC-IDS2017で評価した結果、IDQSは大部分の攻撃シナリオにおいてそれぞれ79%超および91%超の検知精度を達成し、高い再現率と低い偽陰性率を維持した。同時に、エンドツーエンドの推論時間はわずか0.28秒である。これらの結果は、リソースが限られたIoT環境におけるリアルタイム展開に対するIDQSの有効性と効率性を示している。",
+    "nextReads": [
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null},
+      {"label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (2008)", "id": null}
+    ]
+  },
+  "2606.18749v1": {
+    "titleJa": "3D医用画像におけるゼロショット異常検知に向けて：2D基盤モデルを用いたバッチベースの学習不要アプローチ",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CS3F",
+    "datasets": [],
+    "what": "3D医用ボリュームに対するゼロショット異常検知（ZSAD）では、既存手法の多くが2D画像向けに設計されており、大規模な体積型基盤モデルの不足や体積的文脈の活用の難しさから3Dへの直接拡張が制約されるという課題に対し、凍結した2D基盤モデルを用いる学習不要のバッチベースフレームワークCS3Fを提案している。",
+    "whatEn": "Proposes CS3F, a training-free, batch-based framework for zero-shot anomaly detection (ZSAD) in 3D medical volumes that reuses frozen 2D foundation models, addressing the limited extension of 2D ZSAD methods to volumetric data.",
+    "novel": "著者らは、各ボリュームを複数の解剖学的軸に沿って分解し、スライス特徴をプーリングして局所的な体積トークンを作り、被験者間の相互類似度で異常スコアを算出する点を新規性として挙げている。また、粗から細へのトークン化戦略により、奥行き方向のプーリングによる病変信号の減衰を抑えつつ網羅的なマッチングを避けられるとしている。",
+    "novelEn": "The authors claim novelty in scoring anomalies by cross-subject mutual similarity of localized volumetric tokens, and in a coarse-to-fine tokenization strategy that mitigates signal attenuation from depth pooling without exhaustive matching.",
+    "method": "各ボリュームを複数の解剖学的軸で分解し、2D Vision Transformerでスライスごとに符号化する。隣接スライスの特徴をプーリングして局所的な体積トークンを生成し、他の被験者に近い類似物を持たないトークンほど高い異常スコアを与える。",
+    "methodEn": "Decomposes each volume along multiple anatomical axes, encodes slices with a 2D vision transformer, pools neighboring slice features into localized volumetric tokens, and assigns higher anomaly scores to tokens lacking close analogues in other subjects.",
+    "validation": "転移、神経膠腫、脳卒中を対象とした脳MRIで評価し、アトラスに整列された脳MRIを超える一般化性を確認するため肺CTでも検証したと報告している。凍結した2D基盤モデルが3D医用画像の異常局在化を支援しうること、また細粒度のトークン化の効果は病変のコントラストと撮像モダリティに強く依存することを示したとしている。",
+    "validationEn": "Evaluated on brain MRI covering metastases, glioma, and stroke, and validated on lung CT to test generalizability beyond atlas-aligned brain MRI. The authors report that frozen 2D foundation models can support anomaly localization in 3D medical images, and that the benefit of fine tokenization depends strongly on lesion contrast and imaging modality.",
+    "discussion": "アブストラクトには定量的な精度値、比較対象の手法、肺CTでの具体的な結果が記載されていない。病変のコントラストや撮像モダリティへの依存が示されており、設定によって性能が変わる可能性がある（推測）。",
+    "discussionEn": "The abstract omits quantitative metrics, baseline methods, and specific lung CT results. The stated dependence on lesion contrast and imaging modality suggests that performance may vary across settings (inference).",
+    "abstractJa": "臨床システムは取得プロトコル、患者集団、病態の多様性に対処しなければならず、注釈付きの学習データが得られない病態もあるため、医用画像におけるゼロショット異常検知（ZSAD）は魅力的である。既存のゼロショット異常検知手法の多くは2D画像向けに設計されており、3D医用ボリュームへの直接的な拡張は、大規模な体積型基盤モデルの不足や体積的文脈の活用の難しさによって制約されている。本論文では、2D基盤モデルを用いて3D医用画像のZSADを行う、学習不要のバッチベースフレームワークCS3Fを提案する。各ボリュームは複数の解剖学的軸に沿って分解され、2D Vision Transformerによりスライスごとに符号化される。その後、隣接スライスの特徴をプーリングすることで局所的な体積トークンへと変換される。異常スコアは被験者間の相互類似度から得られ、他の被験者に近い類似物を持たないトークンほど高い異常スコアが割り当てられる。奥行き方向のプーリングによる焦点性病変信号の減衰を抑えるため、網羅的なマッチングを行わずに細かい解像度の体積スコアリングを可能にする粗から細へのトークン化戦略を導入する。CS3Fは、転移、神経膠腫、脳卒中を含む脳MRIで評価され、アトラスに整列された脳MRIを超えた一般化性を検証するため肺CTでも検証された。結果は、凍結された2D基盤モデルが3D医用画像の異常局在化を支援しうること、そして細粒度のトークン化の利点は病変のコントラストと撮像モダリティに強く依存することを示している。",
+    "nextReads": [
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": null},
+      {"label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)", "id": null},
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null}
+    ]
+  },
+  "2606.18729v3": {
+    "titleJa": "TimeLAVA：時系列データのための学習非依存型価値評価",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "データ価値評価",
+    "taskEn": "Data Valuation",
+    "proposedMethod": "TimeLAVA",
+    "datasets": [],
+    "what": "医療、金融、産業監視などの重要領域の時系列データでは、個々のサンプルの品質を評価する有効な手法が不足しており、既存手法はモデル依存であるか独立同分布データを前提としているという課題に対し、評価対象と参照データの分布差を減らす寄与によって時間区間の価値を測る学習非依存のフレームワークTimeLAVAを提案している。",
+    "whatEn": "Proposes TimeLAVA, a learning-agnostic framework that values time-series segments by their marginal contribution to reducing the distributional discrepancy between evaluated and reference data, targeting data valuation for sequential data in healthcare, finance, and industrial monitoring.",
+    "novel": "著者らは、マルチスケールのウェーブレット変換による時間的局在化と、分布シフトに頑健な非平衡最適輸送を組み合わせた選択的ウェーブレットベースWasserstein距離を新規性として主張している。モデル学習を必要とせず感度解析で価値を算出できる点、およびモデル非依存の汎化との関係と外れ値汚染に対する有界な感度を理論的に示した点も挙げている。",
+    "novelEn": "The authors claim a novel Selective Wavelet-based Wasserstein discrepancy combining multi-scale wavelet localization with unbalanced optimal transport, with values computed by sensitivity analysis without model training, and theoretical results linking valuation to model-agnostic generalization and bounded sensitivity to outliers.",
+    "method": "評価対象データと参照データの分布差を、マルチスケールウェーブレット変換と非平衡最適輸送を組み合わせた選択的Wasserstein距離で測る。各時間区間の寄与を感度解析で算出し、点ごとのスコアに集約する。",
+    "methodEn": "Measures the distributional discrepancy between evaluated and reference data with a selective wavelet-based Wasserstein distance that combines multi-scale wavelet localization and unbalanced optimal transport, then computes segment contributions via sensitivity analysis and aggregates them into point-wise scores.",
+    "validation": "異常検知、データプルーニング、ラベルノイズ検出の3つのタスクにわたる広範な実験で、多様な実世界データセット上で既存手法より情報量の多い価値スコアを生成したと報告している。",
+    "validationEn": "Extensive experiments across anomaly detection, data pruning, and label noise detection reportedly show that TimeLAVA produces significantly more informative value scores than existing methods on diverse real-world datasets.",
+    "discussion": "アブストラクトには、具体的なデータセット名、評価指標の数値、計算コストの詳細が記載されていない。理論保証が依存する前提条件や、適用範囲の限界についての記述もない。",
+    "discussionEn": "The abstract does not name the datasets, report metric values or computational cost, or state the assumptions behind the theoretical guarantees.",
+    "abstractJa": "データ価値評価は、個々のサンプルの本質的な品質を定量化し、原理に基づくデータキュレーション、品質管理、頑健な学習を可能にする。医療、金融、産業監視といった重要領域の時系列データにとって、効果的な価値評価手法は不可欠でありながら、根本的に不足している。既存のアプローチは、モデルに依存するために汎化性が制限されるか、独立同分布データを前提として設計されているため、逐次データに固有の時間的依存性、マルチスケールのパターン、非定常的な動態を捉えられない。本論文では、評価対象データと参照データの間の分布的な不一致を最小化する際の周辺寄与によって時間区間の価値を評価する、学習非依存のフレームワークTimeLAVAを提案する。その中核には、時間的局在化のためのマルチスケールウェーブレット変換と、分布シフトに対して頑健な非平衡最適輸送を組み合わせた、新規の選択的ウェーブレットベースWasserstein不一致がある。区間の価値はモデル学習を必要とせず感度解析により効率的に計算され、点ごとのスコアへと集約される。本論文は、価値をモデル非依存の汎化に結びつける理論的保証を提供し、外れ値汚染に対する有界な感度を理論的に示す。異常検知、データプルーニング、ラベルノイズ検出にわたる広範な実験により、TimeLAVAが多様な実世界データセットにおいて既存手法よりも情報量の多い価値スコアを生成することが示されている。",
+    "nextReads": [
+      {"label": "Data Shapley: Equitable Valuation of Data for Machine Learning (2019)", "id": null},
+      {"label": "Beta Shapley: a Unified and Noise-reduced Data Valuation Framework for Machine Learning (2022)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2606.18621v2": {
+    "titleJa": "リレーショナルデータにおける異常検知に向けて",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RelAD",
+    "datasets": [],
+    "what": "リレーショナルデータベースの複数テーブルにまたがる異常検知は、不正やリスクの発見に重要でありながら十分に研究されていないという課題に対し、属性とリレーショナルエッジ（外部キー関係）の再構成に基づいて異常を検出する再構成ベースのフレームワークRelADを提案している。",
+    "whatEn": "Proposes RelAD, a reconstruction-based framework for anomaly detection on relational databases that captures anomalies from both attribute reconstruction and reconstruction of relational edges across foreign-key relations.",
+    "novel": "著者らは、既存の表形式およびグラフ型の異常検知手法では、外部キー関係をまたぐ異常な接続パターンを捉えにくいとし、属性とリレーショナルエッジの両方を対象とする枠組みを新規性として主張している。また、系統的な異常を持つ6つのベンチマークデータセットを構築したとしている。",
+    "novelEn": "The authors argue that existing tabular and graph methods are ill-suited to abnormal connection patterns across foreign-key relations, and claim novelty in jointly reconstructing attributes and relational edges, supported by six newly constructed benchmark datasets with systematic anomalies.",
+    "method": "条件付きスパースゲート型の属性再構成モジュールで冗長な多テーブル属性を抑制し異常な意味ブロックを強調する。二重視点の多関係エッジ再構成モジュールで固有および行動のインスタンスプロファイルから関係ごとの異常な接続を検出し、両信号を軽量な融合モジュールで統合する。",
+    "methodEn": "A conditional sparse-gated attribute reconstruction module suppresses redundant multi-table attributes and emphasizes abnormal semantic blocks, while a dual-view multi-relational edge reconstruction module detects relation-specific abnormal connections using intrinsic and behavioral instance profiles; a lightweight fusion module integrates both signals into the final score.",
+    "validation": "系統的な異常を持つ6つの新規ベンチマークデータセットでの広範な実験により、RelADがベースラインを一貫して上回り、同時に競争力のある効率性を達成したと報告している。",
+    "validationEn": "Extensive experiments on six newly constructed benchmark datasets with systematic anomalies reportedly show that RelAD consistently outperforms baselines while achieving competitive efficiency.",
+    "discussion": "アブストラクトには、ベンチマークの詳細、評価指標の数値、ベースライン名、計算コストの具体値が記載されていない。構築したデータセットが実データの異常分布をどの程度反映するかについての記述もない。",
+    "discussionEn": "The abstract does not give benchmark details, metric values, baseline names, or concrete efficiency figures, nor does it describe how well the constructed datasets reflect real-world anomaly distributions.",
+    "abstractJa": "リレーショナルデータベースは、実世界のシステムにおける構造化データの管理に広く用いられている。こうしたリレーショナルデータからの異常検知は、不正、リスク、異常な行動の特定にとって極めて重要であるが、依然として十分に研究されていない。その主な課題は、リレーショナルデータが本質的に複雑であることにある。すなわち、複数テーブルにまたがる属性は高次元かつ異質であり、わずかな異常の手がかりが正常または無関係な情報に埋もれやすい。さらに、異常は異なる外部キー関係にまたがる異常な接続パターンとしても現れうるが、既存の表形式およびグラフに基づく異常検知手法はそれを捉えるのに適していない。これらに対処するため、本論文は属性およびリレーショナルエッジの再構成の両方から異常を捉える再構成ベースのフレームワークRelADを提案する。RelADは2つの中核モジュールを含む。冗長な複数テーブル属性を抑制し異常な意味ブロックを強調する条件付きスパースゲート型属性再構成と、固有および行動のインスタンスプロファイルの両方から関係固有の異常な接続を検出する二重視点の多関係エッジ再構成である。得られた属性およびリレーショナルの信号は、軽量な融合モジュールによって統合され、最終的な異常スコアを生成する。さらに、系統的な異常を持つ6つのベンチマークデータセットを構築し、それらに対する広範な実験により、RelADがベースラインを一貫して上回り、同時に競争力のある効率性を達成することを示す。ソースコードはhttps://github.com/Shiy-Li/RelADで公開されている。",
+    "nextReads": [
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Deep Semi-Supervised Anomaly Detection (2019)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2606.18599v1": {
+    "titleJa": "MIDS：双方向Mambaを用いたCANバス上のステルス型なりすまし・改ざん攻撃の検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "MIDS",
+    "datasets": [
+      "ROAD",
+      "CrySyS",
+      "OTIDS",
+      "CT&T"
+    ],
+    "what": "車載CANバスは暗号化や認証を欠くため脅威に晒されており、既存の侵入検知は捏造型攻撃を主対象とする一方、トラフィック統計では見抜けない内部攻撃者によるなりすまし（masquerade）攻撃への対応が求められるという課題に対し、CAN IDとペイロードを並列に処理し双方向の選択的状態空間モデルで結合した時間的意味を再構成するデュアルストリーム型のMIDSを提案している。",
+    "whatEn": "Proposes MIDS, a dual-stream intrusion detection system for CAN bus that processes CAN identifiers and payloads in parallel with bidirectional selective state-space modelling (Mamba), targeting masquerade attacks that preserve traffic periodicity and evade traffic-statistic defences.",
+    "novel": "著者らは、正規フレームを元の送信スロットで差し替えるなりすまし攻撃を対象とし、IDとペイロードの時間的意味を同時に再構成することで検知できる点を主張している。実車（Tesla Model 3）から収集した1億フレーム超のデータと、54種の攻撃バリアントによる評価も示している。",
+    "novelEn": "The authors target masquerade attacks that substitute legitimate frames in their original transmission slots, claiming that jointly reconstructing ID and payload temporal semantics with bidirectional Mamba can detect them, evaluated on over 100 million frames from a physical Tesla Model 3 and 54 synthesized attack variants.",
+    "method": "CAN IDとペイロードを並列の2ストリームで処理し、双方向の選択的状態空間モデル（Mamba）によって両者の結合された時間的意味を再構成して、なりすましおよび改ざんのフレームを識別する。",
+    "methodEn": "Processes CAN identifiers and payloads in two parallel streams and reconstructs their joint temporal semantics with bidirectional selective state-space modelling (Mamba) to identify masquerade and tampering frames.",
+    "validation": "実車データセットでF1値96.94%を達成し、最強の再現可能なベースラインを8ポイント超上回ったと報告している。さらにROAD、CrySyS、OTIDS、CT&Tの4つの公開ベンチマークでF1値93.70%から99.61%を示し、統一された5分割交差検証の下で8つの再現ベースラインの最強のものを最大13.94ポイント上回ったとしている。単一ウィンドウの推論遅延は1.147ミリ秒とされる。",
+    "validationEn": "On the authors' Tesla Model 3 dataset, MIDS reportedly achieves an F1 of 96.94%, exceeding the strongest reproducible baseline by more than 8 percentage points, with 1.147 ms single-window inference latency. On four public benchmarks (ROAD, CrySyS, OTIDS, CT&T), it reportedly reaches F1 of 93.70% to 99.61%, outperforming the strongest of eight reproduced baselines by up to 13.94 points under a unified 5-fold protocol.",
+    "discussion": "主要な評価は自社収集の実車データセットと合成された攻撃バリアントに基づいており、合成攻撃の現実性や、他の走行条件での性能についての記述はない（推測）。量産車両での運用検証についても記載されていない。",
+    "discussionEn": "The main evaluation relies on an in-house vehicle dataset and synthesized attack variants, and the abstract does not discuss how realistic those attacks are or performance under other conditions (inference). Operational deployment on production vehicles is not described.",
+    "abstractJa": "コントローラエリアネットワーク（CAN）プロトコルは、現代の自動車における電子制御ユニット（ECU）の主要な通信規格であるが、暗号化と認証を欠くため、さまざまな脅威にさらされている。既存の侵入検知システムは、主として捏造型の攻撃（DoS、ファジング、フレーム注入によるIDスプーフィング）に合わせて調整されており、そこでは1IDごとの到着間隔統計などの検知信号が容易に利用できる。本論文では、より困難な「なりすまし（masquerade）」の設定を扱う。これは、内部の攻撃者が正規のフレームを元の送信スロットにおいて差し替えるもので、トラフィックの周期性を保つためトラフィック統計に基づく防御が無効になる。我々は、CANの識別子とペイロードを並列に処理し、双方向の選択的状態空間モデリングを通じてそれらの結合された時間的意味を再構成する革新的なデュアルストリームフレームワークであるMamba侵入検知システム（MIDS）を提案する。MIDSの評価のため、3つの走行条件にわたり実際のTesla Model 3から1億フレーム超のCANフレームを収集し、ID単独、データ単独、および組み合わせの改変にわたる54種のなりすまし攻撃バリアントを合成した。このデータセットにおいてMIDSは96.94%のF1値を達成し、最強の再現可能なベースラインを8ポイント超上回った。同時に、単一ウィンドウの推論遅延は1.147ミリ秒であり、車載でのリアルタイム展開に十分な余裕を保っている。汎化性を検証するため、なりすましとインジェクションの両シナリオを対象とする4つの公開ベンチマーク（ROAD、CrySyS、OTIDS、CT&T）でさらに評価したところ、MIDSは93.70%から99.61%のF1値を達成し、統一された5分割プロトコルの下で8つの再現されたベースラインのうち最強のものを最大13.94ポイント上回った。",
+    "nextReads": [
+      {"label": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (2023)", "id": null},
+      {"label": "Surrogate Gradient Learning in Spiking Neural Networks (2019)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2606.18503v1": {
+    "titleJa": "量子アニーリングを組み込んだ強化学習による残存有効寿命の高精度予測",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "残存耐用年数予測",
+    "taskEn": "RUL Prediction",
+    "proposedMethod": "QAQL",
+    "datasets": [
+      "NASA C-MAPSS"
+    ],
+    "what": "予知保全に不可欠な残存有効寿命（RUL）の推定では、統計的な劣化モデルは実システムの非線形性を捉えきれず、データ駆動型モデルは高次元・非凸な探索空間で準最適解に収束しがちであるという課題に対し、Q学習の各更新を量子アニーリングで解き、その確率的な行動選択で探索を行う枠組みQAQLを提案している。",
+    "whatEn": "Proposes QAQL, a Quantum Annealing enhanced Q-Learning framework for remaining useful life (RUL) prediction, encoding each Q-value update as a QUBO problem solved on a D-Wave system so that stochastic action selection provides exploration against premature convergence.",
+    "novel": "著者らは、量子アニーリングを訓練後に後付けするのではなく強化学習のループに組み込み、多数の読み出しから得られる準最適行動の分布を探索に用いる点を新規性として主張している。量子アニーリングは理論上のものにとどまらず、強化学習ループ内で実用的な最適化器として使えると論じている。",
+    "novelEn": "The authors claim that quantum annealing is woven into the reinforcement-learning loop rather than applied after training, with its distribution over near-optimal actions providing exploration, and argue it is a usable optimizer within RL rather than merely theoretical.",
+    "method": "各Q値の更新を、基底状態が貪欲な行動となる小規模なQUBO問題として符号化し、D-Waveアドバンテージシステム上でマイナー埋め込みを用いて解く。その確率的な行動選択によって、非線形な劣化軌跡における早期収束を抑える。",
+    "methodEn": "Encodes each Q-value update as a small QUBO whose ground state is the greedy action, solves it on a D-Wave Advantage system via minor embedding, and uses the stochastic action selection to curb premature convergence on nonlinear degradation trajectories.",
+    "validation": "NASA C-MAPSSターボファンエンジンデータセットと機器群の予知保全データセットの2つの公開ベンチマークで検証し、多数の独立試行と6つの誤差指標の平均において、比較した古典的および量子的ベースラインを上回り、統計的に有意な改善があったと報告している。",
+    "validationEn": "Validated on two public benchmarks, NASA C-MAPSS turbofan datasets and a device-fleet predictive maintenance dataset. Averaged over many runs and six error metrics, QAQL reportedly outperforms the classical and quantum baselines considered, with statistically significant improvements.",
+    "discussion": "アブストラクトには、具体的な誤差指標の値、ベースライン名、D-Waveでの計算時間やコストの詳細が記載されていない。量子アニーリング実機への依存性や、古典的な最適化器との比較の公平性についての記述もない（推測を含む）。",
+    "discussionEn": "The abstract omits metric values, baseline names, and D-Wave runtime or cost details. It also does not discuss dependence on quantum annealing hardware or the fairness of comparisons with classical optimizers (inference).",
+    "abstractJa": "残存有効寿命（RUL）の推定は予知保全の中核であり、計画外の故障は資産そのものよりも遥かに大きなコストを生みうる。統計的な劣化モデルは実システムの強い非線形性を捉えられず、データ駆動型モデルは高次元かつ非凸な探索空間において準最適解に収束しがちである。本論文は、量子アニーリングのサンプリング特性とQ学習の逐次的意思決定を結びつけた、量子アニーリング強化Q学習（QAQL）フレームワークを提案する。各Q値の更新は、基底状態が貪欲な行動となる小規模な二次制約なし二値最適化（QUBO）問題として符号化される。アニーラーは決定論的な最適化器として働くのではなく、多数の読み出しにわたって準最適な行動の分布を返し、この確率的な行動選択が、非線形な劣化軌跡における早期収束を抑える探索を提供する。QUBOはD-Waveアドバンテージシステム上でマイナー埋め込みを用いて解かれ、アニーラーは訓練後に後付けされるのではなく、強化学習のループの中に組み込まれている。QAQLは2つの公開ベンチマークで検証した。NASA C-MAPSSのターボファンエンジンデータセットと、機器群の予知保全データセットである。多数の独立した試行と6つの誤差指標にわたって平均すると、QAQLは本研究で検討された古典的および量子的ベースラインを上回り、統計的に有意な改善を示す。これらの結果は、量子アニーリングが理論上のものにとどまらず、産業予知保全の応用に向けて強化学習のループ内で実用可能な最適化器であることを示している。",
+    "nextReads": [
+      {"label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (2008)", "id": null},
+      {"label": "Playing Atari with Deep Reinforcement Learning (2013)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2606.18444v1": {
+    "titleJa": "TMR-GGNN：時間認識型多関係誘導グラフニューラルネットワークによるクレジットカード不正検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "TMR-GGNN",
+    "datasets": [],
+    "what": "クレジットカード不正検知は、極端に不均衡なデータ、変化し続ける不正パターン、取引主体間の複雑な関係構造という課題に直面しており、これに対し顧客・加盟店・デバイス・IPアドレス間の時間窓にわたる相互作用をグラフとしてモデル化するフレームワークTMR-GGNNを提案している。",
+    "whatEn": "Proposes TMR-GGNN, a time-aware multi-relational guided graph neural network for credit card fraud detection that models interactions among customers, merchants, devices, and IPs over temporal windows, using contrastive learning and a focal-loss-based composite objective to handle class imbalance.",
+    "novel": "著者らは、エンコーダ・デコーダ型GNNを拡張し、時間的近接性と意味的文脈に基づいて取引の関連度を重み付けする時間認識型関係アテンションと、実取引と合成取引のパターンを区別する対照学習モジュールを組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in extending an encoder-decoder GNN with time-aware relational attention that weighs transactions by temporal proximity and semantic context, and a contrastive decoder that distinguishes real from synthesized transaction patterns.",
+    "method": "顧客・加盟店・デバイス・IP間の異種関係から動的な多関係グラフを構築し、エンコーダ内の時間認識型関係アテンションで取引の関連度を重み付けする。デコーダは対照学習を用い、InfoNCEに基づく対照損失とフォーカル損失を組み合わせた複合損失で学習する。",
+    "methodEn": "Builds a dynamic multi-relational graph over heterogeneous interactions among customers, merchants, devices, and IPs; a time-aware relational attention in the encoder weighs transaction relevance; the decoder uses contrastive learning with a composite loss combining InfoNCE-based contrastive loss and focal loss.",
+    "validation": "抽象的な記述にとどまっており、データセット、評価指標、定量的な実験結果は記載されていない。アブストラクトは、不正の識別を改善し偽陰性を抑えることを目的としていると述べている。",
+    "validationEn": "The abstract provides no datasets, metrics, or quantitative results. It states the goal of improving fraud identification while mitigating false negatives.",
+    "discussion": "アブストラクトには実験結果や比較対象の手法が記載されておらず、主張された効果の大きさを判断できない。計算コストや大規模運用での挙動についての記述もない。",
+    "discussionEn": "The abstract reports no experimental results or baselines, so the extent of the claimed benefit cannot be judged. It also does not describe computational cost or large-scale operation.",
+    "abstractJa": "近年、クレジットカード不正検知は、極端に不均衡なデータ、変化し続ける不正パターン、そして取引主体間の複雑な関係構造といった重大な課題に直面している。これらの課題に対処するため、本研究は時間認識型多関係誘導グラフニューラルネットワーク（TMR GGNN）と呼ばれる新しいフレームワークを提案する。特にTMR GGNNは、エンコーダ・デコーダ型のグラフニューラルネットワーク（GNN）アーキテクチャを拡張し、時間窓にわたる顧客、加盟店、デバイス、IPアドレス間の異種的な相互作用をモデル化する。続いて、TMR GGNNアプローチは動的な多関係グラフを構築し、エンコーダ内に時間認識型の関係アテンション機構を組み込んで、時間的近接性と意味的文脈に基づき取引の関連度を適応的に重み付けする。その結果、デコーダは対照学習モジュールを用いて実際の取引パターンと合成された取引パターンを識別するとともに、希少な不正事例に対するモデルの汎化性能を向上させる。さらに、深刻なクラス不均衡に対処し識別的学習を強調するため、情報雑音対照推定（InfoNCE）に基づく対照損失とフォーカル損失を組み合わせた複合損失関数を導入する。この統合により、偽陰性を抑えつつ不正の識別が改善されるとされる。",
+    "nextReads": [
+      {"label": "Representation Learning with Contrastive Predictive Coding (2018)", "id": null},
+      {"label": "Focal Loss for Dense Object Detection (2017)", "id": null},
+      {"label": "Semi-Supervised Classification with Graph Convolutional Networks (2017)", "id": null}
+    ]
+  },
+  "2606.18412v1": {
+    "titleJa": "多変量関数データにおけるベイズ非パラメトリック異常検知",
+    "domain": "timeseries",
+    "setting": "semi_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "多変量関数データにおける異常は、支配的なデータ生成機構から外れた稀な過程として現れるが、その数や性質を事前に指定せずに検出する手法が求められるという課題に対し、多出力ガウス過程の無限混合と、異常観測の小さな混合成分への割り当てに基づくベイズ非パラメトリックなアプローチを提案している。",
+    "whatEn": "Introduces a Bayesian nonparametric approach for anomaly detection in multivariate functional data, modeling the data as an infinite mixture of multi-output Gaussian processes, with anomalous observations assigned to small mixture components without specifying the number or nature of anomalies in advance.",
+    "novel": "著者らは、異常の数や性質を事前に指定せず、少数の混合成分への割り当てによって異常を特定する枠組みを新規性として挙げている。また、MCMCアルゴリズムにCarlin-Chib積空間ステップを導入し、共分散カーネルの選択を扱う点も示している。",
+    "novelEn": "The authors present a framework that identifies anomalies via assignment to small mixture components without prespecifying their number or nature, and introduce a Carlin-Chib product space step in the MCMC algorithm to handle covariance kernel selection.",
+    "method": "データを多出力ガウス過程の無限混合としてモデル化し、スライスサンプリングにより有限で自動決定される成分数を得る。平均関数はウェーブレット基底で表し、Besov事前分布で正則化する。クロス関数の依存性は固有共領域化モデルで捉える。",
+    "methodEn": "Models data as an infinite mixture of multi-output Gaussian processes, with slice sampling giving a finite, automatically determined number of components; mean functions use a wavelet basis regularized by Besov priors, and cross-functional dependence is captured by the intrinsic coregionalization model.",
+    "validation": "単変量および多変量の関数データでモデルの有用性を示したと述べている。評価は、正常観測の15%にラベルが付与され、クラス不均衡が大きい半教師あり設定を想定して行うとされている。",
+    "validationEn": "The authors state that the model's utility is demonstrated on both univariate and multivariate functional data, under a semi-supervised setting with labels for 15% of normal observations and a large class imbalance.",
+    "discussion": "アブストラクトには、ベースライン手法との比較、定量的な精度値、MCMCの計算コストが記載されていない。異常の割り当てが混合成分の設定にどの程度敏感かも示されていない。",
+    "discussionEn": "The abstract provides no baseline comparisons, quantitative metrics, or MCMC computational cost, and does not report the sensitivity of anomaly assignment to mixture-component settings.",
+    "abstractJa": "関数データにおける異常は、支配的なデータ生成機構から逸脱する稀少あるいは異質な過程から生じる。そのような逸脱は、誤差、構造変化、またはその他の関心の対象となる振る舞いに対応しうる応用において、検出が不可欠である。本研究は、多変量関数データにおける異常検知のためのベイズ非パラメトリック手法を導入する。関数データを、多出力ガウス過程の無限混合としてモデル化し、スライスサンプリングを通じて有限かつ自動的に決定される混合成分数を得る。平均関数はウェーブレット基底で表現され、Besov事前分布によって正則化されることで、データの滑らかで疎な表現が得られる。クロス関数の依存性は固有共領域化モデルで捉え、共分散カーネルの選択は、マルコフ連鎖モンテカルロアルゴリズムにCarlin-Chib積空間ステップを導入することで解く。このモデルにおいて、異常な観測は、異常の数や性質を事前に指定することなく、小さな混合成分に割り当てられる。ラベルが正常観測の15%について利用可能であり、クラス不均衡が大きい半教師あり設定を想定する。本モデルの有用性は、単変量および多変量の関数データの両方で実証される。",
+    "nextReads": [
+      {"label": "Slice Sampling (2003)", "id": null},
+      {"label": "Visualizing Data using t-SNE (2008)", "id": null},
+      {"label": "Deep Anomaly Detection with Outlier Exposure (2019)", "id": null}
+    ]
+  }
+}

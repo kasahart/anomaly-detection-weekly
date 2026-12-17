@@ -1,0 +1,208 @@
+{
+  "2604.11162v1": {
+    "titleJa": "Boxes2Pixels：ノイズの多いSAMマスクから欠陥セグメンテーションを学習する",
+    "domain": "image",
+    "setting": "weakly_supervised",
+    "task": "欠陥セグメンテーション",
+    "taskEn": "Defect Segmentation",
+    "proposedMethod": "Boxes2Pixels",
+    "datasets": [],
+    "what": "安価なバウンディングボックスを、Segment Anything Model（SAM）によって疑似マスクに変換し、それを教師としてコンパクトな生徒モデルを学習する、ノイズに頑健な箱から画素への蒸留フレームワーク「Boxes2Pixels」を提案している。",
+    "whatEn": "Proposes Boxes2Pixels, a noise-robust box-to-pixel distillation framework that treats SAM as a noisy teacher, converting bounding boxes into pseudo-masks offline and training a compact student for industrial defect segmentation.",
+    "novel": "著者らは、SAMの疑似ラベルが産業表面で系統的にノイズを含むという問題に対し、SAMを真の教師ではなく「ノイズのある教師」として扱い、生徒の確信度が高いときに背景の監督を緩和する片側のオンライン自己修正機構を提案したと主張している。",
+    "novelEn": "The authors treat SAM as a noisy teacher rather than a source of ground-truth supervision and propose a one-sided online self-correction mechanism that relaxes background supervision when the student is confident, targeting teacher false negatives.",
+    "method": "バウンディングボックスをオフラインでSAMにより疑似マスクに変換する。生徒モデルは、凍結したDINOv2特徴量上の階層デコーダ、前景の発見とクラス予測を切り離す補助的な二値局在化ヘッド、片側のオンライン自己修正機構によって学習される。",
+    "methodEn": "Bounding boxes are converted offline into pseudo-masks by SAM; a compact student uses a hierarchical decoder over frozen DINOv2 features, an auxiliary binary localization head that decouples sparse foreground discovery from class prediction, and a one-sided online self-correction mechanism.",
+    "validation": "手動でアノテーションされた風力タービン点検ベンチマークにおいて、同一の弱い教師条件で学習した最強のベースラインに対し、異常mIoUが+6.97、二値IoUが+9.71向上したと報告している。オンライン自己修正は二値再現率を+18.56向上させ、学習可能パラメータは80%少ないとしている。",
+    "validationEn": "On a manually annotated wind turbine inspection benchmark, Boxes2Pixels reportedly improves anomaly mIoU by +6.97 and binary IoU by +9.71 over the strongest baseline under identical weak supervision; online self-correction increases binary recall by +18.56, and the model uses 80% fewer trainable parameters.",
+    "discussion": "アブストラクトには、風力タービン点検以外の表面やデータセットへの汎化、SAMの誤りの傾向に関する定量的分析は記載されていない。ベースラインの具体的な構成も示されていない。",
+    "discussionEn": "The abstract does not report generalization beyond the wind turbine inspection benchmark, quantitative analysis of SAM error patterns, or the specific baseline configurations.",
+    "abstractJa": "精度の高い欠陥セグメンテーションは産業検査にとって重要であるが、画素レベルの高密度なアノテーションはほとんど利用できない。よく用いられる回避策は、安価なバウンディングボックスを、Segment Anything Model（SAM）のような基盤セグメンテーションモデルを用いて疑似マスクに変換することである。しかし、これらの疑似ラベルは産業表面上で系統的にノイズを含み、背景構造を誤って生成し、疎な欠陥を見落とすことが多い。この制約に対処するため、SAMを真の教師ではなく、ノイズのある教師として扱う、ノイズに頑健な箱から画素への蒸留フレームワークであるBoxes2Pixelsを提案する。バウンディングボックスはオフラインでSAMにより疑似マスクに変換され、コンパクトな生徒モデルは次の要素により学習される：（i）意味的安定性のための凍結されたDINOv2特徴量上の階層デコーダ、（ii）疎な前景の発見をクラス予測から切り離す補助的な二値局在化ヘッド、（iii）生徒が確信を持つときに背景の監督を緩和し、教師の偽陰性を標的とする片側のオンライン自己修正機構。手動でアノテーションされた風力タービン点検ベンチマークにおいて、提案するBoxes2Pixelsは、同一の弱い教師条件下で学習した最強のベースラインに対し、異常mIoUを+6.97、二値IoUを+9.71改善する。さらに、オンライン自己修正は二値再現率を+18.56向上させ、モデルは学習可能パラメータが80%少ない。コードはhttps://github.com/CLendering/Boxes2Pixels で公開されている。",
+    "nextReads": [
+      {"label": "Segment Anything (2023)", "id": null},
+      {"label": "DINOv2: Learning Robust Visual Features without Supervision (2023)", "id": null},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null}
+    ]
+  },
+  "2604.11118v1": {
+    "titleJa": "分布的にロバストなK平均法クラスタリング",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "クラスタリング",
+    "taskEn": "Clustering",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "K平均法を経験分布のLloyd–Max量子化とみなし、Wasserstein-2球内の未知の母集団分布に対する最悪ケースの期待二乗距離を最小化する分布的にロバストな変種を提案している。外れ値、分布のずれ、限られたサンプルサイズへの頑健性を狙う。",
+    "whatEn": "Develops a distributionally robust variant of k-means by viewing it as Lloyd–Max quantization of the empirical distribution and minimizing the worst-case expected squared distance over a Wasserstein-2 ambiguity ball, targeting robustness to outliers, distribution shifts, and limited sample sizes.",
+    "novel": "著者らは、硬い割り当てを滑らかに重み付けされた割り当てに置き換えるソフトクラスタリング方式を、扱いやすい双対から導出し、単調減少と局所線形収束が証明された効率的なブロック座標降下アルゴリズムを提案したと主張している。",
+    "novelEn": "The authors claim a tractable dual yielding a soft-clustering scheme that replaces hard assignments with smoothly weighted ones, and an efficient block coordinate descent algorithm with provable monotonic decrease and local linear convergence.",
+    "method": "未知の母集団分布が経験分布の周りのWasserstein-2球内にあると仮定し、最悪ケースの期待二乗距離を最小化するミニマックス定式化を立てる。その双対からソフトクラスタリングを導出し、ブロック座標降下法で解く。",
+    "methodEn": "Assumes the population distribution lies in a Wasserstein-2 ball around the empirical distribution, formulates a minimax problem, derives a soft-clustering scheme from a tractable dual, and solves it with block coordinate descent.",
+    "validation": "標準的なベンチマークと大規模な合成データでの実験により、外れ値検出とノイズへの頑健性で大きな改善を示したと報告している。",
+    "validationEn": "Experiments on standard benchmarks and large-scale synthetic data reportedly demonstrate substantial gains in outlier detection and robustness to noise.",
+    "discussion": "アブストラクトは具体的なベンチマーク名、比較対象、改善幅の数値を示していない。ロバスト性の半径（曖昧性集合のサイズ）をどのように選ぶかについての記述もない。",
+    "discussionEn": "The abstract does not name the benchmarks, baselines, or magnitude of the gains, and does not describe how the robustness radius of the ambiguity set is chosen.",
+    "abstractJa": "K平均法クラスタリングは教師なし学習の基幹であるが、外れ値、分布のずれ、限られたサンプルサイズに対して脆弱であることで知られている。K平均法を経験分布のLloyd–Max量子化とみなし、こうした問題から保護する分布的にロバストな変種を開発する。未知の母集団分布は経験分布の周りのWasserstein-2球内にあると仮定する。この設定では、この曖昧性集合上での最悪ケースの期待二乗距離を最小化するクラスタ中心を求める。これはミニマックス定式化につながる。扱いやすい双対により、硬い割り当てを滑らかに重み付けされた割り当てで置き換えるソフトクラスタリング手法が得られる。単調減少と局所線形収束が証明された、効率的なブロック座標降下アルゴリズムを提案する。標準的なベンチマークおよび大規模な合成データでの実験は、外れ値検出とノイズへの頑健性において大きな改善を示す。",
+    "nextReads": [
+      {"label": "Wasserstein Distributionally Robust Optimization: Theory and Applications in Machine Learning (2019)", "id": null},
+      {"label": "k-means++: The Advantages of Careful Seeding (2007)", "id": null},
+      {"label": "Least Squares Quantization in PCM (1982)", "id": null}
+    ]
+  },
+  "2604.11026v4": {
+    "titleJa": "正規分布の摂動下におけるKLダイバージェンスの最悪ケース最適な√ε率の安定性",
+    "domain": "general",
+    "setting": null,
+    "task": "理論解析",
+    "taskEn": "Theoretical Analysis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ガウス参照分布が摂動されたときのKLダイバージェンスの安定性境界を導き、ガウス三つ組に限られていた既存の保証を、任意の分布と2つの近接するガウス参照の比較へ拡張している。フローベース生成モデルによる分布外検知などへの応用が想定されている。",
+    "whatEn": "Establishes a stability bound for KL divergence when its Gaussian reference distribution is perturbed, extending guarantees from Gaussian triples to comparisons between an arbitrary distribution and two nearby Gaussian references, motivated by applications such as out-of-distribution detection with flow-based models.",
+    "novel": "著者らは、既存の緩和三角不等式がすべての分布がガウスである場合に限られていたのに対し、任意の分布と2つの近接ガウス参照の比較に対する上界を与え、√ε依存性が最悪ケースで最適であることを証明したと主張している。",
+    "novelEn": "The authors claim to extend stability guarantees beyond Gaussian triples to arbitrary distributions compared against two nearby Gaussian references, and to prove that the √ε dependence is worst-case optimal.",
+    "method": "2つのd次元ガウス分布N₁、N₂と、有限な二次モーメントおよびKL(P‖N₁)<∞を満たす任意の分布Pに対し、KL(N₁‖N₂)≤ε（0<ε<1/12）のとき、|KL(P‖N₁)−KL(P‖N₂)|の上界を与える。",
+    "methodEn": "For d-dimensional Gaussians N₁, N₂ and any distribution P with finite second moment and KL(P‖N₁) < ∞, given KL(N₁‖N₂) ≤ ε with 0 < ε < 1/12, the paper gives an upper bound on |KL(P‖N₁) − KL(P‖N₂)|.",
+    "validation": "合成分布およびフローベースモデルの潜在表現での実験により、予測された安定性の振る舞いが支持されたと報告している。",
+    "validationEn": "Experiments on synthetic distributions and latent representations from flow-based models support the predicted stability behavior.",
+    "discussion": "上界は一様有界性などの適切な条件の下で成り立ち、定数Kは参照分布のパラメータとPの期待値に依存する。実験の詳細は記載されておらず、その他の制限事項についても明示されていない。",
+    "discussionEn": "The bound holds under suitable uniform boundedness conditions, with a constant K depending on the reference parameters and moments of P; the abstract does not detail the experiments or explicitly discuss other limitations.",
+    "abstractJa": "ガウス参照分布が摂動された場合のカルバック・ライブラー（KL）ダイバージェンスの安定性境界を確立する。2つのガウス分布の間のKLダイバージェンスに関する既存の緩和三角不等式は、3つの分布がすべてガウスであることを要求しており、フローベース生成モデルによる分布外検知などの応用での利用を制限している。N₁とN₂をd次元ガウス分布とし、Pを E_P[‖X‖²] < ∞ および KL(P‖N₁) < ∞ を満たす任意のd次元分布とする。KL(N₁‖N₂) ≤ ε（0 < ε < 1/12）であるとき、|KL(P‖N₁) − KL(P‖N₂)| の上界を与える。適切な一様有界性条件の下で、この上界は固定されたdに対して ε → 0 のとき √(6dε)/2 + K√ε + o(√ε) である。ここで K は N₁、N₂ のパラメータ、ならびに E_P[‖X‖] と E_P[‖X‖²] に依存する。さらに、√ε 依存性が最悪ケースで最適であることを証明する。この結果は、ガウスの三つ組に限られていた安定性保証を、任意の分布と2つの近接するガウス参照の比較に拡張するものである。合成分布およびフローベースモデルの潜在表現での実験は、予測された安定性の振る舞いを支持する。",
+    "nextReads": [
+      {"label": "Least Squares Quantization in PCM (1982)", "id": null},
+      {"label": "Do Deep Generative Models Know What They Don't Know? (2019)", "id": null},
+      {"label": "Glow: Generative Flow with Invertible 1x1 Convolutions (2018)", "id": null}
+    ]
+  },
+  "2604.10971v1": {
+    "titleJa": "MMR-AD：マルチモーダル大規模言語モデルによる汎用異常検知のベンチマークのための大規模マルチモーダルデータセット",
+    "domain": "image",
+    "setting": null,
+    "task": "汎用異常検知",
+    "taskEn": "General Anomaly Detection",
+    "proposedMethod": "Anomaly-R1",
+    "datasets": [
+      "MMR-AD"
+    ],
+    "what": "マルチモーダル大規模言語モデル（MLLM）による汎用異常検知の学習と評価のための包括的なベンチマーク「MMR-AD」を提案し、そのCoTデータから学習し強化学習で強化した推論型ベースライン「Anomaly-R1」を示している。",
+    "whatEn": "Presents MMR-AD, a comprehensive benchmark for training and evaluating MLLM-based general anomaly detection models, and proposes Anomaly-R1, a reasoning-based baseline trained on its CoT data and enhanced with reinforcement learning.",
+    "novel": "著者らは、現在のSOTAの汎用MLLMの異常検知性能が産業上の要求に遠く及ばないことを示し、画像のみの従来の異常検知データセットではなく、MLLMの事後学習に適した画像・テキストとCoTデータを備えたデータセットを提示したと主張している。",
+    "novelEn": "The authors claim to reveal that current SOTA generalist MLLMs fall far short of industrial requirements and to provide a dataset with CoT data suitable for post-training MLLMs, rather than image-only AD datasets.",
+    "method": "MMR-ADのCoTデータから学習し、強化学習によってさらに強化する推論型の異常検知モデルAnomaly-R1を構築する。",
+    "methodEn": "Builds Anomaly-R1, a reasoning-based anomaly detection model that learns from the CoT data in MMR-AD and is further enhanced by reinforcement learning.",
+    "validation": "大規模な実験により、Anomaly-R1が汎用MLLMに比べて異常検知と異常箇所の局在化の両方で大きな改善を示したと報告している。",
+    "validationEn": "Extensive experiments reportedly show Anomaly-R1 achieves remarkable improvements over generalist MLLMs in both anomaly detection and localization.",
+    "discussion": "データセットの件数、ベースとなるMLLMの名称、評価指標の数値はアブストラクトに記載されていない。「産業上の要求」への具体的な達成度も示されていない。",
+    "discussionEn": "The abstract does not give the dataset size, the backbone MLLM, or numerical metrics, nor how far current models are from industrial requirements.",
+    "abstractJa": "産業異常検知の進展において、汎用異常検知（GAD）は新たな潮流であり、最終目標でもある。従来の単一クラスまたは複数クラスの異常検知とは異なり、汎用異常検知は、対象データでの再学習や微調整を行うことなく、多様な新規クラスの異常を直接検出できる汎用モデルの学習を目指す。近年、マルチモーダル大規模言語モデル（MLLM）は、その革新的な視覚理解と言語推論能力により、汎用異常検知の実現に大きな可能性を示している。しかし、MLLMの汎用異常検知能力は、（1）MLLMはWebから取得された大量のデータで事前学習されており、それらのデータは異常検知シナリオのデータと大きな隔たりがあること、また事前学習中の画像・テキストのペアも異常検知タスク専用ではないこと、（2）現在主流の異常検知データセットは画像ベースであり、MLLMの事後学習に適していないこと、の理由から依然として十分に探究されていない。MLLMに基づく汎用異常検知の研究を促進するため、MLLMベースの異常検知モデルの学習と評価の双方に用いる包括的なベンチマークMMR-ADを提示する。MMR-ADを用いて、現在のSOTAの汎用MLLMの異常検知性能が、産業上の要求に遠く及ばないことを明らかにする。MMR-ADに基づき、MMR-AD内のCoTデータから学習し、強化学習によりさらに強化された推論型の異常検知モデルであるベースラインモデルAnomaly-R1も提案する。大規模な実験により、Anomaly-R1が異常検知と異常の局在化の両方において、汎用MLLMを大きく上回る改善を達成することが示されている。",
+    "nextReads": [
+      {"label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)", "id": null},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2604.10969v2": {
+    "titleJa": "太陽光パネルの健全性の自動化に向けて：高度な表面欠陥識別のためのハイブリッド深層特徴抽出",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "太陽光パネルの表面欠陥を自動検出するため、手作業設計特徴（LBP、HoG、Gaborフィルタ）と、DenseNet-169による深層特徴を連結し、SVM、XGBoost、LightGBMで分類するハイブリッド手法を提案している。",
+    "whatEn": "Proposes a hybrid method for detecting surface defects on solar panels by concatenating handcrafted features (LBP, HoG, Gabor filters) with DenseNet-169 deep features and classifying them with SVM, XGBoost, or LightGBM.",
+    "novel": "著者らは、手作業設計特徴と深層学習特徴を組み合わせた新規なハイブリッド手法を提案したと述べている。",
+    "novelEn": "The authors describe a novel hybrid method that combines handcrafted and deep learning features for defect detection on solar panels.",
+    "method": "LBP、HoG、Gaborフィルタによる手作業特徴と、DenseNet-169による深層特徴を連結し、SVM・XGBoost・LightGBMの3種の分類器に入力する。",
+    "methodEn": "Concatenates handcrafted features (LBP, HoG, Gabor) with deep features from DenseNet-169 and feeds them to SVM, XGBoost, and LightGBM classifiers.",
+    "validation": "拡張されたデータセットでの実験により、DenseNet-169 + Gabor（SVM）が99.17%の精度で最高の性能を示し、他のすべての構成を上回ったと報告している。",
+    "validationEn": "On an augmented dataset, DenseNet-169 + Gabor with SVM reportedly achieves the highest accuracy of 99.17%, above all other configurations.",
+    "discussion": "データ拡張の内容、データセット名、評価の分割方法は記載されていない。実際の太陽光発電所での検証も示されておらず、実用性に関する記述は著者の主張にとどまる。",
+    "discussionEn": "The abstract does not describe the augmentation, the dataset name, or the evaluation split, and claims about real-life applicability are not supported by reported field validation.",
+    "abstractJa": "太陽光発電所の発電効率と信頼性の高い運用を確保するため、パネルを監視して欠陥を検出することは不可欠である。大規模な太陽光発電所や遠隔地に設置されたものを手作業で監視することは、労働集約的で、時間がかかり、費用もかかる。また、手作業による点検は人為的ミスを起こしやすい。したがって、継続的な監視、早期の故障検出、最大限の発電を保証する、自動化された知的欠陥検出システムを構築する必要がある。我々は、手作業設計特徴と深層学習特徴を組み合わせることにより、太陽光パネルの欠陥検出のための新しいハイブリッド手法を提案する。局所二値パターン（LBP）、勾配ヒストグラム（HoG）、Gaborフィルタを手作業特徴の抽出に用いた。深層特徴はDenseNet-169を活用して抽出した。手作業特徴と深層特徴の両方を連結し、サポートベクターマシン（SVM）、Extreme Gradient Boost（XGBoost）、Light Gradient-Boosting Machine（LGBM）の3種類の分類器に入力した。拡張されたデータセットでの実験結果は優れた性能を示し、特にDenseNet-169 + Gabor（SVM）が99.17%の精度で最高スコアを記録し、他のすべてのシステムを上回った。全体として、提案するハイブリッド枠組みは、より優れた欠陥検出精度、頑健性、柔軟性を提供し、実際の太陽光パネル監視システムへの利用に確かな基盤を与える。",
+    "nextReads": [
+      {"label": "Densely Connected Convolutional Networks (2017)", "id": null},
+      {"label": "XGBoost: A Scalable Tree Boosting System (2016)", "id": null},
+      {"label": "Histograms of Oriented Gradients for Human Detection (2005)", "id": null}
+    ]
+  },
+  "2604.10672v2": {
+    "titleJa": "一段階スコアベース密度比推定",
+    "domain": "general",
+    "setting": null,
+    "task": "密度比推定",
+    "taskEn": "Density Ratio Estimation",
+    "proposedMethod": "OS-DRE",
+    "datasets": [],
+    "what": "直接法の推論効率とスコアベース法の推定精度を両立させるため、時間スコアを空間成分と時間成分に分解し、時間成分を解析的なRBFフレームで表す「OS-DRE」を提案している。数値ソルバーを用いず、一回の関数評価で密度比を推定できるとしている。",
+    "whatEn": "Proposes One-step Score-based Density Ratio Estimation (OS-DRE), which decomposes the time score into spatial and temporal components and represents the temporal part with an analytic RBF frame, enabling density ratio estimation with only one function evaluation and no numerical solver.",
+    "novel": "著者らは、直接法の効率性とスコアベース法の精度という相補的な利点を組み合わせ、本来扱いにくい時間積分を閉形式の重み付き和に変換して数値ソルバーを不要にする点を主張している。また、有限および無限に滑らかな時間カーネルについて近似誤差の上界を示したとしている。",
+    "novelEn": "The authors claim to combine the complementary advantages of direct and score-based DRE by converting the intractable temporal integral into a closed-form weighted sum, and to establish approximation error bounds for finitely and infinitely smooth temporal kernels.",
+    "method": "時間スコアを空間成分と時間成分に分解し、時間成分を解析的なRBF（放射基底関数）フレームで表す。これにより時間積分が閉形式の重み付き和となり、一回の関数評価で推定できる。",
+    "methodEn": "Decomposes the time score into spatial and temporal components and represents the temporal component with an analytic RBF frame, turning the temporal integral into a closed-form weighted sum evaluable in one function call.",
+    "validation": "密度推定、連続的なKLダイバージェンスと相互情報量の推定、近OOD検知の実験で、OS-DREが推定品質と推論効率の間で好ましいバランスを示したと報告している。",
+    "validationEn": "Experiments on density estimation, continual KL and mutual information estimation, and near out-of-distribution detection demonstrate that OS-DRE offers a favorable balance between estimation quality and inference efficiency.",
+    "discussion": "解析フレームについては近似条件が分析されているが、実験の具体的な数値や比較対象は記載されていない。大きな分布差がある場合の定量的な性能も示されていない。",
+    "discussionEn": "Approximation conditions are analyzed for the analytic frame, but the abstract gives no numerical results or baselines for the experiments, nor quantitative performance under large distribution discrepancies.",
+    "abstractJa": "密度比推定（DRE）は、確率分布間の乖離を定量化するための有用な手法であるが、既存のアプローチは推定品質と計算効率の間のトレードオフを伴うことが多い。古典的な直接的DRE手法は通常、推論時には効率的であるが、分布間の乖離が大きい場合には性能が著しく劣化しうる。対照的に、スコアベースのDRE手法は、そのような設定でより正確な推定を与えることが多いが、一般に繰り返しの関数評価と数値積分を必要とする。我々は、これら相補的な利点を組み合わせることを目指し、部分的に解析的でソルバーを用いない枠組みであるOne-step Score-based Density Ratio Estimation（OS-DRE）を提案する。OS-DREは時間スコアを空間成分と時間成分に分解し、後者を解析的な放射基底関数（RBF）フレームで表す。この定式化により、本来扱いにくい時間積分が閉形式の重み付き和に変換され、数値ソルバーが不要となり、わずか一回の関数評価でDREが可能となる。さらに、解析的フレームの近似条件を分析し、有限かつ無限に滑らかな時間カーネルの双方について近似誤差の上界を導出し、既存の近似理論に枠組みを基礎づける。密度推定、連続的なKLダイバージェンスと相互情報量の推定、ならびに近OOD検知における実験により、OS-DREが推定品質と推論効率の間で好ましいバランスを提供することが示されている。",
+    "nextReads": [
+      {"label": "Density Ratio Estimation in Machine Learning (2012)", "id": null},
+      {"label": "Score-Based Generative Modeling through Stochastic Differential Equations (2021)", "id": null},
+      {"label": "Gaussian Processes for Machine Learning (2006)", "id": null}
+    ]
+  },
+  "2604.10166v2": {
+    "titleJa": "異種空間時間グラフニューラルネットワークによる地域熱供給網の仮想スマートメータリング",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "仮想センシング",
+    "taskEn": "Virtual Sensing",
+    "proposedMethod": "HSTGNN",
+    "datasets": [
+      "Aalborg Smart Water Infrastructure Laboratory dataset"
+    ],
+    "what": "地域熱供給網でセンサが疎に配置されている問題に対し、流量・温度・圧力の計測を扱う専用分岐をもつ異種空間時間グラフニューラルネットワーク（HSTGNN）により、仮想スマート熱量計を構築する手法を提案している。あわせて、同期した高解像度計測を含む実験室データセットを導入している。",
+    "whatEn": "Proposes a heterogeneous spatial-temporal graph neural network (HSTGNN) for constructing virtual smart heat meters in district heating networks, with dedicated branches for flow, temperature, and pressure, and introduces a controlled laboratory dataset collected at the Aalborg Smart Water Infrastructure Laboratory.",
+    "novel": "著者らは、熱供給網の機能的関係を組み込み、変数ごとの専用分岐でグラフ構造と時間動態を学習することで、変数間と空間の相関を同時にモデル化する点を主張している。また、公開のベンチマークデータセットが不足しているという課題に対し、実験室データセットを提供している。",
+    "novelEn": "The authors claim HSTGNN jointly models cross-variable and spatial correlations through dedicated branches for flow, temperature, and pressure, and provide a controlled laboratory dataset to support systematic benchmarking.",
+    "method": "地域熱供給網の機能的関係を取り込み、流量・温度・圧力のそれぞれの計測について専用分岐でグラフ構造と時間動態を学習する異種空間時間GNNにより、仮想スマート熱量計を構築する。",
+    "methodEn": "Incorporates functional relationships of district heating networks and uses dedicated branches to learn graph structures and temporal dynamics for flow, temperature, and pressure, enabling joint modeling of cross-variable and spatial correlations.",
+    "validation": "広範な実験により、提案手法が既存のベースラインを大きく上回ったと報告している。",
+    "validationEn": "Extensive experiments reportedly show the approach significantly outperforms existing baselines.",
+    "discussion": "評価指標、ベースラインの名称、性能差の数値はアブストラクトに記載されていない。実験室データセットが実運転条件を代表するという主張の検証内容も記載されていない。",
+    "discussionEn": "The abstract does not name the metrics or baselines or give performance differences, and does not describe how the claimed representativeness of the laboratory dataset was verified.",
+    "abstractJa": "地域熱供給網の知的運用は、データ駆動型の制御、予測最適化、早期故障検知を通じて、エネルギー効率、信頼性、運用の柔軟性を高めることを目指す。これらの目標は、熱および水力の状態を連続的かつ適切に分布させて監視する、十分な可観測性に依存する。しかし、地域熱供給システムは一般に計測点が疎であり、センサの故障の影響を受けやすいため、監視が制限される。仮想センシングは可観測性を高める費用対効果の高い手段であるが、その開発と検証は実際にはまだ限られている。既存のデータ駆動型手法は一般に密で同期したデータを仮定し、解析モデルは単純化された水力・熱的仮定に依存しており、異種のネットワークトポロジーの挙動を十分に捉えられない可能性がある。その結果、現実的な運転条件下での圧力、流量、温度の間の結合された非線形依存性をモデル化することは依然として困難である。さらに、公開されたベンチマークデータセットの不足が仮想センシング手法の体系的な比較を妨げている。これらの課題に対処するため、仮想スマート熱量計を構築するための異種空間時間グラフニューラルネットワーク（HSTGNN）を提案する。本モデルは地域熱供給網に内在する機能的関係を取り入れ、流量、温度、圧力の計測のための専用分岐を用いてグラフ構造と時間的動態を学習し、変数間および空間的相関の同時モデル化を可能にする。さらなる研究を支援するため、Aalborg Smart Water Infrastructure Laboratoryで収集された、同期した高解像度計測を提供する管理された実験室データセットを導入する。これは実際の運転条件を代表するものである。広範な実験により、提案手法が既存のベースラインを大きく上回ることが示されている。",
+    "nextReads": [
+      {"label": "Connecting the Dots: Multivariate Time Series Forecasting with Graph Neural Networks (2020)", "id": null},
+      {"label": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting (2018)", "id": null},
+      {"label": "Gaussian Processes for Machine Learning (2006)", "id": null}
+    ]
+  },
+  "2604.09932v1": {
+    "titleJa": "産業システムの不確実性を考慮した状態監視のためのハイブリッド知能フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "状態監視",
+    "taskEn": "Condition Monitoring",
+    "proposedMethod": null,
+    "datasets": [
+      "CSTR benchmark"
+    ],
+    "what": "一次センサ計測、遅れ時間特徴量、名目代理モデルから導出した物理情報に基づく残差を統合するハイブリッドな状態監視フレームワークを提案し、CSTRベンチマークで特徴レベル融合とモデルレベルのアンサンブルの2つの統合戦略を評価している。共形予測により予測の信頼性も評価している。",
+    "whatEn": "Develops a hybrid condition monitoring framework integrating primary sensor measurements, lagged temporal features, and physics-informed residuals from nominal surrogate models, evaluating feature-level fusion and model-level ensemble strategies on a CSTR benchmark, with conformal prediction for uncertainty.",
+    "novel": "著者らは、物理情報残差、時間的拡張、アンサンブル学習を組み合わせることで、非線形産業システムにおける精度と判断の信頼性の両方を改善できることを示したと主張している。",
+    "novelEn": "The authors claim that lightweight physics-informed residuals, temporal augmentation, and ensemble learning can be combined effectively to improve both accuracy and decision reliability in nonlinear industrial systems.",
+    "method": "名目代理モデル由来の物理情報残差と遅れ時間特徴量を入力空間に加える特徴レベル融合と、異なる特徴タイプで学習した分類器を決定レベルで組み合わせるモデルレベルのアンサンブルの2方式を用いる。信頼性の評価には共形予測を適用し、カバレッジ、予測集合のサイズ、棄権の挙動を定量化する。",
+    "methodEn": "Uses feature-level fusion adding residual and temporal information to the input space, and model-level ensembling of classifiers trained on different feature types at the decision level; conformal prediction quantifies coverage, prediction-set size, and abstention behavior.",
+    "validation": "CSTRベンチマークで、両方のハイブリッド戦略が単一ソースのベースラインより診断精度を向上させ、最良のモデルレベルアンサンブルは最良のベースラインアンサンブルに対して2.9%改善したと報告している。共形予測では、一致したカバレッジ水準で、より小さく較正された予測集合が得られたとしている。",
+    "validationEn": "On a CSTR benchmark, both hybrid strategies reportedly improve diagnostic accuracy over single-source baselines, with the best model-level ensemble achieving a 2.9% improvement over the best baseline ensemble; conformal prediction at matched coverage yields smaller, well-calibrated prediction sets.",
+    "discussion": "使用した機械学習モデルの種類、ベースラインの具体的構成、データの規模はアブストラクトに記載されていない。「非線形産業システム」への一般化は、CSTRという単一のベンチマークに基づく主張である。",
+    "discussionEn": "The abstract does not specify the ML model types, baseline configurations, or dataset size, and generalization to nonlinear industrial systems rests on a single CSTR benchmark.",
+    "abstractJa": "物理に基づく知見と、データ駆動型の学習を組み合わせるハイブリッド手法は、産業における状態監視の信頼性を高めることが示されている。本研究では、一次センサ計測、遅れ時間特徴量、名目代理モデルから導出した物理情報に基づく残差を統合する、ハイブリッドな状態監視フレームワークを開発する。2つのハイブリッド統合戦略を検討する。第一は、残差と時間情報で入力空間を拡張する特徴レベルの融合アプローチである。第二は、異なる特徴タイプで学習した機械学習分類器を決定レベルで組み合わせる、モデルレベルのアンサンブルアプローチである。両方のハイブリッド手法は、連続撹拌槽型反応器（CSTR）のベンチマーク上で、複数の機械学習モデルとアンサンブル構成を用いて評価された。特徴レベルおよびモデルレベルの両方のハイブリッド化は、単一ソースのベースラインと比べて診断精度を向上させ、最良のモデルレベルのアンサンブルは最良のベースラインアンサンブルに対して2.9%の改善を達成した。予測の信頼性を評価するため、共形予測を適用してカバレッジ、予測集合のサイズ、棄権の挙動を定量化した。結果は、ハイブリッド統合が不確実性の管理を高め、一致したカバレッジ水準において、より小さく、よく較正された予測集合を生成することを示している。これらの知見は、軽量な物理情報残差、時間的拡張、アンサンブル学習を効果的に組み合わせることで、非線形産業システムにおける精度と判断の信頼性の両方を改善できることを示している。",
+    "nextReads": [
+      {"label": "Conformal Prediction: A Gentle Introduction (2023)", "id": null},
+      {"label": "Physics-Informed Machine Learning (2021)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Review (2021)", "id": null}
+    ]
+  }
+}

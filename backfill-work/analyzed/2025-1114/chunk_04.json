@@ -1,0 +1,290 @@
+{
+  "2511.08345v1": {
+    "titleJa": "ネットワークトラフィック解析の再検討：機械学習モデルのための互換性のあるネットワークフロー",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Bot-IoT",
+      "IoT-23",
+      "CICIoT23"
+    ],
+    "what": "異なるネットワークフローエクスポーターが生成する一見類似した特徴が、機械学習型侵入検知モデルの汎化性と頑健性に与える影響を調べている。Bot-IoT、IoT-23、CICIoT23のPCAPファイルをHERAツールで解析して新たなラベル付きフローと一貫した特徴量のCSV版を作成し、元のCSVとの比較および複数モデルの微調整による有用性評価を行っている。",
+    "whatEn": "Studies how seemingly similar features produced by different network flow exporters affect generalization and robustness of ML intrusion detection models; re-analyses the raw PCAP files of Bot-IoT, IoT-23 and CICIoT23 with the HERA tool to generate new labelled flows and consistent CSV versions, then compares them with the original CSVs.",
+    "novel": "著者らは、一般に配布されているCSVファイルのみに依拠するのではなく、PCAPファイルを直接解析・前処理することで、バギングおよび勾配ブースティング決定木アンサンブルの学習に関連性の高い特徴を計算できることを示したと主張している。",
+    "novelEn": "The authors claim that directly analysing and preprocessing PCAP files, rather than relying on commonly distributed CSV files, enables computation of more relevant features for training bagging and gradient-boosting tree ensembles.",
+    "method": "三つのIoTデータセットの生のPCAPファイルをHERAツールで解析し、ラベル付きフローと一貫した特徴量を持つ新しいCSVを生成する。元のバージョンと比較したうえで、これらを用いて複数のモデルを微調整し、侵入検知における有用性を評価する。",
+    "methodEn": "Analyses the raw PCAP files of the Bot-IoT, IoT-23 and CICIoT23 datasets with the HERA tool to generate new labelled flows and consistent features, then compares them with the original CSVs and uses them to fine-tune multiple models.",
+    "validation": "新旧のフローを比較し、複数のモデルを微調整して侵入検知の有用性を評価した。結果は、PCAPに基づく前処理がCSVのみの利用よりも、バギングおよび勾配ブースティング決定木アンサンブルの学習に関連性の高い特徴をもたらすことを示したと報告している。",
+    "validationEn": "The new and original flows are compared and used to fine-tune multiple models for intrusion detection; the results reportedly indicate that PCAP-based preprocessing yields more relevant features for bagging and gradient-boosting tree ensembles than CSV-only use.",
+    "discussion": "著者らは、異なるデータセットをより互換性のあるものにするために、特徴抽出と特徴選択の過程をさらに改善する必要があると述べている。定量的な性能数値、使用したモデルの種類と数、HERAの設定の詳細は記載されていない。",
+    "discussionEn": "The authors state that feature extraction and selection processes need further improvement to make different datasets more compatible; the abstract gives no quantitative performance figures, model list, or HERA configuration details.",
+    "abstractJa": "機械学習（ML）モデルが、サイバー攻撃の堅牢な検知と分類を行えるようにするためには、関連する特徴を持つ高品質なデータセットで学習させることが不可欠である。しかし、特にモノのインターネット（IoT）ネットワークにおいては、攻撃の複雑なトラフィックパターンを正確に表現することが難しい場合がある。本論文は、異なるネットワークトラフィックフローのエクスポーターによって作られた、一見類似した特徴が、MLモデルの汎化性と頑健性に与える影響を研究する。Bot-IoT、IoT-23、CICIoT23データセットの元のCSVファイルに加え、それらの生のネットワークパケット（PCAPファイル）をHERAツールで解析し、新たにラベル付けされたフローを生成するとともに、一貫した特徴量を抽出して新しいCSV版を作成した。これら新しいフローの侵入検知における有用性を評価するため、元のバージョンと比較し、複数のモデルの微調整に用いた。全体として、結果は、一般的に利用可能なCSVファイルのみを用いるのではなく、PCAPファイルを直接解析・前処理することで、バギングおよび勾配ブースティング決定木アンサンブルの学習のためのより関連性の高い特徴を計算できることを示している。異なるデータセットをより互換性のあるものにし、サイバーセキュリティソリューションで用いられるMLモデルの信頼できる評価と比較を可能にするためには、特徴抽出と特徴選択の過程を改善し続けることが重要である。",
+    "nextReads": [
+      {
+        "label": "N-BaIoT: Network-based Detection of IoT Botnet Attacks Using Deep Autoencoders (2018)",
+        "id": null
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": null
+      },
+      {
+        "label": "Toward generating a new intrusion detection dataset and intrusion traffic characterization (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2511.08173v1": {
+    "titleJa": "VLMDiff：拡散モデルによる多クラス異常検知のための視覚言語モデルの活用",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "VLMDiff",
+    "datasets": [
+      "Real-IAD",
+      "COCO-AD"
+    ],
+    "what": "多様な実世界画像における多クラスの視覚的異常を検出するため、潜在拡散モデル（LDM）と視覚言語モデル（VLM）を統合し、VLMが生成する正常画像の記述を条件として用いる教師なし異常検知手法を提案している。",
+    "whatEn": "Proposes VLMDiff, an unsupervised multi-class visual anomaly detection framework that integrates a latent diffusion model with a vision-language model, using VLM-generated descriptions of normal images as conditioning for diffusion training to improve localization and detection.",
+    "novel": "著者らは、合成ノイズの生成に依存しクラスごとのモデル学習を必要とする従来の拡散ベース手法と異なり、VLMを用いて手作業のアノテーションや追加学習なしに正常な記述を得ることで、単一のモデルで多クラスに対応できる点を主張している。",
+    "novelEn": "The authors claim that, unlike prior diffusion-based methods that rely on synthetic noise and per-class training, using a VLM to obtain normal captions without manual annotation or additional training enables a single multi-class model.",
+    "method": "事前学習済みのVLMに簡単なプロンプトを与えて画像の詳細な記述を抽出し、それを潜在拡散モデルの学習における追加の条件とする。これにより正常画像特徴の頑健な表現を学習し、異常の局在化と検出を行う。",
+    "methodEn": "A pretrained VLM with a simple prompt extracts detailed descriptions that serve as additional conditioning for latent diffusion model training, learning a robust normal image feature representation for localization and detection.",
+    "validation": "Real-IADおよびCOCO-ADデータセットにおいて、ピクセルレベルのPer-Region-Overlap（PRO）指標がそれぞれ最大25ポイント、8ポイント改善し、拡散ベースの最先端手法を上回ったと報告している。",
+    "validationEn": "The pixel-level Per-Region-Overlap (PRO) metric reportedly improves by up to 25 points on Real-IAD and 8 points on COCO-AD, outperforming state-of-the-art diffusion-based approaches.",
+    "discussion": "アブストラクトには、ベースラインの具体的な数値、クラスごとの性能差、推論コスト、使用するVLMの種類や記述の質が結果に与える影響についての記載はない。",
+    "discussionEn": "The abstract does not give baseline values, per-class breakdowns, inference cost, or the sensitivity of results to the choice of VLM or caption quality.",
+    "abstractJa": "多様な実世界の多クラス画像において視覚的異常を検出することは、重要な課題である。我々は、新規の教師なし多クラス視覚異常検知の枠組みであるVLMDiffを紹介する。これは、異常の局在化と検出を強化するため、潜在拡散モデル（LDM）と視覚言語モデル（VLM）を統合する。具体的には、簡単なプロンプトを与えた事前学習済みVLMが詳細な画像記述を抽出し、これをLDMの学習における追加の条件付けとして用いる。現在の拡散ベース手法は合成ノイズの生成に依存しており、その汎化を制限し、クラスごとのモデル学習を必要とするため、拡張性を妨げている。一方、VLMDiffは、手作業のアノテーションや追加の学習を必要とせず、VLMを活用して正常なキャプションを取得する。これらの記述が拡散モデルを条件付け、多クラス異常検知のための頑健な正常画像特徴表現を学習させる。本手法は競争力のある性能を達成し、Real-IADデータセットではピクセルレベルのPer-Region-Overlap（PRO）指標を最大25ポイント、COCO-ADデータセットでは8ポイント向上させ、拡散ベースの最先端手法を上回る。コードは https://github.com/giddyyupp/VLMDiff で公開されている。",
+    "nextReads": [
+      {
+        "label": "High-Resolution Image Synthesis with Latent Diffusion Models (2022)",
+        "id": null
+      },
+      {
+        "label": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2511.08132v2": {
+    "titleJa": "米国国立老化研究所PREPAREチャレンジ：音声による認知機能障害の早期検出（SpeechCAREソリューション）",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "認知障害検出",
+    "taskEn": "Cognitive Impairment Detection",
+    "proposedMethod": "SpeechCARE",
+    "datasets": [],
+    "what": "音響特徴、言語特徴、人口統計学的入力を統合する多モーダル音声処理パイプラインSpeechCAREを提案している。事前学習済みの多言語音響・言語トランスフォーマを用い、認知健常、軽度認知障害（MCI）、アルツハイマー病（AD）の分類およびMCI検出を行っている。",
+    "whatEn": "Introduces SpeechCARE, a multimodal speech pipeline that fuses pretrained multilingual acoustic and linguistic transformer features with demographic inputs via a Mixture-of-Experts-inspired dynamic fusion, for early detection of cognitive impairment from speech.",
+    "novel": "著者らは、手作業で設計された特徴量や汎用の音声分類器に代えて、事前学習済みの多言語音響・言語トランスフォーマを用いる点、MoEに着想を得た動的融合で複数モダリティを統合する点、そしてSHAPに基づく説明性モジュールとLLMによる推論で各モダリティの寄与を説明する点を主張している。",
+    "novelEn": "The authors claim novelty in replacing hand-crafted features and general-purpose audio classifiers with pretrained multilingual acoustic and linguistic transformers, combined via MoE-inspired dynamic fusion and explained with a SHAP-based module and LLM reasoning.",
+    "method": "自動文字起こし、LLMに基づく異常検知、タスク識別による前処理を経て、事前学習済みの音響・言語トランスフォーマで特徴を抽出する。Mixture of Experts（MoE）に着想を得た動的融合が、音響・言語・人口統計の入力を重み付けし、SHAPとLLMによる推論が各モダリティの寄与を説明する。",
+    "methodEn": "After automatic transcription, LLM-based anomaly detection and task identification, pretrained acoustic and linguistic transformers extract features that a MoE-inspired dynamic fusion weights alongside demographic inputs; SHAP and LLM reasoning explain each modality's contribution.",
+    "validation": "健常・MCI・ADの分類でAUC 0.88、F1 0.72、MCI検出でAUC 0.90、F1 0.62を達成したと報告している。バイアス分析では80歳以上の成人を除き格差は最小限であり、オーバーサンプリングと重み付き損失を緩和策として用いた。",
+    "validationEn": "Reported results are AUC 0.88 and F1 0.72 for classifying cognitively healthy, MCI and AD individuals, and AUC 0.90 and F1 0.62 for MCI detection; bias analysis showed minimal disparities except for adults over 80, mitigated with oversampling and weighted loss.",
+    "discussion": "アブストラクトは、80歳以上の成人に残る格差を指摘し、今後の課題として実際の医療現場への展開と、ニューヨーク市の過少代表集団を対象としたEHR統合型の説明性を挙げている。データセットの規模、クラス分布、評価手順の詳細は記載されていない。",
+    "discussionEn": "The abstract notes a remaining disparity for adults over 80 and lists future work on real-world care deployment and EHR-integrated explainability for underrepresented New York City populations; dataset size, class distribution and evaluation protocol details are not given.",
+    "abstractJa": "アルツハイマー病および関連する認知症（ADRD）は、60歳以上の成人の5人に1人に影響を及ぼすが、認知機能低下を抱える人の半数以上は未診断のままである。音声に基づく評価は早期発見に有望であり、音韻運動計画の欠陥が音響的特徴（例：ピッチや音色）を変化させ、記憶や言語の障害が統語的・意味的な誤りを引き起こすためである。しかし、手作業で設計された特徴量や汎用の音声分類器を用いる従来の音声処理パイプラインは、しばしば限定的な性能と汎化性しか示さない。これらの限界に対処するため、我々は認知機能障害に関連する微妙な音声の手がかりを捉えるために、事前学習済みの多言語音響・言語トランスフォーマモデルを活用する多モーダル音声処理パイプラインSpeechCAREを紹介する。Mixture of Experts（MoE）パラダイムに着想を得て、SpeechCAREは、トランスフォーマに基づく音響、言語、人口統計学的入力を重み付けする動的融合アーキテクチャを採用し、社会的要因や画像などの追加モダリティの統合を可能にするとともに、多様な課題にわたる頑健性を高める。その頑健な前処理には、自動文字起こし、大規模言語モデル（LLM）に基づく異常検知、およびタスク識別が含まれる。SHAPに基づく説明性モジュールとLLMによる推論により、各モダリティの意思決定への寄与を明らかにする。SpeechCAREは、認知健常者、軽度認知障害（MCI）、アルツハイマー病（AD）の個人を分類するためにAUC = 0.88、F1 = 0.72を、MCI検出のためにAUC = 0.90、F1 = 0.62を達成した。バイアス分析では、80歳以上の成人を除き最小限の格差しか示されなかった。緩和手法としてオーバーサンプリングと重み付き損失を用いた。今後の課題には、実世界の医療現場への展開や、ニューヨーク市の過少代表集団を対象としたEHR統合型説明性が含まれる。",
+    "nextReads": [
+      {
+        "label": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (2017)",
+        "id": null
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": null
+      },
+      {
+        "label": "Robust Speech Recognition via Large-Scale Weak Supervision (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2511.08072v1": {
+    "titleJa": "多変量時系列データにおけるクラスタリングに基づく異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "多変量時系列を摺動窓で部分列に分解し、拡張ファジィクラスタリングで構造を抽出したうえで、再構成基準と粒子群最適化を用いて振幅と形状の異常を検出する手法を提案している。異常の程度は信頼度指標で定量化される。",
+    "whatEn": "Proposes a clustering-based approach to detect anomalies in amplitude and shape of multivariate time series, using sliding windows, extended fuzzy clustering, a reconstruction criterion, a confidence index, and Particle Swarm Optimization.",
+    "novel": "著者らは、多変量データの時間的関係と変数間の関係を同時に考慮し、拡張ファジィクラスタリングで得られたクラスタ構造と再構成基準を用いて、振幅と形状の異常を検出する枠組みを提案した点を主張している。",
+    "novelEn": "The authors frame the contribution as a framework that jointly considers temporal and inter-variable relationships, using extended fuzzy clustering structure and a reconstruction criterion to detect amplitude and shape anomalies.",
+    "method": "摺動窓で多変量部分列を生成し、拡張ファジィクラスタリングで構造を抽出する。再構成基準により最適なクラスタ中心と分割行列を用いて部分列を再構成し、信頼度指標で異常の程度を定量化する。最適化には粒子群最適化（PSO）を用いる。",
+    "methodEn": "Generates multivariate subsequences with a sliding window, applies extended fuzzy clustering, reconstructs subsequences using the optimal cluster centres and partition matrix under a reconstruction criterion, builds a confidence index, and uses Particle Swarm Optimization for the optimization.",
+    "validation": "合成データセットと六つの実データセットでの実験研究により、提案手法が多変量時系列の異常を検出できることが示唆されたと報告している。",
+    "validationEn": "Experimental studies on several synthetic datasets and six real-world datasets suggest that the proposed methods can detect anomalies in multivariate time series.",
+    "discussion": "アブストラクトには、精度や再現率などの定量的な結果、比較した既存手法、パラメータ選択の方法、計算コストは記載されていない。医療、気象、金融、疾病の発生検知といった適用領域は例として挙げられている。",
+    "discussionEn": "The abstract gives no quantitative metrics, comparisons to baselines, parameter selection procedure, or computational cost; the listed application domains (health care, weather, finance, disease outbreak) are presented as examples.",
+    "abstractJa": "多変量時系列データは、ある時間的現象の異なる側面を記述する時系列の集まりとして得られる。このタイプのデータにおける異常検知は、時間的関係と変数間の関係を同時に考慮することから異常スコアが得られるため、科学や工学において数多くの応用がある一方で、困難な問題である。本論文では、多変量時系列の振幅と形状に関する異常を検出するための、クラスタリングに基づく手法を提案する。まず、摺動窓を用いて多変量の部分列の集合を生成し、その後、拡張ファジィクラスタリングを適用して、生成された多変量部分列に内在する構造を明らかにする。最後に、再構成基準を用いて、最適なクラスタ中心と分割行列により多変量部分列を再構成する。系列で検出された異常の水準を定量化するために信頼度指標を構築し、異常検知の最適化の手段として粒子群最適化を適用する。合成データと六つの実データセットに関する実験研究により、提案手法が多変量時系列の異常を検出できることが示唆された。拡張ファジィクラスタリングによって明らかになった利用可能なクラスタの助けを借りて、提案する枠組みは多変量時系列の異常を検出することができ、医療、気象データ分析、金融、疾病の発生検知などの様々な応用領域において、異常な振幅および形状のパターンを識別するのに適している。",
+    "nextReads": [
+      {
+        "label": "Pattern Recognition with Fuzzy Objective Function Algorithms (1981)",
+        "id": null
+      },
+      {
+        "label": "Particle swarm optimization (1995)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2511.07995v1": {
+    "titleJa": "隠れマルコフモデルの枠組みによる多変量時系列異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "多変量時系列を、ファジィC平均（FCM）クラスタリングとファジィ積分による変換によって単変量時系列に変換し、隠れマルコフモデル（HMM）ベースの異常検知器で異常を検出する。複数の変換手法を比較する研究である。",
+    "whatEn": "Develops a multivariate time series anomaly detection approach that transforms multivariate series into univariate ones using Fuzzy C-Means clustering and fuzzy integral techniques, then detects anomalies with Hidden Markov Model-based detectors, comparing several transformation methods.",
+    "novel": "著者らは、多変量時系列を単変量時系列へ変換する複数の手法（FCMクラスタリングおよびファジィ積分に基づく）を検討し、それらをHMMベースの異常検知器に適用して比較する点を研究の中心として示している。アブストラクトには、明示的な新規性の主張は含まれていない。",
+    "novelEn": "The abstract frames the contribution as studying and comparing several transformation techniques (FCM clustering and fuzzy integrals) that convert multivariate series to univariate form for HMM-based anomaly detectors; it does not explicitly claim novelty.",
+    "method": "多変量時系列を単変量へ変換するため、ファジィC平均（FCM）クラスタリングとファジィ積分を用いた変換手法を検討する。これに基づき隠れマルコフモデル（HMM）による異常検知器を構築し、変換方法の比較を行う。",
+    "methodEn": "Studies transformation techniques based on Fuzzy C-Means clustering and fuzzy integrals to map multivariate series to univariate series, then builds HMM-based anomaly detectors and compares the transformation methods.",
+    "validation": "一連の実験研究と比較分析により、異なる変換手法を用いたHMM異常検知器を比較したと報告している。定量的な結果の要約は示されていない。",
+    "validationEn": "A suite of experimental studies with comparative analysis is reported for the HMM-based detectors under different transformation methods; the abstract does not summarize quantitative results.",
+    "discussion": "アブストラクトには、具体的な性能指標、最も優れた変換手法、対象データセット、HMMの状態数などの設定、計算コストに関する記載はない。",
+    "discussionEn": "The abstract gives no performance metrics, does not indicate which transformation performed best, names no datasets, and omits HMM configuration (e.g., number of states) and computational cost.",
+    "abstractJa": "本研究では、多変量時系列を単変量時系列に変換することに焦点を当てた、多変量時系列異常検知のための手法を開発する。ファジィC平均（FCM）クラスタリングおよびファジィ積分を含む、いくつかの変換手法を検討する。続いて、一般的に用いられる統計的手法の一つである隠れマルコフモデル（HMM）を用いて、多変量時系列の異常を検出する。HMMに基づく異常検知器を構築し、この文脈で複数の変換手法を比較する。多数の実験研究と比較分析を行い、その結果を報告する。",
+    "nextReads": [
+      {
+        "label": "A tutorial on hidden Markov models and selected applications in speech recognition (1989)",
+        "id": null
+      },
+      {
+        "label": "Pattern Recognition with Fuzzy Objective Function Algorithms (1981)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2511.07793v1": {
+    "titleJa": "HybridGuard：デュー対応エッジ・オブ・シングズネットワークにおける少数クラス侵入検知の強化",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "HybridGuard",
+    "datasets": [
+      "UNSW-NB15",
+      "CIC-IDS-2017",
+      "IOTID20"
+    ],
+    "what": "デュー対応エッジ・オブ・シングズ（EoT）ネットワークの侵入検知において、相互情報量による特徴選択とWCGAN-GPによるクラス不均衡の低減を組み合わせ、二段階構成のDualNetShieldにより詳細な脅威識別を行うHybridGuardを提案している。",
+    "whatEn": "Proposes HybridGuard, which combines mutual-information feature selection, WCGAN-GP for class-imbalance mitigation, and a two-phase DualNetShield architecture to improve detection of minority attack classes in Dew-Enabled Edge-of-Things networks.",
+    "novel": "著者らは、機械学習と深層学習を統合し、相互情報量による特徴選択と、勾配ペナルティ付きWasserstein条件付きGANを組み合わせて、少数攻撃クラスの検知を改善する点を主張している。また、DualNetShieldという二段階構成も新規の要素として挙げている。",
+    "novelEn": "The authors claim that integrating ML and DL, using mutual-information feature selection, WCGAN-GP for imbalance reduction, and the two-phase DualNetShield architecture improves minority-class intrusion detection in EoT networks.",
+    "method": "相互情報量に基づく特徴選択で重要な特徴を選び、WCGAN-GPにより少数クラスの不均衡を低減する。二段階構成のDualNetShieldにより、高度なトラフィック解析と異常検知を行う。",
+    "methodEn": "Selects features by mutual information, reduces class imbalance with WCGAN-GP, and applies a two-phase DualNetShield architecture for advanced traffic analysis and anomaly detection.",
+    "validation": "UNSW-NB15、CIC-IDS-2017、IOTID20データセットでの評価において、多様な攻撃シナリオで強い性能を示し、進化するサイバー脅威への適応において既存の解決策を上回ったと報告している。",
+    "validationEn": "Evaluated on UNSW-NB15, CIC-IDS-2017 and IOTID20, HybridGuard reportedly shows strong performance across diverse attack scenarios and outperforms existing solutions in adapting to evolving threats.",
+    "discussion": "アブストラクトには、具体的な精度やF1などの数値、比較対象の手法名、二段階構成の各段階の詳細、計算コスト、実機での検証に関する記載はない。",
+    "discussionEn": "The abstract provides no numerical metrics, names of compared baselines, details of each DualNetShield phase, computational cost, or deployment testing.",
+    "abstractJa": "デュー対応エッジ・オブ・シングズ（EoT）ネットワークを高度な侵入から守ることは、重要な課題である。本論文は、侵入検知を向上させるために機械学習と深層学習を統合した枠組みHybridGuardを提示する。HybridGuardは、相互情報量に基づく特徴選択を通じてデータの不均衡に対処し、最も関連性の高い特徴を用いて、特に少数の攻撃クラスに対する検知性能を向上させる。さらに、Wasserstein条件付き敵対的生成ネットワークと勾配ペナルティ（WCGAN-GP）を活用して、クラスの不均衡をさらに低減し、検知の精度を高める。また、高度なトラフィック解析と異常検知を支えるため、DualNetShieldと呼ばれる二段階アーキテクチャを採用し、複雑なEoT環境における脅威の詳細な識別を向上させる。HybridGuardは、UNSW-NB15、CIC-IDS-2017、IOTID20データセットで評価され、多様な攻撃シナリオにわたって強力な性能を示し、進化するサイバーセキュリティの脅威への適応において既存の解決策を上回る。このアプローチにより、HybridGuardはEoTネットワークを現代の侵入から保護するための有効なツールとして位置付けられる。",
+    "nextReads": [
+      {
+        "label": "Improved Training of Wasserstein GANs (2017)",
+        "id": null
+      },
+      {
+        "label": "Generative Adversarial Nets (2014)",
+        "id": null
+      },
+      {
+        "label": "UNSW-NB15: A comprehensive data set for network intrusion detection systems (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2511.07379v1": {
+    "titleJa": "LoReTTA：連続時間動的グラフを汚染するための低リソースフレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "データポイズニング攻撃",
+    "taskEn": "Data Poisoning Attack",
+    "proposedMethod": "LoReTTA",
+    "datasets": [
+      "MOOC",
+      "Wikipedia",
+      "UCI",
+      "Enron"
+    ],
+    "what": "連続時間動的グラフ上の時間的グラフニューラルネットワーク（TGNN）に対する二段階の敵対的汚染攻撃LoReTTAを提案している。時間的重要度指標で影響の大きいエッジを取り除き、次数を保つ負例サンプリングで敵対的な負例に置き換えることで、代理モデルを用いずにTGNNの性能を低下させる。",
+    "whatEn": "Proposes LoReTTA, a two-stage adversarial poisoning attack on continuous-time dynamic graphs that sparsifies high-impact edges using temporal importance metrics and replaces them with degree-preserving adversarial negatives, degrading TGNN performance without surrogate models.",
+    "novel": "著者らは、高コストな代理モデルを不要とするplug-and-play型の設計、16種の時間的重要度指標の検討、次数保存型の負例サンプリングという新規のアルゴリズムを主張している。また、攻撃が主要な異常検知システムに検出されず、11の攻撃ベースラインを上回る点も挙げている。",
+    "novelEn": "The authors claim a plug-and-play design that avoids expensive surrogate models, a degree-preserving negative sampling algorithm, and an attack that remains undetectable to leading anomaly detection systems while outperforming 11 baselines.",
+    "method": "第一段階では、時間的重要度指標により影響の大きいエッジを削除してグラフを疎にする。第二段階では、次数を保つ負例サンプリングによって、削除したエッジを敵対的な負例で置き換える。代理モデルは用いず、非検知性の制約を満たすよう設計されている。",
+    "methodEn": "A two-stage attack first sparsifies the graph by removing high-impact edges using temporal importance metrics, then replaces them with adversarial negatives produced by degree-preserving negative sampling, without surrogate models and under unnoticeability constraints.",
+    "validation": "四つのベンチマークデータセットと四つの最先端TGNNモデルにおいて平均29.47％の性能低下を示し、11の攻撃ベースラインを上回り、四つの異常検知システムに検出されず、四つの敵対的防御学習手法に対して頑健であったと報告している。",
+    "validationEn": "Across four benchmark datasets and four SotA TGNN models, the attack reportedly degrades performance by 29.47% on average, outperforms 11 attack baselines, remains undetected by four anomaly detection systems, and is robust to four adversarial defense training methods.",
+    "discussion": "性能低下の度合いはデータセットによって大きく異なり（Enronの15.6%からMOOCの42.0%まで）、防御手法の具体的な設定、攻撃の計算コストの詳細、実運用への適用可能性は要約からは判断できない。",
+    "discussionEn": "The reported degradation varies by dataset (from 15.6% on Enron to 42.0% on MOOC); the abstract does not detail defense configurations, computational cost, or real-world deployment applicability.",
+    "abstractJa": "時間的グラフニューラルネットワーク（TGNN）は、金融予測、推薦システム、不正検知などの重要度の高い領域でますます用いられている。しかし、データ汚染攻撃に対する脆弱性は、重大なセキュリティリスクとなっている。本論文では、連続時間動的グラフ上の新たな敵対的枠組みであるLoReTTA（Low Resource Two-phase Temporal Attack：低リソース二段階時間攻撃）を紹介する。これは、四つの広く用いられるベンチマークデータセットと四つの最先端（SotA）モデルにわたり、TGNNの性能を平均29.47％低下させる。LoReTTAは二段階の手法で動作する。(1) 試験した16の時間的重要度指標のいずれかを用いて影響の大きいエッジを取り除き、グラフを疎にする。(2) 取り除かれたエッジを、LoReTTA独自の次数保存型負例サンプリングアルゴリズムによって、敵対的な負例で戦略的に置き換える。我々のプラグアンドプレイ設計は、高コストな代理モデルの必要性を排除しつつ、現実的な非検知性の制約に従う。LoReTTAは、MOOCでは最大42.0％、Wikipediaでは31.5％、UCIでは28.8％、Enronでは15.6％、性能を低下させる。LoReTTAは11の攻撃ベースラインを上回り、四つの主要な異常検知システムには検出されず、四つのSotA対敵防御学習手法に対して頑健であり、その有効性、非検知性、および頑健性を確立している。",
+    "nextReads": [
+      {
+        "label": "Temporal Graph Networks for Deep Learning on Dynamic Graphs (2020)",
+        "id": null
+      },
+      {
+        "label": "Inductive Representation Learning on Temporal Graphs (2020)",
+        "id": null
+      },
+      {
+        "label": "Predicting Dynamic Embedding Trajectory in Temporal Interaction Networks (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2511.07299v2": {
+    "titleJa": "VADER：関係性を考慮した大規模言語モデルによる因果的動画異常理解に向けて",
+    "domain": "video",
+    "setting": null,
+    "task": "動画異常理解",
+    "taskEn": "Video Anomaly Understanding",
+    "proposedMethod": "VADER",
+    "datasets": [],
+    "what": "異常事象の詳細な解釈と意味理解を目的とし、キーフレームの物体間関係特徴と視覚的手がかりを統合して、LLMにより因果的に根拠づけられた説明と異常関連の質問応答を生成するフレームワークVADERを提案している。",
+    "whatEn": "Proposes VADER, an LLM-driven framework for video anomaly understanding that integrates keyframe object-relation features with visual cues, using an anomaly scorer, context-aware sampling, and a contrastive relation encoder (CORE) to generate causally grounded descriptions and answer anomaly-related questions.",
+    "novel": "著者らは、従来の検知・局在化のみに焦点を当てた手法が見落としてきた物体間の因果関係と相互作用を明示的に扱う点を主張している。文脈対応サンプリング（CAES）と対照的関係エンコーダ（CORE）を新規の要素として挙げている。",
+    "novelEn": "The authors claim that explicitly modelling causal relationships and object interactions, via context-aware sampling (CAES) and a contrastive relation encoder (CORE) feeding an LLM, advances beyond detection-and-localization-only approaches.",
+    "method": "異常スコア器で各フレームに異常スコアを割り当て、文脈対応サンプリング（CAES）で異常事象の因果文脈を捉える。関係特徴抽出器と対照的関係エンコーダ（CORE）が動的な物体相互作用をモデル化し、その関係表現を視覚的手がかりとともにLLMに統合して説明文と質問応答を生成する。",
+    "methodEn": "An Anomaly Scorer assigns per-frame scores, Context-Aware Sampling (CAES) captures the causal context of anomalous events, and a Relation Feature Extractor with a Contrastive Relation Encoder (CORE) models object interactions; these relational and visual cues are fed to an LLM to generate descriptions and answer questions.",
+    "validation": "複数の実世界のVAUベンチマークでの実験により、異常の記述、説明、因果推論のタスクにわたって強い結果を達成したと報告している。",
+    "validationEn": "Experiments on multiple real-world VAU benchmarks reportedly show strong results across anomaly description, explanation and causal reasoning tasks.",
+    "discussion": "アブストラクトには、使用したベンチマークの名称、具体的な精度などの数値、比較対象の既存手法、使用したLLMの種類と計算コストは記載されていない。",
+    "discussionEn": "The abstract does not name the benchmarks, report specific metric values, identify compared baselines, or specify the LLM used or computational cost.",
+    "abstractJa": "動画異常理解（VAU）は、動画内の異常事象の詳細な解釈と意味的理解を提供することを目的としており、異常を検出し局在化することのみに焦点を当てる従来手法の限界に対処するものである。しかし、既存のアプローチは、異常な行動を理解する上で重要となる、物体間の深い因果関係や相互作用を見落としていることが多い。本論文では、キーフレームの物体関係特徴と視覚的手がかりを統合し、動画からの異常理解を強化する、LLMによって駆動されるVAUフレームワークVADERを提案する。具体的には、VADERはまず異常スコア器を適用して各フレームに異常スコアを割り当て、続いて異常事象の因果文脈を捉えるための文脈対応サンプリング（CAES）戦略を適用する。関係特徴抽出器と対照的関係エンコーダ（CORE）が共同で動的な物体相互作用をモデル化し、後段の推論のためのコンパクトな関係表現を生成する。これらの視覚的および関係的手がかりはLLMと統合され、因果的に根拠づけられた詳細な記述を生成し、頑健な異常関連の質問応答を支援する。複数の実世界のVAUベンチマークでの実験により、VADERが異常の記述、説明、因果推論のタスクにわたって強い結果を達成し、説明可能な動画異常分析の最前線を前進させることが示された。",
+    "nextReads": [
+      {
+        "label": "Visual Instruction Tuning (2023)",
+        "id": null
+      },
+      {
+        "label": "Real-World Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      }
+    ]
+  }
+}

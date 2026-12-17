@@ -1,0 +1,287 @@
+{
+  "2602.17586v1": {
+    "titleJa": "自動運転における多様体認識スペクトル空間上の条件付きフローマッチングによる連続異常検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Deep-Flow",
+    "datasets": [
+      "Waymo Open Motion Dataset"
+    ],
+    "what": "レベル4自動運転車の安全検証で、従来のルールベース手法では稀な危険シナリオを拡張的に検出できない課題に対し、熟練運転者の挙動の確率密度をOT-CFMで学習する教師なし異常検知フレームワークDeep-Flowを提案している。",
+    "whatEn": "Proposes Deep-Flow, an unsupervised safety-critical anomaly detection framework that uses Optimal Transport Conditional Flow Matching (OT-CFM) to model the density of expert human driving behavior, addressing the limits of rule-based heuristics for detecting rare long-tail autonomous driving scenarios.",
+    "novel": "著者らは、PCAのボトルネックにより生成過程を低ランクのスペクトル多様体に制約することで運動学的な滑らかさを設計上保証し、厳密なヤコビアントレースによる数値的に安定な対数尤度推定を可能にした点を新規性として主張している。また、運動学的な危険性と意味論的な非準拠性の違いを示した点も挙げている。",
+    "novelEn": "The authors claim novelty in constraining the generative process to a low-rank PCA spectral manifold to guarantee kinematic smoothness by design and enable exact Jacobian-trace log-likelihood estimation, and in distinguishing kinematic danger from semantic non-compliance.",
+    "method": "Early Fusion Transformerエンコーダとレーン認識のゴール条件付け、フローヘッドへのスキップ接続を用い、OT-CFMで専門家の運転軌道の確率密度を学習する。学習時には経路の蛇行度と躍度で定量化した高エネルギー機動を重視する運動学的複雑性重み付けを適用する。",
+    "methodEn": "Uses an Early Fusion Transformer encoder with lane-aware goal conditioning and a skip connection to the flow head, trained with OT-CFM in a PCA bottleneck space, with a kinematic complexity weighting that emphasizes high-energy maneuvers quantified by path tortuosity and jerk.",
+    "validation": "Waymo Open Motion Dataset上で、安全重視事象のヒューリスティックな基準集合に対しAUC-ROC 0.766を報告している。車線境界違反などの分布外挙動を検出できることも示している。",
+    "validationEn": "Evaluated on the Waymo Open Motion Dataset, reporting an AUC-ROC of 0.766 against a heuristic golden set of safety-critical events, and qualitatively showing detection of out-of-distribution behaviors such as lane-boundary violations.",
+    "discussion": "アブストラクトは基準集合がヒューリスティックに構成されたものである点や、比較対象となる手法の詳細には触れていない。ネットワークの具体的な構成や訓練のコストに関する記載もない。",
+    "discussionEn": "The reference set is heuristically constructed, which the abstract does not further validate; comparison baselines, training cost, and detailed architecture specifications are not described in the abstract.",
+    "abstractJa": "レベル4の自動運転車（AV）の安全性検証は、従来のルールベースのヒューリスティックでは稀で危険性の高いロングテール・シナリオを大規模に検出できないことがボトルネックとなっている。本研究では、Deep-Flowを提案する。これは、最適輸送条件付きフローマッチング（OT-CFM）を用いて熟練した人間の運転挙動の連続確率密度を特徴づける、安全性重視の異常検知のための教師なしフレームワークである。不安定で高次元な座標空間で動作する標準的な生成アプローチとは異なり、Deep-Flowは主成分分析（PCA）のボトルネックを介して生成過程を低ランクのスペクトル多様体に制約する。これにより、設計上運動学的な滑らかさが保証され、数値的に安定で決定論的な対数尤度推定のための厳密なヤコビアンのトレース計算が可能になる。複雑な交差点での多峰性の曖昧さを解消するため、車線を考慮したゴール条件付けを備えたEarly Fusion Transformerエンコーダを用い、ネットワーク全体で意図の一貫性を保つためにフローヘッドへの直接スキップ接続を設けている。シミュレーションを用いない学習過程において、高エネルギー機動（経路の蛇行度と躍度で定量化）を優先する運動学的複雑性重み付け方式を導入する。Waymo Open Motion Dataset（WOMD）で評価した結果、本フレームワークは安全性重視事象のヒューリスティックな基準集合に対してAUC-ROC 0.766を達成した。さらに重要なことに、分析から運動学的な危険性と意味論的な非準拠性の根本的な違いが明らかになった。Deep-Flowは、従来の安全フィルタが見逃す車線境界違反や規範外の交差点機動などの分布外の挙動を提示することで、重大な予測可能性のギャップを浮き彫りにする。本研究は、統計的安全ゲートを定義するための数学的に厳密な基盤を提供し、自動運転車両群の安全な展開に向けた客観的でデータ駆動型の検証を可能にする。",
+    "nextReads": [
+      {
+        "label": "Flow Matching for Generative Modeling (2023)",
+        "id": null
+      },
+      {
+        "label": "Large Scale Interactive Motion Forecasting for Autonomous Driving: The Waymo Open Motion Dataset (2021)",
+        "id": null
+      },
+      {
+        "label": "Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2602.17419v4": {
+    "titleJa": "EAGLE：チューニング不要の産業用異常検知のための専門家拡張型注意誘導（マルチモーダル大規模言語モデル）",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "EAGLE",
+    "datasets": [
+      "MVTec-AD",
+      "VisA"
+    ],
+    "what": "マルチモーダル大規模言語モデル（MLLM）の産業用異常検知における二値判定精度の不足に対し、専門の異常検知器と凍結したMLLMを統合し、パラメータ更新なしで精度と注意の整合を高めるチューニング不要フレームワークEAGLEを提案している。",
+    "whatEn": "Proposes EAGLE, a tuning-free framework that integrates expert anomaly detectors with frozen MLLMs to close the binary detection accuracy gap in industrial anomaly detection while preserving MLLM semantic reasoning.",
+    "novel": "著者らは、MLLMを微調整したりバックボーン間で柔軟性を損なう橋渡しモジュールを学習したりせずに、専門モデルの統計量から判定閾値を推定してプロンプトを選択し、信頼度が低い場合にMLLMの注意を視覚的根拠へ向ける点を新規性として主張している。また、正しい予測が欠陥領域への強い注目と関連することを分析で示した点も挙げている。",
+    "novelEn": "The authors claim novelty in a tuning-free design that selects prompts using a threshold estimated from expert model statistics and sharpens MLLM attention toward visual evidence when expert confidence is low, supported by an analysis linking correct predictions to focus on ground-truth defect regions.",
+    "method": "TGPS（閾値誘導型プロンプト選択）により専門モデルの統計量から判定閾値を推定し、テキストと視覚のプロンプトを選択する。CAAS（信頼度認識型注意先鋭化）により専門モデルの信頼度が低い場合にMLLMの注意を視覚的証拠へ移す。MLLMのパラメータは更新しない。",
+    "methodEn": "Combines Threshold-Guided Prompt Selection (TGPS), which estimates a decision threshold from expert model statistics to choose textual and visual prompts, with Confidence-Aware Attention Sharpening (CAAS), which shifts frozen MLLM attention toward visual evidence when expert confidence is low.",
+    "validation": "MVTec-ADとVisAで、5種類のMLLMバックボーンを改善し、異常判別精度が最大94.4%と88.1%に達したと報告している。微調整ベースの手法と競合する性能を、MLLMの意味推論能力をほぼ保ちながら得たとしている。",
+    "validationEn": "On MVTec-AD and VisA, reports improvements across five MLLM backbones without parameter updates, reaching up to 94.4% and 88.1% anomaly discrimination accuracy, with performance competitive with fine-tuning-based methods.",
+    "discussion": "アブストラクトは、専門の異常検知器の具体的な種類や学習方法、推論時の計算コストについては記載していない。意味推論能力の保持度を示す定量的指標も明示されていない。",
+    "discussionEn": "The abstract does not specify which expert anomaly detectors are used, their training details, or the inference cost; it also does not give quantitative measures of how well semantic reasoning is preserved.",
+    "abstractJa": "マルチモーダル大規模言語モデル（MLLM）は、意味的な記述や異常推論によって産業用異常検知を豊かにできるが、二値検知の精度では依然として専門の異常検知器に劣る。既存手法はMLLMを微調整するか、専門モデルの出力をMLLMの入力に合わせる橋渡しモジュールを学習することでこの差に対処しているが、バックボーン間での柔軟性が制限される。本研究では、専門の異常検知器と凍結したMLLMを統合する、チューニング不要のフレームワークEAGLEを提案する。EAGLEは、専門モデルの統計量から判定閾値を推定し、テキストと視覚のプロンプトを選択する閾値誘導型プロンプト選択（TGPS）と、専門モデルの信頼度が低い場合にMLLMの注意を視覚的根拠へ向けて先鋭化させる信頼度認識型注意先鋭化（CAAS）から構成される。精度向上に加え、MLLMの注意を分析したところ、正しい異常予測は正解の欠陥領域へのより強い注目と関連しており、EAGLEはこの整合性を一貫して強めることが分かった。MVTec-ADとVisAにおいて、EAGLEはパラメータ更新なしで5つのMLLMバックボーンを改善し、異常判別精度はそれぞれ最大94.4%と88.1%に達した。また、MLLMの意味推論能力をほぼ保ったまま、微調整ベースの手法と競合する性能を達成している。",
+    "nextReads": [
+      {
+        "label": "AnomalyGPT: Detecting Industrial Anomalies Using Large Vision-Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2602.17342v1": {
+    "titleJa": "難しい事例から顕著な事例へ：テスト時グラフ分布外検知におけるプロンプト駆動の自己改善最適化",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "SIGOOD",
+    "datasets": [],
+    "what": "テスト時学習を用いるグラフ分布外（OOD）検知において、一回のパス推論では誤った予測を修正できず OOD 信号を増幅できない課題に対し、自己学習とテスト時学習を統合した教師なしフレームワークSIGOODを提案している。",
+    "whatEn": "Proposes SIGOOD, an unsupervised framework that combines continuous self-learning with test-time training so that prompt-enhanced graphs progressively amplify OOD signals in graph OOD detection.",
+    "novel": "著者らは、一回のパス推論ではなく、プロンプト強化グラフを用いて誤りを段階的に修正する自己改善ループを導入した点を新規性として主張している。エネルギーの変動を用いるEnergy Preference Optimization損失によりプロンプトを最適化する点も挙げている。",
+    "novelEn": "The authors claim novelty in replacing one-pass inference with a self-improving loop that iteratively optimizes a prompt-enhanced graph, using an Energy Preference Optimization loss based on energy variations between the original and prompt-enhanced graphs.",
+    "method": "テストグラフからプロンプト強化グラフを生成し、元のグラフとの間のエネルギー変動に基づくEPO損失でプロンプトを最適化する。最適化したプロンプト強化グラフを検知モデルに組み込み、自己改善ループを反復してOOD検知に用いる。",
+    "methodEn": "Generates a prompt-enhanced graph from each test graph and optimizes the prompt with an Energy Preference Optimization loss over energy differences between the original and enhanced graphs, iterating within a self-improving loop before final OOD detection.",
+    "validation": "21の実世界データセットでの包括的な評価により、SIGOODの有効性と優位性が確認されたと報告している。",
+    "validationEn": "Comprehensive evaluations on 21 real-world datasets are reported to confirm the effectiveness and superiority of SIGOOD.",
+    "discussion": "アブストラクトは、個々のデータセット名、比較対象の手法、具体的な評価指標の数値を示していない。反復回数や計算コストに関する記載もない。",
+    "discussionEn": "The abstract does not name the 21 datasets, the baseline methods, specific metric values, or the number of self-improvement iterations and associated computational cost.",
+    "abstractJa": "グラフの分布外（OOD）検知は、テスト時のグラフが学習時に観測されたグラフの分布から逸脱しているかを識別することを目的としており、オープン環境で展開されるグラフニューラルネットワーク（GNN）の信頼性確保にとって重要である。近年のグラフOOD検知の進展は、教師情報（例：学習データ）にアクセスせずにOOD検知を可能にするテスト時学習技術に焦点が当てられてきた。しかし、これらの手法の多くは一回のパス推論パラダイムを採用しており、誤った予測を段階的に修正してOOD信号を増幅することができない。この問題に対処するため、我々は、連続的な自己学習とテスト時学習を統合し効果的なグラフOOD検知を実現する教師なしフレームワークであるSelf-Improving Graph Out-of-Distribution detector（SIGOOD）を提案する。具体的には、SIGOODはプロンプトを生成してプロンプト強化グラフを構築し、潜在的なOOD信号を増幅する。プロンプトを最適化するため、元のテストグラフとプロンプト強化グラフの間のエネルギー変動を活用するEnergy Preference Optimization（EPO）損失を導入する。自己改善ループにおいて検知モデルにプロンプトを組み込みながら反復的に最適化することで、得られた最適なプロンプト強化グラフを最終的にOOD検知に用いる。21の実世界データセットでの包括的な評価により、SIGOODの有効性と優位性が確認された。",
+    "nextReads": [
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Test-Time Training with Self-Supervision for Generalization under Distribution Shifts (2020)",
+        "id": null
+      },
+      {
+        "label": "Semi-Supervised Classification with Graph Convolutional Networks (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2602.17077v2": {
+    "titleJa": "弱教師あり動画異常検知のためのクロス擬似ラベリング",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CPL-VAD",
+    "datasets": [
+      "XD-Violence",
+      "UCF-Crime"
+    ],
+    "what": "動画レベルのラベルのみを用いる弱教師あり動画異常検知において、時間的な局在化と異常カテゴリの識別を両立させるため、2つの分岐の間で擬似ラベルを交換する二分岐フレームワークCPL-VADを提案している。",
+    "whatEn": "Proposes CPL-VAD, a dual-branch framework with cross pseudo labeling for weakly supervised video anomaly detection, where a snippet-level localization branch and a vision-language category branch exchange pseudo labels to combine temporal precision with semantic discrimination.",
+    "novel": "著者らは、スニペットレベルの異常局在化を担う二値検知分岐と、視覚言語の整合を利用して異常カテゴリを認識する分岐の間で擬似ラベルを相互に交換し、双方の相補的な強みを移転させる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in exchanging pseudo labels between a binary snippet-level localization branch and a vision-language category branch so that each transfers complementary strengths to the other.",
+    "method": "二つの分岐を持つ構成をとり、二値異常検知分岐がスニペット単位の異常を局在化し、カテゴリ分類分岐が視覚と言語の整合によって異常事象のカテゴリを認識する。両分岐の擬似ラベルを交換して学習を進める。",
+    "methodEn": "Uses a dual-branch architecture in which a binary anomaly detection branch localizes anomalies at the snippet level and a category classification branch uses vision-language alignment to recognize abnormal event categories, with pseudo labels exchanged between the branches.",
+    "validation": "XD-ViolenceとUCF-Crimeでの実験により、異常検知と異常カテゴリ分類の両方で最先端の性能を達成したと報告している。",
+    "validationEn": "Experiments on XD-Violence and UCF-Crime are reported to achieve state-of-the-art performance in both anomaly detection and abnormal category classification.",
+    "discussion": "アブストラクトは具体的な評価指標の数値、比較対象の手法、擬似ラベルの生成と交換の詳細な設計については記載していない。計算コストや推論速度に関する記載もない。",
+    "discussionEn": "The abstract does not report specific metric values, the compared methods, detailed pseudo-label generation and exchange design, or computational cost.",
+    "abstractJa": "弱教師あり動画異常検知は、動画レベルのラベルのみで異常を検出し、異常カテゴリを特定することを目的とする。我々はクロス擬似ラベリングを備えた二分岐フレームワークCPL-VADを提案する。二値異常検知分岐はスニペットレベルの異常局在化に注目し、カテゴリ分類分岐は視覚と言語の整合を活用して異常事象のカテゴリを認識する。擬似ラベルを交換することで、両分岐は相補的な強みを移転し、時間的精度と意味的識別力を組み合わせる。XD-ViolenceおよびUCF-Crimeでの実験により、CPL-VADが異常検知と異常カテゴリ分類の両方で最先端の性能を達成することが示された。",
+    "nextReads": [
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "XD-Violence: A Large Scale Dataset for Audio-Visual Violence Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2602.17048v2": {
+    "titleJa": "StructCore：学習不要の教師なし異常検知のための構造認識型画像レベルスコアリング",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "StructCore",
+    "datasets": [
+      "MVTec AD",
+      "VisA"
+    ],
+    "what": "メモリバンク型の教師なし異常検知で用いられるmax poolingが異常の空間的・分布的な構造情報を捨ててしまう課題に対し、異常スコアマップから構造記述子を計算し画像レベルのスコアを較正する学習不要の手法StructCoreを提案している。",
+    "whatEn": "Proposes StructCore, a training-free, structure-aware image-level scoring method that replaces max pooling over anomaly score maps with a low-dimensional structural descriptor and a diagonal Mahalanobis calibration, leaving pixel-level localization unchanged.",
+    "novel": "著者らは、max poolingの単一の極値応答に依存する問題に対し、異常スコアマップの分布的・空間的特徴を捉える構造記述子を導入し、正常サンプルで推定した対角マハラノビス較正により画像レベルのスコアを改善する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in replacing max pooling with a low-dimensional structural descriptor of the anomaly score map, calibrated with a diagonal Mahalanobis distance estimated from normal training samples, without modifying pixel-level localization.",
+    "method": "異常スコアマップから分布的・空間的特徴を表す低次元の構造記述子を計算し、学習用の正常サンプルから推定した対角マハラノビス較正で画像レベルのスコアを洗練する。画素レベルの局在化処理は変更しない。",
+    "methodEn": "Computes a low-dimensional structural descriptor from the anomaly score map and refines the image-level score through a diagonal Mahalanobis calibration estimated from train-good samples, leaving the pixel-level localization unchanged.",
+    "validation": "画像レベルのAUROCが、MVTec ADで99.6%、VisAで98.4%に達したと報告している。",
+    "validationEn": "Reports image-level AUROC scores of 99.6% on MVTec AD and 98.4% on VisA.",
+    "discussion": "アブストラクトは正常サンプルの数や分布への感度、構造記述子の具体的な定義の選択による影響について記載していない。画素レベル指標の数値も示されていない。",
+    "discussionEn": "The abstract does not discuss sensitivity to the number or distribution of train-good samples, the effect of the choice of structural descriptor, or pixel-level metric results.",
+    "abstractJa": "メモリバンクに基づく教師なし異常検知（UAD）において、異常スコアマップを画像レベルの判定へ変換する事実上の標準はmax poolingである。しかしこれは単一の極端な応答に依存するため、異常の証拠が画像全体にどのように分布し構造化されているかに関する情報の大半を捨ててしまい、正常と異常のスコアが重なる原因となることが多い。我々は、max poolingを超える、学習不要で構造を考慮した画像レベルのスコアリング手法StructCoreを提案する。異常スコアマップが与えられると、StructCoreは分布的および空間的特徴を捉える低次元の構造記述子phi(S)を計算し、学習用の正常サンプルから推定された対角マハラノビス較正を用いて画像レベルのスコアリングを洗練する。その際、画素レベルの局在化は変更しない。StructCoreは、MVTec ADで画像レベルAUROC 99.6%、VisAで98.4%を達成し、max poolingが見逃す構造的特徴を利用することで、頑健な画像レベルの異常検知を示した。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Sub-Image Anomaly Detection with Deep Pyramid Correspondences (2020)",
+        "id": null
+      },
+      {
+        "label": "A Unified Model for Multi-Class Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2602.16690v1": {
+    "titleJa": "合成データを活用したFDR制御付き多重検定",
+    "domain": "general",
+    "setting": null,
+    "task": "FDR制御",
+    "taskEn": "FDR Control",
+    "proposedMethod": "SynthBH",
+    "datasets": [],
+    "what": "偽発見率（FDR）制御を伴う多重仮説検定において、過去の関連実験や生成モデル由来の合成データを安全に活用する手続きSynthBHを提案し、外れ値検出やゲノム解析への適用を示している。",
+    "whatEn": "Introduces SynthBH, a multiple testing procedure that safely leverages auxiliary or synthetic data while controlling the false discovery rate, with demonstrations on tabular outlier detection benchmarks and genomic analyses.",
+    "novel": "著者らは、合成データの品質が未知であっても、そのデータの品質に応じて適応し、高品質な場合にはサンプル効率と検出力を高めつつ、品質に関わらず指定水準のFDR制御を保証する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a procedure that adapts to unknown synthetic-data quality, potentially boosting power when the data are good while guaranteeing user-specified FDR control regardless of quality.",
+    "method": "プールしたデータのp値が帰無仮説の下で有効である必要のないPRDS型の正の依存性条件の下で、合成データを安全に組み込む多重検定手続きを構成する。その有限標本かつ分布に依存しないFDR制御を理論的に示している。",
+    "methodEn": "Constructs a multiple testing procedure that incorporates synthetic data without requiring pooled p-values to be valid under the null, and proves finite-sample, distribution-free FDR control under a PRDS-type positive dependence condition.",
+    "validation": "表形式の外れ値検出ベンチマークと、薬剤とがん感受性の関連に関するゲノム解析で経験的性能を示し、模擬データでの制御実験により性質を検討したと報告している。",
+    "validationEn": "Empirical performance is demonstrated on tabular outlier detection benchmarks and on genomic analyses of drug-cancer sensitivity associations, with further controlled experiments on simulated data.",
+    "discussion": "アブストラクトはFDR制御に必要なPRDS型の依存条件が成り立つかどうかの実務的な判断方法や、使用した具体的なベンチマーク名、検出力の定量的な差については記載していない。",
+    "discussionEn": "The abstract does not explain how to verify the PRDS-type dependence condition in practice, does not name the benchmarks used, and does not give quantitative power differences.",
+    "abstractJa": "false discovery rate（FDR）制御を伴う多重仮説検定は統計的推論における基本的問題であり、ゲノム解析、薬剤スクリーニング、外れ値検出など広範な応用がある。多くのこうした状況では、研究者は実験の実データだけでなく、過去の関連実験や生成モデルから得られた補助的データや合成データにもアクセスでき、対象の仮説に関する追加の証拠を提供しうる。本研究では、そのようなデータを安全に活用する合成データ活用型多重検定手続きSynthBHを導入する。我々は、SynthBHが、プールされたデータのp値が帰無仮説のもとで有効である必要なしに、穏やかなPRDS型の正の依存条件のもとで、有限標本かつ分布に依存しないFDR制御を保証することを証明する。提案手法は（未知の）合成データの品質に適応し、合成データが高品質の場合にはサンプル効率を高め検出力を向上させうる一方、その品質に関わらず、利用者が指定した水準でFDRを制御する。SynthBHの経験的性能を表形式の外れ値検出ベンチマークおよび薬剤とがん感受性の関連に関するゲノム解析で実証し、さらに模擬データでの制御された実験により性質を検討する。",
+    "nextReads": [
+      {
+        "label": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing (1995)",
+        "id": null
+      },
+      {
+        "label": "Prediction-Powered Inference (2023)",
+        "id": null
+      },
+      {
+        "label": "The Control of the False Discovery Rate in Multiple Testing under Dependency (2001)",
+        "id": null
+      }
+    ]
+  },
+  "2602.16681v4": {
+    "titleJa": "VETime：視覚強化型ゼロショット時系列異常検知",
+    "domain": "timeseries",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "VETime",
+    "datasets": [],
+    "what": "時系列異常検知において、1次元の時間モデルは点単位の局在化に優れるが大域的な文脈を捉えられず、2次元の視覚モデルは大域パターンを捉えるが時間整合と細粒度検知に欠ける課題に対し、両モダリティを統合するゼロショット対応のフレームワークVETimeを提案している。",
+    "whatEn": "Proposes VETime, a time series anomaly detection framework that unifies temporal and visual modalities through fine-grained visual-temporal alignment and dynamic fusion, targeting zero-shot scenarios.",
+    "novel": "著者らは、時系列異常検知において時間モダリティと視覚モダリティを統合する最初のフレームワークであると主張している。可逆画像変換とパッチレベルの時間整合により共有の視覚-時間タイムラインを構築し、異常ウィンドウ対照学習とタスク適応型融合を導入した点も挙げている。",
+    "novelEn": "The authors claim VETime is the first TSAD framework to unify temporal and visual modalities, using Reversible Image Conversion and Patch-Level Temporal Alignment to build a shared visual-temporal timeline, along with Anomaly Window Contrastive Learning and Task-Adaptive Multi-Modal Fusion.",
+    "method": "時系列を可逆的に画像へ変換し、パッチレベルの時間整合モジュールで視覚と時間の共有タイムラインを作る。異常ウィンドウ対照学習と、両モダリティを適応的に融合するタスク適応型マルチモーダル融合を組み合わせる。",
+    "methodEn": "Converts time series into images reversibly, aligns patches to the temporal axis to form a shared visual-temporal timeline, and combines Anomaly Window Contrastive Learning with Task-Adaptive Multi-Modal Fusion.",
+    "validation": "ゼロショット設定で最先端モデルを大幅に上回り、視覚ベースの現行手法より低い計算負荷で高い局在化精度を達成したと報告している。",
+    "validationEn": "Reports significant outperformance of state-of-the-art models in zero-shot scenarios, with superior localization precision and lower computational overhead than current vision-based approaches.",
+    "discussion": "アブストラクトは、比較に用いたデータセット名や具体的な評価指標の数値、計算負荷の具体的な測定条件を示していない。",
+    "discussionEn": "The abstract does not name the evaluation datasets or give specific metric values and the measurement conditions for computational overhead.",
+    "abstractJa": "時系列異常検知（TSAD）は、即時的な点異常と長距離の文脈異常の両方を識別することを要求する。しかし既存の基盤モデルは根本的なトレードオフに直面している。すなわち、1次元の時間モデルは細粒度な点単位の局在化を提供するが大域的な文脈の視点を欠き、2次元の視覚ベースモデルは大域的なパターンを捉えるものの、時間的整合の欠如と粗い粒度の点単位検知により情報のボトルネックに悩まされる。このジレンマを解決するため、我々は細粒度な視覚-時間整合と動的融合を通じて時間モダリティと視覚モダリティを統合する最初のTSADフレームワークVETimeを提案する。VETimeは、可逆画像変換とパッチレベル時間整合モジュールを導入し、識別的な詳細を保持しつつ時間感度を維持する共有の視覚-時間タイムラインを構築する。さらに、異常ウィンドウ対照学習機構と、両モダリティの相補的な知覚的強みを適応的に統合するタスク適応型マルチモーダル融合を設計する。広範な実験により、VETimeはゼロショット設定で最先端モデルを大幅に上回り、現在の視覚ベース手法より計算負荷が小さく、より高い局在化精度を達成することが示された。コードは https://github.com/yyyangcoder/VETime で公開されている。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      },
+      {
+        "label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis (2023)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2602.16341v1": {
+    "titleJa": "化学プロセスの故障検知システムに対する説明可能性",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [
+      "Tennessee Eastman Process"
+    ],
+    "what": "Tennessee Eastman Process（TEP）の故障を分類するLSTM分類器の判断に対し、Integrated GradientsとSHAPという2つのXAI手法を適用して比較し、故障が発生したサブシステムの特定に役立つことを示している。",
+    "whatEn": "Applies and compares Integrated Gradients and SHAP to explain the fault diagnosis decisions of an LSTM classifier trained on the Tennessee Eastman Process, showing how these methods can help identify the faulty subsystem.",
+    "novel": "著者らは、高精度なLSTM故障診断器に対して2つの最新のXAI手法を適用して比較し、モデル非依存の手法であるため、他の類似の問題にも適用可能だと主張している。新規の手法の提案ではなく、既存手法の適用と比較が中心である。",
+    "novelEn": "The authors apply and compare two existing XAI methods to an LSTM fault diagnosis classifier and argue that, being model-agnostic, the approach can extend to similar problems; the abstract presents an application and comparison rather than a new method.",
+    "method": "TEPで学習させた高精度のLSTM分類器に対して、Integrated GradientsとSHAPによる寄与度を計算し、どの特徴量が判断に重要かを比較する。プロセスの知見と照らして、根本原因に近い特徴量を読み取る。",
+    "methodEn": "Computes feature attributions using Integrated Gradients and SHAP for a high-accuracy LSTM classifier trained on TEP and compares which features are deemed most important, interpreting them against process knowledge.",
+    "validation": "プロセスの知見に基づき、ほとんどのケースで同じ特徴量が重要とされ、一部のケースではSHAPの方が根本原因に近いと解釈できたと報告している。",
+    "validationEn": "Using process knowledge, the authors report that in most cases both methods highlight the same features, while in some cases SHAP appears more informative and closer to the root cause of the fault.",
+    "discussion": "アブストラクトは、評価に用いた故障の種類や件数、LSTMの精度の具体的数値、説明結果の定量的な評価指標を示していない。根本原因の判定は専門家の知見に依存する点も明示されていない。",
+    "discussionEn": "The abstract does not state the fault types or counts evaluated, the LSTM accuracy values, or any quantitative metric for explanation quality, and the root-cause judgments rely on expert process knowledge.",
+    "abstractJa": "本研究では、高精度なLong Short-Term Memory（LSTM）分類器の故障診断判断を説明する、2つの最先端の説明可能AI（XAI）手法、Integrated Gradients（IG）とSHapley Additive exPlanations（SHAP）を適用し比較する。この分類器は、ベンチマーク用の非線形化学プロセスであるTennessee Eastman Process（TEP）で故障を検知するよう学習されている。XAI手法が、故障が発生したプロセスのサブシステムを特定するのにどう役立つかが示される。プロセスの知見を用いると、ほとんどの場合、同じ特徴量が判断に最も重要であると示されるが、場合によってはSHAPがより有益で、故障の根本原因により近いように見える。最後に、用いたXAI手法はモデル非依存であるため、提案アプローチは当該プロセスに限定されず、類似の問題にも利用できる。",
+    "nextReads": [
+      {
+        "label": "Axiomatic Attribution for Deep Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": null
+      },
+      {
+        "label": "Why Should I Trust You?: Explaining the Predictions of Any Classifier (2016)",
+        "id": null
+      }
+    ]
+  }
+}

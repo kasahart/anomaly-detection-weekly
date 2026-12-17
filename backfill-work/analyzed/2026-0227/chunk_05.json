@@ -1,0 +1,43 @@
+{
+  "2602.17809v1": {
+    "titleJa": "キャリブレーション適応：信頼性の高いパラメータ効率的ファインチューニングのためのベイズStiefel多様体事前分布",
+    "domain": "general",
+    "setting": null,
+    "task": "不確実性推定",
+    "taskEn": "Uncertainty Estimation",
+    "proposedMethod": "SBA",
+    "datasets": [
+      "GLUE",
+      "SuperGLUE"
+    ],
+    "what": "LoRAなどのパラメータ効率的ファインチューニング（PEFT）は原理に基づく不確実性推定を欠くため、予測の較正が不十分になり、ドメインシフト下で信頼性が下がるという課題に対し、直交制約付きのStiefel多様体上にMatrix Langevin事前分布を置くベイズPEFT枠組みStiefel-Bayes Adapters（SBA）を提案している。",
+    "whatEn": "Proposes Stiefel-Bayes Adapters (SBA), a Bayesian PEFT framework that places a Matrix Langevin prior over orthonormal adapter factors on the Stiefel manifold to address the lack of principled uncertainty estimates in methods such as LoRA, which yield poorly calibrated predictions under domain shift.",
+    "novel": "著者らは、平坦な空間のガウス事前分布を直交性制約へ射影する方法と異なり、多様体上に直接置いた事前分布がアダプタの部分空間は十分に条件付けられ直交すべきという帰納バイアスを自然に符号化すると主張している。また、接空間近似がアンビエント空間からの射影に伴う構造的な分散膨張を厳密に避けることを形式的に証明したと述べ、内在的な多様体推論の理論的利点を主張している。",
+    "novelEn": "The authors claim that a prior placed directly on the manifold encodes the inductive bias that adapter subspaces should be well conditioned and orthogonal, unlike Gaussian priors projected onto orthogonality constraints, and state that they formally prove the tangent-space approximation avoids the structural variance inflation of ambient-space projection.",
+    "method": "LoRAなどのアダプタの直交因子に対してStiefel多様体上のMatrix Langevin事前分布を設定し、測地線リトラクションを伴う接空間ラプラス近似によって近似事後推論を行うことで、予測的不確実性を得る。",
+    "methodEn": "Places a Matrix Langevin prior over orthonormal adapter factors on the Stiefel manifold and performs approximate posterior inference via a tangent-space Laplace approximation with geodesic retraction to obtain predictive uncertainty.",
+    "validation": "RoBERTa-large、LLaMA-2-7B、LLaMA-2-13B、Mistral-7B、Qwen2.5-7BにおけるGLUEおよびSuperGLUEベンチマーク、ドメインシフト評価、選択的予測、抽象型要約タスクで検証したと報告している。LoRAおよびDoRAと同程度のタスク性能を保ちつつ、決定論的ベースラインに対し期待較正誤差を18〜34%削減、ドメインシフト下で選択的予測AUROCを12〜25%改善、パラメータコストのごく一部でLoRA 5個のディープアンサンブルをOOD検知で上回ったと述べている。",
+    "validationEn": "The authors report evaluation on GLUE and SuperGLUE with RoBERTa-large, LLaMA-2-7B/13B, Mistral-7B and Qwen2.5-7B, plus domain shift, selective prediction and abstractive summarization. They report task performance comparable to LoRA and DoRA, 18–34% lower Expected Calibration Error than deterministic baselines, 12–25% higher selective prediction AUROC under domain shift, and better OOD detection than a five-LoRA deep ensemble at a fraction of the parameter cost.",
+    "discussion": "アブストラクトは性能をLoRAおよびDoRAと「同程度」とするにとどまり、上回るとは述べていない。接空間ラプラス近似の計算コストや実行時間、要約タスクの具体的な数値とデータセット名、証明の詳細は記載されていない。アブストラクトからの推察として、事後推論の計算負荷は既存PEFTより大きい可能性がある。",
+    "discussionEn": "The abstract describes task performance only as comparable to LoRA and DoRA, not superior. It does not report compute or runtime costs of the tangent-space Laplace inference, numeric results or dataset names for the summarization task, or the proof details. As an inference from the abstract, the posterior inference may add computational overhead relative to standard PEFT, but this is not stated.",
+    "abstractJa": "パラメータ効率的ファインチューニング手法（例：LoRA）は大規模言語モデルの実用的な適応を可能にするが、原理に基づいた不確実性推定を提供しないため、予測の較正が不十分となり、ドメインシフト下で信頼性の低い振る舞いにつながる。本論文では、Stiefel多様体上の直交アダプタ因子に対してMatrix Langevin事前分布を置き、測地線リトラクションを伴う接空間ラプラス近似によって近似事後推論を行うベイズPEFT枠組みであるStiefel-Bayes Adapters（SBA）を提案する。平坦な空間上のガウス事前分布を直交性制約へ射影する方法とは異なり、多様体上の事前分布は、アダプタの部分空間は十分に条件付けられ直交すべきであるという帰納バイアスを自然に符号化し、その事後分布は再較正を行わずとも較正された予測的不確実性を与える。接空間近似が、アンビエント空間からの射影に内在する構造的な分散膨張を厳密に回避することを形式的に証明し、本質的な多様体推論に対する厳密な理論的利点を確立する。RoBERTa-large、LLaMA-2-7B、LLaMA-2-13B、Mistral-7B、Qwen2.5-7B上でのGLUEおよびSuperGLUEベンチマーク、ドメインシフト評価、選択的予測プロトコル、そして抽象型要約タスクにおいて、SBAはLoRAおよびDoRAと同程度のタスク性能を達成しつつ、決定論的ベースラインに対して期待較正誤差を18〜34%削減し、ドメインシフト下で選択的予測AUROCを12〜25%改善し、パラメータコストのごく一部でLoRA 5個からなるディープアンサンブルをOOD検知において上回る。我々の結果は、単にアダプタにベイズ的処理を加えることよりも、不確実性をどこに置くか、すなわち正しい幾何学的構造の上に置くことが重要であることを示している。",
+    "nextReads": [
+      {
+        "label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)",
+        "id": "2106.09685"
+      },
+      {
+        "label": "DoRA: Weight-Decomposed Low-Rank Adaptation (2024)",
+        "id": null
+      },
+      {
+        "label": "On Calibration of Modern Neural Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding (2018)",
+        "id": null
+      }
+    ]
+  }
+}

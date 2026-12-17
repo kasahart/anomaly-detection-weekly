@@ -1,0 +1,280 @@
+{
+  "2602.16253v2": {
+    "titleJa": "テスト時の異音検知において機械の識別情報はどれほど重要か",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "異音検知（ASD）のベンチマークは、テスト時に監視対象機械の識別情報が既知で機械ごとに評価されることを前提としている。この前提を外し、複数機械の録音を識別情報なしで統合評価する最小限の評価プロトコル変更を提案し、標準評価では見えない性能低下を明らかにしている。",
+    "whatEn": "Questions the standard anomalous sound detection (ASD) protocol that assumes machine identity is known at test time, proposing a minimal change that merges test recordings from multiple machines and evaluates them jointly without identity information.",
+    "novel": "著者らは、機械識別情報を推論時に使わずに評価する単純な評価プロトコルの修正により、標準的な機械ごとの評価では隠れている性能低下や手法ごとの頑健性の差を明らかにできると主張している。学習データと評価指標は変更していない。",
+    "novelEn": "The authors claim that merging test recordings across machines without identity information, while leaving training data and metrics unchanged, reveals performance degradations and method-specific robustness differences hidden by standard machine-wise evaluation.",
+    "method": "複数の既知機械のテスト録音を統合し、推論時には機械の識別情報を用いずに共同で評価する。機械の識別ラベルは事後の分析にのみ使い、暗黙の機械識別精度と性能低下の関係を調べる。",
+    "methodEn": "Merges test recordings from multiple known machines and evaluates them jointly without machine identity at inference time; identity labels are used only for post hoc analysis of implicit machine identification accuracy.",
+    "validation": "代表的なASD手法による実験で、この前提を緩めると標準的な機械ごとの評価では見えない性能低下と手法ごとの頑健性の差が現れ、それらの低下は暗黙の機械識別精度と強く関連していると報告している。",
+    "validationEn": "Experiments with representative ASD methods show that relaxing the identity assumption reveals performance degradations and method-specific robustness differences, which the authors report are strongly related to implicit machine identification accuracy.",
+    "discussion": "アブストラクトは使用した代表的なASD手法の名称、データセット名、具体的な性能数値を示していない。実際の多機械監視環境での検証についても記載がない。",
+    "discussionEn": "The abstract does not name the representative ASD methods or datasets, give specific performance values, or report validation in real multi-machine monitoring deployments.",
+    "abstractJa": "異音検知（ASD）のベンチマークは、テスト時に監視対象の機械の識別情報が既知であり、録音が機械ごとに評価されることを前提としている。しかし、複数の既知の機械が同時に稼働する現実的な監視場面では、テスト録音を特定の機械に確実に帰属させられない場合があり、機械ごとにセンサを専用に設けるといった展開上の制約が生じてしまう。標準的な機械ごとの評価では隠れてしまう性能低下や手法ごとの頑健性の差を明らかにするため、我々はASD評価プロトコルへの最小限の変更を検討する。すなわち、複数の機械からのテスト録音を統合し、推論時に機械の識別情報にアクセスせずに共同で評価する。学習データと評価指標は変更せず、機械の識別ラベルは事後評価にのみ用いる。代表的なASD手法による実験の結果、この仮定を緩めると、標準的な機械ごとの評価では隠れている性能低下や手法ごとの頑健性の差が明らかになり、それらの低下は暗黙の機械識別の精度と強く関連していることが示された。",
+    "nextReads": [
+      {
+        "label": "ToyADMOS: A Dataset of Miniature-Machine Operating Sounds for Anomalous Sound Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2602.16182v1": {
+    "titleJa": "自律点検のための世界モデルによる失敗分類と異常検知",
+    "domain": "video",
+    "setting": "supervised",
+    "task": "失敗分類",
+    "taskEn": "Failure Classification",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "産業サイトを点検する自律ロボットにおいて、点検タスクを成功、既知の失敗、分布外の異常のいずれかに分類する、教師あり失敗分類と異常検知を組み合わせたハイブリッドフレームワークを提案している。圧縮動画入力を扱う世界モデルを用い、共形予測の閾値で判定する。",
+    "whatEn": "Proposes a hybrid framework that combines supervised failure classification with anomaly detection to label inspection tasks as success, known failure, or out-of-distribution anomaly, using a world model backbone on compressed video and conformal prediction thresholds.",
+    "novel": "著者らは、ポリシーに依存せず分布に依存しない形で、共形予測により設定した2つの判定関数で人間の観察者より早く成功・失敗・分布外を判別できる点を新規性として主張している。実機のBoston Dynamics Spot上でのリアルタイム展開も示している。",
+    "novelEn": "The authors claim novelty in a policy-agnostic, distribution-free framework that uses two conformal-prediction-calibrated decision functions to classify success, known failure, and OOD cases earlier than a human observer, with real-time deployment on a Boston Dynamics Spot.",
+    "method": "圧縮された動画入力を扱う世界モデルをバックボーンとし、成功、既知の失敗、分布外の3つの状態を、共形予測の閾値に基づく2つの判定関数で分類する。",
+    "methodEn": "Uses a world model backbone with compressed video inputs and makes three-way decisions (success, known failure, OOD) using two decision functions calibrated with conformal prediction thresholds.",
+    "validation": "事務所と産業現場で収集したゲージ点検映像で評価し、成功、失敗、分布外の区別で90%を超える精度を報告している。分類が人間の観察者より早く行われたとも報告している。",
+    "validationEn": "Evaluated on gauge inspection feeds from office and industrial sites, with reported accuracy above 90% in distinguishing successes, failures, and OOD cases, and classifications occurring earlier than a human observer; real-time deployment on a Boston Dynamics Spot is also shown.",
+    "discussion": "アブストラクトは、使用した世界モデルの名称、データ量、誤分類の内訳、共形予測の校正データの要件について記載していない。90%超という精度の具体的な数値と比較対象も示されていない。",
+    "discussionEn": "The abstract does not name the world model, report dataset sizes or error breakdowns, describe the calibration data required for conformal prediction, or give the exact accuracy and baselines.",
+    "abstractJa": "産業用サイトを監視する自律点検ロボットは、人手による点検に伴うコストやリスクを低減できる。しかし、遮蔽物、限られた視点、予期しない環境条件などにより、正確な読み取りは難しい場合がある。我々は、教師あり失敗分類と異常検知を組み合わせたハイブリッドなフレームワークを提案し、点検タスクを成功、既知の失敗、異常（すなわち分布外）のいずれかに分類できるようにする。本手法は、圧縮された動画入力を扱う世界モデルのバックボーンを用いる。このポリシーに依存せず分布に依存しないフレームワークは、人間の観察者より先に、共形予測（CP）の閾値によって設定された2つの判定関数に基づいて分類を決定する。事務所および産業現場で収集したゲージ点検映像で評価し、Boston Dynamics Spot上でのリアルタイム展開を実証している。実験では、成功、失敗、分布外の事例を区別する精度が90%を超え、人間の観察者よりも早く分類が行われることが示された。これらの結果は、自律点検タスクにおける頑健で先取り的な失敗検知の可能性や、学習データの品質を評価・改善するためのモデル学習へのフィードバック信号としての可能性を示している。",
+    "nextReads": [
+      {
+        "label": "DreamerV3: Mastering Diverse Domains through World Models (2023)",
+        "id": null
+      },
+      {
+        "label": "Learning Latent Dynamics for Planning from Pixels (2019)",
+        "id": null
+      },
+      {
+        "label": "Conformal Prediction: A Gentle Introduction (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2602.16118v2": {
+    "titleJa": "畳み込みニューラルネットワークと音響信号を用いた3Dプリンタのリアルタイム故障検知",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "3Dプリンタの印刷中に生じる音響放射を捉え、CNNによるリアルタイム音声分類でノズル詰まりやフィラメント切断などの機械的故障を検知する、非接触かつ低コストな手法を検討している。",
+    "whatEn": "Explores a contactless, scalable method that uses convolutional neural networks to classify acoustic emissions in real time, aiming to detect mechanical faults such as nozzle clogging and filament breakage in 3D printers.",
+    "novel": "著者らは、視覚検査やハードウェアセンサに頼る従来の監視に代わり、音声信号のリアルタイム分類による非接触で費用対効果の高い故障検知を提示できると主張している。既存文献のレビューにより、本研究を分野の文脈に位置づけている。",
+    "novelEn": "The authors argue that real-time audio classification offers a contactless and cost-effective alternative to visual inspection and hardware sensors for detecting mechanical faults in 3D printing, and position their work relative to existing audio-based fault detection literature.",
+    "method": "制御された一連の実験で印刷中の音声データを収集し、畳み込みニューラルネットワークを用いてリアルタイムの音声分類アルゴリズムを実装する。ノズル詰まり、フィラメント切断、プーリーの空転（pully skipping）などの故障を識別する。",
+    "methodEn": "Collects audio data in controlled experiments during printing and implements a convolutional neural network for real-time audio classification to identify faults such as nozzle clogging, filament breakage, and pulley skipping.",
+    "validation": "予備的な結果として、音声信号を機械学習で解析することで、リアルタイムの故障検知に信頼性が高くコスト効率の良い手段が得られると報告している。定量的な精度の記載は示されていない。",
+    "validationEn": "Preliminary results are reported to show that analyzing audio signals with machine learning provides a reliable and cost-effective means of real-time fault detection; no quantitative accuracy is stated in the abstract.",
+    "discussion": "アブストラクトは、予備的な結果であることを明記しており、定量的な精度、データ量、CNNの構成、対象とする故障の網羅性を示していない。実際の印刷環境での長期的な頑健性についても記載がない。",
+    "discussionEn": "The abstract describes the results as preliminary and does not give quantitative accuracy, dataset size, CNN architecture, or coverage of fault types, nor long-term robustness in real printing environments.",
+    "abstractJa": "3Dプリンティングの信頼性と品質は、機械的な故障を適時に検知できるかどうかに大きく依存している。従来の監視手法は目視検査やハードウェアセンサに頼ることが多く、コストが高く適用範囲が限られる。本論文は、3Dプリンタの機械的故障を検知するために、リアルタイムの音声信号解析を用いた、拡張性がありかつ非接触な手法を検討する。印刷中の音響放射を捉えて分類することで、ノズル詰まり、フィラメント切断、プーリーの空転（pully skipping）などの一般的な故障や、その他さまざまな機械的故障を識別することを目指す。畳み込みニューラルネットワーク（CNN）を用いて、これらの故障を速やかに検知するためのリアルタイム音声分類アルゴリズムを実装する。本手法では、制御された一連の実験で音声データを収集し、高度な機械学習モデルを適用して故障を検知する。さらに、製造業および3Dプリンティングにおける音声ベースの故障検知に関する既存文献を概観し、本研究を広い分野の文脈に位置づける。予備的な結果は、音声信号を機械学習技術で解析することで、リアルタイムの故障検知のための信頼性が高くコスト効率の良い手段が得られることを示している。",
+    "nextReads": [
+      {
+        "label": "PANNs: Large-Scale Pretrained Audio Neural Networks for Audio Pattern Recognition (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "ImageNet Classification with Deep Convolutional Neural Networks (2012)",
+        "id": null
+      }
+    ]
+  },
+  "2602.16108v2": {
+    "titleJa": "Industry 4.0の推進：3Dプリンティングの AI 故障検知のためのマルチモーダルセンサ融合",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "FDM方式の3Dプリンタにおける層ずれやフィラメント切れなどの故障を検知するため、音響・振動・熱のセンサを非侵襲的に統合し、スペクトログラムをCNNで分類する低コストで可搬な監視システムを開発したと報告している。",
+    "whatEn": "Presents a low-cost, portable fault detection system for FDM 3D printing that fuses acoustic, vibration, and thermal sensing in a non-intrusive architecture and classifies spectrograms and time-frequency features with convolutional neural networks.",
+    "novel": "著者らは、非接触の音響・熱センシングと最小限の取り付けの振動センシングを組み合わせ、プリンタのハードウェアに干渉せずに可搬性を保ちつつ、リアルタイムの故障検知を実現する新規で低コストなシステムであると主張している。",
+    "novelEn": "The authors claim their system is novel and low-cost because it combines contactless acoustic and thermal sensing with minimally attached vibration sensing, preserving portability and printer integrity while enabling real-time fault detection.",
+    "method": "音響、振動、熱のセンサ信号をスペクトログラムと時間周波数特徴に変換し、畳み込みニューラルネットワークで分類する。機械的およびプロセス関連の異常を捉える相補的なデータストリームを融合する。",
+    "methodEn": "Converts acoustic, vibration, and thermal sensor signals into spectrograms and time-frequency features, which are classified with convolutional neural networks after multimodal fusion.",
+    "validation": "アブストラクトは、提案システムが故障検知の精度を向上させ、廃棄物を減らし、持続可能な製造を支援すると述べているが、具体的な検証結果や数値は示していない。",
+    "validationEn": "The abstract states that the system improves fault detection accuracy and reduces waste, but it does not report specific validation results or numerical values.",
+    "discussion": "アブストラクトは、精度向上や廃棄物削減の主張について定量的な根拠を示していない。センサの校正方法、データ量、使用したCNNの構成や比較対象については記載がない。",
+    "discussionEn": "The abstract makes claims of improved accuracy and reduced waste without quantitative support, and does not describe sensor calibration, dataset size, CNN architecture, or baselines.",
+    "abstractJa": "熱溶解積層法（FDM）を含む積層造形は、迅速な試作や複雑な部品の製造を可能にし、現代の生産を変革しつつある。しかし、層ごとに積み上げる工程は、ノズル詰まり、フィラメント切れ、層のずれなどの故障に対して脆弱であり、印刷品質と信頼性を損なう。従来の検査手法はコストが高く時間もかかり、多くは工程後の分析に限られるため、リアルタイムでの介入には適さない。本研究では、著者らがFDMベースの3Dプリンティングにおけるリアルタイム監視のため、マルチモーダルなセンサ融合と人工知能を活用する、新規で低コストかつ可搬型の故障検知システムを開発した。本システムは、音響、振動、熱のセンシングを非侵襲的な構成に統合し、機械的およびプロセス関連の異常を反映する相補的なデータストリームを取得する。音響センサと熱センサは完全に非接触で動作し、振動センサは最小限の取り付けで済むため、プリンタのハードウェアに干渉せず、可搬性と容易な展開を維持する。マルチモーダル信号はスペクトログラムと時間周波数特徴に変換され、畳み込みニューラルネットワークにより分類されて故障検知に用いられる。提案システムは、故障検知の精度を向上させ、廃棄物を減らし、持続可能で適応的な製造を支える、安価で拡張性があり実用的な監視ソリューションを提供することで、Industry 4.0の目標を前進させるとしている。",
+    "nextReads": [
+      {
+        "label": "Multimodal Machine Learning: A Survey and Taxonomy (2019)",
+        "id": null
+      },
+      {
+        "label": "PANNs: Large-Scale Pretrained Audio Neural Networks for Audio Pattern Recognition (2020)",
+        "id": null
+      },
+      {
+        "label": "ImageNet Classification with Deep Convolutional Neural Networks (2012)",
+        "id": null
+      }
+    ]
+  },
+  "2602.16101v1": {
+    "titleJa": "線路脇監視における車輪故障のオンライン継続学習のための車軸センサ融合",
+    "domain": "timeseries",
+    "setting": "semi_supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "加速度信号をVAEで教師なしに符号化し、光ファイバブラッググレーティングのピーク検出による意味的メタデータと融合させ、少数のラベルで学習する勾配ブースティング分類器とリプレイ型継続学習により、鉄道車輪の故障診断を行う枠組みを提示している。",
+    "whatEn": "Presents a label-efficient continual learning framework for railway wheel fault diagnosis, in which accelerometer signals encoded by a VAE are fused with semantic metadata from fiber Bragg grating peak detection and a gradient boosting classifier with few labels, adapted via replay.",
+    "novel": "著者らは、正常な運用構造を教師なしで捉えるVAEの埋め込みと、ファイバブラッググレーティングから抽出した意味的メタデータを融合し、少数ラベルで異常スコアを安定化させつつリプレイ型継続学習で破滅的忘却を避ける点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in fusing unsupervised VAE embeddings with semantic metadata from FBG peak detection and stabilizing anomaly scoring with minimal labels, while using replay-based continual learning to adapt to evolving domains without catastrophic forgetting.",
+    "method": "加速度信号をVAEで潜在表現に符号化し、FBGセンサ上のAI駆動のピーク検出で得た車軸数、車輪番号、ひずみ変形などの意味的メタデータと融合する。軽量な勾配ブースティング分類器で少数ラベルにより異常スコアを安定させ、リプレイ型の継続学習で運用条件の変化に適応する。",
+    "methodEn": "Encodes accelerometer signals with a VAE and fuses them with semantic metadata (axle counts, wheel indexes, strain-based deformations) extracted from FBG sensors, then stabilizes anomaly scores with a lightweight gradient boosting classifier and adapts via replay-based continual learning.",
+    "validation": "平坦面や多角形化による軽微な欠陥の検出と、列車の種類、速度、荷重、軌道形状の変化といった運用条件の変化への適応が示されたと報告している。定量的な指標は記載されていない。",
+    "validationEn": "Experiments are reported to detect minor imperfections such as flats and polygonization and to adapt to changes in train type, speed, load, and track profile, using a single accelerometer and strain gauge in wayside monitoring; no quantitative metrics are given in the abstract.",
+    "discussion": "アブストラクトは、定量的な精度や比較対象、ラベル数の具体値、リプレイに用いるメモリの大きさを示していない。異なる線路や車両での汎化については記載がない。",
+    "discussionEn": "The abstract gives no quantitative accuracy, comparison baselines, exact label counts, or replay memory size, and does not address generalization to other tracks or vehicles.",
+    "abstractJa": "信頼性が高く費用対効果のある保守は鉄道の安全にとって不可欠であり、摩耗や故障が起きやすい車輪とレールの接触部では特にそうである。予知保全の枠組みは、センサが生成する時系列データを活用する傾向を強めているが、従来手法では手作業による特徴量設計が必要であり、深層学習モデルはオンライン環境で運用条件が変化すると性能が劣化しがちである。本研究は、鉄道の故障診断のための、意味情報を考慮しラベル効率の高い継続学習フレームワークを提示する。加速度信号は変分オートエンコーダ（VAE）により符号化され、教師なしの方法で正常な運用構造を捉える潜在表現となる。重要な点として、車軸数、車輪の番号、ひずみに基づく変形といった意味的メタデータを、電磁干渉に強い光ファイバブラッググレーティング（FBG）センサに対するAI駆動のピーク検出によって抽出し、VAEの埋め込みと融合させることで、未知の運用条件下での異常検知を強化する。軽量な勾配ブースティングによる教師あり分類器が、少数のラベルで異常スコアを安定化させ、リプレイに基づく継続学習戦略により、破滅的忘却を起こさずに変化する領域へ適応することができる。実験の結果、本モデルは平坦面や多角形化による軽微な欠陥を検出するとともに、列車の種類、速度、荷重、軌道形状の変化といった運用条件の変化に適応できることが示された。これらは、線路脇の監視において単一の加速度計とひずみゲージを用いて捉えられたものである。",
+    "nextReads": [
+      {
+        "label": "Auto-Encoding Variational Bayes (2014)",
+        "id": null
+      },
+      {
+        "label": "Overcoming Catastrophic Forgetting in Neural Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "Continual Learning with Deep Generative Replay (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2602.16098v1": {
+    "titleJa": "協調的ゾーン適応型ゼロデイ侵入検知（IoBT向け）",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "ZAID",
+    "datasets": [
+      "ToN_IoT",
+      "UNSW-NB15"
+    ],
+    "what": "断続的にしか接続されない戦術IoBTネットワークで、生トラフィックを中央に集めずに未知の攻撃を検知するため、汎用CNN、自己符号化器による異常スコア、ゾーン適応用のアダプタ、連合集約と擬似ラベリングを組み合わせたZAIDを提案している。",
+    "whatEn": "Proposes ZAID, a collaborative zero-day intrusion detection framework for intermittently connected IoBT tactical networks, combining a universal CNN, an autoencoder reconstruction score, lightweight zone adapters, federated aggregation, and pseudo-labelling.",
+    "novel": "著者らは、中央収集なしでゾーンごとに個別化された協調学習を行い、未知の攻撃系統に対する検知を改善する点を新規性として主張している。ToN_IoT上でMITM、DDoS、DoSを学習から除外する評価手順を用いて、UNSW-NB15への転移も示している。",
+    "novelEn": "The authors claim novelty in zone-personalized collaborative learning without central traffic collection, improving detection of previously unseen attack families, and demonstrate transfer to UNSW-NB15 under a zero-day protocol that excludes MITM, DDoS, and DoS from supervised training.",
+    "method": "汎用的な畳み込みモデルで汎化可能なトラフィック表現を学習し、自己符号化器の再構成信号を補助的な異常スコアとして用いる。ゾーン適応には軽量なアダプタを用い、連合集約と擬似ラベリングで局所的な弱ラベル行動を活用する。",
+    "methodEn": "Combines a universal convolutional model for generalizable traffic representations, an autoencoder reconstruction signal as an auxiliary anomaly score, lightweight adapter modules for zone adaptation, and federated aggregation with pseudo-labelling of locally observed, weakly labelled behaviours.",
+    "validation": "ToN_IoT上のゼロデイ評価プロトコルで、未知の攻撃トラフィックに対して最大83.16%の精度を報告している。UNSW-NB15への転移では最高精度71.64%を報告している。",
+    "validationEn": "Under a zero-day protocol on ToN_IoT, reports up to 83.16% accuracy on unseen attack traffic, and transfer to UNSW-NB15 with a best accuracy of 71.64% under the same procedure.",
+    "discussion": "アブストラクトは、攻撃の種類ごとの精度内訳、誤検知率、比較対象の手法、ゾーン数や接続条件の詳細を示していない。ゼロデイの定義は脆弱性公開時期ではなく未観測の攻撃系統を指すとの前提が明示されている点に留意が必要である。",
+    "discussionEn": "The abstract does not give per-attack-type breakdowns, false positive rates, baselines, or details of the number of zones and connectivity conditions; it explicitly defines zero-day as previously unobserved attack families rather than disclosure timing.",
+    "abstractJa": "Internet of Battlefield Things（IoBT）は、異種で帯域が制約され、断続的にしか接続されない戦術ネットワークに依存しており、急速に進化するサイバー脅威に直面している。このような環境では、リンクの断絶、遅延、運用上のセキュリティ制約、ゾーン間で非IIDなトラフィックといった理由から、侵入検知は生のトラフィックを中央で継続的に収集することに依存できない。本研究は、未知の攻撃種に対する協調的な検知およびモデル改善フレームワークであるZone-Adaptive Intrusion Detection（ZAID）を提示する。ここで「ゼロデイ」とは、脆弱性の公開時期ではなく、これまでに観測されていない攻撃の系統や振る舞いを指す。ZAIDは、汎化可能なトラフィック表現のための汎用的な畳み込みモデル、補助的な異常スコアとしての自己符号化器による再構成信号、およびパラメータ効率の良いゾーン適応のための軽量なアダプタモジュールを組み合わせる。接続性が制約された下でゾーン間の汎化を支援するため、ZAIDは連合集約と擬似ラベリングを用い、局所的に観測された弱ラベル付きの振る舞いを活用する。ToN_IoT上で、MITM、DDoS、DoSを教師あり学習から除外し、ゾーンレベルの展開と適応の段階で導入するゼロデイのプロトコルにより評価する。ZAIDは未知の攻撃トラフィックに対して最大83.16%の精度を達成し、同じ手順のもとでUNSW-NB15へも転移し、その最高精度は71.64%である。これらの結果は、パラメータ効率が高くゾーンごとに個別化された協調によって、競合環境にあるIoBTにおいて、これまで観測されていない攻撃の検知を改善できることを示している。",
+    "nextReads": [
+      {
+        "label": "TON_IoT Telemetry Dataset: A New Generation Dataset of IoT and IIoT for Data-Driven Intrusion Detection Systems (2020)",
+        "id": null
+      },
+      {
+        "label": "UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems (2015)",
+        "id": null
+      },
+      {
+        "label": "Pseudo-Label: The Simple and Efficient Semi-Supervised Learning Method for Deep Neural Networks (2013)",
+        "id": null
+      }
+    ]
+  },
+  "2602.16738v1": {
+    "titleJa": "産業用IoT予知保全のための自己進化型マルチエージェントネットワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SEMAS",
+    "datasets": [
+      "Boiler Emulator",
+      "Wind Turbine"
+    ],
+    "what": "EdgeからCloudまでの階層に専門化したエージェントを配置し、PPOによる方策の継続最適化、Fog層のアンサンブル投票、LLMによる説明生成を組み合わせて、産業用IoTの予知保全のためのリアルタイム異常検知を行う自己進化型マルチエージェントシステムSEMASを提案している。",
+    "whatEn": "Proposes SEMAS, a self-evolving hierarchical multi-agent system for industrial IoT predictive maintenance that places specialized agents across Edge, Fog, and Cloud tiers, with PPO-driven policy evolution, Fog ensemble consensus voting, and LLM-based explanations.",
+    "novel": "著者らは、エッジ、フォグ、クラウドの階層に資源を考慮して専門化したエージェントを配置し、Cloud層でPPOにより方策を継続的に進化させつつ非同期な推論を維持する点を新規性として主張している。連合知識集約による適応的な方策配布も挙げている。",
+    "novelEn": "The authors claim novelty in a resource-aware hierarchical multi-agent architecture in which Cloud agents continuously evolve policies via PPO while inference remains asynchronous and non-blocking, combined with federated knowledge aggregation for adaptive policy distribution.",
+    "method": "Edgeエージェントが軽量な特徴抽出と事前フィルタリングを行い、Fogエージェントが多様なアンサンブル検知と動的な合意投票を実行する。Cloudエージェントは非同期推論を維持しながらPPOでシステム方策を最適化し、LLMによる応答生成と連合知識集約を組み合わせる。",
+    "methodEn": "Edge agents perform lightweight feature extraction and pre-filtering, Fog agents run diversified ensemble detection with dynamic consensus voting, and Cloud agents optimize policies with PPO while maintaining asynchronous inference, with LLM-based response generation and federated knowledge aggregation.",
+    "validation": "Boiler EmulatorとWind Turbineの2つの産業用ベンチマークで、優れた異常検知性能、適応中の安定性、予測精度の維持、遅延の大幅な改善を報告している。アブレーション研究では、PPO、合意投票、連合集約のそれぞれが有効性に寄与したと報告している。",
+    "validationEn": "On two industrial benchmarks (Boiler Emulator and Wind Turbine), reports superior anomaly detection, stability under adaptation, sustained prediction accuracy, and substantial latency improvements, with ablation studies indicating that PPO-driven evolution, consensus voting, and federated aggregation each contribute.",
+    "discussion": "アブストラクトは、具体的な精度や遅延の数値、比較対象の手法、LLMによる説明の品質評価方法を示していない。エッジ機器での実機展開の検証についても記載がない。",
+    "discussionEn": "The abstract does not provide specific accuracy or latency values, name the baselines, or describe how the quality of LLM-based explanations was assessed or validated on real edge hardware.",
+    "abstractJa": "産業用IoTの予知保全では、解釈可能性を損なうことなく、また過大な計算資源を要求することなく、リアルタイムの異常検知を行えるシステムが求められる。従来のアプローチは、静的でオフラインで学習されたモデルに依存しており、変化する運用条件に適応できない。一方、LLMベースの一体型システムは、膨大なメモリと遅延を要求するため、現場のエッジ展開には非現実的である。我々は、Edge、Fog、Cloudの各計算階層に専門化したエージェントを配置する、自己進化型の階層型マルチエージェントシステムSEMASを提案する。Edgeエージェントは軽量な特徴抽出と事前フィルタリングを行い、Fogエージェントは多様なアンサンブル検知と動的な合意投票を実行し、Cloudエージェントは非同期かつ非ブロッキングの推論を維持しつつ、Proximal Policy Optimization（PPO）によりシステムの方策を継続的に最適化する。本フレームワークは、説明性のためのLLMに基づく応答生成と、適応的な方策配布のための連合知識集約を取り入れている。このアーキテクチャは、リアルタイム性能や解釈可能性を損なうことなく、資源を考慮した専門化を可能にする。2つの産業用ベンチマーク（Boiler EmulatorおよびWind Turbine）での実証評価により、SEMASは、適応中も高い安定性で優れた異常検知性能を達成し、変化する運用状況の下でも予測精度を維持し、実時間での展開を可能にする大幅な遅延改善をもたらすことが示された。アブレーション研究により、PPOによる方策進化、合意投票、連合集約がそれぞれシステムの有効性に実質的に寄与することが確認された。これらの知見は、厳しい遅延と説明可能性の制約の下で、資源を考慮した自己進化型マルチエージェント協調が、本番運用可能な産業用IoT予知保全に不可欠であることを示している。",
+    "nextReads": [
+      {
+        "label": "Proximal Policy Optimization Algorithms (2017)",
+        "id": null
+      },
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2602.15618v1": {
+    "titleJa": "レーダー画像における地形材質変化の物理情報付き異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "誘電率・粗さ・水分の変化による地表材質の変化を、電磁順モデルで模擬したSLC画像とコヒーレンス等の物理的特徴量を用いて検出する方法を検討し、教師なし検出器の比較を行っている。",
+    "whatEn": "Studies physics-informed detection of terrain material changes in radar imagery, using a lightweight electromagnetic forward model to simulate bi-temporal SLC images and comparing unsupervised detectors on physics-aware features such as interferometric coherence.",
+    "novel": "著者らは、電磁順モデルで模擬した物理的に根拠のあるデータを用い、干渉コヒーレンスと頑健な共分散推定を組み合わせることで、材質変化の異常検知が著しく改善されることを示した点を主張している。単純なスコアレベル融合が重いクラッタで最良の結果を得るとも述べている。",
+    "novelEn": "The authors argue that physics-aware features, particularly interferometric coherence and robust covariance estimation, markedly improve material change anomaly detection on physically grounded simulated scenes, and that simple score-level fusion performs best in heavy-tailed clutter.",
+    "method": "ラベル付きの材質マップから、2時点のSLC画像を模擬する電磁順モデルを構築する。干渉コヒーレンスを含む特徴スタックを導出し、頑健な共分散を用いたRX/Local-RX、コヒーレント変化検出、コンパクトな畳み込みオートエンコーダで評価する。",
+    "methodEn": "Builds a lightweight electromagnetic forward model to simulate bi-temporal SLC images from labelled material maps, derives physics-aware feature stacks including coherence, and evaluates RX/Local-RX with robust scatter, Coherent Change Detection, and a compact convolutional autoencoder.",
+    "validation": "誘電率、粗さ、水分の変化、観測数、クラッタの種類を変えたモンテカルロ実験を固定の誤警報確率で行い、コヒーレンスと頑健な共分散の効果、およびスコアレベル融合で重いクラッタにおいて最良のF1が得られることを報告している。",
+    "validationEn": "Monte Carlo experiments sweeping dielectric, roughness, and moisture changes, number of looks, and clutter regimes at fixed false alarm probability show that coherence and robust covariance improve detection, with score-level fusion achieving the best F1 in heavy-tailed clutter.",
+    "discussion": "アブストラクトは、結果が合成データに基づくことを明記しており、実際のレーダー観測での検証は示されていない。F1や誤警報確率の具体的な数値、各手法の比較の詳細は記載されていない。",
+    "discussionEn": "The abstract states results are on synthetic but physically grounded scenes, with no reported validation on real radar observations, and does not give specific F1 values or the detailed comparison among methods.",
+    "abstractJa": "本論文では、レーダー画像における地表の材質変化（誘電率、粗さ、水分の変化など）を、物理情報を取り入れて検出することを検討する。ラベル付けされた材質マップから、2時点の単一観測複素（SLC）画像を模擬する軽量な電磁（EM）順モデルを提案する。このデータから、干渉コヒーレンスを含む物理的に認識された特徴スタックを導出し、教師なし検出器を評価する。評価対象は、頑健な共分散（Tylerのmエスティメータ）を用いたReed-Xiaoli（RX）/Local-RX、コヒーレント変化検出（CCD）、およびコンパクトな畳み込みオートエンコーダである。誘電率、粗さ、水分の変化、観測数（number of looks）、ならびにクラッタの種類（ガンマ分布とK分布族）を変化させたモンテカルロ実験は、固定した誤警報確率の下で行われる。合成データだが物理的に根拠のあるシーンでの結果は、コヒーレンスと頑健な共分散が材質変化の異常検知を著しく改善することを示している。また、単純なスコアレベルの融合は、重い裾を持つクラッタにおいて最良のF1を達成する。",
+    "nextReads": [
+      {
+        "label": "A Distribution-Free M-Estimator of Multivariate Scatter (1987)",
+        "id": null
+      },
+      {
+        "label": "Adaptive Multiple-Band CFAR Detection of an Optical Pattern with Unknown Spectral Distribution (1990)",
+        "id": null
+      },
+      {
+        "label": "Reducing the Dimensionality of Data with Neural Networks (2006)",
+        "id": null
+      }
+    ]
+  }
+}

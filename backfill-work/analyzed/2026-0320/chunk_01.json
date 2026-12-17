@@ -1,0 +1,281 @@
+{
+  "2603.19350v1": {
+    "titleJa": "WGAN-GPにおける自己注意とJSダイバージェンスを用いたIDSのゼロデイ攻撃検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "SA-JS-WGAN-GP",
+    "datasets": [
+      "NSL-KDD"
+    ],
+    "what": "ゼロデイ攻撃の検知を改善するため、WGAN-GPによりゼロデイ攻撃のパターンを模倣するネットワークトラフィックを合成し、侵入検知システム（IDS）の汎化性能を高める手法を提案している。",
+    "whatEn": "Proposes synthesizing network traffic that mimics zero-day attack patterns with WGAN-GP, aiming to improve IDS generalization by enriching the diversity of training data.",
+    "novel": "著者らは、WGAN-GPに自己注意（SA）機構と、JSダイバージェンスに基づく補助判別器を組み合わせることで、データ生成能力とIDSの性能が向上すると主張している。",
+    "novelEn": "The authors claim that combining a self-attention mechanism with a Jensen-Shannon divergence-based auxiliary discriminator within WGAN-GP improves data generation and IDS performance.",
+    "method": "特徴ベクトルを密な射影の後にトークンへ再構成して長距離の特徴間依存を捉える自己注意と、BCEで学習し更新中は固定したJSダイバージェンス補助判別器でジェネレータを正則化するWGAN-GPを構成する。NSLでは攻撃種別を1つずつ除外するleave-one-attack-type-out方式でゼロデイ攻撃を模擬している。",
+    "methodEn": "Adds self-attention over reshaped feature tokens and a frozen, BCE-trained JS-divergence auxiliary discriminator to WGAN-GP to regularize the generator, and emulates zero-day attacks on NSL-KDD using leave-one-attack-type-out training and evaluation.",
+    "validation": "NSL-KDDにおけるleave-one-attack-type-out評価により、SAとJSダイバージェンスを統合したWGAN-GPがIDSの優れた性能とより効果的なゼロデイリスク検知をもたらすと報告している。",
+    "validationEn": "Under leave-one-attack-type-out evaluation on NSL-KDD, the authors report that integrating SA and JS divergence into WGAN-GP yields superior IDS performance and more effective zero-day risk detection. The abstract gives no numerical scores.",
+    "discussion": "アブストラクトには具体的な数値結果や比較対象の詳細は記載されていない。また著者自身が、データ拡張はゼロデイ攻撃の真の発見と同等ではないと述べている。",
+    "discussionEn": "The abstract reports no numerical results or baseline details, and the authors themselves note that data augmentation does not equate to true zero-day attack discovery.",
+    "abstractJa": "サイバー脅威、特にゼロデイ攻撃の高度化は、サイバーセキュリティに重大な課題を突きつけている。ゼロデイ攻撃は未知の脆弱性を悪用するため、検知と防御が困難である。既存のアプローチは欠陥をパッチで修正し、侵入検知システム（IDS）を導入するものである。本論文は、勾配ペナルティ付きWasserstein GAN（WGAN-GP）を用いて、ゼロデイ攻撃のパターンを模倣するネットワークトラフィックを合成する新たな提案を行い、データの多様性を高めてIDSの汎化性能を向上させる。まず、密な射影の後に特徴ベクトルをトークンに再構成して長距離の特徴間依存関係を捉える自己注意（SA）機構を加えたSA-WGAN-GPを導入する。次に、Binary Cross-Entropy（BCE）で学習し更新中は固定されるJensen-Shannon（JS）ダイバージェンスに基づく補助判別器を加え、滑らかな勾配と高い標本品質のためにジェネレータを正則化するJS-WGAN-GPを提案する。第三に、SA機構とJSダイバージェンスを組み合わせたSA-JS-WGAN-GPを構築し、WGAN-GPのデータ生成能力を高める。データ拡張はゼロデイ攻撃の真の発見と同等ではないため、NSL-KDDデータセットにおいて攻撃種別を1つずつ除外する（leave-one-attack-type-out）手法でゼロデイ攻撃を模擬し、すべてのGANおよびIDSモデルを学習させて提案手法の有効性を評価する。評価結果は、SAとJSダイバージェンスをWGAN-GPに統合することで、優れたIDS性能とより効果的なゼロデイリスク検知が得られることを示している。",
+    "nextReads": [
+      {
+        "label": "Improved Training of Wasserstein GANs (2017)",
+        "id": null
+      },
+      {
+        "label": "A Detailed Analysis of the KDD CUP 99 Data Set (2009)",
+        "id": null
+      },
+      {
+        "label": "Generative Adversarial Networks (2014)",
+        "id": null
+      }
+    ]
+  },
+  "2604.09630v1": {
+    "titleJa": "クロスプロバイダ型医療データ連携におけるAIベース異常検知の導入と有効性",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "複数の医療提供機関をまたぐ電子カルテ環境でAIベースの異常検知を導入するための、組織的・デジタル的な準備度フレームワークを提示し、監査ログのシミュレーションを用いて軽量な手法の性能と解釈可能性を評価している。",
+    "whatEn": "Presents a readiness framework for adopting AI-based anomaly detection in cross-provider EHR environments and evaluates lightweight methods on simulated audit logs for performance and interpretability.",
+    "novel": "著者らは、4本柱と測定可能な10項目のチェックリストからなる準備度フレームワークと、網羅性のためのルールと優先順位付けのための機械学習を組み合わせた段階的導入戦略が、複数機関の医療環境での実装に実用的な知見を与えると主張している。",
+    "novelEn": "The authors claim a practical readiness framework (four pillars and a ten-item measurable checklist) and a staged deployment strategy that combines rules for coverage with machine learning for prioritisation, as guidance for multi-provider healthcare settings.",
+    "method": "半体系的なスコーピング統合により準備度フレームワークを導出し、提供機関の不一致やアクセス時刻などの文脈特徴を含む監査ログをシミュレーションする。ルールベース手法をIsolation Forestと比較し、モデルの挙動はSHAPで説明する。",
+    "methodEn": "Derives a readiness framework through a semi-systematic scoping synthesis, simulates cross-provider audit logs with contextual features, benchmarks a rule-based approach against Isolation Forest, and uses SHAP to explain model behaviour.",
+    "validation": "シミュレーションされた監査ログにおいて、ルールベース手法は再現率が高いがアラート件数も多く、Isolation Forestはアラートの負担を減らす代わりに感度が低いと報告している。SHAP分析では提供機関の不一致と時間外アクセスが主要な異常要因として示された。",
+    "validationEn": "On simulated audit logs, the rule-based approach reportedly achieves high recall with higher alert volumes, while Isolation Forest reduces alert burden at lower sensitivity; SHAP highlights provider mismatch and off-hours access as dominant drivers.",
+    "discussion": "評価は実際の監査データではなくシミュレーションに基づいており、アブストラクトは現場での導入成果を報告していない。そのため、実環境への一般化には注意が必要である（推論）。",
+    "discussionEn": "The evaluation relies on a simulation of audit logs rather than real data, and the abstract does not report field deployment outcomes; generalization to real environments requires caution (inference).",
+    "abstractJa": "本研究は、複数の医療提供機関をまたぐ電子カルテ（EHR）環境におけるAIベースの異常検知の導入状況と有効性を検討する。目的は、(1)成功した実装に必要な組織的・デジタル的能力を特定すること、(2)文脈的な監査データを用いた軽量な異常検知手法の性能と解釈可能性を評価することである。ガバナンス、インフラ・相互運用性、人材、AI統合の4本柱からなる準備度フレームワークを導出するため半体系的なスコーピング統合を行い、これを測定可能な指標を持つ10項目のチェックリストとして運用する。これに加えて、提供機関の不一致、アクセス時刻、退院からの経過日数、セッション時間、アクセス頻度などの文脈特徴を組み込んだ複数機関をまたぐ監査ログのシミュレーションを行う。ルールベースの手法をIsolation Forestと比較し、モデルの挙動説明にはSHAPを用いる。結果として、ルールベース手法は高い再現率を達成する一方でアラート件数が多くなり、Isolation Forestはアラートの負担を減らすが感度は低くなることが示された。SHAP分析では、提供機関の不一致と時間外アクセスが主要な異常要因として浮かび上がった。本研究は、網羅性のためのルールと優先順位付けのための機械学習を組み合わせた段階的な導入戦略を提案し、それが説明可能性と継続的な監視によって支えられるとする。本研究の知見は、複数機関からなる医療環境におけるAIベース異常検知の実装を導くための実用的な準備度フレームワークと実証的な示唆を提供する。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": null
+      },
+      {
+        "label": "Explainable Artificial Intelligence (XAI): Concepts, Taxonomies, Opportunities and Challenges toward Responsible AI (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18985v2": {
+    "titleJa": "OmniAnomalyの再検討：評価指標とPCAベースモデルとの比較",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "SMD"
+    ],
+    "what": "多変量時系列異常検知で広く使われる確率的再帰モデルOmniAnomalyを、同一の閾値設定と評価手順のもとでPCAベースの線形ベースラインと比較し、評価方法が結果に与える影響を検討している。",
+    "whatEn": "Revisits OmniAnomaly, a stochastic recurrent model for multivariate time series anomaly detection, and compares it with a PCA-based linear baseline under identical thresholding and evaluation procedures.",
+    "novel": "著者らは、評価手続きを統一した比較により、複雑なモデルの優位性が点調整などの評価方法論に依存しうること、また単純なPCAが同等以上の性能を示しうることを明らかにした点を主張している。",
+    "novelEn": "The authors argue that, under unified evaluation procedures, the reported advantages of complex deep models depend on evaluation methodology, and that a simple PCA baseline can match or exceed them.",
+    "method": "SMDの28台のマシンそれぞれについて100回の実行を繰り返し、同一の閾値設定のもとでOmniAnomalyとPCAを点単位の適合率・再現率・F1（点調整の有無別）で比較する。集約方法ごとに標準偏差も併せて報告する。",
+    "methodEn": "Repeats 100 runs for each of the 28 SMD machines under identical thresholding, comparing OmniAnomaly and PCA using point-level Precision, Recall and F1 with and without point-adjustment, and reports standard deviations across aggregation strategies.",
+    "validation": "SMDにおいて、PCAは点調整を適用しない場合にOmniAnomalyと同程度の性能を示し、場合によっては上回ることが報告されている。マシン間の性能のばらつきも大きいとされる。",
+    "validationEn": "On SMD, PCA reportedly achieves performance comparable to OmniAnomaly and can outperform it when point-adjustment is not applied; large variability across machines is reported.",
+    "discussion": "アブストラクトの評価は単一のデータセット（SMD）に基づいており、他のデータセットへの一般化には言及していない。具体的な数値も本文中で示されていない。",
+    "discussionEn": "The evaluation in the abstract is limited to a single dataset (SMD), with no generalization claims beyond it and no specific numerical scores given in the abstract.",
+    "abstractJa": "深層学習モデルは、多変量時系列異常検知（MTSAD）の主流アプローチとなっており、古典的な統計手法に対して大幅な性能向上が報告されることが多い。しかし、これらの利得は異なる閾値設定や評価プロトコルのもとで評価されることが多く、公正な比較が難しい。本研究は、MTSADで広く用いられる確率的再帰モデルOmniAnomalyを再検討し、サーバマシンデータセット（SMD）において主成分分析（PCA）に基づく単純な線形ベースラインと体系的に比較する。両手法は同一の閾値設定と評価手順のもとで評価され、SMDの28台のマシンそれぞれについて100回の実行を繰り返した。性能は点単位で、点調整の有無別に評価し、マシンおよび実行の集約方法を変えて、適合率、再現率、F1スコアとして報告し、対応する標準偏差も併せて示す。結果は、マシン間で大きなばらつきがあること、また点調整を適用しない場合にはPCAがOmniAnomalyと同程度の性能を達成し、場合によっては上回ることを示す。これらの知見は、現在のベンチマーク実務のもとで、より複雑なアーキテクチャの付加価値に疑問を投げかけ、MTSAD研究における評価方法論の重要性を強調する。",
+    "nextReads": [
+      {
+        "label": "Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network (2019)",
+        "id": null
+      },
+      {
+        "label": "Time-Series Anomaly Detection Service at Microsoft (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18954v1": {
+    "titleJa": "分散型発電所監視における異常検知のための公平性と説明可能性の両立",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "カメルーンのディーゼル発電機の運転データにおける極端なクラス不均衡に対し、教師あり機械学習と不均衡対策を組み合わせ、解釈可能性と地域クラスタ間の公平性を同時に評価する異常検知フレームワークを提案している。",
+    "whatEn": "Proposes a supervised ML framework for anomaly detection in diesel generator operations in Cameroon, combining resampling for class imbalance with SHAP interpretability and a fairness measure across regional clusters.",
+    "novel": "著者らは、性能・解釈可能性・公平性のバランスを同時に取った異常検知が可能であり、学習済みモデルをコンテナ化されたリアルタイム監視サービスとして展開できることも示せると主張している。",
+    "novelEn": "The authors claim that performance, interpretability, and fairness can be balanced jointly in power-plant anomaly detection, and that the trained models can be deployed as containerized real-time monitoring services.",
+    "method": "アンサンブル手法と基準モデルの教師ありモデルを、SMOTEにTomek LinksまたはENNを組み合わせたリサンプリングで学習し、SHAPで予測を説明する。公平性は不均衡影響比（DIR）で、地域間のドメインシフトは最大平均離散（MMD）で評価する。",
+    "methodEn": "Trains ensemble and baseline supervised classifiers with SMOTE combined with Tomek Links or ENN resampling, explains predictions with SHAP, measures cross-cluster fairness via the Disparate Impact Ratio, and assesses domain shift between regions using Maximum Mean Discrepancy.",
+    "validation": "アンサンブルモデルが基準モデルを一貫して上回り、LightGBMはF1スコア0.99、クラスタ間のDIRは約0.95と報告されている。SHAP分析では燃料消費率と1日あたりの稼働時間が主要な予測因子とされる。リアルタイム展開は定性的に述べられており、アブストラクトに遅延の数値は示されていない。",
+    "validationEn": "Ensemble models reportedly outperform baselines consistently, with LightGBM reaching F1 0.99 and DIR around 0.95 across clusters; SHAP highlights fuel consumption rate and daily runtime as dominant predictors. Real-time deployment is described qualitatively, with no latency figures in the abstract.",
+    "discussion": "アブストラクトには、データセットの規模や期間、基準モデルの詳細な設定、リアルタイムサービスの遅延の数値は記載されていない。また、この運用データセット以外への一般化は示されていない。",
+    "discussionEn": "The abstract omits dataset size and time span, detailed baseline settings, and latency figures for the real-time service; generalization beyond this operational dataset is not established in the abstract.",
+    "abstractJa": "通信事業者がディーゼル発電機に強く依存している地域では、分散型電源の監視システムにおける信頼性の高い異常検知が、運用の継続と保守コストの削減に不可欠である。しかし、このタスクは極端なクラス不均衡、解釈可能性の欠如、地域クラスタ間の公平性の問題によって困難になっている。本研究では、カメルーンにおけるディーゼル発電機の運転データセットの不均衡に対処するため、SMOTEにTomek LinksおよびENNを組み合わせた高度なリサンプリング手法と、アンサンブル手法（LightGBM、XGBoost、Random Forest、CatBoost、GBDT、AdaBoost）および基準モデル（サポートベクターマシン、k近傍法、多層パーセプトロン、ロジスティック回帰）を統合した教師あり機械学習フレームワークを提案する。解釈可能性はSHAP（SHapley Additive exPlanations）により達成され、公平性は運用クラスタ間の不均衡影響比（DIR）により定量化される。さらに、地域間のドメインシフトを捉えるため、最大平均離散（MMD）を用いてモデルの汎化性能を評価する。実験結果は、アンサンブルモデルが基準モデルを一貫して上回り、LightGBMはF1スコア0.99を達成し、クラスタ間の偏りは最小限（DIR ≈ 0.95）であることを示す。SHAP分析では、燃料消費率と1日あたりの稼働時間が主要な予測因子として浮かび上がり、運用者にとって実行可能な示唆が得られる。本研究の知見は、産業用電力管理において、性能・解釈可能性・公平性のバランスを取った異常検知が可能であり、より公平で説明可能なAIシステムへの道を開くことを示している。さらに、オフライン評価を超えて、学習済みモデルを実運用のリアルタイム監視にどのように展開できるかについても論じる。コンテナ化されたサービスがリアルタイムで処理し、低遅延の予測を提供し、運用者向けに解釈可能な出力を提供できることを示す。",
+    "nextReads": [
+      {
+        "label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)",
+        "id": null
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": null
+      },
+      {
+        "label": "Fairness through Awareness (2012)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18941v2": {
+    "titleJa": "深層学習による多変量時系列異常検知の統一分類体系",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "深層学習に基づく多変量時系列異常検知（MTSAD）手法を、入力・出力・モデルの3部からなる11次元の統一分類体系で整理し、分野の動向を概観している。",
+    "whatEn": "Introduces a unified eleven-dimension taxonomy spanning Input, Output, and Model parts for categorizing deep learning-based MTSAD methods, and uses it to summarize field trends.",
+    "novel": "著者らは、方法論的研究の分析とレビュー論文の知見の両方から導出した11次元の分類体系が、既存のサーベイを補完し、分野の発展に応じて新たな次元を追加できる設計である点を主張している。",
+    "novelEn": "The authors claim novelty in a taxonomy derived from both methodological studies and review papers, designed to complement existing surveys and to be extensible as the field evolves.",
+    "method": "深層学習に基づくMTSAD手法を、入力・出力・モデルの3部に分けた11次元の枠組みで分類し、追加の近年の文献群を用いて分類体系を検証する。",
+    "methodEn": "Classifies DL-based MTSAD methods along eleven dimensions grouped into Input, Output, and Model parts, and validates the taxonomy against a further set of recent publications.",
+    "validation": "追加の近年の文献群を用いて提案した分類体系を検証し、分野の方法論的動向が明確に概観できたと報告している。Transformerベースや再構成・予測モデルへの収束が見られるとされる。",
+    "validationEn": "The taxonomy is validated against an additional set of recent publications and reportedly gives a clear overview of methodological trends, with convergence toward Transformer-based and reconstruction and prediction models.",
+    "discussion": "アブストラクトには個々の分類次元の詳細、対象とした文献の件数、検証の定量的基準は記載されていない。分類体系の妥当性は主に著者による分類に依拠しているとみられる（推論）。",
+    "discussionEn": "The abstract does not detail the individual dimensions, the number of papers surveyed, or quantitative criteria for validating the taxonomy; reliance on the authors' own categorization is an inference.",
+    "abstractJa": "多変量時系列異常検知（MTSAD）の分野は近年急速に成長しており、論文数が着実に増加し、深層学習（DL）モデルが主流のパラダイムとなっている。分野の体系化の不足に対処するため、本研究は、DLベースのMTSAD手法を分類するための、入力・出力・モデルの3部からなる11次元の新たな統一分類体系を導入する。これらの次元は二段階のアプローチにより確立された。第一に、方法論的研究の包括的な分析から導出した。第二に、レビュー論文の知見を組み込んだ。さらに、提案した分類体系を追加の近年の文献群を用いて検証し、MTSADにおける方法論の動向を明確に概観できることを示す。結果として、Transformerベースの手法や再構成・予測モデルへの収束が見られ、適応的・生成的な今後の動向の基盤となることが示された。既存のサーベイを補完・発展させる形で、この統一分類体系は今後の進展に応じて新たなカテゴリや次元を追加できるよう設計されている。本研究は、分断された分野の知識を統合し、MTSAD研究の参照点を提供するものである。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18908v6": {
+    "titleJa": "Ventriloquist LLM：後段の隠れ表現の線形アラインメント",
+    "domain": "general",
+    "setting": null,
+    "task": "表現整合",
+    "taskEn": "Representation Alignment",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "独立に学習された言語モデル間で、最終隠れ状態をアフィン写像で結びつけることにより、分類・分布外検知・テキスト生成の性能が保たれるかを検討している。",
+    "whatEn": "Examines whether an affine map between the final hidden states of independently trained language models lets one model's representations be read by another model's output head, across classification, OOD detection, and text generation.",
+    "novel": "著者らは、線形アラインメントが独立に学習されたモデル間でテキスト生成を可能にする場合があることを初めて示し、その成立条件（トークナイザの重複、ソースモデルの規模、非対称な転移）を特徴づけた点を主張している。",
+    "novelEn": "The authors claim to show for the first time that linear alignment can sometimes enable text generation across independently trained models, and to characterize when this holds (tokenizer overlap, source-model scale, asymmetric transfer).",
+    "method": "独立に学習されたモデル対の最終隠れ状態の間でアフィン変換を学習し、写像したソース表現を対象モデルの凍結された出力ヘッドに入力する。層ごとの分析により、互換性が生じる位置を調べる。",
+    "methodEn": "Learns affine transformations between the final hidden states of independent model pairs, feeds mapped source representations into the target's frozen output head, and performs a layer-wise analysis to locate where compatibility arises.",
+    "validation": "モデル対において、アラインメント後も下流性能はおおむね維持されると報告している。生成品質はトークナイザの重複と強く相関し、ソースモデルの規模が小さいと品質が急激に低下する。層ごとの分析では、互換性が最後の1〜2層に局在するとされる。",
+    "validationEn": "Across model pairs, downstream performance is reportedly largely preserved; generation quality correlates strongly with tokenizer overlap and degrades sharply below a source-scale threshold; strong-to-weak mappings outperform weak-to-strong ones; compatibility localizes to the final one or two layers.",
+    "discussion": "アブストラクトは、この能力が普遍的ではないと明記しており、成立条件は限定的である。使用した具体的なモデル名、定量的な評価数値、データセットの詳細は記載されていない。著者らは、この結果が共有された推論ではなく出力空間の現象を示すと述べている。",
+    "discussionEn": "The authors state the capability is far from universal and holds only under certain conditions; the abstract omits specific model names, numerical metrics, and dataset details. The authors also state the finding points to an output-space phenomenon rather than shared reasoning.",
+    "abstractJa": "独立に学習された言語モデルは、学習目的、アーキテクチャ、データモダリティが異なっていても、互換性のある後段の表現を学習することが多い。我々は、この互換性がどこまで及ぶかを問う。単純なアフィン写像によって、あるモデルの隠れ状態を、別のモデルの出力ヘッドで直接読み取らせることは可能か。本研究では、独立に学習されたモデル間で最終隠れ状態のアフィン変換を学習し、埋め込み分類、分布外検知、自己回帰的テキスト生成においてこれを評価する。モデル対の全体にわたり、アラインメントの下でも下流性能はおおむね維持され、線形に写像された元の表現は、対象モデルの分類器の決定境界と信頼度構造の両方を保持することがわかった。さらに、線形アラインメントが独立に学習されたモデル間でのテキスト生成を時に可能にすることを初めて示し、あるモデルの隠れ状態を、ファインチューニングなしで別のモデルの凍結された出力ヘッドを通して復号する。この能力は決して普遍的ではなく、それがいつ成立するかを特徴づけることが本研究の貢献の一つである。成功は2つの要因に左右されることがわかった。トークナイザの重複は生成品質と強く相関し、ソースモデルの規模は、それを下回ると品質が急激に低下する。転移は非対称であり、強いモデルから弱いモデルへの写像は、弱いモデルから強いモデルへの写像を大幅に上回る。これは、対象のヘッドではなく、ソースの表現能力が制約要因であることを示唆する。最後に、この互換性がネットワークのどこで生じるかを特徴づける。層ごとの分析により、この互換性は最後の1〜2層に局在することが示され、共有された推論の証拠ではなく、後段の出力空間における現象であることを示唆する。",
+    "nextReads": [
+      {
+        "label": "The Platonic Representation Hypothesis (2024)",
+        "id": null
+      },
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": null
+      },
+      {
+        "label": "Convergent Learning: Do different neural networks learn the same representations? (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18829v10": {
+    "titleJa": "ACP：エージェント行動に対するアドミッション制御プロトコル",
+    "domain": "general",
+    "setting": null,
+    "task": "アドミッション制御",
+    "taskEn": "Admission Control",
+    "proposedMethod": "ACP",
+    "datasets": [],
+    "what": "個々には妥当な要求の組み合わせによって自律エージェントが有害な行動パターンを生む問題に対し、実行履歴を考慮したリスクスコアリングで実行を制御するプロトコルACPを提案している。",
+    "whatEn": "Proposes ACP, a temporal admission control protocol that gates autonomous agent actions using history-aware risk scoring, to address harmful patterns emerging from individually valid requests.",
+    "novel": "著者らは、要求単位のポリシー評価では扱えない時間的な行動パターンを、静的リスクと異常蓄積などのステートフル信号の組み合わせで制御する点を主張している。また、状態混在の脆弱性を修正したACP-RISK-3.0も新規性として示している。",
+    "novelEn": "The authors claim that combining static risk scoring with stateful signals (anomaly accumulation, cooldown) addresses threats that per-request policy evaluation cannot, and that scoping anomaly signals per PatternKey fixes a state-mixing vulnerability in ACP-RISK-2.0.",
+    "method": "LedgerQuerier抽象化を介して、静的リスクスコアリングと異常蓄積・クールダウンなどのステートフル信号を組み合わせる。ACP-RISK-3.0では、異常信号をPatternKey（エージェントID、能力、リソース）単位に範囲限定する。",
+    "methodEn": "Combines static risk scoring with stateful signals (anomaly accumulation, cooldown) through a LedgerQuerier abstraction, and in ACP-RISK-3.0 scopes anomaly signals per PatternKey (agentID, capability, resource).",
+    "validation": "個々には妥当な500件の要求からなるワークロードで、ステートレスなエンジンが全件を承認するのに対し、ACPは自律実行を2件（0.4%）に制限したと報告している。判断レイテンシ、スループット、TLA+によるモデル検査（11の不変条件と4つの時相性質で違反0件）も報告されている。",
+    "validationEn": "On a 500-request workload of individually valid requests, a stateless engine approves all of them while ACP limits autonomous execution to 2 (0.4%); the authors also report decision latency, throughput, and TLA+ model checking of 11 invariants and 4 temporal properties with zero violations.",
+    "discussion": "アブストラクトは、500件のワークロードが実際のエージェントの通信とどう対応するかを説明していない。著者自身がこれは異常検知ではなく、履歴を考慮したリスクスコアリングに基づく判断だと述べている。逸脱の崩壊（deviation collapse）とBARの検出については、運用での検証は記載されていない。",
+    "discussionEn": "The abstract does not explain how the 500-request workload relates to real agent traffic; the authors describe ACP as decision-based rather than anomaly detection, and the deviation-collapse and BAR claims are not described as validated in deployment.",
+    "abstractJa": "自律エージェントは、個々には妥当な要求から有害な行動パターンを生み出し得る。これは、ステートレスなエンジンが各要求を切り離して評価するため、要求ごとのポリシー評価では対処できない脅威クラスである。本研究は、ACPを提示する。これは、LedgerQuerier抽象化を通じて、静的なリスクスコアリングと、異常蓄積やクールダウンといったステートフルな信号を組み合わせ、実行トレースに対して振る舞いの性質を強制する時間的なアドミッション制御プロトコルである。ACPは、異常検知ではなく、決定論的かつ履歴を考慮したリスクスコアリングに基づいて実行をブロックする。全要求が個別には妥当（RS=35）な500要求のワークロードでは、ステートレスなエンジンは500件すべてを承認するが、ACPは自律実行を500件中2件（0.4%）に制限し、3回目の行動後にエスカレーションし、11回目以降は拒否する。ACP-RISK-2.0における状態混在の脆弱性（文脈をまたぐ誤拒否）を特定し、異常信号をPatternKey(agentID, capability, resource)に限定したACP-RISK-3.0を導入する。判断評価は739〜832ナノ秒（p50）、スループットは毎秒1,720,000要求である。安全性と活性はTLA+によりモデル検査され（11の不変条件と4つの時相性質、違反0件）、4,294,930,695の相異なる状態を対象とした。本研究は、強制が有効でありながら上流の制約により決して発動しない「逸脱の崩壊（deviation collapse）」を定式化し、その検出機構として境界活性化率（BAR）を導入する。BARを0.00に抑制する敵対者は、崩壊の前にΔBARによって検出される（BAR_C=1.00）。N個の協調エージェントは独立にリスクを蓄積する。協調ウィンドウCW_appr=2Nでは逸脱はゼロであり、活動は線形にスケールし、超線形な増幅は防がれる。ACPは6部構成のエージェントガバナンスシリーズの第1論文であり、P0は原子的な判断境界、P2は振る舞いのドリフト検知（IML）、P3/4はガバナンス構造・公平な配分・不可還元性、P5は実行時の実行妥当性（RAM、arXiv:2604.22898）、P6はRAMの運用化を扱う。",
+    "nextReads": [
+      {
+        "label": "Constitutional AI: Harmlessness from AI Feedback (2022)",
+        "id": null
+      },
+      {
+        "label": "Toolformer: Language Models Can Teach Themselves to Use Tools (2023)",
+        "id": null
+      },
+      {
+        "label": "Specifying Systems: The TLA+ Language and Tools for Hardware and Software Engineers (2002)",
+        "id": null
+      }
+    ]
+  },
+  "2603.18546v1": {
+    "titleJa": "UAVの翼損傷検知のための統計的推論：CLs・LRT・シミュレーションベース推論の適用",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [
+      "UAV-FD",
+      "PADRE"
+    ],
+    "what": "素粒子物理の統計手法（尤度比検定、CLs、逐次ニューラル事後分布推定）をマルチローターのプロペラ故障検知に移し、検知、誤警報率の制御、故障重大度の事後分布推定を行うシステムを提案している。",
+    "whatEn": "Transfers particle-physics statistical methods (likelihood ratio test, CLs, sequential neural posterior estimation) to multirotor propeller fault detection, producing binary detection, controlled false alarm rates, and posterior estimates of fault severity and motor location.",
+    "novel": "著者らは、素粒子物理の統計手法を無人航空機の翼損傷検知に転用し、点推定や故障フラグだけでなく、故障重大度とモーター位置に関する不確実性を含む事後分布を出力できる点を主張している。",
+    "novelEn": "The authors claim that transferring particle-physics statistical methods to UAV propeller fault detection yields not only a fault flag but full posterior uncertainty over fault severity and motor location.",
+    "method": "ロータの高調波物理に関連するスペクトル特徴量に対し、二値検知のための尤度比検定、誤警報率を制御するCLs法、故障の重大度と位置の事後分布を求める逐次ニューラル事後分布推定を適用する。",
+    "methodEn": "Applies a likelihood ratio test for binary detection, the CLs method for false-alarm control, and sequential neural posterior estimation for fault severity and location, all operating on spectral features tied to rotor harmonics.",
+    "validation": "UAV-FD（18回の実フライト）でのleave-one-flight-out交差検証により、AUC 0.862を報告し、CUSUM・オートエンコーダ・LSTMオートエンコーダを上回ったとしている。誤警報率5%で有意な翼損傷の93%、微細な翼損傷の81%を検知する。PADREでは生成モデルのみを再学習した後にAUC 0.986に達したと報告している。",
+    "validationEn": "Leave-one-flight-out cross-validation on UAV-FD (18 real flights) gives a reported AUC of 0.862, above CUSUM, autoencoder, and LSTM autoencoder baselines; at a 5% false alarm rate it detects 93% of significant and 81% of subtle blade damage. On PADRE, AUC reaches 0.986 after refitting only the generative models.",
+    "discussion": "アブストラクトは5%と10%の翼損傷のみを対象としており、他の故障モードへの一般化は主張していない。PADREでの結果は生成モデルのみを再学習したものであるが、その設定の詳細はアブストラクトには記載されていない。",
+    "discussionEn": "The abstract covers only 5% and 10% blade damage and does not claim generalization to other fault modes; the PADRE result involves refitting only the generative models, and the abstract does not detail that setup.",
+    "abstractJa": "本論文は、3つの統計手法を素粒子物理学からマルチローター（多回転翼）のプロペラ故障検知に移転する。その3手法とは、二値検知のための尤度比検定（LRT）、誤警報率を制御するCLs修正頻度論的手法、定量的な故障特性化のための逐次ニューラル事後分布推定（SNPE）である。ロータの高調波物理に関連するスペクトル特徴量を入力として、本システムは3つの出力を返す。すなわち、二値の検知結果、制御された誤警報率、故障の重大度とモーター位置についての較正された事後分布である。18回の実フライトからなる6発機のデータセットUAV-FDにおいて、翼の5%および10%の損傷を含むデータを用い、1フライトを除外する交差検証（leave-one-flight-out）でAUC 0.862 ± 0.007（95%信頼区間: 0.849〜0.876）を得た。これはCUSUM（0.708 ± 0.010）、オートエンコーダ（0.753 ± 0.009）、LSTMオートエンコーダ（0.551）を上回る。誤警報率5%において、本システムは有意な翼損傷の93%、微細な翼損傷の81%を検知する。4発機のPADREプラットフォームでは、生成モデルのみを再学習した後にAUCは0.986に達する。SNPEは故障の重大度について完全な事後分布を与え（90%信用区間の被覆率92〜100%、MAE 0.012）、出力は点推定や故障フラグだけでなく不確実性を含む。フライトごとの逐次検知では、全体精度94%で100%の故障検知を達成する。",
+    "nextReads": [
+      {
+        "label": "Asymptotic formulae for likelihood-based tests of new physics (2011)",
+        "id": null
+      },
+      {
+        "label": "Flexible statistical inference for mechanistic models of neural dynamics (2017)",
+        "id": null
+      },
+      {
+        "label": "Auto-Encoding Variational Bayes (2013)",
+        "id": null
+      }
+    ]
+  }
+}

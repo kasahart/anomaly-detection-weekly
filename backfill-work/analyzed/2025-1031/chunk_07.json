@@ -1,0 +1,211 @@
+{
+  "2510.21449v1": {
+    "titleJa": "MoniTor：オンライン動画異常検知のための指示付き大規模言語モデルの活用",
+    "domain": "video",
+    "setting": "training_free",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "MoniTor",
+    "datasets": [
+      "UCF-Crime",
+      "XD-Violence"
+    ],
+    "what": "リアルタイムのオンライン動画異常検知（VAD）を対象に、事前学習済みの視覚言語モデル（VLM）へストリーミング入力を与え、大規模言語モデル（LLM）に時間経過を踏まえた正常・異常の判別ガイダンスを与える、訓練不要の手法MoniTorを提案している。",
+    "whatEn": "Proposes MoniTor, a training-free method for online video anomaly detection that feeds streaming input to pretrained vision-language models and provides LLMs with guidance to distinguish normal from abnormal behavior over time.",
+    "novel": "著者らは、過去の状態と以前の予測を活用するLSTMに着想を得た予測機構と、直近のスコアを動的に保持するスコアリングキューおよび異常事前分布を組み合わせることで、オンラインVADにおける時間的依存関係を捉えられると主張している。",
+    "novelEn": "The authors claim a memory-based online scoring queue scheme for training-free VAD that combines an LSTM-inspired prediction mechanism, which reuses previous predictions, with a scoring queue and an anomaly prior to capture temporal dependencies.",
+    "method": "事前学習済みのVLMに映像をストリーミングで入力し、LSTMに着想を得た予測機構で過去の状態と以前の予測を参照して現在のフレームを理解する。スコアリングキューと異常事前分布で直近のスコアを保持し、LLMが正常と異常の振る舞いを時間の経過とともに区別できるようガイダンスを与える。",
+    "methodEn": "Streams video into pretrained VLMs, uses an LSTM-inspired prediction mechanism that references past states and previous predictions to interpret the current frame, and maintains recent scores in a scoring queue with an anomaly prior to guide LLM judgments of normal versus abnormal behavior over time.",
+    "validation": "監視や現実世界の多様なシナリオを含むUCF-CrimeとXD-Violenceの2つの大規模データセットで評価し、最先端手法を上回り、訓練を行わない条件で弱教師あり手法と競合する性能を示したと報告している。",
+    "validationEn": "Evaluated on the two large datasets UCF-Crime and XD-Violence, the abstract reports that MoniTor outperforms state-of-the-art methods and is competitive with weakly supervised methods without training.",
+    "discussion": "アブストラクトには、推論速度や計算コストの定量的な数値、誤検知の傾向など、具体的な制約事項の記載はない。リアルタイム制約と計算負荷の高さがオンラインVADの難しさとして挙げられているにとどまる。",
+    "discussionEn": "The abstract does not explicitly state limitations and gives no quantitative latency or compute figures; it only notes real-time constraints and computational intensity as challenges for online VAD.",
+    "abstractJa": "動画異常検知（VAD）は、動画内の通常と異なる行動や振る舞いの位置を特定することを目的としている。近年、オフラインVADは大規模言語モデル（LLM）と視覚言語モデル（VLM）の進展に後押しされて大きな研究の注目を集めており、異常のより精緻な理解の可能性を提供している。しかし、オンラインVADは、リアルタイム性の制約と計算負荷の高さのために、ほとんど注目されてこなかった。本論文では、オンラインVADに内在する複雑さに対処するため、訓練不要のVADのための新しいメモリベースのオンラインスコアリングキュー手法（MoniTor）を提案する。具体的には、MoniTorは事前学習済みの大規模モデルの能力を活用し、ストリーミング入力をVLMに適用する。時間的依存関係をより効果的に捉えるため、LSTMネットワークに着想を得た新しい予測機構を組み込む。これにより、モデルは過去の状態を効果的にモデル化し、以前の予測を活用して異常な振る舞いを識別できる。その結果、現在のフレームをより良く理解できるようになる。さらに、スコアリングキューと異常事前分布を設計し、直近のスコアを動的に保存するとともに、監視シナリオにおけるすべての異常をカバーする。これにより、時間の経過とともに正常と異常な振る舞いを区別するためのガイダンスをLLMに提供する。MoniTorを、多様な監視および現実世界のシナリオを含む2つの大規模データセット（UCF-CrimeおよびXD-Violence）で評価する。結果は、MoniTorが最先端の手法を上回り、訓練を行わない条件で弱教師あり手法と競合することを示している。コードは https://github.com/YsTvT/MoniTor で公開されている。",
+    "nextReads": [
+      {
+        "label": "Holmes-VAD: Towards Unbiased and Explainable Video Anomaly Detection via Multi-modal LLM (2024)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2510.21445v1": {
+    "titleJa": "REMONI：ウェアラブル機器とマルチモーダル大規模言語モデルを統合し遠隔健康監視を高度化する自律システム",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "遠隔健康監視",
+    "taskEn": "Remote Health Monitoring",
+    "proposedMethod": "REMONI",
+    "datasets": [],
+    "what": "ウェアラブル機器（スマートウォッチなど）、IoTセンサー、患者の映像をマルチモーダル大規模言語モデル（MLLM）と統合し、バイタルサインの監視、転倒検知を含む異常検知、医療従事者との自然言語による対話を行う遠隔健康監視システムREMONIを提案している。",
+    "whatEn": "Proposes REMONI, an autonomous remote health monitoring system that integrates wearables, IoT and multimodal LLMs to collect vital signs, accelerometer and video data, run anomaly detection including fall detection, and answer clinicians' natural language queries.",
+    "novel": "著者らは、従来のセンサーデータの収集・可視化・分析に主眼を置いた研究で欠けていた人と機械のインタラクションの側面を、MLLMによる活動・感情の認識と医療従事者への応答機能によって埋めることを主張している。",
+    "novelEn": "The authors claim to address a gap in human-machine interaction in remote patient monitoring, which prior work has focused on through sensor collection, visualization and analysis, by adding MLLM-based recognition of activity and emotion and a conversational interface for healthcare staff.",
+    "method": "ウェアラブル機器やIoTから取得したバイタルサインと加速度データ、患者の映像を統合し、転倒検知モデルを含む異常検知モジュールで緊急事態を判定して介護者に通知する。MLLMベースの自然言語処理コンポーネントは、プロンプトエンジニアリングを用いて患者情報を統合し、Webアプリケーションを通じて医療従事者の問い合わせに応答する。",
+    "methodEn": "Integrates vital signs, smartwatch accelerometer data and patient video into an anomaly detection module with a fall detection model that alerts caregivers, and uses an MLLM-based natural language component with prompt engineering to combine patient information and answer clinicians' queries through a web application.",
+    "validation": "アブストラクトでは、実験により本システムが現実場面で実装可能かつスケーラブルであることを示したと述べられており、プロトタイプが開発され試験中であることが記載されている。定量的な評価指標やベースラインとの比較結果は示されていない。",
+    "validationEn": "The abstract states that experiments show the system is implementable and scalable for real-life scenarios, and that a full prototype is being tested; it reports no quantitative metrics or baseline comparisons.",
+    "discussion": "アブストラクトには、異常検知の精度、MLLMの応答の正確性、患者のプライバシーや安全性に関する詳細、実際の医療現場での評価は記載されていない。医療業務の負担軽減や医療費削減の可能性は述べられているが、これは著者の見込みである。",
+    "discussionEn": "The abstract does not report detection accuracy, the reliability of MLLM responses, privacy or safety details, or evaluation in clinical settings; the potential reductions in workload and healthcare costs are stated as expectations.",
+    "abstractJa": "ウェアラブル機器の日常生活への普及に伴い、遠隔患者監視に対する需要と魅力が大幅に高まっている。この分野の研究の大部分は、糖尿病、心疾患、うつ病などの特定の疾患における異常を検出するために、センサーデータの収集、可視化、分析に集中してきた。しかし、この領域は人と機械のインタラクションという側面で顕著なギャップを抱えている。本論文は、マルチモーダル大規模言語モデル（MLLM）、モノのインターネット（IoT）、ウェアラブル機器を統合した自律型の遠隔健康監視システムREMONIを提案する。本システムは、バイタルサイン、スマートウォッチなどの専用ウェアラブルの加速度データ、およびカメラで収集された患者の映像クリップの視覚データを、自動的かつ継続的に収集する。これらのデータは、転倒検知モデルと、患者の緊急事態を識別して介護者に警告するアルゴリズムを含む異常検知モジュールで処理される。提案システムの特徴的な点は、医療従事者の問い合わせに応答しつつ、患者の活動と感情を検知・認識できるMLLMで構築された自然言語処理コンポーネントである。さらに、すべての患者情報をシームレスに統合するためにプロンプトエンジニアリングが用いられている。その結果、医師や看護師は、使いやすいWebアプリケーションを通じて知的エージェントと対話することで、リアルタイムのバイタルサインと患者の現在の状態・気分にアクセスできる。実験により、本システムは現実場面で実装可能かつスケーラブルであり、医療専門家の業務負担と医療費を削減できる可能性が示されている。システムの機能を示す本格的なプロトタイプが開発され、そのさまざまな機能の頑健性を実証するためにテスト中である。",
+    "nextReads": [
+      {
+        "label": "Visual Instruction Tuning (2023)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      }
+    ]
+  },
+  "2510.21296v2": {
+    "titleJa": "EPHAD：データ汚染下の異常検知のための証拠に基づく事後調整フレームワーク",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "EPHAD",
+    "datasets": [],
+    "what": "未検出または誤ラベルの異常を含む汚染された学習データで訓練された異常検知（AD）モデルの出力を、テスト時に得られる証拠で更新するテスト時適応フレームワークEPHADを提案している。証拠としてCLIPなどの基盤モデル、局所外れ値因子（LOF）などの古典的手法、ドメイン知識を利用する。",
+    "whatEn": "Proposes EPHAD, a test-time adaptation framework that updates the outputs of anomaly detection models trained on contaminated data using evidence gathered at test time, drawing on foundation models such as CLIP, classical methods such as Local Outlier Factor, or domain knowledge.",
+    "novel": "著者らは、学習パイプラインやデータ、異常の割合に関する事前知識へのアクセスを必要としない、単純でありながら効果的なテスト時適応の枠組みにより、汚染された学習データで訓練されたADモデルの性能低下に対処できる点を主張している。",
+    "novelEn": "The authors claim a simple yet effective test-time adaptation framework that combines contaminated-data AD models with test-time evidence without requiring access to training pipelines or data, or prior knowledge of anomaly proportions.",
+    "method": "汚染データで学習したADモデルが保持する事前知識を、CLIPなどのマルチモーダル基盤モデル、LOFなどの古典的AD手法、ドメイン知識から得られる証拠と統合し、テスト時にモデル出力を更新する。合成の玩具例で直感的な動作を示している。",
+    "methodEn": "Integrates the prior knowledge captured by an AD model trained on contaminated data with evidence from multimodal foundation models such as CLIP, classical methods such as Local Outlier Factor, or domain-specific knowledge, updating model outputs at test time; the intuition is illustrated on a synthetic toy example.",
+    "validation": "視覚AD向けの8データセット、表形式AD向けの26データセット、実世界の産業用ADデータセットでの包括的な実験により有効性を検証したと報告している。加えて、ハイパーパラメータの影響と汚染レベルへの頑健性を調べるアブレーション研究を実施している。",
+    "validationEn": "Validated through comprehensive experiments on eight visual AD datasets, twenty-six tabular AD datasets and one real-world industrial AD dataset, plus an ablation study on hyperparameter influence and robustness to varying contamination levels.",
+    "discussion": "アブストラクトには、証拠の組み合わせを選ぶ基準、計算コスト、性能が劣る条件についての記載はない。推論時に基盤モデルなど外部の証拠源を必要とする点は適用範囲やコストに影響しうるという推測であり、報告された制約ではない。",
+    "discussionEn": "The abstract does not state limitations explicitly, nor criteria for choosing evidence combinations, computational cost, or conditions of weaker performance; reliance on external evidence sources such as foundation models may affect applicability and cost, which is an inference rather than a reported limitation.",
+    "abstractJa": "教師なし異常検知（AD）手法は通常、クリーンな学習データを仮定しているが、現実のデータセットには未検出または誤ラベルの異常がしばしば含まれ、性能の大幅な低下を招く。既存の解決策は、学習パイプラインやデータへのアクセス、またはデータ中の異常の割合に関する事前知識を必要とし、現実世界での適用性が限られている。この課題に対処するため、我々はEPHADを提案する。これは、汚染されたデータセットで学習されたADモデルの出力を、テスト時に得られた証拠を用いて更新する、単純でありながら効果的なテスト時適応フレームワークである。本手法は、汚染されたデータで学習されたADモデルが保持する事前知識と、Contrastive Language-Image Pre-training（CLIP）などのマルチモーダル基盤モデル、局所外れ値因子（LOF）などの古典的AD手法、またはドメイン固有の知識から得られる証拠を統合する。合成の玩具例を用いてEPHADの直感を示し、8つの視覚ADデータセット、26の表形式ADデータセット、および実世界の産業用ADデータセットにおける包括的な実験によりその有効性を検証する。さらに、ハイパーパラメータの影響と様々な汚染レベルへの頑健性を分析するアブレーション研究を実施し、多様なADモデルと証拠の組み合わせにわたってEPHADの汎用性と頑健性を示す。再現性を確保するため、コードは https://github.com/sukanyapatra1997/EPHAD で公開されている。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "Local Outlier Factor: Identifying Density-Based Local Outliers (2000)",
+        "id": null
+      },
+      {
+        "label": "Learning from Noisy Labels with Deep Neural Networks: A Survey (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2510.21254v1": {
+    "titleJa": "AIおよび自律システムの安全保証のための分布外検知",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "AI対応の自律システムの安全保証という観点から、分布外（OOD）検知技術を包括的にレビューし、OODの原因、安全保証を困難にする要因、機械学習（ML）の開発ライフサイクル全体で利用できる技術を整理している。",
+    "whatEn": "Provides a comprehensive review of OOD detection techniques in the context of safety assurance for AI-enabled autonomous systems, covering the causes of OOD, factors that make safety assurance and OOD detection challenging, and techniques usable across the ML development lifecycle.",
+    "novel": "著者らは、MLの開発ライフサイクルのどの段階でOOD検知技術を安全保証の論証に位置づけられるかを示し、システムおよび安全エンジニアがOOD検知をライフサイクルに統合する際の留意点を論じている点を主張している。",
+    "novelEn": "The authors claim contributions in suggesting where in the ML development lifecycle OOD detection techniques may support safety assurance arguments, and in discussing caveats for integrating OOD detection into system lifecycles.",
+    "method": "文献レビューの手法により、関連概念の定義、OODの発生要因の調査、自律システムの安全保証を困難にする要因の検討を行う。ライフサイクル全体で利用できる一連の技術を特定し、安全保証の論証を支えうる適用箇所を提案する。",
+    "methodEn": "A literature review that defines relevant concepts, investigates the causes of OOD and the factors that make safety assurance challenging, identifies a range of techniques usable across the ML lifecycle, and suggests where they may support safety assurance arguments.",
+    "validation": "包括的なレビューであるため、アブストラクトには実験による検証は含まれていない。技術のライフサイクルにおける適用可能性と、安全保証の論証への寄与について論じている。",
+    "validationEn": "As a comprehensive review, the abstract reports no experimental validation; it discusses the applicability of techniques across the lifecycle and their potential role in safety assurance arguments.",
+    "discussion": "アブストラクトは、システムおよび安全エンジニアが統合時に認識すべき留意点（caveats）が存在すると述べているが、その具体的内容は記載されていない。自律システムの安全な開発と運用に向けた課題と今後の研究が挙げられている。",
+    "discussionEn": "The abstract mentions caveats that system and safety engineers must be aware of when integrating OOD detection, without specifying them, and outlines challenges and future work for the safe development and operation of autonomous systems.",
+    "abstractJa": "AI対応の自律システムの運用能力と応用領域は、ロボティクスと機械学習（ML）の進歩により近年大きく拡大している。自律システムの安全性を厳格に実証することは、責任ある導入のために極めて重要であるが、システムのライフサイクル全体を通じて新規かつ不確実な状況を扱える堅牢な方法論を必要とするため、困難である。これには分布外（OoD）データの検知も含まれる。したがって、OOD検知は研究、開発、安全工学の各コミュニティから注目を集めている。この包括的なレビューは、特に安全性が重視される領域において、自律システムの安全保証の文脈でOOD検知技術を分析する。まず関連概念を定義し、OODの原因を調査し、自律システムの安全保証とOOD検知を困難にする要因を探る。本レビューは、MLの開発ライフサイクル全体で利用できる一連の技術を特定し、安全保証の論証を支えるためにそれらを用いることができるライフサイクル内の領域を提案する。また、システムおよび安全エンジニアがOOD検知をシステムのライフサイクルに統合する際に認識しておくべき複数の留意点（caveats）を論じる。最後に、多様な領域と応用にわたる自律システムの安全な開発と運用に向けた課題と今後の研究を概説して締めくくる。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Anomaly Detection: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "Generalized Out-of-Distribution Detection: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      }
+    ]
+  },
+  "2510.21171v4": {
+    "titleJa": "TokenCLIP：ゼロショット異常検知のためのトークン単位のプロンプト学習",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TokenCLIP",
+    "datasets": [],
+    "what": "未知の対象物に対するCLIPを用いたゼロショット異常検知において、単一のテキスト空間に全視覚トークンを対応させる従来手法の限界に対し、各トークンを最適輸送により直交する複数のテキスト部分空間へ動的に割り当てる適応フレームワークTokenCLIPを提案している。",
+    "whatEn": "Proposes TokenCLIP, a token-wise adaptation framework for zero-shot anomaly detection with CLIP on unseen objects, which dynamically assigns each visual token to orthogonal learnable textual subspaces via optimal transport instead of one shared textual space.",
+    "novel": "著者らは、単一のトークン非依存なテキスト空間への整列が異常の多様な意味を捉えるのを妨げるという問題に対し、直交する部分空間への最適輸送によるトークン単位の動的な整列を新規性として主張している。",
+    "novelEn": "The authors claim that aligning all visual tokens to a single textual space limits the capture of varied anomaly semantics, and propose token-wise dynamic alignment, formulated as optimal transport over orthogonal textual subspaces with top-k sparsification.",
+    "method": "学習可能なテキスト空間を直交する複数の部分空間に拡張し、画像内の各視覚トークンを意味的類似度に基づく最適輸送問題として部分空間の組み合わせへ割り当てる。得られた輸送計画をtop-kマスキングで疎にし、部分空間を異なる視覚領域に特化させる。",
+    "methodEn": "Expands a learnable textual space into orthogonal subspaces and assigns each visual token in an image to subspace combinations by solving an optimal transport problem guided by semantic similarity, then sparsifies the transport plan with top-k masking so that subspaces specialize in distinct visual regions.",
+    "validation": "アブストラクトでは、広範な実験により提案手法の優位性が示されたと述べられているが、用いたデータセット、評価指標、比較対象の詳細は記載されていない。",
+    "validationEn": "The abstract states that extensive experiments demonstrate the superiority of the method, but it does not name the datasets, metrics, or baseline methods.",
+    "discussion": "アブストラクトには、計算コスト、最適輸送の解の安定性、部分空間数やtop-kの値に対する感度、適用対象の制約に関する記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations and gives no details on computational cost, the sensitivity to the number of subspaces or the top-k value, or constraints on application domains.",
+    "abstractJa": "未知の対象物に対する異常検知のためにCLIPを適応させることは、ゼロショットの方式で強い可能性を示している。しかし、既存手法は通常、多様な対象物やドメインにわたる視覚的意味を整列させるために単一のテキスト空間に依存している。この無差別な整列は、モデルが多様な異常の意味を正確に捉えることを妨げる。我々はTokenCLIPを提案する。これは、きめ細かな異常学習のために、視覚的な要素と学習可能なテキスト空間とのあいだで動的な整列を可能にするトークン単位の適応フレームワークである。すべての視覚トークンを単一のトークン非依存なテキスト空間に写像するのではなく、TokenCLIPは各トークンを、その視覚的特徴を表現するカスタマイズされたテキスト部分空間に整列させる。各トークンに一意の学習可能なテキスト空間を明示的に割り当てることは計算上困難であり、最適化も不十分になりやすい。そこで我々は、テキスト空間を直交する部分空間の集合へと拡張し、意味的な親和性に導かれて各トークンを部分空間の組み合わせに動的に割り当てる。これにより、カスタマイズされ効率的なトークン単位の適応が同時に実現される。この目的のため、動的な整列を最適輸送問題として定式化し、画像内のすべての視覚トークンを意味的類似度に基づいてテキスト部分空間へ輸送する。最適輸送の輸送制約は、部分空間全体にわたる十分な最適化を保証し、それらが異なる意味に焦点を当てるよう促す。この問題を解くことで、各トークンを意味的に関連する部分空間へ適応的に割り当てる輸送計画が得られる。その後、輸送計画を疎にするためにtop-kマスキングが適用され、部分空間を異なる視覚領域に特化させる。広範な実験により、提案手法の優位性が示される。",
+    "nextReads": [
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      }
+    ]
+  },
+  "2510.20930v1": {
+    "titleJa": "セキュリティログからATT&CKへ：LLMによる高次の脅威理解と認知特性の推定",
+    "domain": "structured",
+    "setting": null,
+    "task": "脅威理解",
+    "taskEn": "Threat Understanding",
+    "proposedMethod": null,
+    "datasets": [
+      "Suricata IDS logs"
+    ],
+    "what": "侵入検知システム（IDS）Suricataのログを大規模言語モデル（LLM）で解析し、攻撃者の行動をMITRE ATT&CKの手法に対応づけるとともに、攻撃者の戦略に潜む認知特性を推定する将来研究への基盤を示している。",
+    "whatEn": "Uses LLMs to analyze Suricata IDS logs and map attacker actions to MITRE ATT&CK techniques, with a strategy-driven prompt system that segments logs into behavioral phases, and lays groundwork for inferring cognitive traits behind attacker strategies.",
+    "novel": "著者らは、ネットワーク層のイベントを高次の攻撃戦略に写像することで、パケットレベルのログと攻撃者の戦略的意図を結びつける点を主張している。攻撃者の行動には認知バイアスが反映されているという仮説に基づき、認知適応型サイバー防御への道筋を示している。",
+    "novelEn": "The authors claim to bridge packet-level logs and strategic attacker intent by mapping network-layer events to high-level attacker strategies, grounded in the hypothesis that attacker behavior reflects cognitive biases, as a pathway toward cognitive-adaptive cyber defense.",
+    "method": "戦略駆動型のプロンプトシステムで大量のネットワークログを行動フェーズに効率的に分割し、各フェーズにもっともらしいATT&CK手法と背後の認知的動機をLLMに関連づけさせる。ツール切り替え、プロトコル遷移、ピボットパターンといった行動シグナルを解釈する。",
+    "methodEn": "A strategy-driven prompt system segments large volumes of network logs into behavioral phases and has the LLM associate each phase with likely ATT&CK techniques and underlying cognitive motives, interpreting behavioral signals such as tool switching, protocol transitions and pivot patterns.",
+    "validation": "アブストラクトでは、LLMがパケットレベルのログと戦略的意図のあいだの意味的ギャップを埋められることを結果が示したと述べられているが、評価データの規模、指標、正解との比較方法の詳細は記載されていない。",
+    "validationEn": "The abstract states that results demonstrate LLMs can bridge the semantic gap between packet-level logs and strategic intent, but it gives no details on evaluation data size, metrics, or comparison against ground truth.",
+    "discussion": "アブストラクトでは、認知特性の推定は将来の研究に向けた基盤として位置づけられており、検証済みの結論ではない。LLMの推論の正確性、プロンプト結果の再現性、実運用への適用性については記載されていない。",
+    "discussionEn": "The abstract frames cognitive trait inference as groundwork for future work rather than a validated result; it does not address LLM inference accuracy, the reproducibility of prompt outputs, or operational deployment.",
+    "abstractJa": "サイバーセキュリティにおける敵対的な振る舞いの理解は、従来、高次のインテリジェンスレポートや攻撃チェーンの手作業による解釈に依存してきた。しかし、リアルタイムの防御には、侵入検知システム（IDS）のログなどの低次のシステムテレメトリから、攻撃者の意図や認知戦略を直接推定する能力が必要である。本論文では、大規模言語モデル（LLM）を活用してSuricata IDSログを解析し、MITRE ATT&CKの手法の観点から攻撃者の行動を推定する新しい枠組みを提案する。我々のアプローチは、攻撃者の振る舞いには損失回避、リスク許容度、目標持続性などの基礎となる認知バイアスが反映されており、ログの系列を注意深く観察することで抽出・モデル化できるという仮説に基づいている。これは、行動適応型サイバー防御と認知特性の推定に関する将来の研究の基盤を築くものである。我々は、大量のネットワークログデータを高い効率で異なる行動フェーズに分割するための戦略駆動型のプロンプトシステムを開発し、LLMが各フェーズをもっともらしい手法と基礎となる認知的動機に関連づけられるようにする。ネットワーク層のイベントを高次の攻撃戦略に写像することにより、本手法は、ツール切り替え、プロトコル遷移、ピボットパターンといった行動シグナルが、心理学的に意味のある意思決定の局面にどのように対応するかを明らかにする。結果は、LLMがパケットレベルのログと戦略的意図のあいだの意味的ギャップを埋められることを示しており、認知適応型サイバー防御に向けた道筋を提供する。キーワード：認知サイバーセキュリティ、大規模言語モデル（LLM）、サイバー心理学、侵入検知システム（IDS）、MITRE ATT&CK、認知バイアス",
+    "nextReads": [
+      {
+        "label": "Prospect Theory: An Analysis of Decision under Risk (1979)",
+        "id": null
+      },
+      {
+        "label": "MITRE ATT&CK: Design and Philosophy (2018)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      }
+    ]
+  }
+}

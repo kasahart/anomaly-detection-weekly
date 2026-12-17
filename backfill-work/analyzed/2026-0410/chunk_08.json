@@ -1,0 +1,255 @@
+{
+  "2604.22781v1": {
+    "titleJa": "BiTA：コンピュータネットワークにおけるアラート予測のための時間グラフネットワーク枠組みにおける双方向GRU-Transformer集約器",
+    "domain": "structured",
+    "setting": null,
+    "task": "アラート予測",
+    "taskEn": "Alert Prediction",
+    "proposedMethod": "BiTA",
+    "datasets": [],
+    "what": "時間グラフネットワーク（TGN）の時間集約関数を、双方向GRUとTransformerを組み合わせた集約器に置き換え、ネットワーク上の将来のアラートを予測する手法を提案している。",
+    "whatEn": "Replaces the temporal aggregation function of a Temporal Graph Network with a bidirectional GRU-Transformer aggregator to predict future alerts in computer networks.",
+    "novel": "著者らは、既存のTGN手法が単方向または単一機構の時間集約に依存しており、攻撃行動に見られる再帰的で多スケールの時間的パターンを捉えきれないと指摘し、TGNのメモリおよびメッセージ伝播構造を保持したまま集約関数のみを再設計した点を新規性として主張している。",
+    "novelEn": "The authors argue that existing TGN methods rely on unidirectional or single-mechanism temporal aggregation and cannot capture recursive, multi-scale patterns in attacks, and claim novelty in redesigning only the aggregation function while preserving the original TGN memory and message-passing structure.",
+    "method": "各ノードの時間的近傍について、双方向の逐次依存性と長距離の文脈関係を同時に符号化する集約器BiTAを用い、TGNの枠組みの中でその出力を既存の構造に組み込む。",
+    "methodEn": "For each node's temporal neighborhood, BiTA jointly encodes bidirectional sequential dependencies and long-range contextual relations, and its output is integrated into the original TGN memory and message-passing structure.",
+    "validation": "実世界のアラートデータセットにおいて、AUC、平均適合率、平均逆順位、カテゴリ別の予測精度などの指標で最先端の時間グラフモデルと比較して有意な改善を示し、トランスダクティブおよびインダクティブの両設定でベースラインを上回ったと報告している。",
+    "validationEn": "On real-world alert datasets, the authors report significant improvements over state-of-the-art temporal graph models in AUC, average precision, mean reciprocal rank, and per-category accuracy, outperforming baselines under both transductive and inductive settings.",
+    "discussion": "アブストラクトには、使用した実データセットの名称や規模、計算コスト、リアルタイム運用での遅延に関する具体的な記載はない。解釈可能性についての主張は、アブストラクトの範囲では具体的に示されていない。",
+    "discussionEn": "The abstract does not name the alert datasets or report their scale, computational cost, or real-time latency; the claimed interpretability is not detailed in the abstract.",
+    "abstractJa": "コンピュータネットワークにおける能動的なアラート予測は、進化するサイバー脅威を緩和し、適時の防御行動を可能にするうえで極めて重要である。時間グラフニューラルネットワーク（TGN）は、時間とともに変化する相互作用をモデル化するための原理的な枠組みを提供するが、既存のTGNに基づく手法は、主に単方向または単一機構の時間集約に依存しており、実世界の攻撃行動に一般的に見られる再帰的で多スケールの時間的パターンを捉える能力が制限されている。本論文では、時間グラフ学習のための双方向ゲート付き再帰ユニット-Transformer集約器BiTAを提案する。BiTAは、より深いまたは高容量のモデルを導入するのではなく、TGNの枠組みにおける時間集約関数を再設計する。各ノードの時間的近傍について、双方向の逐次依存性と長距離の文脈関係を同時に符号化することで、異なるスケールでの相補的な時間的推論を可能にし、元のTGNのメモリおよびメッセージ伝播構造を保持する。実世界のアラートデータセットでBiTAを評価し、曲線下面積、平均適合率、平均逆順位、カテゴリ別の予測精度といった主要な性能指標において、最先端の時間グラフモデルと比較して有意な改善を示す。BiTAは、トランスダクティブ設定とインダクティブ設定の両方でベースラインを上回り、動的なネットワーク環境における頑健性と汎化能力を示している。BiTAは、リアルタイムのサイバー脅威予測に向けて、拡張性と解釈可能性を備えた枠組みであり、より知的で適応的な侵入検知システムへの道を開くものである。",
+    "nextReads": [
+      {
+        "label": "Temporal Graph Networks for Deep Learning on Dynamic Graphs (2020)",
+        "id": null
+      },
+      {
+        "label": "Inductive Representation Learning on Temporal Graphs (2020)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2604.03040v2": {
+    "titleJa": "QVAD：効率的かつ学習不要な映像異常検知のための質問中心のエージェント型枠組み",
+    "domain": "video",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "QVAD",
+    "datasets": [
+      "UCF-Crime",
+      "XD-Violence",
+      "UBNormal",
+      "ComplexVAD"
+    ],
+    "what": "局所のLLMエージェントが視覚的文脈に基づいて問い合わせを反復的に改良し、より小さな局所VLMから高精度なキャプションと意味推論を引き出すことで、学習不要の映像異常検知を行う手法を提案している。",
+    "whatEn": "Proposes QVAD, a question-centric agentic framework in which a local LLM agent iteratively refines queries based on visual context to guide a smaller local VLM toward high-fidelity captions and semantic reasoning for training-free video anomaly detection.",
+    "novel": "著者らは、静的な問い合わせを動的な対話に置き換える「プロンプト更新」の仕組みにより、大規模な基盤モデルに頼らずに軽量モデルの潜在能力を引き出せることを主張している。",
+    "novelEn": "The authors claim that a 'prompt-updating' mechanism, which turns static inquiry into a dynamic VLM-LLM dialogue, unlocks the latent capabilities of lightweight models without parameter updates.",
+    "method": "局所LLMエージェントが視覚的文脈に基づき問い合わせを反復的に改良し、小型の局所VLMがそれに応じてキャプションと意味推論を生成する。パラメータ更新は行わない。",
+    "methodEn": "A local LLM agent iteratively refines its queries based on visual context, and a smaller local VLM produces captions and semantic reasoning in response, without any parameter updates.",
+    "validation": "UCF-CrimeおよびXD-Violenceでは、学習不要の最先端手法と競合する性能を、はるかに少ないパラメータ数で達成したと報告している。UBNormalと単一シーンのComplexVADでは学習不要手法の中で最良の結果を示し、NVIDIA Jetson Orin Nanoのようなエッジデバイスでも動作可能な小さなメモリフットプリントであるとしている。",
+    "validationEn": "The authors report competitiveness with state-of-the-art training-free methods on UCF-Crime and XD-Violence using a fraction of their parameters, the best results among training-free methods on UBNormal and ComplexVAD, and a small memory footprint that runs on edge devices such as the NVIDIA Jetson Orin Nano.",
+    "discussion": "アブストラクトでは、既存の大規模基盤モデルとの比較は競合とされるにとどまり、一部のデータセットでは優位性が示されていない点に注意が必要である。検知の遅延や誤検知率に関する具体的な記載はない。",
+    "discussionEn": "On UCF-Crime and XD-Violence the abstract claims only competitiveness rather than superiority, and it does not report latency or false-alarm rates.",
+    "abstractJa": "映像異常検知（VAD）は、異常が開集合の性質を持つため、コンピュータビジョンにおける根本的な課題である。近年の学習不要の手法は、視覚言語モデル（VLM）を用いて有望な結果を示しているが、静的なプロンプトの曖昧さを補うために、大規模で資源を多く消費する基盤モデルに依存することが多い。本研究では、VADのボトルネックはモデルの容量そのものではなく、問い合わせの静的な性質にあると主張する。そこで、VLMとLLMの相互作用を動的な対話として扱う、質問中心のエージェント型枠組みQVADを提案する。視覚的文脈に基づいて問い合わせを反復的に改良することで、局所のLLMエージェントは、より小さな局所VLMを導き、パラメータ更新なしに高精度なキャプションと正確な意味推論を生成させる。この「プロンプト更新」の仕組みは、軽量モデルの潜在能力を効果的に引き出す。QVADは、UCF-CrimeおよびXD-Violenceにおいて、最先端の学習不要手法と競合しつつ、そのパラメータのごく一部のみを使用する。また、UBNormalおよび単一シーンのComplexVADデータセットでは、学習不要の手法の中で最良の結果を達成する。そのメモリフットプリントの小ささにより、NVIDIA Jetson Orin Nanoのようなエッジデバイス上での動作が可能である。",
+    "nextReads": [
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Learning Temporal Regularity in Video Sequences (2016)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2604.02871v1": {
+    "titleJa": "SPG：ゼロショット異常検知のためのスパースオートエンコーダを用いたスパース投影ガイド",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SPG",
+    "datasets": [
+      "MVTec AD",
+      "VisA"
+    ],
+    "what": "凍結された基盤モデルの特徴を用い、ラベル付きの補助データセットのみで学習したスパース係数により、未知の対象カテゴリにプロンプトなしで異常を検知・セグメンテーションする手法を提案している。",
+    "whatEn": "Proposes Sparse-Projected Guides (SPG), a prompt-free framework that learns sparse guide coefficients in a Sparse Autoencoder latent space on frozen foundation model features, trained only on a labeled auxiliary dataset and deployed to unseen categories.",
+    "novel": "著者らは、既存のプロンプトベース手法が手作業または学習されたプロンプト埋め込みを参照ベクトルとして用いるのに対し、SAEの辞書から正常と異常のガイドベクトルを生成するプロンプトフリーの枠組みを主張している。",
+    "novelEn": "The authors contrast their approach with prompt-based methods and claim novelty in generating normal and anomaly guide vectors from an SAE dictionary without prompt embeddings, with the learned coefficients traceable to a small set of dictionary atoms.",
+    "method": "パッチトークン特徴でSAEを学習し、その後バックボーンとSAEを凍結したまま、補助データセットのピクセル単位マスクを用いてガイド係数のみを最適化する二段階の学習戦略を取る。",
+    "methodEn": "A two-stage strategy first trains a Sparse Autoencoder on patch-token features, then freezes the backbone and SAE and optimizes only the guide coefficients using pixel-level masks from the auxiliary dataset.",
+    "validation": "MVTec ADおよびVisAでのクロスデータセットのゼロショット設定で、画像レベルの検出では競争力のある性能、ピクセルレベルのセグメンテーションでは強い性能を報告している。DINOv3を用いた場合は比較手法の中で最も高いピクセルレベルAUROCを達成し、OpenCLIP（ViT-L/14@336px）でも結果を報告している。",
+    "validationEn": "Under cross-dataset zero-shot settings on MVTec AD and VisA, the authors report competitive image-level detection and strong pixel-level segmentation, with the highest pixel-level AUROC among compared methods when using DINOv3, and additional results with OpenCLIP.",
+    "discussion": "アブストラクトでは、画像レベルの検出は「競争力がある」とされるにとどまり、すべての指標で優位とは述べられていない。補助データセットの選び方や対象カテゴリとの類似性による影響についての具体的な記載はない。",
+    "discussionEn": "Image-level detection is described only as competitive rather than superior, and the abstract does not discuss how the choice or similarity of the auxiliary dataset affects results.",
+    "abstractJa": "本研究は、凍結された基盤モデルの特徴を用いたゼロショットの異常検知とセグメンテーションを検討する。すべての学習可能なパラメータは、ラベル付きの補助データセットのみで学習され、対象領域への適応を行うことなく未知の対象カテゴリに展開される。既存のプロンプトベースの手法は、正常と異常の状態に対する参照ベクトルとして、手作業または学習されたプロンプト埋め込みを用いる。本研究では、スパースオートエンコーダ（SAE）の潜在空間においてスパースなガイド係数を学習し、SAE辞書を介して正常と異常のガイドベクトルを生成する、プロンプトフリーの枠組みSparse-Projected Guides（SPG）を提案する。SPGは、補助データセットに対して二段階の学習戦略を用いる。（i）パッチトークン特徴に対してSAEを学習し、（ii）補助データセットのピクセル単位マスクを用いて、バックボーンとSAEを凍結したままガイド係数のみを最適化する。MVTec ADおよびVisAでのクロスデータセットのゼロショット設定では、SPGは競争力のある画像レベルの検出と、強力なピクセルレベルのセグメンテーションを達成する。DINOv3を用いた場合、SPGは比較手法の中で最も高いピクセルレベルAUROCを達成する。また、バックボーンをCLIPベースのベースラインに合わせるため、OpenCLIP（ViT-L/14@336px）を用いたSPGの結果も報告する。さらに、学習されたガイド係数は、少数の辞書の原子に判断を遡らせることができ、カテゴリに共通な要因とカテゴリ固有の要因を明らかにする。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2604.22777v1": {
+    "titleJa": "多忠実度デジタルツインとFMEAの知識強化に基づく汎用航空機の知的故障診断手法",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "JSBSimによるデジタルツインで生成したエンジン健全性データに、FMEAに基づく故障注入と多忠実度の残差特徴を組み合わせ、20の故障クラスを分類し、大規模言語モデルで解釈可能な診断レポートを生成する枠組みを提案している。",
+    "whatEn": "Proposes a fault diagnosis framework for general aviation aircraft that combines a JSBSim-based digital twin, FMEA-driven fault injection, multi-fidelity residual features, a 1D-CNN classifier over 20 fault classes, and an FMEA-enhanced LLM that generates interpretable reports.",
+    "novel": "著者らは、残差特徴の品質が分類器のアーキテクチャよりも診断性能に約5倍寄与するという知見から、「残差品質優先」という設計原則を提示した点を新規性として主張している。",
+    "novelEn": "The authors claim that residual feature quality contributes approximately 5x more to diagnostic performance than classifier architecture, establishing a 'residual quality first' design principle.",
+    "method": "高忠実度の飛行力学シミュレーションで23チャネルのエンジン監視データを生成し、FMEAに基づく三層の故障注入で19種類のエンジン故障をモデル化する。対称的なミラー残差とGRU代理モデル残差を計算し、1D-CNNで20クラスの故障を分類、その結果をFMEAの知識で強化したLLMによって報告書にする。",
+    "methodEn": "A high-fidelity flight dynamics simulation generates 23-channel engine monitoring data, an FMEA-based three-layer engine injects 19 fault types, paired-mirror and GRU surrogate residuals are computed, a 1D-CNN classifies 20 fault classes, and an FMEA-enhanced LLM produces natural-language reports.",
+    "validation": "ペアミラー残差方式は20クラス課題で96.2%のMacro-F1を達成し、GRU代理モデル方式は性能低下0.6%のみで推論を4.3倍高速化したと報告している。24の方式を比較した結果、残差特徴の品質が分類器構造よりも約5倍寄与したとされる。",
+    "validationEn": "The paired-mirror residual scheme reaches a Macro-F1 of 96.2% on the 20-class task, the GRU surrogate scheme gives 4.3x inference acceleration at only 0.6% performance cost, and a comparison of 24 schemes is reported to show residual quality contributes about 5x more than classifier architecture.",
+    "discussion": "アブストラクトでは、診断は実データではなくシミュレーションで生成したデータで評価されている。実機の故障データとの乖離や、LLMが生成する報告書の正確さに関する検証は具体的に示されていない。",
+    "discussionEn": "The evaluation relies on simulation-generated data; the abstract does not address discrepancies with real fault data or verify the accuracy of the LLM-generated reports.",
+    "abstractJa": "汎用航空機の故障診断は、実際の故障データの不足、多様な故障の種類、微弱な故障の特徴といった課題に直面している。本論文は、高忠実度の飛行力学シミュレーション、FMEAに基づく故障注入、多忠実度の残差特徴抽出、大規模言語モデル（LLM）による解釈可能な報告書生成の四つのモジュールを統合した、多忠実度デジタルツインに基づく知的故障診断の枠組みを提案する。デジタルツインはJSBSimの六自由度飛行力学エンジンを用いて構築され、準経験的なセンサ合成式により23チャネルのエンジン健全性監視データを生成する。故障モード影響解析（FMEA）に基づく三層の故障注入エンジンは、19種類のエンジン故障の物理的な因果伝播をモデル化する。多忠実度の残差計算の枠組みとして、対になったミラー残差とGRU代理予測残差を提案する。高忠実度の経路では、初期条件が同一の公称ミラー軌道を用いて、クリーンな故障偏差信号を得る。低忠実度の経路では、多段予測のGRU代理モデルを通じてオンラインでリアルタイムの残差を計算する。1D-CNN分類器が20の故障クラスのエンドツーエンドの診断を行う。FMEAの知識で強化されたLLM診断報告エンジンは、分類結果、残差の証拠、領域の因果知識を融合し、解釈可能な自然言語の報告書を生成する。実験では、ペアミラー残差方式が20クラス課題でMacro-F1 96.2%を達成し、GRU代理モデル方式は性能低下0.6%のみで推論を4.3倍高速化することが示された。24の方式を比較した結果、残差特徴の品質は分類器の構造よりも診断性能に約5倍寄与しており、「残差品質優先」という設計原則が確立されている。",
+    "nextReads": [
+      {
+        "label": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation (2014)",
+        "id": null
+      },
+      {
+        "label": "Digital Twin: Enabling Technologies, Challenges and Open Research (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Fault Diagnosis of Rotating Machinery: A Survey (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2604.02549v1": {
+    "titleJa": "カナダ市場向けの金融異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "TSX-60"
+    ],
+    "what": "位相的データ解析（TDA）、主成分分析（PCA）、ニューラルネットワークの三種類の手法を、TSX-60の株価データに適用してカナダ株式市場の重大な金融ストレス事象を検出する性能を比較している。",
+    "whatEn": "Compares topological data analysis, PCA, and neural-network-based methods on TSX-60 stock data to identify major financial stress events in the Canadian stock market.",
+    "novel": "アブストラクトでは、新規性について明示的な主張は述べられていない。TDAが金融ストレスの検出に有効であることから、大域的な位相的性質が金融ストレス事象の識別に意味を持つ可能性を示唆している。",
+    "novelEn": "The abstract does not explicitly claim a new method; it suggests that global topological properties are meaningful for distinguishing financial stress events, based on TDA's observed effectiveness.",
+    "method": "TSX-60の株価データに対して、位相的データ解析、主成分分析、GlocalKDやOne-Shot GIN(E)などのニューラルネットワークに基づく手法を適用し、金融ストレス事象の検出性能を比較する。",
+    "methodEn": "Topological data analysis, principal component analysis, and neural-network methods such as GlocalKD and One-Shot GIN(E) are applied to TSX-60 data to compare their performance in detecting financial stress events.",
+    "validation": "ニューラルネットワークに基づく手法（GlocalKDおよびOne-Shot GIN(E)）とTDA手法が最も強い性能を示したと報告している。",
+    "validationEn": "The authors report that neural-network-based methods (GlocalKD and One-Shot GIN(E)) and TDA methods achieve the strongest performance.",
+    "discussion": "アブストラクトには、評価したデータの期間、評価指標、ストレス事象の正解定義、他市場への一般化可能性に関する具体的な記載はない。",
+    "discussionEn": "The abstract does not state the evaluation period, metrics, ground-truth definition of stress events, or generalization to other markets.",
+    "abstractJa": "本研究では、金融異常を検出するための三種類の手法、すなわち位相的データ解析（TDA）、主成分分析（PCA）、ニューラルネットワークに基づく手法の性能を評価する。これらの手法をTSX-60のデータに適用し、カナダの株式市場における主要な金融ストレス事象を特定する。GlocalKDやOne-Shot GIN(E)などのニューラルネットワークに基づく手法と、TDA手法が最も強い性能を達成することを示す。TDAが金融異常の検出に有効であることは、大域的な位相的性質が金融ストレス事象を区別するうえで意味を持つことを示唆している。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      },
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      },
+      {
+        "label": "Topological Data Analysis for Time Series Analysis (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2604.02445v3": {
+    "titleJa": "時系列異常検知のためのMatrix Profile：TSB-AD上の再現可能なオープンソースベンチマーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MMPAD",
+    "datasets": [
+      "TSB-AD"
+    ],
+    "what": "Matrix Profileに基づく異常検知のオープンソース実装MMPADを、単変量と多変量の時系列を含むベンチマークTSB-ADに提出し、その設定と結果を報告する技術報告である。",
+    "whatEn": "A technical report documenting the open-source Matrix Profile for Anomaly Detection (MMPAD) submission to the TSB-AD benchmark, which covers univariate and multivariate time series, including its released implementation, hyperparameters, and results.",
+    "novel": "著者らは、ベンチマーク性能はバニラな最近傍プロファイル以外の設計選択に依存するとし、再現可能な参照実装と、単変量・多変量の各トラックに対するハイパーパラメータおよび結果の公開を貢献として挙げている。",
+    "novelEn": "The authors note that benchmark performance depends on design choices beyond a vanilla nearest-neighbor profile, and contribute a reproducible reference implementation with track-specific hyperparameters and results for MP-based anomaly detection on TSB-AD.",
+    "method": "事前に並べ替えた多次元集約、繰り返し現れる異常に対する除外帯を考慮したk近傍探索、移動平均による後処理を組み合わせ、単変量と多変量のトラックそれぞれで設定したハイパーパラメータで動作させる。",
+    "methodEn": "The system combines pre-sorted multidimensional aggregation, exclusion-zone-aware k-nearest-neighbor retrieval for repeated anomalies, and moving-average post-processing, with separate hyperparameters for univariate and multivariate tracks.",
+    "validation": "TSB-ADのベンチマーク結果を集計リーダーボード上で報告し、データセットの特性ごとの性能についても分析していると述べている。",
+    "validationEn": "The authors report benchmark results on the aggregate leaderboard and analyze performance across specific dataset characteristics on TSB-AD.",
+    "discussion": "アブストラクトには、具体的な順位や数値、他手法との比較の詳細、計算コストに関する具体的な記載はない。結果の解釈は、データセット特性による分析の範囲に限られる。",
+    "discussionEn": "The abstract does not give specific rankings, numeric results, detailed comparisons with other methods, or computational cost.",
+    "abstractJa": "Matrix Profile（MP）手法は、距離に基づく時系列異常検知の解釈可能でスケーラブルな手法群であるが、強力なベンチマーク性能は、素朴な最近傍プロファイルを超える設計上の選択に依存している。本技術報告は、単変量と多変量の両方の時系列を対象とするベンチマークであるTSB-ADへの、オープンソースのMatrix Profile異常検知（MMPAD）による提出を記録する。提出されたシステムは、事前に並べ替えた多次元集約、繰り返し現れる異常に対する除外帯を考慮した効率的なk近傍（kNN）検索、および移動平均による後処理を組み合わせたものである。MPに基づく異常検知の再現可能な参照基準として、公開された実装、単変量と多変量のトラックのハイパーパラメータ設定、および対応するベンチマーク結果を詳述する。さらに、集約リーダーボード上での性能と、特定のデータセット特性にわたる性能を分析する。オープンソースの実装は、https://github.com/mcyeh/mmpad_tsb で公開されている。",
+    "nextReads": [
+      {
+        "label": "Matrix Profile I: All Pairs Similarity Joins for Time Series (2016)",
+        "id": null
+      },
+      {
+        "label": "The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark (2024)",
+        "id": null
+      },
+      {
+        "label": "TSB-UAD: An End-to-End Benchmark Suite for Univariate Time-Series Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2604.03104v1": {
+    "titleJa": "AlertStar：ハイパーリレーショナル知識グラフ上の経路を考慮したアラート予測",
+    "domain": "structured",
+    "setting": null,
+    "task": "攻撃予測",
+    "taskEn": "Alert Prediction",
+    "proposedMethod": "AlertStar",
+    "datasets": [
+      "Warden",
+      "UNSW-NB15"
+    ],
+    "what": "ネットワークアラートをハイパーリレーショナル知識グラフとしてモデル化し、攻撃者と被害者の間の経路推論でアラートを予測する一連のモデル（HR-NBFNet、AlertStar、HR-NBFNet-CQなど）を提案している。",
+    "whatEn": "Models network alerts as hyper-relational knowledge graphs and proposes a family of models (including HR-NBFNet, AlertStar, and HR-NBFNet-CQ) that predict alerts through qualifier-aware path reasoning between attacker and victim nodes.",
+    "novel": "著者らは、通常の二項の知識グラフ補完では破棄される流量メタデータを修飾子として扱い、経路推論を統合したハイパーリレーショナル予測を提案した点、およびAlertStarが全体の伝播なしで局所的な修飾子融合により効率化を図った点を主張している。",
+    "novelEn": "The authors claim that treating flow-level metadata as qualifiers within hyper-relational prediction preserves contextual richness, and that AlertStar achieves efficiency by fusing qualifier and path information locally in embedding space instead of full graph propagation.",
+    "method": "ネットワークアラートを修飾子付きの文（h, r, t, Q）として表現し、修飾子を考慮した多段経路推論（HR-NBFNet）およびその多タスク版を用いる。AlertStarは交差注意と学習された経路合成によって修飾子と構造的経路情報を埋め込み空間で融合する。",
+    "methodEn": "Network alerts are represented as qualified statements (h, r, t, Q); HR-NBFNet performs qualifier-aware multi-hop path reasoning with a multi-task variant, while AlertStar fuses qualifier context and path structure in embedding space via cross-attention and learned path composition.",
+    "validation": "WardenおよびUNSW-NB15のベンチマークで、三つの修飾子密度の条件下で帰納的に評価し、AlertStarとMT-AlertStarがMR、MRR、Hits@kにおいて優れた性能を達成したと報告している。",
+    "validationEn": "Evaluated inductively on the Warden and UNSW-NB15 benchmarks across three qualifier-density regimes, AlertStar and MT-AlertStar are reported to achieve superior MR, MRR, and Hits@k.",
+    "discussion": "アブストラクトには、ベンチマーク外の実ネットワークへの適用性、攻撃の時系列的な変化への対応、および計算資源の詳細に関する具体的な記載はない。",
+    "discussionEn": "The abstract does not address applicability to live networks outside the benchmarks, handling of evolving attack patterns over time, or detailed computational resources.",
+    "abstractJa": "サイバー攻撃は規模と巧妙さの両面で増大し続けているが、既存のネットワーク侵入検知手法には、攻撃者と被害者の相互作用に対する経路推論に必要な意味的な深さが欠けている。本研究では、まずネットワークアラートを知識グラフとしてモデル化し、ハイパーリレーショナルなアラート予測を、各ネットワークアラートを修飾された文（h, r, t, Q）として表現するハイパーリレーショナル知識グラフ補完（HR-KGC）問題として定式化する。ここで、hとtは送信元と宛先のIPアドレス、rは攻撃種別を表し、Qは時刻、ポート、プロトコル、攻撃強度などの流量レベルのメタデータを符号化する。これは、文脈的な豊かさを破棄してしまう標準的な二項の知識グラフ補完（h, r, t）を超えるものである。本研究は、三つの貢献にわたる五つのモデルを提案する。第一に、Neural Bellman-Fordネットワークをハイパーリレーショナル設定に拡張したHR-NBFNetは、修飾子を考慮した多段経路推論を行い、その多タスク版MT-HR-NBFNetは、一回の走査で尾ノード、関係、修飾子の値を同時に予測する。第二に、AlertStarは修飾子の文脈と構造的な経路情報を、交差注意と学習された経路合成により埋め込み空間で完全に融合し、その多タスク拡張MT-AlertStarは知識グラフ全体の伝播の負担を排除する。第三に、HR-NBFNet-CQは修飾子を考慮した表現を拡張して、一階述語論理の複雑な問いに答える。これには一ホップ、二ホップの連鎖、二つの錨の交差、および和集合が含まれ、アラート知識グラフ上での複数条件の脅威推論を可能にする。WardenおよびUNSW-NB15ベンチマークで、三つの修飾子密度の条件下で帰納的に評価した結果、AlertStarとMT-AlertStarはMR、MRR、Hits@kにおいて優れた性能を達成した。これは、ハイパーリレーショナルなアラート予測において、局所的な修飾子融合が、大域的な経路伝播で十分であり、かつより効率的であることを示している。",
+    "nextReads": [
+      {
+        "label": "Neural Bellman-Ford Networks: A General Graph Neural Network Framework for Link Prediction (2021)",
+        "id": null
+      },
+      {
+        "label": "Message Passing for Hyper-Relational Knowledge Graphs (2020)",
+        "id": null
+      },
+      {
+        "label": "UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems (2015)",
+        "id": null
+      }
+    ]
+  }
+}

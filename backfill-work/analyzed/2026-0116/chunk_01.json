@@ -1,0 +1,285 @@
+{
+  "2601.10407v1": {
+    "titleJa": "CS-GBA：オフライン強化学習に対する重要サンプルベースの勾配誘導バックドア攻撃",
+    "domain": "general",
+    "setting": null,
+    "task": "バックドア攻撃",
+    "taskEn": "Backdoor Attack",
+    "proposedMethod": "CS-GBA",
+    "datasets": [
+      "D4RL"
+    ],
+    "what": "静的データセットから方策を学習するオフライン強化学習に対するバックドア攻撃を扱い、CQLなどの安全制約付きアルゴリズムに対して、効果的かつ検知されにくい攻撃を提案している。高いTD誤差を持つ重要サンプルへ汚染を集中させ、相関を崩すトリガーと勾配誘導による行動生成を組み合わせたフレームワークCS-GBAを提示している。",
+    "whatEn": "Studies backdoor attacks on offline reinforcement learning, which learns policies from static datasets, and proposes CS-GBA to achieve high stealthiness and destructiveness under a strict poisoning budget against safety-constrained algorithms such as CQL. The method concentrates poisoning on high-TD-error critical samples, uses a correlation-breaking trigger to evade OOD detection, and generates worst-case actions via gradient guidance.",
+    "novel": "著者らは、ランダムな汚染や分布外（OOD）トリガーといった既存手法の限界に対し、TD誤差の大きい重要サンプルへの攻撃予算の集中、状態特徴の物理的な排他性を利用した相関破壊型トリガー、Qネットワークの勾配を用いたデータ多様体内での最悪行動探索という点で新規性を主張している。",
+    "novelEn": "The authors claim novelty in concentrating a strict poisoning budget on critical high-TD-error transitions, a correlation-breaking trigger that evades OOD detection by exploiting the mutual exclusivity of state features, and gradient-guided action generation that replaces conventional label inversion.",
+    "method": "TD誤差に基づく適応的な重要サンプル選択により汚染対象を決め、状態特徴の相関を崩すトリガーを埋め込み、被害者のQネットワークの勾配を用いてデータ多様体上の最悪行動を生成することでバックドアを構成する。",
+    "methodEn": "Adaptively selects critical transitions with high TD errors for poisoning, embeds a correlation-breaking trigger derived from state-feature boundaries, and generates worst-case actions on the data manifold using the victim Q-network's gradient.",
+    "validation": "D4RLベンチマークでの実験により、代表的な安全制約付きアルゴリズムに対して、最先端のベースラインを上回る高い攻撃成功率を、5%という少ない汚染予算で達成したと報告している。また、クリーン環境ではエージェントの性能が維持されたとされる。",
+    "validationEn": "Experiments on D4RL benchmarks reportedly show significantly higher attack success rates than state-of-the-art baselines against representative safety-constrained algorithms with a 5% poisoning budget, while performance in clean environments is maintained.",
+    "discussion": "アブストラクトには、既存の防御手法に対する耐性や、攻撃の検知可能性に関する詳細な評価は記載されていない。また、データセットごとの詳細な数値や計算コストも記載されていない。",
+    "discussionEn": "The abstract does not report evaluations against defense mechanisms or detailed per-dataset results, and it does not state computational cost or explicit limitations.",
+    "abstractJa": "オフライン強化学習は静的データセットから方策最適化を行うが、本質的にバックドア攻撃に対して脆弱である。既存の攻撃戦略は、非効率なランダム汚染と容易に検知可能な分布外（OOD）トリガーの使用により、CQLなどの安全制約付きアルゴリズムに対して苦戦することが多い。本論文では、厳しい予算の下で高い隠蔽性と破壊性を実現するために設計された新たなフレームワークCS-GBA（Critical Sample-based Gradient-guided Backdoor Attack）を提案する。TD（時間差）誤差の大きいサンプルが価値関数の収束にとって決定的であるという理論的知見を活用し、最も影響力の大きい遷移に攻撃予算を集中させる適応的な重要サンプル選択戦略を導入する。OOD検知を回避するため、状態特徴の物理的な相互排他性（例：95パーセンタイル境界）を利用して統計的に隠蔽されたままとどまる相関破壊型トリガー機構を提案する。さらに、従来のラベル反転を、被害者のQネットワークの勾配を用いてデータ多様体内で最悪ケースの行動を探索する勾配誘導型行動生成機構に置き換える。D4RLベンチマークでの実験結果は、本手法が最先端のベースラインを大幅に上回り、代表的な安全制約付きアルゴリズムに対して最小5%の汚染予算で高い攻撃成功率を達成しつつ、クリーンな環境でのエージェントの性能を維持することを示している。",
+    "nextReads": [
+      {
+        "label": "Conservative Q-Learning for Offline Reinforcement Learning (2020)",
+        "id": null
+      },
+      {
+        "label": "D4RL: Datasets for Deep Data-Driven Reinforcement Learning (2020)",
+        "id": null
+      },
+      {
+        "label": "Sparse Targeted Backdoor Attack Against Reinforcement Learning (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2601.10269v1": {
+    "titleJa": "CMAPSSにおける教師なしLSTMオートエンコーダによる早期故障検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "早期故障検知",
+    "taskEn": "Early Fault Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "NASA CMAPSS"
+    ],
+    "what": "ターボファンエンジンのrun-to-failureラベルを必要としない教師なし健全性監視フレームワークを提案し、NASA CMAPSSのセンサ時系列から早期の異常兆候を検出することを目指している。",
+    "whatEn": "Proposes an unsupervised health-monitoring framework for turbofan engines that does not require run-to-failure labels, aiming to detect early anomalous signs from NASA CMAPSS sensor streams.",
+    "novel": "著者らは、run-to-failureラベルを用いずに、運転条件の影響を回帰ベースの正規化で除去したうえで、各軌跡の健全な部分のみでLSTMオートエンコーダを学習し、手動調整されたルールなしにリアルタイムアラートを発する点を新規性として挙げている。",
+    "novelEn": "The authors claim the framework triggers real-time alerts from persistent reconstruction error without run-to-failure labels or hand-tuned rules, by removing operating-condition effects through regression-based normalisation and training only on the healthy portion of each trajectory.",
+    "method": "回帰ベースの正規化により運転条件の影響を除いたセンサ信号を入力とし、各軌跡の健全部分のみでLSTMオートエンコーダを学習する。再構成誤差が適応的なデータ駆動型閾値を超えて持続した場合に警報を発する。",
+    "methodEn": "Removes operating-condition effects from sensor streams via regression-based normalisation, trains an LSTM autoencoder only on the healthy part of each trajectory, and raises alerts when persistent reconstruction error exceeds an adaptive data-driven threshold.",
+    "validation": "ベンチマーク結果として、複数の運転条件にわたり高い再現率と低い誤警報率を示したと報告し、本手法が迅速に展開でき、多様な機材群に拡張可能であり、残存耐用寿命（RUL）モデルを補完する早期警戒層になり得ると主張している。",
+    "validationEn": "Benchmark results reportedly show high recall and low false-alarm rates across multiple operating regimes, with the authors arguing that the method can be deployed quickly, scale to diverse fleets, and complement Remaining Useful Life models as an early-warning layer.",
+    "discussion": "アブストラクトには、具体的な再現率や誤警報率の数値、比較対象の手法、閾値設定の詳細、およびLSTMの構造やハイパーパラメータは記載されていない。",
+    "discussionEn": "The abstract does not report specific recall or false-alarm values, comparison baselines, threshold-setting details, or LSTM architecture and hyperparameters.",
+    "abstractJa": "本論文は、run-to-failureラベルを必要としないターボファンエンジン向けの教師なし健全性監視フレームワークを紹介する。まず、NASA CMAPSSのセンサ時系列から回帰ベースの正規化により運転条件の影響を除去する。その後、各軌跡の健全な部分のみでLong Short-Term Memory（LSTM）オートエンコーダを学習する。適応的なデータ駆動型閾値を用いて推定される持続的な再構成誤差が、手動調整されたルールを用いることなくリアルタイムのアラートを発する。ベンチマーク結果は、複数の運転条件にわたり高い再現率と低い誤警報率を示しており、本手法が迅速に展開可能で、多様な機材群にスケールでき、残存耐用寿命（RUL）モデルを補完する早期警戒層として機能し得ることを示している。",
+    "nextReads": [
+      {
+        "label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (2008)",
+        "id": null
+      },
+      {
+        "label": "LSTM-based Encoder-Decoder for Multi-sensor Anomaly Detection (2016)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2601.10193v1": {
+    "titleJa": "GFM4GA：群異常検知のためのグラフ基盤モデル",
+    "domain": "structured",
+    "setting": "few_shot",
+    "task": "群異常検知",
+    "taskEn": "Group Anomaly Detection",
+    "proposedMethod": "GFM4GA",
+    "datasets": [],
+    "what": "個々の異常を対象としてきたグラフ基盤モデル（GFM）を、個々では正常に見える要素が集まって異常となる群異常の検知に拡張する手法を提案している。",
+    "whatEn": "Proposes GFM4GA, a graph foundation model extended to detect group anomalies, whose members may individually look normal, in contrast to prior graph foundation models designed for individual anomalies.",
+    "novel": "著者らは、既存のGFMが個々の異常の検知には成功しているものの群異常には一般化できないという問題に対し、特徴量推定と群抽出に基づく二段階の対照学習による事前学習と、ラベル付き異常近傍から定まる群文脈を用いた未知の群異常への適応能力の拡張を組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in adapting graph foundation models to group anomalies through dual-level contrastive pretraining based on feature-based estimation and group extraction, and in expanding adaptability to unseen group anomalies via group contexts determined by labeled anomaly neighbors.",
+    "method": "特徴量ベースの推定と群抽出に基づく二段階の対照学習で事前学習を行い、群異常の構造と特徴の不整合を捉える。下流タスクでは、パラメータ制約付きかつ群異常の割合で重み付けした少数ショット設定で微調整する。",
+    "methodEn": "Pretrains via dual-level contrastive learning based on feature-based estimation and group extraction to capture group anomaly structure and feature inconsistencies, then fine-tunes in parameter-constrained, group-anomaly-proportion-weighted few-shot settings.",
+    "validation": "実験により、GFM4GAが群異常検知器および個々の異常向けのGFMを上回り、AUROCで平均2.85%、AUPRCで平均2.55%の改善を達成したと報告している。",
+    "validationEn": "Experiments reportedly show GFM4GA surpasses group anomaly detectors and individual-anomaly GFMs, with average improvements of 2.85% in AUROC and 2.55% in AUPRC.",
+    "discussion": "アブストラクトには、使用したデータセット名、ベースラインの具体的な構成、利用するラベル付き異常の数、および計算コストに関する記述は記載されていない。",
+    "discussionEn": "The abstract does not name the datasets, specify baseline configurations, state how many labeled anomalies are used, or discuss computational cost.",
+    "abstractJa": "群異常検知は多くのネットワーク応用において重要であるが、多様な異常パターンのために困難を伴う。自然言語処理における大規模言語モデル（LLM）の成功に着想を得て、少ないラベル付け作業で少数ショット学習タスクを扱うためのグラフ基盤モデル（GFM）が提案されている。GFMは個々の異常の検知には成功裏に適用されてきたが、群異常パターンは全体として検知する必要があり、異常な群の個々の要素は十分に正常に見えることがあるため、群異常には一般化できない。そこで我々は、群異常検知のための新規なグラフ基盤モデルGFM4GAを提案する。本パイプラインは、特徴量ベースの推定と群抽出に基づく二段階の対照学習によって事前学習され、潜在的な群異常の構造と特徴の不整合を捉える。下流タスクでは、パラメータ制約付きかつ群異常の割合で重み付けされた少数ショット設定で微調整され、ラベル付き異常の近傍によって定められる群文脈を介して、未知の群異常に対する適応能力が拡張される。実験の結果、GFM4GAは群異常検知器および個々の異常に対するGFMを上回り、AUROCで平均2.85%、AUPRCで平均2.55%の改善を達成することが示された。",
+    "nextReads": [
+      {
+        "label": "Group Anomaly Detection using Deep Generative Models (2018)",
+        "id": null
+      },
+      {
+        "label": "Towards Graph Foundation Models: A Survey and Beyond (2023)",
+        "id": null
+      },
+      {
+        "label": "Graph Contrastive Learning with Augmentations (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2601.10165v1": {
+    "titleJa": "適応的多段階動画異常推論の高度化：ベンチマークデータセットと手法",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "動画異常推論",
+    "taskEn": "Video Anomaly Reasoning",
+    "proposedMethod": "Vad-R1-Plus",
+    "datasets": [],
+    "what": "動画異常の分析を記述的理解から構造化された多段階推論へ引き上げる新タスクVARを定義し、大規模な推論用データセットと、適応的階層推論を行うMLLMベースのモデルVad-R1-Plusを提示している。",
+    "whatEn": "Defines Video Anomaly Reasoning (VAR), a task that elevates video anomaly analysis from description to structured multi-stage reasoning, and presents a large reasoning dataset along with Vad-R1-Plus, an end-to-end MLLM-based model supporting adaptive hierarchical reasoning.",
+    "novel": "著者らは、異常の記述や事後的な説明にとどまっていた既存のMLLM手法に対し、知覚・因果解釈・リスクを考慮した意思決定を含む多段階推論を明示的に要求する新タスクVARを定義し、Perception-Cognition-Action Chain-of-Thoughtに基づく大規模アノテーションと異常認識型のGroup Relative Policy Optimizationを提案した点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in defining the VAR task, which requires explicit multi-stage reasoning, a large dataset annotated with a Perception-Cognition-Action Chain-of-Thought, and Anomaly-Aware Group Relative Policy Optimization for reasoning under weak supervision.",
+    "method": "PerCoAct-CoTに基づき、推論の深さに応じた多様な質問タイプを各動画に付与したデータセットを構築し、異常認識型のGroup Relative Policy Optimizationで推論の信頼性を高め、適応的階層推論を行うエンドツーエンドのMLLMモデルVad-R1-Plusを開発する。",
+    "methodEn": "Builds a video dataset annotated with diverse question types across reasoning depths using the PerCoAct-CoT structure, trains with Anomaly-Aware Group Relative Policy Optimization to improve reasoning reliability, and develops the end-to-end MLLM-based model Vad-R1-Plus.",
+    "validation": "広範な実験により、提案するベンチマークと手法がVARタスクにおけるMLLMの推論能力を効果的に向上させ、オープンソースおよびプロプライエタリなベースラインの両方を上回ると報告している。",
+    "validationEn": "Extensive experiments reportedly show that the proposed benchmark and method advance MLLM reasoning on VAR tasks, outperforming both open-source and proprietary baselines.",
+    "discussion": "アブストラクトには、具体的な評価指標の数値、ベースラインの詳細、データセット名、および弱教師あり学習の具体的な設定に関する記述は記載されていない。",
+    "discussionEn": "The abstract does not give specific metric values, baseline details, a dataset name, or the concrete weak-supervision setup.",
+    "abstractJa": "マルチモーダル大規模言語モデル（MLLM）の推論能力の進展は、複雑な動画理解タスクを遂行する可能性を示している。しかし、動画異常検知・理解（VAD&U）の領域では、既存のMLLMベースの手法は異常箇所の局在化や事後的な記述に限られており、明示的な推論過程、リスク認識、および意思決定指向の解釈を欠いている。このギャップに対処するため、本研究は新たなタスクとして動画異常推論（VAR）を定義する。これは動画異常分析を記述的理解から構造化された多段階推論へと引き上げるものである。VARは、異常関連の質問に答える前に、異常事象に対して段階的な推論を行うことをモデルに明示的に要求し、視覚的知覚、因果解釈、およびリスクを考慮した意思決定を包含する。このタスクを支援するため、8,641本の動画からなる新しいデータセットを提示する。各動画には、異なる推論深度に対応する多様な質問タイプがアノテーションされており、合計で5万件を超えるサンプルを含むため、動画異常分野で最大級のデータセットの一つである。アノテーションは、動画異常理解に特有の推論の事前知識を形式化した構造化されたPerception-Cognition-Action Chain-of-Thought（PerCoAct-CoT）に基づいている。この設計により、多段階かつ適応的な異常推論の体系的な評価が可能になる。さらに、弱い教師あり学習の下で推論の信頼性をさらに高めるため、異常認識型Group Relative Policy Optimizationを提案する。提案したタスクとデータセットに基づき、適応的な階層推論とリスクを考慮した意思決定をサポートする、エンドツーエンドのMLLMベースのVARモデルVad-R1-Plusを開発する。広範な実験により、提案するベンチマークと手法がVARタスクにおけるMLLMの推論能力を効果的に向上させ、オープンソースおよびプロプライエタリなベースラインの両方を上回ることが示されている。",
+    "nextReads": [
+      {
+        "label": "Vad-R1: Towards Video Anomaly Reasoning via Perception-to-Cognition Chain-of-Thought (2025)",
+        "id": null
+      },
+      {
+        "label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)",
+        "id": null
+      },
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2601.09902v1": {
+    "titleJa": "ゼロデイ・ネットワーク侵入検知のための新規対照損失",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "ゼロデイ攻撃検知",
+    "taskEn": "Zero-Day Attack Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Lycos2017"
+    ],
+    "what": "学習時に存在しなかった未知のネットワーク攻撃（ゼロデイ攻撃）への検知性能を高めるため、既知の攻撃クラスを含めて学習できる新規の対照損失関数を提案している。",
+    "whatEn": "Proposes a novel contrastive loss for network intrusion detection that aims to generalize to zero-day attack classes by learning benign traffic distributions from benign and known malign samples.",
+    "novel": "著者らは、対照学習の利点である不均衡データへの頑健性を保ちつつ、従来の異常検知器が抱える高い誤検知率を避けながら、既知の攻撃を含む学習によってゼロデイ攻撃へ一般化できる損失関数を提案した点を新規性として挙げている。",
+    "novelEn": "The authors claim their contrastive loss retains robustness to imbalanced data and generalizes to zero-day attacks by learning benign traffic distributions from both benign and known malign samples, avoiding the prohibitively high false positive rate of anomaly detectors.",
+    "method": "良性トラフィックと既知の悪性サンプル（ゼロデイクラスを除く既知の攻撃クラス）を用いて分布を学習する対照損失関数を設計し、既知攻撃とゼロデイ攻撃の双方の検知に用いる。さらに開集合認識へ拡張している。",
+    "methodEn": "Designs a contrastive loss that learns benign traffic distributions from benign samples and known malign attack classes (excluding the zero-day class), and extends the approach to open-set recognition.",
+    "validation": "Lycos2017データセットでの実験により、既知攻撃の検知ではAUROCが従来モデルに対して0.000065、ゼロデイ攻撃の検知では0.060883向上し、開集合認識ではOpenAUCが0.170883改善したと報告している。",
+    "validationEn": "Experiments on the Lycos2017 dataset reportedly show AUROC improvements of 0.000065 for known attacks and 0.060883 for zero-day attacks over previous models, and OpenAUC improvements of 0.170883 in open-set recognition.",
+    "discussion": "アブストラクトには、既知攻撃クラスの種類と数、ゼロデイ攻撃の評価方法、誤検知率の具体的な値、および計算コストに関する記述は記載されていない。",
+    "discussionEn": "The abstract does not specify which attack classes were used as known or held-out zero-day classes, the resulting false positive rates, or computational cost.",
+    "abstractJa": "機械学習はネットワーク侵入検知において最先端の成果を達成しているが、新たな攻撃クラス（ゼロデイ攻撃）に直面すると、その性能は著しく低下する。簡潔に言えば、従来の機械学習ベースの手法は、学習時に含まれていた攻撃クラスの識別には長けているが、学習データに含まれていないものには苦戦する。この欠点に対処する一つのアプローチとして、良性データのみで学習し、既知およびゼロデイのすべての攻撃クラスへの一般化を目指す異常検知器の利用がある。しかし、これには法外に高い誤検知率という代償が伴う。本研究は、他の対照学習ベースの手法の利点（不均衡データに対する頑健性）を維持しつつ、ゼロデイ攻撃へも一般化できる新規の対照損失関数を提案する。異常検知器とは異なり、本モデルは良性トラフィックの分布を、良性サンプルと既知の悪性サンプル、すなわちゼロデイクラスを除く他のよく知られた攻撃クラスを用いて学習し、その結果、著しい性能向上を達成する。提案手法はLycos2017データセットで実験的に検証され、既知攻撃およびゼロデイ攻撃の検知においてそれぞれ従来モデルに対してAUROCが.000065および.060883向上している。最後に、本手法を開集合認識に拡張し、既存手法に対してOpenAUCが.170883向上することを達成している。",
+    "nextReads": [
+      {
+        "label": "Supervised Contrastive Learning (2020)",
+        "id": null
+      },
+      {
+        "label": "Open Set Recognition: A Good Closed-Set Classifier is All You Need? (2021)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2601.09701v1": {
+    "titleJa": "電力系統向けGAN-LSTMによるスマートメーター異常検知の評価",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "GAN-LSTM",
+    "datasets": [
+      "LEAD"
+    ],
+    "what": "スマートメーターの時系列計測データに対する異常検知について、GAN-LSTMフレームワークを電力系統の観点から体系的に評価したものである。",
+    "whatEn": "Presents a systematic, power-system-oriented evaluation of a GAN-LSTM framework for smart meter anomaly detection on hourly electricity consumption data.",
+    "novel": "著者らは、一貫した前処理、時間窓化、閾値選択をすべての手法に適用したうえで、GAN-LSTMを統計的、カーネルベース、再構成ベース、GANベースのモデルを含む6つの代表的ベースラインと比較する体系的な評価枠組みを提示する点を主張している。",
+    "novelEn": "The authors frame their contribution as a systematic evaluation, applying consistent preprocessing, temporal windowing and threshold selection across all methods and comparing GAN-LSTM with six baselines.",
+    "method": "電力消費の時系列データに対し、一貫した前処理と時間窓化を施し、GANとLSTMを組み合わせた敵対的な時間モデリングによって異常を検出する。閾値は全手法で統一的に選択して比較する。",
+    "methodEn": "Applies consistent preprocessing and temporal windowing to hourly consumption series and detects anomalies through adversarial temporal modeling with GAN-LSTM, using uniformly selected thresholds across all compared methods.",
+    "validation": "LEADデータセット（406棟の建物の1年間の時間単位計測データ）を用いて、GAN-LSTMが検知性能を大幅に改善し、F1スコア0.89を達成したと報告している。",
+    "validationEn": "On the LEAD dataset of hourly measurements from 406 buildings over one year, GAN-LSTM reportedly significantly improves detection performance, achieving an F1-score of 0.89 against six baselines.",
+    "discussion": "アブストラクトには、ベースラインごとの具体的な数値、閾値選択の方法、建物種別による結果の差、および公開コードの所在の詳細は記載されていない。",
+    "discussionEn": "The abstract does not give per-baseline numbers, the threshold selection method, results by building type, or the location of the publicly available code.",
+    "abstractJa": "先進計量インフラ（AMI）は、現代の配電系統における監視、診断および意思決定を強化しうる高解像度の電力消費データを提供する。これらの時系列計測データにおける異常の検知は、多様な建物種別や運用条件にわたる非線形性、非定常性、マルチスケールの時間的振る舞いのために困難である。本研究は、大規模エネルギー異常検知（LEAD）データセットを用いて、GAN-LSTMフレームワークによるスマートメーターの異常検知について、電力系統を志向した体系的な評価を提示する。このデータセットは406棟の建物の1年分の時間単位計測データを含む。提案パイプラインは、すべての手法に対して一貫した前処理、時間窓化、閾値選択を適用し、GAN-LSTMによるアプローチを、統計的、カーネルベース、再構成ベース、GANベースのモデルを含む6つの広く用いられたベースラインと比較する。実験結果は、GAN-LSTMが検知性能を大幅に改善し、F1スコア0.89を達成することを示している。これらの知見は、敵対的な時間的モデリングが、実際の配電網における設備監視、非技術的損失の検知、および状況認識を支援する実用的なツールとしての可能性を示している。本研究のコードは公開されている。",
+    "nextReads": [
+      {
+        "label": "MAD-GAN: Multivariate Anomaly Detection for Time Series Data with Generative Adversarial Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Generative Adversarial Networks (2014)",
+        "id": null
+      },
+      {
+        "label": "Long Short-Term Memory (1997)",
+        "id": null
+      }
+    ]
+  },
+  "2601.09768v2": {
+    "titleJa": "CLiMB：銀河考古学と科学的発見のためのドメイン知識を取り入れた新規性検知クラスタリング",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "新規性検知",
+    "taskEn": "Novelty Detection",
+    "proposedMethod": "CLiMB",
+    "datasets": [
+      "Gaia Data Release 3"
+    ],
+    "what": "既知の天体クラスタを事前知識で固定しつつ、残差データに密度ベースのクラスタリングを適用して未知の構造を探索する二段階フレームワークCLiMBを提案し、Gaia DR3のRRライラ型星データで検証している。",
+    "whatEn": "Proposes CLiMB, a two-phase framework that anchors known clusters using prior knowledge and then applies density-based clustering to residual data to reveal unknown structures, demonstrated on RR Lyrae stars from Gaia DR3.",
+    "novel": "著者らは、既存の半教師ありクラスタリングが教師信号を全体として代表的だと仮定し、未知の構造を抑制する厳格な制約や事前のクラスタ数指定を要求する点を問題視し、事前知識の活用と未知構造の探索を分離した二段階の逐次アプローチを新規性として挙げている。",
+    "novelEn": "The authors claim novelty in decoupling the exploitation of prior knowledge from the exploration of unknown structures through a sequential two-phase approach that avoids rigid constraints and a pre-specified number of clusters.",
+    "method": "第一段階で計量適応型の制約付き分割により既知のクラスタを固定し、第二段階で残差データに密度ベースのクラスタリングを適用して任意の位相構造を明らかにする。",
+    "methodEn": "First anchors known clusters with metric-adaptive constrained partitioning, then applies density-based clustering to the residual data to reveal arbitrary topologies.",
+    "validation": "Gaia DR3のRRライラ型星データにおいて、90%のシード被覆率で既知の銀河系部分構造を回復する際にAdjusted Rand Indexが0.829に達し、ヒューリスティックおよび制約ベースのベースラインは0.20未満にとどまったと報告している。感度分析では、知識量の増加に伴い単調に改善しデータ効率が高いことが示され、未ラベルの領域では三つの力学的特徴（Shiva、Shakti、銀河円盤）を分離したと述べている。",
+    "validationEn": "On RR Lyrae stars from Gaia DR3, CLiMB reportedly attains an Adjusted Rand Index of 0.829 with 90% seed coverage when recovering known Milky Way substructures, while heuristic and constraint-based baselines stay below 0.20; sensitivity analysis shows monotonic improvement with more knowledge, and three dynamical features are isolated in unlabelled data.",
+    "discussion": "アブストラクトには、アルゴリズムの具体的なハイパーパラメータ、ベースラインの詳細な定義、3つの力学的特徴の科学的な解釈の検証方法、および他の天体データセットへの適用可能性に関する記述は記載されていない。",
+    "discussionEn": "The abstract does not specify algorithm hyperparameters, define the baselines in detail, explain how the three dynamical features were scientifically verified, or address applicability to other astronomical datasets.",
+    "abstractJa": "データ駆動型の科学的発見において、よく特徴付けられた現象を分類することと、新規の異常を識別することの両立が課題である。現在の半教師ありクラスタリングアルゴリズムは、この二面性を必ずしも十分に扱えておらず、教師信号が全体として代表的であると仮定することが多い。その結果、手法は予期されないパターンを抑制する厳格な制約を課したり、事前に指定されたクラスタ数を要求したりし、真の新規性検知には効果がなくなる。このギャップを埋めるため、我々はCLiMB（多相境界におけるクラスタリング：CLustering in Multiphase Boundaries）を提案する。これは事前知識の活用と未知構造の探索を分離するドメイン情報に基づくフレームワークである。逐次的な二段階アプローチを用いて、CLiMBはまず計量適応型の制約付き分割を用いて既知のクラスタを固定し、その後、残差データに密度ベースのクラスタリングを適用して任意の位相構造を明らかにする。本フレームワークを、Gaia Data Release 3のRRライラ型星データで実証する。CLiMBは、既知の天の川銀河の部分構造を回復する際に、90%のシード被覆率で0.829の調整ランド指数（Adjusted Rand Index）を達成し、ヒューリスティックおよび制約ベースのベースラインが0.20を下回ったのに対して優位性を示した。さらに感度分析により、知識が増えるにつれて単調に改善するという、CLiMBの優れたデータ効率が確認された。最後に、本フレームワークは未ラベルの領域において三つの明確な力学的特徴（Shiva、Shakti、銀河円盤）を分離し、科学的発見への可能性を検証している。",
+    "nextReads": [
+      {
+        "label": "Semi-supervised Clustering by Seeding (2002)",
+        "id": null
+      },
+      {
+        "label": "Constrained K-means Clustering with Background Knowledge (2001)",
+        "id": null
+      },
+      {
+        "label": "A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise (1996)",
+        "id": null
+      }
+    ]
+  },
+  "2601.09287v1": {
+    "titleJa": "IEC 61850 GOOSEネットワークにおける説明可能なオートエンコーダベースの異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "デジタル変電所で用いられるIEC 61850 GOOSEプロトコルのネットワークに対し、正常な運用トラフィックのみで学習する説明可能な教師なし多視点異常検知フレームワークを提案している。",
+    "whatEn": "Proposes an explainable, unsupervised multi-view anomaly detection framework for IEC 61850 GOOSE networks in digital substations, trained only on normal operational traffic to separate protocol semantics from timing dynamics.",
+    "novel": "著者らは、意味的な整合性と時間的な可用性を明示的に分離する多視点の枠組みを提案し、非対称オートエンコーダによる二つの潜在表現と、特徴量レベルの再構成解析によるIEC 61850プロトコル特性への説明可能な結び付けを組み合わせた点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in explicitly separating semantic integrity and temporal availability via asymmetric autoencoders, and in providing intrinsic explainability by linking feature-level reconstruction analysis to IEC 61850 protocol characteristics.",
+    "method": "実運用のGOOSEトラフィックのみで学習した非対称オートエンコーダにより、シーケンスベースのプロトコル意味と時間的な送信動態を表す異なる潜在表現を学習し、再構成誤差と統計的根拠のある閾値を組み合わせて検知する。特徴量レベルの再構成解析により検知結果をプロトコル特性に結び付ける。",
+    "methodEn": "Trains asymmetric autoencoders only on real operational GOOSE traffic to learn distinct latent representations of sequence-based protocol semantics and timing dynamics, detects anomalies with reconstruction errors combined with statistically grounded thresholds, and attributes results via feature-level reconstruction analysis.",
+    "validation": "実変電所のトラフィックで学習し、正常トラフィックとメッセージ抑止、データ操作、サービス拒否攻撃を含む公開データセットで評価した結果、攻撃検知率が99%を超え、誤検知は全トラフィックの5%未満に抑えられたと報告している。",
+    "validationEn": "Trained on real substation traffic and tested on a public dataset containing normal traffic and message suppression, data manipulation and denial-of-service attacks, the framework reportedly achieves attack detection rates above 99% with false positives below 5% of total traffic.",
+    "discussion": "アブストラクトには、使用した公開データセットの名称、攻撃種別ごとの結果、閾値の具体的な設定、および他の環境での検証結果の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the public dataset, report per-attack-type results, detail threshold settings, or give further detail on the cross-environment validation.",
+    "abstractJa": "IEC 61850のGeneric Object-Oriented Substation Event（GOOSE）プロトコルは、デジタル変電所におけるリアルタイムの保護と自動化で重要な役割を果たすが、ネイティブなセキュリティ機構を欠くため、電力系統を高度なサイバー攻撃にさらす可能性がある。従来のルールベースおよび教師あり侵入検知技術は、大きなクラス不均衡やラベル付きデータの限られた可用性のもとで、プロトコル準拠の攻撃やゼロデイ攻撃を検知することに苦戦している。本論文は、意味的な整合性と時間的な可用性を明示的に分離する、説明可能な教師なしの多視点異常検知フレームワークをIEC 61850 GOOSEネットワーク向けに提案する。本手法は、実運用のGOOSEトラフィックのみで学習した非対称オートエンコーダを用いて、正常トラフィックにおけるシーケンスベースのプロトコル意味と、タイミングに関連する送信動態の異なる潜在表現を学習する。異常検知は、統計的根拠のある閾値と組み合わせた再構成誤差を用いて実現され、攻撃の種類を指定することなく頑健な検知を可能にする。特徴量レベルの再構成解析により、検知結果をIEC 61850のプロトコル特性に直接結び付け、本質的な説明可能性を提供する。提案フレームワークは、学習には実変電所のトラフィックを、テストにはメッセージ抑止、データ操作、およびサービス拒否攻撃を含む公開データセットを用いて評価される。実験結果は、攻撃検知率が99%を超え、誤検知は全トラフィックの5%未満にとどまることを示しており、環境を越えた強い汎化性能、極端なクラス不均衡下での効果的な動作、および解釈可能な異常の帰属を示している。"
+    ,
+    "nextReads": [
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2024)",
+        "id": null
+      },
+      {
+        "label": "Deep Autoencoding Gaussian Mixture Model for Unsupervised Anomaly Detection (2018)",
+        "id": null
+      }
+    ]
+  }
+}

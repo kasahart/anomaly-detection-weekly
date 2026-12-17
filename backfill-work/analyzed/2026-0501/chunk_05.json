@@ -1,0 +1,217 @@
+{
+  "2604.23729v2": {
+    "titleJa": "DynProto：分布外検知のための動的プロトタイプ進化",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "DynProto",
+    "datasets": [
+      "ImageNet OOD benchmark"
+    ],
+    "what": "視覚言語モデル（VLM）のOOD検知において、事前定義されたOODラベル集合の外にある実世界のOODサンプルに対応できないという既存手法の限界に対し、テスト時に分布内（ID）情報のみを用いてOODプロトタイプを動的に学習するDynProtoを提案している。",
+    "whatEn": "Proposes DynProto, which learns OOD prototypes dynamically at test time using only in-distribution (ID) information, to address the failure of vision-language OOD detectors that rely on predefined OOD label sets when real-world OOD samples fall outside them.",
+    "novel": "著者らは、同じIDクラスと予測されたOODサンプルが特徴空間でクラスタを形成しやすいという観察に基づき、検出が容易なOODサンプルを「アンカー」として検出が難しい類似のOODサンプルを見つける点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in observing that OOD samples predicted as the same ID class tend to cluster in feature space, and in using easy-to-detect OOD samples as anchors to discover harder counterparts without relying on predefined OOD labels.",
+    "method": "テスト中にIDクラスと混同されやすいOODパターンをキャッシュする粗粒度OODパターン捕捉モジュールと、各キャッシュ内でパターンをクラスタリングして代表的なOODプロトタイプに集約する細粒度OODパターン精緻化モジュールから構成され、IDおよび動的OODプロトタイプへの類似度でOODを判定する。",
+    "methodEn": "Combines a Coarse OOD Pattern Capturing Module, which caches OOD patterns confusable with each ID class during testing, with a Fine-grained OOD Pattern Refinement Module, which clusters these patterns within each cache into representative OOD prototypes, and scores samples by their similarity to ID and dynamic OOD prototypes.",
+    "validation": "複数のベンチマークで従来手法を大きく上回ると報告されている。ImageNet OODベンチマークではFPR95を11.60%削減し、AUROCを4.70%改善したと述べられている。またアーキテクチャに依存しない枠組みであり、様々なバックボーンに統合できるとされている。",
+    "validationEn": "Reported to significantly outperform prior methods across multiple benchmarks, with FPR95 reduced by 11.60% and AUROC improved by 4.70% on the ImageNet OOD benchmark; the abstract also states the framework is architecture-agnostic.",
+    "discussion": "アブストラクトでは、テスト時にプロトタイプを構築する際の計算コストや、キャッシュの規模・クラスタリングの設定、ベンチマークの詳細や比較対象の具体名は記載されていない。また、評価は要約された数値に限られる。",
+    "discussionEn": "The abstract does not describe the computational cost of test-time cache construction and clustering, cache size or clustering settings, the full list of benchmarks, or the specific baseline methods compared.",
+    "abstractJa": "近年の研究では、大規模コーパス由来の潜在的な分布外（OOD）ラベルを補助情報として用いることで、視覚言語モデル（VLM）におけるOOD検知を改善できることが示されている。しかしこれらの手法は、実世界のOODサンプルが事前定義されたOODラベル集合の外にある場合にしばしば失敗する。この限界に対処するため、我々はDynProtoを提案する。これは分布内（ID）情報のみを用いて、テスト時にOODプロトタイプを動的に学習する新規手法である。DynProtoは重要な観察に着想を得ている。すなわち、同じIDクラスと予測されたOODサンプルは特徴空間でクラスタを形成する傾向がある。この知見に基づき、検出が容易なOODサンプルを「アンカー」として利用し、それに類似した検出の難しい対応サンプルを見つけ出す。この目的のため、DynProtoは二つのモジュールを導入する。すなわち、テスト中に各IDクラスと混同されやすいOODパターンをキャッシュする粗粒度OODパターン捕捉モジュールと、各キャッシュ内でこれらのパターンをクラスタリングし代表的なOODプロトタイプに集約する細粒度OODパターン精緻化モジュールである。IDおよび動的OODプロトタイプへの類似度を測定することで、DynProtoは正確なOOD検知を可能にする。DynProtoは複数のベンチマークにおいて従来手法を大きく上回る。ImageNet OODベンチマークでは、DynProtoはFPR95を11.60%削減し、AUROCを4.70%改善する。さらに、本フレームワークはアーキテクチャに依存せず、様々なバックボーンに統合可能である。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": "2103.00020"},
+      {"label": "Enhancing The Reliability of Out-of-distribution Image Detection in Neural Networks (2018)", "id": "1706.02690"},
+      {"label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (2022)", "id": null}
+    ]
+  },
+  "2604.23724v4": {
+    "titleJa": "ズームイン、推論アウト：ベイズ推論に導かれた焦点化VLM推論による高速道路監視映像の効率的な遠方異常検知",
+    "domain": "video",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "VIBES",
+    "datasets": [],
+    "what": "高速道路監視映像における遠方車両の微細な異常動作の検知という課題に対し、ベイズ推論で正常運動分布の境界を推定し、その逸脱をトリガーとして選択的にVLMへ推論を依頼する非同期フレームワークVIBESを提案している。",
+    "whatEn": "Proposes VIBES, an asynchronous framework for detecting subtle abnormal motion of far-field vehicles in expressway surveillance video, which uses Bayesian inference over vehicle trajectories to define normal-motion boundaries and triggers focused VLM reasoning only on deviations.",
+    "novel": "著者らは、全フレーム処理ではなく、軌跡から推定した文脈依存の正常運動分布の逸脱をトリガーとして、VLMが選択フレームと局所視覚領域のみを推論する点を、遠方対象の証拠の希釈と計算負荷を同時に解決する手法として主張している。",
+    "novelEn": "The authors claim novelty in gating VLM reasoning with asynchronous triggers derived from an online, context-dependent Bayesian model of normal vehicle motion, so that only selected frames and localized regions are processed, addressing both evidence dilution and computational overhead.",
+    "method": "軌跡に基づくオンラインの運動学的ベイズ推論モジュールが文脈依存の正常運動分布を推定し確率的境界を更新する。境界からの逸脱が時空間上の候補異常を局在化する非同期トリガーを生成し、VLMはそれに関連する選択フレームと局所領域のみを推論する。",
+    "methodEn": "An online kinematics-guided Bayesian inference module estimates a context-dependent normal-motion distribution from vehicle trajectories and updates probabilistic boundaries; deviations generate asynchronous triggers that localize candidate anomalies, and the VLM reasons only over the associated frames and visual regions.",
+    "validation": "大規模な実験により、VIBESが遠方の異常検知と意味的な解釈を改善し、多様な高速道路の条件においてリアルタイム処理効率を達成したと報告されている。",
+    "validationEn": "Extensive experiments are reported to show improved far-field anomaly detection and semantic interpretation together with real-time processing efficiency across diverse expressway conditions; the abstract gives no quantitative metrics.",
+    "discussion": "アブストラクトには使用したデータセットや評価指標、比較対象の具体的な数値、使用したVLMの名称、ベイズ推論の詳細は記載されていない。トリガーが見逃しを生む可能性についても言及されていない（以上は記載がないという点の指摘である）。",
+    "discussionEn": "The abstract names no datasets or metrics, gives no quantitative comparison, does not identify the VLM used, and does not discuss the risk of missed anomalies when triggers fail to fire.",
+    "abstractJa": "高速道路の映像異常検知は交通安全にとって重要であるが、多様な場面にわたって、特に微妙な異常動作を示す遠方車両に対しては依然として困難である。視覚言語モデル（VLM）は強力な意味推論能力を備えるが、全フレームを処理すると遠方対象の証拠が希釈され、大きな計算負荷も生じる。これらの課題に対処するため、我々はベイズ推論でVLMによる焦点化推論を導く非同期フレームワークVIBESを提案する。具体的には、オンラインの運動学に基づくベイズ推論モジュールが、車両軌跡から文脈依存の正常運動分布を連続的に推定し、その確率的境界を更新する。境界からの逸脱は非同期トリガーを生成し、候補となる異常を時間および空間上で局在化する。VLMは連続的な全フレーム映像を処理する代わりに、トリガーに関連する選択フレームと局所的な視覚領域についてのみ推論するため、無関係な視覚内容と不要な推論を削減できる。大規模な実験により、VIBESは遠方の異常検知と意味的解釈を改善し、多様な高速道路条件においてリアルタイム処理効率を達成することが示されている。",
+    "nextReads": [
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": "1801.04264"},
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": "2103.00020"},
+      {"label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)", "id": null}
+    ]
+  },
+  "2604.23707v1": {
+    "titleJa": "LCF磁石の磁化状態の定義：材料特性からモータレベルの指標まで",
+    "domain": "general",
+    "setting": null,
+    "task": "磁化状態評価",
+    "taskEn": "Magnetization State Assessment",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "低保磁力（LCF）磁石を用いる可変磁束メモリモータにおいて、材料レベルとモータレベルの両方で磁化状態（MS）を統一的に定義・比較するための四つの定義を提案し、有限要素解析で評価している。",
+    "whatEn": "Proposes four magnetization-state (MS) definitions for low coercive force (LCF) magnets in variable flux memory motors, two based on material properties and two on motor-level quantities, and evaluates them with finite element analysis on a hybrid LCF/HCF interior PMSM.",
+    "novel": "著者らは、材料レベルの物性とモータレベルの量を同じ枠組みで統一的に扱い、両者の関係を明確にするMS定義群を提示した点を新規性として主張している。",
+    "novelEn": "The authors frame their novelty as a unified set of MS definitions that connects material-level behavior and measurable motor quantities within one framework.",
+    "method": "磁束密度Bと磁気分極Jという材料固有の物性に基づく二つの定義と、基本波鎖交磁束および逆起電力成分というモータレベルの量に基づく二つの定義を用い、LCFとHCFのハイブリッド磁石を持つ埋込磁石型PMSMのid–iq動作平面上で有限要素解析により評価する。",
+    "methodEn": "Four MS definitions are built from two material-intrinsic quantities (magnetic flux density B and magnetic polarization J) and two motor-level quantities (fundamental flux linkage and back-EMF components), and are evaluated over the id–iq operating plane by finite element analysis of an interior PMSM with hybrid LCF/HCF magnets.",
+    "validation": "有限要素解析による評価の結果、材料レベルの挙動と測定可能なモータ量の関係が明確になったと報告されている。提案の枠組みは、用途に応じたMS指標の選択指針を与えるとされている。",
+    "validationEn": "Finite element analysis is reported to clarify the relationship between material-level behavior and measurable motor quantities, and the framework is said to guide the choice of MS metrics for a given application.",
+    "discussion": "アブストラクトは本論文が異常検知の論文ではないことを示しており、状態監視は応用の一つとして言及されるのみである。磁石や電動機の具体的な寸法・材料値、解析条件の詳細、実機での検証は記載されていない。",
+    "discussionEn": "The abstract does not present an anomaly detection method; condition monitoring is mentioned only as one possible application. It omits specific dimensions, material values, analysis conditions, and any experimental validation on physical machines.",
+    "abstractJa": "低保磁力（LCF）磁石を採用する可変磁束メモリモータは、制御可能な磁化状態によって高効率運転域を拡大できる。材料レベルとモータレベルにわたって磁化状態（MS）を統一的に定義・比較する必要性に応えるため、本論文は四つのMS定義を提案する。二つは材料固有の物性、すなわち磁束密度Bと磁気分極Jに基づき、残り二つはモータレベルの量、すなわち基本波鎖交磁束と逆起電力成分に基づく。これらの定義は、LCFとHCF（高保磁力）のハイブリッド磁石構成を持つ埋込磁石型PMSMに対し、定義された回路設定を用いた有限要素解析により、id–iq動作平面上で評価される。結果は、材料レベルの挙動と測定可能なモータ量の関係を明確にする。提案の枠組みは、材料解析、制御の実装、あるいは可変磁束機の状態監視など、用途の目的に応じた適切なMS指標の選択指針を与える。",
+    "nextReads": [
+      {"label": "Variable flux memory motor magnetization control with low coercive force magnets (2020)", "id": null},
+      {"label": "Interior permanent magnet synchronous motor with hybrid magnets (2019)", "id": null},
+      {"label": "Condition monitoring of electric machines using electromagnetic signals (2021)", "id": null}
+    ]
+  },
+  "2606.05185v1": {
+    "titleJa": "Drishti AI-Event Guardian：大規模集会イベントのためのインテリジェントなリアルタイム群衆監視・緊急対応システム",
+    "domain": "video",
+    "setting": null,
+    "task": "群衆監視",
+    "taskEn": "Crowd Monitoring",
+    "proposedMethod": "Drishti AI-Event Guardian",
+    "datasets": [
+      "Kumbh Mela gathering scenario",
+      "RCB Victory Parade event scenario"
+    ],
+    "what": "大規模集会イベントにおける群衆監視と緊急対応の調整不足に対し、CCTVとUAVの映像を深層学習で解析し、異常検知・混雑予測・顔認識・医療通報・チャットボット・警備再配置を統合したシステムDrishtiを提案している。",
+    "whatEn": "Presents Drishti AI-Event Guardian, a deep-learning crowd management system that combines CCTV and UAV data for density estimation, spatiotemporal anomaly detection, congestion forecasting, facial recognition, medical emergency dispatch, a chatbot, and guard reallocation at mass gatherings.",
+    "novel": "著者らは、群衆密度推定、異常検知、混雑予測、顔認識、医療通報、対話型AI、警備再配置を一つの枠組みに統合し、受動的な監視から能動的な群衆インテリジェンスへの移行を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in integrating crowd density estimation, anomaly detection, congestion forecasting, facial recognition, medical dispatch, a conversational chatbot and guard reallocation into one system that they describe as moving from passive surveillance to active crowd intelligence.",
+    "method": "CCTVとUAVのマルチモーダルデータをGoogle Vertex AI上のモデルで処理し、YOLOv8による群衆密度推定、時空間異常検知、勾配ブースティング回帰による混雑流予測を行うとともに、顔認識、医療通報、チャットボット、群衆密度に応じた警備再配置エンジンを組み合わせる。",
+    "methodEn": "Multimodal CCTV and UAV data are processed by models on Google Vertex AI, using YOLOv8 for real-time crowd density estimation, spatiotemporal anomaly detection, and gradient-boosted regression for crowd-flow forecasting, together with facial recognition, medical dispatch, a chatbot, and a density-driven guard reallocation engine.",
+    "validation": "二つのシナリオで評価され、群衆密度推定のMAEは3.2人/m²、異常検知のF1スコアは0.91、顔認識の適合率は0.93、中央値の警報遅延は111msと報告されている。5分先の混雑予測のMAPEは8.3%、チャットボットは事件届出の89%を処理し、警備再配置は手動の再配置と比べて展開遅延を34%削減したと述べられている。",
+    "validationEn": "Evaluated on two scenarios, reporting crowd density MAE of 3.2 persons/m², anomaly detection F1 of 0.91, facial recognition precision of 0.93, and median alert latency of 111 ms; five-minute congestion forecasts with MAPE of 8.3%, 89% of incident filings resolved by the chatbot, and 34% lower responder deployment latency for guard reallocation versus manual reassignment.",
+    "discussion": "アブストラクトでは、評価に用いた映像の規模や期間、実運用での検証の有無、顔認識の運用上のプライバシーや法的な扱い、チャットボットの残りの11%の処理方法は記載されていない。評価は二つのシナリオに限られる。",
+    "discussionEn": "The abstract does not describe the size or duration of the evaluation footage, whether the system was validated in live operation, how facial recognition privacy and legal constraints are handled, or what happens to the 11% of filings the chatbot did not resolve. Evaluation covers only two scenarios.",
+    "abstractJa": "大規模集会イベントでは、群衆監視が不十分であることと、緊急対応の調整が不適切であることに起因して、重大な安全事故が発生する。従来の監視システムには知的な分析機能が欠けており、脅威の特定が遅れ、人員配置が不十分となり、密集した公共の集会における脆弱な人々への支援も弱い。本論文は、公共安全向上のために深層学習を用いる知的な群衆管理フレームワークであるDrishti AI-Event Guardianを提示する。本アーキテクチャは、CCTVネットワークとUAVプラットフォームからのマルチモーダルデータを組み合わせ、Google Vertex AI基盤上のモデルで処理する。中核となる手法は、YOLOv8によるリアルタイムの群衆密度推定、時空間異常検知、勾配ブースティング回帰による予測的な群衆流動モデリングである。Drishtiはさらに四つのモジュールを統合する。すなわち、(i) 群衆全体への通知を伴う行方不明者特定のための顔認識、(ii) 自動派遣を伴う医療緊急通報、(iii) 報告や苦情のための対話型AIチャットボット、(iv) 群衆密度の変化に応じて人員を動的に再配置するインテリジェント警備再配置エンジンである。本システムは、クンブメーラの集会とRCB優勝パレードという二つのシナリオで評価され、群衆密度推定のMAEは3.2人/m²、異常検知のF1スコアは0.91、顔認識の適合率は0.93、中央値の警報遅延は111msを達成した。予測的な混雑モデリングは5分先の予測をMAPE 8.3%で提供し、先回りした介入を可能にする。チャットボットはオペレーターの介在なしに事件届出の89%を処理し、警備再配置は手動の再配置と比べて対応要員の展開遅延を34%削減した。これらの結果は、受動的な監視から能動的な群衆インテリジェンスへの移行を示し、地域の集会から大規模な祭典までに拡張可能な基盤を提供することを示している。",
+    "nextReads": [
+      {"label": "YOLOv8 object detection (Ultralytics) (2023)", "id": null},
+      {"label": "Crowd counting and density estimation: a survey (2020)", "id": null},
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": "1801.04264"}
+    ]
+  },
+  "2604.23604v1": {
+    "titleJa": "3D LiDAR異常セグメンテーションのための分布外物体の識別学習",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": null,
+    "datasets": [
+      "Existing public 3D LiDAR anomaly segmentation dataset",
+      "Mixed real-synthetic 3D LiDAR anomaly segmentation datasets"
+    ],
+    "what": "自動運転やロボット知覚における3D LiDARの異常セグメンテーションに対し、特徴空間で正常クラスの分布をモデル化して異常を抑制する手法を提案し、既存データの限界を補う実・合成混合のデータセット群を導入している。",
+    "whatEn": "Proposes an efficient 3D LiDAR anomaly segmentation approach that models the feature distribution of inlier classes in feature space, and introduces mixed real-synthetic datasets to address the limited scenarios and severe sensor domain gap of the existing public dataset.",
+    "novel": "著者らは、3D領域で2D由来の後処理に頼る既存研究に対し、特徴空間で直接動作する手法と、多数の分布外物体と複雑な環境を含む新たな混合データセット群を提供した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in operating directly in 3D feature space instead of applying 2D-derived post-processing, and in providing new mixed real-synthetic datasets with multiple out-of-distribution objects and complex environments.",
+    "method": "正常（インライア）クラスの特徴分布をモデル化し、その分布から外れるサンプルを異常として制約する。さらに、確立された意味セグメンテーションのベンチマークを基に、実データと合成データを組み合わせた3D LiDAR異常セグメンテーション用データセットを構築する。",
+    "methodEn": "Models the feature distribution of inlier classes to constrain anomalous samples directly in feature space, and builds mixed real-synthetic 3D LiDAR anomaly segmentation datasets on top of established semantic segmentation benchmarks.",
+    "validation": "既存の実世界データセットでは最先端の結果を、新たに導入した混合データセットでは競合する結果を達成したと報告されている。手法と提案データセットの有効性が検証されたと述べられている。",
+    "validationEn": "Reported to achieve state-of-the-art results on the existing real-world dataset and competitive results on the newly introduced mixed datasets, validating both the method and the utility of the datasets.",
+    "discussion": "アブストラクトでは、データセットの規模や異常インスタンス数、比較した具体的な手法、定量的な指標の値は記載されていない。「正常データのみで学習（教師なし）」という設定は、正常クラスの分布をモデル化するという記述から推測したものである。",
+    "discussionEn": "The abstract does not give dataset sizes, anomaly instance counts, the specific baselines, or numerical metrics. The unsupervised setting is an inference from the description of modeling the inlier feature distribution.",
+    "abstractJa": "自動運転とロボット知覚において、周囲環境の理解は基本である。既知クラスと未見の物体を区別することは、現実環境において重要であり、異常セグメンテーションとして行われる。しかし3D領域の研究は依然として限られており、既存手法の多くは2D視覚由来の後処理技術を適用している。この欠落を補うため、我々は特徴空間上で直接動作する新しい効率的な手法を提案する。これは正常（インライア）クラスの特徴分布をモデル化し、異常サンプルを制約する。さらに、公開されている唯一の3D LiDAR異常セグメンテーションデータセットは単純なシナリオしか含まず、異常インスタンスが少なく、センサー解像度に起因する大きなドメインギャップがある。このギャップを埋めるため、確立された意味セグメンテーションのベンチマークを基に、複数の分布外物体と多様で複雑な環境を含む実・合成混合の3D LiDAR異常セグメンテーション用データセット群を導入する。大規模な実験により、本手法は既存の実世界データセットでは最先端の結果を、新たに導入した混合データセットでは競合する結果を達成し、手法の有効性と提案データセットの有用性が検証されることが示されている。コードとデータセットは https://simom0.github.io/lido-page/ で公開されている。",
+    "nextReads": [
+      {"label": "The MVTec 3D-AD dataset for unsupervised 3D anomaly detection and localization (2021)", "id": "2112.09045"},
+      {"label": "SemanticKITTI: A Dataset for Semantic Scene Understanding of LiDAR Sequences (2019)", "id": "1904.01416"},
+      {"label": "Anomaly segmentation for autonomous driving via outlier exposure (2020)", "id": null}
+    ]
+  },
+  "2604.23437v2": {
+    "titleJa": "機関横断の不正検知のためのスケーラブルで検証可能な連合学習",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "DSFL",
+    "datasets": [
+      "ULB Credit Card Fraud Detection dataset"
+    ],
+    "what": "複数の銀行にまたがるマネーロンダリングの検知を、生データを共有せずに行う連合学習の実運用上の課題（暗号コスト、通信のスケーラビリティ、勾配の検証不足）に対し、動的シャーディングと整合性タグを用いる安全な集約フレームワークDSFLを提案している。",
+    "whatEn": "Presents Dynamic Sharded Federated Learning (DSFL), a secure aggregation framework for cross-institution fraud detection that uses dynamic stochastic sharding, linear integrity tags, and active neighborhood recovery to address computational cost, communication scaling, and update verification in banking federated learning.",
+    "novel": "著者らは、固定サイズの一時的な暗号クラスタへの分割により通信量をO(N*m)に抑えること、そして加法準同型コミットメントによって復号なしに更新の一貫性を検証し、悪意ある勾配ではなく不整合な更新を検出する点を主張している。",
+    "novelEn": "The authors claim novelty in partitioning participants into small ephemeral clusters to reduce communication to O(N*m), and in using additively homomorphic Linear Integrity Tags to verify update consistency without decryption, detecting inconsistent updates rather than malicious gradients.",
+    "method": "参加者を固定サイズmの暗号的に一時的なクラスタに分割する動的確率的シャーディングを用い、各クラスタ内で線形整合性タグを提出して復号なしの一貫性検証を行う。途中離脱はアクティブ近傍回復プロトコルでマスクを再構成して処理する。",
+    "methodEn": "Dynamic Stochastic Sharding partitions participants into ephemeral cryptographic clusters of fixed size m; within each cluster, participants submit Linear Integrity Tags for decryption-free consistency checks, and mid-round dropouts are handled by an Active Neighborhood Recovery protocol that reconstructs orphaned masks.",
+    "validation": "ULB Credit Card Fraud Detectionデータセット（10の模擬銀行ノード）での実験により、N=1000においてPaillierベースの安全集約より約34倍低い集約遅延、20%の離脱環境で99%の回復忠実度、グローバルな不正の再現率91.2%（±0.8%）が報告されている。ただし遅延の値は実験的ベースラインからの解析的外挿に基づくと明記されている。",
+    "validationEn": "Experiments on the ULB Credit Card Fraud Detection dataset across 10 simulated banking nodes report about 34x lower aggregation latency than Paillier-based secure aggregation at N=1000 (an analytical extrapolation from empirical baselines), 99% recovery fidelity under 20% dropout, and global fraud recall of 91.2% (±0.8%) versus a 68% average for locally trained models.",
+    "discussion": "アブストラクトは、34倍という遅延の改善が実測ではなく解析的な外挿に基づくことを明示している。また、実際の銀行ネットワークでの運用、プライバシー保証の形式的な分析、計算コストの具体値については記載されていない。",
+    "discussionEn": "The 34x latency improvement is explicitly an analytical extrapolation rather than a measured result. The abstract does not describe deployment in real bank networks, a formal privacy analysis, or concrete computation costs.",
+    "abstractJa": "金融犯罪は機関の境界を悪用するようになっている。マネーロンダリングのネットワークは、単一の機関では全体のパターンを観測できないため、取引を複数の銀行に分散させる。連合学習（FL）は生データを共有せずに協調的な検知を可能にするが、銀行環境での実用的な展開は三つの制約に直面している。第一に、準同型暗号は計算コストが高く、大規模でのリアルタイム集約を制限する。第二に、Googleの SecAgg のようなマスクベースのプロトコルは O(N^2) の組ごとの鍵交換を必要とし、参加者数が増えるにつれて非効率になる。第三に、既存のプロトコルは提出された勾配更新が整形されている（well-formed）ことの検証が限定的で、集約が一貫性攻撃に対して脆弱なままである。本論文は、機関横断の不正検知のための安全な集約フレームワークである動的シャード型連合学習（DSFL）を提示する。DSFLは動的確率的シャーディングを導入し、参加者を固定サイズ m の暗号学的に一時的な小クラスタに分割することで、通信計算量を O(N*m) に削減する。各クラスタ内で参加者は線形整合性タグを提出する。これは加法準同型のコミットメントであり、復号なしにサーバが更新の一貫性を検証することを可能にする。本機構は悪意ある勾配ではなく、不整合な更新を検出する。アクティブ近傍回復プロトコルは、ラウンド途中の離脱をマスクの再構成によって処理する。ULBクレジットカード不正検知データセット（284,807件の取引、10の模擬銀行ノード）での実験では、DSFLはN=1000においてPaillierベースの安全集約と比べて約34倍低い集約遅延を達成すると示されているが、これは実験的ベースラインからの解析的外挿に基づく。また20%の離脱環境下で99%の回復忠実度を維持し、グローバルな不正の再現率は91.2%（±0.8%）に達し、局所的に学習されたモデルの平均68%を上回った。",
+    "nextReads": [
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2016)", "id": "1602.05629"},
+      {"label": "Practical Secure Aggregation for Privacy-Preserving Machine Learning (2017)", "id": "1611.04482"},
+      {"label": "Federated learning for financial fraud detection: a survey (2021)", "id": null}
+    ]
+  },
+  "2604.23332v1": {
+    "titleJa": "機械学習によるゼロトラストIoT環境での高度な異常検知と脅威インテリジェンス",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "KDD Cup 1999"
+    ],
+    "what": "ゼロトラストIoT環境における脅威検知の精度を、SMOTEによる不均衡補正と、SVM・ランダムフォレスト・決定木の教師あり学習で改善することを検討し、KDD Cup 1999データセットで評価している。",
+    "whatEn": "Investigates whether SVM, Random Forest, and Decision Tree classifiers, with SMOTE used to address class imbalance, can improve threat detection accuracy in zero-trust IoT environments, evaluated on the KDD Cup 1999 dataset.",
+    "novel": "著者らは、ゼロトラストIoT環境における脅威検知の精度と誤検知の抑制を、SMOTEによるクラス不均衡の補正と教師あり学習の組み合わせによって改善できると主張している。また、悪意あるURLやAPT検知のための補助的手法としてエッジML・ブロックチェーンも検討している。",
+    "novelEn": "The authors claim that combining SMOTE-based class-imbalance correction with supervised classifiers can improve threat detection accuracy and reduce false positives in zero-trust IoT settings, and they also investigate edge ML and blockchain as supplementary methods for malicious URL and APT detection.",
+    "method": "SVM、ランダムフォレスト、決定木の分類器にSMOTEを適用し、KDD Cup 1999データセットのネットワーク侵入と通常トラフィックを分類するという教師あり学習の手法を用いる。URL検知やAPT検知にはエッジMLとブロックチェーンが補助的に検討される。",
+    "methodEn": "Applies SMOTE to Support Vector Machine, Random Forest and Decision Tree classifiers and trains them with supervised learning to separate network intrusions from normal traffic in the KDD Cup 1999 data; edge ML and blockchain are examined as supplementary methods for malicious URLs and APTs.",
+    "validation": "KDD Cup 1999データセットでの評価において、SMOTEの適用によりクラス不均衡が解消され、これらのモデルの性能と検知精度が向上したと述べられている。具体的な数値は示されていない。",
+    "validationEn": "On the KDD Cup 1999 dataset, applying SMOTE is reported to address class imbalance and significantly improve the performance and detection accuracy of the models; no specific numerical results are given in the abstract.",
+    "discussion": "アブストラクトには具体的な精度や誤検知率の数値、比較の基準、評価の手続き（交差検証など）は記載されていない。KDD Cup 1999は古いデータセットであり、現代のIoTトラフィックへの汎化は示されていない。エッジMLとブロックチェーンの検討結果も記載されていない。原文は途中で切れている。",
+    "discussionEn": "The abstract gives no concrete accuracy or false-positive figures, comparison baselines, or evaluation protocol. KDD Cup 1999 is an older dataset, and generalization to modern IoT traffic is not shown. Results for the edge ML and blockchain components are not reported. The source abstract is cut off mid-sentence.",
+    "abstractJa": "IoTおよびクラウドコンピューティングの普及と、デジタル技術の急速な進歩により、サイバー攻撃の対象領域は大幅に拡大し、攻撃はますます複雑化かつ持続的になっている。従来の境界防御を主体とするセキュリティ手法は、特にゼロトラストセキュリティ（ZTS）アーキテクチャの文脈において、これらの新たな脅威に対応するには不十分である。本研究は、異常検知と脅威インテリジェンスシステムを改善するため、SMOTE（Synthetic Minority Oversampling Technique）を含む高度な人工知能（AI）および機械学習（ML）技術の応用を検討する。本研究は、サポートベクターマシン（SVM）、ランダムフォレスト（RF）、決定木（DT）の分類器がIoT環境における脅威検知精度をどの程度高められるかに焦点を当てる。本研究は、誤検知の抑制と教師あり学習アルゴリズムによる実行可能なインテリジェンスの提供を通じて、サイバーセキュリティの回復力を高めることを目指す。研究ではKDD Cup 1999データセットを用い、さまざまなネットワーク侵入と通常トラフィックをシミュレートする際のこれらのモデルの性能を評価する。SMOTEの適用はクラス不均衡に対処することでこれらのモデルの性能を大幅に向上させ、検知精度の改善をもたらした。さらに、悪意あるURLや高度持続的脅威（APT）を検知するための補助的な手法として、エッジベースの機械学習とブロックチェーン技術が検討されている。本研究は、従来のセキュリティシステムの欠点に対処し、相互接続が進む世界における信頼性の高い脅威検知への需要の高まりを支える。また、より先制的で適応性の高いサイバーセキュ…（原文はここで途切れている）",
+    "nextReads": [
+      {"label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)", "id": null},
+      {"label": "A Detailed Analysis of the KDD CUP 99 Data Set (2009)", "id": null},
+      {"label": "Zero Trust Architecture (2020)", "id": null}
+    ]
+  },
+  "2604.22939v1": {
+    "titleJa": "自己知識再表現：内在知識を用いてLLMをタスクに適応させる完全ローカルな手法",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "タスク適応",
+    "taskEn": "Task Adaptation",
+    "proposedMethod": "SKR",
+    "datasets": [
+      "Large financial document dataset",
+      "MMDocRAG"
+    ],
+    "what": "次トークン予測によるLLMの知識表現が特殊で非生成的なタスクで制約されるという問題に対し、注釈なしデータのみを用いてLLMの出力をタスク特化の表現へ変換する手法SKRを提案し、情報検索・物体検出の遅延・異常検知などで改善を報告している。",
+    "whatEn": "Proposes Self-Knowledge Re-expression (SKR), a task-agnostic, fully local adaptation method that uses only unannotated data to convert an LLM's generic token output into task-specific expression, with reported gains on retrieval, object detection latency, and anomaly detection.",
+    "novel": "著者らは、性能の制約はLLMの知識獲得ではなく知識の表現メカニズムにあるとし、人間の教師付けもモデル蒸留も用いず、注釈なしデータのみで行える完全ローカルなタスク適応手法を新規性として主張している。",
+    "novelEn": "The authors argue that the bottleneck lies in the knowledge expression mechanism rather than knowledge acquisition, and claim novelty in a task-agnostic adaptation method that requires neither human supervision nor distillation and uses only unannotated data.",
+    "method": "LLMの出力を一般的なトークン生成から、タスク特化の高効率な表現へと変換する。人間の注釈もモデル蒸留も用いず、注釈なしのデータのみで適応を行う。",
+    "methodEn": "Transforms the LLM's output from generic token generation into efficient, task-specific expression, using only unannotated data without human supervision or model distillation.",
+    "validation": "大規模な金融文書データセットでの実験で、情報検索のRecall@1が40%以上、物体検出の遅延が76%以上削減、異常検知のAUPRCが33%以上増加したと報告されている。MMDocRAGデータセットでは主要な検索モデルを少なくとも12.6%上回ったとされている。",
+    "validationEn": "Experiments on a large financial document dataset are reported to yield over 40% gains in Recall@1 for retrieval, over 76% reduction in object detection latency, and over 33% higher anomaly detection AUPRC; on MMDocRAG the method is said to surpass leading retrieval models by at least 12.6%.",
+    "discussion": "アブストラクトは、異常検知の結果が本手法の主目的ではない広いタスク適応の一例として示されていることを明示していない。金融文書データセットの名称、ベースとなるLLM、比較したモデル、計算コストの詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the financial dataset, the base LLM, the compared models, or the compute cost. The anomaly detection and object detection results are presented as examples within a broad task-adaptation claim, and the abstract does not explain how they were measured.",
+    "abstractJa": "次トークン予測（NTP）のパラダイムは、大規模言語モデル（LLM）が内在する知識を表現することを可能にするが、その逐次的な性質は、特殊で非生成的なタスクにおける性能を制約する。我々はこの性能上のボトルネックを、知識獲得の欠陥ではなく、LLMの知識表現メカニズムに帰する。これに対処するため、我々はタスク非依存の新しい適応手法である自己知識再表現（SKR）を提案する。SKRはLLMの出力を、一般的なトークン生成から高効率でタスク特化の表現へと変換する。SKRは注釈なしのデータのみを用いる完全にローカルな手法であり、人間による教師付けもモデル蒸留も必要としない。大規模な金融文書データセットでの実験は大きな改善を示す。情報検索タスクでは Recall@1 が40%以上向上し、物体検出の遅延は76%以上削減され、異常検知のAUPRCは33%以上増加した。MMDocRAGデータセットでの結果は、主要な検索モデルを少なくとも12.6%上回る。",
+    "nextReads": [
+      {"label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)", "id": "2501.12948"},
+      {"label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)", "id": "2201.11903"},
+      {"label": "MMDocRAG: multimodal document retrieval-augmented generation benchmark (2025)", "id": null}
+    ]
+  }
+}

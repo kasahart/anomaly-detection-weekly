@@ -1,0 +1,211 @@
+{
+  "2602.01279v2": {
+    "titleJa": "NTK特徴量のサブサンプリングを用いたより豊かなベイズ最終層",
+    "domain": "general",
+    "setting": null,
+    "task": "不確実性推定",
+    "taskEn": "Uncertainty Estimation",
+    "proposedMethod": null,
+    "datasets": [
+      "UCI regression"
+    ],
+    "what": "ベイズ最終層（BLL）は最終層のみにベイズ処理を施すため、前段の層に由来する認識的不確実性を過小評価しやすい。本研究は、NTK特徴量を最終層特徴量の張る空間へ射影することで、ネットワーク全体の変動を考慮しつつBLLの低い推論コストを保つ事後推論を提案している。",
+    "whatEn": "Bayesian Last Layers (BLLs) tend to underestimate epistemic uncertainty because they apply Bayesian treatment only to the final layer. The paper projects Neural Tangent Kernel (NTK) features onto the span of last-layer features, enabling posterior inference that accounts for variability across the full network while keeping BLL-level inference cost.",
+    "novel": "著者らは、提案手法による事後分散が標準的なBLLの事後分散以上になることを示し、BLLが認識的不確実性を過小評価する傾向を是正できると主張している。さらに、射影行列の推定と事後推論に一様サブサンプリングを用い、その近似誤差の上界を導出した点を挙げている。",
+    "novelEn": "The authors claim their posterior variances are provably greater than or equal to those of a standard BLL, correcting its underestimation of epistemic uncertainty, and they introduce uniform subsampling for the projection and inference with derived approximation bounds.",
+    "method": "最終層特徴量が張る空間へNTK特徴量を射影し、その射影を用いてベイズ最終層の事後推論を行う。計算量削減のため、射影行列の推定と事後推論の双方に一様サブサンプリングを導入する。",
+    "methodEn": "The method projects NTK features onto the span of last-layer features and performs Bayesian last-layer posterior inference with that projection. To reduce cost, uniform subsampling is applied both to estimating the projection matrix and to posterior inference.",
+    "validation": "UCI回帰、コンテキストバンディット、画像分類、ならびに画像および表形式データにおける分布外検知タスクでの評価により、標準的なBLLや競合ベースラインと比べてキャリブレーションと不確実性推定が改善し、計算コストも削減されたと報告している。",
+    "validationEn": "Evaluations on UCI regression, contextual bandits, image classification, and out-of-distribution detection on image and tabular data reportedly show improved calibration and uncertainty estimates versus standard BLLs and competitive baselines, at reduced computational cost.",
+    "discussion": "アブストラクトでは、近似境界が成り立つための前提条件、サブサンプリング率を変えた際の精度と計算コストのトレードオフ、大規模モデルでの挙動は明記されていない。",
+    "discussionEn": "The abstract does not state the assumptions behind the approximation bounds, the accuracy-cost trade-off as subsampling rates change, or behavior on large-scale models.",
+    "abstractJa": "ベイズ最終層（BLL）は、ニューラルネットワークの不確実性を推定するための簡便で計算効率の高い手法を提供する。しかし、ベイズ的扱いを最終層にのみ適用し、前段の層によって生じる不確実性を無視するため、認識的不確実性を過小評価する。我々は、ニューラル接線カーネル（NTK）特徴量を最終層特徴量が張る空間へ射影することでBLLを改良する手法を提案する。これにより、標準的なBLLの低い推論コストを保ちつつ、ネットワーク全体の変動を考慮した事後推論が可能となる。我々は、提案手法による事後分散が標準的なBLLの事後分散以上であることを示し、認識的不確実性を過小評価する傾向を是正する。計算コストをさらに削減するため、射影行列の推定と事後推論の双方に用いる一様サブサンプリング方式を導入し、両種のサブサンプリングについて近似境界を導出する。UCI回帰、コンテキストバンディット、画像分類、ならびに画像および表形式データにおける分布外検知タスクでの実証評価により、標準的なBLLおよび競合するベースラインと比較して、キャリブレーションと不確実性推定が改善されることを示し、同時に計算コストを削減できることを示す。",
+    "nextReads": [
+      {"label": "Laplace Redux: Effortless Bayesian Deep Learning (2021)", "id": null},
+      {"label": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks (2018)", "id": null},
+      {"label": "Being Bayesian, Even Just a Bit, Fixes Overconfidence in ReLU Networks (2021)", "id": null}
+    ]
+  },
+  "2602.01113v1": {
+    "titleJa": "産業用グラフシステムにおけるGNNベースのセキュリティ監視に対する単一エッジ・ノード注入脅威",
+    "domain": "structured",
+    "setting": null,
+    "task": "グラフ敵対的攻撃",
+    "taskEn": "Adversarial Graph Injection Attack",
+    "proposedMethod": "SEGIA",
+    "datasets": [],
+    "what": "産業用IoTや電力網などのグラフベース監視でGNNが異常検知等に使われる中、少数のエッジデバイスを侵害した攻撃者が単一エッジで接続する偽ノードを注入し、判断を歪め得ることを示している。その攻撃手法として単一エッジグラフ注入攻撃（SEGIA）を提案している。",
+    "whatEn": "Shows that GNN-based industrial monitoring can be biased by an adversary who compromises a few edge devices and injects counterfeit nodes that each attach through a single edge, and proposes the Single-Edge Graph Injection Attack (SEGIA).",
+    "novel": "著者らは、制約された資源の下で導入可能な攻撃の定式化と、単一エッジで接続するノードを生成するSEGIAにより、トポロジーや同質性に基づく無害化を回避しつつ攻撃成功率を高められると主張している。",
+    "novelEn": "The authors claim a deployment-oriented node-injection formulation and SEGIA, in which each injected node attaches through a single edge, can evade topology- and homophily-based sanitization while achieving higher attack success.",
+    "method": "剪定されたSGC代理モデル、多段近傍サンプリング、逆グラフ畳み込みに基づく特徴量合成を組み合わせ、局所的な同質性の保持と辺の剪定への耐性を両立させる類似度正則化付きの目的関数で最適化する。",
+    "methodEn": "Combines a pruned SGC surrogate, multi-hop neighborhood sampling, and reverse graph convolution-based feature synthesis, optimized with a similarity-regularized objective to preserve local homophily and survive edge pruning.",
+    "validation": "理論解析と、データセットおよび防御手法を横断する広範な評価により、大幅に小さいエッジ予算の下で代表的なベースラインより少なくとも25%高い攻撃成功率を達成すると報告している。",
+    "validationEn": "Theoretical analysis and extensive evaluations across datasets and defenses reportedly show at least 25% higher attack success than representative baselines under substantially smaller edge budgets.",
+    "discussion": "アブストラクトでは、評価に用いたデータセットや防御手法の具体名、実運用環境での検証は明記されていない。攻撃の有効性は評価設定に依存する可能性がある（推論）。",
+    "discussionEn": "The abstract does not name the datasets or specific defenses evaluated, nor report deployment testing; the attack's effectiveness may depend on the evaluated settings (inference).",
+    "abstractJa": "産業用IoT（IIoT）のデバイスグラフ、電力網のトポロジーモデル、製造業の通信ネットワークなど、産業用グラフベースの監視システムにおいて、グラフニューラルネットワーク（GNN）の採用が進んでいる。これらは異常検知、状態推定、資産分類を支えている。こうした環境では、少数のエッジデバイスを侵害した攻撃者が、偽造ノード（不正なセンサ、仮想化されたエンドポイント、なりすました変電所など）を注入し、トポロジーや同質性に基づく無害化を回避しながら下流の判断を歪め得る。本論文は、制約された資源の下での導入志向のノード注入攻撃を定式化し、注入された各ノードが単一のエッジで運用グラフに接続する「単一エッジグラフ注入攻撃（SEGIA）」を提案する。SEGIAは、剪定されたSGC代理モデル、多段の近傍サンプリング、逆グラフ畳み込みに基づく特徴量合成を統合し、局所的な同質性を保ちつつ辺の剪定を生き残るように、類似度正則化を施した目的関数を用いる。理論解析と、データセットおよび防御手法を横断する広範な評価により、大幅に小さいエッジ予算の下で、代表的なベースラインに比べて少なくとも25%高い攻撃成功率を示すことが示された。これらの結果は、産業用GNN導入におけるシステムレベルのリスクを示し、軽量な受け入れ検証と近傍整合性の監視の必要性を動機づけるものである。",
+    "nextReads": [
+      {"label": "Adversarial Attacks on Node Embeddings via Graph Poisoning (2019)", "id": null},
+      {"label": "Simplifying Graph Convolutional Networks (2019)", "id": null},
+      {"label": "Adversarial Attacks on Neural Networks for Graph Data (2018)", "id": null}
+    ]
+  },
+  "2602.01081v3": {
+    "titleJa": "MedAD-R1：解釈可能な医療異常検知のための一貫性強化方策最適化",
+    "domain": "image",
+    "setting": null,
+    "task": "医療異常検知",
+    "taskEn": "Medical Anomaly Detection",
+    "proposedMethod": "MedAD-R1",
+    "datasets": [
+      "MedAD-38K"
+    ],
+    "what": "大規模マルチモーダルモデルによる医療画像異常検知では、教師ありファインチューニングが検証可能な診断推論ではなく表層的な画像とテキストの相関を学習しがちである。これに対し、根拠に基づく推論を強化する二段階フレームワークMedAD-R1と、新たなベンチマークMedAD-38Kを提案している。",
+    "whatEn": "To address supervised fine-tuning of large multimodal models learning superficial image-text correlations rather than verifiable diagnostic reasoning in medical anomaly detection, the paper proposes MedAD-R1, a two-stage framework, together with the MedAD-38K benchmark.",
+    "novel": "著者らは、五つの中核的な医療異常検知タスクを対象とする大規模・多施設のベンチマークMedAD-38Kと、画像に根拠を持ち最終回答と整合する推論を促す証拠認識型一貫性報酬を用いるCon-GRPOを主張している。",
+    "novelEn": "The authors claim the MedAD-38K multicenter benchmark covering five core MedAD tasks and Con-GRPO with an Evidence-Aware Consistency Reward that encourages reasoning grounded in the image and consistent with the final answer.",
+    "method": "第一段階のCognitive Injectionで、教師ありファインチューニングにより医学知識と「考えてから答える」形式を注入する。第二段階では、Consistency Group Relative Policy Optimization（Con-GRPO）により、証拠認識型の一貫性報酬を用いて画像に根拠づけられた推論を強化する。",
+    "methodEn": "Stage one (Cognitive Injection) uses SFT to inject domain medical knowledge and a think-then-answer format; stage two applies Con-GRPO with an Evidence-Aware Consistency Reward to reinforce image-grounded reasoning that supports the final answer.",
+    "validation": "MedAD-38K上で最先端の性能を示し、五つのソース非重複の外部データセットでも評価したすべてのベースラインを一貫して上回ったと報告している。複数のバックボーンで推論と回答の一貫性および視覚的グラウンディングのスコアも向上し、パラメータ数は0.8Bである。",
+    "validationEn": "Reportedly achieves state-of-the-art results on MedAD-38K and consistently outperforms evaluated baselines on five source-disjoint external datasets, with higher reasoning-answer consistency and visual-grounding scores across multiple backbones, using 0.8B parameters.",
+    "discussion": "アブストラクトでは、比較したベースラインの具体名、個別の数値、学習コスト、臨床現場での有効性は明記されていない。医療用途には追加の信頼性検証が必要と考えられる（推論）。",
+    "discussionEn": "The abstract does not give specific baselines, numerical scores, training cost, or clinical validation; further reliability validation for medical use is an inference and not stated in the abstract.",
+    "abstractJa": "医療異常検知（MedAD）は、大規模マルチモーダルモデル（LMM）による医用画像解析にとって有望な方向性である。しかし、データセットが分散していること、そして教師ありファインチューニング（SFT）が検証可能な診断推論ではなく表層的な画像とテキストの相関を学習しがちであることから、進展は限られている。その結果、現在のモデルは、画像に十分根拠づけられていない、あるいは最終回答と矛盾する、流暢だが信頼性の低い説明を生成しがちであり、高リスクな医療応用での信頼性が制限されている。これらの課題に対処するため、我々は五つの中核的なMedADタスクにわたる構造化された視覚的質問応答ペアと、品質管理された診断用のChain-of-Thought注釈を含む、大規模・マルチモーダル・多施設のベンチマークMedAD-38Kを導入する。このベンチマークに基づき、二段階のフレームワークを提案する。認知注入（Cognitive Injection）は、まずSFTを用いて領域固有の医療知識を注入し、構造化された「考えてから答える」形式を確立する。続いてConsistency Group Relative Policy Optimization（Con-GRPO）が、証拠認識型の一貫性報酬を用いて、画像に根拠づけられ最終回答を論理的に支持する推論を強化する。得られたMedAD-R1は、MedAD-38Kで最先端の性能を達成し、多様な画像モダリティにまたがる五つのソース非重複の外部データセットにおいて、評価したすべてのベースラインを一貫して上回る。精度に加え、複数のバックボーンにわたって、推論と回答の一貫性および視覚的グラウンディングのスコアも高くなる。パラメータ数はわずか0.8Bであり、資源の限られた環境への導入に実用的な可能性を持つ。これらの結果は、解釈可能な医療異常検知のための証拠認識型の一貫性最適化の汎用性を示している。プロジェクトの資源は https://github.com/zhtstar/MedAD-R1 で公開されている。",
+    "nextReads": [
+      {"label": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (2024)", "id": null},
+      {"label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2602.01060v1": {
+    "titleJa": "TLDiffGAN：異音検知のための時間情報融合を備えた潜在拡散GANフレームワーク",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": "TLDiffGAN",
+    "datasets": [
+      "DCASE 2020 Challenge Task 2"
+    ],
+    "what": "正常音の複雑な特徴分布を捉えきれない既存の生成モデルの限界に対し、GAN生成器に潜在拡散モデルを組み込む分岐と、事前学習済み音声エンコーダを用いる分岐からなるTLDiffGANを提案し、教師なし異音検知を行う。",
+    "whatEn": "To address generative models' limited capture of normal sound feature distributions, proposes TLDiffGAN, a two-branch framework combining a latent diffusion model within a GAN and pretrained audio encoders for unsupervised anomalous sound detection.",
+    "novel": "著者らは、潜在拡散モデルを生成器に組み込んだ敵対的学習と、生の音声波形から特徴を抽出する補助識別に加え、微細で局所的な時間パターンに敏感なTMixupスペクトログラム拡張を提案したと主張している。",
+    "novelEn": "The authors claim combining latent diffusion within a GAN generator with pretrained audio encoders for auxiliary discrimination on raw waveforms, plus TMixup spectrogram augmentation for sensitivity to subtle, localized temporal patterns.",
+    "method": "潜在拡散モデルを組み込んだGAN生成器による敵対的学習と、事前学習済みエンコーダで生の音声波形を処理する補助識別分岐を併用し、メルスペクトログラムとあわせて正常音の特徴を捉える。TMixupによりスペクトログラム拡張を行う。",
+    "methodEn": "Uses adversarial training with a latent-diffusion-augmented GAN generator, plus an auxiliary discrimination branch that extracts features from raw waveforms using pretrained audio encoders, combined with Mel spectrograms and TMixup spectrogram augmentation.",
+    "validation": "DCASE 2020 Challenge Task 2データセットでの広範な実験により、優れた検知性能と、異常な時間周波数領域を局在化する強い能力を示したと報告している。",
+    "validationEn": "Extensive experiments on DCASE 2020 Challenge Task 2 reportedly show superior detection performance and strong anomalous time-frequency localization.",
+    "discussion": "アブストラクトでは、比較した具体的な手法との定量比較、計算コスト、DCASE 2020 Task 2以外のデータセットへの汎化性能は明記されていない。",
+    "discussionEn": "The abstract does not give quantitative comparisons with specific baselines, computational cost, or generalization to datasets other than DCASE 2020 Task 2.",
+    "abstractJa": "教師なし異音検知のための既存の生成モデルは、正常音の複雑な特徴分布を十分に捉えられないという制約がある一方、強力な拡散モデルのこの領域における潜在力は大部分が未開拓である。この課題に対処するため、二つの相補的な分岐からなる新しいフレームワークTLDiffGANを提案する。一方の分岐は、敵対的学習のためにGANの生成器に潜在拡散モデルを組み込み、識別器の課題をより難しくして生成サンプルの品質を向上させる。もう一方の分岐は、事前学習済みの音声モデルのエンコーダを活用して、補助的な識別のために生の音声波形から直接特徴を抽出する。このフレームワークは、生の音声とメルスペクトログラムの両方から正常音の特徴表現を効果的に捉える。さらに、見過ごされがちな微細で局所的な時間パターンに対する感度を高めるため、TMixupスペクトログラム拡張手法を導入する。DCASE 2020 Challenge Task 2データセットでの広範な実験により、TLDiffGANの優れた検知性能と、異常な時間周波数の局在化における強い能力が示される。",
+    "nextReads": [
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": null},
+      {"label": "Generative Adversarial Nets (2014)", "id": null},
+      {"label": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection (2019)", "id": null}
+    ]
+  },
+  "2602.01039v1": {
+    "titleJa": "分布外検知による連合学習のための適応型二重重み付けフレームワーク",
+    "domain": "general",
+    "setting": null,
+    "task": "連合学習",
+    "taskEn": "Federated Learning",
+    "proposedMethod": "FLood",
+    "datasets": [],
+    "what": "非IIDデータに起因する連合学習の収束安定性と汎化性能の低下に対し、分布外検知に着想を得て、局所学習での重み付けと、サーバ側の集約での重み付けを組み合わせたFLoodを提案している。",
+    "whatEn": "To counter instability and poor generalization from non-IID data in federated learning, proposes FLood, inspired by OOD detection, which applies dual weighting at client training (upweighting pseudo-OOD samples) and at server aggregation (weighting by OOD confidence).",
+    "novel": "著者らは、局所学習と大域集約の両方をOOD信頼度に基づいて重み付けする二重重み付け機構と、既存の連合学習アルゴリズムの最適化ロジックを変更せずに組み込める直交プラグインとしての性質を主張している。",
+    "novelEn": "The authors claim a dual-weighting mechanism that governs both local training and global aggregation via OOD confidence, and that FLood works as an orthogonal plug-in module without modifying existing FL optimization logic.",
+    "method": "クライアント側では擬似OODサンプルを重視して教師あり損失を適応的に再重み付けし、サーバ側では各クライアントのOOD信頼度スコアに応じて更新を重み付けして集約する。",
+    "methodEn": "On the client side, the supervised loss is adaptively reweighted to upweight pseudo-OOD samples; on the server side, client contributions are weighted by their OOD confidence scores during aggregation.",
+    "validation": "多様な非IID設定の複数ベンチマークでの実験により、最先端のFL手法より精度と汎化性能で一貫して優れ、既存のFLアルゴリズムに組み込むと異質性下での性能が向上したと報告している。",
+    "validationEn": "Experiments across multiple benchmarks under diverse non-IID settings reportedly show consistent gains over state-of-the-art FL methods in accuracy and generalization, and performance boosts when integrated into existing FL algorithms.",
+    "discussion": "アブストラクトでは、使用したベンチマークの名称、通信・計算コストの詳細、擬似OODサンプルの生成方法は明記されていない。",
+    "discussionEn": "The abstract does not name the benchmarks, report communication or computational overhead, or detail how pseudo-OOD samples are generated.",
+    "abstractJa": "連合学習（FL）は、大規模に分散したサービスノード間で、データのプライバシーを保ちながら協調的なモデル学習を可能にし、エッジ・クラウド環境における知的サービスシステムの礎石となっている。しかし、実世界のサービス指向の導入では、異なるユーザ、デバイス、アプリケーションシナリオから生成されるデータは本質的に非IIDである。この深刻なデータの異質性は、大域モデルの収束の安定性、汎化能力、そして提供されるサービスの品質を大きく損なう。この課題に対処するため、分布外（OOD）検知に着想を得た新しいFLフレームワークFLoodを提案する。FLoodは、局所学習と大域集約の両方を統制する二重重み付け機構により、異質性の悪影響を動的に打ち消す。クライアントレベルでは、擬似OODサンプルに重みを付与して教師あり損失を適応的に再重み付けすることで、分布のずれがある、あるいは困難なデータからのより頑健な学習を促す。サーバレベルでは、各クライアントの貢献をそのOOD信頼度スコアに応じて重み付けしてモデル集約を洗練し、分布内整合性の高いクライアントからの更新を優先することで、大域モデルの頑健性と収束の安定性を高める。多様な非IID設定の下での複数のベンチマークにおける広範な実験により、FLoodが精度と汎化の両面で最先端のFL手法を一貫して上回ることが示される。さらに、FLoodは直交するプラグインモジュールとして機能し、既存のFLアルゴリズムの最適化ロジックを変更することなく組み込むことで、異質性下での性能を向上させる。これらの性質により、FLoodは実世界の連合学習環境において信頼性の高い知的サービスを展開するための、実用的でスケーラブルな解決策となる。",
+    "nextReads": [
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)", "id": null},
+      {"label": "SCAFFOLD: Stochastic Controlled Averaging for Federated Learning (2020)", "id": null},
+      {"label": "Federated Learning: Strategies for Improving Communication Efficiency (2016)", "id": null}
+    ]
+  },
+  "2602.01004v1": {
+    "titleJa": "SRVAU-R1：反省認識学習による動画異常理解の強化",
+    "domain": "video",
+    "setting": null,
+    "task": "動画異常理解",
+    "taskEn": "Video Anomaly Understanding",
+    "proposedMethod": "SRVAU-R1",
+    "datasets": [],
+    "what": "MLLMによる動画異常理解が表層的な記述にとどまり、異常行動の自己反省や自己修正を伴う深い推論が不足している点に対し、反省を組み込んだ学習フレームワークSRVAU-R1を提案している。",
+    "whatEn": "Addresses MLLM-based video anomaly understanding's focus on surface-level descriptions by proposing SRVAU-R1, a reflection-aware learning framework built on a new reflection-oriented chain-of-thought dataset with initial reasoning, self-reflection, and revised reasoning.",
+    "novel": "著者らは、VAU向けに初めての反省指向のChain-of-Thoughtデータセットを構築した点と、教師ありファインチューニングと強化ファインチューニングを組み合わせた反省認識型の学習パラダイムを主張している。",
+    "novelEn": "The authors claim the first reflection-oriented chain-of-thought dataset for VAU, and a reflection-aware learning paradigm combining supervised fine-tuning and reinforcement fine-tuning.",
+    "method": "初期推論、自己反省、修正後の推論からなる構造化された教師信号を用い、教師ありファインチューニングと強化ファインチューニングを組み合わせてMLLMの多モーダル推論を強化する。",
+    "methodEn": "Uses structured supervision consisting of initial reasoning, self-reflection, and revised reasoning, combining supervised fine-tuning with reinforcement fine-tuning to enhance multimodal reasoning for VAU.",
+    "validation": "複数の動画異常ベンチマークでの実験により、既存手法を一貫して上回り、時間的異常の局在化精度と推論の質の両方で大きな改善を示したと報告している。",
+    "validationEn": "Experiments on multiple video anomaly benchmarks reportedly show consistent outperformance over existing methods, with significant gains in temporal anomaly localization accuracy and reasoning quality.",
+    "discussion": "アブストラクトでは、使用したベンチマークの名称、ベースモデルの詳細、個別の数値結果、推論コストは明記されていない。",
+    "discussionEn": "The abstract does not name the benchmarks or base model, give numerical results, or report reasoning cost.",
+    "abstractJa": "マルチモーダル大規模言語モデル（MLLM）は、推論能力において顕著な進歩を示し、動画異常理解（VAU）タスクにおいても有望な有効性を示している。しかし、既存のMLLMベースの手法は依然として異常の表層的な記述に主眼が置かれており、異常な振る舞いに対する明示的な自己反省や自己修正といった深い推論を欠いている。これに対処するため、我々は、MLLMの推論に反省を組み込む反省認識型の学習フレームワークである、動画異常理解のための自己反省強化推論（SRVAU-R1）を提案する。具体的には、SRVAU-R1は、初期推論、自己反省、修正後の推論からなる構造化された教師信号を備え、VAU向けに設計された初の反省指向のChain-of-Thoughtデータセットを導入する。これに基づき、教師ありファインチューニングと強化ファインチューニングを組み合わせた新しい反省認識型の学習パラダイムを提案し、VAUのためのマルチモーダル推論を強化する。複数の動画異常ベンチマークにおける広範な実験により、SRVAU-R1が既存手法を一貫して上回り、時間的な異常の局在化精度と推論の質の両方で大きな改善を達成することが示される。",
+    "nextReads": [
+      {"label": "Vad-R1: Towards Video Anomaly Reasoning via Perception-to-Cognition Chain-of-Thought (2025)", "id": null},
+      {"label": "Reflexion: Language Agents with Verbal Reinforcement Learning (2023)", "id": null},
+      {"label": "Deep Learning for Video Anomaly Detection: A Review (2024)", "id": null}
+    ]
+  },
+  "2602.00919v2": {
+    "titleJa": "Green-VLA：汎用ロボットのための段階的視覚言語行動モデル",
+    "domain": "general",
+    "setting": null,
+    "task": "ロボット基盤モデル",
+    "taskEn": "Vision-Language-Action Model",
+    "proposedMethod": "Green-VLA",
+    "datasets": [
+      "Simpler BRIDGE WidowX",
+      "CALVIN ABC-D"
+    ],
+    "what": "実ロボットへの展開を目的とした段階的な視覚言語行動（VLA）フレームワークを提案し、複数の身体形態にまたがる単一ポリシーで人型ロボット、移動マニピュレータ、固定ベースアームを制御する。推論時には分布外検知や進捗予測を組み込み、安全性と目標選択の改善を図るとしている。",
+    "whatEn": "Proposes Green-VLA, a staged Vision-Language-Action framework for real-robot deployment across embodiments, with a single policy controlling humanoids, mobile manipulators, and fixed-base arms; inference adds episode-progress prediction, out-of-distribution detection, and joint-prediction guidance.",
+    "novel": "著者らは、五段階のカリキュラム、3,000時間規模のデモンストレーションを扱うデータパイプライン、身体形態を考慮した統一行動インタフェース、推論時の分布外検知を含む制御の拡張を主張している。",
+    "novelEn": "The authors claim a five-stage curriculum, a scalable data pipeline with 3,000 hours of demonstrations, an embodiment-aware unified action interface, and inference-time enhancements including OOD detection.",
+    "method": "基盤VLM、マルチモーダル接地、複数身体形態の事前学習、身体形態別の適応、強化学習による方策整合の五段階で学習し、時間的整合と品質フィルタリングを施したデータで単一ポリシーを学習する。",
+    "methodEn": "Trains through five stages (foundational VLMs, multimodal grounding, multi-embodiment pretraining, embodiment-specific adaptation, and RL policy alignment) using a data pipeline with temporal alignment and quality filtering.",
+    "validation": "Simpler BRIDGE WidowXとCALVIN ABC-D、ならびに実ロボットでの評価により、成功率、頑健性、長期タスクの効率において強い汎化と、RL整合による性能向上を示したと報告している。",
+    "validationEn": "Evaluations on Simpler BRIDGE WidowX, CALVIN ABC-D, and real-robot tests reportedly show strong generalization and gains from RL alignment in success rate, robustness, and long-horizon efficiency.",
+    "discussion": "アブストラクトでは、推論時の分布外検知機能の定量評価、実機での失敗事例、安全性の形式的保証は明記されていない。本論文の主題はロボット制御であり、異常検知は補助的な機能として言及されていると考えられる（推論）。",
+    "discussionEn": "The abstract does not report quantitative evaluation of the OOD detection component, failure cases on real robots, or formal safety guarantees; the paper's focus is robot control, with anomaly detection appearing as an auxiliary inference-time feature (inference).",
+    "abstractJa": "我々は、Green人型ロボットへの実世界展開のための、段階的な視覚言語行動（VLA）フレームワークであるGreen-VLAを導入する。多様な身体形態にわたる汎化を維持しながら、五段階のカリキュラムに従う。すなわち、（L0）基盤VLM、（L1）マルチモーダル接地、（R0）複数身体形態の事前学習、（R1）身体形態固有の適応、（R2）強化学習（RL）による方策整合である。スケーラブルなデータ処理パイプライン（3,000時間のデモンストレーション）を、時間的整合と品質フィルタリングと組み合わせ、身体形態を考慮した統一的な行動インタフェースを用いる。これにより、単一の方策で人型ロボット、移動マニピュレータ、固定ベースのアームを制御できる。推論時には、VLAコントローラを、エピソード進行予測、分布外検知、および関節予測に基づく誘導によって強化し、安全性と正確な目標選択を改善する。Simpler BRIDGE WidowXおよびCALVIN ABC-Dでの実験と、実機での評価により、成功率、頑健性、長期タスクの効率において強い汎化と、RL整合による性能向上が示される。",
+    "nextReads": [
+      {"label": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control (2023)", "id": null},
+      {"label": "OpenVLA: An Open-Source Vision-Language-Action Model (2024)", "id": null},
+      {"label": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks (2022)", "id": null}
+    ]
+  },
+  "2602.00866v1": {
+    "titleJa": "Foundation CAN LM：車載CANデータのための事前学習言語モデル",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "表現学習",
+    "taskEn": "Representation Learning",
+    "proposedMethod": "Foundation CAN model",
+    "datasets": [],
+    "what": "車載CANバス信号を用いた衝突検知、予知保全、運転者リスク推定など多様な予測タスクに対し、タスクごとに個別学習する断片化を避けるため、単一の事前学習バックボーンを複数タスクへ適応させる基盤モデルを提案している。",
+    "whatEn": "Proposes a foundation CAN model: a single pretrained backbone, pretrained on large-scale unlabeled decoded CAN signals and fine-tuned across heterogeneous auto insurance tasks such as collision detection, predictive maintenance, and driver risk modeling.",
+    "novel": "著者らは、CANデータを言語として扱う枠組みと、混合離散・連続信号のための統一トークン化方式を主張し、NLPおよびCVで成立した基盤モデルのパラダイムが車載データにも成り立つと述べている。",
+    "novelEn": "The authors claim treating CAN data as a language, a unified tokenization scheme for mixed discrete-continuous signals, and that the foundation modeling paradigm also holds for CAN data.",
+    "method": "復号済みCAN信号に対して大規模な教師なし事前学習を行い、その後、異種の自動車保険タスクで微調整する。時間的な複雑さと走行ごとのばらつきに対処する統一トークン化方式を提案する。",
+    "methodEn": "Pretrains on large-scale unlabeled decoded CAN signals and fine-tunes on heterogeneous auto-insurance tasks, using a unified tokenization for mixed discrete-continuous signals that addresses temporal complexity and trip-level variability.",
+    "validation": "単一の事前学習モデルが多様な予測タスクに効果的に適応できることを示し、基盤モデルの枠組みが車載データにも成り立つと報告している。",
+    "validationEn": "Results reportedly show that one pretrained CAN model adapts effectively to diverse predictive tasks, supporting the foundation modeling paradigm for CAN data.",
+    "discussion": "アブストラクトでは、データセットの規模、用いたタスクの一覧、個別の性能指標、ベースラインとの比較は明記されていない。",
+    "discussionEn": "The abstract does not give dataset size, the task list, individual performance metrics, or baseline comparisons.",
+    "abstractJa": "コントローラエリアネットワーク（CAN）バスは、衝突検知、予知保全、運転者のリスクモデリングなど、自動車および自動車保険の分野で活用が進んでいる車両信号の豊富な源を提供する。この可能性にもかかわらず、既存のパイプラインは、生のCANデータに対して孤立したタスク固有のモデルを主に学習しており、復号された信号を探る取り組みは限られている。このような断片化は、共有された表現学習を妨げ、タスク間の汎化を制限する。対照的に、自然言語処理（NLP）とコンピュータビジョン（CV）は、大規模事前学習に続くタスク固有の適応という基盤モデルのパラダイムによって変革されてきた。本研究では、単一の事前学習済みバックボーンで複数の目的に対する下流の汎化を示す基盤CANモデルを導入する。我々のアプローチは、CANデータを言語として扱う。すなわち、復号済みの未ラベルCAN信号で大規模な事前学習を行い、異種の自動車保険タスクにわたって微調整する。これを可能にするため、混合された離散・連続信号のための統一的なトークン化方式を提案し、時間的な複雑さと走行ごとのばらつきという課題に対処する。結果は、一つの事前学習済みCANモデルが多様な予測タスクに効果的に適応できることを示し、NLPおよびCVで実証された基盤モデル化のパラダイムがCANデータにも成り立つことを検証する。これは、車載AIにおける汎化可能な表現学習の新たな方向性を確立するものである。",
+    "nextReads": [
+      {"label": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (2019)", "id": null},
+      {"label": "Masked Autoencoders Are Scalable Vision Learners (2022)", "id": null},
+      {"label": "Foundation Models for Time Series Analysis: A Tutorial and Survey (2024)", "id": null}
+    ]
+  }
+}

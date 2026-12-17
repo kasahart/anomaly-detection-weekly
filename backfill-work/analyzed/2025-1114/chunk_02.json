@@ -1,0 +1,283 @@
+{
+  "2511.10020v1": {
+    "titleJa": "Anomagic：クロスモーダルプロンプトによるゼロショット異常画像生成",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常データ生成",
+    "taskEn": "Anomaly Data Generation",
+    "proposedMethod": "Anomagic",
+    "datasets": [
+      "AnomVerse"
+    ],
+    "what": "例示となる異常を用いずに、視覚とテキストのクロスモーダルプロンプトで制御したインペインティングにより、意味的に整合した異常画像とそのマスクを生成する手法Anomagicを提案している。",
+    "whatEn": "Proposes Anomagic, a zero-shot anomaly generation method that uses crossmodal prompts to steer inpainting and produce semantically coherent anomalies and their masks without exemplar anomalies.",
+    "novel": "著者らは、視覚とテキストの手がかりを統合するクロスモーダルプロンプト符号化、合成異常とマスクの位置合わせを強める対照的精緻化戦略、そして13の公開データセットから構築した12,987組の異常・マスク・キャプションの三つ組データセットAnomVerseを新規性として挙げている。",
+    "novelEn": "The authors claim novelty in a crossmodal prompt encoding scheme, a contrastive refinement strategy that aligns synthesized anomalies with their masks, and AnomVerse, a collection of 12,987 anomaly-mask-caption triplets built from 13 public datasets.",
+    "method": "視覚とテキストの手がかりを統合するクロスモーダルプロンプト符号化でインペインティングベースの生成パイプラインを制御し、対照的精緻化で生成された異常とマスクの位置合わせを強化する。AnomVerseのキャプションは、構造化された視覚プロンプトとテンプレートを用いてMLLMが自動生成する。",
+    "methodEn": "A crossmodal prompt encoder steers an inpainting-based generation pipeline, and contrastive refinement enforces alignment between synthesized anomalies and masks; captions for AnomVerse are generated automatically by MLLMs from structured visual prompts and template-based hints.",
+    "validation": "AnomVerseで学習したAnomagicは従来手法より現実的で多様な異常を合成でき、下流の異常検知性能を大きく改善すると報告している。また、ユーザー定義のプロンプトで任意の正常画像に対して異常を生成できるとも述べている。",
+    "validationEn": "Reports that Anomagic trained on AnomVerse synthesizes more realistic and varied anomalies than prior methods, yielding superior downstream anomaly detection improvements, and can generate anomalies for any normal-category image from user-defined prompts.",
+    "discussion": "アブストラクトには下流の異常検知の具体的な数値、生成画像の品質評価指標、キャプション品質の検証、計算コストは記載されていない。「基盤モデル」という位置づけは著者の主張である。",
+    "discussionEn": "The abstract gives no numerical downstream detection gains, generation quality metrics, caption quality verification, or compute cost; the foundation-model framing is the authors' claim.",
+    "abstractJa": "我々は、例示的な異常を一切必要とせずに意味的に一貫した異常を生成するゼロショット異常生成手法Anomagicを提案する。クロスモーダルなプロンプト符号化スキームによって視覚とテキストの手がかりを統合することで、Anomagicは豊富な文脈情報を活用してインペインティングベースの生成パイプラインを制御する。その後の対照的精緻化戦略により、合成された異常とそのマスクとの間の正確な位置合わせが強制され、下流の異常検知精度が高まる。学習を容易にするため、13の公開データセットから集めた12,987組の異常・マスク・キャプションの三つ組からなるAnomVerseを導入する。キャプションは構造化された視覚プロンプトとテンプレートに基づくテキストのヒントを用いて、マルチモーダル大規模言語モデルによって自動生成される。AnomVerseで学習したAnomagicは、従来手法よりも現実的で多様な異常を合成でき、下流の異常検知においてより優れた改善をもたらすことを、大規模な実験が示している。さらに、Anomagicはユーザー定義のプロンプトを用いて任意の正常カテゴリの画像に対して異常を生成でき、異常生成のための汎用的な基盤モデルとして位置づけられる。",
+    "nextReads": [
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": "2108.07610"
+      },
+      {
+        "label": "High-Resolution Image Synthesis with Latent Diffusion Models (2022)",
+        "id": "2112.10752"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      }
+    ]
+  },
+  "2511.09917v1": {
+    "titleJa": "複数の欠損値に頑健な教師なしグラフ異常検知に向けて",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "M2V-UGAD",
+    "datasets": [],
+    "what": "属性と構造が同時に欠損した不完全グラフに対し、二経路エンコーダで欠損属性とグラフ構造を独立に再構成し、正常と異常を結合潜在空間で分離する教師なしグラフ異常検知フレームワークM2V-UGADを提案している。",
+    "whatEn": "Proposes M2V-UGAD, an unsupervised graph anomaly detection framework for incomplete graphs that independently reconstructs missing attributes and structure through a dual-pathway encoder and separates normal and anomalous nodes in a joint latent space.",
+    "novel": "著者らは、欠損したノード属性と欠損エッジの両方を扱う際に一方の推定誤差が他方へ伝播しないよう独立した経路で再構成する点、および正常領域の外側からサンプリングした潜在符号を復号して硬い負例を作り補完バイアスを緩和する点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in independent reconstruction pathways that prevent estimation errors in one view from contaminating the other, and in decoding latent codes sampled just outside the normal region into hard negative examples to mitigate imputation bias.",
+    "method": "二経路エンコーダで欠損属性と構造を独立に再構成し、両経路を結合潜在空間で融合・正則化して、正常を内側の多様体、異常を外側の殻に配置する。正常領域の外側にある潜在符号を復号してハード負例を生成する。",
+    "methodEn": "A dual-pathway encoder independently reconstructs missing attributes and structure; the fused pathways are regularized in a joint latent space so that normals lie on a compact inner manifold and anomalies on an outer shell, and latent codes just outside the normal region are decoded into hard negatives.",
+    "validation": "七つの公開ベンチマークで実験を行い、欠損率が異なる条件でも既存の教師なしGAD手法を一貫して上回ったと報告している。",
+    "validationEn": "Experiments on seven public benchmarks reportedly show consistent outperformance over existing unsupervised GAD methods across varying missing rates.",
+    "discussion": "アブストラクトには七つのベンチマークの具体名、AUCなどの数値、欠損率の範囲、計算コストは記載されていない。",
+    "discussionEn": "The abstract does not name the seven benchmarks, give numerical metrics, specify the range of missing rates, or report computational cost.",
+    "abstractJa": "教師なしグラフ異常検知（GAD）は近年ますます注目を集めており、グラフ構造化データ上で、ラベルのないノード情報のみを利用して異常なパターンを特定することを目指す。しかし、既存の教師なしGAD手法は、ノードの属性と構造情報が完全に揃っていることを前提とするのが一般的であり、この条件はプライバシー、収集誤差、動的なノードの到着などのため、現実のシナリオではほとんど満たされない。既存の標準的な補完手法は、希少な異常ノードを「修復」して正常に見せてしまう危険があり、検知プロセスに補完バイアスを持ち込む。さらに、ノードの属性とエッジが同時に欠損している場合、一方のビューにおける推定誤差が他方を汚染し、ビュー間の干渉を引き起こして検知性能をさらに損なう。これらの課題を克服するため、不完全なグラフ上で複数の欠損値に頑健な教師なしGADフレームワークM2V-UGADを提案する。具体的には、まず二経路エンコーダを提案し、欠損しているノード属性とグラフ構造を独立に再構成することで、一方のビューの誤差が他方へ伝播することを防ぐ。次に、二つの経路を融合し結合潜在空間で正則化することで、正常は内側のコンパクトな多様体に、異常は外側の殻に位置するようにする。最後に、補完バイアスを緩和するため、正常領域のすぐ外側で潜在符号をサンプリングし、それらを現実的なノード特徴と部分グラフに復号して、決定境界を鋭くするハードな負例を提供する。七つの公開ベンチマークでの実験により、M2V-UGADは欠損率が異なる条件においても、既存の教師なしGAD手法を一貫して上回ることが示された。",
+    "nextReads": [
+      {
+        "label": "Deep Graph Anomaly Detection: A Survey and New Perspectives (2024)",
+        "id": null
+      },
+      {
+        "label": "Semi-Supervised Classification with Graph Convolutional Networks (2016)",
+        "id": "1609.02907"
+      },
+      {
+        "label": "Variational Graph Auto-Encoders (2016)",
+        "id": "1611.07308"
+      }
+    ]
+  },
+  "2511.09604v1": {
+    "titleJa": "データ不足を埋める：太陽電池モジュールEL画像の異常生成のための空間条件付き拡散モデル",
+    "domain": "image",
+    "setting": null,
+    "task": "異常データ生成",
+    "taskEn": "Anomaly Data Generation",
+    "proposedMethod": "PV-DDPM",
+    "datasets": [
+      "SCDD",
+      "E-SCDD"
+    ],
+    "what": "太陽電池モジュールのエレクトロルミネセンス（EL）画像について、構造特徴と欠陥位置を表す二値マスクで条件付けした拡散モデルにより、単一欠陥と多重欠陥の異常画像を生成するPV-DDPMを提案し、拡張データセットE-SCDDを導入している。",
+    "whatEn": "Proposes PV-DDPM, a spatially conditioned diffusion model that generates anomalous electroluminescence (EL) images across several PV cell types by conditioning on binary masks of structure and defect positions, and introduces the E-SCDD dataset.",
+    "novel": "著者らの知る限り、複数種類のPVセルを同時にモデル化し、多様な異常種類を同時に生成できる最初の枠組みだと主張している。また、SCDDを拡張したE-SCDDデータセットを導入している。",
+    "novelEn": "To the authors' knowledge, this is the first framework to jointly model multiple PV cell types while supporting simultaneous generation of diverse anomaly types; the enhanced E-SCDD dataset is also introduced.",
+    "method": "構造特徴と欠陥位置を表す二値マスクを条件として、ノイズ除去型拡散確率モデル（DDPM）で異常を含むEL画像を生成する。単一欠陥と多重欠陥の制御された合成を可能にする。",
+    "methodEn": "A denoising diffusion probabilistic model conditioned on binary masks of structural features and defect positions generates EL images with single or multiple defects.",
+    "validation": "生成画像のFIDが4.10、KIDが0.0023±0.0007と報告している。E-SCDDでAA-CLIPを学習すると、SCDDで学習した場合と比べて画素単位のAUCが1.70ポイント、平均適合率が8.34ポイント向上したと述べている。",
+    "validationEn": "Reports an FID of 4.10 and a KID of 0.0023 ± 0.0007 for generated images; training AA-CLIP on E-SCDD rather than SCDD reportedly improves pixel-level AUC by 1.70 points and average precision by 8.34 points.",
+    "discussion": "アブストラクトには、AA-CLIP以外の下流タスクでの有用性、生成画像と実画像の分布比較の詳細、対象外のPVセルの種類、他の検出モデルへの効果は記載されていない。",
+    "discussionEn": "The abstract does not detail downstream utility beyond AA-CLIP, distribution comparisons between generated and real images, coverage of other PV cell types, or effects on other detection models.",
+    "abstractJa": "太陽光発電（PV）モジュールにおける信頼性の高い異常検知は、太陽エネルギーの効率を維持するうえで重要である。しかし、PV検査のための頑健なコンピュータビジョンモデルの開発は、大規模で多様かつバランスの取れたデータセットの不足によって制約されている。本研究では、空間条件付きのノイズ除去型拡散確率モデルであるPV-DDPMを提案する。これは四種類のPVセル（多結晶シリコン（multi-c-Si）、単結晶シリコン（mono-c-Si）、ハーフカット多結晶シリコン、そしてドッグボーン型相互接続を持つ裏面接合（IBC））にわたって、異常なエレクトロルミネセンス（EL）画像を生成する。PV-DDPMは、構造特徴と欠陥位置を表す二値マスクを条件とすることで、単一欠陥および多重欠陥の状況を制御しながら合成することを可能にする。我々の知る限り、これは複数のPVセル種類を同時にモデル化し、多様な異常種類の同時生成をサポートする最初の枠組みである。また、SCDDデータセットを拡張したE-SCDDを導入する。これは30の意味クラスにわたる1,000枚の画素単位で注釈されたEL画像と、1,768枚のラベルなしの合成サンプルからなる。定量的評価では、生成画像はすべてのカテゴリにわたってフレシェ・インセプション距離（FID）4.10、カーネル・インセプション距離（KID）0.0023 ± 0.0007を達成した。視覚言語型の異常検知モデルAA-CLIPを、SCDDデータセットではなくE-SCDDで学習させると、画素単位のAUCが1.70ポイント、平均適合率が8.34ポイント向上する。",
+    "nextReads": [
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": "2006.11239"
+      },
+      {
+        "label": "AA-CLIP: Enhancing Zero-Shot Anomaly Detection via Anomaly-Aware CLIP (2025)",
+        "id": null
+      },
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": "2106.08265"
+      }
+    ]
+  },
+  "2511.09603v1": {
+    "titleJa": "説明可能な再帰的特徴削減とランダムフォレストによる高度持続的脅威（APT）検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "RF-RFE",
+    "datasets": [
+      "CICIDS2017"
+    ],
+    "what": "侵入検知システム（IDS）において、再帰的特徴削減（RFE）とランダムフォレスト（RF）を統合し、SHAPによって特徴の寄与を解釈できる説明可能なAPT検知フレームワークを提案している。",
+    "whatEn": "Proposes an explainable intrusion detection framework that integrates Recursive Feature Elimination with Random Forest to detect Advanced Persistent Threats on CICIDS2017, with SHAP used to interpret feature contributions.",
+    "novel": "著者らは、特徴削減と説明可能AIを統合することで、従来の分類器と比べて誤検知と計算コストを削減しつつ、説明可能で展開可能なIDSを実現した点を主張している。",
+    "novelEn": "The authors claim that integrating explainable AI with feature selection yields a robust, transparent, deployable IDS that reduces false positives and computational cost relative to traditional classifiers.",
+    "method": "CICIDS2017でデータ前処理を行い、RFEで重要な特徴を絞り込み、絞り込んだ特徴集合でランダムフォレストを学習する。SHAPにより各特徴の寄与を解釈する。",
+    "methodEn": "Preprocesses CICIDS2017, narrows the features with RFE, trains a Random Forest on the reduced set, and interprets feature contributions with SHAP.",
+    "validation": "説明可能なRF-RFEが99.9%の検知精度を達成し、従来の分類器と比べて誤検知と計算コストを低減したと報告している。",
+    "validationEn": "Reports that explainable RF-RFE achieves 99.9% detection accuracy with reduced false positives and computational cost compared with traditional classifiers.",
+    "discussion": "アブストラクトには比較した分類器の詳細、選択された特徴数、クラス不均衡への対応、実環境での検証は記載されていない。",
+    "discussionEn": "The abstract gives no details of the compared classifiers, the number of selected features, handling of class imbalance, or validation in live deployments.",
+    "abstractJa": "侵入検知システム（IDS）は、高度な脅威行為者に対する一次防御機構を提供することで、現代のサイバーセキュリティの枠組みにおいて重要な役割を果たす。本論文では、再帰的特徴削減（RFE）とランダムフォレスト（RF）を統合し、高度持続的脅威（APT）の検知を強化する説明可能な侵入検知フレームワークを提案する。CICIDS2017データセットを用い、本手法はまず包括的なデータ前処理から始め、RFEを介して最も重要な特徴を絞り込む。精選された特徴集合でランダムフォレスト（RF）モデルを学習させ、SHapley Additive exPlanations（SHAP）を用いて各選択特徴の寄与を解釈する。実験により、説明可能なRF-RFEが99.9%の検知精度を達成し、従来の分類器と比べて誤検知と計算コストを低減したことが示された。これらの結果は、説明可能なAIと特徴選択を統合することで、頑健で透明性が高く、展開可能なIDSソリューションを開発するうえでの有効性を強調している。",
+    "nextReads": [
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": "1705.07874"
+      },
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)",
+        "id": null
+      },
+      {
+        "label": "Random Forests (2001)",
+        "id": null
+      }
+    ]
+  },
+  "2511.09326v1": {
+    "titleJa": "GAMMA_FLOW：軽量な運用ワークフローのための行列分解による多ラベルスペクトルの誘導解析",
+    "domain": "general",
+    "setting": "supervised",
+    "task": "スペクトル解析",
+    "taskEn": "Spectral Analysis",
+    "proposedMethod": "GAMMA_FLOW",
+    "datasets": [],
+    "what": "スペクトルデータのリアルタイム解析のためのオープンソースPythonパッケージを提案し、教師ありの非負値行列分解により分類・ノイズ除去・分解・外れ値検出を行うとしている。",
+    "whatEn": "Presents an open-source Python package for real-time spectral analysis that performs classification, denoising, decomposition, and outlier detection using a supervised non-negative matrix factorization approach.",
+    "novel": "著者らは、大規模で計算負荷の高いモデルに頼らず、教師あり非負値行列分解で次元削減を行うことで高速で効率的かつ適応的な解析を実現した点を主張している。プロプライエタリなソフトウェアに対する開かれた代替手段である点も挙げている。",
+    "novelEn": "The authors claim that a supervised NMF approach for dimensionality reduction, instead of large computationally intensive models, enables fast, efficient, and adaptable analysis, and position the package as an open alternative to proprietary software.",
+    "method": "教師ありの非負値行列分解（NMF）により次元を削減し、単一成分・多成分のスペクトルに対して分類、ノイズ除去、分解、外れ値検出を行う。ガンマ線スペクトル向けに開発されたが、任意の一次元スペクトルに適用可能とされる。",
+    "methodEn": "Uses supervised non-negative matrix factorization for dimensionality reduction, performing classification, denoising, decomposition, and outlier detection on single- and multi-component spectra; originally developed for gamma-ray spectra but applicable to any 1D spectral data.",
+    "validation": "分類精度が90%を超えたと報告している。",
+    "validationEn": "Reports classification accuracies above 90%.",
+    "discussion": "アブストラクトには使用したデータセット、比較対象、精度の詳細な評価条件、外れ値検出や分解の定量評価、処理速度の数値は記載されていない。",
+    "discussionEn": "The abstract gives no datasets, comparison baselines, detailed evaluation conditions, quantitative results for outlier detection or decomposition, or processing speed figures.",
+    "abstractJa": "GAMMA_FLOWは、スペクトルデータのリアルタイム解析のためのオープンソースのPythonパッケージである。単一成分および多成分のスペクトルに対する分類、ノイズ除去、分解、外れ値検出をサポートする。大規模で計算負荷の高いモデルに頼る代わりに、非負値行列分解（NMF）による次元削減に教師ありのアプローチを採用している。これにより、計算コストを抑えつつ、高速で効率的かつ適応的な解析を実現する。gamma_flowは90%を超える分類精度を達成し、信頼性の高い自動化されたスペクトル解釈を可能にする。もともとガンマ線スペクトル向けに開発されたが、任意の一次元スペクトルデータに適用可能である。プロプライエタリなソフトウェアに対するオープンで柔軟な代替手段として、研究および産業における多様な応用を支える。",
+    "nextReads": [
+      {
+        "label": "Algorithms for Non-negative Matrix Factorization (2000)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Spectroscopy: A Review (2023)",
+        "id": null
+      },
+      {
+        "label": "Learning the Parts of Objects by Non-negative Matrix Factorization (1999)",
+        "id": null
+      }
+    ]
+  },
+  "2511.09178v1": {
+    "titleJa": "エージェント型AIシステムの信頼性監視フレームワークに関する考察",
+    "domain": "general",
+    "setting": null,
+    "task": "信頼性監視",
+    "taskEn": "Reliability Monitoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "自律的に目標を追求するエージェント型AIシステムの運用中の信頼性課題を整理し、新規入力を検知する分布外検知層と内部動作を開示するAI透明性層からなる二層の信頼性監視フレームワークを提案している。",
+    "whatEn": "Derives the reliability challenges of agentic AI systems during operation and proposes a two-layer monitoring framework combining an out-of-distribution detection layer for novel inputs with an AI transparency layer that reveals internal operations, to support human operators.",
+    "novel": "著者らは、従来のAIシステムとエージェント型AIに共通する運用中の基本的な信頼性課題を定式化し、その上で分布外検知と透明性を組み合わせた二層監視を主要な貢献として挙げている。",
+    "novelEn": "The authors frame their main contribution as a two-layer reliability monitoring framework for agentic AI, formulated from a fundamental operational reliability challenge shared with traditional AI systems.",
+    "method": "エージェント型AIの特性から運用時の信頼性課題を導出し、新規入力を検知する分布外検知層と内部操作を明らかにする透明性層を組み合わせた監視フレームワークを構成する。人間のオペレーターが出力の信頼性を判断し介入するための意思決定支援を目指す。",
+    "methodEn": "Derives operational reliability challenges from agentic AI characteristics and composes a monitoring framework with an OOD detection layer for novel inputs and a transparency layer exposing internal operations, providing decision support for human operators.",
+    "validation": "本研究は視点（perspectives）の提示であり、アブストラクトには提案フレームワークの実験的な検証の結果は記載されていない。",
+    "validationEn": "The work is framed as perspectives; the abstract reports no experimental validation of the proposed framework.",
+    "discussion": "アブストラクトには提案フレームワークの実装や評価がなく、個々の検知手法や透明性の具体的な手段は示されていない。ヘルスケアやプロセス産業への適用可能性は示唆されるにとどまる。",
+    "discussionEn": "The abstract reports no implementation or evaluation and does not specify concrete detection or transparency techniques; applicability to healthcare or process industries is only suggested.",
+    "abstractJa": "エージェント型AIシステムの実装は、多様な応用においてより有用なAIシステムを提供する可能性を持つ。これらのシステムは、外部からの制御を減らしつつ、定義された目標に向けて自律的に動作する。その潜在能力にもかかわらず、一つの欠点は信頼性が不十分であることであり、そのため医療やプロセス産業などの高リスク領域には特に不向きである。信頼性の低いシステムは運用中の予期しない振る舞いというリスクを伴い、緩和技術が必要である。本研究では、エージェント型AIシステムの特性に基づき、運用中の主要な信頼性課題を導出する。従来のAIシステムとの関連を示し、従来のシステムとエージェント型AIシステムの双方に固有の、運用中の基本的な信頼性課題を定式化する。本研究の主たる貢献として、エージェント型AIシステムのための二層の信頼性監視フレームワークを提案する。これは、新規入力を検知する分布外検知層と、内部動作を明らかにするAI透明性層から構成される。この二層の監視アプローチは、人間のオペレーターに、出力が潜在的に信頼できないかどうかを判断し介入するために必要な意思決定支援を与える。このフレームワークは、運用中の不確実な信頼性から生じるリスクを軽減する緩和技術を開発するための基盤を提供する。",
+    "nextReads": [
+      {
+        "label": "A Survey of Out-of-Distribution Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)",
+        "id": "2210.03629"
+      },
+      {
+        "label": "Concrete Problems in AI Safety (2016)",
+        "id": "1606.06565"
+      }
+    ]
+  },
+  "2511.09114v2": {
+    "titleJa": "実世界のコンピュータネットワーク向けの汎化可能なサイバー防御エージェントに向けて",
+    "domain": "structured",
+    "setting": null,
+    "task": "サイバー防御",
+    "taskEn": "Cyber Defence",
+    "proposedMethod": "TERLA",
+    "datasets": [
+      "CAGE Challenge 4"
+    ],
+    "what": "深層強化学習によるサイバー防御エージェントを、トポロジーやサイズの異なるネットワークに再学習なしで適用できるよう、異種グラフニューラルネットワーク層と縮小された行動空間を組み合わせたTERLAを提案している。",
+    "whatEn": "Introduces TERLA, topological extensions for reinforcement learning agents that use heterogeneous graph neural network layers and a reduced, interpretable action space to defend networks of differing topology and size without retraining.",
+    "novel": "著者らは、異種GNN層によるネットワーク状態の固定サイズ潜在埋め込みと、意味的に解釈可能な固定サイズの行動空間を組み合わせ、再学習なしに異なるトポロジーとサイズのネットワークを防御できる点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in a fixed-size latent embedding of network state from heterogeneous GNN layers, combined with a reduced interpretable action space, enabling a single network-agnostic agent to defend networks of different topology and size without retraining.",
+    "method": "異種グラフニューラルネットワーク層で観測されたネットワーク状態を固定サイズの潜在埋め込みに変換し、縮小された固定サイズの解釈可能な行動空間と組み合わせて、標準的なPPOエージェントに適用する。",
+    "methodEn": "Heterogeneous GNN layers encode the observed network state into a fixed-size latent embedding, coupled with a reduced, fixed-size, interpretable action space and applied to a standard PPO agent.",
+    "validation": "CAGE Challenge 4上で評価し、TERLAエージェントは標準PPOエージェントの防御性能を維持しつつ行動効率が向上したと報告している。また、同一のネットワーク非依存アーキテクチャと、異なるトポロジーとサイズのネットワーク区間への単一エージェントの展開により汎化性を示したと述べている。",
+    "validationEn": "Evaluated on CAGE Challenge 4, TERLA agents reportedly retain the defensive performance of vanilla PPO while improving action efficiency, and show generalisability by deploying a single agent across network segments of differing topology and size.",
+    "discussion": "アブストラクトにはシミュレーション（CAGE）と実ネットワークとのギャップ（sim-to-real gap）がどの程度縮小したかの定量評価、防御性能や効率の具体的数値、学習コストは記載されていない。",
+    "discussionEn": "The abstract does not quantify how much the sim-to-real gap was reduced, give concrete defensive performance or efficiency numbers, or report training cost.",
+    "abstractJa": "深層強化学習の最近の進歩により、自律的なサイバー防御のためのエージェントが、シミュレートされたコンピュータネットワークをサイバー攻撃から首尾よく防御できるようになった。しかし、これらのエージェントの多くは、トポロジーやサイズの異なるネットワークを防御するために再学習が必要であり、トポロジーやサイズが時間とともに変化しうる実世界のネットワークには不向きである。本研究では、トポロジーとサイズの異なるネットワークの防御に汎化性を与える、強化学習エージェントのための新しいトポロジー拡張セットTERLAを紹介する。本アプローチは、観測されたネットワーク状態を表す固定サイズの潜在埋め込みを生成するために異種グラフニューラルネットワーク層を用いる。この表現学習段階は、縮小された、固定サイズで意味的に解釈可能な行動空間と組み合わされる。TERLAを標準的な深層強化学習のProximal Policy Optimisation（PPO）エージェントモデルに適用し、シミュレーションから実環境へのギャップを縮小するため、Cyber Autonomy Gym for Experimentation（CAGE）Challenge 4を用いて研究を行った。このサイバー運用研究用ジムの環境は、現実的な侵入検知システム（IDS）イベントや、異なるトポロジーとサイズのネットワーク区間を防御する複数のエージェントなど、実世界のネットワークの多くの特徴を備えている。TERLAエージェントは、バニラPPOエージェントの防御性能を維持しつつ、行動効率の向上を示した。汎化性は、すべてのTERLAエージェントが同一のネットワーク非依存のニューラルネットワーク構造を持つこと、そして単一のTERLAエージェントを異なるトポロジーとサイズのネットワーク区間に複数回展開して防御性能と効率が向上することを示すことによって実証された。",
+    "nextReads": [
+      {
+        "label": "Proximal Policy Optimization Algorithms (2017)",
+        "id": "1707.06347"
+      },
+      {
+        "label": "Heterogeneous Graph Attention Network (2019)",
+        "id": "1903.07293"
+      },
+      {
+        "label": "Cyber Autonomy Gym for Experimentation (CAGE) Challenge 4 (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2511.09068v1": {
+    "titleJa": "エッジコンピューティングの仮想化フレームワーク向け侵入検知システムに向けて",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "LDPI",
+    "datasets": [],
+    "what": "軽量な深層異常ネットワークトラフィック検知手法LDPIを、セキュリティ分離を提供する仮想化フレームワーク内の独立したサービスとして統合し、エッジノード上での性能とオーバーヘッドを評価している。",
+    "whatEn": "Explores deploying LDPI, a lightweight deep network-traffic anomaly detector, as an isolated service inside a virtualization framework for security by separation on an edge node, and evaluates its overhead and detection performance.",
+    "novel": "著者らは、仮想化による分離を伴う形でエッジ向けの軽量深層異常検知をサービスとして配置し、署名型IDS（SuricataおよびSnort）と同一の負荷条件で比較した点を主張している。",
+    "novelEn": "The authors frame the contribution as deploying LDPI as an isolated service in a virtualization framework on an edge node, compared under identical workloads with the signature-based IDSes Suricata and Snort.",
+    "method": "深層学習によるLDPIをパケットウィンドウ設定（n, l）で学習し、ラップトップ級のエッジノードに仮想化フレームワークを通じて分離されたサービスとして展開する。署名型IDSと同一の負荷条件で比較し、ネットワークフラッディング攻撃の検知を行う。",
+    "methodEn": "Trains LDPI, a deep learning detector over packet windows (n, l), deploys it as an isolated service on a laptop-class edge node within a virtualization framework, and compares it with Suricata and Snort under identical workloads while detecting flooding attacks.",
+    "validation": "5分割交差検証の平均AUCが0.999、保守的な動作点で高いF1を示したと報告している。エッジノードでのオーバーヘッドと性能を、Suricata・Snortとの比較およびネットワークフラッディング攻撃の検知において評価したと述べている。",
+    "validationEn": "Reports a 5-fold mean AUC of 0.999 across evaluated packet-window settings with high F1 at conservative operating points, and evaluates overhead and performance against Suricata and Snort and during flooding attacks.",
+    "discussion": "アブストラクトには比較の具体的な数値（検知率、誤検知率、オーバーヘッドの定量値）、データセット名、フラッディング以外の攻撃種別への対応は記載されていない。",
+    "discussionEn": "The abstract gives no comparative numbers for detection rate, false positives, or overhead, names no datasets, and does not cover attack types beyond flooding.",
+    "abstractJa": "エッジコンピューティングはデータ源に近い場所で計算を行うが、リソースに制約のあるデバイス上で攻撃対象領域も拡大させる。本研究では、セキュリティ分離によるセキュリティを提供する仮想化フレームワーク内の、分離されたサービスとして統合された軽量深層異常ネットワークトラフィック検知（LDPI）の展開を検討する。深層学習アプローチを採用するLDPIは、評価されたパケットウィンドウ設定（n, l）全体で、5分割交差検証の平均AUCが0.999という強い学習性能を達成し、保守的な動作点で高いF1を示した。LDPIをラップトップ級のエッジノードに展開し、その負荷、オーバーヘッドおよび性能を二つのシナリオで評価する。(i) 同一の負荷条件下で同じフレームワーク上に展開された代表的な署名型IDS（SuricataおよびSnort）との比較、(ii) ネットワークのフラッディング攻撃を検知している間の評価。",
+    "nextReads": [
+      {
+        "label": "Suricata: Open Source IDS/IPS Engine (2010)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Network Intrusion Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Edge Computing: Vision and Challenges (2016)",
+        "id": null
+      }
+    ]
+  }
+}

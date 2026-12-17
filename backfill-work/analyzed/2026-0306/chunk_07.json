@@ -1,0 +1,142 @@
+{
+  "2602.23599v1": {
+    "titleJa": "ブロックチェーン異常検知におけるグラフニューラルネットワークの正規化と初期化戦略",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Elliptic Bitcoin"
+    ],
+    "what": "実世界のアンチマネーロンダリング（AML）ベンチマークにおけるグラフニューラルネットワーク（GNN）の有効性が、重み初期化や正規化といった学習手法に依存することを、Elliptic Bitcoinデータセット上でGCN・GAT・GraphSAGEを対象に系統的なアブレーションで検討している。",
+    "whatEn": "Examines how weight initialisation and normalisation affect GNN performance for anti-money laundering on the Elliptic Bitcoin dataset, through a systematic ablation across GCN, GAT and GraphSAGE.",
+    "novel": "著者らは、初期化と正規化の効果がGNNのアーキテクチャに依存することを示し、AMLパイプラインに対するアーキテクチャ固有の実践的指針を提示できると主張している。あわせて、時間的データ分割とシード固定の実行を含む再現可能な実験フレームワークを公開している。",
+    "novelEn": "The authors claim that the effect of initialisation and normalisation on GNNs is architecture-dependent, offering architecture-specific guidance for AML pipelines, and they release a reproducible experimental framework with temporal data splits and seeded runs.",
+    "method": "GCN・GAT・GraphSAGEの3アーキテクチャに対し、Xavier初期化やGraphNormなどの初期化・正規化戦略を組み合わせて比較するアブレーション実験を行っている。",
+    "methodEn": "Performs an ablation of initialisation and normalisation strategies (e.g., Xavier initialisation, GraphNorm) across GCN, GAT and GraphSAGE.",
+    "validation": "Elliptic Bitcoinデータセット上のアブレーションでは、GraphSAGEはXavier初期化単独で最高の性能を示し、GATはGraphNormとXavier初期化の併用で最も恩恵を受け、GCNはこれらの変更に対する感度が限定的だと報告している。",
+    "validationEn": "On the Elliptic Bitcoin dataset, the ablation reportedly shows GraphSAGE performing best with Xavier initialisation alone, GAT benefiting most from GraphNorm combined with Xavier initialisation, and GCN showing limited sensitivity.",
+    "discussion": "アブストラクトには具体的な性能指標の数値は記載されておらず、Elliptic Bitcoin以外のデータセットでの検証結果も示されていない。得られた指針が他のAMLデータに一般化するかどうかは述べられていない。",
+    "discussionEn": "The abstract does not report specific performance metric values or results on datasets other than Elliptic Bitcoin, and does not state whether the guidance generalises to other AML data.",
+    "abstractJa": "グラフニューラルネットワーク（GNN）は、ノード特徴量と取引グラフの位相を共同で学習することにより、金融詐欺検知への原理的なアプローチを提供する。しかし、実世界のアンチマネーロンダリング（AML）ベンチマークにおけるその有効性は、特に重み初期化や正規化といった、十分に検討されていない学習手法に決定的に依存する。本研究では、Elliptic Bitcoinデータセット上で、3種類のGNNアーキテクチャ（GCN、GAT、GraphSAGE）を対象に、初期化および正規化戦略の系統的なアブレーションを行う。実験結果から、初期化と正規化はアーキテクチャに依存することが明らかになった。すなわち、GraphSAGEはXavier初期化のみで最も高い性能を達成し、GATはGraphNormとXavier初期化の組み合わせで最も恩恵を受け、GCNはこれらの変更に対する感度が限定的である。これらの知見は、深刻なクラス不均衡を持つデータセットでAMLパイプラインにGNNを展開するための、実践的でアーキテクチャ固有の指針を提供する。また、時間的データ分割、シード固定の実行、および完全なアブレーション結果を含む再現可能な実験フレームワークを公開する。",
+    "nextReads": [
+      {
+        "label": "Graph Neural Networks for Anti-Money Laundering on the Elliptic Dataset (2019)",
+        "id": null
+      },
+      {
+        "label": "Understanding the Difficulty of Training Deep Feedforward Neural Networks (2010)",
+        "id": null
+      },
+      {
+        "label": "GraphNorm: A Principled Approach to Accelerating Graph Neural Network Training (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2602.23595v1": {
+    "titleJa": "視覚的異常検知のためのインクリメンタル次元削減による高効率・高精度化",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "深層特徴量の高次元性により大規模な画像データへの視覚的異常検知の適用が困難になる問題に対し、特徴ベクトルをバッチ単位で処理するインクリメンタルな次元削減アルゴリズムを提案している。",
+    "whatEn": "Proposes an incremental dimension reduction algorithm that processes deep features in batches, to address the difficulty of applying visual anomaly detection to large image sets because of high feature dimensionality.",
+    "novel": "著者らは、全ベクトルを一括で処理する代わりに、切断特異値分解をバッチごとにインクリメンタルに更新・削減する手法により、メモリ負荷を抑えつつ最先端の異常検知アルゴリズムの学習を高速化できると主張している。",
+    "novelEn": "The authors claim that computing truncated SVD incrementally over batches, rather than on all vectors at once, keeps memory overhead low while accelerating training of a state-of-the-art anomaly detection algorithm.",
+    "method": "抽出された特徴量をバッチに分割し、各バッチで切断特異値と特異ベクトルを更新して削減する。最後に、バッチごとの特異ベクトルを全特徴量の特異ベクトルが張る空間へ再変換する。",
+    "methodEn": "Features are split into batches; truncated singular values and vectors are updated and reduced per batch, and the batch-wise singular vectors are finally re-transformed into the space spanned by the singular vectors of all features.",
+    "validation": "アブストラクトでは、最先端の異常検知アルゴリズムの学習を、精度を大きく損なわずに高速化できることが示されたと述べられている。使用したデータセットや具体的な数値は記載されていない。",
+    "validationEn": "The abstract states that the algorithm accelerates training of a state-of-the-art anomaly detection algorithm with close accuracy; the datasets and numerical results are not given in the abstract.",
+    "discussion": "アブストラクトには「近い精度」の具体的な差、対象としたデータセット、使用した異常検知アルゴリズムの名称は記載されていない。他の特徴抽出器や異常検知手法への適用可能性についても述べられていない。",
+    "discussionEn": "The abstract does not specify the accuracy gap, the datasets, or the name of the anomaly detection algorithm used, nor whether the approach applies to other feature extractors or detectors.",
+    "abstractJa": "現在の視覚的異常検知アルゴリズムは、深層ニューラルネットワークを用いて画像から顕著な特徴を抽出しているが、抽出された特徴量の次元が高いため、数千枚規模の大規模データへの適用が困難である。この問題に対処するため、本研究では抽出された特徴量を削減するインクリメンタル次元削減アルゴリズムを提案する。本アルゴリズムは本質的には特徴量の切断特異値分解（truncated SVD）を計算するが、全ベクトルを一度に処理する代わりに、ベクトルをバッチにまとめる。各バッチにおいて、本アルゴリズムは、これまでに処理したすべてのベクトルを表す切断特異値と特異ベクトルを更新し、各バッチをそれ自身の特異値と特異ベクトルで削減することで、低いオーバーヘッドでメモリに格納できるようにする。全バッチの処理後、これらのバッチごとの特異ベクトルを、全特徴量の特異ベクトルが張る空間へ再変換する。本アルゴリズムが、最先端の異常検知アルゴリズムの学習を、精度を大きく損なうことなく高速化できることを示す。",
+    "nextReads": [
+      {
+        "label": "Deep Nearest Neighbor Anomaly Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Randomized Methods for Computing the Singular Value Decomposition of Very Large Matrices (2011)",
+        "id": null
+      }
+    ]
+  },
+  "2603.00185v1": {
+    "titleJa": "ThreatFormer-IDS：ゼロデイ汎化と説明可能な帰属を備えた頑健なTransformer侵入検知",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "ThreatFormer-IDS",
+    "datasets": [
+      "ToN IoT"
+    ],
+    "what": "IoTおよび産業ネットワークにおいて、低い偽陽性率で稀な攻撃を検知するため、フローレコードを時系列ウィンドウに変換してTransformerで文脈表現を学習する侵入検知枠組みThreatFormer-IDSを提案している。",
+    "whatEn": "Proposes ThreatFormer-IDS, a Transformer-based intrusion detection framework that converts flow records into time-ordered windows to detect rare attacks at low false-positive rates in IoT and industrial networks.",
+    "novel": "著者らは、重み付き教師あり学習、マスク付き自己教師あり学習、PGDベースの敵対的学習、Integrated Gradientsによる帰属説明を一つの運用指向のパイプラインに統合し、検知品質・ゼロデイ挙動・頑健性・説明可能性のバランスを取ると主張している。",
+    "novelEn": "The authors claim that they unify weighted supervised learning, masked self-supervised learning, PGD-based adversarial training and Integrated Gradients attribution into one deployment-oriented IDS pipeline that balances detection quality, zero-day behaviour, robustness and explainability.",
+    "method": "フローレコードを時系列順のウィンドウに変換し、Transformerで文脈表現を学習する。学習には重み付き教師あり学習、マスク付き自己教師あり学習、スケール正規化された摂動によるPGD敵対的学習を組み合わせ、各アラートの説明にはIntegrated Gradientsを用いて影響の大きい時間ステップと特徴量を示す。",
+    "methodEn": "Flow records are converted into time-ordered windows and fed to a Transformer; training combines weighted supervised learning, masked self-supervised learning and PGD adversarial training with scale-normalized perturbations, and Integrated Gradients attributes each alert to influential time steps and features.",
+    "validation": "ToN IoTベンチマークの時系列評価で、AUCROC 0.994、AUC-PR 0.956、Recall@1%FPR 0.910を報告し、木ベースおよび系列ベースのベースラインを上回るとしている。保留した攻撃ファミリーを用いたゼロデイ評価（AUC-PR 0.721、Recall@1%FPR 0.783）と、敵対的予算の増加に対するAUC-PRの劣化が緩やかであることも報告している。",
+    "validationEn": "On ToN IoT with chronological evaluation, the authors report AUCROC 0.994, AUC-PR 0.956 and Recall@1%FPR 0.910, outperforming tree-based and sequence baselines. Under a zero-day protocol with held-out attack families they report AUC-PR 0.721 and Recall@1%FPR 0.783, and slower AUC-PR degradation as the adversarial budget increases.",
+    "discussion": "推論として、ゼロデイ評価の数値は分布内の数値より低く、未知の攻撃ファミリーへの汎化は限定的である可能性がある。比較対象のベースラインの具体名、計算コスト、ToN IoT以外のデータセットでの結果はアブストラクトに記載されていない。",
+    "discussionEn": "Inference from the abstract: the zero-day figures are lower than the in-distribution figures, so generalisation to unseen attack families may be more limited. The abstract does not name the baselines, report computational cost, or give results on datasets other than ToN IoT.",
+    "abstractJa": "IoTおよび産業ネットワークにおける侵入検知では、低い偽陽性率で稀な攻撃を検知でき、かつ変化するトラフィックや限られたラベルの下でも信頼性を保つモデルが求められる。既存の侵入検知ソリューションは分布内の精度が高いと報告することが多いが、将来のトラフィック、未知の（ゼロデイ）攻撃ファミリー、あるいは敵対的な特徴量操作で評価すると性能が低下する可能性がある。また、多くのシステムはアナリストのトリアージを支える根拠を限定的にしか提供しない。これらの課題に対処するため、本研究ではTransformerベースの系列モデリング枠組みであるThreatFormer-IDSを提案する。これはフローレコードを時系列順のウィンドウに変換し、頑健な侵入スクリーニングのための文脈表現を学習する。本手法は、(i) 不均衡な検知のための重み付き教師あり学習、(ii) ドリフトやラベルが疎な状況での表現の安定性を高めるマスク付き自己教師あり学習、(iii) 特徴量レベルの回避に対する耐性を高めるための、スケール正規化された摂動を用いたPGDベースの敵対的学習、(iv) 各アラートに影響を与えた時間ステップと特徴量を示すIntegrated Gradientsによる帰属、を組み合わせる。時系列順の評価によるToN IoTベンチマークでは、ThreatFormer-IDSはAUCROC 0.994、AUC-PR 0.956、Recall@1%FPR 0.910を達成し、強力な木ベースおよび系列ベースのベースラインを上回る。保留された攻撃ファミリーを用いたゼロデイプロトコルでは、AUC-PR 0.721、Recall@1%FPR 0.783となり、優れた汎化性能を維持する。頑健性試験では、敵対的予算の増加に伴うAUC-PRの劣化がより緩やかであることが示され、有界な摂動の下での安定性の向上が確認される。総じて、ThreatFormer-IDSは、検知品質、ゼロデイ挙動、頑健性、説明可能性のバランスをとる、統一された運用指向のIDSパイプラインを提供する。",
+    "nextReads": [
+      {
+        "label": "Towards a Standard Feature Set for Network Intrusion Detection System Datasets (2022)",
+        "id": null
+      },
+      {
+        "label": "Axiomatic Attribution for Deep Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "Towards Adversarial Evaluations for Inspecting Robustness of Deep Learning Models (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2602.23514v1": {
+    "titleJa": "ニューロモルフィックデータセットのモデリングとシミュレーション：コンピュータビジョンにおける異常検知のために",
+    "domain": "video",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ANTShapes",
+    "datasets": [],
+    "what": "動的視覚センサ（DVS）データの入手性が限られる問題に対し、Unityで構築した3次元シーンのシミュレーション枠組みANTShapesを提案し、異常な振る舞いのラベルを付与したニューロモルフィック視覚データセットを生成できるようにしている。",
+    "whatEn": "Introduces ANTShapes, a Unity-based simulation framework that generates configurable 3D scenes of randomly behaving objects, producing labelled neuromorphic (DVS) vision datasets to address the scarcity of DVS data.",
+    "novel": "著者らは、既存のニューロモルフィックデータセットがサンプル数やシナリオの点で限られている問題に対し、任意の数のサンプルと特注のデータセットを作成できる新しいデータセットシミュレーション枠組みであると主張している。",
+    "novelEn": "The authors claim that ANTShapes is a novel dataset simulation framework able to generate arbitrarily many samples and bespoke datasets, addressing the limited samples and scenarios of existing neuromorphic datasets.",
+    "method": "Unityエンジンで抽象的かつ構成可能な3次元シーンを構築し、ランダムに生成された運動や回転を持つ物体を配置する。異常な振る舞いの割り当てとラベリングは中心極限定理の原理に基づく統計的過程で行い、少数のパラメータを調整することでラベルとフレームデータを含むデータセットを出力する。",
+    "methodEn": "Builds abstract, configurable 3D scenes in Unity populated by objects with randomly generated motion and rotation; anomalous behaviour sampling and labelling follow a statistical process based on central limit theorem principles, and datasets with label and frame data are exported after adjusting a limited number of parameters.",
+    "validation": "アブストラクトには、ANTShapesで生成したデータセットを用いた定量的な検証結果や、実際のDVSデータとの比較は記載されていない。",
+    "validationEn": "The abstract does not report quantitative validation, such as experiments using ANTShapes-generated datasets or comparisons with real DVS data.",
+    "discussion": "アブストラクトには、シミュレーションデータと実センサデータとの差の評価や、シミュレーションで再現できない振る舞いに関する記載はない。想定される用途として、物体認識、位置推定、異常検知が挙げられている。",
+    "discussionEn": "The abstract does not address the gap between simulated and real DVS data, or behaviours the simulator cannot reproduce. The intended purposes listed are object recognition, localisation and anomaly detection.",
+    "abstractJa": "動的視覚センサ（DVS）の入手が限られていることは、ニューロモルフィック・コンピュータビジョンの研究者にとって根本的な課題である。これに対応するため研究コミュニティによってデータセットが作成されてきたが、しばしばサンプル数やシナリオが限られている。ニューロモルフィック視覚データセットの包括的なシミュレータが不足している問題に対処するため、本研究では新しいデータセットシミュレーション枠組みであるAnomalous Neuromorphic Tool for Shapes（ANTShapes）を紹介する。Unityエンジンで構築されたANTShapesは、ランダムに生成された運動や回転などの属性を持つ物体が配置された、抽象的で構成可能な3次元シーンをシミュレートする。物体の振る舞いのサンプリングと、異常な振る舞いをする物体のラベリングは、中心極限定理の原理に従う統計的過程である。任意の数のサンプルを含むデータセットを、ソフトウェア内の限られたパラメータを調整することで作成し、対応するラベルおよびフレームデータとともに出力できる。ANTShapesは、イベントベースのコンピュータビジョン研究者にとってのデータ可用性の制約に対し、異常検知に加え、物体認識や位置推定といった目的に合わせた特注データセットのシミュレーションを可能にすることで対応する。",
+    "nextReads": [
+      {
+        "label": "A 128x128 120 dB 15 µs Latency Asynchronous Temporal Contrast Vision Sensor (2008)",
+        "id": null
+      },
+      {
+        "label": "Event-based Vision: A Survey (2020)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Video Sequences: A Benchmark and Computational Model (2017)",
+        "id": null
+      }
+    ]
+  }
+}

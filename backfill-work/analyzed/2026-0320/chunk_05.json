@@ -1,0 +1,216 @@
+{
+  "2603.16697v1": {
+    "titleJa": "ストリーミング外れ値検出のための行列逆行列更新におけるコストのトレードオフ",
+    "domain": "general",
+    "setting": null,
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "クリストッフェル関数を外れ値スコアとするオンライン外れ値検出において、ランクk更新に伴う逆行列の更新方法（直接逆行列計算、反復Sherman-Morrison、Woodbury行列恒等式）を比較する技術ノートである。",
+    "whatEn": "A technical note comparing three matrix inversion update methods (Direct Inversion, Iterative Sherman-Morrison, and Woodbury Matrix Identity) for online outlier detection that uses the Christoffel function as an outlier score under rank-k updates.",
+    "novel": "著者らは、ランク1更新にはISM、行列サイズに対して小さい更新にはWMI、それ以外にはDIが望ましいという、単純で定量的かつ覚えやすい選択規則を提案している。また、この結果は行列逆行列更新を含む任意の問題に一般化できると主張している。",
+    "novelEn": "The authors propose a simple, quantitative selection rule (ISM for rank-1 updates, WMI for small updates relative to matrix size, DI otherwise) and claim it produces a general result applicable to any matrix inversion update problem.",
+    "method": "3つの逆行列更新手法それぞれの理論的計算コストを導出し、CPU上で実行した包括的なPythonシミュレーションにより検証する。",
+    "methodEn": "Derives the theoretical computational cost of each of three inversion update methods and validates these findings with comprehensive Python simulations run on a CPU.",
+    "validation": "理論的な計算コストの導出を、CPU上で実行したPythonシミュレーションによって検証したと報告している。",
+    "validationEn": "The theoretical cost analysis is reportedly validated through comprehensive Python simulations run on a CPU.",
+    "discussion": "アブストラクトには、シミュレーションの具体的な条件、行列サイズや更新ランクの範囲、実行時間の数値は記載されていない。また、評価対象は外れ値検出の精度ではなく計算コストであるため、検出性能への影響については言及がない。",
+    "discussionEn": "The abstract does not give simulation settings, matrix sizes, update ranks, or timing numbers, and it does not report detection accuracy; the evaluation concerns computational cost only.",
+    "abstractJa": "外れ値検出は、想定されるパターンから大きく逸脱するデータ点を特定し、特別な注意を要する可能性のある異常を明らかにする。オンライン学習を取り入れ、直近のデータを反映するようモデルを継続的に更新することで、精度はさらに向上する。異常スコアとしてクリストッフェル関数を用いる場合、オンライン学習では初期の逆行列が与えられたもとで、ランクk更新に伴う行列の逆行列を更新する必要がある。意外なことに、この課題に最適な手法についての合意は存在しない。本技術ノートは、直接逆行列計算（DI）、反復型Sherman-Morrison（ISM）、Woodbury行列恒等式（WMI）という3つの更新手法を比較し、異なる状況に最も適したアプローチを明らかにすることを目的とする。まず各手法の理論的な計算コストを導出し、次にCPU上で実行した包括的なPythonシミュレーションによりこれらの知見を検証する。これらの結果から、定性的には次のように述べられる、単純で定量的かつ覚えやすい規則を提案できる。すなわち、ISMはランク1更新に最適であり、WMIは行列サイズに対して小さい更新に優れ、それ以外の場合はDIが望ましい。本技術ノートは、行列逆行列の更新を含む任意の問題に対する一般的な結果をもたらす。特に、効率的なオンライン外れ値検出技術の継続的な発展に貢献するものである。",
+    "nextReads": [
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Outlier Detection for Temporal Data: A Survey (2014)", "id": null},
+      {"label": "LOF: Identifying Density-Based Local Outliers (2000)", "id": null}
+    ]
+  },
+  "2603.16645v1": {
+    "titleJa": "BUSSARD：全単射な汎用シーン固有異常関係検出のための正規化フロー",
+    "domain": "structured",
+    "setting": null,
+    "task": "関係異常検知",
+    "taskEn": "Relationship Anomaly Detection",
+    "proposedMethod": "BUSSARD",
+    "datasets": [
+      "SARD"
+    ],
+    "what": "画像から生成されたシーングラフ内の異常な関係（物体-関係-物体の三つ組）を検出するための、正規化フローに基づくモデルBUSSARDを提案している。",
+    "whatEn": "Proposes BUSSARD, a normalizing flow-based model for detecting anomalous relations (object-relation-object triplets) in scene graphs generated from images.",
+    "novel": "著者らは、シーングラフの物体と関係のトークンを言語モデルで埋め込み、正規化フローによる全単射変換で三つ組を単純な基底分布へ写像し、尤度推定で異常を検出する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining language-model embeddings of scene-graph tokens with a normalizing flow that learns bijective mappings of object-relation-object triplets to a simple base distribution for likelihood-based anomaly detection.",
+    "method": "シーングラフ由来の物体およびリレーションのトークンを言語モデルで埋め込み、正規化フローにより三つ組を基底分布（典型的にはガウス分布）へ写像し、尤度推定によって異常を判定する。",
+    "methodEn": "Embeds object and relation tokens from scene graphs with a language model, then uses a normalizing flow to map triplets to a base distribution (typically Gaussian) and flags anomalies by likelihood estimation.",
+    "validation": "SARDデータセット（オフィスおよびダイニングルームのシーンを含む）で評価し、現在の最先端モデルと比べて約10%優れたAUROCを達成し、5倍高速であると報告している。アブレーション研究では、同義語の使用に対する頑健性を示し、ベースラインが17.5%の偏差を示す一方、本モデルは安定した性能を維持したという。",
+    "validationEn": "Evaluated on the SARD dataset (office and dining room scenes), reportedly achieving around 10% higher AUROC than the current state-of-the-art and running five times faster; ablations reportedly show stable performance under synonym substitution while the baseline deviates by 17.5%.",
+    "discussion": "アブストラクトでは最先端モデルの名称が明示されておらず、比較の詳細条件も不明である。また、評価はSARDという単一データセットに限られることが示されている。学習データのラベルや正常データのみでの学習かどうかについても明記されていない。",
+    "discussionEn": "The abstract does not name the baseline model or the comparison protocol, and evaluation is reported only on the SARD dataset. It does not state whether training uses only normal data or what labels are available.",
+    "abstractJa": "我々は、画像から生成されたシーングラフにおける異常な関係を検出するための、正規化フローに基づくモデルである、Bijective Universal Scene-Specific Anomalous Relationship Detection（BUSSARD）を提案する。本研究はマルチモーダルなアプローチに従い、シーングラフ由来の物体およびリレーションのトークンを言語モデルで埋め込み、現実世界の意味的知識を活用する。正規化フローモデルは、シーングラフ由来の物体-関係-物体の三つ組を単純な基底分布（典型的にはガウス分布）へ写像する全単射変換を学習するために用いられ、尤度推定による異常検知を可能にする。オフィスおよびダイニングルームのシーンを含むSARDデータセットで評価を行った。本手法は、現在の最先端モデルと比べて約10%優れたAUROCを達成すると同時に、5倍高速である。アブレーション研究により、特に同義語の使用に関して優れた頑健性と汎用性を示し、本モデルは安定した性能を維持する一方、ベースラインは17.5%の偏差を示した。本研究は、シーングラフにおける関係異常検知に対する学習ベース手法の強い可能性を示している。コードはhttps://github.com/mschween/BUSSARD で公開されている。",
+    "nextReads": [
+      {"label": "Normalizing Flows for Probabilistic Modeling and Inference (2019)", "id": null},
+      {"label": "Scene Graph Generation by Iterative Message Passing (2017)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2603.16592v1": {
+    "titleJa": "コリニアリティのコンピュータビジョンへの転用について",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ImageNet"
+    ],
+    "what": "人間の視覚におけるコリニアリティ（直線上に並ぶエッジの強調）の原理をコンピュータビジョンへ転用し、ウェハの故障検出、ナノ材料の欠陥認識、遮蔽、ImageNetの4つのユースケースで検証した研究である。",
+    "whatEn": "Transfers the human-vision collinearity principle (amplification of spatially aligned edges along a line) to computer vision and benchmarks a prototype across four use cases: wafer fault detection, nanomaterial defect recognition, occlusion, and ImageNet.",
+    "novel": "著者らは、人間の視覚原理であるコリニアリティをコンピュータビジョンや工学応用へ転用することがほぼ未開拓であった点を新規性として挙げ、有効な場面（ウェハ、ナノテクノロジー、遮蔽）と有効でない場面（ImageNet）の一覧を提示している。",
+    "novelEn": "The authors position collinearity as a largely unexplored principle for computer vision and engineering, and claim to identify scenarios where it helps (wafers, nanotechnology, occlusions) and where it does not (ImageNet).",
+    "method": "コリニアリティの原理を例示するプロトタイプモデルを開発し、深層学習との組み合わせ、顕著性モデルとの併用、特徴検出器としての利用を含む4つのユースケースで体系的に検証する。",
+    "methodEn": "Develops a prototype model exemplifying the collinearity principle and tests it systematically across four use cases, combining it with deep learning and saliency models and using it as a feature detector.",
+    "validation": "ウェハの故障検出では誤り率が6.5%から5.26%に低下し、性能が1.24倍向上したと報告している。ナノテクノロジー材料の欠陥認識では深層学習の誤り率が21.65%から6.64%に改善し、3.2倍の性能向上を達成したという。ImageNetでは有益ではない可能性があると観察されている。",
+    "validationEn": "Reports a wafer fault detection error rate decrease from 6.5% to 5.26% (a 1.24x factor) and a nanomaterial defect recognition error decrease from 21.65% to 6.64% (3.2x) with collinearity added to deep learning, and observes that it may not be beneficial on ImageNet.",
+    "discussion": "アブストラクトは、ImageNetでの効果が限定的である可能性を述べている一方、産業応用への適合性は、画像構造が人工物で線から構成される場合に限るという著者らの推論に基づく。遮蔽に関する実験の定量結果や、プロトタイプの具体的な構成、データセットの詳細は記載されていない。",
+    "discussionEn": "The abstract notes that ImageNet may not benefit, and its suitability for industry is an inference by the authors limited to man-made scenes built from lines. The abstract does not give quantitative occlusion results, prototype architecture details, or dataset specifics.",
+    "abstractJa": "コリニアリティ（collinearity）は、直線上に並ぶ空間的に整列したエッジを増幅させる、人間の脳における視覚知覚現象である。しかし、人間が現実世界でこの原理を何の目的で持っているのかは曖昧であり、コンピュータビジョンや工学応用におけるその利用は、ほとんど未開拓の分野である。本研究の目的は、コリニアリティの原理をコンピュータビジョンへ転用することであり、この新しい原理のコンピュータビジョン応用における潜在的な利用法を探究する。本原理を例示するプロトタイプモデルを開発し、それを体系的に検証した上で、4つのユースケースの文脈でベンチマークを行った。ユースケースは、幅広い応用とシナリオを生み出すよう選定されており、深層学習とコリニアリティの組み合わせ（ケースIおよびII）、顕著性モデルとのコリニアリティの利用（ケースII）、および特徴検出器としての利用（ケースI）を扱う。第1のユースケースでは、コリニアリティによりウェハの故障検出が改善し、性能が1.24倍向上すること（誤り率が6.5%から5.26%に低下）を確認した。第2のユースケースでは、ナノテクノロジー材料の欠陥認識を検証し、コリニアリティにより3.2倍の性能向上を達成した（深層学習での誤りが21.65%から6.64%）。また顕著性モデルも検討した。第3の実験では遮蔽を扱い、第4の実験ではImageNetを検証し、ImageNetにはあまり有益ではない可能性があることを観察した。その結果、コリニアリティが有益なシナリオ（ウェハ、ナノテクノロジー、遮蔽）と、有益でないシナリオ（ImageNet）の一覧を作成できる。したがって、関心のある画像構造が人工物によるもので線から構成されることが多い場合には、コリニアリティは産業応用に適している可能性があると我々は推察する。本研究はCVのための別のツールを提供し、人間の処理能力の力を捉えたいと願うものである。",
+    "nextReads": [
+      {"label": "Deep Residual Learning for Image Recognition (2016)", "id": null},
+      {"label": "Salient Object Detection: A Survey (2019)", "id": null},
+      {"label": "ImageNet Large Scale Visual Recognition Challenge (2015)", "id": null}
+    ]
+  },
+  "2603.16451v3": {
+    "titleJa": "TinyGLASS：リアルタイム自己教師ありインセンサ異常検知",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TinyGLASS",
+    "datasets": [
+      "MVTec-AD",
+      "MMS Dataset"
+    ],
+    "what": "資源の限られたエッジ機器やインセンサ処理向けに、GLASSフレームワークを軽量化したTinyGLASSを提案し、産業用外観検査の異常検知をリアルタイムで実行可能にすることを目指している。",
+    "whatEn": "Introduces TinyGLASS, a lightweight adaptation of the self-supervised GLASS framework for real-time anomaly detection on resource-constrained edge and in-sensor platforms.",
+    "novel": "著者らは、GLASSのバックボーンを軽量なResNet-18に置き換え、静的グラフトレーシングとINT8量子化に対応する展開指向の修正を加えることで、インセンサ処理における実用的な異常検知を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in replacing the GLASS WideResNet-50 backbone with a compact ResNet-18 and adding deployment-oriented modifications (static graph tracing, INT8 quantization) for practical in-sensor anomaly detection.",
+    "method": "GLASSのWideResNet-50バックボーンをResNet-18に置き換え、静的グラフトレーシングとINT8量子化を可能にする修正を加え、Sony IMX500センサ内のプロセッサ上で、Sony Model Compression Toolkitを用いて動作させる。",
+    "methodEn": "Replaces the WideResNet-50 backbone of GLASS with ResNet-18, adds modifications enabling static graph tracing and INT8 quantization, and runs the model on the in-sensor processor of the Sony IMX500 using the Sony Model Compression Toolkit.",
+    "validation": "MVTec-ADで画像レベルAUROC 94.2%を達成し、パラメータを8.6倍圧縮しつつ競争力のある検出性能を維持したと報告している。IMX500の8MBメモリ制約内で20 FPSで動作し、推論あたり4.0 mJの低消費電力と470 GMAC/Jのエネルギー効率を示した。学習データの中程度の汚染の下でも安定した性能を示し、自社作成のMMS Datasetでクロスデバイス評価を行ったという。",
+    "validationEn": "Reports 94.2% image-level AUROC on MVTec-AD with 8.6x parameter compression, 20 FPS within the 8 MB memory of the IMX500, 4.0 mJ per inference and 470 GMAC/J, stable performance under moderate training-data contamination, and cross-device evaluation on the authors' MMS Dataset.",
+    "discussion": "アブストラクトでは、MVTec-AD以外の比較対象の詳細や、MMS Datasetの規模・構成は明記されていない。また、汚染の強さが中程度を超える場合の性能は示されていない。GLASSに対する精度低下の程度は、「競争力のある」という表現以上には数値で示されていない。",
+    "discussionEn": "The abstract does not detail the comparison baselines beyond MVTec-AD, the size or composition of the MMS Dataset, or performance beyond moderate contamination levels. The accuracy gap relative to GLASS is described only as competitive.",
+    "abstractJa": "産業品質管理において異常検知は重要な役割を果たしており、欠陥はラベル付きの不良サンプルが乏しい中でも識別されなければならない。GLASSのような最近の自己教師あり手法は、欠陥のない正常データのみを用いて正常な視覚パターンを学習し、産業ベンチマークにおいて強い性能を示してきた。しかし、その計算要件は、リソースの限られたエッジプラットフォーム、特にインセンサ処理アーキテクチャ内への展開を制限している。本研究は、リアルタイムのエッジおよびインセンサ異常検知のために設計された、GLASSフレームワークの軽量な適応版であるTinyGLASSを提案する。提案アーキテクチャは、元のWideResNet-50バックボーンをコンパクトなResNet-18に置き換え、静的グラフトレーシングとINT8量子化を可能にする展開指向の修正を導入する。我々は、Sony IMX500インテリジェントビジョンセンサで提案手法を評価し、Sony Model Compression Toolkitを用いてセンサ内プロセッサを活用する。MVTec-ADベンチマークでの性能評価に加え、汚染された学習データに対する頑健性を調査し、クロスデバイス評価のために、MMS Datasetと名付けた独自の産業データセットを導入する。実験結果は、TinyGLASSが競争力のある検出性能を維持しつつ8.6倍のパラメータ圧縮を達成し、MVTec-ADで94.2%の画像レベルAUROCに到達し、IMX500プラットフォームの8MBのメモリ制約内で20 FPSで動作することを示す。システムプロファイリングは、低消費電力（推論あたり4.0 mJ）、リアルタイムのエンドツーエンドスループット（20 FPS）、高いエネルギー効率（470 GMAC/J）を示す。さらに、本モデルは中程度のレベルの学習データ汚染の下で安定した性能を示す。",
+    "nextReads": [
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "MobileNetV2: Inverted Residuals and Linear Bottlenecks (2018)", "id": null}
+    ]
+  },
+  "2603.16970v2": {
+    "titleJa": "MAND：オープンワールド一人称行動認識のためのモダリティ認識型新規性検知",
+    "domain": "video",
+    "setting": null,
+    "task": "新規性検知",
+    "taskEn": "Novelty Detection",
+    "proposedMethod": "MAND",
+    "datasets": [],
+    "what": "視覚とIMUを統合するマルチモーダル一人称行動認識において、非定常なデータストリーム上で新規行動を検出しつつ継続学習するためのモダリティ認識フレームワークMANDを提案している。",
+    "whatEn": "Proposes MAND, a modality-aware framework for open-world continual learning in multimodal egocentric activity recognition, detecting novel activities from visual and inertial streams while learning from non-stationary data.",
+    "novel": "著者らは、融合ロジットのみに依存する既存の新規性スコアリングが、RGBに支配されてIMUなどの情報を十分に活用していない点を指摘し、サンプルごとの信頼性に基づく適応スコアリングと、モダリティ別ヘッドおよびモダリティごとのロジット蒸留による学習を導入した点を新規性として主張している。",
+    "novelEn": "The authors argue that existing novelty scoring relies on fused logits dominated by RGB, underutilizing modalities such as IMU, and introduce sample-wise reliability-based adaptive scoring plus modality-specific heads and logit distillation to address this.",
+    "method": "推論時には、サンプルごとの信頼性を用いてモダリティの寄与を適応的に調整し、偏差および不一致のペナルティで新規性スコアを洗練する（MoAS）。学習時には、モダリティ別ヘッドとモダリティごとのロジット蒸留により、タスクをまたいで各モダリティの識別能力を保持する（MoRST）。",
+    "methodEn": "At inference, Modality-aware Adaptive Scoring (MoAS) adjusts modality contributions by sample-wise reliability and refines novelty scores with deviation and disagreement penalties. During training, Modality-aware Representation Stabilization Training (MoRST) uses modality-specific heads and modality-wise logit distillation to preserve each modality's discriminative capacity across tasks.",
+    "validation": "公開されているマルチモーダル一人称ベンチマークでの実験により、新規行動の検出と既知クラスの精度を一貫して改善しつつ、FPR95を大幅に削減したと報告している。",
+    "validationEn": "Experiments on a public multimodal egocentric benchmark reportedly show consistent improvements in novel activity detection and known-class accuracy, with substantially reduced FPR95.",
+    "discussion": "アブストラクトでは、使用したベンチマークの名称や規模、具体的な数値が示されていない。また、ベースライン手法との比較詳細、継続学習のタスク構成、計算コストについての記載はない。",
+    "discussionEn": "The abstract does not name the benchmark, report specific metric values, or describe the baseline methods, the continual-learning task protocol, or computational cost.",
+    "abstractJa": "マルチモーダルな一人称視点（egocentric）行動認識は、頑健な一人称の行動理解のために、視覚と慣性の手がかりを統合する。しかし、このようなシステムをオープンワールド環境に展開するには、非定常なデータストリームから継続的に学習しながら、新規行動を検出する必要がある。既存の手法は、新規性スコアリングのために主たる融合ロジットに依存しており、個々のモダリティから得られる相補的な証拠を十分に活用していない。これらのロジットはしばしばRGBに支配されるため、IMUなど他モダリティからの手がかりが十分に活用されず、この不均衡は破滅的忘却が蓄積するにつれて悪化する。これに対処するため、我々はマルチモーダルな一人称オープンワールド継続学習のためのモダリティ認識フレームワークであるMANDを提案する。推論時には、サンプルごとの信頼性を用いてモダリティの寄与を適応的に調整し、偏差および不一致のペナルティによって新規性スコアリングを洗練させる、Modality-aware Adaptive Scoring（MoAS）を用いる。学習時には、モダリティ別ヘッドおよびモダリティごとのロジット蒸留を通じて、タスクをまたいで各モダリティの識別能力を保持する、Modality-aware Representation Stabilization Training（MoRST）を用いる。公開されているマルチモーダル一人称ベンチマークでの実験により、MANDは新規行動の検出と既知クラスの精度を一貫して改善しつつ、FPR95を大幅に削減し、より信頼性の高いオープンワールド認識を示すことが分かった。ソースコードはgithub.com/HyeJeongIm/MANDで公開されている。",
+    "nextReads": [
+      {"label": "Ego4D: Around the World in 3,000 Hours of Egocentric Video (2022)", "id": null},
+      {"label": "Learning without Forgetting (2016)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2603.16342v2": {
+    "titleJa": "大規模IoTネットワーク向け深層学習ベース知的IDS",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICIoT2023"
+    ],
+    "what": "大規模IoTネットワークのセキュリティを高めるため、CNNベースとLSTMベースの2種類の軽量な深層学習型侵入検知システム（IDS）を提案し、CICIoT2023データセットで評価した研究である。",
+    "whatEn": "Proposes two lightweight deep learning intrusion detection systems for large-scale IoT networks, a CNN-based IDS and an LSTM-based IDS, and evaluates them on the CICIoT2023 dataset.",
+    "novel": "著者らは、大規模IoTネットワークにおける不正機器の接続や既知の攻撃種別の悪用というリスクに対し、軽量な深層学習型IDSを2種類提案し、二値、グループ化、多クラスの分類で高い精度を示した点を主張している。",
+    "novelEn": "The authors propose two lightweight deep learning IDS designs (CNN-based and LSTM-based) for large-scale IoT networks and claim high accuracy across binary, grouped, and multi-class classification.",
+    "method": "CNNベースのIDSとLSTMベースのIDSを提案し、二値、グループ化、多クラスの分類によってさまざまなサイバー脅威を識別・分類する。",
+    "methodEn": "Proposes a CNN-based IDS and an LSTM-based IDS that identify and classify cyber threats using binary, grouped, and multi-class classification.",
+    "validation": "CICIoT2023データセットにおいて、提案CNNベースIDSは二値、グループ化、多クラス分類でそれぞれ99.34%、99.02%、98.6%の精度を達成し、提案LSTMベースIDSは同じ順で99.42%、99.13%、98.68%の精度を達成したと報告している。",
+    "validationEn": "On the CICIoT2023 dataset, the CNN-based IDS reportedly reaches 99.34%, 99.02%, and 98.6% accuracy for binary, grouped, and multi-class classification, and the LSTM-based IDS reaches 99.42%, 99.13%, and 98.68%.",
+    "discussion": "アブストラクトは単一データセットでの精度のみを示しており、他の手法との比較、誤検知率や再現率、未知攻撃への一般化については記載されていない。また、学習・評価の分割方法や計算コストの詳細も示されていない。",
+    "discussionEn": "The abstract reports accuracy on a single dataset only; it does not give comparisons with other methods, false-positive or recall figures, generalization to unseen attacks, or details of the train-test split and computational cost.",
+    "abstractJa": "大規模IoTネットワークの普及は、恩恵であると同時に問題でもある。組織の自動化された手続きの効率を高め、日常生活を簡便にした一方で、未承認のデバイスがネットワークにアクセスし、特定の攻撃種別に伴う既存の弱点を悪用することにより、セキュリティリスクも増大させた。本研究は、IoTネットワークのセキュリティを高めるために、2つの軽量な深層学習（DL）ベースの知的侵入検知システム（IDS）を提案する。すなわち、提案する畳み込みニューラルネットワーク（CNN）ベースのIDSと、提案する長短期記憶（LSTM）ベースのIDSである。CICIoT2023データセットを用いて、DLに基づく両知的IDSの性能を評価した。DLベースの知的IDSは、二値、グループ化、多クラスの分類を用いて、様々なサイバー脅威を正常に識別・分類した。提案するCNNベースIDSは、二値、グループ化、多クラス分類においてそれぞれ99.34%、99.02%、98.6%の精度を達成し、提案するLSTMベースIDSは、同じ順で99.42%、99.13%、98.68%の精度を達成した。",
+    "nextReads": [
+      {"label": "CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment (2023)", "id": null},
+      {"label": "Long Short-Term Memory (1997)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2603.16313v4": {
+    "titleJa": "高カーディナリティ事象系列における予測・発見・推論の学習",
+    "domain": "structured",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "車両の診断トラブルコード（DTC）の事象系列を言語のように扱い、Transformerによる予知保全、因果発見、LLMを用いたブールルール合成を統合して車両故障診断を自動化する博士論文の研究枠組みである。",
+    "whatEn": "A thesis framework that treats vehicle diagnostic trouble code sequences as a language, combining Transformer-based predictive maintenance, causal discovery, and an LLM-based multi-agent system that synthesizes Boolean error-pattern rules for automated fault diagnostics.",
+    "novel": "著者らは、数万に及ぶ高カーディナリティの診断コードを自然言語の語彙になぞらえて事象系列モデリングを行う点、予測から因果理解、推論へと進む統合的な枠組みを提示する点を主張している。",
+    "novelEn": "The authors claim novelty in treating diagnostic event sequences as a language and unifying event sequence modeling, scalable causal discovery, and LLM-based reasoning into one framework for vehicle diagnostics.",
+    "method": "予測保全のためのTransformerベースのアーキテクチャ、サンプルレベルおよび母集団レベルのスケーラブルな因果発見の枠組み、ブールのエラーパターン規則の合成を自動化するマルチエージェントシステムを構成要素とする。",
+    "methodEn": "Combines Transformer-based architectures for predictive maintenance, scalable sample-level and population-level causal discovery frameworks, and a multi-agent system that automates synthesis of Boolean error-pattern rules.",
+    "validation": "アブストラクトでは、個々のアーキテクチャや枠組みに対する定量的な検証結果は報告されていない。",
+    "validationEn": "The abstract does not report quantitative validation results for the individual architectures or frameworks.",
+    "discussion": "アブストラクトには、データセット、評価指標、ベースラインとの比較、実車データでの検証の有無が記載されていない。また、本論文は博士論文の要旨であり、各部の具体的な内容は要約からは判断できない。",
+    "discussionEn": "The abstract names no datasets, evaluation metrics, or baselines, and does not say whether the methods were validated on real vehicle data. It is a thesis abstract, so the content of each part cannot be assessed from it.",
+    "abstractJa": "現代の自動車に組み込まれた電子制御ユニット（ECU）は、非同期な事象である多数の診断トラブルコード（DTC）を生成する。これらの離散事象は、車両のサブシステムの変化する健全性を反映する複雑な時系列を形成する。自動車産業では、専門家がブール規則を用いてこれらのコードをより上位のエラーパターン（EP）に手作業で分類し、システム故障を特徴づけて安全性を確保している。しかし、車両の複雑化に伴い、この手作業のプロセスはますますコストがかかり、ミスが起きやすく、拡張が困難になっている。特に、現代車両におけるユニークなDTCの数は自然言語の語彙と同程度の桁数であり、しばしば数万に及ぶ。この観察は、診断系列を、モデル化、予測、そして最終的に説明され得る言語として扱うという、パラダイムシフトを動機づける。従来の統計的手法は、豊富な依存関係を捉えられず、数千のノード、大規模なサンプル数、長い系列長を特徴とする高カーディナリティのデータセットに対してスケールしない。特に、産業ログにおける離散事象空間の高いカーディナリティは重大な課題を提起しており、イベント駆動型システムに適した新たな機械学習アーキテクチャが必要とされている。本論文は、自動化された故障診断を、事象系列モデリング、因果発見、大規模言語モデル（LLM）を統合して、イベントストリームのための一貫した枠組みにまとめることで扱う。本論文は三部構成であり、予測から因果理解へ、そして車両診断のための推論へという段階的な移行を反映している。その結果、予測保全のためのいくつかのTransformerベースのアーキテクチャ、スケーラブルなサンプルレベルおよび母集団レベルの因果発見の枠組み、ブールのEP規則の合成を自動化するマルチエージェントシステムを導入する。",
+    "nextReads": [
+      {"label": "Attention Is All You Need (2017)", "id": "1706.03762"},
+      {"label": "Causal Discovery with Continuous Additive Noise Models (2014)", "id": null},
+      {"label": "Language Models are Few-Shot Learners (2020)", "id": null}
+    ]
+  },
+  "2603.16122v2": {
+    "titleJa": "合成外れ値暴露と転移学習による街路シーンの分布外物体検出",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "SynOE-OD",
+    "datasets": [
+      "OoDIS",
+      "RoadObstacle",
+      "RoadAnomaly",
+      "Fishyscapes"
+    ],
+    "what": "街路シーンの物体検出器が分布外（OOD）物体を見逃す問題に対し、テキスト誘導インペインティングと開語彙検出器で生成・検証した合成外れ値を用いてOODクラスを追加学習するSynOE-ODを提案している。",
+    "whatEn": "Proposes SynOE-OD, which generates and verifies synthetic outliers offline using text-guided inpainting and an open-vocabulary detector, then fine-tunes an object detector with an added OOD class to detect out-of-distribution objects in street scenes.",
+    "novel": "著者らは、既存手法が画像分類向けのOOD検知に偏るか補助分岐に依存しており、IDとOOD物体を統一的に扱っていなかった点を指摘し、補助分岐を推論時に必要としない合成外れ値暴露による物体検出を新規性として主張している。",
+    "novelEn": "The authors argue that prior work mainly targets OOD detection for classification or relies on auxiliary branches without treating ID and OOD objects uniformly, and claim novelty in synthetic outlier exposure for object detection that needs no auxiliary branch at inference.",
+    "method": "テキスト誘導インペインティングと開語彙物体検出器を用いてオフラインで合成外れ値を生成・検証し、これをOODクラスとして加えた任意の物体検出器をファインチューニングする。推論時には補助分岐を必要としない。",
+    "methodEn": "Generates and verifies synthetic outliers offline with text-guided inpainting and an open-vocabulary object detector, then fine-tunes a chosen object detector with an added OOD class, requiring no auxiliary branch at inference.",
+    "validation": "OoDISベンチマークにおいて、最も強い開語彙ベースラインを上回り、RoadObstacle、RoadAnomaly、Fishyscapesでそれぞれ57.6%、29.4%、39.2%のAP_50:95を達成したと報告している（ベースラインは48.5%、22.7%、22.7%）。閉集合および開語彙のファインチューニング検出器の両方で成り立ち、街路シーンにおけるID性能も競争力を維持するという。",
+    "validationEn": "On the OoDIS benchmark, reportedly exceeds the strongest open-vocabulary baseline with AP_50:95 of 57.6%, 29.4%, and 39.2% on RoadObstacle, RoadAnomaly, and Fishyscapes (baseline 48.5%, 22.7%, 22.7%), holding for both fine-tuned closed-set and open-vocabulary detectors while keeping competitive ID performance.",
+    "discussion": "アブストラクトでは合成外れ値の生成件数や検証基準の詳細、推論速度や計算コストは示されていない。また、「最先端」という評価は、比較対象のベースラインに依存する点に注意が必要である。学習時のOODデータは合成データであり、実世界の未知の外れ値への一般化は本文の検証範囲外の可能性がある。",
+    "discussionEn": "The abstract omits the number of synthetic outliers, verification criteria, inference speed, and computational cost. The state-of-the-art claim depends on the chosen baselines, and since training uses synthetic outliers, generalization to unseen real-world outliers is not established by the abstract.",
+    "abstractJa": "分布外（OOD）物体は、物体検出器によってしばしば静かに見逃される。検出器はそれらに対して検出結果を出力しないため、下流のモジュールは対処すべき対象を持たず、何かを見逃したことを示す兆候もない。信頼性の高い物体検出器は、OOD物体を局在化し、正しくOODとして分類することで検出しなければならない。既存のアプローチは主に画像分類のためのOOD検知に焦点を当てているか、補助的な分岐に依存しており、一般に、分布内（ID）物体とOOD物体を統一的に扱っていない。本研究では、SynOE-ODを提案する。これは、テキスト誘導インペインティングと開語彙物体検出器を用いて、オフラインで合成外れ値を生成し検証する、合成外れ値暴露に基づく物体検出手法である。これらの合成外れ値を用いて、選択した物体検出器を、OODクラスを追加してファインチューニングする。この手法は推論時に補助分岐を必要としない。OoDISベンチマークにおいて、SynOE-ODは最も強い開語彙ベースラインを上回り、RoadObstacle、RoadAnomaly、Fishyscapesでそれぞれ57.6%、29.4%、39.2%のAP_50:95に到達し、ベースラインは48.5%、22.7%、22.7%であった。この最先端の性能は、ファインチューニングされた閉集合検出器と開語彙検出器の両方で成り立ち、街路シーンにおける競争力のあるID性能を維持している。",
+    "nextReads": [
+      {"label": "Deep Anomaly Detection with Outlier Exposure (2019)", "id": null},
+      {"label": "Mask R-CNN (2017)", "id": null},
+      {"label": "Open-vocabulary Object Detection via Vision and Language Knowledge Distillation (2022)", "id": null}
+    ]
+  }
+}

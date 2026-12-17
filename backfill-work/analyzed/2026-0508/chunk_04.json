@@ -1,0 +1,213 @@
+{
+  "2605.04943v1": {
+    "titleJa": "DART：包括的なロープ状態監視のための視覚言語基盤モデル",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "状態監視",
+    "taskEn": "Condition Monitoring",
+    "proposedMethod": "DART",
+    "datasets": [],
+    "what": "海洋・産業用途で使われる合成繊維ロープの状態監視のため、1枚の検査画像から損傷分類、重大度推定、異常フラグ、劣化予測、報告書作成を支援する統合型の視覚言語基盤モデル DART を提案している。",
+    "whatEn": "Proposes DART, a unified vision-language foundation model for synthetic fibre rope condition monitoring that supports damage classification, severity estimation, anomaly flags, deterioration timelines, and automated reports from a single inspection image.",
+    "novel": "著者らは、JEPA を視覚と言語のクロスモーダル領域に拡張し、重大度条件付きのクロスモーダル融合、損傷の多いパッチに焦点を当てる HD-MASK による自己教師付き再構成、損傷クラスごとの学習可能な重大度ゲート、損傷の種類・重大度の順序・クロスモーダル意味を同時に符号化する対照的損傷分離（CDD）損失を組み合わせた点を主張している。",
+    "novelEn": "The authors claim extending JEPA to cross-modal vision-language learning, combining severity-conditioned fusion, HD-MASK saliency-guided masking for self-supervised reconstruction, per-class learnable severity gates, and a Contrastive Damage Disentanglement loss that jointly encodes damage type, severity ordering, and cross-modal semantics.",
+    "method": "Vision Transformer（ViT-H/14）と Llama-3.2-3B-Instruct を、重大度条件付きクロスモーダル融合（SC-CMF）モジュールで結合する。HD-MASK により損傷の多いパッチに自己教師付き再構成を集中させ、クラスごとの重大度ゲートで言語的な接地を重み付けし、CDD 損失で埋め込み空間を形成する。",
+    "methodEn": "Couples a ViT-H/14 with Llama-3.2-3B-Instruct through a severity-conditioned cross-modal fusion (SC-CMF) module. HD-MASK focuses self-supervised reconstruction on damage-dense patches, per-class severity gates weight language grounding, and a CDD loss shapes the embedding space.",
+    "validation": "14種類の損傷クラスにまたがる4,270枚の画像で一度だけ学習し、凍結したバックボーンを追加の微調整なしに下流タスクへ用いたと報告している。損傷分類は精度93.22%、マクロF1 91.04%（視覚のみのベースラインに対して+38.5ポイント）、重大度回帰はSpearman ρ=0.94と順序1段以内の精度99.6%、20ショットの少数例認識ではマクロF1 89.2%を達成したとしている。",
+    "validationEn": "Trained once on 4,270 images across 14 fine-grained damage classes, the frozen backbone is reportedly used for downstream tasks without task-specific fine-tuning. It reports 93.22% accuracy and 91.04% macro-F1 for classification (+38.5 pp over a vision-only baseline), Spearman rho = 0.94 and 99.6% within-one-ordinal accuracy for severity regression, and 89.2% macro-F1 at 20 shots.",
+    "discussion": "アブストラクトには、画像の撮影条件、対象となるロープの種類の範囲、他の検査環境への汎化については記載されていない。報告された数値はいずれも著者らによる評価に基づく（推論）。",
+    "discussionEn": "The abstract does not describe image acquisition conditions, the range of rope types covered, or generalization to other inspection settings. All reported figures come from the authors' own evaluation (inference).",
+    "abstractJa": "海洋、船舶、産業分野で用いられる合成繊維ロープ（SFR）の状態監視（CM）は、単なる分類器以上のものを必要とする。点検者は、1枚の検査画像から、連続的な重大度の推定、保守の推奨、異常フラグ、劣化の時系列、自動化された報告書を得る必要がある。本論文では、統一されたマルチタスクアーキテクチャによってロープ検査のワークフロー全体に対応する視覚言語基盤モデル DART（Damage Assessment via Rope Transformer）を提案する。DART は、Joint-Embedding Predictive Architecture（JEPA）をクロスモーダル領域に拡張し、Vision Transformer（ViT-H/14）と Llama-3.2-3B-Instruct を、重大度条件付きクロスモーダル融合（SC-CMF）モジュールを介して結合する。モデルの汎用性は3つの構造的な革新によって実現される。（1）HD-MASK：損傷の多いパッチに自己教師付きの再構成を集中させる、顕著性に基づくマスキング戦略。（2）損傷カテゴリごとの学習可能な重大度ゲート：損傷の種類に応じて言語的な接地を適応的に重み付けする。（3）対照的損傷分離（CDD）損失：損傷の種類、重大度の順序、クロスモーダルの意味を同時に符号化するように埋め込み空間を形成する。14種類の細かなロープ損傷クラスにまたがる4,270枚の画像で一度学習すると、凍結された DART のバックボーンは、タスク固有の微調整なしに下流タスクを支援する。具体的には、損傷分類（精度93.22%、マクロF1 91.04%、視覚のみのベースラインより+38.5ポイント）、連続的な重大度回帰（Spearman ρ=0.94、順序1段以内の精度99.6%）、少数例認識（20ショットでマクロF1 89.2%）である。これらの結果は、DART が分類を超えた汎用の状態監視バックボーンとして機能し、単一の共有表現から実用的な検査情報を提供することを示している。",
+    "nextReads": [
+      {"label": "I-JEPA: Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (2023)", "id": null},
+      {"label": "The Llama 3 Herd of Models (2024)", "id": null},
+      {"label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (2021)", "id": null}
+    ]
+  },
+  "2605.04664v1": {
+    "titleJa": "臨床領域におけるエビデンスに基づく異常検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "特定の患者に対する管理上の判断を、同じ、または類似した状態の患者と比べて評価できる確率的異常検知手法を開発している。過去の患者症例のデータベースから学習したベイズネットワークなどの確率モデルに基づき、心臓手術後の患者における通常と異なる管理上の判断を特定する。",
+    "whatEn": "Develops probabilistic anomaly detection methods that evaluate management decisions for a specific patient against patients with the same or similar conditions, using statistics from probabilistic models such as Bayesian networks learned from past patient cases, applied to post-cardiac-surgery patients.",
+    "novel": "著者らは、特定の患者の管理判断を、同じまたは類似の状態にある患者と比べて異常と判定する新しい確率的異常検知手法を開発し、検討したと主張している。",
+    "novelEn": "The authors claim new probabilistic anomaly detection methods that evaluate a specific patient's management decisions against patients with the same or similar conditions.",
+    "method": "過去の患者症例のデータベースから学習したベイズネットワークなどの確率モデルから導かれる統計量を用いて、異常な判断を検出する。対象は心臓手術後の患者である。",
+    "methodEn": "Derives detection statistics from probabilistic models such as Bayesian networks learned from a database of past patient cases, and applies them to identify unusual management decisions in post-surgical cardiac patients.",
+    "validation": "心臓手術後の患者において、通常と異なる管理上の判断を特定する問題に手法を適用したと述べている。定量的な評価結果はアブストラクトには記載されていない。",
+    "validationEn": "The methods are applied to identifying unusual patient-management decisions in post-surgical cardiac patients. The abstract gives no quantitative evaluation results.",
+    "discussion": "アブストラクトには、評価指標、比較対象の手法、データの規模、確率モデルの具体的な構造、学習の設定に関する記述はない。",
+    "discussionEn": "The abstract does not specify evaluation metrics, baselines, dataset size, the structure of the probabilistic models, or the learning setup.",
+    "abstractJa": "異常検知の手法は、興味深い、あるいは懸念される事象を特定する上で非常に有用である。本研究では、特定の患者に対する管理上の判断を評価し、同じまたは類似の状態にある患者と比べて通常と大きく異なる判断を特定できる、新しい確率的異常検知手法を開発し検討する。この検知に用いる統計量は、過去の患者症例のデータベースから学習したベイズネットワークなどの確率モデルから導かれる。本手法を、心臓手術後の患者における通常と異なる管理上の判断を特定する問題に適用する。",
+    "nextReads": [
+      {"label": "Conditional outlier detection for clinical alerting (2026)", "id": "2605.05124v1"},
+      {"label": "Probabilistic Graphical Models: Principles and Techniques (2009)", "id": null},
+      {"label": "Outlier Analysis (2013)", "id": null}
+    ]
+  },
+  "2605.04528v1": {
+    "titleJa": "YOTOnet：ドメイン条件付きの混合エキスパートによるゼロショットのクロスドメイン故障診断",
+    "domain": "acoustic",
+    "setting": "zero_shot",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "YOTOnet",
+    "datasets": [
+      "CWRU",
+      "MFPT",
+      "XJTU",
+      "OTTAWA",
+      "HUST"
+    ],
+    "what": "機械設備のクロスドメイン故障診断のための「一度学習すれば済む」アーキテクチャ YOTOnet を提案している。物理を考慮した不変特徴抽出器と、ドメイン条件付きのスパース混合エキスパート（DC-MoE）を組み合わせ、5つの公開軸受データセットで評価している。",
+    "whatEn": "Proposes YOTOnet, a train-once architecture for cross-domain mechanical fault diagnosis that combines a physics-aware invariant feature distiller with domain-conditioned sparse mixture-of-experts, evaluated on five public bearing datasets.",
+    "novel": "著者らは、基盤モデルの原理を機械設備の故障診断に適用したと主張している。外部のメタデータを用いずに入力を振り分ける DC-MoE と、学習データセットを増やすにつれて性能が向上するスケーリング効果を示した点を挙げている。",
+    "novelEn": "The authors claim applying foundation-model principles to mechanical fault diagnosis, with DC-MoE routing inputs without external metadata and an observed scaling effect as more training datasets are added.",
+    "method": "多スケールの拡張畳み込みと FFT による時間周波数融合を用いて、ドメインに依存しない表現を抽出する不変特徴蒸留器を構成する。学習可能なゲーティングにより入力を専門処理器へ振り分ける DC-MoE を用い、補助的な監督を伴う二重ヘッドの分類器で判定する。",
+    "methodEn": "A physics-aware invariant feature distiller uses multi-scale dilated convolutions and FFT-based time-frequency fusion to extract domain-agnostic representations. Domain-conditioned sparse experts route inputs via learned gating without external metadata, and a dual-head classifier with auxiliary supervision produces the output.",
+    "validation": "5つの公開軸受データセットにおける30通りのクロスデータセットの設定で検証し、他の最先端手法と比べた優位性を示したと報告している。学習データセットを1つから4つに増やすと、平均テストF1が0.5339から0.705へ向上したとしている。",
+    "validationEn": "Validated on five public bearing datasets under 30 cross-dataset protocols, reportedly outperforming other state-of-the-art methods. Average test F1 reportedly rises from 0.5339 (one training dataset) to 0.705 (four datasets).",
+    "discussion": "著者らは、スケーリング効果を経験的な証拠として提示している。アブストラクトには比較対象の具体的な手法、統計的な有意性、計算コストは記載されておらず、5つの軸受データセット以外の領域への一般化も示されていない。",
+    "discussionEn": "The scaling effect is presented as empirical evidence. The abstract does not name the compared methods, report statistical significance or compute cost, or address domains beyond the five bearing datasets.",
+    "abstractJa": "現代の産業生産において、機械設備は重要な基盤を成している。しかし、ドメインシフトによって、深層学習に基づく故障診断モデルの汎化性能は、異なる設備や運転条件をまたぐと大きく制限される。基盤モデルがゼロショット汎化を達成している成功に着想を得て、本研究では、機械設備のクロスドメイン故障診断に特化した新しいアーキテクチャ YOTOnet（You Only Train Once）を提案する。YOTOnet は3つの主要な構成要素からなる。（1）物理を考慮した不変特徴蒸留器：多スケールの拡張畳み込みと FFT による時間周波数融合を用いて、ドメインに依存しない表現を抽出する。（2）ドメイン条件付きスパースエキスパート（DC-MoE）：外部のメタデータを用いず、学習されたゲーティングを通じて入力を専門処理器へ適応的に振り分ける。（3）補助監督を伴う二重ヘッドの分類システム。5つの公開軸受データセット（CWRU、MFPT、XJTU、OTTAWA、HUST）において、30通りのクロスデータセットのプロトコルによる広範な検証を行い、他の最先端手法と比べた YOTOnet の優位性を示す。とりわけ、明確なスケーリング効果が観察され、学習に用いたデータセット数が1つのとき平均テストF1は0.5339であったが、4つのデータセットでは0.705に向上し、3つから4つへ増やしたときにも明確な改善が見られた。これらの知見は、基盤モデルの原理が、産業用故障診断のための堅牢で「一度学習すれば済む」展開を可能にしうることを示す経験的な証拠を提供する。",
+    "nextReads": [
+      {"label": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity (2021)", "id": null},
+      {"label": "Mixtral of Experts (2024)", "id": null},
+      {"label": "Domain Generalization: A Survey (2022)", "id": null}
+    ]
+  },
+  "2605.04478v1": {
+    "titleJa": "CCL-D：大規模モデル学習における遅延・ハング異常のための高精度診断システム",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常診断",
+    "taskEn": "Anomaly Diagnosis",
+    "proposedMethod": "CCL-D",
+    "datasets": [],
+    "what": "大規模な分散学習において、集団通信ライブラリ（CCL）で生じる遅延・ハングの異常を検知し、故障したGPUランクを特定する診断システム CCL-D を提案している。ランク単位のリアルタイムプローブと知的な判定器で構成される。",
+    "whatEn": "Proposes CCL-D, a diagnostic system that detects and locates slow and hang anomalies in collective communication during large-scale distributed training, identifying the faulty GPU rank with a rank-level real-time probe and an intelligent analyzer.",
+    "novel": "著者らは、従来の診断が数時間から数日を要し不正確であった問題に対して、軽量な分散トレーシングによるクロスレイヤーの指標計測と、自動化された根本原因の特定を組み合わせたと主張している。",
+    "novelEn": "The authors claim a high-precision diagnostic approach combining lightweight distributed tracing for cross-layer metrics with automated root-cause localization, in place of diagnosis that can take hours or days.",
+    "method": "ランク単位のリアルタイムプローブが、軽量な分散トレーシングの枠組みを用いて通信トラフィックのクロスレイヤーの異常指標を計測する。知的な判定器が、その指標に対して自動的な異常検知と根本原因の特定を行い、故障したGPUランクを特定する。",
+    "methodEn": "A rank-level real-time probe measures cross-layer anomaly metrics on communication traffic using a lightweight distributed tracing framework. An intelligent analyzer performs automated anomaly detection and root-cause localization, identifying the faulty GPU rank.",
+    "validation": "4,000 GPUのクラスタに1年間展開し、既知の遅延・ハング異常をほぼ完全に網羅し、影響を受けたランクを6分以内に特定したと報告している。既存のソリューションを大きく上回るとしている。",
+    "validationEn": "Deployed on a 4,000-GPU cluster over one year, CCL-D reportedly achieved near-complete coverage of known slow/hang anomalies and pinpointed affected ranks within 6 minutes, substantially outperforming existing solutions.",
+    "discussion": "アブストラクトには、比較対象となった既存ソリューションの名称、誤検知率、遅延・ハング以外の異常の種類、他のクラスタ構成への適用可能性は記載されていない。",
+    "discussionEn": "The abstract does not name the existing solutions compared, report false-positive rates, address anomaly types beyond slow/hang, or discuss applicability to other cluster configurations.",
+    "abstractJa": "学習の規模が拡大するにつれ、集団通信ライブラリ（CCL）は、ハードウェア、ソフトウェア、環境要因の複雑な相互作用から生じる異常に直面するようになっている。こうした異常は、通常、遅延やハングとして現れ、診断に最も頻繁かつ最も時間がかかるカテゴリである。しかし、従来の診断手法は依然として不正確で非効率であり、根本原因の分析に数時間から数日を要することも少なくない。これに対処するため、本論文は、大規模な分散学習における遅延・ハングの異常を高精度に検知し特定するための診断システム CCL-D を提案する。CCL-D は、ランク単位のリアルタイムプローブと知的な判定器を統合する。プローブは、通信トラフィックを監視するための軽量な分散トレーシングの枠組みを用いて、クロスレイヤーの異常指標を計測する。判定器は、自動的な異常検知と根本原因の特定を行い、故障したGPUランクを正確に突き止める。4,000 GPUのクラスタに1年間展開した結果、CCL-D は既知の遅延・ハング異常をほぼ完全に網羅し、影響を受けたランクを6分以内に特定し、既存のソリューションを大きく上回った。",
+    "nextReads": [
+      {"label": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (2019)", "id": null},
+      {"label": "PyTorch Distributed: Experiences on Accelerating Data Parallel Training (2020)", "id": null},
+      {"label": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure (2010)", "id": null}
+    ]
+  },
+  "2605.04431v1": {
+    "titleJa": "頑健なLLM事後学習に向けて：強化学習ファインチューニングのための自動失敗管理",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障管理",
+    "taskEn": "Failure Management",
+    "proposedMethod": "RFT-FM",
+    "datasets": [
+      "RFT-FaultBench"
+    ],
+    "what": "強化学習ファインチューニング（RFT）の学習失敗を、異常検知・故障診断・自動修復を閉ループで統合する自動失敗管理フレームワーク RFT-FM を提案している。あわせて、細粒度のRFT失敗を集めたベンチマーク RFT-FaultBench を構築している。",
+    "whatEn": "Proposes RFT-FM, an automatic failure management framework for reinforcement fine-tuning that unifies anomaly detection, failure diagnosis, and auto remediation in a closed loop, together with RFT-FaultBench, a benchmark of fine-grained RFT failures.",
+    "novel": "著者らは、RFT の失敗に対する体系的な管理がほとんど未踏であったという点で、その第一歩を踏み出したと主張している。細粒度の失敗に関する初のベンチマークの構築に加え、RFT の失敗は学習のダイナミクスから観測可能で、故障の指紋によって識別可能であるという実証的な知見を示している。",
+    "novelEn": "The authors claim a first step toward systematic failure management for RFT, citing the first fine-grained failure benchmark and an empirical finding that RFT failures are observable from training dynamics and distinguishable through fault fingerprints.",
+    "method": "5つの故障ファミリー、16の故障タイプ、779回の学習ラン、22,549件の学習ステップ記録、1,457,288件の軌道レベルの記録からなる RFT-FaultBench に基づく実証研究の知見を踏まえ、異常検知・故障診断・自動修復を閉ループで統合する RFT-FM を構築する。",
+    "methodEn": "Builds RFT-FM on findings from an empirical study on RFT-FaultBench (5 fault families, 16 fault types, 779 training runs, 22,549 train-step records, 1,457,288 trajectory-level records), unifying anomaly detection, failure diagnosis, and auto remediation in a closed loop.",
+    "validation": "RFT-FaultBench は自明でも飽和してもなく、明確な異常構造を示しながらも、特に微妙な故障の設定では大きな課題を残すと報告している。RFT-FM は、RFT の失敗を検出・診断・緩和する点で強い能力を示したとしている。",
+    "validationEn": "RFT-FaultBench is reportedly neither trivial nor saturated, showing clear anomaly structure while still posing substantial challenges, especially under subtle fault settings. RFT-FM reportedly shows strong capability in detecting, diagnosing, and mitigating RFT failures.",
+    "discussion": "アブストラクトは、特に微妙な故障の設定における課題を挙げている。個々の数値的な性能、比較対象、故障がどの程度現実的か、評価したモデルやタスクの規模といった詳細は記載されていない。",
+    "discussionEn": "The abstract notes substantial challenges under subtle fault settings. It omits numerical detection and remediation results, baselines, whether the faults are realistic, and details of the models and tasks evaluated.",
+    "abstractJa": "強化学習ファインチューニング（RFT）は、大規模言語モデルの事後学習における中核的なパラダイムとなっているが、その学習過程は依然として非常に脆弱である。既存の取り組みは主にシステムレベルで信頼性を高めるか、RFT アルゴリズムを変更して個々の下位問題を扱うものであった。その有効性にもかかわらず、学習過程レベルでの失敗管理の問題はほぼ見過ごされており、RFT のための自動的な失敗管理はほとんど未開拓のままである。学習がうまくいかない場合、実務者は依然として専門家による手作業の点検と修正に大きく依存している。本論文は、RFT の失敗に対する体系的な管理に向けて第一歩を踏み出す。RFT の失敗の経験的な構造を理解するため、まず、5つの故障ファミリー、16の故障タイプ、779回の学習ラン、22,549件の学習ステップ記録、1,457,288件の軌道レベルの記録を網羅する、RFT の細粒度の失敗に関する初のベンチマーク RFT-FaultBench を構築する。このベンチマークに基づき、RFT の失敗は学習のダイナミクスから観測可能であり、経験的な故障の指紋によって識別できることを示す包括的な実証研究を行う。これらの知見を基礎として、異常検知、故障診断、自動修復を閉ループで統合する、RFT のための自動失敗管理フレームワーク RFT-FM を提案する。実験結果によると、RFT-FaultBench は自明でも飽和してもなく、明確な異常構造を示しながらも、特に微妙な故障の設定では大きな課題を残している。さらに、RFT-FM は RFT の失敗を検出し、診断し、緩和する上で強い能力を示す。",
+    "nextReads": [
+      {"label": "Training language models to follow instructions with human feedback (2022)", "id": null},
+      {"label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2605.04407v1": {
+    "titleJa": "侵入検知のための機械学習モデルの汎化能力の評価",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "UNSW-NB15",
+      "TON_IoT"
+    ],
+    "what": "ネットワークおよびIoTシステムにおける侵入検知のため、教師あり機械学習モデルの汎化能力を調べている。UNSW-NB15 と TON_IoT を用い、同一データセット内の評価とデータセット間の評価の両方を行っている。",
+    "whatEn": "Investigates the generalization of supervised machine learning models for intrusion detection, using UNSW-NB15 and TON_IoT under both same-dataset and cross-dataset settings.",
+    "novel": "著者らは、単一データセットでの高い精度は未知のネットワーク環境での信頼性を保証しないと指摘し、データセット間の汎化ギャップを明らかにしている。さらに、この課題を感情コンピューティングや人間中心のAIの文脈と結びつけて位置づけている。",
+    "novelEn": "The authors argue that high accuracy within one dataset does not guarantee reliability in unseen network environments, expose a generalization gap across datasets, and frame the problem in connection with affective computing and human-centric AI.",
+    "method": "Random Forest、ロジスティック回帰、ナイーブベイズを、同一データセット内の評価とデータセット間の評価で比較する。",
+    "methodEn": "Compares Random Forest, Logistic Regression, and Naive Bayes under same-dataset and cross-dataset evaluation.",
+    "validation": "同一データセット内では Random Forest が最も高い性能を示し、UNSW-NB15 で 95.08%、TON_IoT で 99.79% の精度を達成した。一方、データセット間の評価では性能が急落し、UNSW-NB15 で学習して TON_IoT で検証した場合、またはその逆の場合には精度が40%未満になったと報告している。",
+    "validationEn": "Random Forest achieved the strongest same-dataset performance, with 95.08% accuracy on UNSW-NB15 and 99.79% on TON_IoT. In cross-dataset testing, accuracy reportedly drops below 40% when trained on one dataset and tested on the other, in either direction.",
+    "discussion": "著者らは感情コンピューティングや人間中心のAIとの関連を示唆しているが、その関連性はアブストラクトの中で実証されていない。汎化ギャップへの対策を提案し評価する内容も記載されていない。",
+    "discussionEn": "The link to affective computing and human-centric AI is framed conceptually and is not tested empirically in the abstract. The abstract does not propose or evaluate any remedy for the generalization gap.",
+    "abstractJa": "ネットワークおよび IoT システムの拡大により、サイバーセキュリティの脅威は強まり、従来のシグネチャに基づく侵入検知の限界が露呈している。機械学習に基づく侵入検知システムは、ベンチマーク上で高い性能を報告することが多いが、単一のデータセット内での高い精度は、未知のネットワーク環境における信頼できる性能を必ずしも保証しない。本研究は、UNSW-NB15 と TON_IoT を用いて、教師あり機械学習モデルの侵入検知における汎化能力を調べる。Random Forest、ロジスティック回帰、ナイーブベイズを、同一データセット内およびデータセット間の両方の設定で評価する。Random Forest は同一データセット内で最も高い性能を示し、UNSW-NB15 で95.08%、TON_IoT で99.79%の精度を達成した。しかし、データセット間のテストでは性能が大きく低下した。UNSW-NB15 で学習して TON_IoT で検証した場合、またはその逆の場合には、精度は40%未満となる。これらの結果は、侵入検知における顕著な汎化ギャップを明らかにしている。我々はこの課題を、行動信号の分析、異常検知、ドメインシフト、文脈に敏感なモデリングが中心的な役割を果たす、感情コンピューティングや人間中心のAIと関連づける。この枠組みは、変化し続けるネットワークおよび IoT 環境において動作しうる、適応的で汎化可能なサイバーセキュリティモデルの必要性を浮き彫りにしている。",
+    "nextReads": [
+      {"label": "UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems (2015)", "id": null},
+      {"label": "A Detailed Analysis of the KDD CUP 99 Data Set (2009)", "id": null},
+      {"label": "TON_IoT telemetry dataset for IoT and Industrial IoT network intrusion detection (2020)", "id": null}
+    ]
+  },
+  "2605.04405v1": {
+    "titleJa": "ハミルトン力学によるディープフェイク検出",
+    "domain": "image",
+    "setting": null,
+    "task": "ディープフェイク検出",
+    "taskEn": "Deepfake Detection",
+    "proposedMethod": "HAAD",
+    "datasets": [],
+    "what": "生成AIによるディープフェイク画像を、静的なパターン認識ではなく動的な安定性の解析によって検出する新しい視点を提示している。提案手法 HAAD（Hamiltonian Action Anomaly Detection）は、画像の潜在多様体をポテンシャルエネルギー面とみなし、ハミルトン的な動力学を安定性の検査子として用いる。",
+    "whatEn": "Proposes HAAD (Hamiltonian Action Anomaly Detection), which treats the image latent manifold as a potential energy surface and uses Hamiltonian-inspired dynamics as a stability probe to detect deepfake images.",
+    "novel": "著者らは、再較正を繰り返す必要がある静的なパターン認識から、物理に着想を得た安定性の事前分布に基づく動的な解析への転換を主張している。その際、ハミルトン作用とエネルギー散逸という2つの軌道統計量を用いる点を新規性として挙げている。",
+    "novelEn": "The authors argue for shifting from static pattern recognition, which requires repeated recalibration, to dynamical stability analysis grounded in a physics-inspired prior. They quantify trajectories with Hamiltonian action and energy dissipation statistics.",
+    "method": "画像の潜在多様体をポテンシャルエネルギー面として扱い、潜在状態を静止の状態から解放して軌道の応答を得る。得られた軌道の統計量（ハミルトン作用とエネルギー散逸）によって、偽画像を判定する。",
+    "methodEn": "Models the image latent manifold as a potential energy surface, releases latent states from rest to obtain trajectory responses, and quantifies them with Hamiltonian action and energy dissipation.",
+    "validation": "困難なクロスデータセットの転移ベンチマークにおいて、評価対象とした最先端のベースラインを上回ったと報告している。",
+    "validationEn": "Reportedly outperforms the evaluated state-of-the-art baselines on challenging cross-dataset transfer benchmarks.",
+    "discussion": "アブストラクトには使用したベンチマークの名称、数値の結果、ベースラインの詳細は記載されていない。自然画像が安定な平衡状態に位置するという事前仮定は、著者らの仮説として提示されている。",
+    "discussionEn": "The abstract does not name the benchmarks, give numerical results, or detail the baselines. The stability prior is presented as the authors' hypothesis.",
+    "abstractJa": "生成AIモデルの急速な発展に伴い、ディープフェイク検出器は、新たに作り出される合成的な痕跡を捉えるために、定期的な再較正を余儀なくされている。この循環を断ち切るため、本研究はディープフェイク検出についての新しい視点を提案する。すなわち、静的なパターン認識から動的な安定性解析への移行である。具体的には、自然画像は散逸的な物理過程の産物であり、安定で低エネルギーの平衡状態の近傍に落ち着く傾向があるという、物理に着想を得た事前知識に動機づけられている。対照的に、生成モデルは実画像との統計的な類似性を最適化するが、幾何学的な滑らかさのような構造的な制約を明示的には課さないため、ディープフェイクは不安定で高エネルギーの状態を占めやすいと考える。これを実現するため、本研究では Hamiltonian Action Anomaly Detection（HAAD）を導入する。HAAD は3つの貢献からなる。（i）画像の潜在多様体をポテンシャルエネルギー面としてモデル化する。この仮定の下では、実画像は盆地状の低エネルギー応答を生じると予想されるのに対し、偽画像は高ポテンシャルで高勾配の応答を誘発しやすい。（ii）ハミルトン的な動力学を安定性の検査子として用いる。潜在状態を静止から解放すると、安定領域の近傍にあるサンプルは有界にとどまり、高勾配のサンプルは大きな軌道応答を生じる。（iii）ハミルトン作用とエネルギー散逸という2つの軌道統計量によって、これらの動的な振る舞いを定量化する。広範な実験により、HAAD は困難なクロスデータセット転移ベンチマークにおいて、評価した最先端のベースラインを上回ることが示され、デジタルフォレンジクスに対する物理に着想を得た安定性の事前分布を支持する。",
+    "nextReads": [
+      {"label": "FaceForensics++: Learning to Detect Manipulated Facial Images (2019)", "id": null},
+      {"label": "CNN-generated images are surprisingly easy to spot... for now (2020)", "id": null},
+      {"label": "Hamiltonian Neural Networks (2019)", "id": null}
+    ]
+  },
+  "2605.04388v1": {
+    "titleJa": "アインシュタインファジィ計算と量子ニューラルネットワークを用いたハイパースペクトル異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "ハイパースペクトル異常検知",
+    "taskEn": "Hyperspectral Anomaly Detection",
+    "proposedMethod": "HyFuHAD",
+    "datasets": [],
+    "what": "ハイパースペクトル画像における異常検知のため、複数のファジィメンバーシップ関数、アインシュタインファジィ計算、軽量な量子デファジファイアを組み合わせた、教師なしのハイブリッド量子・ファジィ多基準決定フレームワーク HyFuHAD を提案している。",
+    "whatEn": "Proposes HyFuHAD, an unsupervised hybrid quantum-fuzzy multi-criteria decision framework for hyperspectral anomaly detection that combines multiple fuzzy membership functions, Einstein fuzzy computing, and a lightweight quantum defuzzifier.",
+    "novel": "著者らは、多くの既存のハイパースペクトル異常検知手法が依存する背景再構成の戦略に代わる手法を提案したと主張している。多面的なファジィメンバーシップ関数と、アインシュタインの和と積による滑らかな推論を導入し、量子検出器と古典検出器の情報を融合することで、最先端の性能を達成したとしている。",
+    "novelEn": "The authors claim an alternative to background-reconstruction hyperspectral anomaly detection, using multi-perspective fuzzy membership functions and Einstein sum/product inference for smoother matching, and fusing quantum and classical detectors to reach state-of-the-art performance.",
+    "method": "各画素を、形態学的・幾何学的・統計的な複数の HAD 系メンバーシップ関数でファジィ化する。アインシュタインのファジィ演算を用いた多ルールシステムにより、古典的なファジィ検出を推論する。さらに、軽量な量子デファジファイアにより、集約されたファジィ特徴から量子ファジィ検出を得る。",
+    "methodEn": "Fuzzifies each pixel with morphological, geometrical, and statistical HAD-based membership functions, infers the classical fuzzy detection with a multi-fuzzy-rule system using Einstein sum and product, and obtains the quantum fuzzy detection via a lightweight quantum defuzzifier on aggregated fuzzy features.",
+    "validation": "実験により、HyFuHAD は量子検出器と古典検出器の情報を融合して最先端の性能を達成したと報告している。ファジィの推論段階はサブ秒の計算時間で動作するとしている。",
+    "validationEn": "Experiments reportedly show that HyFuHAD achieves state-of-the-art performance by fusing information from quantum and classical detectors, with the fuzzy inference step running at sub-second computation time.",
+    "discussion": "アブストラクトには、使用したハイパースペクトルデータセット、比較手法、評価指標の数値は記載されていない。量子デファジファイアが実機で動いたのか、量子シミュレーションなのかも明記されていない。デモコードは公開予定とされている。",
+    "discussionEn": "The abstract does not name the hyperspectral datasets, compared methods, or metric values, and does not state whether the quantum component runs on hardware or in simulation. Demo code is said to be forthcoming.",
+    "abstractJa": "リモートセンシングの分野では、ハイパースペクトル画像は豊富な分光情報を提供し、物質の同定など多くの重要な応用を可能にする。これらの応用の中で、ハイパースペクトル異常検知（HAD）は、分光特性が背景の分光から逸脱する物質、すなわち異常を検出することを目指す。しかし、リモートセンシングの分野で広く用いられている多くの HAD アルゴリズムは、「背景再構成」の戦略に依拠して異常を特定している。さらに、目標物質の事前のスペクトル情報が無いことと、現実世界の制約が重なり、異常と背景の分光的な差が小さくなり、主流の検出手法の性能を制限している。リモートセンシングの分野で広く適用可能なファジィ理論を探究することにより、本研究は、複数の観点から異常を検出する教師なしのハイブリッド量子・ファジィ多基準決定フレームワーク HyFuHAD を開発する。HyFuHAD では、各画素をまず、形態学的、幾何学的、統計的な複数の HAD 系メンバーシップ関数（MF）でファジィ化し、様々な種類のファジィ度を得る。次に、アインシュタインのファジィ計算によって強化された多ファジィルールシステムが、これらのファジィ度から古典的なファジィ検出を推論する。アインシュタインの和と積は、ファジィのマッチングと推論の段階において、典型的な min-max に基づくファジィの「OR」と「AND」よりも滑らかな遷移を提供し、効果的な検出を可能にする。さらに、軽量な量子デファジファイアが、提案するファジィ特徴集約ネットワークから得られたファジィ特徴から、量子ファジィ検出を得る。実験により、HyFuHAD アルゴリズムは、量子検出器と古典検出器の情報を融合することで最先端の性能を達成することが示される。デモコードは https://github.com/IHCLab/HyFuHAD で公開される予定である。",
+    "nextReads": [
+      {"label": "Adaptive Multiple-Band CFAR Detection of an Optical Pattern with Unknown Spectral Distribution (1990)", "id": null},
+      {"label": "Quantum Machine Learning (2017)", "id": null},
+      {"label": "Fuzzy Sets (1965)", "id": null}
+    ]
+  }
+}

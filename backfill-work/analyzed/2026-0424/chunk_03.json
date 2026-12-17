@@ -1,0 +1,212 @@
+{
+  "2604.20122v1": {
+    "titleJa": "時系列基盤モデルと適応型コンフォーマル予測による信号監視のための異常検知",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "事前学習済みの時系列基盤モデルの予測を、追加のファインチューニングなしで利用して時系列を監視する、事後的（post-hoc）な適応型コンフォーマル異常検知手法を提案している。",
+    "whatEn": "Proposes a post-hoc adaptive conformal anomaly detection method that monitors time series using predictions from pre-trained time series foundation models without any additional fine-tuning.",
+    "novel": "著者らは、誤警報率（p値）として直接解釈できる異常スコアと、過去の予測から重み付けパラメータを適応的に学習する重み付き分位点コンフォーマル予測境界を組み合わせることで、分布変化下での較正と安定した誤警報率制御を、サンプル外保証を保ったまま実現できると主張している。",
+    "novelEn": "The authors claim that their anomaly score is directly interpretable as a false alarm rate (p-value), and that adaptively learning weighting parameters from past predictions enables calibration under distribution shift with stable false alarm control while preserving out-of-sample guarantees.",
+    "method": "事前学習済み基盤モデルの予測を変更せずに、重み付き分位点コンフォーマル予測の境界から異常スコアを算出し、重み付けパラメータを過去の予測から適応的に学習する。モデルに依存しない設計で、資源が限られた環境への迅速な導入を想定している。",
+    "methodEn": "Computes an anomaly score from weighted quantile conformal prediction bounds applied to frozen pre-trained foundation model predictions, adaptively learning the weighting parameters from past predictions. The method is described as model-agnostic and intended for rapid deployment in resource-constrained environments.",
+    "validation": "合成データと実データセットでの実験により、提案手法が強い性能を示し、簡潔性・解釈性・頑健性・適応性を兼ね備えると報告している。アブストラクトには具体的な定量結果は示されていない。",
+    "validationEn": "Experiments on synthetic and real-world datasets are reported to show strong performance combining simplicity, interpretability, robustness, and adaptivity. The abstract gives no specific quantitative results.",
+    "discussion": "アブストラクトには具体的な数値結果、比較対象のベースライン、使用したデータセットの名称は記載されておらず、限界についての明示的な記述もない。",
+    "discussionEn": "The abstract provides no quantitative results, named comparison baselines, or dataset names, and does not explicitly state limitations.",
+    "abstractJa": "本論文は、追加のファインチューニングを必要とせず、事前学習済み基盤モデルの予測を活用して時系列を監視する、事後的な適応型コンフォーマル異常検知手法を提案する。本手法は、誤警報率（p値）として直接解釈できる異常スコアを算出し、透明性が高く実行可能な意思決定を支援する。重み付き分位点コンフォーマル予測境界を用い、過去の予測から最適な重み付けパラメータを適応的に学習することで、分布変化下での較正と安定した誤警報率制御を可能にし、サンプル外保証を保持する。モデルに依存しない解決策として基盤モデルと容易に統合でき、資源が限られた環境での迅速な導入を支援する。本アプローチは、データ量の不足、学習の専門知識の欠如、即時推論の必要性といった産業上の主要な課題に対応するとともに、時系列基盤モデルの利用が広がっている状況を活かしている。合成データおよび実データセットでの実験により、提案手法が簡潔性、解釈性、頑健性、適応性を兼ね備えた強い性能を示すことが示されている。",
+    "nextReads": [
+      {"label": "Chronos: Learning the Language of Time Series (2024)", "id": "2403.07815"},
+      {"label": "Adaptive Conformal Inference Under Distribution Shift (2021)", "id": "2106.00170"},
+      {"label": "Conformal Prediction: A Gentle Introduction (2021)", "id": "2107.07511"}
+    ]
+  },
+  "2604.19930v2": {
+    "titleJa": "硬い微分代数方程式のシミュレーション不要なオペレータ学習のための物理誘導型次元削減",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "代理モデル化",
+    "taskEn": "Surrogate Modeling",
+    "proposedMethod": "Extended Newton implicit layer",
+    "datasets": [
+      "Robertson stiff DAE"
+    ],
+    "what": "硬い微分代数方程式（DAE）のニューラル代理モデルに対し、代数的制約を厳密に満たし速い動力学を準定常状態値へ縮約する拡張ニュートン陰的層を提案している。これを物理情報付きDeepONetに組み込み、遅い状態の予測から速い状態と代数状態を回復する。",
+    "whatEn": "Proposes an extended Newton implicit layer that enforces algebraic constraints exactly and reduces fast dynamics to quasi-steady-state values, embedded in a physics-informed DeepONet to build neural surrogates for stiff DAEs.",
+    "novel": "著者らは、一回の微分可能な求解で代数制約を厳密に満たし、ペナルティ法には存在しない硬さに比例した陰関数定理勾配を得られる点を主張している。さらに、カスケード接続した陰的層により多成分系へ拡張でき、その収束性が証明可能だとしている。",
+    "novelEn": "The authors claim that a single differentiable solve enforces algebraic constraints exactly, yields a stiffness-scaled Implicit Function Theorem gradient absent from penalty methods, and extends to multi-component systems via cascaded implicit layers with provable convergence.",
+    "method": "微分可能な拡張ニュートン型の陰的層を物理情報付きDeepONetに組み込み、遅い状態の予測から速い状態と代数状態を正確に再構成する。独立に学習した二つのモデルを、再学習なしに合成する構成も示している。",
+    "methodEn": "Embeds a differentiable extended Newton implicit layer in a physics-informed DeepONet to recover fast and algebraic states exactly from slow-state predictions, and composes two independently trained models without retraining.",
+    "validation": "格子形成型インバータ（硬さ比約4712）において、拡張ニュートン法の誤差は1.42%で、ペナルティ法（39.3%）および標準ニュートン法（57.0%）を下回ったと報告している。Robertson硬DAEでのクロスドメイン検証で一般化が確認され、コンフォーマル予測は90%の被覆率と自動的な分布外検知を提供するとしている。",
+    "validationEn": "On a grid-forming inverter (stiffness ratio about 4712), extended Newton reports 1.42% error versus 39.3% for penalty and 57.0% for standard Newton, with augmented Lagrangian and feedback linearization diverging. Cross-domain validation on the Robertson stiff DAE is reported, and conformal prediction gives 90% coverage with automatic out-of-distribution detection.",
+    "discussion": "アブストラクトは拡張ラグランジュ法とフィードバック線形化が発散したことを報告しているが、「証明可能な収束性」が成り立つ具体的な前提条件、計算コスト、学習用の軌道データの生成方法については記載していない。",
+    "discussionEn": "The abstract reports divergence of augmented Lagrangian and feedback linearization, but does not state the conditions under which the claimed provable convergence holds, the computational cost, or how training trajectories are generated.",
+    "abstractJa": "本研究は、シミュレーションを必要としないオペレータ学習により、硬い微分代数方程式（DAE）のニューラル代理モデルを構築する課題に取り組む。ソフト制約法では代数的残差が残り、硬さによってそれが誤差として増幅される。一方、ハード制約法では硬い積分器による軌道データが必要となる。本研究では、代数的制約を厳密に強制し、一回の微分可能な求解で速い動力学を準定常状態値に縮約する拡張ニュートン陰的層を導入する。物理情報付きDeepONetに組み込むことで、本層は遅い状態の予測から全ての速い状態と代数状態を厳密に回復し、ウィンドウごとの硬さ増幅経路を除去する。さらに、ペナルティ法には存在しない、硬さでスケールされた陰関数定理勾配を生み出す。カスケード接続された陰的層により、この手法を多成分系へ拡張し、収束性の証明を伴うとしている。格子形成型インバータ（硬さ比約4712）において、拡張ニュートン法は誤差1.42%を達成し、ペナルティ法（39.3%）と標準ニュートン法（57.0%）を上回った。拡張ラグランジュ法とフィードバック線形化は発散した。独立に学習された二つのモデルは再学習なしに合成でき（誤差0.72%から1.16%、制約を厳密に満たす）、Robertson硬DAE（硬さ比最大10の5乗）でのクロスドメイン検証により一般化が確認された。コンフォーマル予測は90%の被覆率を提供し、分布外検知を自動的に行う。",
+    "nextReads": [
+      {"label": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators (2019)", "id": "1910.03193"},
+      {"label": "Neural Ordinary Differential Equations (2018)", "id": "1806.07366"},
+      {"label": "Physics-Informed Neural Networks for Differential-Algebraic Equations (2023)", "id": null}
+    ]
+  },
+  "2604.19538v1": {
+    "titleJa": "リスク管理のための人間行動における異常検知のエージェントAIへの統合",
+    "domain": "general",
+    "setting": null,
+    "task": "転倒検知",
+    "taskEn": "Fall Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "高齢者の転倒などの動作関連リスクに対し、目標志向で自律的に判断するエージェントAIを活用する構想を示し、転倒の予測と検知を異常検知問題として捉える視点を提案している。",
+    "whatEn": "Argues that agentic AI can address movement-related risks such as elderly falls, and proposes viewing fall prediction and detection as anomaly detection problems within a conceptual framework.",
+    "novel": "著者らは、転倒の予測と検知を異常検知問題として定式化し、状況に応じてツールを動的に選択して適応的な意思決定に統合するエージェントAIを用いる点が、静的で限定的なシナリオ向けの既存システムとは異なると主張している。",
+    "novelEn": "The authors argue that framing fall prediction and detection as anomaly detection, and addressing it with an agentic AI that dynamically selects tools for adaptive decision-making, offers value beyond static, narrowly scoped systems.",
+    "method": "転倒の予測・検知に関する既存の課題を整理したうえで、エージェントAIがツールを動的に選択し、適応的な意思決定ワークフローに統合する概念的フレームワークを提示している。",
+    "methodEn": "Presents a conceptual framework in which an agentic AI dynamically selects tools and integrates them into adaptive decision-making workflows for risk management.",
+    "validation": "実証的な評価は報告されていない。アブストラクトは、即時の展開に必要な技術的要件は本論文の範囲外であり、概念的な枠組みの提案によって潜在的な価値を示すとしている。",
+    "validationEn": "No empirical evaluation is reported. The abstract states that technical requirements for immediate deployment are beyond the paper's scope and that the contribution is a conceptual framework highlighting potential value.",
+    "discussion": "アブストラクトは既存システムの制約（文脈把握の弱さ、誤警報率の高さ、環境ノイズ、データ不足）を指摘しているが、提案フレームワークの実装可能性や効果については示していない。",
+    "discussionEn": "The abstract notes limitations of existing systems (poor context awareness, high false alarm rates, environmental noise, data scarcity), but does not show the implementation feasibility or effectiveness of the proposed framework.",
+    "abstractJa": "エージェントAIは、目標志向・能動的・自律的な意思決定能力を備えており、人間の行動に伴う動作関連リスク、特に高齢者の転倒という持続的な危険に対処する魅力的な機会を提供する。転倒予測と転倒検知による転倒軽減に関する多くのアプローチが存在するにもかかわらず、既存システムはケアの過程や安全性が重要な環境全体で普遍的な解決策として機能するには至っていない。これは主に、現実世界の複雑さ、特に文脈把握の弱さ、誤警報率の高さ、環境ノイズ、データ不足を一貫して扱う際の制約によるものである。本論文は、転倒検知と転倒予測を異常検知問題として定式化し、エージェントAIシステムによってより効果的に扱えると主張する。より広くは、この視点により、加齢に伴う低下、疲労、環境要因のいずれに由来するかを問わず、リスク増大に関連する動作パターンの微妙な逸脱を早期に特定できる。即時展開のための技術的要件は本論文の範囲外であるが、潜在的な価値を強調する概念的枠組みを提案する。この枠組みは、狭く定義されたシナリオに合わせた静的な構成に頼るのではなく、適切なツールを動的に選択して適応的な意思決定ワークフローに統合することで、よく調整されたリスク管理のアプローチを促進する。",
+    "nextReads": [
+      {"label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)", "id": "2210.03629"},
+      {"label": "Toolformer: Language Models Can Teach Themselves to Use Tools (2023)", "id": "2302.04761"},
+      {"label": "Wearable and Ambient Sensing for Fall Detection: A Review (2020)", "id": null}
+    ]
+  },
+  "2604.19514v1": {
+    "titleJa": "グラフ構造が弱点となるとき：時間的分布シフト下のビットコイン不正検知におけるGNNの批判的再評価",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Elliptic Bitcoin Dataset"
+    ],
+    "what": "Elliptic Bitcoinデータセットにおいて、GCN、GraphSAGE、GAT、EvolveGCNが特徴量のみのベースラインを上回るという広く引用される見解が、リーケージのない厳密な評価プロトコルの下では成り立たないことを示している。",
+    "whatEn": "Re-evaluates the widely cited claim that GNNs outperform feature-only baselines on the Elliptic Bitcoin dataset under a leakage-free, strictly inductive protocol, and reports that the claim does not hold.",
+    "novel": "著者らは、同一シードでの帰納的対伝播的比較により、テスト期間の隣接関係への学習時の露出がF1で39.5ポイントの差を生むことを示した点、またランダムに配線したグラフが実際の取引グラフを上回る点を新規性として主張している。",
+    "novelEn": "The authors claim that a seed-matched inductive versus transductive comparison reveals a 39.5-point F1 gap attributable to training-time exposure to test-period adjacency, and that randomly wired graphs outperform the real transaction graph.",
+    "method": "厳密な帰納的プロトコルの下で、生の特徴量に対するRandom Forestと各種GNN（GraphSAGEなど）を比較する。GNNの埋め込みと生の特徴量を組み合わせたハイブリッドモデルも評価し、エッジシャッフルによるアブレーション実験を行う。",
+    "methodEn": "Under a strictly inductive protocol, compares Random Forest on raw features with GNNs (including GraphSAGE), evaluates hybrid models combining GNN embeddings with raw features, and runs edge-shuffle ablations.",
+    "validation": "帰納的プロトコルの下で、生の特徴量に対するRandom ForestはF1=0.821を達成し、評価したすべてのGNNを上回った。GraphSAGEはF1=0.689 ± 0.017であった。ハイブリッドモデルの改善はわずかで、特徴量のみのベースラインを大きく下回るとしている。",
+    "validationEn": "Under the strict inductive protocol, Random Forest on raw features reaches F1 = 0.821 and outperforms all evaluated GNNs, with GraphSAGE at F1 = 0.689 ± 0.017; hybrid models give only marginal gains.",
+    "discussion": "アブストラクトは、結果が評価対象のデータセットと特定の時間的分割を超えて一般化するかどうかについて明示的に論じていない。ハイブリッドモデルの改善がわずかである理由についての詳細な分析も示されていない。",
+    "discussionEn": "The abstract does not explicitly discuss whether the results generalize beyond the Elliptic dataset and its temporal split, and does not analyze in detail why hybrid models give only marginal gains.",
+    "abstractJa": "Elliptic Bitcoinデータセットでは、GCN、GraphSAGE、GAT、EvolveGCNが特徴量のみのベースラインを上回るという見解が広く引用されているが、リーケージのない評価プロトコルの下で厳密に検証されてきたわけではない。本研究では、同一シードでの帰納的対伝播的比較を行い、この見解が成り立たないことを見出した。厳密な帰納的プロトコルの下では、生の特徴量に対するRandom Forestは F1 = 0.821 を達成し、評価対象の全GNNを上回る。GraphSAGEは F1 = 0.689 ± 0.017 である。対照実験により、39.5ポイントのF1差が、テスト期間の隣接関係への学習時の露出に起因することが明らかになった。さらに、エッジシャッフルによるアブレーションは、ランダムに配線されたグラフが実際の取引グラフを上回ることを示し、時間的分布シフト下ではデータセットの位相構造が誤解を招きうることを示している。GNNの埋め込みと生の特徴量を組み合わせたハイブリッドモデルは、わずかな改善しかもたらさず、特徴量のみのベースラインを大きく下回ったままである。再現可能でリーケージのない評価を可能にするため、コード、チェックポイント、厳密な帰納的プロトコルを公開する。",
+    "nextReads": [
+      {"label": "Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics (2019)", "id": "1908.02591"},
+      {"label": "Inductive Representation Learning on Large Graphs (2017)", "id": "1706.02216"},
+      {"label": "EvolveGCN: Evolving Graph Convolutional Networks for Dynamic Graphs (2019)", "id": "1902.10191"}
+    ]
+  },
+  "2604.19471v1": {
+    "titleJa": "自動OpenAPIマッピングに基づくAPIセキュリティ",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "API異常検知",
+    "taskEn": "API Anomaly Detection",
+    "proposedMethod": "Map Reduce Graph (MRG)",
+    "datasets": [],
+    "what": "HTTP REST APIの構造をラベルなしの実トラフィックから学習し、経路・メソッド・パラメータ形式を再構成してOpenAPI準拠のドキュメントを自動生成しつつ、異常なリクエストを検知する手法Map Reduce Graph（MRG）を提案している。",
+    "whatEn": "Proposes Map Reduce Graph (MRG), an unsupervised method that learns HTTP REST API structure from real traffic without labels, auto-generates OpenAPI-compliant documentation, and detects malformed requests and injection attacks.",
+    "novel": "著者らは、事前知識やラベルを用いず実トラフィックからAPI構造を学習し、グラフベースの検証とペイロード解析用の深層オートエンコーダを組み合わせることで、実時間のAPI可視化・スキーマ推定・異常検知を行う完全自動化パイプラインを実現した点を主張している。",
+    "novelEn": "The authors claim a fully automated pipeline for real-time API visibility, schema inference, and anomaly detection that learns API structure from traffic without prior knowledge or labels, combining graph-based validation with a deep autoencoder for payloads.",
+    "method": "学習、更新、検知の三段階で動作し、グラフベースの検証により経路・メソッド・パラメータの構造を照合する。ペイロード解析には深層オートエンコーダを用い、構造逸脱やインジェクション攻撃を検出する。",
+    "methodEn": "Operates in three phases (training, updating, detection); uses graph-based validation for routes, methods, and parameters, and a deep autoencoder for payload analysis to detect structural deviations and injection attacks.",
+    "validation": "HRALおよびFT-ANNといった最先端手法と比較し、複数のAPI層攻撃において再現率が最大11.4%高く、推論が20倍以上高速で、適合率は100%だったと報告している。",
+    "validationEn": "Compared with state-of-the-art methods HRAL and FT-ANN, MRG reportedly achieves up to 11.4% higher recall, over 20 times faster inference, and 100% precision on multiple API-layer attacks.",
+    "discussion": "アブストラクトは、評価に用いた攻撃データセットの詳細、比較手法の設定、誤検知率、動的なマイクロサービス環境での持続的な性能については具体的に記載していない。",
+    "discussionEn": "The abstract does not detail the attack datasets, baseline configurations, false-positive rates, or sustained performance in dynamic microservice environments.",
+    "abstractJa": "本論文は、HTTP REST APIのモデル化と保護のための新規の教師なし手法であるMap Reduce Graph（MRG）を提示する。MRGは、事前知識やラベルなしに実トラフィックからAPIの構造を学習し、経路、メソッド、パラメータ形式を再構成することで、OpenAPI準拠のドキュメントを自動生成する。MRGは実時間の更新、説明可能な可視化、異常検知を可能にし、文書化されていない、あるいは変化している挙動の特定を支援する。グラフベースの検証とペイロード解析用の深層オートエンコーダを用いて、不正な形式のリクエスト、構造的逸脱、インジェクション攻撃を検出する。最先端手法であるHRALやFT-ANNと比較して、MRGは再現率で最大11.4%高く、推論が20倍以上高速で、複数のAPI層攻撃において完全な適合率（100%）を達成する。動的なマイクロサービス環境向けに設計されており、学習、更新、検知の三段階で動作し、可観測性およびセキュリティツールとの統合も円滑に行える。本研究は、手動の調整やラベル付きデータなしに、実時間のAPI可視性、スキーマ推論、異常検知を行う完全自動化された効率的なパイプラインを提供する。",
+    "nextReads": [
+      {"label": "Autoencoders for Anomaly Detection in Network Traffic (2018)", "id": null},
+      {"label": "Graph-based Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Deep Learning for Web Application Attack Detection (2020)", "id": null}
+    ]
+  },
+  "2604.19377v1": {
+    "titleJa": "AI駆動型6G IoTネットワークにおけるエネルギー影響：集中型と分散型の比較",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "6G IoTネットワークにおける機械学習のエネルギー消費を、集中学習と分散学習の両アーキテクチャについて分析し、ドイツの鉄道インフラに構築したテストベッドでセンサデータを用いた予知保全を評価している。",
+    "whatEn": "Analyzes the energy consumption of centralized and decentralized learning architectures for ML in 6G IoT networks, and evaluates them on a testbed in German railway infrastructure using sensor data for predictive maintenance.",
+    "novel": "著者らは、分散モデルが集中学習と比べて約90%の予測精度を維持しつつ、全体の電力消費を最大70%削減できると主張しており、伝送に伴うエネルギーコストを抑えることで実環境IoT展開のエネルギー効率を高めうる点を強調している。",
+    "novelEn": "The authors claim that distributed models keep predictive accuracy around 90% while reducing overall electricity consumption by up to 70% compared with Centralized Learning, mitigating transmission-related energy costs.",
+    "method": "集中型と分散型の両アーキテクチャについてエネルギー消費モデルを解析し、ドイツ鉄道のインフラ内に展開したテストベッドで、センサデータを用いたMLベースの予知保全を構成する。",
+    "methodEn": "Analyzes an energy consumption model for centralized and decentralized architectures, then deploys a testbed within German railway infrastructure using sensor data for ML-based predictive maintenance.",
+    "validation": "分散モデルは約90%の予測精度を維持しつつ、全体の電力消費を最大70%削減したと報告している。",
+    "validationEn": "Distributed models reportedly keep predictive accuracy around 90% while reducing overall electricity consumption by up to 70% compared with Centralized Learning.",
+    "discussion": "アブストラクトは、使用した機械学習モデルの種類、センサデータの内容、消費電力の計測方法、テストベッドの規模を記載していない。「最大70%」は条件に依存する上限値である。",
+    "discussionEn": "The abstract does not specify the ML models, sensor data details, energy measurement method, or testbed scale; the 70% figure is an upper bound (\"up to\") rather than a typical value.",
+    "abstractJa": "第6世代（6G）技術の登場は、IoTネットワークにおける機械学習（ML）応用に新たな課題と機会をもたらしており、特にエネルギー効率に関して重要である。モデルの学習とデータ伝送は消費電力に大きく寄与するため、これらの処理の最適化は持続可能なシステム設計にとって重要となっている。本研究はまず、集中型と分散型のアーキテクチャについてエネルギー消費モデルを分析し、次にドイツの鉄道インフラ内に構築したテストベッドを提示する。このテストベッドは、センサデータを活用したMLベースの予知保全を行う。集中学習（CL）アーキテクチャと分散型モデルを比較分析した結果、分散モデルは約90%の競争力のある予測精度を維持しつつ、全体の電力消費を最大70%削減できることが明らかになった。これらの知見は、実環境のIoT展開において分散MLがエネルギー効率を向上させる可能性を示しており、特に伝送に関連するエネルギーコストを抑制する点で有効であることを示している。",
+    "nextReads": [
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)", "id": "1602.05629"},
+      {"label": "Energy-Efficient Federated Learning for IoT Networks: A Survey (2023)", "id": null},
+      {"label": "Machine Learning for Predictive Maintenance in Railway Systems: A Review (2021)", "id": null}
+    ]
+  },
+  "2604.19324v1": {
+    "titleJa": "PLaMo 2.1-VL テクニカルレポート",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "視覚質問応答",
+    "taskEn": "Visual Question Answering",
+    "proposedMethod": "PLaMo 2.1-VL",
+    "datasets": [
+      "JA-VG-VQA-500",
+      "Japanese Ref-L4"
+    ],
+    "what": "自律デバイス向けの軽量な視覚言語モデル（VLM）PLaMo 2.1-VL（8Bと2Bの2種類）を提案している。日本語での動作を重視し、ローカルおよびエッジ環境での展開を想定している。",
+    "whatEn": "Introduces PLaMo 2.1-VL, a lightweight vision-language model in 8B and 2B variants for autonomous devices, designed for local and edge deployment with Japanese-language operation.",
+    "novel": "著者らは、日本語の視覚質問応答と視覚的グラウンディングに焦点を当て、大規模な合成データ生成パイプラインと包括的な日本語の学習・評価資源を整備した点を主張している。同程度のオープンモデルを日本語および英語のベンチマークで上回るとしている。",
+    "novelEn": "The authors emphasize Japanese-language VQA and visual grounding, a large-scale synthetic data generation pipeline, and comprehensive Japanese training and evaluation resources, and claim to outperform comparable open models on Japanese and English benchmarks.",
+    "method": "視覚質問応答と視覚的グラウンディングを中核機能とする軽量VLMを開発し、工具認識による工場の作業分析と、インフラの異常検知という二つの応用シナリオで評価する。",
+    "methodEn": "Develops a lightweight VLM centered on VQA and visual grounding, evaluated for two application scenarios: factory task analysis via tool recognition and infrastructure anomaly detection.",
+    "validation": "JA-VG-VQA-500でROUGE-L 61.5、Japanese Ref-L4で正解率85.2%を報告している。工場の作業分析ではゼロショットで53.9%の正解率を示し、発電所データでのファインチューニングにより異常検知のbbox+ラベルF1が39.7から64.9に向上したとしている。",
+    "validationEn": "Reports 61.5 ROUGE-L on JA-VG-VQA-500 and 85.2% accuracy on Japanese Ref-L4; 53.9% zero-shot accuracy on factory task analysis; and anomaly detection bbox+label F1 improving from 39.7 to 64.9 after fine-tuning on power plant data.",
+    "discussion": "アブストラクトは、基盤モデルの学習データの構成、合成データの規模、比較対象モデルの名称、推論時の計算コストを記載していない。発電所データの具体的内容や公開範囲も示されていない。",
+    "discussionEn": "The abstract does not specify the training data composition, synthetic data scale, names of the compared open models, or inference compute cost, and does not describe the power plant data or its availability.",
+    "abstractJa": "本論文は、自律デバイス向けの軽量な視覚言語モデル（VLM）PLaMo 2.1-VLを紹介する。8Bと2Bの二つのバリエーションがあり、日本語による動作を伴うローカルおよびエッジ展開を想定して設計されている。視覚質問応答（VQA）と視覚的グラウンディングを中核機能として、工具認識による工場の作業分析と、インフラの異常検知という二つの実世界の応用シナリオのためにモデルを開発し評価する。さらに、大規模な合成データ生成パイプラインと、包括的な日本語の学習・評価資源を開発する。PLaMo 2.1-VLは、日本語および英語のベンチマークにおいて同程度のオープンモデルを上回り、JA-VG-VQA-500でROUGE-L 61.5、日本語Ref-L4で正解率85.2%を達成する。二つの応用シナリオにおいて、工場の作業分析ではゼロショット正解率53.9%を達成し、発電所データでのファインチューニングにより、異常検知のbbox+ラベルF1スコアは39.7から64.9に向上する。",
+    "nextReads": [
+      {"label": "Visual Instruction Tuning (2023)", "id": "2304.08485"},
+      {"label": "Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond (2023)", "id": "2308.12966"},
+      {"label": "Vision-Language Models for Industrial Anomaly Detection (2024)", "id": null}
+    ]
+  },
+  "2604.19259v1": {
+    "titleJa": "統一的な多クラス産業欠陥検出のための特徴摂動プールベース融合ネットワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "FPFNet",
+    "datasets": [
+      "MVTec-AD",
+      "VisA"
+    ],
+    "what": "複数の欠陥カテゴリを一つのモデルで扱う多クラス産業欠陥検出の課題に対し、確率的な特徴摂動プールと多層特徴融合を組み合わせたFPFNetを提案している。UniADアーキテクチャを基盤としている。",
+    "whatEn": "Proposes FPFNet, which combines a stochastic feature perturbation pool with multi-layer feature fusion in a unified framework for multi-class industrial defect detection, built on the UniAD architecture.",
+    "novel": "著者らは、カテゴリごとに個別のモデルを学習する必要をなくす統一フレームワークを主張している。また、異種の欠陥を同時に扱う際に生じるクラス間の特徴摂動による頑健性の低下を、ノイズ注入によって学習分布を豊かにすることで緩和するとしている。",
+    "novelEn": "The authors claim a unified framework that avoids training a separate model per defect category, and mitigate robustness degradation from inter-class feature perturbation by enriching the training distribution with injected noise.",
+    "method": "抽出された特徴表現にガウスノイズ、F-Noise、F-Dropなどを確率的に注入する特徴摂動プールと、エンコーダとデコーダの階層的特徴を残差接続と正規化で融合する多層特徴融合モジュールを組み合わせる。",
+    "methodEn": "Combines a feature perturbation pool that randomly injects Gaussian noise, F-Noise, and F-Drop into extracted features with a multi-layer fusion module that aggregates encoder and decoder features via residual connections and normalization.",
+    "validation": "MVTec-ADで画像レベルAUROC 97.17%、画素レベルAUROC 96.93%、VisAで画像レベルAUROC 91.08%、画素レベルAUROC 99.08%を報告し、既存手法を上回るとしている。追加の学習可能パラメータは導入していないと述べている。",
+    "validationEn": "Reports 97.17% image-level and 96.93% pixel-level AUROC on MVTec-AD, and 91.08% image-level and 99.08% pixel-level AUROC on VisA, claimed to surpass existing methods without additional learnable parameters.",
+    "discussion": "アブストラクトは、欠陥カテゴリごとの性能内訳、詳細な評価プロトコル、ノイズ種類の選択が結果に与える影響を示していない。未知の欠陥形状への汎化は主張されているが、カテゴリ別の根拠は示されていない。",
+    "discussionEn": "The abstract does not give per-category breakdowns, a detailed evaluation protocol, or the sensitivity of results to the choice of noise types; the claimed generalization to unseen defect morphologies is not backed by stated per-category evidence.",
+    "abstractJa": "多クラス欠陥検出は、産業品質検査において重要でありながら困難な課題である。既存のアプローチは、(i)欠陥カテゴリごとに個別のモデルを学習する必要があり、計算量とメモリの負担が大きいこと、(ii)異種の欠陥カテゴリを同時にモデル化する際にクラス間の特徴摂動が生じ、頑健性が低下すること、という二つの根本的な制約を抱えている。本論文では、確率的特徴摂動プールと多層特徴融合戦略を相乗的に統合し、これらの課題に統一的な検出フレームワーク内で対処するFPFNetを提示する。特徴摂動プールは、抽出された特徴表現にガウスノイズ、F-Noise、F-Dropを含む多様なノイズパターンを確率的に注入することで学習分布を豊かにし、ドメインシフトや未知の欠陥形状に対する頑健性を強化する。同時に、多層特徴融合モジュールは、エンコーダとデコーダの階層的特徴表現を残差接続と正規化によって集約し、精密な欠陥位置特定に不可欠な細粒の空間的詳細を保ちつつ、複雑なスケール間の関係を捉えることを可能にする。UniADアーキテクチャ上に構築された本手法は、広く用いられる二つのベンチマークで最先端の性能を達成する。MVTec-ADでは画像レベルAUROC 97.17%、画素レベルAUROC 96.93%、VisAでは画像レベルAUROC 91.08%、画素レベルAUROC 99.08%であり、追加の学習可能パラメータや計算量の増加を伴わずに、既存手法を顕著な差で上回るとしている。",
+    "nextReads": [
+      {"label": "A Unified Model for Multi-class Anomaly Detection (2022)", "id": "2206.03687"},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": "2106.08265"},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  }
+}

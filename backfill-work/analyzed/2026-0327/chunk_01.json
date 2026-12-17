@@ -1,0 +1,214 @@
+{
+  "2603.25538v3": {
+    "titleJa": "欠損モダリティ下のマイクロサービス根本原因分析のための頑健な自己教師ありフレームワークARMOR",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "根本原因分析",
+    "taskEn": "Root Cause Analysis",
+    "proposedMethod": "ARMOR",
+    "datasets": [],
+    "what": "マイクロサービスのインシデント管理において、メトリクス・ログ・トレースのいずれかが欠損する現実的な状況を想定し、欠損に頑健な自己教師あり枠組みARMORを提案している。異常検知、障害分類、根本原因の局在化を同時に最適化する。",
+    "whatEn": "Proposes ARMOR, a self-supervised framework for microservice incident management under missing modalities (metrics, logs, traces), jointly optimizing anomaly detection, failure triage, and root cause localization.",
+    "novel": "著者らは、静的なプレースホルダによる欠損補完が補完ノイズを生んで異常を覆い隠すという問題を指摘し、モダリティ別の非対称エンコーダと、学習可能なプレースホルダおよび動的バイアス補償を用いる欠損認識型ゲート融合を導入した点を主張している。",
+    "novelEn": "The authors argue that static placeholders introduce imputation noise that masks anomalies, and propose modality-specific asymmetric encoders and a missing-aware gated fusion with learnable placeholders and dynamic bias compensation to prevent cross-modal interference.",
+    "method": "モダリティ別の非対称エンコーダでメトリクス・ログ・トレース間の分布の違いを分離し、欠損認識型ゲート融合で不完全な入力からのモダリティ間干渉を防ぐ。マスク誘導の再構成を伴う自己教師ありの自己回帰学習により、異常検知、障害分類、根本原因の局在化を同時に最適化する。",
+    "methodEn": "Modality-specific asymmetric encoders isolate distribution disparities among metrics, logs, and traces; a missing-aware gated fusion with learnable placeholders and dynamic bias compensation handles incomplete inputs; self-supervised autoregression with mask-guided reconstruction jointly optimizes AD, FT, and RCL.",
+    "validation": "完全なデータの条件下では最先端の性能を達成し、重大なモダリティ欠損がある場合でも頑健な診断精度を維持すると報告している。具体的な数値やデータセット名はアブストラクトには記載されていない。",
+    "validationEn": "Experiments reportedly achieve state-of-the-art performance under complete data and maintain robust diagnostic accuracy under severe modality loss; the abstract does not give numbers or dataset names.",
+    "discussion": "異常検知と根本原因の局在化は故障ラベルを必要としないが、障害分類は故障種別の注釈に依存する。比較対象の手法と具体的な評価数値は、アブストラクトには示されていない。",
+    "discussionEn": "Anomaly detection and root cause localization require no fault labels, but failure triage depends on failure-type annotations; baselines and specific figures are not given in the abstract.",
+    "abstractJa": "自動化されたインシデント管理は、マイクロサービスの信頼性にとって重要である。近年の統一フレームワークはマルチモーダルデータを活用して共同最適化を行っているが、データが完全に揃っていると非現実的に仮定している。実際には、ネットワークの変動やエージェントの障害によって、モダリティの欠損がしばしば発生する。静的なプレースホルダに依存する既存手法は、異常を覆い隠す補完ノイズを生み、性能を低下させる。これに対処するため、我々は欠損モダリティのシナリオのために設計された頑健な自己教師あり枠組みARMORを提案する。ARMORは次の二つの要素を備える。(i) メトリクス、ログ、トレース間の分布の差異を分離するモダリティ別の非対称エンコーダ、(ii) 学習可能なプレースホルダと動的バイアス補償を用いて、不完全な入力からのモダリティ間の干渉を防ぐ欠損認識型ゲート融合機構。マスク誘導の再構成を伴う自己教師ありの自己回帰学習により、ARMORは異常検知（AD）、障害分類（FT）、根本原因の局在化（RCL）を共同で最適化する。ADとRCLは故障ラベルを必要とせず、FTは下流の分類器のために故障種別の注釈のみを用いる。大規模な実験により、ARMORは完全なデータの条件下で最先端の性能を達成し、重大なモダリティ喪失があっても頑健な診断精度を維持することが示されている。",
+    "nextReads": [
+      {"label": "Root Cause Analysis of Failures in Microservices through Causal Discovery (2022)", "id": null},
+      {"label": "Multimodal Anomaly Detection for Microservice Systems (2023)", "id": null},
+      {"label": "Anomaly Detection with Missing Modalities: A Survey (2024)", "id": null}
+    ]
+  },
+  "2603.25499v1": {
+    "titleJa": "知識誘導型失敗予測：物体検出器が安全重要物体を見逃す場面の検知",
+    "domain": "image",
+    "setting": null,
+    "task": "失敗予測",
+    "taskEn": "Failure Prediction",
+    "proposedMethod": "KGFP",
+    "datasets": [
+      "COCO",
+      "COCO-O"
+    ],
+    "what": "安全重視環境で用いられる物体検出器が、警告を出さずに歩行者などの安全重要物体を見逃す失敗を、実行時に検知する表現ベースの監視枠組みKGFPを提案している。検出器の内部特徴と視覚基盤モデルの埋め込みの意味的なずれを角度距離で測定する。",
+    "whatEn": "Proposes KGFP, a representation-based runtime monitor that treats missed safety-critical detections as anomalies, measuring semantic misalignment between object-detector features and visual foundation model embeddings via a dual-encoder with angular distance.",
+    "novel": "著者らは、入力の未知性を扱う従来のOOD検知と異なり、検出器の機能的な失敗を直接予測する点を新規性として主張している。検出器が能力の範囲外で動作する場合や、視覚基盤モデルが新規入力に遭遇する場合に埋め込みが乖離し、高角度の信号が得られるという性質を利用している。",
+    "novelEn": "The authors argue that, unlike OOD detection which targets unfamiliar inputs, KGFP directly predicts functional failures of the detector, exploiting the divergence between detector and foundation-model embeddings as a high-angle signal.",
+    "method": "物体検出器の内部特徴と視覚基盤モデルの埋め込みを、二つのエンコーダによる構成と角度距離を用いて比較する。埋め込みのずれが大きい画像を安全でないものとして示し、その信号を選択的予測のゲートとして用いる。",
+    "methodEn": "A dual-encoder architecture compares internal object-detector features with visual foundation model embeddings using an angular distance; large divergence flags unsafe images, and this signal is used as a selective-prediction gate.",
+    "validation": "COCOの人物検出において、5%の偽陽性率（FPR）で、KGFPを選択的予測のゲートとして適用すると、採用された画像における人物の再現率が64.3%から84.5%に向上したと報告している。COCO-Oの六つの視覚ドメインにわたっても強い性能を維持し、OODのベースラインを大きな差で上回るとしている。",
+    "validationEn": "On COCO person detection at 5% FPR, applying KGFP as a selective-prediction gate reportedly raises person recall among accepted images from 64.3% to 84.5%, and it maintains strong performance across six COCO-O visual domains, outperforming OOD baselines by large margins.",
+    "discussion": "評価は人物検出という一つの対象クラスと、COCO系列のデータに限られている。他の安全重要クラスや実際の運用環境への一般化は、アブストラクトでは評価されていない。また、アブストラクト内で提案手法名が「KGFS」と一箇所誤記されている。",
+    "discussionEn": "Evaluation covers person detection on COCO-family data only; generalization to other safety-critical classes or to deployment settings is not assessed in the abstract. The abstract also spells the method name as 'KGFS' once, which appears to be a typo.",
+    "abstractJa": "安全重視の環境に展開された物体検出器は、警告を発することなく、歩行者や作業者などの安全上重要な物体を見逃すといった形で、静かに失敗しうる。従来の分布外（OOD）検知手法は、なじみのない入力を識別することに焦点を当てているが、検出器自体の機能的な失敗を直接予測するものではない。本研究では、知識誘導型失敗予測（KGFP）を紹介する。これは表現に基づく監視枠組みであり、見逃された安全重要物体の検出を、実行時に検知すべき異常として扱う。KGFPは、二つのエンコーダからなるアーキテクチャと角度距離の指標を用いて、物体検出器の内部特徴と視覚基盤モデルの埋め込みの間の意味的なずれを測定する。重要な特性として、検出器が自身の能力の範囲外で動作している場合、または視覚基盤モデル自体が新規入力に遭遇した場合には、二つの埋め込みが乖離し、高角度の信号を生み出して、安全でない画像を確実に検出する。我々は提案するKGFS手法を、ベースラインのOOD検知手法と比較する。COCOの人物検出において、KGFPを選択的予測のゲートとして適用すると、5%の偽陽性率（FPR）で、採用された画像における人物の再現率が64.3%から84.5%に向上する。また、COCO-Oの六つの視覚ドメインにわたって強い性能を維持し、OODのベースラインを大きな差で上回る。提案手法のコード、モデル、特徴量は https://gitlab.cc-asp.fraunhofer.de/iosb_public/KGFP で公開されている。",
+    "nextReads": [
+      {"label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)", "id": null},
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "Selective Classification for Deep Neural Networks (2017)", "id": null}
+    ]
+  },
+  "2603.25467v4": {
+    "titleJa": "GridVAD：層状フレームグリッド上の空間推論によるオープンセット動画異常検知",
+    "domain": "video",
+    "setting": "training_free",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "GridVAD",
+    "datasets": [
+      "UCSD Ped2"
+    ],
+    "what": "視覚言語モデル（VLM）を異常の候補提案器として用い、Grounding DINOによる接地とSAM2による伝播で画素単位の異常マスクを生成する、学習不要の動画異常検知パイプラインGridVADを提案している。",
+    "whatEn": "Proposes GridVAD, a training-free pipeline in which a VLM proposes open-set anomaly descriptions from stratified frame grids, which are grounded by Grounding DINO and propagated as dense masks by SAM2, yielding pixel-level anomaly masks for video surveillance.",
+    "novel": "著者らは、VLMを直接の異常検知器として使うと見逃しと幻覚による誤警報が生じるという問題は、VLM自体ではなく使い方にあると論じている。そこで、VLMは候補提案のみを行い、空間・時間モジュールで接地と伝播を行う「提案・接地・伝播」の原理を提示し、その中で幻覚をフィルタする自己一貫性統合（SCC）を新規の要素として挙げている。",
+    "novelEn": "The authors argue the problem lies in how VLMs are used, and propose a propose-ground-propagate principle in which VLMs generate open-set anomaly candidates that are grounded and tracked by spatial and temporal modules, with Self-Consistency Consolidation filtering hallucinated proposals.",
+    "method": "動画クリップを層状のグリッド表現にしてVLMに入力し、自然言語による異常の候補を生成する。自己一貫性統合（SCC）で、独立した複数回のサンプリングに共通して現れる候補のみを残し、Grounding DINOで境界ボックスを付与し、SAM2で異常区間にわたる密なマスクへ伝播させる。クリップあたりのモデル呼び出し回数は、動画の長さによらずM+1回に固定される。",
+    "methodEn": "A VLM reasons over stratified grid representations of clips to propose anomaly descriptions; SCC keeps proposals that recur across independent samplings; Grounding DINO anchors each surviving proposal to a bounding box; SAM2 propagates it as a dense mask through the anomaly interval; the per-clip model-call budget is fixed at M+1 regardless of video length.",
+    "validation": "UCSD Ped2において、GridVADは比較したすべての手法の中で最も高いPixel-AUROC（77.59）を達成し、部分的にファインチューニングされたTAO（75.11）も上回ると報告している。オブジェクトレベルのRBDCでは他のゼロショット手法を5倍以上上回るとしている。SCCは精度と再現率のトレードオフを制御可能にし、フィルタリングは画素レベルの指標を改善する一方、オブジェクトレベルの再現率はわずかに下がるとしている。呼び出し効率は、フレームごとの一様なVLM問い合わせより2.7倍効率的とされる。",
+    "validationEn": "On UCSD Ped2, GridVAD reportedly achieves the highest Pixel-AUROC (77.59) among compared methods, above partially fine-tuned TAO (75.11), and over 5x the object-level RBDC of other zero-shot approaches. SCC gives a controllable precision-recall trade-off, and GridVAD is reported 2.7x more call-efficient than uniform per-frame VLM querying.",
+    "discussion": "SCCによるフィルタリングは、オブジェクトレベルの再現率をわずかに犠牲にする。報告された結果はUCSD Ped2に限られており、他のデータセットでの結果や使用したVLMの名称はアブストラクトには記載されていない。幻覚を完全に排除するとまでは主張されていない。",
+    "discussionEn": "SCC filtering comes at a modest cost in object-level recall. The abstract reports results on UCSD Ped2 only and does not name the VLM used or give results on other datasets; it does not claim complete removal of hallucinations.",
+    "abstractJa": "視覚言語モデル（VLM）は強力なオープンセットの推論器であるが、映像監視における異常検知器としての直接的な利用は脆弱である。校正された異常の事前情報がなければ、見逃しと幻覚による誤警報の間を行き来してしまう。我々は、問題はVLM自体ではなく、その使い方にあると論じる。VLMは異常の提案器として機能し、オープンセットの候補記述を生成し、それを目的に作られた空間・時間モジュールによって接地し、追跡すべきである。我々はこの提案・接地・伝播の原理を、GridVADに具体化する。GridVADは、ドメイン固有の学習なしに画素単位の異常マスクを生成する学習不要のパイプラインである。VLMは動画クリップの層状グリッド表現に基づいて推論し、自然言語による異常の提案を生成する。自己一貫性統合（SCC）は、複数の独立したサンプリングにわたって再現される提案のみを残すことで、幻覚をフィルタリングする。Grounding DINOは、残った各提案を境界ボックスに結び付け、SAM2がそれを異常区間にわたる密なマスクとして伝播させる。クリップごとのモデル呼び出し回数は、動画の長さにかかわらずM+1回に固定され、Mは必要な提案数に応じて設定できる。UCSD Ped2では、GridVADは比較したすべての手法の中で最も高いPixel-AUROC（77.59）を達成し、部分的にファインチューニングされたTAO（75.11）をも上回る。また、オブジェクトレベルのRBDCにおいては、他のゼロショット手法を5倍以上上回る。アブレーションにより、SCCが制御可能な精度と再現率のトレードオフをもたらすことが明らかになった。フィルタリングは、わずかなオブジェクトレベルの再現率の低下を伴うものの、すべての画素レベル指標を改善する。効率性の実験では、GridVADはフレームごとの一様なVLM問い合わせと比べて2.7倍効率的な呼び出しであり、同時に密なセグメンテーションマスクも生成する。コードと定性的な動画結果は https://gridvad.github.io で公開されている。",
+    "nextReads": [
+      {"label": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection (2023)", "id": null},
+      {"label": "SAM 2: Segment Anything in Images and Videos (2024)", "id": null},
+      {"label": "Deep Learning for Video Anomaly Detection: A Review (2024)", "id": null}
+    ]
+  },
+  "2603.25255v3": {
+    "titleJa": "多月軌跡異常検知のためのハイパースペクトル軌跡画像",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "軌跡異常検知",
+    "taskEn": "Trajectory Anomaly Detection",
+    "proposedMethod": "TITAnD",
+    "datasets": [],
+    "what": "高密度GPS軌跡と疎な滞在点軌跡を、日×時刻の二次元格子に多チャネル情報を載せたHyperspectral Trajectory Image（HTI）で一つの表現に統一し、エージェント単位の異常検知を画像分類、時間的な局所化を意味的セグメンテーションとして扱うTITAnDを提案している。",
+    "whatEn": "Proposes TITAnD, which unifies dense and sparse GPS trajectories in a Hyperspectral Trajectory Image (a day × time-of-day grid with spatial, semantic, temporal, and kinematic channels), casting agent-level detection as image classification and temporal localization as segmentation, using a Cyclic Factorized Transformer.",
+    "novel": "著者らは、高密度と疎な軌跡を単一の表現に統合する最初の枠組みであり、これによって数か月にわたる高密度軌跡の異常検知が初めて実現可能になったと主張している。また、循環分解型Transformer（CFT）が二つの時間軸を直接扱い、注意計算のコストを最大で二桁削減する点を挙げている。",
+    "novelEn": "The authors claim TITAnD is the first framework to cast dense and sparse trajectories into one representation, making multi-month dense anomaly detection feasible for the first time, and that the Cyclic Factorized Transformer reduces attention cost by up to two orders of magnitude.",
+    "method": "各軌跡を、日と時刻を軸とする格子（HTI）に変換し、空間・意味・時間・運動学の情報を各チャネルに持たせる。循環分解型Transformer（CFT）で二つの時間軸を直接モデル化し、エージェント単位の判定を画像分類、時間的な局所化を意味的セグメンテーションとして解く。",
+    "methodEn": "Converts trajectories into a day × time-of-day grid (HTI) with spatial, semantic, temporal, and kinematic channels, then uses a Cyclic Factorized Transformer to model the two temporal axes, casting agent-level detection as classification and temporal localization as segmentation.",
+    "validation": "四つのベンチマークすべてでAUC-PRにおいて、評価したすべてのベースラインに一致するか、それを上回ると報告している。U-Netなどの視覚モデルを上回り、そのパラメータ数は約650万と少ないとしている。同じ軌跡画像上で、容量を揃えたフラットなTransformerより11〜75倍高速に動作するとしている。",
+    "validationEn": "Across four benchmarks, TITAnD reportedly matches or beats every evaluated baseline in AUC-PR, surpasses vision models such as U-Net with as few as 6.5M parameters, and runs 11–75× faster than a capacity-matched flat Transformer on the same trajectory images.",
+    "discussion": "ベンチマークの名称とデータ規模、AUC-PRの具体的な数値はアブストラクトに記載されていない。速度比較は容量を揃えたフラットなTransformerとの比較に限られており、GPS以外の軌跡データへの一般化も議論されていない。",
+    "discussionEn": "The abstract does not name the four benchmarks or report specific AUC-PR values; the speed comparison is against a single capacity-matched flat Transformer, and generalization beyond GPS-style trajectories is not discussed.",
+    "abstractJa": "軌跡異常検知は、不正検知から都市交通の分析に至るまでの応用を支えている。高密度GPSは、異常な速度や短時間の事象といった細粒度の証拠を保持するが、その二乗的なコストのために数か月にわたる分析は扱いきれない。疎な滞在点の手法は、その証拠を捨てることで拡張性を得ており、別個のモデリング方式を必要とする。本研究では、この制約は不要であると論じる。高密度軌跡と疎な軌跡は、日内の軸と日をまたぐ軸に沿った自然な二次元の循環構造を共有している。TITAnD（Trajectory Image Transformer for Anomaly Detection）は、両者を単一の表現に統合する最初の枠組みであり、これをHyperspectral Trajectory Image（HTI）と呼ぶ。HTIは、日×時刻の格子であり、チャネルが空間、意味、時間、運動学の情報を符号化する。この定式化の下では、エージェント単位の検知は画像分類に、時間的な局所化は意味的セグメンテーションに帰着する。循環分解型Transformer（CFT）は二つの時間軸を直接モデル化し、注意機構の計算コストを最大で二桁削減する。HTIにより、数か月にわたる高密度の異常検知が初めて実現可能となり、CFTがその精度と速度を保つ。実験的には、TITAnDは四つのベンチマークすべてにおいてAUC-PRで評価したすべてのベースラインに一致するか、それを上回る。U-Netなどの視覚モデルを上回り、その際のパラメータ数はわずか650万である。また、同じ軌跡画像上で、容量を揃えたフラットなTransformerに比べて11〜75倍高速に動作する。",
+    "nextReads": [
+      {"label": "Trajectory Anomaly Detection with Language Models (2024)", "id": null},
+      {"label": "Trajectory Anomaly Detection Survey: Methods and Benchmarks (2023)", "id": null},
+      {"label": "An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale (2021)", "id": null}
+    ]
+  },
+  "2603.25250v1": {
+    "titleJa": "テスト時活性化負ラベルによる視覚言語モデルを用いたOOD検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "TANL",
+    "datasets": [
+      "ImageNet"
+    ],
+    "what": "視覚言語モデルを用いる分布外（OOD）検知において、テスト時に高信頼度のテスト画像の予測からラベルの活性化を評価し、活性化の高い負のラベルを動的に選ぶ学習不要の手法TANLを提案している。",
+    "whatEn": "Proposes TANL, a training-free method for OOD detection with vision-language models that dynamically selects highly activated negative labels at test time, using confident test-image predictions accumulated over the corpus to build a label-activation metric.",
+    "novel": "著者らは、ID クラスから遠く離れた固定の負のラベルがOODサンプルでほとんど活性化しないという問題に対し、テスト時にラベルの活性化を評価して負のラベルを適応的に選ぶ点を主張している。さらに、バッチ内の情報を用いる変種と、強く活性化した負のラベルを重視する活性化認識型のスコア関数を提案している。",
+    "novelEn": "The authors claim that fixed distant negative labels often poorly activate on OOD samples, and propose test-time selection of activated negative labels (with a batch-adaptive variant) plus an activation-aware score function that emphasizes strongly activated labels.",
+    "method": "テスト時にオンラインで高信頼度のテスト画像を特定し、その割り当て確率をコーパス全体で積算してラベル活性化指標を構築する。これにより活性化の高い負のラベルを選び、活性化の強いラベルを重視する活性化認識型のスコア関数で異常判定を行う。",
+    "methodEn": "Online, identifies high-confidence test images and accumulates their assignment probabilities over the corpus to build a label-activation metric, selecting activated negative labels; a batch-adaptive variant and an activation-aware score function emphasize strongly activated negatives.",
+    "validation": "多様なバックボーンと幅広いタスク設定での実験により有効性を検証したと報告している。大規模なImageNetベンチマークにおいて、FPR95を17.5%から9.8%へ大幅に低減したとしている。",
+    "validationEn": "Experiments across diverse backbones and task settings reportedly validate effectiveness; on the large-scale ImageNet benchmark, FPR95 drops from 17.5% to 9.8%.",
+    "discussion": "アブストラクトは理論的な裏付けに言及しているが、その内容や仮定は記載されていない。ラベル数に対する頑健性は主張されているものの、他のベンチマークにおける比較条件や具体的なベースラインは示されていない。",
+    "discussionEn": "The abstract mentions theoretical justification without details, and claims robustness to the number of labels; comparison conditions and baselines for benchmarks other than ImageNet are not specified.",
+    "abstractJa": "分布外（OOD）検知は、学習時の分布（ID）から逸脱したサンプルを識別することを目的とする。一般的なパイプラインの一つは、ID クラスから遠い負のラベルを導入し、それらのラベルとの距離によってOODを検出するものである。しかし、こうしたラベルはOODサンプルに対してほとんど活性化せず、OODの特徴を捉えられないことがある。これに対処するため、我々はテスト時活性化負ラベル（TANL）を提案する。TANLは、コーパスデータセット全体にわたるラベルの活性化レベルをテスト過程で動的に評価し、テストの過程で高い活性化応答を示す候補ラベルを抽出する。具体的には、TANLは確信度の高いテスト画像をオンラインで特定し、それらの割り当て確率をコーパス全体にわたって積算して、ラベル活性化指標を構築する。この指標は過去のテストサンプルを活用して、テスト分布に適応的に整合させ、分布に適応した活性化負ラベルの選択を可能にする。さらに、現在のテストバッチ内の活性化情報を探索することで、より細粒度でバッチ適応型の変種を導入する。ラベルの活性化知識を十分に活用するため、より強い活性化を示す負ラベルを重視する活性化認識型のスコア関数を提案し、性能を高めるとともにラベル数に対する頑健性を向上させる。TANLは学習不要であり、テスト効率が高く、理論的な裏付けに基づいている。多様なバックボーンと幅広いタスク設定における実験によりその有効性が検証されている。特に、大規模なImageNetベンチマークにおいて、TANLはFPR95を17.5%から9.8%へと大幅に低減する。コードは https://github.com/YBZh/OpenOOD-VLM で公開されている。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "Negative Label Guided OOD Detection with Pretrained Vision-Language Models (2024)", "id": null},
+      {"label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)", "id": null}
+    ]
+  },
+  "2603.25226v1": {
+    "titleJa": "WebTestBench：エンドツーエンドの自動Webテストに向けたコンピュータ操作エージェントの評価",
+    "domain": "general",
+    "setting": null,
+    "task": "Webテスト自動化",
+    "taskEn": "Automated Web Testing",
+    "proposedMethod": "WebTester",
+    "datasets": [
+      "WebTestBench"
+    ],
+    "what": "大規模言語モデル（LLM）で生成されたWebアプリケーションの機能が信頼できる形で実装されているかを、エンドツーエンドで自動検証するためのベンチマークWebTestBenchと、その基準フレームワークWebTesterを提案している。",
+    "whatEn": "Introduces WebTestBench, a benchmark for end-to-end automated web testing by computer-use agents, decomposed into checklist generation and defect detection, with WebTester as a baseline framework.",
+    "novel": "著者らは、既存手法が静的な視覚的類似度や事前定義のチェックリストに依存し、潜在的な論理制約を見落としていると指摘している。これに対し、多様なWebアプリケーションのカテゴリを網羅し、チェックリスト生成と欠陥検出の二段階で評価する基盤を提示したことを主張している。",
+    "novelEn": "The authors argue that existing approaches rely on static visual similarity or predefined checklists and overlook latent logical constraints, and offer a benchmark covering diverse web application categories with a two-stage (checklist generation, defect detection) evaluation.",
+    "method": "テストを、チェックリストの生成と欠陥の検出という二つの連続したサブタスクに分解し、このタスクのためのベースラインフレームワークWebTesterを提案する。これを用いて人気のあるLLMを評価する。",
+    "methodEn": "Decomposes testing into two cascaded subtasks, checklist generation and defect detection, and proposes WebTester as a baseline framework for evaluating popular LLMs on this task.",
+    "validation": "WebTesterを用いて人気のあるLLMを評価した結果、テストの網羅性の不足、欠陥検出のボトルネック、長い期間にわたる対話的操作の信頼性の低さが明らかになったと報告している。これは現在のコンピュータ操作エージェントの能力と、産業レベルの展開要件との間の大きな隔たりを示すとしている。",
+    "validationEn": "Evaluating popular LLMs with WebTester reportedly reveals insufficient test completeness, detection bottlenecks, and unreliable long-horizon interaction, indicating a substantial gap between current computer-use agent capabilities and industrial-grade deployment demands.",
+    "discussion": "アブストラクトには、ベンチマークの規模、評価に用いたLLMの名称、具体的な評価指標の数値は記載されていない。結果は評価時点のLLMに関する記述であり、将来のモデルへの外挿は含まれていない。",
+    "discussionEn": "The abstract gives no benchmark size, specific scores, or names of the evaluated models; the findings describe the LLMs evaluated and are not extrapolated to future models.",
+    "abstractJa": "大規模言語モデル（LLM）の登場はプログラミングのパラダイムシフトをもたらし、「バイブコーディング」と呼ばれる、自然言語の指示によって完全なプロジェクトを構築したり、コンピュータを操作したりすることを可能にする形態を生んだ。このパラダイムは自動化されたWebページ開発を促進してきたが、Web機能が信頼性高く実装されているかを自動的に検証する方法という新しい要請を生んでいる。既存研究は、静的な視覚的類似度や事前定義のチェックリストに依存しており、オープンエンドな環境での有用性が制約されている。さらに、それらはソフトウェア品質の重要な側面である潜在的な論理制約を見落としている。こうした課題に対処するため、我々はエンドツーエンドの自動Webテストを評価するためのベンチマーク、WebTestBenchを紹介する。WebTestBenchは、多様なWebアプリケーションのカテゴリにわたる包括的な観点を網羅する。テストのプロセスを、チェックリスト生成と欠陥検出という二つの連続したサブタスクに分解し、このタスクのためのベースラインフレームワークであるWebTesterを提案する。WebTesterを用いて人気のあるLLMを評価すると、テストの網羅性の不足、欠陥検出のボトルネック、長い期間にわたる対話操作の信頼性の低さなど、深刻な課題が明らかになる。これらの知見は、現在のコンピュータ操作エージェントの能力と、産業レベルの展開要件との間に大きな隔たりがあることを示している。我々は、WebTestBenchがエンドツーエンドの自動Webテストを前進させるための有益な知見と指針を提供することを期待している。データセットとコードは https://github.com/friedrichor/WebTestBench で公開されている。",
+    "nextReads": [
+      {"label": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (2023)", "id": null},
+      {"label": "WebArena: A Realistic Web Environment for Building Autonomous Agents (2023)", "id": null},
+      {"label": "Automated Web Application Testing: A Review (2019)", "id": null}
+    ]
+  },
+  "2603.25159v1": {
+    "titleJa": "多カテゴリ3D異常検知のための意味的に分離された統一モデル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "3D異常検知",
+    "taskEn": "3D Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Real3D-AD",
+      "Anomaly-ShapeNet"
+    ],
+    "what": "点群データにおける多カテゴリの3D異常検知で、複数カテゴリを一つのモデルで学習する際に生じるカテゴリ間の絡み合い（ICE）を解消するため、分離された意味表現を条件として特徴を再構成する手法を提案している。",
+    "whatEn": "Proposes a semantically disentangled unified model for multi-category 3D anomaly detection on point clouds, addressing Inter-Category Entanglement by reconstructing features conditioned on disentangled semantic representations.",
+    "novel": "著者らは、統一モデルにおけるカテゴリ間の潜在特徴の重なり（ICE）が誤った意味的事前知識を生むという問題を特定し、粗から細への大域トークン化、カテゴリ条件付き対照学習、幾何誘導デコーダの組み合わせによってこれを解消する点を主張している。",
+    "novelEn": "The authors identify Inter-Category Entanglement as a cause of incorrect semantic priors in unified models and propose coarse-to-fine global tokenization, category-conditioned contrastive learning, and a geometry-guided decoder to disentangle categories.",
+    "method": "粗から細への大域トークン化でインスタンスレベルの意味的同一性を形成し、カテゴリ条件付き対照学習でカテゴリの意味を分離し、幾何誘導デコーダで意味的に一貫した再構成を行う。",
+    "methodEn": "Coarse-to-fine global tokenization forms instance-level semantic identity, category-conditioned contrastive learning disentangles category semantics, and a geometry-guided decoder performs semantically consistent reconstruction.",
+    "validation": "Real3D-ADとAnomaly-ShapeNetでの実験により、統一モデルと個別カテゴリモデルの双方で最先端の性能を達成したと報告している。オブジェクトレベルのAUROCは、統一モデルで2.8%、個別カテゴリモデルで9.1%改善したとしている。",
+    "validationEn": "Experiments on Real3D-AD and Anomaly-ShapeNet reportedly achieve state-of-the-art for both unified and category-specific models, improving object-level AUROC by 2.8% (unified) and 9.1% (category-specific).",
+    "discussion": "改善幅の基準となるベースラインの具体名や、点群処理の計算コストはアブストラクトに記載されていない。また、この二つのデータセット以外への一般化は議論されていない。",
+    "discussionEn": "The abstract does not name the baselines behind the reported improvements or discuss computational cost, and does not address generalization beyond the two datasets.",
+    "abstractJa": "3D異常検知は、正常データのみで学習したうえで、3D点群における欠陥の検出と局在化を目的とする。統一モデルは複数のカテゴリにわたる学習によって拡張性を高めるが、異なるカテゴリの潜在特徴が重なり合う「カテゴリ間の絡み合い（ICE）」に苦しむことが多い。その結果、再構成時に誤った意味的事前知識を採用し、信頼性の低い異常スコアを生む。この問題に対処するため、我々は意味的に分離された統一3D異常検知モデルを提案する。これは、分離された意味表現を条件として特徴を再構成する。本枠組みは三つの主要な構成要素からなる。すなわち、インスタンスレベルの意味的同一性を形成するための粗から細への大域トークン化、カテゴリの意味を分離するためのカテゴリ条件付き対照学習、そして意味的に一貫した再構成のための幾何誘導デコーダである。Real3D-ADおよびAnomaly-ShapeNetでの広範な実験により、本手法が統一モデルと個別カテゴリモデルの双方で最先端を達成し、オブジェクトレベルのAUROCをそれぞれ2.8%と9.1%改善しつつ、統一された3D異常検知の信頼性を高めることが示された。",
+    "nextReads": [
+      {"label": "Real3D-AD: A Dataset of Point Cloud Anomaly Detection (2023)", "id": null},
+      {"label": "Multi-class Unified Model for Anomaly Detection in Images (2023)", "id": null},
+      {"label": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation (2017)", "id": null}
+    ]
+  },
+  "2603.25132v2": {
+    "titleJa": "ロバスト主成分補完",
+    "domain": "general",
+    "setting": null,
+    "task": "前景抽出",
+    "taskEn": "Foreground Extraction",
+    "proposedMethod": "RPCC",
+    "datasets": [],
+    "what": "低ランクの背景と疎な前景の分解（RPCA）において、疎な前景が背景の要素を置き換えたり遮蔽したりする状況を扱うため、疎成分をその台（サポート）を推定することで間接的に特定するロバスト主成分補完（RPCC）を提案している。",
+    "whatEn": "Proposes robust principal component completion (RPCC), which identifies the sparse component indirectly by estimating its support, for cases where sparse foreground replaces or occludes low-rank background, solved by variational Bayesian inference on a probabilistic sparse tensor factorization.",
+    "novel": "著者らは、大半のRPCA系手法で必要とされる事後的な閾値処理を不要にし、台に対する硬い分類器への収束を示した点を新規性として主張している。",
+    "novelEn": "The authors claim their approach eliminates the post-hoc thresholding required by most RPCA-driven methods, with convergence shown to a hard classifier for the support.",
+    "method": "疎成分を直接求めるのではなく、その台を決定する完全確率的なベイズ疎テンソル因子分解を構築し、変分ベイズ推論で解く。",
+    "methodEn": "Builds a fully probabilistic Bayesian sparse tensor factorization in which the support of the sparse component is determined, and solves it with variational Bayesian inference.",
+    "validation": "合成データにおいてほぼ最適な推定を示し、実際のカラー動画およびハイパースペクトルデータセットで、それぞれ頑健な前景抽出と異常検知の性能を示したと報告している。",
+    "validationEn": "Experiments reportedly yield near-optimal estimates on synthetic data and robust foreground extraction and anomaly detection on real color video and hyperspectral datasets, respectively.",
+    "discussion": "アブストラクトでは、使用したデータセットの名称、比較手法、数値的な性能指標は示されていない。収束結果の成立条件や計算コストについても記載がない。",
+    "discussionEn": "The abstract names no datasets or baselines and gives no numerical metrics; the conditions for the convergence result and the computational cost are not described.",
+    "abstractJa": "ロバスト主成分分析（RPCA）は、和として与えられたデータから低ランク成分と疎な成分を求める。しかし、対象とする多くの応用では、疎な前景が低ランク背景の要素を置き換えたり遮蔽したりする。このずれに対処するため、疎成分をその台（サポート）を決定することによって間接的に特定する新たな枠組みを提案する。このアプローチはロバスト主成分補完（RPCC）と呼ばれ、完全に確率的なベイズ疎テンソル因子分解に対して変分ベイズ推論を適用することで解かれる。台に対する硬い分類器への収束を示し、これにより大半の従来のRPCA系手法で必要だった事後的な閾値処理を不要とする。実験結果は、提案手法が合成データ上でほぼ最適な推定を与え、実際のカラー動画およびハイパースペクトルデータセットにおいてそれぞれ頑健な前景抽出と異常検知の性能を示すことを明らかにしている。ソース実装と付録は https://github.com/WongYinJ/BCP-RPCC で公開されている。",
+    "nextReads": [
+      {"label": "Robust Principal Component Analysis? (2011)", "id": null},
+      {"label": "Bayesian Robust Tensor Factorization for Incomplete Multiway Data (2016)", "id": null},
+      {"label": "Hyperspectral Anomaly Detection: A Survey (2021)", "id": null}
+    ]
+  }
+}

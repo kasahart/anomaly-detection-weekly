@@ -1,0 +1,283 @@
+{
+  "2511.17636v1": {
+    "titleJa": "TSRE：分布外検知のためのチャネル対応型の典型集合の洗練",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "TSRE",
+    "datasets": [
+      "ImageNet-1K",
+      "CIFAR-100"
+    ],
+    "what": "事前学習済みモデルの活性化を用いる分布外検知において、チャネルの特性と分布の歪みを考慮して典型集合を洗練し、エネルギースコアを計算する手法TSREを提案している。",
+    "whatEn": "Proposes TSRE, which refines the typical set of activations using channel discriminability, activity and a skewness-based correction, then computes an energy score for out-of-distribution detection on a pre-trained backbone.",
+    "novel": "著者らは、既存の活性化整流手法がチャネル固有の特性と分布の歪みを見落とし、典型集合の推定が不正確になるという問題に対し、識別性と活動性に基づくチャネル対応の典型集合と歪度に基づく洗練を導入した点を主張している。",
+    "novelEn": "The authors claim novelty in channel-aware typical set refinement based on discriminability and activity, plus a skewness-based correction, addressing inaccurate typical set estimation in existing activation rectification methods.",
+    "method": "チャネルの識別性と活動性に基づいて活性化を整流し、チャネル対応の典型集合を構成する。さらに歪度に基づく洗練で典型集合推定の分布の偏りを緩和し、整流された活性化からエネルギースコアを算出する。",
+    "methodEn": "Rectifies activations into a channel-aware typical set based on discriminability and activity, applies a skewness-based refinement to mitigate distributional bias, and computes an energy score from the rectified activations.",
+    "validation": "ImageNet-1KおよびCIFAR-100のベンチマークでの実験により、本手法が最先端の性能を達成し、バックボーンおよびスコア関数をまたいで効果的に汎化することを報告している。",
+    "validationEn": "Experiments on the ImageNet-1K and CIFAR-100 benchmarks reportedly show state-of-the-art performance that generalizes effectively across backbones and score functions.",
+    "discussion": "アブストラクトには、具体的なAUROCやFPRなどの数値、比較対象の手法の詳細、計算コストは記載されていない。推論時の追加計算がどの程度かも示されていない。",
+    "discussionEn": "The abstract does not provide specific AUROC or FPR values, the baseline details, or the computational overhead of the refinement at inference time.",
+    "abstractJa": "分布外（OOD）検知は、予期しない入力や異常な入力がモデルの信頼性や性能を損なうおそれのある、オープンワールド環境で機械学習モデルを安全に展開するための重要な能力である。活性化ベースの手法は、異常な活性化を抑制し、内分布（ID）データとOODデータの分離を高めることで、OOD検知において基本的な役割を果たす。しかし、既存の手法は活性化の整流を適用する際に、チャネル固有の特性と分布の歪みをしばしば見落としており、その結果、典型集合の推定が不正確になる。この不一致により、チャネルをまたいで異常な活性化が不適切に含まれてしまうおそれがある。この限界に対処するため、本研究は識別性と活動性に基づく典型集合の洗練手法を提案し、活性化をチャネル対応の典型集合へと整流する。さらに、典型集合の推定における分布の偏りを緩和するため、歪度に基づく洗練を導入する。最後に、整流された活性化を用いてOOD検知のためのエネルギースコアを計算する。ImageNet-1KおよびCIFAR-100のベンチマークでの実験により、本手法が最先端の性能を達成し、バックボーンおよびスコア関数をまたいで効果的に汎化することが示された。",
+    "nextReads": [
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "ReAct: Out-of-distribution Detection With Rectified Activations (2021)",
+        "id": null
+      },
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2016)",
+        "id": "1610.02136"
+      }
+    ]
+  },
+  "2511.15174v1": {
+    "titleJa": "FaultDiffusion：拡散モデルによる少数ショットの故障時系列生成",
+    "domain": "timeseries",
+    "setting": "few_shot",
+    "task": "故障データ生成",
+    "taskEn": "Fault Time Series Generation",
+    "proposedMethod": "FaultDiffusion",
+    "datasets": [],
+    "what": "産業機器の故障データが少ない状況で、正常データの分布を活用して故障時系列を合成する拡散モデルベースの枠組みFaultDiffusionを提案している。",
+    "whatEn": "Proposes FaultDiffusion, a diffusion-model framework that synthesizes fault time series in few-shot settings by leveraging pre-trained normal-data distributions to model the difference between normal and fault domains.",
+    "novel": "著者らは、正常データに最適化された既存の時系列生成モデルが故障分布を捉えられないという問題に対し、正負の差分アダプタと、サンプル間の差分を正則化する多様性損失を導入した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a positive-negative difference adapter that models the gap between normal and fault domains, together with a diversity loss that uses inter-sample difference regularization to prevent mode collapse.",
+    "method": "事前学習済みの正常データ分布を基に、正負の差分アダプタで正常と故障の領域の差をモデル化して故障サンプルを合成する。さらに多様性損失により、サンプル間の差分を正則化してモード崩壊を防ぐ。",
+    "methodEn": "Uses a positive-negative difference adapter built on pre-trained normal-data distributions to model the discrepancy between normal and fault domains, and a diversity loss with inter-sample difference regularization to prevent mode collapse.",
+    "validation": "実験結果では、本モデルが真正性と多様性において従来手法を大きく上回り、主要なベンチマークで最先端の性能を達成したと報告している。",
+    "validationEn": "Experiments reportedly show the model significantly outperforms traditional methods in authenticity and diversity and achieves state-of-the-art performance on key benchmarks.",
+    "discussion": "アブストラクトには使用したベンチマークの名称や規模、真正性と多様性の評価指標、少数ショットの具体的なサンプル数は記載されていない。合成データが下流の故障診断にどの程度有用かは示されていない。",
+    "discussionEn": "The abstract does not name the benchmarks, give dataset sizes, define the authenticity and diversity metrics, or state the number of few-shot samples. It also does not show whether the synthetic data improve downstream fault diagnosis.",
+    "abstractJa": "産業機器の監視において、故障診断はシステムの信頼性を確保し、予知保全を可能にするために重要である。しかし、故障事象の稀少性とデータアノテーションの高コストにより、故障データが不足しており、データ駆動型のアプローチを大きく妨げている。豊富な正常データに対して最適化された既存の時系列生成モデルは、少数ショットの状況で故障の分布を捉えることが難しく、故障のドメインギャップと故障クラス内の大きな変動のために、真正性や多様性に欠けるサンプルを生成してしまう。これに対処するため、本研究は拡散モデルに基づく新しい少数ショットの故障時系列生成フレームワークを提案する。本手法は正負の差分アダプタを用い、事前学習済みの正常データ分布を活用して、正常と故障の領域の差をモデル化し、正確な故障合成を行う。さらに、モード崩壊を防ぐために多様性損失を導入し、サンプル間の差分の正則化を通じて多様な故障サンプルの生成を促す。実験結果は、本モデルが真正性と多様性において従来手法を大きく上回り、主要なベンチマークで最先端の性能を達成することを示している。",
+    "nextReads": [
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": "2006.11239"
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Learning from Imbalanced Data (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2511.15083v2": {
+    "titleJa": "Fourier-KAN-Mamba：時系列異常検知のための新しい状態空間方程式によるアプローチ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Fourier-KAN-Mamba",
+    "datasets": [
+      "MSL",
+      "SMAP",
+      "SWaT"
+    ],
+    "what": "時系列異常検知において、Mambaによる状態空間モデルの複雑な時間パターンや非線形動態を捉える限界に対し、フーリエ層、KAN、Mambaを統合したハイブリッドアーキテクチャを提案している。",
+    "whatEn": "Proposes Fourier-KAN-Mamba, a hybrid architecture integrating a Fourier layer, Kolmogorov-Arnold Networks and a Mamba selective state-space model, with temporal gating, for time-series anomaly detection.",
+    "novel": "著者らは、フーリエ変換による多尺度の周波数特徴抽出、KANによる非線形表現、時間ゲーティングによる正常と異常の識別を組み合わせたハイブリッド構造を、Mambaを異常検知に用いる際の課題への解決策として主張している。",
+    "novelEn": "The authors claim novelty in combining multi-scale Fourier features, KAN-based nonlinear representation and temporal gating within a Mamba state-space model to address the difficulty of applying Mamba directly to anomaly detection.",
+    "method": "フーリエ層で多尺度の周波数特徴を抽出し、KANで非線形表現能力を高め、Mamba選択的状態空間モデルで長い系列をモデル化する。時間ゲーティング制御機構により、正常と異常のパターンの区別を強化する。",
+    "methodEn": "A Fourier layer extracts multi-scale frequency features, KAN enhances nonlinear representation, a Mamba selective state-space model handles long sequences, and a temporal gating control mechanism improves discrimination between normal and anomalous patterns.",
+    "validation": "MSL、SMAP、SWaTデータセットでの大規模な実験により、本手法が既存の最先端手法を有意に上回ったと報告している。",
+    "validationEn": "Extensive experiments on the MSL, SMAP and SWaT datasets reportedly show the method significantly outperforms existing state-of-the-art approaches.",
+    "discussion": "アブストラクトには、比較した手法の名称、評価指標の数値、学習に異常ラベルを使うかどうか、計算効率の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the compared methods or give metric values, and it does not state whether anomaly labels are used in training or report computational efficiency details.",
+    "abstractJa": "時系列異常検知は、産業監視や故障診断を含む数多くの実世界の応用において重要な役割を果たす。近年、Mambaに基づく状態空間モデルは、長い系列のモデル化において顕著な効率性を示している。しかし、Mambaを異常検知のタスクに直接適用することは、複雑な時間パターンや非線形な動態を捉えるうえで依然として課題に直面している。本論文では、フーリエ層、Kolmogorov-Arnoldネットワーク（KAN）、Mamba選択的状態空間モデルを統合した、新しいハイブリッドアーキテクチャFourier-KAN-Mambaを提案する。フーリエ層は多尺度の周波数特徴を抽出し、KANは非線形表現能力を高め、時間ゲーティング制御機構が正常パターンと異常パターンを区別する能力をさらに改善する。MSL、SMAP、SWaTデータセットでの大規模な実験により、本手法が既存の最先端手法を有意に上回ることが示される。キーワード：時系列異常検知、状態空間モデル、Mamba、フーリエ変換、Kolmogorov-Arnoldネットワーク",
+    "nextReads": [
+      {
+        "label": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (2023)",
+        "id": "2312.00752"
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      }
+    ]
+  },
+  "2511.17629v2": {
+    "titleJa": "AF-SMOTE：極端なクラス不均衡下での信頼性の高い診断のための境界認識型の敵対的フィルタリング",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不均衡分類",
+    "taskEn": "Imbalanced Classification",
+    "proposedMethod": "AF-SMOTE",
+    "datasets": [
+      "MIMIC-IV"
+    ],
+    "what": "極端なクラス不均衡下で、少数クラスの点を合成した後に敵対的識別器と境界効用モデルで選別することで、再現率と校正を改善する拡張フレームワークAF-SMOTEを提案している。",
+    "whatEn": "Proposes AF-SMOTE, an augmentation framework for extreme class imbalance that synthesizes minority-class points and then filters them with an adversarial discriminator and a boundary utility model to improve recall and calibration.",
+    "novel": "著者らは、合成後の少数クラス点を敵対的識別器と境界効用モデルで選別する手続きについて、Fベータの代理指標を単調に改善し、Brierスコアを増大させないという理論的な結果を示したと主張している。",
+    "novelEn": "The authors claim a theoretical result that their filtering step monotonically improves a surrogate of F-beta without inflating the Brier score, under mild assumptions on decision-boundary smoothness and class-conditional densities.",
+    "method": "少数クラスの点をSMOTE系の手法で合成した後、敵対的識別器と境界効用モデルでそれらを選別する。選別により、高い再現率と平均適合率を目指しつつ、校正を保つ。",
+    "methodEn": "Synthesizes minority-class points and then filters them with an adversarial discriminator and a boundary utility model, aiming for higher recall and average precision while preserving calibration.",
+    "validation": "MIMIC-IVの代理ラベル予測と標準的な不正検知ベンチマークにおいて、AF-SMOTEはSMOTE、ADASYN、Borderline-SMOTE、SVM-SMOTEなどのオーバーサンプリング基準手法より高い再現率と平均適合率を達成し、最も良い校正を示したと報告している。他の複数のデータセットでも同様の利得が確認されたとしている。",
+    "validationEn": "On a MIMIC-IV proxy-label prediction task and canonical fraud detection benchmarks, AF-SMOTE reportedly attains higher recall and average precision than oversampling baselines (SMOTE, ADASYN, Borderline-SMOTE, SVM-SMOTE) and the best calibration, with similar gains reported on additional datasets.",
+    "discussion": "アブストラクトには、代理ラベルの妥当性、理論的仮定が実データで成り立つかの検討、不正検知ベンチマークの名称と数値は記載されていない。理論の仮定（決定境界の滑らかさやクラス条件付き密度）が実データで満たされるかは、アブストラクトからは判断できない。",
+    "discussionEn": "The abstract does not describe how well the proxy labels reflect true outcomes, whether the theoretical assumptions hold on real data, or name the fraud benchmarks and report their numbers.",
+    "abstractJa": "本研究は、再現率と校正の両方が重要となる、極端なクラス不均衡下での分類を扱う。例としては医療診断の場面が挙げられる。本論文では、まず少数クラスの点を合成し、次に敵対的識別器と境界効用モデルによってそれらを選別する、数理的に動機づけられたデータ拡張フレームワークAF-SMOTEを提案する。決定境界の滑らかさとクラス条件付き密度に関する穏やかな仮定の下で、選別ステップがFベータ（beta ≥ 1）の代理指標を単調に改善し、Brierスコアを増大させないことを証明したと著者らは主張している。MIMIC-IVの代理ラベル予測と標準的な不正検知ベンチマークにおいて、AF-SMOTEは、SMOTE、ADASYN、Borderline-SMOTE、SVM-SMOTEといった強力なオーバーサンプリングの基準手法よりも高い再現率と平均適合率を達成し、最も良い校正を示す。さらに、MIMIC-IV以外の複数の追加データセットでも、これらの利得を検証している。代理ラベルを用いた医療データセットへのAF-SMOTEの適用は、疾患に依存しない形で、希少疾患の真陽性症例を見落とすことが重大な結果をもたらしうる臨床の場面における実用的な価値を示している。",
+    "nextReads": [
+      {
+        "label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)",
+        "id": null
+      },
+      {
+        "label": "Generative Adversarial Networks (2014)",
+        "id": "1406.2661"
+      },
+      {
+        "label": "Learning from Imbalanced Data (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2511.15031v1": {
+    "titleJa": "GeoShield：地理的に分散したリアルタイムのサイバーフィジカルシステムのためのビザンチン故障検知と復旧",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障検知",
+    "taskEn": "Fault Detection",
+    "proposedMethod": "GeoShield",
+    "datasets": [],
+    "what": "地理的に分散したサイバーフィジカルシステム（CPS）を、ビザンチン故障に対して資源効率よく防御するため、故障をマスクするのではなく検知し、有界時間内に復旧させるソリューションGeoShieldを提案している。",
+    "whatEn": "Presents GeoShield, a resource-efficient solution that defends geo-distributed cyber-physical systems against Byzantine faults by detecting faults and recovering within bounded time instead of masking them.",
+    "novel": "著者らは、信頼できるハードウェアに依存せず、信頼性の低いネットワーク下で有界時間の復旧を保証する初の解決策であると主張している。",
+    "novelEn": "The authors claim GeoShield is the first bounded-time recovery solution that operates effectively under unreliable networks without relying on trusted hardware.",
+    "method": "ビザンチン故障に耐える網計測と、地域間の省略故障検知のプロトコルにより悪意あるメッセージ遅延を能動的に検知し、タイムリーな復旧を保証しつつ運用上の頑健性を高める復旧機構を組み合わせる。",
+    "methodEn": "Combines Byzantine fault-resilient network measurement and inter-region omission fault detection protocols that proactively detect malicious message delays with recovery mechanisms that guarantee timely recovery.",
+    "validation": "実世界の事例研究による評価では、有効性と資源効率の両面で既存手法を有意に上回ったと報告している。",
+    "validationEn": "Evaluations using real-world case studies reportedly show significant outperformance over existing methods in both effectiveness and resource efficiency.",
+    "discussion": "アブストラクトには、事例研究の具体的な内容、比較した手法の名称、性能指標の数値は記載されていない。また、復旧時間の上限の具体的な値や、安全モードへの移行の条件についても示されていない。",
+    "discussionEn": "The abstract does not describe the case studies, name the compared methods, or give metric values, nor does it specify the concrete recovery-time bound or the conditions for transitioning to a safe mode.",
+    "abstractJa": "鉄道制御システムやスマートグリッドのような大規模なサイバーフィジカルシステム（CPS）は、信頼性の低い非同期の地域間ネットワークで接続された、地理的に分散したサブシステムで構成される。その規模と分散性により、故障や攻撃に対して特に脆弱である。残念ながら、既存の耐障害性手法は、過大な資源を消費するか、最終的な保証しか提供しないため、リアルタイムで資源が限られたCPSには適していない。本論文では、ビザンチン故障から地理的に分散したCPSを防御するための、資源効率の高い解決策GeoShieldを提示する。GeoShieldは、CPSが短時間の中断を許容し、故障後に有界時間内に復旧（通常の動作を再開するか安全モードへ移行）する限り安全性を保つという性質を利用する。故障をマスクするのではなく、それを検知して有界時間内にシステムを復旧させることで、はるかに少ない資源で安全性を保証する。GeoShieldは、ビザンチン故障に耐える網計測と、地域間の省略故障検知のプロトコルを導入し、悪意あるメッセージ遅延を能動的に検知する。また、タイムリーな復旧を保証しつつ運用上の頑健性を最大化する復旧機構も備える。信頼できるハードウェアに頼ることなく、信頼性の低いネットワーク下で効果的に動作する、初の有界時間復旧ソリューションであると主張している。実世界の事例研究による評価では、有効性と資源効率の両面で既存手法を有意に上回ることが示されている。",
+    "nextReads": [
+      {
+        "label": "Practical Byzantine Fault Tolerance (1999)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2511.15010v1": {
+    "titleJa": "潜在空間の分析と分布外データへの汎化",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "深層学習モデルの潜在空間における分布外（OOD）検知と分類精度の関係を調べ、合成開口レーダー（SAR）データを用いて、OOD検知がモデル性能の代理指標にはならないことを実証的に示している。",
+    "whatEn": "Investigates the relationship between latent-space OOD detection and classification accuracy, and empirically shows on synthetic aperture radar (SAR) datasets that OOD detection cannot serve as a proxy for model performance.",
+    "novel": "著者らは、潜在空間におけるOOD検知の結果がモデルの分類精度の代理にならないという実証的な知見を示し、潜在空間の幾何学的性質に関するさらなる研究を促すことを主張している。",
+    "novelEn": "The authors claim the empirical finding that latent-space OOD detection performance is not a proxy for classification accuracy, and call for research into the geometric properties of the latent space.",
+    "method": "公開されているシミュレーションおよび実測のSARデータセットを用い、潜在空間におけるOOD検知と、モデルの分類精度の関係を実験的に比較する。",
+    "methodEn": "Uses open-source simulated and measured SAR datasets to empirically compare latent-space OOD detection with the classification accuracy of the model.",
+    "validation": "公開されたシミュレーションおよび実測のSARデータセットを用いた実験により、OOD検知がモデル性能の代理指標としては使えないことが示されたと報告している。",
+    "validationEn": "Experiments on open-source simulated and measured SAR datasets reportedly demonstrate that OOD detection cannot be used as a proxy measure for model performance.",
+    "discussion": "アブストラクトには、使用したモデルの種類、データセットの名称や規模、OOD検知と精度の具体的な数値、比較の条件は記載されていない。結論が他のデータ種別やモデルにも当てはまるかは示されていない。",
+    "discussionEn": "The abstract does not specify the models, dataset names or sizes, numerical OOD and accuracy results, or the comparison conditions, and does not show whether the conclusion generalizes to other data types or models.",
+    "abstractJa": "深層学習システムによって導かれる潜在決定空間において、データ点間の関係を理解することは、実世界のデータ上でシステムの性能を評価・解釈するうえで重要である。深層学習システムにとって分布外（OOD）データを検出することは、活発に研究が続けられているテーマである。本研究は、潜在空間におけるOOD検知と、モデルの分類精度との関係を調べる。公開されている、シミュレーションおよび実測の合成開口レーダー（SAR）データセットを用いて、潜在空間におけるOOD検知がモデル性能の代理指標として使えないことを実証的に示す。本研究が、深層学習の頑健性と汎化性に関する将来の知見につながりうる、潜在空間の幾何学的性質に関するさらなる研究を促すことを期待する。",
+    "nextReads": [
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2016)",
+        "id": "1610.02136"
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2511.14945v2": {
+    "titleJa": "人間活動における長期的な時空間周期ワークフローの教師なし発見",
+    "domain": "video",
+    "setting": "training_free",
+    "task": "周期ワークフロー検出",
+    "taskEn": "Periodic Workflow Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "低コントラストの長期的な周期的ワークフローを含む580件のマルチモーダルな人間活動系列からなる初のベンチマークを提示し、学習不要の軽量なベースラインを提案している。",
+    "whatEn": "Introduces the first benchmark of 580 multimodal human activity sequences with long-term periodic workflows, supporting periodic workflow detection, task completion tracking and procedural anomaly detection, along with a lightweight training-free baseline.",
+    "novel": "著者らは、低コントラストの長期的な周期ワークフローを対象とした初のベンチマークを提示し、アノテーションや再学習を必要としない学習不要のベースラインが、教師ありの手法と展開上の利点で同等であると主張している。",
+    "novelEn": "The authors claim the first benchmark targeting long-term, low-contrast periodic workflows and argue that their training-free baseline offers deployment advantages on par with supervised workflow detection without annotation or retraining.",
+    "method": "多様な周期的ワークフローのパターンをモデル化するための、軽量で学習不要のベースラインを構築する。ベンチマークでは、教師なしの周期検出、作業完了の追跡、手続き的異常検知の3つの評価タスクを扱う。",
+    "methodEn": "Builds a lightweight, training-free baseline for modeling diverse periodic workflow patterns, and evaluates it on a benchmark with three tasks: unsupervised periodic workflow detection, task completion tracking and procedural anomaly detection.",
+    "validation": "実験により、ベンチマークが教師なし周期検出手法と、LLMに基づくゼロショット手法の双方に大きな課題を与えること、ベースラインがすべての評価タスクで競合手法を大きな差で上回ること、実世界の応用では従来の教師ありワークフロー検出手法と同等の展開上の利点を示すことを報告している。",
+    "validationEn": "Experiments reportedly show the benchmark poses significant challenges to unsupervised periodic detection and zero-shot LLM-based approaches, the baseline outperforms competing methods by a substantial margin on all tasks, and in real-world use it matches supervised workflow detection in deployment advantages.",
+    "discussion": "アブストラクトには、ベンチマークの評価指標の数値、競合手法の名称、真の周期構造の定義、低コントラストのパターンが検出を困難にする要因の詳細は記載されていない。",
+    "discussionEn": "The abstract does not give metric values, name the competing methods, define the ground-truth periodic structure, or explain in detail why low-contrast patterns are difficult to detect.",
+    "abstractJa": "暗黙の作業手順を伴う周期的な人間の活動は、製造、スポーツ、日常生活において一般的である。単純な構造と高コントラストのパターンを特徴とする短期的な周期的活動は広く研究されてきたが、低コントラストのパターンを持つ長期的な周期的ワークフローは、ほとんど未開拓のままである。このギャップを埋めるため、本研究は、長期的な周期的ワークフローを含む580件のマルチモーダルな人間活動系列からなる初のベンチマークを提示する。このベンチマークは、実世界の応用に即した3つの評価タスク、すなわち教師なしの周期的ワークフロー検出、作業完了の追跡、手続き的異常検知をサポートする。また、多様な周期的ワークフローのパターンをモデル化するための、軽量で学習不要のベースラインも提案する。実験により次のことが示される。(i) 本ベンチマークは、教師なしの周期検出手法と、強力な大規模言語モデル（LLM）に基づくゼロショットのアプローチの双方に、大きな課題を与える。(ii) 本ベースラインは、すべての評価タスクにおいて、競合手法を大きな差で上回る。(iii) 実世界の応用において、本ベースラインは、アノテーションや再学習を不要としながら、従来の教師ありワークフロー検出手法と同等の展開上の利点を示す。プロジェクトページは https://sites.google.com/view/periodicworkflow で公開されている。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "Temporal Convolutional Networks for Action Segmentation and Detection (2016)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2511.14832v2": {
+    "titleJa": "最適な異常検知器はどのように選ぶか？",
+    "domain": "general",
+    "setting": "weakly_supervised",
+    "task": "異常検知モデル選択",
+    "taskEn": "Anomaly Detector Selection",
+    "proposedMethod": "ARGOS",
+    "datasets": [],
+    "what": "与えられたデータに対して、モデルに依存せずに最も感度の高い異常検知モデルを選ぶためのデータ駆動型の指標ARGOSを提案している。",
+    "whatEn": "Introduces the data-driven ARGOS metric for selecting, in a model-agnostic way, the anomaly detection model most sensitive to anomalies in a given dataset, focusing on weakly-supervised classifier-based methods.",
+    "novel": "著者らは、理論的な基盤を持つ新しいモデル選択指標ARGOSが、文献で使われてきた他の指標、特に二値交差エントロピー損失を上回ると主張している。",
+    "novelEn": "The authors claim that the ARGOS metric, which has a sound theoretical foundation, outperforms other model selection metrics used in the literature, particularly binary cross-entropy loss.",
+    "method": "弱教師ありの分類器ベースの異常検知手法に対して、ARGOS指標でモデルを評価・選択する。ハイパーパラメータの調整や、アーキテクチャと特徴量の選択に適用する。",
+    "methodEn": "Applies the ARGOS metric to select among weakly-supervised classifier-based anomaly detection methods, covering hyperparameter tuning, architecture selection and feature selection.",
+    "validation": "ハイパーパラメータ調整、アーキテクチャ選択、特徴量選択といった現実的な応用例において、ARGOSが異常検知の雑音の多い条件に対して頑健であることを示したと報告している。",
+    "validationEn": "Across realistic applications including hyperparameter tuning, architecture selection and feature selection, ARGOS reportedly remains robust under the noisy conditions of anomaly detection.",
+    "discussion": "アブストラクトには、対象とする物理データの具体的な内容、使用したデータセットの規模、比較した指標の数値、理論的な前提条件は記載されていない。",
+    "discussionEn": "The abstract does not describe the physics datasets, their sizes, numerical comparisons with other metrics, or the theoretical preconditions behind the ARGOS metric.",
+    "abstractJa": "異常検知は、データの未探索領域において新しい物理を発見する可能性を秘めている。しかし、与えられたデータセットに対して、最適な異常検知器をモデルに依存しない方法で選ぶことは、これまでほとんど無視されてきた重要な課題である。本論文では、理論的な基盤がしっかりしており、データに対して最も感度の高い異常検知モデルを頑健に選択できることが実証された、データ駆動型のARGOS指標を導入する。弱教師ありの分類器ベースの異常検知手法に焦点を当て、ARGOS指標が、文献で従来使われてきた他のモデル選択指標、とりわけ二値交差エントロピー損失を上回ることを示す。ハイパーパラメータの調整、アーキテクチャと特徴量の選択を含む、現実的な応用例をいくつか検討し、いずれの場合も、ARGOSが異常検知の雑音の多い条件に対して頑健であることを示す。",
+    "nextReads": [
+      {
+        "label": "CATHODE: A Weakly Supervised Method to Search for Anomalies Using Outer Density Estimation (2021)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  }
+}

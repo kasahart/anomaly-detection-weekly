@@ -1,0 +1,210 @@
+{
+  "2601.01054v1": {
+    "titleJa": "半導体サプライチェーンの完全性確保に向けた大規模な電源サイドチャネルによる外部検出",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "改ざん検知",
+    "taskEn": "Tamper Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "マイコンの電源サイドチャネル測定値（差分電力解析のトレース）とGANを用い、正常な測定のみで学習した判別器を一クラス異常検知器として使うことで、部品の改ざんを非破壊でスクリーニングする手法を提案している。",
+    "whatEn": "Proposes a non-destructive screening method that uses power side-channel traces from microcontrollers and a GAN trained only on benign measurements, with the discriminator serving as a one-class anomaly detector to detect tampering.",
+    "novel": "著者らは、正常な測定値のみで学習したGANの判別器を一クラス異常検知器として用い、高コストな法医学的分析の前段に位置する中間的なスクリーニングとして位置づける点を主張している。",
+    "novelEn": "The authors claim novelty in using the discriminator of a GAN trained only on benign measurements as a one-class anomaly detector, positioned as an intermediate screening tier before costly forensic analysis.",
+    "method": "ChipWhispererから差分電力解析（DPA）のトレースを収集し、正常な測定値のみでGANを学習させる。学習後の判別器を一クラス異常検知器として使い、改ざんの有無を判定する。",
+    "methodEn": "Collects differential power analysis (DPA) traces from ChipWhisperer, trains a GAN only on benign measurements to learn nominal power behavior, and uses the trained discriminator as a one-class anomaly detector to flag tampering.",
+    "validation": "複数の改ざんシナリオにおける検出性能を報告しており、概念実証として位置づけられている。半導体サプライチェーンの実務と政策の観点から中間的な保証の仕組みとしての適合性を評価したとしている。",
+    "validationEn": "Detection performance is reported across multiple tampering scenarios as a proof-of-concept. The method is evaluated in the context of semiconductor supply chain practice and policy as an intermediate assurance mechanism.",
+    "discussion": "アブストラクトは本手法を概念実証と位置づけている。検出率や誤検知率の具体的な数値、対象となるマイコンの範囲を超えた一般化に関する記載はない。",
+    "discussionEn": "The abstract frames the method as a proof-of-concept. It does not state specific detection or false-positive rates, nor generalization beyond the microcontrollers studied.",
+    "abstractJa": "マイコンの外部からのスクリーニングは、半導体サプライチェーンのセキュリティにおける大きな欠落である。X線検査や破壊的なリバースエンジニアリングなどの高信頼性の手法は正確だが、遅く高価であり、ハードウェアトロイや ファームウェアの改ざんの包括的な検出を妨げている。そのため、機械学習技術を用いて法医学的な検査を自動化し、人手の監視なしに部品を迅速かつ大規模に検査することへの関心が高まっている。本論文では、信頼できるハードウェアを必要とせず、汎用マイコンの改ざんを検出するために、電源サイドチャネル測定と生成モデルを用いる非破壊のスクリーニング手法を紹介する。概念実証として、ChipWhispererから差分電力解析（DPA）のトレースを収集し、敵対的生成ネットワーク（GAN）を正常な測定値のみで学習させて、公称の電力挙動を学習させる。学習された判別器は一クラス異常検知器として機能する。複数の改ざんシナリオにおける検出性能を報告し、本手法が基本的な機能試験と高コストな法医学的分析の間の中間的なスクリーニング階層としてどのように機能しうるかを議論する。本手法は、半導体サプライチェーンの実務と政策の文脈において、中間的な保証の仕組みとしての適合性を評価している。",
+    "nextReads": [
+      {"label": "Differential Power Analysis (1999)", "id": null},
+      {"label": "Efficient GAN-Based Anomaly Detection (2018)", "id": null},
+      {"label": "Generative Adversarial Networks (2014)", "id": null}
+    ]
+  },
+  "2601.01053v1": {
+    "titleJa": "耐量子秘密集約を備えたビザンチン耐性連合学習枠組み：重要IoT基盤におけるリアルタイム脅威情報共有",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "industrial IoT intrusion detection datasets"
+    ],
+    "what": "重要インフラのIoT機器間で脅威情報を協調的に共有するため、ビザンチン攻撃への耐性と耐量子暗号による秘密集約を組み合わせた連合学習枠組みを提案し、産業用IoTの侵入検知データセットで評価している。",
+    "whatEn": "Presents a Byzantine-robust federated learning framework with post-quantum secure aggregation for real-time threat intelligence sharing across critical IoT infrastructure, evaluated on industrial IoT intrusion detection datasets.",
+    "novel": "著者らは、適応的な重み付け集約と格子ベースの暗号を組み合わせ、モデル汚染攻撃と量子攻撃の両方に対処する点を新規性として主張している。また、評価性能が従来手法と比べて高いことを報告している。",
+    "novelEn": "The authors claim novelty in combining adaptive weighted aggregation and lattice-based cryptography to defend simultaneously against model poisoning and quantum adversaries, along with a reputation-based client selection algorithm.",
+    "method": "レピュテーションに基づくクライアント選択により、ビザンチン参加者を特定して除外する。CRYSTALS-Kyberによる鍵カプセル化と準同型暗号を用いて、パラメータ更新の機密性を確保する。",
+    "methodEn": "Uses a reputation-based client selection algorithm to identify and exclude Byzantine participants, and secures parameter updates with CRYSTALS-Kyber key encapsulation and homomorphic encryption.",
+    "validation": "産業用IoT侵入検知データセットでの評価において、脅威検知精度96.8%を達成し、攻撃者が最大40%の場合にも対処できると報告している。計算オーバーヘッドは非セキュアな連合学習に比べて18%とされ、256ビットの耐量子セキュリティ水準を提供するとしている。",
+    "validationEn": "Evaluation on industrial IoT intrusion detection datasets is reported to achieve 96.8% threat detection accuracy while mitigating up to 40% Byzantine attackers, with 18% computational overhead compared with non-secure federated approaches and a stated 256-bit post-quantum security level.",
+    "discussion": "アブストラクトでは、攻撃者の割合が最大40%の条件での評価が示されている。より高い割合の攻撃者や他の攻撃形態に対する挙動、差分プライバシーのパラメータに関する具体的な記載はない。",
+    "discussionEn": "The abstract reports evaluation with up to 40% Byzantine attackers. It does not describe behavior at higher attacker fractions, other attack types, or specific differential privacy parameters.",
+    "abstractJa": "重要インフラに組み込まれたIoT機器の急増は、前例のないサイバーセキュリティの課題を生み出しており、データのプライバシーを保ちながら、洗練された攻撃に対する頑健性を維持する協調的な脅威検知の仕組みが必要とされている。IoTセキュリティのための従来の連合学習アプローチには二つの重大な弱点がある。一つは、悪意のある参加者がモデル更新を汚染するビザンチン攻撃への脆弱性であり、もう一つは、暗号集約プロトコルを危険にさらしうる将来の量子計算の脅威に対する不十分さである。本論文は、重要インフラ全体にわたるリアルタイムの脅威情報共有を目的として設計された、耐ビザンチン性の連合学習枠組みに耐量子安全な秘密集約を統合した新しい手法を提示する。提案する枠組みは、適応的な重み付け集約メカニズムと格子ベースの暗号プロトコルを組み合わせ、モデル汚染攻撃と量子攻撃の両方に同時に対処する。差分プライバシーの保証を維持しながら、ビザンチン参加者を動的に特定して除外するレピュテーションに基づくクライアント選択アルゴリズムを導入する。秘密集約プロトコルはCRYSTALS-Kyberによる鍵カプセル化と、パラメータ更新中の機密性を確保する準同型暗号を用いる。産業用IoT侵入検知データセットでの実験的評価では、本枠組みが96.8%の脅威検知精度を達成し、最大40%のビザンチン攻撃者を効果的に抑制しつつ、非セキュアな連合学習手法と比べて計算オーバーヘッドは18%のみであることが示された。本枠組みはサブ秒単位の集約遅延を維持しており、リアルタイムの用途に適しているとされ、256ビットの耐量子セキュリティ水準を提供する。",
+    "nextReads": [
+      {"label": "Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent (2017)", "id": null},
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)", "id": null},
+      {"label": "Homomorphic Encryption for Arithmetic of Approximate Numbers (2017)", "id": null}
+    ]
+  },
+  "2601.01016v3": {
+    "titleJa": "ランダムフーリエ変換を用いた変分オートエンコーダの改良：航空安全における異常検知の事例研究",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Dashlink",
+      "two low-dimensional synthetic datasets"
+    ],
+    "what": "オートエンコーダと変分オートエンコーダの学習と推論の改善のためにランダムフーリエ変換（RFT）を用い、再構成に基づく異常検知における効果を、航空安全データセットDashlinkを含む評価で検討している。",
+    "whatEn": "Uses Random Fourier Transformation (RFT) to improve training and inference of autoencoders and variational autoencoders, and investigates its role in reconstruction-based anomaly detection, including on the aviation safety dataset Dashlink.",
+    "novel": "著者らは、RFTを用いたモデルが低周波と高周波を同時に学習するという学習挙動の違いを周波数原理の解析で示し、RFTの展開を学習可能な形で扱う変種を導入した点を主張している。",
+    "novelEn": "The authors claim novelty in a frequency-principle analysis showing that RFT-based models learn low and high frequencies simultaneously, and in a trainable variant of RFT that uses the computation graph instead of random expansion.",
+    "method": "オートエンコーダと変分オートエンコーダにランダムフーリエ変換を組み込み、周波数原理の解析により学習挙動を調べる。学習可能なRFTの変種を導入し、再構成誤差に基づいて異常を検出する。",
+    "methodEn": "Incorporates Random Fourier Transformation into autoencoders and variational autoencoders, analyzes training behavior with frequency-principle analysis, and introduces a trainable RFT variant for reconstruction-based anomaly detection.",
+    "validation": "2つの低次元の合成データセットと、高次元の航空安全データセットDashlinkを用いて検証している。フーリエ変換を用いたモデルが従来の手法より優れた結果を示すと報告する一方、学習可能なフーリエ変換と乱数版の有用性の違いについては結論が出ていないとしている。",
+    "validationEn": "Validated on two low-dimensional synthetic datasets and the high-dimensional aviation safety dataset Dashlink. The abstract reports that Fourier-transformed models outperform conventional counterparts, while the benefit of trainable versus random Fourier transformation remains inconclusive.",
+    "discussion": "学習可能なフーリエ変換と乱数版の利点については結論が出ていないとされている。アブストラクトには、他の航空データや実運用環境への適用に関する記載はない。",
+    "discussionEn": "The abstract states that the benefit of trainable versus random Fourier transformation remains inconclusive. It does not describe application to other aviation data or operational deployment.",
+    "abstractJa": "本研究では、ランダムフーリエ変換（RFT）を用いて、オートエンコーダ（AE）と変分オートエンコーダ（VAE）を含む深層ニューラルネットワーク（DNN）の学習過程と推論の改善に焦点を当てる。さらに、周波数原理（F-Principle）の解析を用いてRFTがモデルの学習挙動に果たす役割を検討し、RFTを用いたモデルは低周波と高周波を同時に学習し始めるのに対し、従来のDNNは低周波から始めて、成功すれば徐々に高周波の特徴を学習することを示す。再構成に基づく異常検知に、オートエンコーダと変分オートエンコーダを用いることに焦点を当て、RFTの役割を調べる。また、乱数ではなく既存の計算グラフを用いて、RFTの展開を学習させる学習可能なRFTの変種を導入する。本研究の知見は、データ表現のための二つの低次元の合成データセットと、高次元の再構成に基づく異常検知のための航空安全データセットであるDashlinkを用いて示される。結果は、従来の対応モデルと比べてフーリエ変換を用いたモデルの優位性を示しているが、乱数版と比べた学習可能なフーリエ変換の利点については結論が出ていない。",
+    "nextReads": [
+      {"label": "Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains (2020)", "id": null},
+      {"label": "Auto-Encoding Variational Bayes (2014)", "id": null},
+      {"label": "On the Spectral Bias of Neural Networks (2019)", "id": null}
+    ]
+  },
+  "2601.00783v1": {
+    "titleJa": "BERTを用いたルーターセキュリティの改善",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "マルウェア検知",
+    "taskEn": "Malware Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "家庭用ルーターのマルウェア検知において、eBPFによるシステムコールの高忠実度センサと、制御された変異を加えた負例を用いる対照的な拡張学習を組み合わせ、低い誤検知率での検知性能を改善することを目指している。",
+    "whatEn": "Improves malware detection on home routers at low false-positive rates by combining a high-fidelity eBPF-based system call sensor with contrastive augmented learning in a BERT-style encoder, and adds a network packet abstraction language.",
+    "novel": "著者らは、eBPFベースのシステムコールセンサと、負例に制御された変異を加える対照学習を組み合わせた点、およびネットワークパケットに似たパイプラインを作成するパケット抽象化言語を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in combining a high-fidelity eBPF-based system call sensor with contrastive augmented learning that introduces controlled mutations of negative samples, and in a network packet abstraction language.",
+    "method": "BERT型のエンコーダを、eBPFで取得したシステムコール列と、ネットワークパケットを抽象化した表現で学習させる。対照学習では負例に制御された変異を加え、ルーターの異常検知フレームワークに組み込む。",
+    "methodEn": "Trains a BERT-style transformer encoder on eBPF-based system call sequences and on a packet abstraction representation, using contrastive learning with controlled mutations of negative samples, and integrates it into an online router anomaly detection framework.",
+    "validation": "低い誤検知率での検知性能の改善、ネットワーク挙動が特にネットワーク型のマルウェアに対して補完的な検知信号を提供することを報告している。IoT環境での導入を想定したオンラインのルーター異常検知フレームワークで検証したとしている。",
+    "validationEn": "Reports improved detection at low false positive rates, complementary detection signals from network behavior for network-focused malware, and validation of the approach in an online router anomaly detection framework in an IoT deployment environment.",
+    "discussion": "アブストラクトでは、従来の手法は低い誤検知率での性能が限られていたと述べられている。具体的な誤検知率や対象とするマルウェアの範囲、実運用での負荷に関する記載はない。",
+    "discussionEn": "The abstract notes that prior performance remained limited at low false-positive rates. It does not give specific false-positive rates, the malware families covered, or operational overhead.",
+    "abstractJa": "家庭用ルーターのセキュリティに関するこれまでの研究では、システムコールを用いてBERT型のエンコーダに基づくトランスフォーマーベースの言語モデルを対照学習により学習させることが、いくつかの種類のマルウェアの検知に有効であることが示されている。しかし、低い誤検知率においては性能が限られたままである。本研究では、高忠実度のeBPFベースのシステムコールセンサを用い、制御された変異を負例に導入する対照的拡張学習を併用することで、低い誤検知率での検知性能が改善されることを示す。さらに、ネットワークパケットに似たパイプラインを作成できるネットワークパケット抽象化言語を導入し、ネットワークの挙動が補完的な検知信号を提供し、低い誤検知率においてネットワーク型のマルウェアに対する性能が改善されることを示す。最後に、これらの手法をオンラインのルーター異常検知フレームワークに実装し、IoT環境での導入においてアプローチを検証する。",
+    "nextReads": [
+      {"label": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (2019)", "id": null},
+      {"label": "A Simple Framework for Contrastive Learning of Visual Representations (2020)", "id": null},
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null}
+    ]
+  },
+  "2601.00566v1": {
+    "titleJa": "低ランクは低いセキュリティを意味する：分散LoRAベースLLMシステムに対する勾配組み立て汚染攻撃",
+    "domain": "general",
+    "setting": null,
+    "task": "敵対的攻撃",
+    "taskEn": "Adversarial Attack",
+    "proposedMethod": "GAP（Gradient Assembly Poisoning）",
+    "datasets": [],
+    "what": "連合学習におけるLoRAの行列A、Bが個別には良性に見えても、その積ABが悪意ある更新を生みうることを突き、個別には検出されない汚染攻撃（GAP）を提案して、複数のLLMでの影響を報告している。",
+    "whatEn": "Shows that in federated LoRA fine-tuning, individually benign low-rank matrices A and B can have a malicious product AB, and proposes Gradient Assembly Poisoning (GAP), an attack that remains undetected by standard anomaly detectors.",
+    "novel": "著者らは、LoRAにおいて クライアントが送る A と B が別々に検証され、その積 AB は直接検証されないという盲点を悪用する攻撃手法を提示した点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in exploiting the blind spot that LoRA clients submit A and B separately while only their product AB determines the update and is never directly verified, identifying four systemic vulnerabilities.",
+    "method": "個別には良性に見えるA、Bの行列を作成し、その積が悪意ある更新を生むよう設計する。訓練データや参加者間の協調を必要とせず、LLaMA、ChatGLM、GPT-2で評価している。",
+    "methodEn": "Crafts individually benign A and B matrices whose product yields malicious updates, without access to training data or inter-client coordination, and validates the attack on LLaMA, ChatGLM, and GPT-2.",
+    "validation": "LLaMA、ChatGLM、GPT-2において、出力の劣化やバイアスを引き起こしつつ表層の流暢さを保つことを報告している。BLEUが最大14.5%低下し、事実・文法の誤りが800%超増加し、長文応答の長さを92.6%維持したとしている。",
+    "validationEn": "Validated on LLaMA, ChatGLM, and GPT-2, with reported degraded or biased outputs while preserving surface fluency: BLEU reduced by up to 14.5%, factual and grammatical errors increased by over 800%, and 92.6% long-form response length maintained.",
+    "discussion": "アブストラクトは、標準的な異常検知器では検出されないと述べているが、防御策や検出手法の評価は示されていない。対象モデルの種類を超えた一般化についての記載もない。",
+    "discussionEn": "The abstract states the attack remains undetected by standard anomaly detectors, but does not report evaluation of defenses. Generalization beyond the models studied is not stated.",
+    "abstractJa": "Low-Rank Adaptation（LoRA）は、学習可能な低ランク行列を導入することで更新コストを大幅に削減し、連合学習の設定において大規模言語モデル（LLM）を微調整するための一般的な手法となっている。しかし、FedITなどの枠組みと組み合わせると、LoRAは重大な脆弱性を導入する。クライアントはAとBの行列を別々に提出するが、モデルの更新を決定するのは積ABのみであり、その合成物は直接検証されない。本論文では、個別には良性であるAとBの行列を作成し、その積が悪意ある更新を生み出すようにすることで、この盲点を悪用する新しい攻撃である勾配組み立て汚染（GAP）を提案する。GAPは、学習データへのアクセスやクライアント間の協調を必要とせず、標準的な異常検知器では検出されない。LoRAベースの連合学習システムにおける四つの体系的な脆弱性を特定し、LLaMA、ChatGLM、GPT-2でGAPを検証する。GAPは、表層の流暢さを保ちながら、劣化または偏った出力を一貫して引き起こし、BLEUを最大14.5%低下させ、事実および文法の誤りを800%以上増加させ、92.6%の長文応答の長さを維持することが示されている。これらの結果は、分散LoRA微調整における、ステルス性が高く持続的な脅威の新たな類型を明らかにしている。",
+    "nextReads": [
+      {"label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)", "id": null},
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)", "id": null},
+      {"label": "How To Backdoor Federated Learning (2020)", "id": null}
+    ]
+  },
+  "2601.00556v1": {
+    "titleJa": "IoTネットワークにおけるサイバーセキュリティの脅威と防御機構",
+    "domain": "general",
+    "setting": null,
+    "task": "サーベイ",
+    "taskEn": "Survey",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IoTのネットワーク層とアプリケーション層の統合に着目し、脆弱性、脅威、防御手法を整理したサーベイである。2009年から2024年の59本の論文をもとに、脅威カテゴリと防御アプローチを分類している。",
+    "whatEn": "A survey of vulnerabilities, threats, and defense mechanisms for IoT, focusing on the integration of network and application layers in real-time monitoring and decision-making systems, based on 59 selected articles from 2009 to 2024.",
+    "novel": "著者らは、ネットワーク層とアプリケーション層を統合する五層のIoTモデルを本論文の貢献として挙げている。",
+    "novelEn": "The authors list a novel five-layer IoT model as the contribution of the paper.",
+    "method": "統合的レビューの手法により、IEEE Xplore、ScienceDirect、PubMedなどのデータベースからキーワード検索を行い、59本の論文を選定して分析する。",
+    "methodEn": "Uses an integrative review methodology, selecting 59 articles from databases such as IEEE Xplore, ScienceDirect, and PubMed using keywords related to IoT vulnerabilities and attacks.",
+    "validation": "本論文は文献サーベイであり、独自の実験による検証は示されていない。センサの脆弱性、DoS攻撃、パブリッククラウドの不安全性などの脅威カテゴリ、異常検知、ブロックチェーン、ゼロトラストなどの防御手法を整理している。",
+    "validationEn": "As a literature survey, the paper reports no original experiments. It summarizes threat categories such as sensor vulnerabilities, DoS attacks, and public cloud insecurity, and defense approaches including AI-based anomaly detection, blockchain, and Zero Trust Architecture.",
+    "discussion": "アブストラクトは、量子コンピューティングと6Gネットワークを含む今後の研究の方向性を挙げている。サーベイの網羅性や選定基準の限界についての記載はない。",
+    "discussionEn": "The abstract outlines future research directions involving quantum computing and 6G networks. It does not discuss the coverage or selection-bias limitations of the survey.",
+    "abstractJa": "モノのインターネット（IoT）技術の急速な普及は、2030年までに300億台を超える相互接続された機器になると予測されており、サイバーセキュリティの課題の複雑さを大きく高めている。本サーベイは、特にリアルタイムの監視と意思決定のシステムにおけるネットワーク層とアプリケーション層の統合に焦点を当てて、脆弱性、脅威、防御機構を包括的に分析することを目的とする。統合的レビューの手法を用い、IEEE Xplore、ScienceDirect、PubMedなどのデータベースから、IoTの脆弱性と攻撃に関連するキーワードを用いて2009年から2024年に発表された59本の学術論文を選定した。主要な知見として、センサの脆弱性、サービス拒否（DoS）攻撃、パブリッククラウドの不安全性などの重大な脅威カテゴリを特定した。一方で、本研究は、異常検知のための人工知能（AI）、分散型信頼のためのブロックチェーン、継続的な検証のためのゼロトラストアーキテクチャ（ZTA）を用いた高度な防御アプローチを強調している。本論文は、ネットワーク層とアプリケーション層を統合する新しい五層のIoTモデルを提示し、IoTエコシステムのレジリエンスを高めるための、量子コンピューティングと6Gネットワークに関する今後の研究の方向性を示す。",
+    "nextReads": [
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null},
+      {"label": "Zero Trust Architecture (2020)", "id": null},
+      {"label": "Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent (2017)", "id": null}
+    ]
+  },
+  "2601.00516v1": {
+    "titleJa": "Trajectory Guard：エージェント型AIにおけるリアルタイム異常検知のための軽量で系列を考慮するモデル",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Trajectory Guard",
+    "datasets": [
+      "RAS-Eval",
+      "Who&When"
+    ],
+    "what": "自律的なLLMエージェントが生成する多段階の行動計画の異常（文脈の不整合や構造の不整合）を検知するため、対照学習と再構成を組み合わせたSiamese型の再帰オートエンコーダを提案し、リアルタイムの安全性検証を目指している。",
+    "whatEn": "Proposes Trajectory Guard, a Siamese recurrent autoencoder with a hybrid contrastive and reconstruction loss, to detect anomalous multi-step action plans of autonomous LLM agents in real time.",
+    "novel": "著者らは、タスクとの整合性を対照学習で、系列としての妥当性を再構成で同時に学習するハイブリッド損失を用いて、「タスクに対して誤った計画」と「不正な計画構造」を統一的に検知する点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in a hybrid loss that jointly learns task-trajectory alignment via contrastive learning and sequential validity via reconstruction, enabling unified detection of both wrong plans for a task and malformed plan structure.",
+    "method": "Siamese型の再帰オートエンコーダで行動系列を符号化し、対照学習でタスクと系列の整合性を、再構成で系列の妥当性を学習する。推論の遅延は32ミリ秒とされ、LLM Judgeのベースラインより高速であると報告している。",
+    "methodEn": "Encodes action trajectories with a Siamese recurrent autoencoder trained with contrastive learning for task alignment and reconstruction for sequential validity, with reported 32 ms inference latency.",
+    "validation": "合成的な摂動と、セキュリティ監査の実際の失敗（RAS-Eval）およびマルチエージェントシステム（Who&When）のベンチマークで評価し、均衡データでF1が0.88から0.94、不均衡な外部ベンチマークで再現率が0.86から0.92であると報告している。LLM Judgeベースラインより17から27倍速いとしている。",
+    "validationEn": "Evaluated on synthetic perturbations and real-world failures from RAS-Eval and Who&When, reporting F1 of 0.88 to 0.94 on balanced sets and recall of 0.86 to 0.92 on imbalanced external benchmarks, and running 17 to 27 times faster than LLM Judge baselines.",
+    "discussion": "アブストラクトは、従来の教師なし手法の単独利用ではF1が0.69を超えないと述べている。不均衡な外部ベンチマークでの適合率や、より多様なエージェントタスクへの一般化についての記載はない。",
+    "discussionEn": "The abstract notes that standard unsupervised methods on pre-trained embeddings reach F1 of at most 0.69. It does not report precision on imbalanced benchmarks or generalization to a broader range of agent tasks.",
+    "abstractJa": "自律的なLLMエージェントは、多段階の行動計画を生成するが、文脈の不整合や構造の非整合性により失敗することがある。既存の異常検知手法はこの課題に適していない。平均プーリングによる埋め込みは異常な段階を希釈してしまい、対照学習のみの手法は系列の構造を無視する。事前学習済みの埋め込みに対する標準的な教師なし手法では、F1スコアが最大でも0.69にとどまる。本論文では、Trajectory Guardを提案する。これは、対照学習によるタスクと軌道の整合性の学習と、再構成による系列の妥当性の学習を同時に行う、ハイブリッド損失関数を備えたSiamese型の再帰オートエンコーダである。この二重の目的関数により、「このタスクに対して誤った計画」と「不正な計画構造」の両方を統一的に検出することが可能になる。合成的な摂動、セキュリティ監査からの実際の失敗（RAS-Eval）、マルチエージェントシステム（Who&When）にまたがるベンチマークで、均衡データセットでは0.88から0.94のF1スコア、不均衡な外部ベンチマークでは0.86から0.92の再現率を達成したと報告している。32ミリ秒の推論遅延で、本手法はLLM Judgeベースラインより17から27倍速く動作し、本番環境でのリアルタイムの安全性検証を可能にするとされている。",
+    "nextReads": [
+      {"label": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (2023)", "id": null},
+      {"label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)", "id": null},
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null}
+    ]
+  },
+  "2601.00446v1": {
+    "titleJa": "時系列基盤モデルの異常検知における適応戦略の比較研究",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "大規模な異種データで事前学習された時系列基盤モデル（TSFM）を、異常検知の汎用的なバックボーンとして使えるかを検討し、ゼロショット推論、全体の微調整、パラメータ効率の良い微調整（PEFT）を比較している。",
+    "whatEn": "Examines whether pretrained time series foundation models (TSFMs) can serve as universal backbones for time series anomaly detection, comparing zero-shot inference, full model adaptation, and parameter-efficient fine-tuning (PEFT).",
+    "novel": "著者らは、予測のために事前学習された時系列基盤モデルが異常検知に転用でき、PEFT手法が全体の微調整と同等以上となりうることを示した点を、本研究の主張として挙げている。",
+    "novelEn": "The authors frame their contribution as showing that TSFMs pretrained for forecasting can be adapted to anomaly detection, with PEFT methods matching or surpassing full fine-tuning in most cases.",
+    "method": "複数のベンチマークで系統的な実験を行い、ゼロショット推論、全体の適応、LoRA、OFT、HRAなどのパラメータ効率の良い微調整を比較する。",
+    "methodEn": "Runs systematic experiments across multiple benchmarks, comparing zero-shot inference, full model adaptation, and parameter-efficient fine-tuning such as LoRA, OFT, and HRA.",
+    "validation": "複数のベンチマークで、TSFMがタスク特化型のベースラインを上回り、特にクラス不均衡が大きい場合にAUC-PRとVUS-PRで顕著な向上を示したと報告している。PEFT手法は多くの場合で全体の微調整と同等か上回るとしている。",
+    "validationEn": "Across multiple benchmarks, TSFMs are reported to outperform task-specific baselines, with notable gains in AUC-PR and VUS-PR especially under severe class imbalance, and PEFT methods match or surpass full fine-tuning in most cases.",
+    "discussion": "アブストラクトは、計算コストの削減と性能の両立を示しているが、どの程度のデータ条件で成り立つかについては詳しく述べていない。予測用に事前学習されたモデルの限界に関する明示的な記載はない。",
+    "discussionEn": "The abstract reports reduced computational cost alongside comparable performance but does not detail the data conditions under which this holds. It does not explicitly state other limitations.",
+    "abstractJa": "時系列の異常検知は複雑なシステムの信頼性の高い運用に不可欠であるが、既存の手法の多くは大規模なタスク固有の学習を必要とする。本研究では、大規模で異種のデータで事前学習された時系列基盤モデル（TSFM）が、異常検知のための汎用的なバックボーンとして機能しうるかどうかを検討する。複数のベンチマークにわたる系統的な実験を通じて、ゼロショット推論、全体のモデル適応、パラメータ効率の良い微調整（PEFT）戦略を比較する。結果は、TSFMがタスク特化型のベースラインを上回り、特に厳しいクラス不均衡の下でAUC-PRとVUS-PRにおいて顕著な向上を達成することを示している。さらに、LoRA、OFT、HRAなどのPEFT手法は、計算コストを削減するだけでなく、ほとんどの場合で全体の微調整と同等か、それを上回る性能を示している。これは、予測のために事前学習されたTSFMであっても、効率的に異常検知に適応できることを示唆する。これらの知見は、TSFMを拡張性と効率性に優れた時系列異常検知のための、汎用性の高い有望なモデルとして位置づけるものである。",
+    "nextReads": [
+      {"label": "Chronos: Learning the Language of Time Series (2024)", "id": null},
+      {"label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)", "id": null},
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null}
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "2603.05031v1": {
+    "titleJa": "AegisUI：AIエージェントシステムにおける構造化UIプロトコルの振る舞い異常検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AegisUI",
+    "datasets": [
+      "AegisUI"
+    ],
+    "what": "AIエージェントが生成する構造化UIペイロードに潜む、スキーマ検査をすり抜ける振る舞いの不一致（偽装ボタンや内部データへの不正な紐付けなど）を検出するための評価フレームワークAegisUIを提案し、注入した攻撃を異常検知器でベンチマークしている。",
+    "whatEn": "Proposes AegisUI, a framework that generates structured UI payloads for AI agents, injects realistic behavioral attacks, and benchmarks anomaly detectors for mismatches that pass schema validation, such as deceptive buttons or improper data bindings.",
+    "novel": "著者らは、既存の防御が構文チェックにとどまり振る舞いの不一致を捉えられないという空白を指摘し、この空白を調べるための4000件のラベル付きペイロードとベンチマーク基盤を構築したことを主張している。",
+    "novelEn": "The authors claim novelty in addressing the gap that current defenses stop at syntax, by building a labeled benchmark of 4000 UI payloads across five application domains and five attack families.",
+    "method": "構造・意味・紐付け・セッションの各次元をカバーする18の数値特徴量を抽出し、Isolation Forest（教師なし）、良性データのみで学習したオートエンコーダ（半教師あり）、Random Forest（教師あり）を比較する。",
+    "methodEn": "Extracts 18 numeric features covering structural, semantic, binding, and session dimensions from each payload, then compares Isolation Forest (unsupervised), a benign-trained autoencoder (semi-supervised), and Random Forest (supervised).",
+    "validation": "層化80/20分割でRandom Forestが総合的に最良（正解率0.931、F1 0.843、ROC-AUC 0.952）であり、オートエンコーダは2位（F1 0.762、ROC-AUC 0.863）であったと報告している。攻撃種別ではレイアウト悪用が最も検知しやすく、操作的UIが最も難しかったとしている。",
+    "validationEn": "On a stratified 80/20 split, the authors report Random Forest performed best overall (accuracy 0.931, F1 0.843, ROC-AUC 0.952), with the autoencoder second (F1 0.762, ROC-AUC 0.863); layout abuse was reported as easiest and manipulative UI as hardest to detect.",
+    "discussion": "アブストラクトには合成データに基づく評価であることを超える実環境での検証結果は示されていない。オートエンコーダは攻撃ラベルを必要としない利点がある一方、攻撃種別によって検知難易度に差があることが示されている。",
+    "discussionEn": "The abstract evaluates on a benchmark the authors generated, and does not report validation on real deployed agent systems. Detection difficulty is reported to vary considerably by attack family.",
+    "abstractJa": "AIエージェントが、ボタン、フォーム、データ表示を構造化プロトコルのペイロードから動的に組み立ててユーザーインターフェースを構築する仕組みは、本番システムで一般的になりつつある。問題は、ペイロードがすべてのスキーマチェックを通過しても利用者を欺きうる点である。例えば、「請求書を表示」と書かれたボタンの隠れたアクションがアカウントを消去したり、表示ウィジェットが内部の給与フィールドに静かに紐付いたりすることがある。現行の防御は構文の検査にとどまっており、この種の振る舞いの不一致を検出するようには設計されていなかった。我々はこの空白を調べるためにAegisUIを構築した。本フレームワークは構造化UIペイロードを生成し、現実的な攻撃を注入し、数値特徴量を抽出し、異常検知器をエンドツーエンドでベンチマークする。5つのアプリケーション領域と5つの攻撃ファミリー（フィッシングUI、データ漏洩、レイアウト悪用、操作的UI、ワークフロー異常）にまたがる、ラベル付きペイロード4000件（良性3000件、悪性1000件）を作成した。各ペイロードから、構造・意味・紐付け・セッションの各次元にわたる18の特徴量を抽出し、Isolation Forest（教師なし）、良性データで学習したオートエンコーダ（半教師あり）、Random Forest（教師あり）の3手法を比較した。層化80/20分割において、Random Forestが総合的に最も良い結果（正解率0.931、適合率0.980、再現率0.740、F1 0.843、ROC-AUC 0.952）を示した。オートエンコーダは2位（F1 0.762、ROC-AUC 0.863）であり、学習時に悪性ラベルを必要としない。これは攻撃履歴を持たない新規システムを展開する際に重要となる。攻撃種別ごとの分析では、レイアウト悪用が最も検知しやすく、操作的UIのペイロードが最も難しいことが示された。全コード、データ、設定は完全な再現性のために公開されている。",
+    "nextReads": [
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Prompt Injection Attacks on LLM-Integrated Applications (2023)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2603.04951v2": {
+    "titleJa": "共変量時系列を用いた検索拡張生成（RAG）",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": "RAG4CTS",
+    "datasets": [
+      "PRSOV"
+    ],
+    "what": "データが乏しく過渡的で共変量が結合した産業時系列に対する時系列基盤モデルの予測を改善するため、運転状態を考慮した学習不要のRAGフレームワークRAG4CTSを提案し、PRSOV（圧力調整・遮断弁）の予知保全に適用している。",
+    "whatEn": "Proposes RAG4CTS, a regime-aware, training-free retrieval-augmented generation framework for covariate time series, applied to predictive maintenance of pressure regulating and shut-off valves (PRSOV) in data-scarce industrial settings.",
+    "novel": "著者らは、静的なベクトル埋め込みや学習可能な文脈拡張器に依存する既存の時系列RAG手法が、希少で過渡的かつ共変量が結合した状況で類似の運転状態を区別できないと指摘し、階層的な時系列ネイティブ知識ベースと二段階の両重み付け検索を提案した点を新規性として主張している。",
+    "novelEn": "The authors argue that existing time-series RAG methods based on static embeddings and learnable augmenters fail to distinguish similar regimes in scarce, transient, covariate-coupled data, and claim novelty in a time-series-native knowledge base and two-stage bi-weighted retrieval.",
+    "method": "生の過去の運転状態を無損失で保存する階層的な時系列ネイティブ知識ベースを構築し、点ごとおよび多変量の類似度で過去の傾向を整合させる二段階の検索機構を用いる。さらに、エージェント駆動の戦略により自己教師ありの方法で文脈を動的に最適化する。",
+    "methodEn": "Builds a hierarchical time-series-native knowledge base storing raw historical regimes, performs two-stage bi-weighted retrieval using point-wise and multivariate similarities, and uses an agent-driven strategy to dynamically optimize context in a self-supervised manner.",
+    "validation": "PRSOVでの広範な実験により、予測精度が最先端のベースラインを大幅に上回ったと報告している。また、中国南方航空でApache IoTDB上に展開後、2か月間で誤報ゼロにより故障1件を特定したとしている。",
+    "validationEn": "Extensive experiments on PRSOV reportedly show significant gains in prediction accuracy over state-of-the-art baselines, and deployment in Apache IoTDB at China Southern Airlines is reported to have identified one PRSOV fault in two months with zero false alarms.",
+    "discussion": "アブストラクトには具体的な精度数値や比較対象の詳細、単一の産業シナリオ以外での汎化性は示されていない。展開実績も1件の故障特定という限られた事例である。",
+    "discussionEn": "The abstract does not give numerical accuracy figures or the names of the baselines, and generalization beyond the single PRSOV scenario is not shown; the deployment evidence is a single identified fault.",
+    "abstractJa": "RAGはLLMを大きく強化してきたが、このパラダイムを時系列基盤モデル（TSFM）へ拡張することは依然として課題である。これは、(1)データの希少性、(2)短く過渡的な系列、(3)共変量が結合したダイナミクスという特徴をもつ、高リスクな産業シナリオである圧力調整・遮断弁（PRSOV）の予知保全において象徴的に現れている。残念ながら、既存の時系列RAG手法は、生成された静的ベクトル埋め込みと学習可能な文脈拡張器に主に依存しており、このような希少で過渡的かつ共変量が結合した状況では、類似した運転状態を区別できない可能性がある。これらの限界に対処するため、共変量時系列のための運転状態を考慮した学習不要のRAGフレームワークRAG4CTSを提案する。具体的には、階層的な時系列ネイティブ知識ベースを構築し、生の過去の運転状態を無損失で保存し、物理情報に基づく検索を可能にする。点ごとおよび多変量の類似度により過去の傾向を整合させる二段階の両重み付け検索機構を設計する。文脈拡張には、自己教師ありの方法で文脈を動的に最適化するエージェント駆動の戦略を導入する。PRSOVでの大規模な実験により、本フレームワークが予測精度において最先端のベースラインを大幅に上回ることが示された。提案システムは中国南方航空においてApache IoTDB上に展開されている。展開以降、本手法は2か月間でPRSOVの故障1件を誤報ゼロで特定することに成功した。",
+    "nextReads": [
+      {"label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)", "id": null},
+      {"label": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models (2023)", "id": null},
+      {"label": "Foundation Models for Time Series Analysis: A Tutorial and Survey (2024)", "id": null}
+    ]
+  },
+  "2603.04727v2": {
+    "titleJa": "MLLMは監視に対応できるか：実環境におけるゼロショット異常検知の現実性検証",
+    "domain": "video",
+    "setting": "zero_shot",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ShanghaiTech",
+      "CHAD"
+    ],
+    "what": "マルチモーダル大規模言語モデル（MLLM）を実世界の動画異常検知に適用した際の信頼性を、ShanghaiTechおよびCHADベンチマーク上で二値分類として評価し、ゼロショット設定における保守的なバイアスと再現率の低下を明らかにしている。",
+    "whatEn": "Evaluates state-of-the-art MLLMs on the ShanghaiTech and CHAD benchmarks by reformulating video anomaly detection as binary classification under weak temporal supervision, revealing a conservative bias and recall collapse in zero-shot settings.",
+    "novel": "著者らは、異常検知を言語誘導の推論タスクとして扱うMLLMのパラダイムを実環境で体系的に検証し、プロンプトの具体性と時間窓長が精度と再現率のトレードオフに与える影響を示した点を主張している。",
+    "novelEn": "The authors claim novelty in a systematic evaluation of MLLMs treating video anomaly detection as language-guided reasoning, examining how prompt specificity and temporal window length affect the precision-recall trade-off.",
+    "method": "異常検知を弱い時間的教師の下での二値分類として再定式化し、プロンプトの具体性と1秒から3秒の時間窓長を変化させてMLLMを評価する。クラス固有の指示による効果も検討している。",
+    "methodEn": "Reformulates VAD as binary classification under weak temporal supervision, varying prompt specificity and temporal window lengths from 1 to 3 seconds when evaluating MLLMs, and tests class-specific instructions.",
+    "validation": "ゼロショット設定では、モデルは「正常」クラスに偏り高い適合率と再現率の崩壊を示したと報告している。クラス固有の指示によりShanghaiTechでのピークF1が0.09から0.64に改善したが、再現率は依然として課題であるとしている。",
+    "validationEn": "The authors report a pronounced conservative bias in zero-shot settings, with high precision but recall collapse, and state that class-specific instructions raised peak F1 on ShanghaiTech from 0.09 to 0.64 while recall remained a bottleneck.",
+    "discussion": "アブストラクトでは評価対象のMLLMの具体名や、再現率改善のための手法は明示されていない。評価は2つのベンチマークに限られており、他の環境への一般化は示されていない。",
+    "discussionEn": "The abstract does not name the specific MLLMs evaluated or propose a remedy for the recall gap, and the evaluation is limited to two benchmarks.",
+    "abstractJa": "マルチモーダル大規模言語モデル（MLLM）は動画理解において目覚ましい汎用能力を示しているが、実世界の動画異常検知（VAD）における信頼性は大部分が未検証のままである。再構成や姿勢ベースの手がかりに依存する従来のパイプラインとは異なり、MLLMは異常検知を言語誘導の推論タスクとして扱うパラダイムシフトを可能にする。本研究では、弱い時間的教師の下でVADを二値分類タスクとして再定式化し、ShanghaiTechおよびCHADのベンチマーク上で最先端のMLLMを体系的に評価する。プロンプトの具体性と時間窓長（1秒から3秒）が性能に与える影響を検討し、適合率と再現率のトレードオフに焦点を当てる。その結果、ゼロショット設定では顕著な保守的バイアスが存在することが明らかになった。モデルは高い確信度を示すものの、「正常」クラスに不均衡に偏るため、高い適合率と引き換えに再現率が崩壊し、実用性が制限される。クラス固有の指示によって判断境界を大きく動かすことができ、ShanghaiTechでのピークF1スコアを0.09から0.64へ改善できることを示すが、再現率は依然として重大なボトルネックである。これらの結果は、ノイズの多い環境におけるMLLMの大きな性能差を浮き彫りにし、オープンワールドの監視に向けた、再現率を重視したプロンプティングとモデル較正に関する今後の研究の基盤を提供する。この課題には複雑な動画理解と推論が求められる。",
+    "nextReads": [
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": null},
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": null}
+    ]
+  },
+  "2603.04723v1": {
+    "titleJa": "ポーズベース万引き検知：オフラインから周期的適応へ（実世界小売セキュリティ）",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "RetailS"
+    ],
+    "what": "万引きを姿勢ベースの教師なし動画異常検知として扱い、スマート小売のエッジデバイス上で未ラベルのストリーミングデータから周期的に適応する枠組みを提案し、新規データセットRetailSで評価している。",
+    "whatEn": "Casts shoplifting detection as pose-based unsupervised video anomaly detection and introduces a periodic adaptation framework for edge devices in smart retail, evaluated on a newly introduced real-world dataset RetailS.",
+    "novel": "著者らは、ストリーミングされた未ラベルデータからエッジ環境で周期的に適応する枠組みと、複数日・複数カメラで収集された実世界の万引きデータセットRetailSを新たに提示したことを主張している。",
+    "novelEn": "The authors claim novelty in a periodic adaptation framework that learns from streaming unlabeled data on edge devices, together with RetailS, a new multi-day, multi-camera real-world shoplifting dataset.",
+    "method": "姿勢情報に基づき映像を処理し、データフィルタリングと学習時にF1およびH_PRSスコアを用いて閾値を選択する。周期的な適応更新を行い、オフラインのベースラインと比較する。",
+    "methodEn": "Processes pose-based representations of video, selects thresholds during data filtering and training using both F1 and H_PRS scores, and performs periodic adaptation updates compared against offline baselines.",
+    "validation": "周期的適応の実験において、AUC-ROCおよびAUC-PRで91.6%の評価においてオフラインのベースラインを上回ったと報告している。各学習更新はエッジ級ハードウェア上で30分未満で完了するとしている。",
+    "validationEn": "In periodic adaptation experiments, the authors report consistent outperformance over offline baselines on AUC-ROC and AUC-PR in 91.6% of evaluations, with each training update completing in under 30 minutes on edge-grade hardware.",
+    "discussion": "アブストラクトには、データセットがカバーする店舗や条件の範囲、ベースラインの具体名、異常検知の誤報に関する詳細は記載されていない。評価は単一の小売環境に基づくと読み取れる。",
+    "discussionEn": "The abstract does not detail the diversity of stores or conditions covered by RetailS, name the baselines, or report false-alarm characteristics; the evidence appears to come from a single retail environment.",
+    "abstractJa": "万引きは小売業者にとって増加する運用上・経済上の課題であり、広範な映像監視にもかかわらず事件は増え、損失も拡大している。人による継続的な監視は実現できないため、自動化されプライバシーに配慮し、リソース効率の高い検知ソリューションが求められる。本論文では、万引き検知を姿勢ベースの教師なし動画異常検知問題として捉え、現場のIoT展開のための周期的適応フレームワークを導入する。本手法により、スマート小売環境のエッジデバイスはストリーミングされた未ラベルデータから適応でき、分散カメラネットワーク全体でスケーラブルかつ低遅延の異常検知を支援する。再現性を支えるため、複数日・複数カメラの条件下で小売店から収集された、大規模な実世界の万引きデータセットRetailSを新たに導入する。現実的なIoT環境における偏りのない万引き行動を捉えている。運用可能性のため、データのフィルタリングと学習の際には、適合率・再現率・特異度の調和平均であるF1およびH_PRSスコアの両方を用いて閾値を選択する。周期的適応の実験において、本フレームワークはAUC-ROCおよびAUC-PRにおいて、91.6%の評価でオフラインのベースラインを一貫して上回った。各学習更新はエッジ級ハードウェア上で30分未満で完了し、IoT対応のスマート小売展開における本ソリューションの実現可能性と信頼性を示している。",
+    "nextReads": [
+      {"label": "Learning Regularity in Skeleton Trajectories for Anomaly Detection in Videos (2019)", "id": null},
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (2018)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2603.04605v3": {
+    "titleJa": "自己教師あり音声埋め込みを用いた学習不要の異音検知に向けた時間プーリング戦略",
+    "domain": "acoustic",
+    "setting": "training_free",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": "RDP",
+    "datasets": [
+      "DCASE2025 ASD dataset"
+    ],
+    "what": "事前学習済み音声埋め込みを用いた学習不要の異音検知において、従来の時間平均プーリングに代えて、相対偏差プーリング（RDP）や一般化平均（GeM）プーリングを検討し、性能を改善することを示している。",
+    "whatEn": "Systematically evaluates temporal pooling for training-free anomalous sound detection with pre-trained audio embeddings, proposing relative deviation pooling (RDP) and examining generalized mean (GeM) pooling and hybrid strategies as alternatives to mean pooling.",
+    "novel": "著者らは、学習不要の異音検知における時間プーリングを初めて体系的に評価し、時間的偏差が大きい埋め込みに重みを割り当てる適応的な相対偏差プーリング（RDP）を提案した点を主張している。",
+    "novelEn": "The authors claim to be the first systematic evaluation of temporal pooling for training-free ASD and propose relative deviation pooling, an adaptive method weighting embeddings with stronger temporal deviations.",
+    "method": "事前学習済み音声埋め込みに対し、時間方向の偏差に基づく重み付けを行うRDP、特徴量ごとの非線形集約を行うGeMプーリング、およびその両者のハイブリッド組み合わせを適用し、正常な参照データのみで異常を判定する。",
+    "methodEn": "Applies relative deviation pooling, which weights frames by temporal deviation, generalized mean pooling for feature-wise non-linear aggregation, and a hybrid of both to pre-trained audio embeddings, using only normal reference data for detection.",
+    "validation": "5つのベンチマークデータセットでの実験により、提案プーリングは平均プーリングを一貫して上回り、DCASE2025 ASDデータセットにおいて従来報告された学習済みシステムやアンサンブルを超える結果を含め、学習不要ASDで最先端の性能を達成したと報告している。",
+    "validationEn": "Experiments on five benchmark datasets reportedly show the proposed pooling strategies consistently beat mean pooling and reach state-of-the-art training-free ASD performance, including results on the DCASE2025 ASD dataset that surpass previously reported trained systems and ensembles.",
+    "discussion": "アブストラクトでは、5つのデータセットのうち名前が示されているのはDCASE2025 ASDのみであり、他の数値や条件の詳細は記載されていない。学習不要という前提の下での結果であり、学習ベースの手法との公平な比較条件は示されていない。",
+    "discussionEn": "Only the DCASE2025 ASD dataset is named among the five benchmarks, and no further numerical or condition details are given; the comparison with trained systems is reported without describing matched conditions.",
+    "abstractJa": "事前学習済み音声埋め込みモデルに基づく学習不要の異音検知（ASD）は、タスク固有のモデル学習やファインチューニングを行わず、正常な参照データのみで異音を検知できるため、近年大きな注目を集めている。しかし、既存の埋め込みベースの手法はほぼ例外なく時間方向の平均プーリングに依存しており、学習不要ASDにおける時間プーリングはほとんど検討されていない。本論文では、事前学習済み音声埋め込みを用いた学習不要ASDに対する時間プーリング戦略の初の体系的評価を示す。時間方向の偏差が大きい埋め込みに大きな重みを割り当てる適応的なプーリング法である相対偏差プーリング（RDP）を提案し、一般化平均（GeM）プーリングによる特徴量ごとの非線形集約を検討し、両戦略のハイブリッド組み合わせを検証する。5つのベンチマークデータセットでの実験により、提案したプーリング戦略は平均プーリングを一貫して上回り、学習不要ASDにおいて最先端の性能を達成することが示された。これには、DCASE2025 ASDデータセットにおいて、従来報告された学習済みシステムやアンサンブルを上回る結果も含まれる。",
+    "nextReads": [
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Fine-tuning CNN Image Retrieval with No Human Annotation (2017)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null}
+    ]
+  },
+  "2603.13324v2": {
+    "titleJa": "運動イメージBCIにおける分布外検知の課題",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "運動イメージBCIにおいて、学習時に見ていない運動クラスのEEG信号を分布外として検知できるかを、7種類のOOD検知手法と1つの追加手法で調べ、ブレイン・コンピュータ・インターフェースの安全性向上につながる知見を示している。",
+    "whatEn": "Studies whether unfamiliar motor imagery classes in EEG can be detected as out-of-distribution in BCIs, testing seven OOD detection methods plus one additional method and finding that performance is tied to on-task accuracy.",
+    "novel": "著者らは、学習に含まれない未知の運動イメージ動作を評価するLeave-One-Class-Out型のOOD検知設定を提示し、運動イメージBCIにおいてこの種のOODデータを評価する初のベンチマークであることを主張している。",
+    "novelEn": "The authors claim novelty in a Leave-One-Class-Out OOD detection paradigm and say it is the first benchmark in motor imagery BCI that evaluates this type of OOD data.",
+    "method": "一部の運動クラスでモデルを学習し、未知の運動クラスを不確実性の増加に基づいて検知できるかを観察する。Deep EnsembleやMC-Dropoutなど複数のOOD検知手法を比較する。",
+    "methodEn": "Trains models on a subset of motor imagery classes and checks whether unfamiliar classes can be flagged through increased uncertainty, comparing several OOD detection methods including Deep Ensembles and MC-Dropout.",
+    "validation": "多くのOOD検知手法は他分野で有効でも、BCIの未知運動パターンの識別には効果が乏しいと報告している。一方、OOD検知性能はタスク性能と相関し、Deep EnsembleおよびMC-Dropoutではオンタスク性能のAUROCが0.9超、OOD検知能力が最大0.7に達したとしている。",
+    "validationEn": "The authors report that many OOD methods effective in other fields are ineffective for unfamiliar motor imagery patterns, while OOD performance correlates with on-task performance, and Deep Ensembles and MC-Dropout reached on-task AUROC above 0.9 and OOD detection up to 0.7.",
+    "discussion": "アブストラクトによれば、EEGの高い個人内・個人間の変動により既知クラスの不確実性が高くなる被験者が多く、OOD検知が困難である。タスク性能が低い被験者やモデルでは効果が期待しにくいことが示唆される。",
+    "discussionEn": "According to the abstract, high intrinsic EEG variability leads many users to show higher uncertainty for familiar classes than for unfamiliar ones, so OOD detection is likely to be ineffective for subjects with weaker task performance.",
+    "abstractJa": "BCIで用いられる機械学習分類器は、学習時に見た事例の分布に基づいて分類を行う。見慣れないクラスのEEGが入力されると、分類器は当てずっぽうな推測しかできない。そのような推測を許すのではなく、これらの分布外（OOD）サンプルを検知して棄却し、未知の認知状態に対するBCIの頑健性を向上させるべきである。本研究では、一部のクラスでモデルを学習し、見慣れない運動クラスが不確実性の増加に基づいて検知できるかを観察することで、運動イメージBCIにおけるOOD検知を調べる。7種類のOOD検知手法と、OOD検知の品質を高めると主張されるもう1つの手法の計8手法を試験した。多くのBCI利用者にとっては、EEG信号に内在する高い変動性のため、既知の分布内クラスに対する不確実性が依然として分布外クラスより高いことがある。その結果、他の機械学習分野で良好な性能を示してきた多くのOOD検知手法が、BCIにおける見慣れない運動イメージパターンの識別には効果がないことが判明した。一方で、OOD検知性能はタスク性能と相関すること、Deep EnsembleおよびMC-DropoutモデルはオンタスクでのAUROCが0.9を超え、OOD検知能力は0.7に達することも見出した。これは、タスク性能の高いモデルと被験者においては、未知の認知状態を棄却することが実現可能であることを示している。本研究は、学習データに含まれなかった未知の運動イメージ動作に対してモデルが頑健であるかを調べる実験パラダイムとして、Leave-One-Class-Out型のOOD検知設定を提示する。これは運動イメージBCIにおいてこの種のOODデータを評価する初のベンチマークである。本結果は、誤った動作を防ぐことでBCIの全体的な安全性と信頼性を向上させる方法を示している。",
+    "nextReads": [
+      {"label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2016)", "id": null},
+      {"label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2017)", "id": null},
+      {"label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2016)", "id": null}
+    ]
+  },
+  "2603.04209v1": {
+    "titleJa": "辺削除を超えて：グラフニューラルネットワークの反実仮想説明に対する包括的アプローチ",
+    "domain": "structured",
+    "setting": null,
+    "task": "反実仮想説明",
+    "taskEn": "Counterfactual Explanation",
+    "proposedMethod": "XPlore",
+    "datasets": [],
+    "what": "グラフニューラルネットワークの予測を反転させる反実仮想説明について、隣接行列と特徴行列への勾配誘導型の摂動により探索空間を広げるXPloreを提案し、有効性と忠実性の改善を示している。",
+    "whatEn": "Proposes XPlore, a gradient-guided counterfactual explanation method for GNNs that perturbs both adjacency and node feature matrices, enlarging the search space beyond edge deletion.",
+    "novel": "著者らは、従来の辺削除中心の手法とは異なり、辺の挿入とノード特徴の摂動を統一的な勾配ベースの枠組みで共同最適化する点と、埋め込みに基づくコサイン類似度による忠実性指標を導入した点を主張している。",
+    "novelEn": "The authors claim novelty in jointly optimizing edge insertions and node-feature perturbations under a unified gradient-based framework, along with a cosine-similarity fidelity metric for learned graph embeddings.",
+    "method": "隣接行列とノード特徴行列に対する勾配誘導型の摂動を行い、反実仮想を探索する。構造的・意味的忠実性を評価するため、学習済みグラフ埋め込みのコサイン類似度指標を用いる。",
+    "methodEn": "Searches counterfactuals via gradient-guided perturbations of the adjacency and node feature matrices, and quantifies structural and semantic fidelity with a cosine similarity metric over learned graph embeddings.",
+    "validation": "13の実世界ベンチマークと5の合成ベンチマークでの実験により、最先端の基線に対し妥当性で最大56.3%、忠実性で最大52.8%の改善を示し、競争力のある実行時間を維持したと報告している。",
+    "validationEn": "Empirical results on 13 real-world and 5 synthetic benchmarks reportedly show up to +56.3% improvement in validity and +52.8% in fidelity over state-of-the-art baselines, with competitive runtime.",
+    "discussion": "アブストラクトでは比較対象の基線手法の名称や、データセットごとの詳細な結果は示されていない。改善幅の上限値は報告されているが、平均的な改善幅は示されていない。",
+    "discussionEn": "The abstract does not name the baseline methods or give per-dataset results, and reports the maximum improvements rather than average gains.",
+    "abstractJa": "グラフニューラルネットワーク（GNN）は、分子生物学や社会ネットワーク分析などの分野で採用が増えているが、そのブラックボックス的な性質は解釈可能性と信頼を阻害している。これは、分子の毒性予測、創薬、金融不正検知の支援など、透明な説明が不可欠な高リスク応用において特に問題となる。反実仮想説明、すなわちモデルの予測を反転させる最小限の変更は、GNNの振る舞いを透明に捉える手段を提供する。本研究では、反実仮想の探索空間を大きく広げる新手法XPloreを導入する。これは隣接行列とノード特徴行列への勾配誘導型の摂動から成る。辺の削除のみに焦点を当てる従来手法の多くとは異なり、本手法は辺の挿入とノード特徴の摂動を最適化する技術群に属し、両者を統一的な勾配ベースの枠組みで共同実行することで、反実仮想のより豊かで微妙な探索を可能にする。構造的および意味的忠実性を定量化するため、従来の距離ベース指標の主要な限界に対処する、学習されたグラフ埋め込みに対するコサイン類似度指標を導入し、XPloreがより一貫性があり最小限の反実仮想を生成することを示す。13の実世界ベンチマークと5の合成ベンチマークでの実証結果は、最先端の基線と比較して妥当性で最大+56.3%、忠実性で最大+52.8%の改善を示す一方、競争力のある実行時間を維持している。",
+    "nextReads": [
+      {"label": "CF-GNNExplainer: Counterfactual Explanations for Graph Neural Networks (2021)", "id": null},
+      {"label": "GNNExplainer: Generating Explanations for Graph Neural Networks (2019)", "id": null},
+      {"label": "Graph Neural Networks in Industry: Applications and Challenges (2023)", "id": null}
+    ]
+  },
+  "2603.04186v1": {
+    "titleJa": "CAM-LDS：システムログとセキュリティアラートの自動解釈のためのサイバー攻撃の痕跡データセット",
+    "domain": "structured",
+    "setting": null,
+    "task": "ログ解析",
+    "taskEn": "Log Analysis",
+    "proposedMethod": null,
+    "datasets": [
+      "CAM-LDS"
+    ],
+    "what": "サイバー攻撃の痕跡を含むシステムログの解析を支援するため、81の技術と13の戦術を網羅するラベル付きデータセットCAM-LDSを提案し、LLMによるログ解釈の事例研究を示している。",
+    "whatEn": "Introduces CAM-LDS, a labeled log dataset covering 81 attack techniques across 13 tactics from seven attack scenarios, and presents a case study using an LLM to interpret the logs.",
+    "novel": "著者らは、広範な攻撃技術を網羅し、完全にオープンソースで再現可能なテスト環境から収集された、公開かつラベル付きのログデータセットの不足に対処するデータセットを提供したことを主張している。",
+    "novelEn": "The authors claim novelty in providing a publicly available, labeled log dataset covering a broad range of attack techniques, collected in a fully open-source and reproducible test environment.",
+    "method": "攻撃の実行から直接生じるログイベントを抽出し、コマンドの観測可能性、イベント頻度、性能指標、侵入検知アラートに関する分析を可能にする。さらにLLMを用いてデータセットを処理する事例研究を行う。",
+    "methodEn": "Extracts log events directly resulting from attack executions to enable analysis of command observability, event frequencies, performance metrics, and intrusion detection alerts, and includes an illustrative LLM case study.",
+    "validation": "LLMによる事例研究において、攻撃ステップのおよそ3分の1で攻撃技術が完全に正しく予測され、さらに別の3分の1で適切に予測されたと報告している。",
+    "validationEn": "In the illustrative LLM case study, the authors report that correct attack techniques were predicted perfectly for about one third of attack steps and adequately for another third.",
+    "discussion": "アブストラクトには、LLMの具体的な名称や評価指標、残りの3分の1の予測精度に関する詳細は記載されていない。事例研究は示唆的なものと位置づけられており、網羅的な性能評価ではない。",
+    "discussionEn": "The abstract does not name the LLM or give formal evaluation metrics, and the LLM study is framed as illustrative rather than a comprehensive performance evaluation.",
+    "abstractJa": "ログデータは侵入検知やフォレンジック調査に不可欠である。しかし、データ量の多さ、イベント形式の異質性、非構造化されたメッセージのため、手作業によるログ分析は煩雑である。ログ分析を自動化する手法は多く存在するが、専門家が定義した検知ルール、手作りのログパーサー、手作業による特徴量設計などのドメイン固有の設定に依存することが多い。重要なのは、従来手法がログを意味的に理解し、その根本原因を説明する能力を欠くため、自動化の水準が限られている点である。対照的に、大規模言語モデル（LLM）は、ドメインや形式に依存しないシステムログとセキュリティアラートの解釈を可能にする。しかし、広範な攻撃技術を網羅する公開かつラベル付きのデータセットは乏しく、この分野の研究は困難である。このギャップを埋めるため、7つの攻撃シナリオを含むCyber Attack Manifestation Log Data Set（CAM-LDS）を導入する。これは13の戦術にわたる81の異なる技術を網羅し、完全にオープンソースで再現可能なテスト環境内の18の異なるソースから収集されたものである。攻撃実行の直接の結果として生じるログイベントを抽出し、コマンドの観測可能性、イベント頻度、性能指標、侵入検知アラートに関する分析を容易にする。さらに、CAM-LDSを処理するためにLLMを用いた例示的なケーススタディを提示する。その結果、攻撃ステップのおよそ3分の1で正しい攻撃技術が完全に予測され、別の約3分の1で適切に予測されたことが示された。これはLLMベースのログ解釈の可能性とデータセットの有用性を浮き彫りにしている。",
+    "nextReads": [
+      {"label": "Large Language Models for Cyber Security: A Systematic Literature Review (2024)", "id": null},
+      {"label": "LogBERT: Log Anomaly Detection via BERT (2021)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  }
+}

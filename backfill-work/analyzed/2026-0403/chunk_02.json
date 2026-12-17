@@ -1,0 +1,296 @@
+{
+  "2604.01651v1": {
+    "titleJa": "増分的な事前確率更新によるラベルシフト推定",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "ラベルシフト推定",
+    "taskEn": "Label Shift Estimation",
+    "proposedMethod": null,
+    "datasets": [
+      "CIFAR-10",
+      "MNIST"
+    ],
+    "what": "学習済みの確率的分類器に後付けで適用する事後的なラベルシフト推定手法を提案している。テスト時のラベル分布（事前確率）をサンプルごとに逐次更新し、各事後確率を調整する。",
+    "whatEn": "Proposes a post-hoc label shift estimation method that incrementally updates the label prior on each test sample and adjusts each posterior, applicable to any black-box probabilistic classifier.",
+    "novel": "著者らは、混同行列を用いたモーメント一致や期待値最大化による尤度最大化とは異なり、各サンプルごとに事前確率を漸進的に更新する点、そして従来より弱いキャリブレーションの概念に依存する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in incrementally updating the prior per sample rather than using moment matching or EM-based likelihood maximization, and in relying on a weaker notion of calibration.",
+    "method": "各サンプルの事後確率を調整するように事前確率を逐次更新する。現代の確率的分類器に概ね当てはまる直感的な仮定に基づき、ブラックボックスの分類器に後付けで適用できる。",
+    "methodEn": "Incrementally updates the prior on each sample to adjust its posterior, based on intuitive assumptions about modern probabilistic classifiers. It applies post hoc to any black-box probabilistic classifier.",
+    "validation": "CIFAR-10およびMNISTの実験で、異なるキャリブレーション条件とラベルシフトの強度の下で、最尤法に基づく現在の最先端手法を一貫して上回ったと報告している。",
+    "validationEn": "Experiments on CIFAR-10 and MNIST reportedly show the method consistently outperforms current state-of-the-art maximum-likelihood-based methods under different calibration settings and varying intensities of label shift.",
+    "discussion": "アブストラクトには明示的な制約事項の記載はない。推論として、提案の仮定が成り立たない場合の挙動や、評価が2つのデータセットに限られる点は注意が必要である。",
+    "discussionEn": "The abstract does not explicitly state limitations. By inference, behaviour when the intuitive assumptions fail and the evaluation being limited to two datasets are cautions.",
+    "abstractJa": "教師あり学習でしばしば置かれる仮定は、訓練集合とテスト集合が同じラベル分布を持つというものである。しかし実世界では、この仮定はめったに成り立たない。例えば、医療診断結果の分布は時間や地域によって変化し、不正検知モデルは不正行為のパターンの変化に適応しなければならず、ソーシャルメディア投稿のカテゴリ分布は話題やユーザー層によって変わる。ラベルシフト推定の目的は、尤度p(x|y)が変化しない（すなわち概念ドリフトがない）と仮定したうえで、テスト集合におけるラベル分布p_t(y)を推定することである。本論文では、検証集合から推定した混同行列によるモーメント一致や、新しいデータの尤度を期待値最大化法で最大化する既存手法とは異なり、事後的なラベルシフト推定のための新しいアプローチを提案する。本手法は各サンプルごとに事前確率を逐次更新し、それぞれの事後確率を調整することで、より正確なラベルシフト推定を目指す。提案手法は、現代の確率的分類器に概ね当てはまる直感的な仮定に基づいている。また、他の手法と比べて弱いキャリブレーションの概念に依存する。事後的なラベルシフト推定手法として、提案手法は汎用性が高く、任意のブラックボックスの確率的分類器に適用できる。CIFAR-10とMNISTでの実験では、提案手法が、異なるキャリブレーション条件やラベルシフトの強度の下で、最尤法に基づく現在の最先端手法を一貫して上回ることが示されている。",
+    "nextReads": [
+      {
+        "label": "Detecting and Correcting for Label Shift with Black Box Predictors (2018)",
+        "id": null
+      },
+      {
+        "label": "Adapting to Label Shift with Bias-Corrected Calibration (2023)",
+        "id": null
+      },
+      {
+        "label": "Learning to Classify under Label Shift with Confusion Matrices (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2604.01589v1": {
+    "titleJa": "開放集合テスト時適応におけるID-OOD間のトレードオフの緩和",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "ROSETTA",
+    "datasets": [
+      "CIFAR-10-C",
+      "CIFAR-100-C",
+      "Tiny-ImageNet-C",
+      "ImageNet-C",
+      "Cityscapes"
+    ],
+    "what": "共変量シフトを受けた既知クラス（ID）サンプルの分類と、未知（OOD）サンプルの棄却を両立させるという開放集合テスト時適応（OSTTA）の課題に対し、ROSETTAを提案している。",
+    "whatEn": "Proposes ROSETTA, a robust open-set test-time adaptation method that balances classification of covariate-shifted in-distribution samples with rejection of covariate-shifted OOD samples.",
+    "novel": "著者らは、エントロピー最小化（ID性能の維持）とエントロピー最大化（OOD検知）の目的の対立によるトレードオフに対し、特徴ノルムの大きさを制御する角度損失と、csOODのロジットを抑える特徴ノルム損失によって両立させる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in resolving the conflict between entropy minimization and maximization through an angular loss that regulates feature norms and a feature-norm loss that suppresses csOOD logits.",
+    "method": "特徴ノルムの大きさを調整する角度損失と、csOODのロジットを抑制する特徴ノルム損失を組み合わせる。これにより、エントロピー最小化に基づく適応と、OOD検知の向上を両立させる。",
+    "methodEn": "Combines an angular loss that regulates feature norm magnitudes with a feature-norm loss that suppresses csOOD logits, so that adaptation remains compatible with strong OOD detection.",
+    "validation": "CIFAR-10-C、CIFAR-100-C、Tiny-ImageNet-C、ImageNet-Cで、高いID分類性能を維持しつつ強いOOD検知を達成したと報告している。Cityscapesでの実世界のセマンティックセグメンテーションでも有効性を確認し、HACデータセットで異なる開放集合TTA設定への適用性を示したと述べている。",
+    "validationEn": "The paper reports strong OOD detection with high ID classification accuracy on CIFAR-10-C, CIFAR-100-C, Tiny-ImageNet-C and ImageNet-C, effectiveness on Cityscapes semantic segmentation, and applicability across open-set TTA setups on the HAC dataset.",
+    "discussion": "アブストラクトは明示的な制約事項を述べていない。csIDとcsOODの区別が難しい場合の挙動や、ImageNet-Cで扱った以外の種類の分布シフトへの一般化は、アブストラクトからは評価できない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Behaviour when csID and csOOD are hard to distinguish, and generalization to shift types beyond those evaluated, cannot be assessed from the abstract.",
+    "abstractJa": "開放集合テスト時適応（OSTTA）は、分布外（OOD）サンプルが、分布シフトを受けた同分布（ID）サンプルと共存する新しい環境にモデルを適応させる課題を扱う。そのような設定では、雪のような天候変化などの共変量シフトによりIDサンプルが変化し、モデルの信頼性が低下しうる。したがって、モデルは共変量シフトを受けたID（csID）サンプルを正しく分類するだけでなく、共変量シフトを受けたOOD（csOOD）サンプルを効果的に棄却しなければならない。エントロピー最小化は、分布シフト下でID性能を維持するためにテスト時適応で一般的に用いられる戦略であり、エントロピー最大化はOOD検知を高めるために広く適用されている。いくつかの研究は、OSTTAの課題に取り組むためにこれら二つの目的を組み合わせようとしてきた。しかし、エントロピー最小化と最大化の本質的な対立は、csID分類とcsOOD検知の間のトレードオフを必然的に生む。本論文では、まずOSTTAにおけるエントロピー最大化の限界を分析し、次に特徴ノルムの大きさを調整する角度損失と、csOODのロジットを抑制する特徴ノルム損失を導入して、OOD検知を改善する。これらの目的関数が組み合わさってROSETTA（頑健な開放集合テスト時適応）を構成する。本手法は、CIFAR-10-C、CIFAR-100-C、Tiny-ImageNet-C、ImageNet-Cにおいて、高いID分類性能を維持しつつ強いOOD検知を達成する。さらに、Cityscapesでの実験により、実世界のセマンティックセグメンテーションにおける手法の有効性が検証され、HACデータセットでの結果により、異なる開放集合TTA設定への適用性が示される。",
+    "nextReads": [
+      {
+        "label": "Open-Set Test-Time Adaptation with Vision-Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "Entropy Minimization versus Diversity Maximization for Domain Adaptation (2020)",
+        "id": null
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2604.01461v2": {
+    "titleJa": "ピア文脈外れ値検出を用いた、LLMベースの科学文献分析における幻覚の低減",
+    "domain": "general",
+    "setting": null,
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "P-COD",
+    "datasets": [],
+    "what": "LLMによる科学文献からの情報抽出で生じる幻覚（ハルシネーション）を減らすため、文書間の関係を用いる外れ値検出手法P-CODを提案している。",
+    "whatEn": "Proposes Peer Context Outlier Detection (P-COD), which uses inter-document relationships across a corpus to flag and correct unreliable LLM-extracted data in scientific literature summarization.",
+    "novel": "著者らは、個々の文書のみに焦点を当てるプロンプト工夫と異なり、コーパス内で実験設定が近い論文は類似の結論を持つはずという関係を利用して、抽出結果の信頼度を補正する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in exploiting inter-document relationships across a corpus, where papers with similar experimental settings should draw similar conclusions, rather than relying on per-document prompting.",
+    "method": "抽出されたデータをコーパス内の検証済みのピア情報と比較し、信頼度スコアを調整して、信頼度の低い結果を専門家レビュー用に指摘する。",
+    "methodEn": "Compares extracted data against validated peer information within the corpus, adjusts confidence scores, and flags low-confidence results for expert review.",
+    "validation": "6つの科学分野にわたる実験で、外れ値検出において最大98%の適合率を示し、幻覚を低減できたと報告している。",
+    "validationEn": "Experiments across six scientific domains reportedly show up to 98% precision in outlier detection, reducing hallucinations.",
+    "discussion": "アブストラクトには、再現率や分野ごとの詳細は記載されていない。また、ピア情報そのものが誤っている場合の扱いや、類似の実験設定を持つ論文が十分に存在しない場合の挙動も示されていない。",
+    "discussionEn": "The abstract does not report recall or per-domain details. It also does not describe how the method handles erroneous peer information or corpora without enough similar papers.",
+    "abstractJa": "大規模言語モデル（LLM）における幻覚の低減は、大規模なテキストコーパスからの正確なデータ抽出にとって不可欠である。プロンプト工夫や思考の連鎖プロンプティングといった現在の手法は個々の文書に焦点を当てており、コーパス全体にわたる関係を考慮していない。本論文では、文書間の関係を用いて科学文献の要約における抽出精度を向上させるピア文脈外れ値検出（P-COD）を導入する。ここでは、類似した実験設定の論文は類似の結論を導くはずである。抽出されたデータを、コーパス内の検証済みのピア情報と比較することで、信頼度スコアを調整し、信頼度の低い結果を専門家によるレビュー用に指摘する。実験では、6つの科学分野にわたる外れ値検出において最大98%の適合率を示し、幻覚を低減するとともに、研究者が本当に曖昧な事例に集中できるようにすることが示された。",
+    "nextReads": [
+      {
+        "label": "Chain-of-Verification Reduces Hallucination in Large Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "A Survey on Hallucination in Large Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "Outlier Detection for Information Extraction from Scientific Text (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2604.01171v3": {
+    "titleJa": "開放集合の教師ありによる3D異常検知：産業用データセットと未知の欠陥に対する汎化可能な枠組み",
+    "domain": "image",
+    "setting": "semi_supervised",
+    "task": "3D異常検知",
+    "taskEn": "3D Anomaly Detection",
+    "proposedMethod": "Open3D-AD",
+    "datasets": [
+      "Open-Industry",
+      "Real3D-AD",
+      "Anomaly-ShapeNet"
+    ],
+    "what": "正常サンプルと少数の既知の異常サンプルのみでモデルを学習し、テスト時に未知の異常を特定する開放集合の教師あり3D異常検知を扱う。産業用点群データセットOpen-Industryと、点群指向の手法Open3D-ADを提案している。",
+    "whatEn": "Studies open-set supervised 3D anomaly detection, training with normal samples and a few known anomalies to detect unknown anomalies, and presents the Open-Industry dataset and the point-cloud method Open3D-AD.",
+    "novel": "著者らは、20カテゴリ・各5種の実異常を含む産業用データセットの提供、点群入力に適応させた開放集合異常検知の手法、そして正常分布と非正常分布の重なりを減らす対応分布サブサンプリングを新規性として主張している。",
+    "novelEn": "The authors claim novelty in the Open-Industry dataset with 20 categories and five real anomaly types each, a point-cloud-oriented open-set anomaly detection approach, and Correspondence Distributions Subsampling to reduce overlap between normal and non-normal distributions.",
+    "method": "正常サンプル、模擬された異常、部分的に観測された実異常を用いて、正常データと異常データの確率密度分布をモデル化する。対応分布サブサンプリングにより正常分布と非正常分布の重なりを減らし、二重分布のモデリングを強化する。",
+    "methodEn": "Models the probability density distributions of normal and anomalous data using normal samples, simulated anomalies and partially observed real anomalies. Correspondence Distributions Subsampling reduces overlap between normal and non-normal distributions to strengthen dual-distribution modelling.",
+    "validation": "Open-Industryに加え、Real3D-ADおよびAnomaly-ShapeNetでベンチマークとアブレーション研究を行い、Open3D-ADの有効性と、開放集合の教師あり3D異常検知の可能性を示したと報告している。",
+    "validationEn": "Benchmarks and ablation studies on Open-Industry, Real3D-AD and Anomaly-ShapeNet are reported to demonstrate the effectiveness of Open3D-AD and the potential of open-set supervised 3D anomaly detection.",
+    "discussion": "アブストラクトには具体的な数値結果、既知の異常の数が結果に与える影響、未知の異常種に対する一般化の限界は記載されていない。明示的な制約事項の記載もない。",
+    "discussionEn": "The abstract does not give specific numerical results, the effect of the number of known anomalies, or the limits of generalization to unseen anomaly types. It does not explicitly state limitations.",
+    "abstractJa": "自己教師ありの3D異常検知は、高精度の点群を取得するには計算コストがかかると仮定するが、実際の製造現場では、限られた数の異常サンプルを収集することがしばしば可能である。そこで本研究では、正常サンプルと少数の既知の異常サンプルのみでモデルを学習し、テスト時に未知の異常を特定することを目的とする、開放集合の教師あり3D異常検知を検討する。我々は、生産ラインから収集した、20カテゴリそれぞれに5種類の実異常を含む高品質な産業データセットOpen-Industryを提示する。まず、3D点群入力によりよく対応するように一般的な開放集合異常検知手法を適応させる。これを基に、正常サンプル、模擬された異常、部分的に観測された実異常を活用して、正常データと異常データの確率密度分布をモデル化する点群指向の手法Open3D-ADを提案する。次に、正常分布と非正常分布の重なりを減らし、より強力な二重分布モデリングを可能にする、簡潔な対応分布サブサンプリングを導入する。これらの貢献に基づき、包括的なベンチマークを構築し、Open-Industryに加えて、Real3D-ADやAnomaly-ShapeNetといった既存のデータセットでも提案手法を広範に評価する。ベンチマーク結果と削除実験により、Open3D-ADの有効性が示されるとともに、開放集合の教師あり3D異常検知の可能性がさらに明らかになる。",
+    "nextReads": [
+      {
+        "label": "Real3D-AD: A Dataset of Point Cloud Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Anomaly-ShapeNet: A Benchmark for 3D Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Open-set Supervised Anomaly Detection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2604.01081v1": {
+    "titleJa": "ProOOD：プロトタイプ誘導型の分布外3D占有予測",
+    "domain": "image",
+    "setting": null,
+    "task": "OOD検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "ProOOD",
+    "datasets": [
+      "SemanticKITTI",
+      "VAA-KITTI"
+    ],
+    "what": "自動運転の3D意味的占有予測において、長尾クラスの偏りと分布外（OOD）入力に起因する異常の過信的な割り当てを抑えるため、プロトタイプ誘導型の手法ProOODを提案している。",
+    "whatEn": "Proposes ProOOD, a lightweight plug-and-play method for 3D semantic occupancy prediction that couples prototype-guided refinement with training-free OOD scoring to curb long-tail bias and overconfident OOD assignments.",
+    "novel": "著者らは、プロトタイプ誘導による意味的補完と尾部クラスの表現の強化、そして局所ロジットの一貫性と局所・大域プロトタイプの照合を融合したEchoOODという訓練不要のOODスコアリングを新規性として主張している。",
+    "novelEn": "The authors claim novelty in prototype-guided semantic imputation and tail mining, together with EchoOOD, a training-free scoring method that fuses local logit coherence with local and global prototype matching.",
+    "method": "遮蔽領域を一貫した特徴で埋めるプロトタイプ誘導の意味的補完と、尾部クラスの表現を強化するプロトタイプ誘導の尾部マイニングを行う。EchoOODで局所ロジットの一貫性と局所・大域のプロトタイプ照合を融合し、ボクセル単位のOODスコアを算出する。",
+    "methodEn": "Performs prototype-guided semantic imputation of occluded regions and prototype-guided tail mining to strengthen rare-class representations, then computes voxel-level OOD scores with EchoOOD, which fuses local logit coherence with local and global prototype matching.",
+    "validation": "五つのデータセットでの実験で、分布内の3D占有予測とOOD検知の両方で最先端の性能を達成したと報告している。SemanticKITTIでは全体のmIoUで+3.57%、尾部クラスのmIoUで+24.80%改善し、VAA-KITTIではAuPRCrが+19.34ポイント向上したと述べている。",
+    "validationEn": "Across five datasets the paper reports state-of-the-art in-distribution occupancy prediction and OOD detection, including +3.57% overall mIoU and +24.80% tail-class mIoU on SemanticKITTI and +19.34 AuPRCr points on VAA-KITTI.",
+    "discussion": "アブストラクトは明示的な制約事項を述べていない。安全性が重要な都市部の運転場面で信頼性が向上するという主張は、実車や他の条件での検証が示されていないため、アブストラクトの範囲では推論にとどまる。",
+    "discussionEn": "The abstract does not explicitly state limitations. Its claim of more reliable OOD detection in safety-critical urban driving is an inference, since no on-vehicle or other-condition validation is described.",
+    "abstractJa": "3D意味的占有予測は自動運転の中心であるが、現在の手法は長尾クラスの偏りと分布外（OOD）入力に脆弱であり、異常を稀なクラスに過信して割り当てることがしばしばある。本研究では、プロトタイプ誘導による精緻化と訓練不要のOODスコアリングを組み合わせた、軽量でプラグアンドプレイ可能な手法ProOODを提示する。ProOODは、(i)遮蔽領域をクラスに整合する特徴で埋めるプロトタイプ誘導の意味的補完、(ii)OODの吸収を抑えるために稀なクラスの表現を強化するプロトタイプ誘導の尾部マイニング、(iii)局所的なロジットの一貫性と局所・大域のプロトタイプ照合を融合し、信頼性の高いボクセル単位のOODスコアを生成するEchoOODから構成される。五つのデータセットでの広範な実験により、ProOODが分布内の3D占有予測とOOD検知の双方で最先端の性能を達成することが示される。SemanticKITTIでは、全体のmIoUで+3.57%、尾部クラスのmIoUで+24.80%、ベースラインを上回る。VAA-KITTIではAuPRCrが+19.34ポイント改善し、ベンチマーク全体で一貫した向上が見られる。これらの改善により、より較正された占有推定と、安全性が重要な都市部の自動運転におけるより信頼できるOOD検知が実現される。ソースコードはhttps://github.com/7uHeng/ProOODで公開されている。",
+    "nextReads": [
+      {
+        "label": "Monte Carlo Dropout for Uncertainty Estimation in Semantic Occupancy Prediction (2023)",
+        "id": null
+      },
+      {
+        "label": "SemanticKITTI: A Dataset for Semantic Scene Understanding of LiDAR Sequences (2019)",
+        "id": null
+      },
+      {
+        "label": "Out-of-Distribution Detection for Semantic Segmentation of Driving Scenes (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2604.00919v2": {
+    "titleJa": "ボルツマン事前分布を用いた生成的表現学習のための多モード量子アニーリング",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "生成表現学習",
+    "taskEn": "Generative Representation Learning",
+    "proposedMethod": null,
+    "datasets": [
+      "MNIST",
+      "Fashion-MNIST",
+      "CelebA"
+    ],
+    "what": "量子アニーリングを用いて、一般的な（非制限的な）ボルツマン事前分布を持つ変分オートエンコーダを学習・生成するフレームワークを提案している。",
+    "whatEn": "Proposes a quantum-annealing-based framework that enables variational autoencoders with general Boltzmann priors, using three annealing modes for training, unconditional generation and conditional generation.",
+    "novel": "著者らは、古典計算では扱いにくい一般的なボルツマン分布からのサンプリングを量子アニーリングで実用化し、学習・生成・条件付き生成に応じて三つのアニーリングモードを使い分ける点を新規性として主張している。また、学習されたエネルギー関数が分布外検知の信号を与えると述べている。",
+    "novelEn": "The authors claim novelty in making sampling from general Boltzmann distributions practical via quantum annealing with three modes for different stages, and state that the learned energy function provides out-of-distribution detection signals.",
+    "method": "量子アニーリングにより、学習用の非断熱（diabatic）な不偏ボルツマンサンプル、無条件生成用のより遅いアニーリング、属性指定生成用の外場付き条件付きアニーリングを使い分け、変分オートエンコーダのボルツマン事前分布を学習する。",
+    "methodEn": "Uses diabatic quantum annealing for unbiased Boltzmann samples during training, slower annealing for unconditional generation, and conditional annealing with external fields for attribute-specific generation, to learn a VAE with a Boltzmann prior.",
+    "validation": "D-Wave Advantage2プロセッサで最大2000量子ビットを用い、MNIST、Fashion-MNIST、CelebAで安定した学習と高品質な生成を示したと報告している。ガウス事前分布のVAEより収束が速く再構成損失が低く、一クラスのMNIST実験と金融データのレジーム変化検出でも分布外検知の信号を示したと述べている。",
+    "validationEn": "Using up to 2000 qubits on a D-Wave Advantage2 processor, the paper reports stable training and high-quality generation on MNIST, Fashion-MNIST and CelebA, faster convergence and lower reconstruction loss than a Gaussian-prior VAE, and OOD signals in one-class MNIST and market regime shift detection.",
+    "discussion": "アブストラクトは明示的な制約事項を述べていない。量子ハードウェアに依存する実装コストや、古典的手法との比較の範囲、金融データでの検出性能の大きさは、アブストラクトからは判断できない。",
+    "discussionEn": "The abstract does not explicitly state limitations. The hardware cost of quantum annealing, the scope of comparison with classical methods, and the magnitude of gains on financial data cannot be judged from the abstract.",
+    "abstractJa": "エネルギーベースモデルは、構造化されたエネルギーの地形によってデータを表現することで、統計物理学と機械学習の自然な橋渡しとなる。ボルツマンマシンは、潜在変数間の複雑な相互作用を捉えるうえで特に魅力的なモデルのクラスであるが、一般的な（非制限的な）ボルツマン分布からのサンプリングが古典的に困難であるため、現代の生成学習での利用は限られてきた。本研究では、一般的なボルツマン事前分布を持つ変分オートエンコーダを可能にする量子アニーリングに基づくフレームワークを開発する。本フレームワークは、学習と展開の異なる段階に合わせた三つの相補的なアニーリングモードを用いる。非断熱量子アニーリングは学習のための不偏なボルツマンサンプルを提供し、より遅いアニーリングは無条件生成のために学習された事前分布の低エネルギー配置付近にサンプルを集中させ、外場を伴う条件付きアニーリングは属性固有の領域へ学習された地形を導き、条件付き生成と意味的編集を行う。D-Wave Advantage2プロセッサ上で最大2000量子ビットを用いて、MNIST、Fashion-MNIST、CelebAにおいて安定した学習と高品質な生成を実証し、同じエンコーダ・デコーダ構造を持つガウス事前分布のVAEよりも速い収束と低い再構成損失を達成する。生成を超えて、学習されたエネルギー関数は、再構成損失を超える識別力を加える分布外検知の信号を提供する。一クラスのMNIST実験では、これらのスコアが保留された数字クラスからの分布内サンプルを分離することを示し、金融データにおける市場のレジーム変化の検出も改善する。これらの結果は、量子アニーリングが、扱いやすい古典的アプローチの範囲を超えて、エネルギーベースの表現学習と生成モデリングのための実用的かつ制御可能な物理的機構であることを示している。",
+    "nextReads": [
+      {
+        "label": "Quantum Annealing for Boltzmann Machine Training (2019)",
+        "id": null
+      },
+      {
+        "label": "Auto-Encoding Variational Bayes (2014)",
+        "id": null
+      },
+      {
+        "label": "Likelihood Regret: An Out-of-Distribution Detection Score for Variational Auto-encoder (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2604.00854v1": {
+    "titleJa": "Perturb-and-Restore：不均衡な染色体異常検出のためのシミュレーション駆動型構造拡張フレームワーク",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "P&R",
+    "datasets": [],
+    "what": "染色体構造異常の検出において、異常サンプルが希少で不均衡な問題に対処するため、シミュレーションに基づく構造的データ拡張フレームワークP&Rを提案している。",
+    "whatEn": "Proposes Perturb-and-Restore (P&R), a simulation-driven structural augmentation framework that generates synthetic abnormal chromosomes to alleviate the scarcity and imbalance of abnormal samples in chromosome anomaly detection.",
+    "novel": "著者らは、正常染色体の帯パターンを摂動し、復元拡散ネットワークで合成異常染色体を生成する点と、実サンプルのエネルギー分布を参照しながらエネルギーに基づいて高品質な合成サンプルを動的に選択する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in generating synthetic abnormal chromosomes by perturbing banding patterns of normal chromosomes and restoring them with a diffusion network, and in energy-guided adaptive sampling that prioritizes high-quality synthetic samples by referencing the energy distribution of real samples.",
+    "method": "正常染色体の帯パターンを摂動し、復元拡散ネットワークで連続的な染色体の内容と輪郭を再構成して合成異常を生成する。エネルギースコアに基づくオンライン選択により、実サンプルのエネルギー分布を参照しながら高品質な合成サンプルを優先する。",
+    "methodEn": "Perturbs the banding patterns of normal chromosomes and uses a restoration diffusion network to reconstruct continuous chromosome content and edges, producing synthetic abnormalities. Online energy-based selection prioritizes high-quality synthetic samples by referencing the energy distribution of real samples.",
+    "validation": "260,000枚を超える染色体画像からなり、24カテゴリ・4,242件の異常サンプルを含む構造異常データセットで評価し、全カテゴリ平均で感度8.92%、精度8.89%、F1スコア13.79%の改善を報告している。",
+    "validationEn": "On a structural anomaly dataset of over 260,000 chromosome images, including 4,242 abnormal samples across 24 categories, the paper reports average improvements of 8.92% in sensitivity, 8.89% in precision and 13.79% in F1-score over existing methods.",
+    "discussion": "アブストラクトには明示的な制約事項の記載はない。構築したデータセットの公開の有無、比較対象の詳細、臨床現場での運用に関する検証は示されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. It does not say whether the constructed dataset is released, detail the compared methods, or report clinical deployment validation.",
+    "abstractJa": "構造的な染色体異常の検出は、遺伝性疾患の正確な診断と管理にとって重要である。しかし、臨床現場で十分な構造異常データを収集することは極めて困難かつ高コストであり、すべての異常型が容易に収集できるわけではない。その結果、深層学習手法は、異常染色体データの深刻な不均衡と希少性により、大きな性能低下に直面する。この課題に対処するため、我々はPerturb-and-Restore（P&R）を提案する。これは、染色体異常検出におけるデータ不均衡を効果的に緩和する、シミュレーションに基づく構造的データ拡張フレームワークである。P&Rフレームワークは二つの主要な構成要素からなる。（1）構造の摂動と復元のシミュレーション：正常染色体の帯パターンを摂動して合成異常染色体を生成し、その後、連続的な染色体の内容と輪郭を再構成する復元拡散ネットワークを用いることで、希少な異常サンプルへの依存を排除する。（2）エネルギー誘導適応サンプリング：エネルギースコアに基づくオンラインの選択戦略で、実サンプルのエネルギー分布を参照しながら高品質な合成サンプルを動的に優先する。本手法を評価するため、24カテゴリにわたる4,242件の異常サンプルを含む、26万枚を超える染色体画像からなる包括的な構造異常データセットを構築した。実験結果は、P&Rフレームワークが最先端（SOTA）の性能を達成し、全カテゴリにわたって平均で感度8.92%、精度8.89%、F1スコア13.79%の改善を示し、既存手法を上回ることを示している。",
+    "nextReads": [
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": null
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Data Augmentation for Medical Image Analysis: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2604.00537v1": {
+    "titleJa": "MATHENA：解剖学的評価のためのMambaベースの歯の階層推定・総合評価ネットワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "医用画像解析",
+    "taskEn": "Medical Image Analysis",
+    "proposedMethod": "MATHENA",
+    "datasets": [
+      "PARTHENON"
+    ],
+    "what": "パノラマX線画像（OPG）による歯科診断のため、歯の検出、う蝕セグメンテーション、異常検知、歯の発育段階の判定を一つのMambaベースのフレームワークで統合するMATHENAを提案している。",
+    "whatEn": "Proposes MATHENA, a unified Mamba-based framework that addresses tooth detection, caries segmentation, anomaly detection and dental developmental staging from orthopantomograms.",
+    "novel": "著者らは、線形計算量の状態空間モデルによる大域文脈の統合、う蝕セグメンテーションで上流学習した表現を凍結して異常検知と発育段階分類へ線形プロービングで転用する三頭構成、そして10データセットからなるベンチマークPARTHENONを新規性として主張している。",
+    "novelEn": "The authors claim novelty in linear-complexity state space modelling of global context, a triple-head design that reuses frozen caries-segmentation representations for anomaly detection and developmental staging via linear probing, and the PARTHENON benchmark built from ten datasets.",
+    "method": "Mambaの状態空間モデルに基づく多解像度の検出器MATHEで歯ごとの切り出し画像を生成し、三頭構成と大域文脈状態トークンを備えた軽量なMamba-UNetであるHENAで処理する。う蝕セグメンテーションで上流学習した表現を凍結し、異常検知と発育段階分類に線形プロービングで再利用する。",
+    "methodEn": "A multi-resolution state-space-model detector (MATHE) produces per-tooth crops, which are processed by a lightweight Mamba-UNet (HENA) with a triple-head design and a Global Context State Token. Representations learned on caries segmentation are frozen and reused via linear probing for anomaly detection and developmental staging.",
+    "validation": "PARTHENONベンチマークでの評価により、歯の検出で93.78% mAP@50、う蝕セグメンテーションで90.11% Dice、異常検知で88.35%、発育段階分類で72.40%の精度を報告している。",
+    "validationEn": "On the PARTHENON benchmark the paper reports 93.78% mAP@50 for tooth detection, 90.11% Dice for caries segmentation, 88.35% for anomaly detection, and 72.40% accuracy for developmental staging.",
+    "discussion": "アブストラクトは明示的な制約事項を述べていない。異常検知の評価指標の定義、ベンチマークの臨床的な代表性、歯科医による検証は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. It does not define the anomaly detection metric, describe the clinical representativeness of the benchmark, or report validation by dentists.",
+    "abstractJa": "オルソパントモグラム（OPG）からの歯科診断は、歯の検出、う蝕セグメンテーション（CarSeg）、異常検知（AD）、歯の発育段階の判定（DDS）の連携を必要とする。我々は、Mambaの線形計算量を持つ状態空間モデル（SSM）を活用して、これら四つのタスクすべてに対処する統一フレームワークMATHENA（Mamba-based Architectural Tooth Hierarchical Estimator and Holistic Evaluation Network for Anatomy）を提案する。MATHENAは、O(N)の大域文脈モデリングのための四方向のVision State Space（VSS）ブロックを備えた多解像度SSM駆動型検出器MATHEを統合し、歯ごとの切り出し画像を生成する。これらの切り出し画像は、三つの頭部構造と大域文脈状態トークン（GCST）を備えた軽量なMamba-UNetであるHENAで処理される。三頭構造では、まずCarSegを上流タスクとして学習して共有表現を確立し、その後その表現を凍結して、下流のAD微調整およびDDSの線形プロービングに再利用する。これにより、安定かつ効率的な学習が可能になる。また、10のデータセットからの15,062件の注釈付きインスタンスからなるベンチマークPARTHENONを構築した。MATHENAは、歯の検出で93.78% mAP@50、CarSegで90.11% Dice、ADで88.35%、DDSで72.40%の精度を達成した。",
+    "nextReads": [
+      {
+        "label": "Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model (2024)",
+        "id": null
+      },
+      {
+        "label": "U-Mamba: Enhancing Long-range Dependency for Biomedical Image Segmentation (2024)",
+        "id": null
+      },
+      {
+        "label": "Automated Dental Diagnosis from Panoramic Radiographs: A Review (2022)",
+        "id": null
+      }
+    ]
+  }
+}

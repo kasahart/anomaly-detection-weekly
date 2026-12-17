@@ -1,0 +1,285 @@
+{
+  "2512.15326v1": {
+    "titleJa": "画像異常検知のための大域・局所情報を統合したマスク付き逆知識蒸留（MRKD）",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MRKD",
+    "datasets": [
+      "MVTec AD"
+    ],
+    "what": "知識蒸留に基づく画像異常検知が過剰に汎化しやすいという課題に対し、画像レベルと特徴レベルのマスキングによって画像再構成を画像復元へと置き換え、大域的な文脈と局所的な情報の両方を学習させる手法MRKDを提案している。",
+    "whatEn": "Proposes masked reverse knowledge distillation (MRKD) to reduce the overgeneralization of knowledge-distillation-based image anomaly detection, converting image reconstruction into restoration via image-level masking (ILM) and feature-level masking (FLM).",
+    "novel": "著者らは、入力信号と教師信号の類似性に起因する過剰な汎化を抑えるため、画像レベルのマスキングで大域的な情報を捉え、特徴レベルで合成的な異常を組み込むことで局所情報を保つ点を新規性として主張している。",
+    "novelEn": "The authors claim that image-level masking captures global context by separating input from supervisory signals, and that feature-level masking with synthetic anomalies preserves local information, reducing overgeneralization.",
+    "method": "画像レベルマスキング（ILM）と特徴レベルマスキング（FLM）を用いて、画像再構成のタスクを画像復元のタスクへと変換する。FLMでは特徴に合成的な異常を組み込み、学習された表現が十分な局所情報を含むようにする。",
+    "methodEn": "Uses image-level masking (ILM) and feature-level masking (FLM) to transform image reconstruction into image restoration; FLM injects synthetic feature-level anomalies so that the learned representations retain sufficient local information.",
+    "validation": "広く用いられるMVTec異常検知データセットで、画像レベルAU-ROC 98.9%、画素レベルAU-ROC 98.4%、AU-PRO 95.3%を報告している。また、過剰な汎化の緩和に関する広範なアブレーション実験の結果を示している。",
+    "validationEn": "On the MVTec anomaly detection dataset, the paper reports 98.9% image-level AU-ROC, 98.4% pixel-level AU-ROC, and 95.3% AU-PRO, and states that ablation experiments validate the mitigation of overgeneralization.",
+    "discussion": "アブストラクトでは、評価がMVTec ADに限られていることに加え、計算コスト、学習時間、合成特徴レベル異常の生成方法の詳細が示されていない。アブレーションの具体的な比較値も記載されていない。",
+    "discussionEn": "The abstract evaluates only on MVTec AD and does not report computational cost, training time, or details of how synthetic feature-level anomalies are generated; ablation values are not given.",
+    "abstractJa": "知識蒸留は、効果的な画像異常検知・局在化の手法であるが、その主要な欠点として、入力信号と教師信号の類似性に起因して過剰に汎化しやすい傾向がある。この問題に対処するため、本論文はマスク付き逆知識蒸留（MRKD）と呼ばれる新しい手法を提案する。画像レベルマスキング（ILM）と特徴レベルマスキング（FLM）を用いることで、MRKDは画像再構成のタスクを画像復元へと変換する。具体的には、ILMは入力信号と教師信号を区別することで大域的な情報を捉えることに役立つ。一方、FLMは合成的な特徴レベルの異常を組み込み、学習された表現が十分な局所情報を含むようにする。これら二つの戦略によって、MRKDはより強い画像文脈の捉え能力を備え、過剰な汎化に陥りにくくなる。広く用いられているMVTec異常検知データセットでの実験により、MRKDは画像レベルで98.9%、画素レベルで98.4%のAU-ROC、95.3%のAU-PROという高い性能を達成することが示された。さらに、広範なアブレーション実験によって、過剰な汎化問題の緩和におけるMRKDの優位性が検証されたと述べられている。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": null
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2512.15323v1": {
+    "titleJa": "MECAD：継続的異常検知のためのマルチエキスパート型アーキテクチャ",
+    "domain": "image",
+    "setting": null,
+    "task": "継続的異常検知",
+    "taskEn": "Continual Anomaly Detection",
+    "proposedMethod": "MECAD",
+    "datasets": [
+      "MVTec AD"
+    ],
+    "what": "物体クラスごとに特徴量の類似性に基づいてエキスパートを動的に割り当て、コアセット選択とリプレイバッファによって既知クラスの知識を保持することで、全体の再学習なしに逐次的な増分学習を行う継続的異常検知の枠組みを提案している。",
+    "whatEn": "Proposes MECAD, a multi-expert architecture for continual anomaly detection that dynamically assigns experts to object classes by feature similarity and retains knowledge of earlier classes using optimized coreset selection and a replay buffer.",
+    "novel": "著者らは、特徴量の類似性によってエキスパートを動的に割り当てる点と、最適化されたコアセット選択と専用のリプレイバッファを組み合わせることで、単一エキスパートの手法と比べて知識の劣化を抑えつつ増分学習を可能にする点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in dynamically assigning experts by feature similarity and combining optimized coreset selection with a specialized replay buffer to enable incremental learning with reduced knowledge degradation relative to single-expert approaches.",
+    "method": "特徴量の類似性に基づいて物体クラスにエキスパートを割り当て、最適化されたコアセット選択と専用のリプレイバッファを用いて以前のクラスの知識を保持する。これにより、モデル全体を再学習することなく増分学習を実現する。",
+    "methodEn": "Assigns experts to object classes by feature similarity, retains prior knowledge through optimized coreset selection and a specialized replay buffer, and enables incremental learning without full retraining.",
+    "validation": "MVTec ADの15の物体カテゴリでの実験により、最適とされる5エキスパートの構成が平均AUROC 0.8259を達成し、単一エキスパートの手法と比べて知識の劣化を大幅に抑えられたと報告している。",
+    "validationEn": "On MVTec AD across 15 object categories, the optimal 5-expert configuration reportedly achieves average AUROC of 0.8259 and significantly reduces knowledge degradation compared with single-expert approaches.",
+    "discussion": "アブストラクトでは、タスクの順序や逐次学習の設定、メモリ量、計算コストの詳細が示されていない。「最適な」5エキスパート構成をどのように選定したかも記載されていない。",
+    "discussionEn": "The abstract does not describe the task sequence, memory budget, or computational cost, and does not explain how the optimal 5-expert configuration was selected.",
+    "abstractJa": "本論文では、マルチエキスパート型アーキテクチャを用いた継続的異常検知の新しい手法であるMECADを提案する。本システムは、特徴量の類似性に基づいて物体クラスにエキスパートを動的に割り当て、効率的なメモリ管理によって既に学習したクラスの知識を保持する。最適化されたコアセット選択と専用のリプレイバッファの仕組みを活用することで、モデル全体の再学習を必要とせずに増分学習を可能にする。MVTec ADデータセットを用いた実験評価では、最適な5エキスパート構成が15の多様な物体カテゴリにわたって平均AUROC 0.8259を達成し、単一エキスパートの手法と比べて知識の劣化を大幅に抑えられることを示している。本枠組みは、計算効率、専門知識の保持、適応性のバランスをとるものであり、製品の種類が変化していく産業環境に適している。",
+    "nextReads": [
+      {
+        "label": "Towards Continual Learning for Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "Learning without Forgetting (2016)",
+        "id": null
+      },
+      {
+        "label": "Overcoming catastrophic forgetting in neural networks (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2512.15319v1": {
+    "titleJa": "フューショット異常検知のための原型学習誘導型コンテキスト認識セグメンテーションネットワーク（PCSNet）",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "フューショット異常検知",
+    "taskEn": "Few-Shot Anomaly Detection",
+    "proposedMethod": "PCSNet",
+    "datasets": [
+      "MVTec",
+      "MPDD"
+    ],
+    "what": "事前学習済み特徴と対象シナリオとのドメインギャップを埋めるため、原型特徴による特徴適応サブネットワークとコンテキスト認識セグメンテーションサブネットワークを組み合わせたPCSNetを提案している。少数の正常サンプルから画素レベルの異常局在化を行うことを目指している。",
+    "whatEn": "Proposes PCSNet, combining a prototypical feature adaptation sub-network and a context-aware segmentation sub-network to close the domain gap between pretrained features and the target few-shot anomaly detection setting, enabling pixel-level localization from few normal samples.",
+    "novel": "著者らは、事前学習特徴と対象シナリオとのドメインギャップを明示的に扱う点、画素単位の差異分類損失によって微細な異常を区別しやすくする点、疑似異常を用いて局在化を学習する点を新規性として示している。",
+    "novelEn": "The authors claim novelty in explicitly addressing the domain gap between pretrained features and the target FSAD scenario, a pixel-level disparity classification loss for subtle anomalies, and pseudo-anomaly-based training of the segmentation sub-network.",
+    "method": "原型特徴を指針として抽出するPFAサブネットワークにより、正常データの特徴のまとまりを高めつつ異常との分離を図り、画素単位の差異分類損失を加える。続いて、CASサブネットワークが疑似異常を活用して画素レベルの異常局在化を学習する。",
+    "methodEn": "A prototypical feature adaptation (PFA) sub-network guides features to be compact for normal data and separated from anomalies, with a pixel-level disparity classification loss; a context-aware segmentation (CAS) sub-network then learns pixel-level localization using pseudo anomalies.",
+    "validation": "MVTecおよびMPDDにおいて8ショット設定で、画像レベルAUROCがそれぞれ94.9%および80.2%に達したと報告している。また、自動車用プラスチック部品の外観検査への実応用でも、限られた学習サンプルで有望な結果が得られたとしている。",
+    "validationEn": "In the 8-shot setting, the reported image-level AUROC is 94.9% on MVTec and 80.2% on MPDD; real-world automotive plastic part inspection is also reported to achieve promising results with limited training samples.",
+    "discussion": "アブストラクトでは、8ショット以外の設定での性能、疑似異常の生成方法、実応用の定量的な結果、計算コストが示されていない。「有望な結果」は定性的な表現である。",
+    "discussionEn": "The abstract does not report performance for shot counts other than 8, the pseudo-anomaly generation method, quantitative results for the real-world application, or computational cost; 'promising results' is qualitative.",
+    "abstractJa": "フューショット異常検知（FSAD）は、対象カテゴリ内の異常を、限られた数の正常サンプルを用いて識別することを指す。既存のFSAD手法は、異常を検出するために事前学習済みの特徴表現に大きく依存しているが、事前学習表現と対象FSADシナリオとの間に存在する本質的なドメインギャップはしばしば見過ごされている。本研究は、このドメインギャップに対処し、対象シナリオにおける特徴の記述性を向上させてFSAD性能を高めるために、原型学習誘導型コンテキスト認識セグメンテーションネットワーク（PCSNet）を提案する。具体的には、PCSNetは原型特徴適応（PFA）サブネットワークとコンテキスト認識セグメンテーション（CAS）サブネットワークから構成される。PFAは、正常データの特徴のまとまりを高め、異常との明確な分離を確保するために、原型特徴を指針として抽出する。また、微細な異常をより区別しやすくするために、画素レベルの差異分類損失を設計する。続いて、画素レベルの異常局在化のためにCASサブネットワークを導入し、学習過程を促進するために疑似異常を活用する。MVTecおよびMPDDでの実験結果は、PCSNetが8ショット設定でそれぞれ94.9%および80.2%の画像レベルAUROCを達成し、優れたFSAD性能を示すことを示している。さらに、自動車用プラスチック部品の外観検査への実応用では、PCSNetが限られた学習サンプルでも有望な結果を達成できることが示された。コードは https://github.com/yuxin-jiang/PCSNet で公開されている。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2512.15286v1": {
+    "titleJa": "サイバーセキュリティのための量子機械学習：分類体系と今後の方向性",
+    "domain": "structured",
+    "setting": null,
+    "task": "サイバーセキュリティ",
+    "taskEn": "Cybersecurity",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "量子ニューラルネットワーク、量子SVM、変分量子回路、量子GANといった、セキュリティに関連する量子機械学習（QML）手法を包括的に概観している。侵入・異常検知、マルウェア分類、暗号化通信の解析、クラウドセキュリティへの応用を、教師あり・教師なし・生成学習の観点から整理している。",
+    "whatEn": "Provides a survey of quantum machine learning (QML) techniques for cybersecurity, such as QNNs, QSVMs, VQCs, and QGANs, mapping them onto supervised, unsupervised, and generative paradigms and tasks including intrusion and anomaly detection, malware classification, encrypted-traffic analytics, and cloud security.",
+    "novel": "著者らは、本論文の寄与を既存研究との関係で論じ、既存研究をどのように改善するかを示すとしている。また、QML手法をセキュリティの課題へ対応づける分類を提示し、QMLの限界と今後の方向性を議論している。",
+    "novelEn": "The authors frame their contribution as relating the paper to existing research and improving on it, mapping QML methods to security tasks, and discussing limitations and future directions.",
+    "method": "文献サーベイの形式で、QML手法を学習パラダイム（教師あり・教師なし・生成）およびサイバーセキュリティの具体的なタスクの観点から分類し、課題と展望を論じる。",
+    "methodEn": "A literature survey that categorizes QML methods by learning paradigm (supervised, unsupervised, generative) and by cybersecurity tasks, and discusses limitations and directions.",
+    "validation": "アブストラクトには実験的な検証は示されていない。文献のサーベイと分類に基づく包括的な概観が本論文の内容である。",
+    "validationEn": "The abstract reports no experiments; the contribution is a survey and taxonomy.",
+    "discussion": "アブストラクトでは、QMLの限界の具体的な内容は示されておらず、量子ハードウェアの制約にも触れられていない。",
+    "discussionEn": "The abstract states that limitations are discussed but does not specify them, and does not describe quantum hardware constraints.",
+    "abstractJa": "サイバー脅威の増加と急速に進化する手口、そして近年の膨大なデータ量によって、従来の機械学習、ルール、シグネチャに基づく防御戦略は対応しきれなくなっている。その代替として、量子力学に基づく計算を用いる量子機械学習（QML）が近年登場した。QMLは、特定の問題に対して高次元構造のより良い符号化と処理を提供する。本サーベイは、量子ニューラルネットワーク（QNN）、量子サポートベクターマシン（QSVM）、変分量子回路（VQC）、量子敵対的生成ネットワーク（QGAN）など、セキュリティ分野に関連するQML技術の包括的な概観を提供する。また、本論文の寄与を既存研究との関係で論じ、どのように既存研究を改善するかを示す。さらに、これらの手法を教師あり、教師なし、生成学習のパラダイムへ、また侵入検知と異常検知、マルウェアおよびボットネットの分類、暗号化通信の解析といった中核的なサイバーセキュリティのタスクへと対応づける。クラウドコンピューティングのセキュリティにおける応用も論じ、QMLが安全でスケーラブルな運用をどのように強化しうるかを示す。サイバーセキュリティ分野におけるQMLの多くの限界についても議論し、それらに対処するための方向性を示す。",
+    "nextReads": [
+      {
+        "label": "Quantum machine learning (2017)",
+        "id": null
+      },
+      {
+        "label": "Quantum Support Vector Machine for Big Data Classification (2014)",
+        "id": null
+      },
+      {
+        "label": "Variational Quantum Algorithms (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2512.15275v2": {
+    "titleJa": "Bounty Hunter：多面的な攻撃者の自律的かつ包括的なエミュレーション",
+    "domain": "structured",
+    "setting": null,
+    "task": "攻撃エミュレーション",
+    "taskEn": "Adversary Emulation",
+    "proposedMethod": "Bounty Hunter",
+    "datasets": [],
+    "what": "Caldera上で動作するオープンソースプラグインとして、検知されやすさや攻撃経路が異なる多面的な攻撃者の振る舞いを自律的にエミュレートする手法Bounty Hunterを提案している。模擬企業ネットワークへの侵害によって、事前侵害から事後侵害までの戦術を示している。",
+    "whatEn": "Presents Bounty Hunter, an open-source plugin for the Caldera adversary emulation platform that autonomously emulates adversaries with multi-faceted behavior (varying detectability and attack paths), demonstrated by compromising a simulated enterprise network across pre-, initial, and post-compromise tactics.",
+    "novel": "著者らは、攻撃者の自律性、戦術の網羅性、検知されやすさの異なるレベルや反復ごとに変化する攻撃経路といった多面的な振る舞いの再現を、既存の自動化手法の制約への対応として主張している。",
+    "novelEn": "The authors claim advances over prior approaches in autonomy, tactics coverage, and realistic multi-faceted adversary behavior, including varying detectability levels and attack paths across repeated emulations.",
+    "method": "オープンソースのCalderaプラグインとして実装し、対象についての事前知識なしに与えられた目標を達成するよう、模擬企業ネットワークを自律的に侵害させる。",
+    "methodEn": "Implemented as an open-source plugin for Caldera, which autonomously compromises a simulated enterprise network to achieve given objectives without prior knowledge of the target.",
+    "validation": "模擬企業ネットワークを自律的に侵害して与えられた目標を達成できることを示し、事前侵害、初期侵害、事後侵害の戦術を含む能力を実証したと報告している。",
+    "validationEn": "Demonstrated by autonomously compromising a simulated enterprise network to achieve given objectives, including pre-compromise, initial compromise, and post-compromise tactics.",
+    "discussion": "アブストラクトでは、模擬環境の規模や構成、検知手段との比較、実環境での検証結果が示されていない。",
+    "discussionEn": "The abstract does not describe the scale or configuration of the simulated network, comparisons with detection tooling, or validation in real-world environments.",
+    "abstractJa": "攻撃者エミュレーションは、組織のセキュリティ態勢の評価や、専用環境における構造化された訓練・研究を支援するための、サイバーセキュリティ評価に欠かせない手順である。体系的で時間効率の良い評価を可能にするため、学術界と産業界の複数のアプローチが敵対的行動の自動化に取り組んできた。しかし、それらは自律性、戦術のカバレッジ、実環境への適用性の面で大きな制約を抱えている。その結果、大規模言語モデルが台頭している現在においても、攻撃者エミュレーションは依然として多大な人的労力とセキュリティの専門知識を要する手作業が中心である。本論文では、人気の攻撃者エミュレーションプラットフォームであるCalderaのオープンソースプラグインとして設計・実装された自動化された攻撃者エミュレーション手法であるBounty Hunterを提示する。これにより、幅広い戦術のカバレッジを提供しつつ、多面的な振る舞いを持つ攻撃者の自律的なエミュレーションが可能になる。そのため、検知されやすさの異なるレベルや、反復的なエミュレーションごとに異なる攻撃経路といった、多様な攻撃者の振る舞いを実現する。模擬企業ネットワークを自律的に侵害することで、Bounty Hunterは、対象についての事前知識なしに与えられた目標を達成する能力を示す。これには、事前侵害、初期侵害、事後侵害の攻撃戦術が含まれる。全体として、Bounty Hunterは、自律的で包括的かつ多面的な攻撃者エミュレーションを可能にし、研究者や実務者が現実的で時間効率の良いセキュリティ評価を行うこと、ならびに侵入検知、インシデント対応、フォレンジック分析に関する研究と訓練を支援する。",
+    "nextReads": [
+      {
+        "label": "MITRE ATT&CK: Design and Philosophy (2018)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2512.15228v1": {
+    "titleJa": "平衡吸着構造の直接生成による高スループット触媒スクリーニングの加速",
+    "domain": "structured",
+    "setting": null,
+    "task": "触媒スクリーニング",
+    "taskEn": "Catalyst Screening",
+    "proposedMethod": "DBCata",
+    "datasets": [
+      "Catalysis-Hub"
+    ],
+    "what": "周期的ブラウン橋の枠組みと等変グラフニューラルネットワークを組み合わせた深層生成モデルDBCataを提案している。未緩和構造とDFT緩和構造の間の低次元遷移多様体を学習し、エネルギーや力の明示的な情報を用いずに高精度な吸着幾何構造を生成する。",
+    "whatEn": "Proposes DBCata, a deep generative model combining a periodic Brownian-bridge framework with an equivariant graph neural network to learn a low-dimensional transition manifold between unrelaxed and DFT-relaxed adsorption structures, generating adsorption geometries without explicit energy or force information.",
+    "novel": "著者らは、エネルギーや力の明示的な情報を必要とせずに、未緩和構造からDFT緩和構造への遷移を生成的にモデル化する点を主張している。また、ハイブリッドな化学ヒューリスティックと自己教師ありの外れ値検出によって異常な予測を同定し、改良する点も新規性として挙げている。",
+    "novelEn": "The authors claim that DBCata models the transition from unrelaxed to DFT-relaxed structures without explicit energy or force information, and identifies and refines anomalous predictions via a hybrid chemical-heuristic and self-supervised outlier detection approach.",
+    "method": "周期的ブラウン橋の枠組みと等変グラフニューラルネットワークを統合し、未緩和構造とDFT緩和構造の間の低次元遷移多様体を確立する。学習後、生成された構造のうち異常な予測を、化学ヒューリスティックと自己教師ありの外れ値検出を組み合わせて同定し改良する。",
+    "methodEn": "Integrates a periodic Brownian-bridge framework with an equivariant graph neural network to establish a low-dimensional transition manifold between unrelaxed and DFT-relaxed structures; anomalous predictions are identified and refined via hybrid chemical-heuristic and self-supervised outlier detection.",
+    "validation": "Catalysis-Hubデータセットで原子間距離の平均絶対誤差（DMAE）0.035Åを報告し、これは現在の最先端の機械学習ポテンシャルモデルと比べて約3倍の改善だとしている。また、94%の事例でDFT精度を0.1 eV以内に改善できたと報告している。酸素還元反応向けの合金触媒のスクリーニングへの適用も示している。",
+    "validationEn": "On Catalysis-Hub, the reported interatomic distance MAE is 0.035 Å, described as nearly three times better than current state-of-the-art machine learning potential models; DFT accuracy within 0.1 eV is reported for 94% of instances, and an application to alloy catalyst screening for the oxygen reduction reaction is demonstrated.",
+    "discussion": "アブストラクトでは、比較した機械学習ポテンシャルモデルの具体名、DFT精度の改善に要する計算コスト、提案された合金触媒候補の実験的な検証が示されていない。異常予測の同定基準の詳細も記載されていない。",
+    "discussionEn": "The abstract does not name the baseline potentials, report the computational cost of the DFT refinement step, provide experimental validation of the proposed alloy candidates, or detail the criteria for identifying anomalous predictions.",
+    "abstractJa": "吸着エネルギーは、触媒の大規模スクリーニングのための重要な記述子である。しかし、広く利用されている機械学習原子間ポテンシャル（MLIP）の学習データは、主に平衡に近い構造から得られているため分布が限られており、信頼性の低い吸着構造や、その結果としての吸着エネルギー予測につながる。この文脈において、本論文ではDBCataを提示する。これは、周期的ブラウン橋の枠組みと等変グラフニューラルネットワークを統合した深層生成モデルであり、明示的なエネルギーや力の情報を必要とせずに、未緩和構造とDFTで緩和された構造の間に低次元の遷移多様体を確立する。学習後、DBCataは高い忠実度の吸着形状を効果的に生成し、Catalysis-Hubデータセットにおいて原子間距離の平均絶対誤差（DMAE）0.035Åを達成する。これは現在の最先端の機械学習ポテンシャルモデルと比べて約3倍優れた値である。さらに、化学ヒューリスティックと自己教師ありの外れ値検出を組み合わせたハイブリッドなアプローチにより異常な予測を同定して改良することで、94%の事例でDFT精度を0.1 eV以内に改善できる。DBCataのこの性能は、酸素還元反応のための効率的な合金触媒の高速な計算スクリーニングを加速させることを示しており、触媒設計と最適化のための強力なツールとしての可能性を強調している。",
+    "nextReads": [
+      {
+        "label": "Open Catalyst 2020 (OC20) Dataset and Community Challenges (2020)",
+        "id": null
+      },
+      {
+        "label": "E(n) Equivariant Graph Neural Networks (2021)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Networks: A Review of Methods and Applications (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2512.14958v1": {
+    "titleJa": "機械学習を用いたコネクテッド車両（IoV）における侵入検知",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CiCIoV2024"
+    ],
+    "what": "CiCIoV2024ベンチマークを用いて、DoS攻撃やなりすまし攻撃を含むCANバス上の悪意あるトラフィックを機械学習で分類する侵入検知システムの開発を目指している。攻撃種別と正常データの間に明確な構造的差異があるという初期的な知見を報告している。",
+    "whatEn": "Aims to develop a machine-learning intrusion detection system that classifies malicious CAN bus traffic (including DoS and spoofing attacks) using the CiCIoV2024 benchmark, reporting initial findings of a multi-class problem with structural differences between attack types and benign data.",
+    "novel": "アブストラクトでは、方法論上の新規性を明確に主張してはいない。攻撃種別と正常データの間に構造的な差異があることを初期的に確認し、機械学習モデルの基盤を与えるものとして位置づけている。",
+    "novelEn": "The abstract does not explicitly claim a methodological novelty; it frames the work as an initial study confirming structural differences between attack types and benign data as a foundation for ML models.",
+    "method": "CiCIoV2024ベンチマークのCANバストラフィックを対象に、車両パラメータを狙ったDoS攻撃やなりすまし攻撃を含む攻撃パターンを分析し、多クラス分類問題として機械学習モデルを構築する。",
+    "methodEn": "Analyzes attack patterns, including DoS and spoofing targeting vehicle parameters, in CAN bus traffic from the CiCIoV2024 benchmark, and frames the task as multi-class classification for machine learning models.",
+    "validation": "アブストラクトでは、攻撃種別と正常データの間に明確な構造的差異が見られたという初期的な所見のみが示されており、分類精度などの定量的な評価は報告されていない。",
+    "validationEn": "The abstract reports only initial findings of a clear structural difference between attack types and benign data; no classification metrics are reported.",
+    "discussion": "アブストラクトには、使用する分類器、性能指標、評価手順が示されていない。「初期的な所見」と記されており、システムの完成や評価は含まれていない。",
+    "discussionEn": "The abstract does not identify the classifiers, performance metrics, or evaluation procedure, and describes its findings as initial.",
+    "abstractJa": "コネクテッド・ビークル（IoV）は、接続性の強化とインテリジェントなシステムによって現代の交通を発展させてきた。しかし、この接続性の増大は、サービス拒否（DoS）攻撃やメッセージのなりすましといったサイバー攻撃に車両が晒される重大な脆弱性をもたらす。本プロジェクトは、CiCIoV2024ベンチマークデータセットを用いて悪意あるController Area Network（CAN）バストラフィックを分類する、機械学習ベースの侵入検知システムを開発することを目的とする。ガスペダル位置（Spoofing-GAS）、回転数（Spoofing-RPM）、速度（Spoofing-Speed）、ステアリングホイール（Spoofing-Steering_Wheel）といった重要な車両パラメータを狙ったDoS攻撃およびなりすまし攻撃を含む、さまざまな攻撃パターンを分析した。初期的な知見は、攻撃種別と正常データの間に明確な構造的差異がある多クラス分類問題であることを確認し、機械学習モデルのための強固な基盤を提供する。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Deep learning (2015)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2512.19725v1": {
+    "titleJa": "継続学習のための分布外検知：設計原則とベンチマーク",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "時間とともにデータが変化する環境で、モデルが信頼性と適応性を保つために、継続学習と分布外（OOD）検知を共に扱うことの重要性を論じている。この組み合わせに対する設計原則とベンチマークを検討する立場をとっている。",
+    "whatEn": "Discusses the need to jointly address continual learning and out-of-distribution (OOD) detection so that models remain reliable and adaptive in evolving data streams, framing design principles and benchmarking for this combination.",
+    "novel": "アブストラクトでは、継続学習と分布外検知を共に扱う必要性が強調されているが、具体的な新規性の主張は示されていない。",
+    "novelEn": "The abstract emphasizes the need to address continual learning and OOD detection jointly but does not state a specific novel method.",
+    "method": "アブストラクトの範囲では、具体的な手法は示されていない。継続学習とOOD検知の設計原則とベンチマークの検討が内容の中心である。",
+    "methodEn": "The abstract does not specify a concrete method; its content centers on design principles and benchmarking for combined continual learning and OOD detection.",
+    "validation": "アブストラクトには、ベンチマークの結果や定量的な評価は示されていない。",
+    "validationEn": "The abstract reports no benchmark results or quantitative evaluation.",
+    "discussion": "アブストラクトには、具体的な制約事項の記載はない。ベンチマークの対象となる手法やデータセットも示されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, and it does not identify the benchmarked methods or datasets.",
+    "abstractJa": "近年、多様な分野で機械学習モデルの開発が大きく進展している。これは、計算資源の増加、大規模データセット、深層学習アーキテクチャの台頭によるものである。マルウェア検知から自律走行まで、現代の機械学習システムは目覚ましい能力を示している。しかし、これらのモデルが変化し続ける現実の場面に展開されるにつれ、長期にわたって信頼性と適応性を維持する能力がますます重要になっている。例えば、現実世界では新しいマルウェアのファミリーが絶えず生まれており、自動運転車は異なる都市や気象条件で利用される。固定された環境で学習されたモデルは、展開後に遭遇する新たな条件に効果的に対応できない。実際、ほとんどの機械学習モデルは、学習データとテストデータが同一の未知の分布から独立同分布（i.i.d.）に抽出されるという仮定のもとで開発されている。この仮定はモデル開発と評価を単純化するが、データが時間とともに変化し予期しない入力がしばしば生じる多くの実世界の応用では成り立たない。新しいデータが現れるたびにモデルをゼロから再学習することは、計算コストが高く時間がかかり、資源が限られた環境では非現実的である。これらの制約は、過去の知識を忘れずにデータストリームから段階的に学習できるようにする継続学習（CL）と、新奇または異常な入力を識別して対応できるようにする分布外（OOD）検知の必要性を浮き彫りにしている。これら二つの課題を共に扱うことは、頑健で効率的かつ適応的なAIシステムを開発するうえで重要である。",
+    "nextReads": [
+      {
+        "label": "Overcoming catastrophic forgetting in neural networks (2017)",
+        "id": null
+      },
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2019)",
+        "id": null
+      },
+      {
+        "label": "GOOD: A Graph Out-of-Distribution Benchmark (2022)",
+        "id": null
+      }
+    ]
+  }
+}

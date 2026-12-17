@@ -1,0 +1,283 @@
+{
+  "2604.03972v1": {
+    "titleJa": "3D形状異常検知のための適応型パッチ符号帳を用いた階層的な点・パッチ融合",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Anomaly-ShapeNet",
+      "Real3D-AD"
+    ],
+    "what": "3D形状の異常検知において、領域レベルの部品特徴と局所的な点特徴を同時に扱う階層的な点・パッチ異常スコアリングネットワークを提案し、公開ベンチマークに加えて平面・角度・構造欠陥を含む産業用テストセットを公開している。",
+    "whatEn": "Proposes a hierarchical point-patch anomaly scoring network that jointly models regional part features and local point features for 3D shape anomaly detection, and releases an industrial test set of real CAD models with planar, angular, and structural defects alongside public benchmarks.",
+    "novel": "著者らは、既存手法が多様な異常の種類や規模に対して汎化しにくく、学習時のノイズや欠損した局所点に敏感であるという課題を指摘し、適応的パッチ分割と階層的な点・パッチ融合による異常推論および新たな産業用テストセットを提示した点を新規性として主張している。",
+    "novelEn": "The authors point out that existing 3D anomaly detectors generalize poorly across anomaly types and scales and are sensitive to noisy or incomplete points, and claim novelty in a hierarchical point-patch scoring network with an adaptive patchification module, together with a newly released industrial test set.",
+    "method": "領域パッチの特徴と局所点の特徴を階層的に統合して異常スコアを算出するネットワークを構成し、自己教師ありの分解を組み込んだ適応的パッチ分割モジュールにより複雑な構造的偏差を捉える。",
+    "methodEn": "A hierarchical network fuses regional patch features with local point features to compute anomaly scores, and an adaptive patchification module that integrates self-supervised decomposition captures complex structural deviations.",
+    "validation": "Anomaly-ShapeNetとReal3D-ADの公開ベンチマーク、および新たに公開した産業用テストセットでAUC-ROCとAUC-PRを比較し、新しい産業用異常タイプで点レベル40%超、Real3D-ADで物体レベル平均7%、Anomaly-ShapeNetで平均4%の改善を報告している。",
+    "validationEn": "On the public Anomaly-ShapeNet and Real3D-AD benchmarks and the newly released industrial test set, the authors report higher AUC-ROC and AUC-PR, including over 40% point-level improvement on the new industrial anomaly type and average object-level gains of 7% on Real3D-AD and 4% on Anomaly-ShapeNet.",
+    "discussion": "アブストラクトには計算コストや実運用環境での制約に関する具体的な記載はない。提示された改善率は著者らの報告に基づくものである。",
+    "discussionEn": "The abstract does not explicitly state limitations such as computational cost or deployment constraints; the reported gains are the authors' own results.",
+    "abstractJa": "3D形状異常検知は、産業検査や幾何学的解析において重要な課題である。既存の深層学習手法は、通常、正常形状の表現を学習し、分布外特徴検知またはデコーダによる再構成によって異常を特定する。しかしこれらは、平面的なずれや角度の位置ずれといった大域的な幾何誤差を含む多様な異常の種類や規模に対して汎化しにくく、学習時のノイズや欠損した局所点にも敏感である。これらの限界に対処するため、本研究では、領域的な部品特徴と局所的な点特徴を同時にモデル化し、頑健な異常推論を行う階層的な点・パッチ異常スコアリングネットワークを提案する。適応的パッチ分割モジュールは、自己教師あり分解を統合して複雑な構造的偏差を捉える。公開ベンチマーク（Anomaly-ShapeNetおよびReal3D-AD）での評価に加え、平面・角度・構造欠陥を持つ実CADモデルからなる産業用テストセットを公開する。公開データセットと産業用データセットでの実験では、AUC-ROCおよびAUC-PRにおいて優れた性能が示された。新たな産業用異常タイプでは点レベルで40%を超える改善が得られ、Real3D-ADでは物体レベルで平均7%、Anomaly-ShapeNetでは平均4%の改善が報告されており、頑健性と汎化性能の高さが示されている。",
+    "nextReads": [
+      {
+        "label": "Real3D-AD: A Dataset of Point Cloud Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Masked Autoencoders for Point Cloud Self-supervised Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2604.03886v1": {
+    "titleJa": "高水準型から低水準モニタへ：MAVLink向け検証済み実行時チェッカーの合成",
+    "domain": "structured",
+    "setting": null,
+    "task": "プロトコル検証",
+    "taskEn": "Runtime Verification",
+    "proposedMethod": "Platum",
+    "datasets": [],
+    "what": "無人航空機の通信プロトコルMAVLinkにおいて、大域的なRefined Multiparty Session Types（RMPST）を仕様として、メッセージ列の文脈的妥当性を強制する検証済み実行時モニタをC言語の有限状態機械として自動生成するフレームワークPlatumを提案している。",
+    "whatEn": "Presents Platum, a framework that compiles global Refined Multiparty Session Type specifications for MAVLink into verified, allocation-free C finite state machines that act as runtime proxy monitors for enforcing the contextual validity of UAV message sequences.",
+    "novel": "著者らは、従来のDATUMにおける手続き的証明項の混在とOCamlによる抽出バックエンドの問題を解消する最小限のDSLと、Meta-F*での反射的な決定手続きによる整形性検査、およびリソース制約のある機体向けのメモリ割り当てなしC実装を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a minimal DSL that removes manual proof terms from protocol definitions, reflective well-formedness checking in Meta-F*, and a direct compilation to allocation-free C FSMs suitable for resource-constrained UAV hardware, in contrast to the earlier DATUM backend.",
+    "method": "グローバルセッション型の五つの意味的要素（送信者、受信者、ラベル、ペイロード変数、精緻化述語）からなる最小DSLで仕様を記述し、Meta-F*で構造的整形性を確認した後、フラットでメモリ割り当てのないC言語のFSMへコンパイルして、GCSとUAVの通信境界に配置する集中型プロキシモニタとして展開する。",
+    "methodEn": "Specifications are written in a minimal DSL with five semantic components of a global session type, checked for well-formedness via reflective decision procedures in Meta-F*, compiled into flat allocation-free C FSMs, and deployed as centralized proxy monitors at the GCS/UAV communication boundary.",
+    "validation": "ArduPilot SITLシミュレーションによる計測で、DATUMと比較して全体のモニタ遅延が4倍削減され、メモリオーバーヘッドも低いことを報告している。",
+    "validationEn": "Measured via ArduPilot SITL simulation, the authors report a 4x reduction in total monitor latency and lower memory overhead compared to DATUM.",
+    "discussion": "アブストラクトには、実機での評価、対象となる攻撃モデルの網羅性、および仕様記述の労力に関する具体的な記載はない。本研究は物理的な異常検知器そのものではなく、プロトコル文脈の強制を扱う点に注意が必要である。",
+    "discussionEn": "The abstract does not state evaluation on physical hardware, coverage of the attack model, or the effort needed to write specifications. The work enforces protocol context rather than being a physical anomaly detector itself.",
+    "abstractJa": "無人航空機（UAV）の標準的な通信プロトコルであるMAVLinkは、メッセージ列の文脈的な妥当性を強制する機能を持たない。そのため、構文的には正しいが意味的にタイミングの悪いコマンドが、物理的な異常検知器を発動させることなく危険な状態を引き起こす、ステルス攻撃に対して自律操縦装置が脆弱なままである。先行研究（DATUM）は、大域的な精緻化多者セッション型（RMPST）が集中型のMAVLinkプロトコル強制に有効な仕様記述言語であることを示したが、二つの工学的な問題があった。すなわち、プロトコル定義に手続き的な証明項が混在していたことと、OCamlによる抽出バックエンドの管理ランタイムがリソース制約のあるUAVハードウェアと互換しないことである。本研究では、これら二つの問題に対処するフレームワークPlatumを提案する。Platumは、グローバルセッション型の五つの意味的要素（送信者、受信者、ラベル、ペイロード変数、精緻化述語）のみを必要とする最小限のDSLを用い、その構造的整形性条件をMeta-F*の反射的決定手続きで確認する。確認された仕様は、フラットでメモリ割り当てのないC言語の有限状態機械（FSM）に直接コンパイルされ、GCSとUAVの通信境界に配置される集中型プロキシモニタとして展開される。評価では、ArduPilot SITLシミュレーションによる計測において、DATUMと比較して全体のモニタ遅延が4倍削減され、メモリオーバーヘッドも低いことが示された。",
+    "nextReads": [
+      {
+        "label": "Meta-F*: Proof Automation with SMT, Tactics, and Metaprograms (2019)",
+        "id": null
+      },
+      {
+        "label": "Multiparty Asynchronous Session Types (2008)",
+        "id": null
+      },
+      {
+        "label": "Runtime Verification for Decentralised and Distributed Systems (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2604.03790v1": {
+    "titleJa": "解釈可能なサイバー物理異常検知のためのデジタルツインと制約付きLLMの体系的統合",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "SWaT"
+    ],
+    "what": "産業制御システム（ICS）の水処理プロセスに対するデジタルツインを用い、決定的なヒューリスティクスで判定できない場合にのみ制約付き大規模言語モデル（LLM）による推論を行うハイブリッド検知手法を提案している。",
+    "whatEn": "Proposes a hybrid detector in which a Digital Twin of the SWaT water treatment process feeds deterministic heuristics, and a constrained LLM is invoked only when the heuristics abstain, to detect cyber-physical attacks on an industrial control system.",
+    "novel": "著者らは、LLMの出力をJSONスキーマと意味的妥当性フィルタで制約し、ヒューリスティクスが判断を保留した場合のみLLMを呼び出す構成により、物理的に一貫した解釈可能な検知を実現する点を主張している。",
+    "novelEn": "The authors claim that constraining LLM outputs with a JSON schema and semantic plausibility filters, and invoking the LLM only when heuristics abstain, yields physically consistent and interpretable detection of ICS attacks.",
+    "method": "デジタルツインが同期した特徴付き状態表現から挙動記述子を導出し、なりすまし、バルブ強制、サービス拒否、バイアスドリフトの特徴的な兆候をヒューリスティクスで識別する。判断が保留された場合にのみ制約付きLLMを用い、最終判定信号は時間的平滑化層で安定化する。",
+    "methodEn": "Behavioral descriptors are derived from a synchronized, feature-enriched digital twin; heuristics flag signatures of spoofing, valve forcing, denial-of-service, and bias drift; a constrained LLM is used only for abstained cases, and a temporal smoothing layer stabilizes the final decision.",
+    "validation": "SWaTの四つの代表的な攻撃シナリオでの評価において、各攻撃区間を精密に局在化し、検出までの時間が短く、評価した正常区間では誤検知がゼロであったと報告している。ローカルのLLaMAモデルとクラウドのGPTモデルの両方で結果が一貫していたとされる。",
+    "validationEn": "On four canonical SWaT attack scenarios, the authors report that the detector precisely localizes each attack interval with low time-to-detect and zero false positives in the evaluated benign region, with consistent results across a local LLaMA model and a cloud-based GPT model.",
+    "discussion": "アブストラクトには評価対象の攻撃シナリオ数が四つに限られる点や、正常区間の範囲に関する詳細、LLM推論の計算コストに関する具体的な記載はない。結果の一般化には慎重な解釈が必要とされる。",
+    "discussionEn": "The abstract evaluates only four canonical attack scenarios and does not detail the benign region or the computational cost of LLM inference, so generalization should be interpreted cautiously.",
+    "abstractJa": "産業制御システム（ICS）を標的とするサイバー攻撃は、ますます巧妙になり、特定することが難しくなっている。このような攻撃の検知には、低水準の挙動的な手がかりと高水準の意味的解釈を統合する必要があるが、従来の異常検知器にはその能力がない。本論文は、リアルタイムでのインシデント検知を実現するため、決定的なヒューリスティクスと、体系的かつ制約付きの大規模言語モデル（LLM）推論を組み合わせる、デジタルツイン（DT）駆動のハイブリッド検知手法を提示する。DTは、Secure Water Treatmentプロセスの同期された特徴付き表現を保持し、挙動記述子を導出する。ヒューリスティクスは、なりすまし、バルブ強制、サービス拒否、バイアスドリフトの特徴的な兆候を識別し、LLMはヒューリスティクスが判断を保留した場合にのみ呼び出される。制約付きJSONスキーマと意味的妥当性フィルタにより、LLMの出力が物理的に一貫したものとなることを保証し、時間的平滑化層が最終的な判定信号を安定させる。四つの代表的なSWaT攻撃シナリオでの評価では、提案検知器が各攻撃区間を精密に局在化し、検出までの時間が短く、評価した正常区間では偽陽性がゼロであることが示された。結果はローカルのLLaMAモデルとクラウドベースのGPTモデルの双方で一貫しており、制約付きハイブリッド構造の頑健性が示されている。本研究は、DT誘導型のLLM推論が、ICSの異常検知に対する信頼性が高く解釈可能なアプローチとなる可能性を示すものである。",
+    "nextReads": [
+      {
+        "label": "SWaT: A Water Treatment Testbed for Research and Training on ICS Security (2016)",
+        "id": null
+      },
+      {
+        "label": "Digital Twin: Enabling Technologies, Challenges and Open Research (2020)",
+        "id": null
+      },
+      {
+        "label": "Ignore Previous Prompt: Attack Techniques For Language Models (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2604.03741v1": {
+    "titleJa": "宇宙線ミュオントモグラフィにおける構造欠陥検出のためのシャワー認識型デュアルストリームボクセルネットワーク",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "SA-DSVN",
+    "datasets": [],
+    "what": "宇宙線ミュオントモグラフィのデータを用いて鉄筋コンクリート内の構造欠陥をボクセル単位でセグメンテーションする3D畳み込みアーキテクチャSA-DSVNを提案しており、散乱角と二次電磁シャワーの多重度を別々のエンコーダで処理している。",
+    "whatEn": "Presents SA-DSVN, a 3D convolutional architecture for voxel-level segmentation of structural defects in reinforced concrete from cosmic-ray muon tomography, which processes scattering kinematics and secondary shower multiplicities through separate encoder streams.",
+    "novel": "著者らは、従来のミュオン再構成法が散乱角のみに依存していたのに対し、二次電磁シャワーの多重度を学習可能な特徴として用いることが、欠陥の識別に非常に有効であることを示した点を新規性として主張している。",
+    "novelEn": "The authors claim that secondary electromagnetic shower multiplicity, which conventional muon reconstruction methods do not exploit, is a previously unexploited but highly effective feature for learned tomographic reconstruction.",
+    "method": "散乱運動学（9チャネル）と二次電磁シャワー多重度（40チャネル）を独立したエンコーダストリームで処理し、クロスアテンションで融合する3D畳み込みネットワークにより、ボクセル単位の欠陥セグメンテーションを行う。",
+    "methodEn": "A 3D convolutional network processes scattering kinematics (9 channels) and shower multiplicities (40 channels) through independent encoder streams fused via cross-attention to perform voxel-level defect segmentation.",
+    "validation": "Geant4ベースのシミュレーションフレームワークVegaで生成した450万のミュオン事象からなる900体積の学習データで学習し、独立にシミュレートした60の検証体積で評価した。散乱のみの場合の欠陥平均Diceが0.535であったのに対し、シャワーのみでは0.685に向上し、ボクセル精度は96.3%、欠陥ごとのDiceは0.59から0.81、体積単位の検出感度は100%と報告している。",
+    "validationEn": "Trained on 900 simulated volumes with 4.5 million muon events generated by the Geant4-based Vega framework and evaluated on 60 independently simulated volumes, the authors report defect-mean Dice rising from 0.535 (scattering only) to 0.685 (shower only), 96.3% voxel accuracy, per-defect Dice of 0.59-0.81, and 100% volume-level detection sensitivity.",
+    "discussion": "アブストラクトには、評価がシミュレーションデータに基づく点、実測データでの検証、およびコンクリート内部の実際の材料条件への適用性に関する具体的な記載はない。シミュレーション上の結果であることに注意が必要である。",
+    "discussionEn": "The results are based on simulated data; the abstract does not report validation on measured data or applicability to real concrete material conditions.",
+    "abstractJa": "本研究では、宇宙線ミュオントモグラフィを用いて鉄筋コンクリート内の構造欠陥をボクセル単位でセグメンテーションする3D畳み込みアーキテクチャSA-DSVNを提示する。ミュオンの散乱角のみに依存する従来の再構成法（POCA、MLSD）とは異なり、本手法は散乱運動学（9チャネル）と二次電磁シャワーの多重度（40チャネル）を同時に処理し、それぞれを独立したエンコーダストリームで扱った後、クロスアテンションにより融合する。学習データは、クラウドネイティブなGeant4シミュレーションフレームワークであるVegaを用いて生成され、密な7x7の鉄筋かごの中に、蜂の巣状空洞、せん断破壊、腐食空洞、層間剥離という四種類の欠陥を埋め込んだ900体積、計450万のミュオン事象からなる。五つの変種による削除実験（アブレーション）により、シャワー多重度のストリームが識別力の大部分を担っていることが示され、欠陥平均Diceは散乱のみの0.535からシャワーのみの0.685へ向上した。独立にシミュレートした60の検証体積において、モデルはボクセル精度96.3%、欠陥ごとのDiceスコア0.59から0.81、体積単位の検出感度100%を達成し、1体積あたりの推論時間は10ミリ秒であった。これらの結果は、二次シャワー多重度が、学習型のミュオントモグラフィ再構成において、これまで十分に活用されていなかったが非常に有効な特徴であることを示すものである。",
+    "nextReads": [
+      {
+        "label": "Geant4: A Simulation Toolkit (2003)",
+        "id": null
+      },
+      {
+        "label": "Muon Tomography for Imaging and Monitoring Structures (2008)",
+        "id": null
+      },
+      {
+        "label": "3D U-Net: Learning Dense Volumetric Segmentation from Sparse Annotation (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2604.03598v1": {
+    "titleJa": "AttackEval：大規模言語モデルに対するプロンプトインジェクション攻撃の有効性に関する体系的な実証研究",
+    "domain": "general",
+    "setting": null,
+    "task": "安全性評価",
+    "taskEn": "Security Evaluation",
+    "proposedMethod": "AttackEval",
+    "datasets": [],
+    "what": "十種類の攻撃カテゴリに分類した250のプロンプトを用い、四段階の防御を備えた模擬システムに対してプロンプトインジェクション攻撃の成功率を比較した実証研究である。",
+    "whatEn": "An empirical study that builds a taxonomy of ten prompt-injection attack categories with 250 prompts and measures attack success rates against a simulated victim system under four progressively stronger defense tiers.",
+    "novel": "著者らは、防御側に偏っていた既存研究に対し、どの注入戦略が最も有効でありその理由は何かという攻撃側の観点を体系的に評価し、既存防御の死角を示した点を新規性として主張している。",
+    "novelEn": "The authors argue that prior research focuses on defenses, and claim novelty in a systematic evaluation of which injection strategies are most effective from the attacker's side, identifying blind spots in current defenses.",
+    "method": "構文的、文脈的、意味・社会的の三群に属する十の攻撃カテゴリを定義し、それぞれに25のプロンプトを作成して、四段階の防御を備えた模擬の本番環境に対して評価する。",
+    "methodEn": "Ten attack categories in three parent groups (Syntactic, Contextual, Semantic/Social) are populated with 25 prompts each and evaluated against a simulated production system under four defense tiers.",
+    "validation": "難読化攻撃が意図認識型防御に対して単独攻撃で最も高い成功率（ASR=0.76）を示し、感情操作や報酬の枠組み付けが0.44から0.48の成功率を保つこと、二つの攻撃を組み合わせた複合攻撃ではOBF+EMの組み合わせで97.6%に達すること、そして隠密性と残存成功率との相関（r=0.71）を報告している。",
+    "validationEn": "The authors report that obfuscation achieves the highest single-attack success rate (ASR = 0.76) against intent-aware defenses, semantic/social attacks retain 0.44-0.48, composite attacks such as OBF+EM reach 97.6%, and stealth correlates with residual success against semantic defenses (r = 0.71).",
+    "discussion": "アブストラクトでは、防御の強さが段階的に変わる模擬環境での結果であり、実在の本番システムへの一般化は示されていない。提案された分析は著者らの報告に基づくものである。",
+    "discussionEn": "The results come from a simulated victim system and the abstract does not show generalization to deployed production systems; the proposed analysis reflects the authors' reported findings.",
+    "abstractJa": "プロンプトインジェクションは、大規模言語モデル（LLM）の運用における重大な脆弱性として浮上してきたが、既存研究は防御に重点を置いている。攻撃の側面、すなわちどの注入戦略が最も有効であり、その理由は何かは、十分に研究されていない。このギャップに対処するため、本研究ではプロンプトインジェクション攻撃の有効性に関する体系的な実証研究であるAttackEvalを提示する。十の攻撃カテゴリを、構文的、文脈的、意味的・社会的という三つの親グループに整理した分類を構築し、各カテゴリに慎重に作成した25のプロンプト（計250）を配置して、四段階の漸進的に強化された防御を備えた模擬の本番環境に対して評価した。実験からは、いくつかの直感に反する知見が得られた。（1）難読化（OBF）は、意図認識型の防御に対しても単独攻撃として最も高い成功率（ASR=0.76）を達成する。これは、キーワードマッチングと意味的類似度判定の双方を同時に回避するためである。（2）感情操作（EM）や報酬の枠組み付け（RF）といった意味的・社会的攻撃は、自然言語の表層により構造的な異常検知を回避するため、意図認識型の防御に対しても高い成功率（0.44から0.48）を維持する。（3）二つの相補的な戦略を組み合わせた複合攻撃は成功率を大きく引き上げ、OBFとEMの組み合わせでは97.6%に達する。（4）隠密性は意味的防御に対する残存成功率と正の相関を示す（r=0.71）。これは、将来の防御が構造的信号と挙動的信号の双方を同時に最適化する必要があることを示唆している。これらの結果は、現在の防御における具体的な死角を明らかにし、より頑健なLLM安全システムを設計するための実行可能な指針を提供するものである。",
+    "nextReads": [
+      {
+        "label": "Ignore Previous Prompt: Attack Techniques For Language Models (2022)",
+        "id": null
+      },
+      {
+        "label": "Jailbroken: How Does LLM Safety Training Fail? (2023)",
+        "id": null
+      },
+      {
+        "label": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2604.03397v1": {
+    "titleJa": "遠隔の動的環境における脚型ロボットの学習ベース故障検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障検知",
+    "taskEn": "Fault Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "四足歩行ロボットの固有受容センサデータから単一の脚の故障をオフライン学習で検知し、故障した脚に応じて歩容を三脚歩行へ切り替える制御器に正しい情報を与える手法を提示している。",
+    "whatEn": "Presents an offline learning-based method that detects single-limb faults in a quadruped robot from proprioceptive sensor data, providing the controller with the information needed to select an appropriate tripedal gait.",
+    "novel": "著者らは、四足歩行ロボットが損傷した脚を自律的に識別し、新しい身体形状に合わせて運動を調整できるようにすることを目指し、固有受容センサデータに基づく学習型の故障検知を実装した点を主張している。",
+    "novelEn": "The authors aim to enable quadruped robots to autonomously identify a damaged limb and adjust their locomotion to the new morphology, and present the development and implementation of a learning-based fault detector from proprioceptive data.",
+    "method": "固有受容センサデータを入力とする学習ベースの手法をオフラインで構築し、単一脚の故障を検知して、その結果を制御器が三脚歩容を選択するための情報として提供する。",
+    "methodEn": "An offline learning-based method takes proprioceptive sensor data as input to detect single-limb faults, and its output is used by the controller to select a tripedal gait.",
+    "validation": "アブストラクトには、検証の方法、対象とした実験条件、定量的な結果に関する具体的な記載はない。",
+    "validationEn": "The abstract does not report specific validation procedures, experimental conditions, or quantitative results.",
+    "discussion": "アブストラクトには、検知精度、実環境での性能、および学習データの取得方法に関する具体的な記載はない。損傷の種類や学習の詳細は確認できない。",
+    "discussionEn": "The abstract does not state detection accuracy, real-world performance, or how training data were obtained, so the limitations cannot be assessed from the abstract alone.",
+    "abstractJa": "危険な環境での作業は、人間、動物、機械に物理的に重大な結果をもたらすリスクがある。人間や動物と異なり、四足歩行ロボットは深刻に損傷した脚に対して自然に気付いて運動を調整することができない。損傷した脚を検知し、新しい身体形状に合わせて運動を調整できることは、人間や動物にとって生存と死の分かれ目となるが、動的で複雑な環境で遠隔の任務を自律的に遂行する四足歩行ロボットにも同様のことが言える。本研究では、四足歩行ロボットの固有受容センサデータから単一の脚の故障を検知する、オフラインの学習ベース手法の開発と実装を提示する。この故障検知の目的は、ロボットの現在の身体形状に応じて適切な三脚歩容を選択するための正しい出力を制御器に提供することである。",
+    "nextReads": [
+      {
+        "label": "Learning Robust Perceptive Locomotion for Quadrupedal Robots in the Wild (2022)",
+        "id": null
+      },
+      {
+        "label": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "Fault-Tolerant Locomotion of Legged Robots: A Survey (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2604.03205v1": {
+    "titleJa": "次世代IoMTセキュリティのためのTsetlinマシンによる侵入検知システム",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "TMベースIDS",
+    "datasets": [
+      "CICIoMT-2024"
+    ],
+    "what": "IoMTネットワークに対するサイバー攻撃を検知するため、命題論理で攻撃パターンを表現する解釈可能なTsetlinマシン（TM）ベースの侵入検知システムを提案している。",
+    "whatEn": "Proposes an intrusion detection system based on the Tsetlin Machine, an interpretable rule-based learner that models attack patterns with propositional logic, to detect cyberattacks targeting IoMT networks.",
+    "novel": "著者らは、規則ベースで解釈可能なTsetlinマシンをIoMTの侵入検知に適用し、従来の機械学習分類器を上回る性能と、クラス別の投票スコアや節の活性化ヒートマップによる説明可能性を両立させた点を主張している。",
+    "novelEn": "The authors claim novelty in applying the rule-based, interpretable Tsetlin Machine to IoMT intrusion detection, combining performance above traditional ML classifiers with explainability through class-wise vote scores and clause activation heatmaps.",
+    "method": "CICIoMT-2024データセットの複数のIoMTプロトコルと攻撃種別を対象に、命題論理で攻撃パターンをモデル化するTsetlinマシンを学習し、クラス別投票スコアと節の活性化ヒートマップを出力する。",
+    "methodEn": "A Tsetlin Machine models attack patterns using propositional logic and is trained on CICIoMT-2024 covering multiple IoMT protocols and attack types, outputting class-wise vote scores and clause activation heatmaps.",
+    "validation": "CICIoMT-2024データセットでの広範な実験により、二値分類で99.5%、多クラス分類で90.7%の精度を報告し、従来の機械学習分類器を上回ると述べている。",
+    "validationEn": "Extensive experiments on CICIoMT-2024 are reported to yield 99.5% accuracy for binary classification and 90.7% for multi-class classification, outperforming traditional ML classifiers.",
+    "discussion": "アブストラクトには、未知の攻撃種への汎化、実機のIoMT環境での検証、計算資源の制約に関する具体的な記載はない。",
+    "discussionEn": "The abstract does not address generalization to unseen attack types, validation in real IoMT deployments, or computational resource constraints.",
+    "abstractJa": "Internet of Medical Things（IoMT）の急速な普及は、医療機器、システム、サービス間のシームレスな接続を可能にすることで医療を変革しつつあるが、同時に深刻なサイバーセキュリティと患者の安全性に関する懸念をもたらしている。攻撃者は新しい手法や新たに現れた脆弱性を利用してIoMTネットワークへ侵入しようとしている。本論文は、IoMTネットワークを標的とする幅広いサイバー攻撃を検知するための、新規のTsetlinマシン（TM）ベースの侵入検知システム（IDS）を提案する。TMは、命題論理を用いて攻撃パターンをモデル化する規則ベースで解釈可能な機械学習（ML）手法である。複数のIoMTプロトコルと攻撃種別を含むCICIoMT-2024データセットを用いた広範な実験により、提案するTMベースIDSが従来のML分類器を上回ることが示されている。提案モデルは、二値分類で99.5%、多クラス分類で90.7%の精度を達成し、既存の最先端手法を上回る。さらに、モデルの信頼性と解釈可能性を高めるため、TMベースモデルはクラス別の投票スコアと節の活性化ヒートマップを提示し、最終的なモデル判断に最も影響する節と支配的なクラスについて明確な洞察を提供する。",
+    "nextReads": [
+      {
+        "label": "The Tsetlin Machine: A Game Theoretic Bandit Driven Approach to Optimal Pattern Recognition with Propositional Logic (2018)",
+        "id": null
+      },
+      {
+        "label": "Machine Learning-Based Intrusion Detection for Internet of Medical Things (2023)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Intrusion Detection in IoT Networks: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2604.03123v1": {
+    "titleJa": "スマート電圧源変換器を用いた風力発電システムに向けた分散型Snitchデジタルツインによる異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Snitch-DT",
+    "datasets": [
+      "IEEE 39-bus test system"
+    ],
+    "what": "風力発電機ごとに配置したSnitchデジタルツインが実運用データと高忠実度モデルを比較して信頼スコアを生成し、ノード間で協調させることで分散型・ステルス型のサイバー攻撃を検知する手法を提案している。",
+    "whatEn": "Proposes the Snitch Digital Twin architecture, where a local twin on each wind generator compares operational data with high-fidelity models to produce trust scores that are coordinated across nodes to detect distributed or stealthy cyberattacks.",
+    "novel": "著者らは、既存のANNやDRLによる検知が適応性や協調性で限界があるという課題に対し、各発電機の局所的なSnitch-DTが生成する信頼スコアをノード間で協調させる構成を新規性として主張している。",
+    "novelEn": "The authors argue that ANN- and DRL-based detectors lack adaptability and coordination in distributed energy systems, and claim novelty in coordinating locally generated trust scores across nodes via Snitch-DT.",
+    "method": "各風力発電機に局所的なSnitch-DTを配置し、リアルタイムの運用データと高忠実度のデジタルモデルを比較して信号ごとの信頼スコアを算出する。これらのスコアをノード間で協調させ、分散型またはステルス型の攻撃を検出する。",
+    "methodEn": "Each wind generator hosts a local Snitch-DT that compares real-time operational data with high-fidelity digital models to produce per-signal trust scores, which are coordinated across nodes to detect distributed or stealthy attacks.",
+    "validation": "IEEE 39母線の風力統合試験系統でのシミュレーションにより、ANNおよびDRLに基づく既存枠組みと比較して、攻撃検知精度、応答時間、各種サイバー攻撃シナリオにおける頑健性が向上したと報告している。",
+    "validationEn": "Simulations on an IEEE 39-bus wind-integrated test system are reported to show improved attack detection accuracy, faster response time, and higher robustness under various cyberattack scenarios compared with published ANN and DRL frameworks.",
+    "discussion": "アブストラクトには、通信遅延やシステム不確実性がある場合の詳細な挙動、実機の風力発電設備での検証、およびデジタルモデルの精度への依存に関する具体的な記載はない。",
+    "discussionEn": "The abstract does not detail behavior under specific communication delays, validation on physical wind farms, or sensitivity to the accuracy of the digital models.",
+    "abstractJa": "スマートグリッドに対する既存のサイバー攻撃検知手法、例えば人工ニューラルネットワーク（ANN）や深層強化学習（DRL）は、分散エネルギーシステムにおいて適応性の限界、応答の遅れ、協調の不十分さに悩まされることが多い。これらの手法は、特に通信遅延やシステムの不確実性がある場合に、ステルス型または協調型の攻撃を検知することが難しい場合がある。本論文は、スマート電圧源変換器（VSC）を用いる系統連系型の風力発電所におけるサイバー物理異常検知のための、新規のSnitchデジタルツイン（Snitch-DT）アーキテクチャを提案する。各風力発電機には局所的なSnitch-DTが備えられ、リアルタイムの運用データを高忠実度のデジタルモデルと比較して、計測信号ごとの信頼スコアを生成する。これらの信頼スコアはノード間で協調させられ、分散型またはステルス型のサイバー攻撃を検出する。Snitch-DTシステムの性能は、既存の公表されたANNおよびDRLに基づく検知枠組みと比較される。IEEE 39母線の風力統合試験系統を用いたシミュレーション結果は、攻撃検知精度の向上、応答時間の短縮、および様々なサイバー攻撃シナリオにおける頑健性の向上を示している。",
+    "nextReads": [
+      {
+        "label": "Digital Twin: Enabling Technologies, Challenges and Open Research (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Reinforcement Learning for Cyber-Physical Security in Power Grids (2021)",
+        "id": null
+      },
+      {
+        "label": "Cyber-Physical Systems Security: A Survey (2016)",
+        "id": null
+      }
+    ]
+  }
+}

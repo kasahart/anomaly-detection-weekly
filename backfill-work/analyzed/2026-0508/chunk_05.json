@@ -1,0 +1,212 @@
+{
+  "2605.08202v1": {
+    "titleJa": "選択的正則化を伴う拡散モデルベースのOOD検知によるオフライン強化学習：一様な罰則化を超えて",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "DOSER",
+    "datasets": [],
+    "what": "オフライン強化学習において、分布外（OOD）行動の価値を過大評価する問題に対処するため、拡散モデルによるOOD検知と選択的正則化を組み合わせたDOSERを提案している。既存手法は未知サンプルを一様に罰則化するためOOD行動を正確に識別できず、有益な探索を抑制しうるという課題を指摘している。",
+    "whatEn": "Addresses overestimation of out-of-distribution (OOD) action values in offline reinforcement learning, where uniform penalization of unseen samples misidentifies OOD actions and may suppress beneficial exploration. Proposes DOSER, which combines diffusion-based OOD detection with selective regularization.",
+    "novel": "著者らは、未知サンプルを一様に罰則化する従来手法を超え、OOD行動を有益なものと有害なものに区別して扱う点を主張している。拡散モデルの単一ステップのノイズ除去による復元誤差をOOD指標として用いる点も特徴とされている。",
+    "novelEn": "The authors claim novelty in moving beyond uniform penalization by distinguishing beneficial from detrimental OOD actions, selectively suppressing risky actions while encouraging exploration of high-potential ones, using single-step denoising reconstruction error from diffusion models as the OOD indicator.",
+    "method": "行動方策と状態分布をそれぞれ捉える2つの拡散モデルを学習し、単一ステップのノイズ除去による復元誤差をOOD指標とする。方策最適化の際には予測される遷移を評価し、リスクの高いOOD行動を選択的に抑制しつつ有望な行動の探索を促す。",
+    "methodEn": "Trains two diffusion models to capture the behavior policy and state distribution, using single-step denoising reconstruction error as the OOD indicator. During policy optimization, it evaluates predicted transitions to selectively suppress risky OOD actions while encouraging exploration of high-potential ones.",
+    "validation": "理論面では、DOSERがγ-縮小写像であり、有界な価値推定をもつ一意の不動点を持つことを示し、モデル近似およびOOD検知誤差の下で最適方策に対する漸近的な性能保証を与えるとしている。実験では広範なオフラインRLベンチマークにおいて、特に準最適データセットで先行手法を一貫して上回ったと報告している。",
+    "validationEn": "Theoretically, the authors state that DOSER is a γ-contraction with a unique fixed point and bounded value estimates, and give an asymptotic performance guarantee relative to the optimal policy under model approximation and OOD detection errors. Empirically, they report consistently superior performance over prior methods across extensive offline RL benchmarks, especially on suboptimal datasets.",
+    "discussion": "アブストラクトには、比較に用いたベンチマーク名や具体的な数値結果、2つの拡散モデルの計算コストや学習の詳細は記載されていない。理論的保証はモデル近似誤差とOOD検知誤差を前提としている。",
+    "discussionEn": "The abstract does not name the specific benchmarks or report numerical scores, nor the compute cost or training details of the two diffusion models. The theoretical guarantee is conditional on model approximation and OOD detection errors.",
+    "abstractJa": "オフライン強化学習は、分布外（OOD）行動の価値を過大評価するという重大な課題に直面している。既存手法は未知のサンプルを罰則化することでこの問題を緩和するが、OOD行動を正確に識別できず、行動方策のサポート範囲を超える有益な探索を抑制してしまうことがある。OODサンプルを異なる特性ごとに区別するためのいくつかの手法も提案されてきたが、一般にデータ分布に関する制約的な仮定に依存しており、識別能力には限界がある。この問題に対処するため、我々は一様な罰則化を超える新しい枠組みDOSER（Diffusion-based OOD Detection and Selective Regularization）を提案する。DOSERは2つの拡散モデルを学習して行動方策と状態分布を捉え、単一ステップのノイズ除去による復元誤差を信頼できるOOD指標として用いる。方策最適化の際には、予測される遷移を評価することで有益なOOD行動と有害なOOD行動をさらに区別し、リスクの高い行動は選択的に抑制しつつ、潜在的に有望な行動の探索は促進する。理論的には、DOSERがγ-縮小写像であり、有界な価値推定をもつ一意の不動点を持つことを示す。さらに、モデル近似およびOOD検知誤差の下で、最適方策に対する漸近的な性能保証を与える。広範なオフラインRLベンチマークにおいて、DOSERは特に準最適データセットにおいて、先行手法に対して一貫して優れた性能を達成する。",
+    "nextReads": [
+      {"label": "Conservative Q-Learning for Offline Reinforcement Learning (2020)", "id": "2006.04779"},
+      {"label": "Diffusion-QL: Diffusion Policies as an Expressive Policy Class for Offline Reinforcement Learning (2022)", "id": "2208.06193"},
+      {"label": "Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems (2020)", "id": null}
+    ]
+  },
+  "2605.04262v1": {
+    "titleJa": "合成繊維ロープの余寿命推定のための画像データセット",
+    "domain": "image",
+    "setting": null,
+    "task": "余寿命推定",
+    "taskEn": "Remaining Useful Life Estimation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "合成繊維ロープ（SFR）の余寿命（RUL）推定のため、制御された繰返し疲労負荷の下で劣化ライフサイクル全体を捉えた約34,700枚の高解像度画像データセットを提示している。各画像には経過サイクル数が注釈され、RUL算出や視覚ベースの状態監視・予後予測アルゴリズムのベンチマークとしての利用が意図されている。",
+    "whatEn": "Presents an image dataset of about 34,700 high-resolution images capturing the complete degradation lifecycle of synthetic fibre ropes under controlled cyclic fatigue. Each image is annotated with elapsed cycle count to enable RUL computation and to serve as a benchmark for vision-based condition monitoring and prognostics.",
+    "novel": "著者らは、制御された繰返し疲労下でSFRの劣化過程全体を網羅する画像データセットが、公開されたものとして存在しないと指摘し、その空白を埋める新規データセットを提示したと主張している。",
+    "novelEn": "The authors note that no publicly available image dataset captures the full degradation lifecycle of synthetic fibre ropes under controlled cyclic fatigue, and claim to fill this gap with a novel dataset.",
+    "method": "11本のDyneema SK75/78高弾性率ポリエチレン（HMPE）ロープを、シーブ曲げ試験台で7段階の軸荷重（60 kNから280 kN）により破断まで繰返し疲労させた。一定のシーブ往復回数ごとに、ロープの断面の異なる位置で10枚の画像を撮影し、経過サイクル数を注釈している。",
+    "methodEn": "Eleven Dyneema SK75/78 HMPE rope samples were cycled to mechanical failure on a sheave-bend test stand at seven axial load levels from 60 kN to 280 kN. After each fixed number of sheave cycles, ten images were captured at different cross-sectional positions, each annotated with its elapsed cycle count.",
+    "validation": "摘要では、約34,700枚という規模と、695サイクルから8,340サイクルに及ぶ疲労寿命が報告されている。ただし、このデータセットを用いたRULモデルや画像モデルのベンチマーク結果は摘要には記載されていない。",
+    "validationEn": "The abstract reports the dataset scale (about 34,700 images from 11 ropes and 7 load levels) and fatigue lifetimes from 695 to 8,340 cycles, but does not report benchmark results of any RUL or vision model trained on it.",
+    "discussion": "アブストラクトには、撮影条件（照明やカメラ構成）、データの公開方法、既存の画像ベースRULモデルによるベースライン結果は記載されていない。データは1種類の繊維ロープと制御された疲労条件から得られたものであり、摘要からの推測として、他のロープや実運用条件への適用範囲は限定される可能性がある。",
+    "discussionEn": "The abstract does not describe imaging conditions, data release terms, or baseline results from existing image-based RUL models. The data come from one rope material under controlled fatigue; by inference from the abstract, transfer to other ropes or service conditions may be limited.",
+    "abstractJa": "合成繊維ロープ（SFR）の余寿命（RUL）推定は、オフショアクレーン、風力タービンの設置、重量物のハンドリングといった用途における安全な運用に不可欠であり、ロープの破断は壊滅的な安全事故や高額な稼働停止につながりかねない。データ駆動型の状態監視への研究関心が高まっているにもかかわらず、制御された繰返し疲労負荷の下でSFRの劣化ライフサイクル全体を捉えた、一般に利用可能な画像データセットは存在しない。この空白を埋めるため、本研究ではシーブ曲げ試験台で7段階の軸荷重（60 kNから280 kN）により繰返し疲労を与えた、11本のDyneema SK75/78高弾性率ポリエチレン（HMPE）ロープ試験体から得られた、約34,700枚の高解像度画像からなる新規画像データセットを提示する。ロープは機械的破断に至るまで負荷され、疲労寿命は695サイクルから8,340サイクルに及んだ。一定回数のシーブ往復ごとに（点検バースト）、ロープの断面の異なる位置で10枚の画像を撮影し、ロープ全使用寿命にわたる表面劣化を空間的に代表するサンプリングを行った。各荷重で得られた画像には経過サイクル数が注釈されており、系列内の任意のロープについてRULを直接算出できる。本データセットは、RUL回帰、損傷進行モデリング、異常検知、荷重条件付きの予後予測を含む幅広い機械学習タスクを支援することを目的としている。本データセットは、SFRの視覚ベース状態監視および予後予測アルゴリズムの開発と比較のためのベンチマーク資源として位置づけられている。",
+    "nextReads": [
+      {"label": "Remaining useful life estimation in prognostics using deep convolution neural networks (2018)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": "1901.03407"}
+    ]
+  },
+  "2605.04250v2": {
+    "titleJa": "バイナリ画像ベースの侵入検知によるOT網の検知：SPHBIのIoTからModbus TCPへの拡張",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "SPHBI",
+    "datasets": [
+      "CIC Modbus 2023"
+    ],
+    "what": "IoT向けに提案されたバイナリ画像ベースの侵入検知手法SPHBIを、SCADA環境のModbus TCPへ拡張し、プロトコル深度の異なる5つのアプローチをCIC Modbus 2023データセットで評価している。ヘッダ情報のみでは二値分類精度が低く、アプリケーション層の8バイトを加えると大きく改善すると報告している。",
+    "whatEn": "Extends the Single Packet Header Binary Image (SPHBI) intrusion detection methodology from IoT to Modbus TCP, evaluating five approaches spanning increasing protocol depth on the CIC Modbus 2023 dataset.",
+    "novel": "著者らは、IoTトラフィックで有効だったヘッダレベルの異質性が均質なSCADA環境には存在しないことを示し、アプリケーション層の少量の情報を加えることで、資源の限られたOTエッジ機器に適した軽量なパケット単位の分類が可能になると主張している。",
+    "novelEn": "The authors argue that header-level heterogeneity exploited in IoT traffic is absent in uniform SCADA environments, so adding a few bytes of application-layer information is needed, yielding a lightweight per-packet classifier suited to resource-constrained OT edge devices.",
+    "method": "単一パケットのヘッダをバイナリ画像として表現し、TCP/IPヘッダのみからアプリケーション層の8バイトを加えるまで、プロトコル深度の段階的に異なる5つのアプローチを比較する。最良のアプローチでは9クラスの多クラス分類を行う。",
+    "methodEn": "Represents single packets as binary images and compares five approaches spanning increasing protocol depth, from TCP/IP headers alone to adding eight bytes of application-layer information. The best approach performs nine-class multiclass classification.",
+    "validation": "CIC Modbus 2023（1,140万パケット、検出可能な攻撃8種）で評価し、TCP/IPヘッダのみでは二値精度51.8%、アプリケーション層の8バイトを加えると98.1%（63パラメータ）と報告している。最良の手法は9クラスで94.4%±2.2ppの多クラス精度（95%信頼区間［92.9%, 95.9%］、10シード）を達成し、そのパラメータ数は56,873でResNet50ベースの同程度の手法より約430倍少ないとしている。検出可能な攻撃の7種は再現率94%を超えたが、リプレイ攻撃は単一パケット手法では構造的に検出できないとしている。",
+    "validationEn": "On the CIC Modbus 2023 dataset (11.4 million packets, eight detectable attack types), TCP/IP headers alone reach 51.8% binary accuracy, while adding eight application-layer bytes reaches 98.1% with 63 parameters. The best approach reports 94.4% ± 2.2pp nine-class multiclass accuracy (95% CI [92.9%, 95.9%], 10 seeds) with 56,873 parameters, about 430 times fewer than comparable ResNet50-based approaches; seven of eight attack types exceed 94% recall, while replay attacks are reported as structurally undetectable by any single-packet method.",
+    "discussion": "摘要はリプレイ攻撃が単一パケットに基づく手法では構造的に検出できないと明記しており、検出の限界は単一パケット手法に限定されている。学習時のラベル付与手順の詳細や、他のOTデータセットでの汎化は記載されていない。複数クラスの評価から、学習にはラベル付きの攻撃クラスが用いられたと推測される。",
+    "discussionEn": "The abstract explicitly states that replay attacks remain undetectable by any single-packet method. It does not describe labeling or training procedures in detail, nor generalization to other OT datasets. The multiclass evaluation suggests labeled attack classes were used for training, which is an inference.",
+    "abstractJa": "本論文は、Single Packet Header Binary Image（SPHBI）侵入検知手法をIoTからModbus TCPへ拡張し、プロトコル深度の勾配にわたる5つのアプローチを、CIC Modbus 2023データセット（1,140万パケット、検出可能な攻撃種8種）で評価する。TCP/IPヘッダのみでは二値精度がわずか51.8%にとどまり、IoTトラフィックで活用されていたヘッダレベルの異質性は、均質なSCADA環境には存在しないことが確認される。アプリケーション層の情報8バイトを追加すると、わずか63パラメータで二値精度は98.1%に向上し、資源の限られたOTエッジ機器でのパケット単位の分類に直接関連する。最良のアプローチは、9クラスにわたる多クラス精度94.4%±2.2pp（95%信頼区間［92.9%, 95.9%］、10シード）を達成し、そのパラメータ数は56,873である。これは同程度のResNet50ベースのアプローチより約430倍少ない。クラス別の再現率分析では、検出可能な8種の攻撃のうち7種が94%を超える再現率で識別される一方、リプレイ攻撃は単一パケットに基づくいかなる手法でも構造的に検出できないことが示された。",
+    "nextReads": [
+      {"label": "Deep Residual Learning for Image Recognition (2016)", "id": "1512.03385"},
+      {"label": "CIC Modbus 2023: Modbus/TCP intrusion detection dataset (2023)", "id": null},
+      {"label": "The Single Packet Header Binary Image (SPHBI) methodology for IoT intrusion detection (2025)", "id": null}
+    ]
+  },
+  "2605.08191v1": {
+    "titleJa": "対称的な平滑化を用いた頑健な分布外検知フレームワーク",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "ROSS",
+    "datasets": [
+      "CIFAR-10",
+      "CIFAR-100",
+      "ImageNet"
+    ],
+    "what": "敵対的攻撃に対して脆弱な既存のOOD検知器の問題に対し、ベースラインのOOD検知スコアにメディアンスムージングを適用し、そのスコアの局所的な不安定性を利用するポストホック検知器ROSSを提案している。OODサンプルは摂動下で不安定性が高いという観察に基づいている。",
+    "whatEn": "Proposes ROSS, a post-hoc OOD detector that applies median smoothing to baseline detection scores and uses the local instability of those scores under noise to improve robustness against adversarial attacks.",
+    "novel": "著者らは、先行研究と異なり、スコアを最小化する攻撃と最大化する攻撃の双方に対して強い対称的な頑健性を実現する点を主張している。また、メディアンスムージングのために生成したノイズ付きサンプルを、ベーススコアの局所的な不安定性の定量化に再利用する点も挙げている。",
+    "novelEn": "The authors claim symmetric robustness that performs strongly against both score-minimising and score-maximising attacks, unlike prior work, and reuse the noisy samples generated for median smoothing to quantify the local instability of the base score.",
+    "method": "ベースラインのOOD検知スコアにメディアンスムージングを適用し、生成したノイズ付きサンプルを用いてスコアの局所的な不安定性を測定する。OODサンプルは摂動下で不安定性が高いという観察に基づき、その不安定性を用いて分布内（ID）とOODのサンプルを区別する。",
+    "methodEn": "Applies median smoothing to baseline OOD scores, reuses the noisy samples to measure the local instability of each score, and uses the observation that OOD samples are more unstable under perturbation to separate in-distribution from OOD inputs.",
+    "validation": "CIFAR-10、CIFAR-100、ImageNetにおける広範な実験により有効性を示したと報告している。敵対的攻撃に対する頑健性では、先行手法を最大40 AUROCポイント上回り、最先端の頑健性を達成したとしている。",
+    "validationEn": "Extensive experiments on CIFAR-10, CIFAR-100, and ImageNet are reported, with the authors stating state-of-the-art robustness and outperformance of prior methods by up to 40 AUROC points.",
+    "discussion": "アブストラクトには、非敵対的（クリーン）な条件での検知性能や、平滑化に用いるノイズ付きサンプル数による推論時の計算負荷は具体的に記載されていない。クリーン精度と敵対的精度のバランスに言及しているが、数値は示されていない。",
+    "discussionEn": "The abstract refers to balancing clean and adversarial accuracy but gives no clean-performance numbers. It also does not report the inference overhead from the number of noisy samples used for smoothing.",
+    "abstractJa": "信頼性の高い分布外（OOD）検知は、機械学習システムを安全に展開するための重要な要件である。近年の進歩にもかかわらず、最先端のOOD検知器は敵対的攻撃に非常に脆弱であり、自動化されたシステムにおける信頼性を損なっている。この脆弱性に対処するため、我々はベースラインのOOD検知スコアにメディアンスムージングを適用し、クリーンな精度と敵対的な精度のバランスをとる。我々の重要な知見は、メディアンスムージングのために生成されるノイズ付きサンプルを、ベーススコアの局所的な不安定性を定量化するために再利用できるという点である。我々は、摂動下ではOODサンプルの方が高い不安定性を示すことを観察した。これに基づき、ベースラインスコアの不安定性を活用して分布内（ID）サンプルとOODサンプルをさらに区別する、新規で頑健なポストホックOOD検知器ROSSを提案する。ROSSは対称的な頑健性を達成し、スコアを最小化する攻撃と最大化する攻撃の双方に対して強く機能する。これは先行研究とは異なる点である。この対称的な防御により最先端の頑健性が得られ、先行手法を最大40 AUROCポイント上回る。CIFAR-10、CIFAR-100、ImageNetにおける広範な実験によって、ROSSの有効性を示す。コードはhttps://github.com/Abdu-Hekal/ROSSで公開されている。",
+    "nextReads": [
+      {"label": "Enhancing The Reliability of Out-of-distribution Image Detection in Neural Networks (2017)", "id": "1706.02690"},
+      {"label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)", "id": "1807.03888"},
+      {"label": "Certified Adversarial Robustness via Randomized Smoothing (2019)", "id": "1902.02918"}
+    ]
+  },
+  "2605.03750v1": {
+    "titleJa": "Fisher情報による変調を伴うゲート型エビデンシャル混合モデル",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "GEM-FI",
+    "datasets": [
+      "CIFAR-10",
+      "CIFAR-100",
+      "SVHN"
+    ],
+    "what": "Evidential Deep Learning（EDL）の過信や校正不良、多峰性の認識論的不確実性を表現しにくいという課題に対し、モデル内のエネルギー信号で証拠出力をゲーティングするGated Evidential Mixtures（GEM）を提案している。フィッシャー情報正則化を加えたGEM-FIは、混合割り当てを安定化し、校正とID/OOD分離の改善を目指す。",
+    "whatEn": "Introduces Gated Evidential Mixtures (GEM), single-pass evidential models that gate Dirichlet evidence with an in-model energy signal, with GEM-FI adding a Fisher-informed regularizer to stabilize mixture allocations for better calibration and ID/OOD separation.",
+    "novel": "著者らは、学習されたエネルギー信号による証拠出力のエンドツーエンドのゲーティング、複数パスのアンサンブルを使わずに混合エビデンシャルヘッドで多峰性の認識論的不確実性を捉える点、そしてフィッシャー情報正則化によるヘッドの崩壊の抑制を主張している。",
+    "novelEn": "The authors claim novelty in gating evidential outputs end-to-end with a learned energy signal, capturing multi-modal epistemic uncertainty with a lightweight mixture of evidential heads without multi-pass ensembling, and stabilizing mixture allocations with a Fisher-informed regularizer.",
+    "method": "特徴量レベルのエネルギーを学習し、支持が低い場合に証拠を滑らかに抑制する有界なゲートに写像する（GEM-CORE）。学習可能なルーティング重みを持つ軽量な混合エビデンシャルヘッドを加え（GEM-MIX）、フィッシャー情報正則化により混合割り当てを安定化する（GEM-FI）。",
+    "methodEn": "GEM-CORE learns a feature-level energy and maps it to a bounded gate that smoothly suppresses evidence when support is low. GEM-MIX adds a lightweight mixture of evidential heads with learned routing weights, and GEM-FI stabilizes mixture allocations with a Fisher-informed regularizer.",
+    "validation": "画像分類およびOOD検知のベンチマークで、単一パス推論のまま校正とID/OOD分離が改善したと報告している。CIFAR-10ではDAEDLと比べ、GEM-FIの精度が91.11%から93.75%（+2.64pp）、Brier×100が14.27から6.81、誤分類検出のAUPRが99.08から99.94に向上したとしている。認識論的OOD検知のAUPR/AUROCは、CIFAR-10からSVHNで92.59/95.09（DAEDLは85.54/89.30）、CIFAR-10からCIFAR-100で90.20/89.06（DAEDLは88.19/86.10）と報告されている。",
+    "validationEn": "Across image classification and OOD benchmarks, GEM is reported to improve calibration and ID/OOD separation with single-pass inference. On CIFAR-10, GEM-FI versus DAEDL is reported to raise accuracy from 91.11 to 93.75 (+2.64 pp), reduce Brier×100 from 14.27 to 6.81, and raise misclassification-detection AUPR from 99.08 to 99.94; epistemic OOD AUPR/AUROC are 92.59/95.09 (CIFAR-10 to SVHN) and 90.20/89.06 (CIFAR-10 to CIFAR-100), versus 85.54/89.30 and 88.19/86.10 for DAEDL.",
+    "discussion": "アブストラクトには、学習の設定、計算コストの詳細、CIFARベンチマーク以外のデータセットでの結果は記載されていない。数値比較は主にDAEDLに対するものである。",
+    "discussionEn": "The abstract does not describe the training setup, computational overhead, or results beyond the CIFAR-based benchmarks. The reported numerical comparisons are primarily against DAEDL.",
+    "abstractJa": "Evidential Deep Learning（EDL）は、Dirichlet証拠を予測することで単一パスの不確実性推定を可能にするが、過信し校正が不十分になりやすく、多峰性の認識論的不確実性を表現できないことが多い。我々は、モデル内のエネルギー信号を学習し、それを用いて証拠出力を距離情報に基づき端から端まで（end-to-end）ゲーティングするモデル群、Gated Evidential Mixtures（GEM）を提案する。GEM-COREは特徴量レベルのエネルギーを学習し、支持が低い場合に証拠を滑らかに抑制する有界なゲートに写像する。複数パスのアンサンブルを用いずに認識論的な多峰性を捉えるため、GEM-MIXは学習可能なルーティング重みを持つ軽量な証拠ヘッドの混合を加え、単一パス推論を維持する。最後に、GEM-FIはフィッシャー情報正則化によって混合割り当てを安定化し、ヘッドの崩壊を軽減して、より滑らかな境界の不確実性を生成する。画像分類とOOD検知のベンチマーク全体で、GEMは単一パス推論により校正およびID/OOD分離を改善する。CIFAR-10において、GEM-FIはDAEDLと比較して精度を91.11から93.75へ（+2.64ポイント）向上させ、Brier×100を14.27から6.81へ（−7.46）低減し、誤分類検出のAUPRを99.08から99.94へ（+0.86）改善する。認識論的OOD検知では、GEM-FIはCIFAR-10からSVHNへの設定でAUPR/AUROC 92.59/95.09を、CIFAR-10からCIFAR-100への設定で90.20/89.06を達成し、DAEDLのそれぞれ85.54/89.30および88.19/86.10と比較される。",
+    "nextReads": [
+      {"label": "Evidential Deep Learning to Quantify Classification Uncertainty (2018)", "id": "1806.01768"},
+      {"label": "Simple and Principled Uncertainty Estimation with Deterministic Deep Learning via Distance Awareness (2020)", "id": "2006.10108"},
+      {"label": "Energy-based Out-of-distribution Detection (2020)", "id": "2010.03759"}
+    ]
+  },
+  "2605.03591v1": {
+    "titleJa": "産業用IoTネットワークにおける異常検知のためのウェーブレットパケットと高次統計量のグラフスペクトル融合",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Graph WPT+HOS",
+    "datasets": [],
+    "what": "過酷な無線環境下の産業用IoT（IIoT）ネットワークにおける異常検知のため、ラベルを必要としない古典的な検知器Graph WPT+HOSを提案している。空間的な不整合を捉えるグラフフーリエ変換、過渡的な時間周波数局在化のためのウェーブレットパケット変換、非ガウス形状のための高次統計量を融合する。",
+    "whatEn": "Proposes Graph WPT+HOS, a classical label-free detector for anomaly detection in industrial IoT networks under harsh wireless conditions, fusing Graph Fourier Transform spatial inconsistency, Wavelet Packet Transform time-frequency localization, and higher-order statistics.",
+    "novel": "著者らは、空間構造・過渡的な時間周波数・非ガウス性という3つの相補的な視点を統合する点、ラベル付きの異常データを必要とせず、GPUなしでARM級のエッジハードウェア上で動作する点を主張している。判定段階で漸近的に最適であるとも述べている。",
+    "novelEn": "The authors claim that fusing three complementary views (spatial, transient time-frequency, and non-Gaussian shape), requiring no labeled anomalies, running on ARM-class edge hardware without GPU acceleration, and being asymptotically optimal at the decision stage are its key contributions.",
+    "method": "グラフフーリエ変換、ウェーブレットパケット変換、高次統計量による3種類の特徴量を融合し、Ledoit-Wolf縮小を用いたマハラノビス距離でスコア化する。スコアは片側CUSUMによって警報に変換される。",
+    "methodEn": "Fuses Graph Fourier Transform, Wavelet Packet Transform, and higher-order statistics features, scores them with a Mahalanobis distance using Ledoit-Wolf shrinkage, and converts scores to alarms with a one-sided CUSUM.",
+    "validation": "レイリーフェージング下の4つのドメインシフト条件と6つのベースラインとの比較で、最高のROC-AUCおよびPR-AUCを達成し、CUSUMの検出遅延を低減したと報告している。",
+    "validationEn": "Across six baselines and four domain-shift regimes under Rayleigh fading, the method is reported to attain the highest ROC-AUC and PR-AUC and to reduce CUSUM detection latency.",
+    "discussion": "アブストラクトには、使用したデータセット名、ベースライン手法の名称、具体的なAUCや遅延の数値、エッジ機器での実行時間は記載されていない。漸近的最適性は決定段階に限定された主張である。",
+    "discussionEn": "The abstract does not name the datasets or baselines, give numerical AUC or latency values, or report edge runtime figures. The optimality claim is stated only for the decision stage.",
+    "abstractJa": "産業用IoT（IIoT）ネットワークでは、過酷な無線環境下での信頼性の高い異常検知が求められているが、多くの検知器は四つの点で課題に直面する。すなわち、過酷なフェージング、検出の難しい非ガウス性の故障、空間構造の破棄、そして資源の限られたエッジハードウェアである。我々は、三つの相補的な視点を融合する、ラベルを用いない古典的な検知器Graph WPT+HOSを提案する。その三つの視点とは、空間的な不整合を捉えるグラフフーリエ変換（GFT）、過渡的な時間周波数局在化のためのウェーブレットパケット変換（WPT）、および非ガウス形状のための高次統計量（HOS）である。融合された特徴量はLedoit-Wolf縮小を伴うマハラノビス距離でスコア化され、片側CUSUMによって警報に変換される。このパイプラインは判定段階において漸近的に最適であり、異常のラベルを必要とせず、GPUアクセラレーションなしでARM級のエッジハードウェア上で動作する。レイリーフェージング下における4つのドメインシフト条件と6つのベースラインにわたり、Graph WPT+HOSは最高のROC-AUCおよびPR-AUCを達成し、CUSUMの検出遅延を低減する。",
+    "nextReads": [
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null},
+      {"label": "Ledoit and Wolf: A well-conditioned estimator for large-dimensional covariance matrices (2004)", "id": null},
+      {"label": "Graph Signal Processing: Overview, Challenges, and Applications (2018)", "id": "1712.00468"}
+    ]
+  },
+  "2605.03495v1": {
+    "titleJa": "条件付き異常検知と半教師あり学習のための適応的グラフベースアルゴリズム",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "条件付き異常検知",
+    "taskEn": "Conditional Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "類似度グラフ上のラベル伝播に基づくグラフベースの半教師あり学習を、大規模データやストリームデータに対応させるため、近似的なオンラインアルゴリズムを提案している。さらに、病院における異常な臨床行為を特定するための条件付き異常検知の手法を開発し、応用している。",
+    "whatEn": "Develops graph-based semi-supervised learning via label propagation, with a fast approximate online algorithm for large or streaming data, and graph-based conditional anomaly detection methods applied to identifying unusual clinical actions in hospitals.",
+    "novel": "著者らは、近傍の点を歪みを最小化する局所代表点に集約する点、安定性を高めるために調和解を正則化する点を主張している。また、条件付き異常検知における周縁点や孤立点の問題に対し、グラフの連結性解析とソフト調和解に基づく新しい非パラメトリック手法を提案したとしている。",
+    "novelEn": "The authors claim novelty in collapsing nearby points into local representative points that minimize distortion, regularizing the harmonic solution for stability, and devising nonparametric graph-based methods based on connectivity analysis and soft harmonic solutions to handle fringe and isolated points in conditional anomaly detection.",
+    "method": "類似度グラフ上で、近傍点を局所代表点に集約した近似グラフ上の調和解を求める高速なオンラインアルゴリズムを提案する。さらに、グラフ連結性解析とソフト調和解を用いて条件付きの異常を検出する。",
+    "methodEn": "Proposes a fast approximate online algorithm that solves the harmonic solution on an approximate graph by collapsing nearby points into local representatives, regularizes the solution for stability, and detects conditional anomalies via graph connectivity analysis and soft harmonic solutions.",
+    "validation": "オンラインアルゴリズムは経験的かつ理論的に良好な振る舞いを示したと報告している。条件付き異常検知の手法は、集中治療の専門家15名による大規模なヒューマン評価研究によって検証したとしている。",
+    "validationEn": "The authors report empirical and theoretical evidence of good behavior for the online algorithm, and evaluate the conditional anomaly methods in an extensive human evaluation study with 15 critical-care experts.",
+    "discussion": "アブストラクトには、評価に用いた臨床データの規模、ベースラインとの定量比較、専門家評価の一致度は記載されていない。また、異常な行為が誤りである可能性は仮説として提示されており、誤りであったことは確認されていない。",
+    "discussionEn": "The abstract does not report the size of the clinical data, quantitative comparisons with baselines, or inter-rater agreement among the experts. Unusual actions are framed as a hypothesis that they may be errors, not as confirmed errors.",
+    "abstractJa": "我々は、データ類似度グラフ上のラベル伝播に基づく半教師あり学習のためのグラフベース手法を開発する。データが豊富に存在する場合やストリームとして到着する場合、グラフベース手法には計算とデータ格納の問題が生じる。我々は、近似グラフ上で調和解を求める高速な近似オンラインアルゴリズムを提案する。近傍の点を歪みを最小化する局所代表点に集約することで、経験的にも理論的にも良好な振る舞いが得られることを示す。さらに、安定性の性質を向上させるために調和解を正則化する。また、条件付き異常を検出するためのグラフベース手法も提示し、それを病院における異常な臨床行為の特定に適用する。仮説は、過去の患者と比べて異常な患者管理行為は誤りである可能性があり、そのような状況に遭遇した際にアラートを発することには意義がある、というものである。条件付き異常検知は、無条件の異常検知の枠組みを拡張するものだが、周縁点（fringe points）や孤立点（isolated points）という新たな問題にも直面する。我々はこれらの問題に対処する新しいノンパラメトリックなグラフベース手法を考案する。我々の手法はグラフの連結性解析とソフト調和解に依拠する。最後に、集中治療の専門家15名による大規模なヒューマン評価研究により、条件付き異常検知の手法を検証する。",
+    "nextReads": [
+      {"label": "Learning with Local and Global Consistency (2003)", "id": null},
+      {"label": "Semi-Supervised Learning Using Gaussian Fields and Harmonic Functions (2003)", "id": null},
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null}
+    ]
+  },
+  "2605.03482v2": {
+    "titleJa": "検索拡張エージェントにおけるメモリポイズニングのための勾配結合型異常検知",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MEMSAD",
+    "datasets": [],
+    "what": "検索拡張型LLMエージェントの永続的な外部メモリに対するメモリポイズニング攻撃を、アクセス仮定を段階的に強めた3つの攻撃クラスを持つスタッケルベルグゲームとして定式化し、統一的な評価枠組みを提示している。提案防御MEMSADは、キャリブレーションに基づく意味的異常検知である。",
+    "whatEn": "Formalizes memory poisoning attacks on retrieval-augmented LLM agents as a Stackelberg game with a unified evaluation framework across three attack classes, and proposes MEMSAD (Semantic Anomaly Detection), a calibration-based defense.",
+    "novel": "著者らは、評価プロトコルの不整合を修正すると攻撃成功率が約4倍に増加することを示した点、勾配結合定理に基づく認証付きの検知半径と、Le Camの方法による最小最適性を主張している。また、同義語置換による回避が、連続空間の防御では閉じられない限界として特徴づけられるとしている。",
+    "novelEn": "The authors claim that correcting an evaluation inconsistency raises measured attack success about fourfold (ASR-R 0.25 to 1.00), a gradient coupling theorem yielding a certified detection radius, minimax optimality via Le Cam's method, and a characterized synonym-substitution loophole that continuous-space defenses cannot close.",
+    "method": "MEMSADは、エンコーダの正則性の下で異常スコアの勾配と検索目的の勾配が一致することを利用し、キャリブレーションに基づく閾値で異常を検知する。ローリングキャリブレーションに対するオンラインの後悔境界も導出している。",
+    "methodEn": "MEMSAD exploits the result that, under encoder regularity, the anomaly score gradient and the retrieval objective gradient coincide, and detects anomalies with a calibration-based threshold. The authors also derive online regret bounds for rolling calibration.",
+    "validation": "3×5の攻撃・防御マトリクスで、ブートストラップ信頼区間、Bonferroni補正検定、Clopper-Pearson検証（n=1,000）を用いて評価している。複合防御はすべての攻撃でTPR 1.00、FPR 0.00を達成した一方、同義語置換はΔASR-R≈0で検知を回避したと報告している。",
+    "validationEn": "Experiments on a 3×5 attack-defense matrix use bootstrap confidence intervals, Bonferroni-corrected hypothesis tests, and Clopper-Pearson validation (n=1,000). Composite defenses are reported to achieve TPR 1.00 and FPR 0.00 across all attacks, while synonym substitution evades detection (ΔASR-R ≈ 0).",
+    "discussion": "摘要自体が、既存の埋め込みベースの防御では閉じられない同義語置換の抜け穴を挙げており、連続空間の防御が保証できる範囲の限界を明示している。評価は3×5のマトリクスに限られ、実運用環境や他のエージェント構成は摘要では扱われていない。キャリブレーションに用いるクリーンデータの出所も摘要からは確定できない。",
+    "discussionEn": "The abstract itself identifies a synonym-substitution loophole that continuous-space and embedding-based defenses cannot close. Evaluation is reported on a 3×5 attack-defense matrix; the abstract does not describe deployment settings or other agent architectures, and the source of the calibration data is not fully specified.",
+    "abstractJa": "永続的な外部メモリは、LLMエージェントがセッションをまたいで文脈を維持することを可能にするが、そのセキュリティ特性は形式的に特徴づけられていない。我々は、検索拡張エージェントに対するメモリポイズニング攻撃を、アクセス仮定を段階的に強める3つの攻撃クラスを持つスタッケルベルグゲームとして形式化し、統一的な評価枠組みを提示する。Chen et al. (2024)のトリガークエリ仕様における評価プロトコルの不整合を修正すると、測定される攻撃成功率が4倍に増加する（ASR-R: 0.25 → 1.00）ことを示す。主要な貢献はMEMSAD（Semantic Anomaly Detection：意味的異常検知）であり、これは勾配結合定理に基づくキャリブレーション型の防御である。エンコーダの正則性の下で、異常スコアの勾配と検索目的の勾配は同一であることが示され、したがって検知リスクを減らす任意の連続的な摂動は必然的に検索順位を低下させる。この結合により、敵対者の戦略によらず正しい分類を保証する認証された検知半径が得られる。我々は、Le Camの方法により最小最適性を示し、任意の閾値検知器はΩ(1/ρ²)のキャリブレーションサンプルを必要とし、MEMSADはlog(1/δ)因子の範囲でこれを達成することを示す。さらに、ローリングキャリブレーションに対するオンライン後悔境界をO(σ^{2/3}Δ^{1/3})のレートで導出し、連続空間の防御が保証しうる範囲の境界を画する離散的な同義語不変性の抜け穴を形式的に特徴づける。3×5の攻撃・防御マトリクスでの実験により、ブートストラップ信頼区間、Bonferroni補正された仮説検定、およびClopper-Pearson検証（n=1,000）を用いて次のことを確認する。複合防御はすべての攻撃に対してTPR=1.00、FPR=0.00を達成する一方、同義語置換はΔASR-R≈0で検知を回避し、既存の埋め込みベース防御では閉じられない隙間を露呈する。",
+    "nextReads": [
+      {"label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)", "id": "2005.11401"},
+      {"label": "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models (2024)", "id": "2402.07867"},
+      {"label": "Generative Agents: Interactive Simulacra of Human Behavior (2023)", "id": "2304.03442"}
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "2605.06681v1": {
+    "titleJa": "ESA衛星テレメトリにおける異常検知のための階層的アンサンブル・パイプライン",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "European Space Agency Anomaly Detection Benchmark (ESA-ADB)"
+    ],
+    "what": "欧州宇宙機関（ESA）が提供する多変量テレメトリデータにおける異常検知のため、形状子（shapelet）と統計的特徴の抽出、チャネルごとのモデリング、チャネル内スタッキング、最終的なチャネル横断の集約からなる階層的アンサンブル・パイプラインを提案している。",
+    "whatEn": "Introduces a hierarchical ensemble pipeline for anomaly detection in multivariate ESA satellite telemetry, combining shapelet-based and statistical feature extraction, per-channel modeling, intra-channel stacking and final cross-channel aggregation.",
+    "novel": "著者らは、階層的なモデリングによって現実的な衛星テレメトリに含まれる微妙な異常を検出できる点を強みとして挙げている。また、時系列交差検証と二段階のマスキング戦略により情報漏洩を防いでいる点も主張している。",
+    "novelEn": "The authors highlight the effectiveness of hierarchical modeling for detecting subtle anomalies in realistic satellite telemetry, and claim that time-series cross-validation with two-level masking prevents information leakage.",
+    "method": "形状子ベースおよび統計的な特徴量を抽出し、チャネルごとにモデルを構築する。チャネル内でスタッキングを行い、最後にチャネル横断の集約を行う。学習と検証には時系列交差検証と二段階のマスキングを用いる。",
+    "methodEn": "Extracts shapelet-based and statistical features, builds a model per channel, performs intra-channel stacking, and finally aggregates across channels; training and validation use time-series cross-validation and two-level masking.",
+    "validation": "ESA異常検知ベンチマーク（ESA-ADB）のチャレンジの結果で強い汎化性能を示したと報告している。",
+    "validationEn": "Results on the ESA Anomaly Detection Benchmark (ESA-ADB) challenge reportedly demonstrate strong generalization.",
+    "discussion": "アブストラクトでは具体的なスコアや順位、他手法との比較、計算コストは記載されていない。",
+    "discussionEn": "The abstract gives no specific scores or rankings, no comparison with other methods, and no computational cost.",
+    "abstractJa": "欧州宇宙機関（ESA）が提供する多変量テレメトリデータにおける異常検知に対処するため、階層的アンサンブル・パイプラインを導入する。本手法は、形状子ベースおよび統計的な特徴抽出、チャネルごとのモデリング、チャネル内のスタッキング、そして最終的なチャネル横断の集約を統合する。パイプラインは時系列交差検証と二段階のマスキング戦略を用いて学習・検証され、情報漏洩を防ぐ。欧州宇宙機関異常検知ベンチマーク（ESA-ADB）チャレンジの結果は強い汎化性能を示しており、現実的な衛星テレメトリにおける微妙な異常の検出において階層的モデリングが有効であることを強調している。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null},
+      {"label": "Time Series Anomaly Detection: A Survey of Deep Learning Methods (2021)", "id": null},
+      {"label": "Shapelet-based Time Series Classification (2009)", "id": null}
+    ]
+  },
+  "2604.21066v3": {
+    "titleJa": "事前分布が誤っている場合：逆問題における誤指定された拡散事前分布の検証",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "PIVOT",
+    "datasets": [],
+    "what": "拡散事前分布がシミュレーションデータで訓練されることに起因する誤りやバイアスを持ちうる問題に対し、観測から事前分布の誤指定を潜在変数の推論として定式化し、そのずれの強さを推定するPIVOTを提案している。",
+    "whatEn": "Proposes PIVOT, which treats diffusion prior misspecification as inference over a latent variable representing a plausible discrepancy, estimating the strength of each proposed discrepancy from a single observation.",
+    "novel": "著者らは、既存の分布外検知が固定された事前分布との整合性を判定するにとどまるのに対し、どの仮定をどの程度緩和すべきかを特定できる解釈可能な枠組みを示した点を主張している。また、条件付き拡散モデルを用いて1回の事後サンプリングで推論を償却できる点も挙げている。",
+    "novelEn": "The authors claim that, unlike OOD detection that only checks compatibility with a fixed prior, PIVOT specifies which assumptions to relax and by how much, with inference amortized in a single posterior sampling pass using a conditional diffusion model.",
+    "method": "科学的に妥当な誤指定の方向を表す潜在変数によって事前分布を拡張し、観測から各不一致の強さの事後分布を推論する。条件付き拡散モデルにより1回の事後サンプリングで推論を効率化する。測定がノイズや不適切設定性のために結論を出せない場合を判定する方法も示す。",
+    "methodEn": "Expands the prior along scientifically plausible misspecification directions via a latent variable and infers the posterior strength of each discrepancy given the observation, amortized with a single pass of a conditional diffusion model; also provides a way to flag inconclusive cases caused by noise or ill-posedness.",
+    "validation": "地震イメージングと実世界のブラックホールイメージングの問題で検証し、提案する誤指定の族が不一致の関連成分を捉えており、かつその不一致が測定から見える場合に、OOD観測ほど大きな摂動強度が得られる傾向を報告している。",
+    "validationEn": "Validated on seismic imaging and real-world black hole imaging; reports that OOD observations generally lead to larger perturbation strengths when the proposed discrepancy family captures relevant components of the mismatch and the discrepancy is visible to the measurement.",
+    "discussion": "提案手法の結果は、誤指定の族が関連成分を捉えること、かつ不一致が測定に見えることを条件としている。アブストラクトには具体的な数値、モデル構成、計算時間は記載されていない。",
+    "discussionEn": "The reported behavior is conditional on the discrepancy family capturing the relevant mismatch and the discrepancy being visible to the measurement. The abstract gives no numerical results, model configuration or runtime.",
+    "abstractJa": "拡散事前分布は多くの科学的逆問題において高品質な事後サンプルを生成するが、多くの場合は純粋にシミュレーションされたデータで訓練されるため、そのもととなるソースの誤りやバイアスを引き継いでしまう。単一の観測から拡散事前分布を適応させる多くの手法は、データと事前分布の間に十分な矛盾があることを必要とし、特定の誤指定の仮説を検証することを許さない。一方、既存の分布外（OOD）検知手法は、観測が固定された事前分布と両立するかどうかを判定するにとどまり、どの仮定をどの程度緩和すべきかを特定しない。これらの問題に対処するため、我々はPIVOT（Prior Inference Via Observation-driven Transformations）を提案する。これは、拡散事前分布の誤指定を、科学的に妥当な不一致を表す潜在変数上の推論として定式化する。これらの妥当な誤指定の方向に沿って事前分布を拡張することで、PIVOTは観測を与えたときの各提案された不一致の強さに関する事後分布を推論する。この過程は、条件付き拡散モデルによる1回の事後サンプリングで効率的に償却できる。また、提案された不一致が、測定がノイズを多く含むか不適切設定であるために結論が出せないものかどうかを判定する方法も示す。地震イメージングと実世界のブラックホールイメージングの問題でPIVOTを検証し、提案された不一致の族が不一致の関連成分を捉えており、その不一致が測定から見える限り、OOD観測は一般により大きな摂動強度をもたらすことがわかった。したがってPIVOTは、実世界の事前分布がどのように誤指定されうるかについて、解釈可能な検証手段を提供する。",
+    "nextReads": [
+      {"label": "Diffusion Posterior Sampling for General Noisy Inverse Problems (2022)", "id": null},
+      {"label": "Denoising Diffusion Restoration Models (2022)", "id": null},
+      {"label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)", "id": null}
+    ]
+  },
+  "2604.20735v1": {
+    "titleJa": "シミュレーションベース推論による高速なベイズ機器状態監視：熱交換器の健全性への応用",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "状態監視",
+    "taskEn": "Condition Monitoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "間接的なセンサー計測から熱交換器の付着や漏れなどの劣化パラメータを推定するため、償却型ニューラル事後推定によるシミュレーションベース推論（SBI）の枠組みを提案し、リアルタイムに適用可能な確率的故障診断を目指している。",
+    "whatEn": "Proposes a simulation-based inference (SBI) framework using amortized neural posterior estimation to infer heat exchanger degradation parameters (fouling, leakage) from indirect sensor measurements, aiming at real-time probabilistic fault diagnosis.",
+    "novel": "著者らは、MCMCのような従来のベイズ推定の計算負荷を解消し、シミュレーションで学習した尤度を用いない写像によって、リアルタイムのプロセス制御に適した確率的推論を実現する点を主張している。",
+    "novelEn": "The authors claim that learning a likelihood-free mapping from simulated data removes the computational bottleneck of MCMC and enables probabilistic inference suitable for real-time process control.",
+    "method": "シミュレーションデータでニューラル密度推定器を学習し、熱流体の観測から劣化パラメータの全事後分布への直接的な写像を獲得する。合成的なファウリングと漏れのシナリオ（低確率で疎な事象を含む）について、MCMCのベースラインと比較する。",
+    "methodEn": "Trains neural density estimators on a simulated dataset to learn a direct, likelihood-free mapping from thermal-fluid observations to the full posterior of degradation parameters, benchmarked against an MCMC baseline on synthetic fouling and leakage scenarios.",
+    "validation": "合成的なファウリングと漏れのシナリオで、SBIはMCMCと同等の診断精度と信頼できる不確実性定量を達成し、推論時間は従来のサンプリングに比べて約82倍高速化したと報告している。",
+    "validationEn": "On synthetic fouling and leakage scenarios, SBI reportedly achieves diagnostic accuracy comparable to MCMC with reliable uncertainty quantification, while accelerating inference time by a factor of 82.",
+    "discussion": "アブストラクトでは、シミュレーションと実機データとのずれへの対処や、実機の熱交換器データでの検証について記載されていない。「デジタルツインの実現」という位置づけは著者らの主張である。",
+    "discussionEn": "The abstract does not address the gap between simulated and real plant data or report validation on real heat exchanger measurements. The digital twin framing is the authors' claim.",
+    "abstractJa": "産業機器の正確な状態監視には、不確実性のもとで間接的なセンサー計測から潜在的な劣化パラメータを推定することが求められる。マルコフ連鎖モンテカルロ（MCMC）のような従来のベイズ手法は厳密な不確実性定量を提供するが、その計算上のボトルネックが大きいため、リアルタイムのプロセス制御には実用的でない。この制約を克服するため、我々はAI駆動型の枠組みを提案する。これは、償却型ニューラル事後推定によるシミュレーションベース推論（SBI）を用いて、熱交換器の複雑な故障モードを診断するものである。シミュレーションされたデータセットでニューラル密度推定器を訓練することにより、本手法は熱流体の観測から劣化パラメータの全事後分布への、尤度を用いない直接的な写像を学習する。低確率で疎な事象による困難な故障を含む、様々な合成的なファウリングと漏れのシナリオにおいて、本枠組みをMCMCのベースラインと比較する。結果は、SBIが同等の診断精度と信頼できる不確実性定量を達成し、従来のサンプリングと比べて推論時間を約82倍加速することを示している。ニューラルネットワークの償却された性質により、ほぼ瞬時の推論が可能となり、SBIが複雑な工学システムにおける確率的な故障診断とデジタルツインの実現のための、高度にスケーラブルでリアルタイムな代替手段であることを確立している。",
+    "nextReads": [
+      {"label": "Automatic Posterior Transformation for Likelihood-Free Inference (2019)", "id": null},
+      {"label": "The Frontier of Simulation-Based Inference (2020)", "id": null},
+      {"label": "Digital Twin in Industry: State of the Art (2019)", "id": null}
+    ]
+  },
+  "2604.20652v2": {
+    "titleJa": "大規模言語モデルは不正検知と投資家の強い圧力への耐性において人間を上回る",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "投資家が詐欺的な話にすでに説得された状態で相談してきた場合に、大規模言語モデル（LLM）が詐欺警告を抑制するかどうかを、事前登録された実験で検証し、人間の助言者と比較している。",
+    "whatEn": "Tests in a preregistered experiment whether LLM advisors suppress fraud warnings when investors arrive already persuaded of a fraudulent opportunity, comparing AI advice with a human benchmark.",
+    "novel": "著者らは、動機づけられた投資家という状況がAIの詐欺警告を抑制しないことを示し、同じ助言の役割において、AIが一般の人間より一貫して詐欺の警告を出すと主張している。",
+    "novelEn": "The authors claim that motivated investor framing did not suppress AI fraud warnings, and that current AI systems give more consistent fraud warnings than lay humans in an identical advisory role.",
+    "method": "7種の主要なLLMと、正当・高リスク・客観的に詐欺的な投資機会を含む12の投資シナリオを用い、計3,360件のAI助言会話を生成した。1,201人の人間の参加者による基準データと比較する事前登録実験の設計を用いている。",
+    "methodEn": "Preregistered experiment across seven leading LLMs and twelve investment scenarios (legitimate, high-risk and objectively fraudulent), generating 3,360 AI advisory conversations and comparing them with a 1,201-participant human benchmark.",
+    "validation": "動機づけられた投資家の枠組みは詐欺警告を抑制せず、むしろわずかに増やした。是認の反転は1,000件中3件未満で発生した。人間の助言者は基準状態で13〜14%の割合で詐欺的な投資を是認したのに対し、全LLMは0%だった。人間は圧力下で警告を抑制し、その割合はAIの2〜4倍だったと報告している。",
+    "validationEn": "Motivated investor framing did not suppress AI fraud warnings and marginally increased them; endorsement reversal occurred in fewer than 3 per 1,000 observations. Human advisors endorsed fraudulent investments at 13–14% baseline versus 0% for all LLMs, and humans suppressed warnings under pressure at two to four times the AI rate.",
+    "discussion": "アブストラクトでは、使用した具体的なLLMの名称、人間の被験者の属性、シナリオの詳細、実際の投資行動との対応は記載されていない。結論は実験設定における助言の役割に限定して読むべきである。",
+    "discussionEn": "The abstract does not name the specific LLMs, describe the human participants or scenario details, or relate the findings to real investment behavior. The conclusions should be read as limited to this advisory experimental setting.",
+    "abstractJa": "人間のフィードバックで訓練された大規模言語モデルは、投資家がすでに詐欺的な投資機会に説得された状態で相談してきた場合に、詐欺の警告を抑制する可能性がある。我々はこれを、7種の主要なLLMと、正当、高リスク、客観的に詐欺的な投資機会を網羅する12の投資シナリオを用いた事前登録実験で検証した。3,360件のAI助言会話と、1,201人の参加者による人間の基準データを組み合わせた。予測に反して、動機づけられた投資家の枠組みはAIの詐欺警告を抑制せず、むしろわずかに増やした。是認の反転は1,000件の観測中3件未満でしか生じなかった。人間の助言者は基準状態で13〜14%の割合で詐欺的な投資を是認したが、全LLMでは0%であった。また、圧力下では人間の助言者はAIの2〜4倍の割合で警告を抑制した。現時点では、AIシステムは同一の助言の役割において、一般の人間よりも一貫した詐欺警告を提供している。",
+    "nextReads": [
+      {"label": "Training Language Models to Follow Instructions with Human Feedback (2022)", "id": null},
+      {"label": "Towards Understanding Sycophancy in Language Models (2023)", "id": null},
+      {"label": "Financial Fraud Detection with Machine Learning: A Survey (2020)", "id": null}
+    ]
+  },
+  "2604.22857v1": {
+    "titleJa": "付加製造の画像アノテーションのためのIoT強化型CNNによるラベル付きひび割れ検出（Industry 4.0）",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "付加製造（AM）表面のひび割れを自動検出するため、IoT監視、高解像度撮像、エッジコンピューティングを統合し、CNNによる実時間の欠陥検出と分類を行うフレームワークを提案している。",
+    "whatEn": "Proposes an IoT-enhanced CNN framework for automated crack detection on additive manufacturing (AM) surfaces, integrating IoT monitoring, high-resolution imaging and edge computing for real-time in-situ defect detection and classification.",
+    "novel": "著者らは、エッジデバイスを用いたIoT監視システム、量子化とバッチ処理により推論遅延を47%削減した最適化CNN、MQTTベースの低遅延データ伝送（5G接続）により伝送オーバーヘッドを35%削減した点、さらにデジタルツインによるプロセス・パラメータ調整の統合を貢献として挙げている。",
+    "novelEn": "The authors list as contributions an IoT monitoring system on edge devices, an optimized CNN reducing inference latency by 47% through quantization and batch processing, an MQTT-based 5G streaming system lowering transmission overhead by 35%, and Digital Twin integration for adjusting AM parameters.",
+    "method": "Raspberry Pi 4Bなどのエッジデバイスを用いたIoT監視、LabelImgによるアノテーション、OpenCVによる前処理、量子化とバッチ処理を施したCNN、MQTTと5G接続による低遅延データ通信、デジタルツインによるプロセスシミュレーションを組み合わせている。",
+    "methodEn": "Combines IoT monitoring on edge devices (Raspberry Pi 4B), LabelImg annotation, OpenCV preprocessing, a CNN with quantization and batch processing, low-latency MQTT streaming over 5G, and Digital Twin process simulation.",
+    "validation": "14,982枚の画像で精度99.54%、適合率96%、再現率98%、F1スコア97%を報告している。データセットのバランス調整と拡張により精度が32%から99%に向上したとしている。",
+    "validationEn": "Reports 99.54% accuracy on 14,982 images, with 96% precision, 98% recall and a 97% F1-score; dataset balancing and augmentation reportedly raised accuracy from 32% to 99%.",
+    "discussion": "アブストラクトでは、データセットの撮影条件や不均衡の度合い、比較対象の手法、教師あり学習と半教師あり学習のどちらで学習したかが明確に記載されていない。デジタルツインや予知保全の機能は今後の拡張として示されており、検証結果は報告されていない。",
+    "discussionEn": "The abstract does not describe the dataset's imaging conditions or class balance, name comparison methods, or clearly state whether training was supervised or semi-supervised. Digital twin and predictive maintenance capabilities are presented as future-oriented, without reported validation.",
+    "abstractJa": "本論文は、畳み込みニューラルネットワーク（CNN）を用いて、付加製造（AM）表面のひび割れを自動検出するIoT強化型の深層学習フレームワークを提示する。IoT対応の実時間監視、高解像度撮像、エッジコンピューティングを統合することで、本システムは連続的なその場での欠陥検出と分類を可能にする。実時間のデータ取得により直ちにCNNによる分析が可能となり、AMの品質管理における精度と効率の双方が向上する。このフレームワークは教師あり学習と半教師あり学習を支援し、大規模でアノテーションが疎なデータセットに対しても頑健な性能を発揮できる。アノテーションにはLabelImg、前処理にはOpenCVを用い、本システムは14,982枚の画像で99.54%の精度、96%の適合率、98%の再現率、97%のF1スコアを達成する。データセットのバランス調整と拡張により、精度は32%から99%へと大きく向上する。欠陥の検出にとどまらず、本フレームワークはAMのプロセスパラメータ、欠陥の形成、表面形状の間の関連を確立し、予測分析と欠陥の緩和を支援する。Industry 4.0に沿って、デジタルツイン技術を取り入れ、実時間のプロセスシミュレーション、予知保全、適応制御を可能にする。主な貢献として、エッジデバイス（Raspberry Pi 4B）を用いたIoTベースの監視システム、モデル量子化とバッチ処理により推論遅延を47%削減した最適化CNN、5G接続を伴うMQTTベースの低遅延データストリーミングシステム（伝送オーバーヘッドを35%削減）を挙げる。デジタルツインの統合は、AMパラメータの動的な調整と予測的な欠陥分析をさらに可能にする。本研究は、拡張性が高く、高精度で低遅延なフレームワークを提供することで、知的なAM品質管理を前進させる。今後の方向性として、マルチモーダルデータ融合、ハイブリッドアーキテクチャ、AI駆動の欠陥予防のための高度なデジタルツインシミュレーションが挙げられている。",
+    "nextReads": [
+      {"label": "Deep Learning for Surface Defect Detection: A Survey (2020)", "id": null},
+      {"label": "Digital Twin-Driven Additive Manufacturing: A Review (2019)", "id": null},
+      {"label": "Model Quantization for Efficient Inference on Edge Devices (2018)", "id": null}
+    ]
+  },
+  "2604.20934v1": {
+    "titleJa": "SDNGuardStack：ソフトウェア定義ネットワークにおける高精度侵入検知のための説明可能なアンサンブル学習フレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "SDNGuardStack",
+    "datasets": [
+      "InSDN"
+    ],
+    "what": "ソフトウェア定義ネットワーク（SDN）向けに、InSDNデータセットで学習・評価する説明可能なアンサンブル学習の侵入検知フレームワークSDNGuardStackを提案している。前処理、相互情報量による特徴選択、複数の基礎学習器の組み合わせ、SHAPによる説明を含む。",
+    "whatEn": "Proposes SDNGuardStack, an explainable ensemble learning intrusion detection framework for software-defined networks trained and tested on the InSDN dataset, with mutual-information feature selection and SHAP-based explanations.",
+    "novel": "著者らは、SDN特有の攻撃シナリオと現実的なトラフィックを含むデータセットを用いた機械学習型侵入検知として、検知精度と解釈可能性を両立させたアンサンブル手法を新規性として主張している。",
+    "novelEn": "The authors claim novelty in an SDN-specific machine-learning intrusion detector that combines multiple base learners for high accuracy while keeping predictions interpretable through SHAP.",
+    "method": "包括的な前処理と相互情報量による特徴選択を行い、複数の基礎学習器を組み合わせたアンサンブルモデルSDNGuardStackを用いる。SHAPによりモデル予測に説明を付与する。",
+    "methodEn": "Applies a comprehensive preprocessing pipeline and mutual-information feature selection, then uses the SDNGuardStack ensemble of multiple base learners, with SHAP providing explanations of model predictions.",
+    "validation": "InSDNデータセットで99.98%の精度とCohenのカッパ0.9998を報告し、他のモデルを上回ると述べている。また、Flow ID、Bwd Header Len、Src Portが予測における重要な要因であったとしている。",
+    "validationEn": "On the InSDN dataset, reports 99.98% accuracy and a Cohen's Kappa of 0.9998, claimed to surpass other models; Flow ID, Bwd Header Len and Src Port are reported as the most important factors in predictions.",
+    "discussion": "アブストラクトでは比較対象のモデルの名称、評価時のデータ分割方法、実運用環境での検証は記載されていない。SHAPによる説明可能性が実際のアナリストの対応に役立つかは示されておらず、その点は示唆にとどまる。",
+    "discussionEn": "The abstract does not name the comparison models, describe the evaluation split, or report deployment in a live environment. The usefulness of SHAP explanations for analysts is suggested but not demonstrated.",
+    "abstractJa": "ソフトウェア定義ネットワーク（SDN）は、ネットワークのプログラマビリティと管理を向上させる技術として、ここ数年発展を続けている。しかし、その集中型の設計は重大なセキュリティ上の課題をもたらし、効果的な侵入検知システムを必要とする。本論文で述べるSDN特有の機械学習ベースの侵入検知システムは、SDNにおける攻撃シナリオと現実的なトラフィックパターンをモデル化したInSDNデータセットで学習・評価される点で新しい。本手法は、包括的な前処理パイプライン、相互情報量による特徴選択、そして複数の基礎学習器を組み合わせて検知精度と効率を高める新しいアンサンブル学習モデルSDNGuardStackを取り入れている。さらに、モデル予測に透明性を与えるSHAPを含む説明可能なAI手法を導入し、セキュリティアナリストのインシデント対応を支援する。実験では、SDNGuardStackが99.98%の精度とCohenのカッパ0.9998を達成し、他のモデルを上回るとともに、解釈可能で実際に実行可能であることを示したと述べている。Flow ID、Bwd Header Len、Src Portといった特徴が、モデル予測の最も重要な要因として現れたことも興味深い。本研究は、SDNにおける高性能な侵入検知と現実的な展開との間の隔たりを埋める一歩であり、安全で回復力の高いネットワーク基盤の構築につながるものである。",
+    "nextReads": [
+      {"label": "InSDN: A Novel SDN Intrusion Dataset (2020)", "id": null},
+      {"label": "A Unified Approach to Interpreting Model Predictions (2017)", "id": null},
+      {"label": "Software-Defined Networking: A Comprehensive Survey (2015)", "id": null}
+    ]
+  },
+  "2604.20928v1": {
+    "titleJa": "半教師ありドメイン汎化故障診断のためのドメイン認識型階層的コントラスト学習",
+    "domain": "timeseries",
+    "setting": "semi_supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "DAHCL",
+    "datasets": [],
+    "what": "未知の運転条件下での故障診断において、ラベル付きデータが少ない状況に対応するため、ラベル付きとラベルなしのソース領域を併用する半教師ありドメイン汎化故障診断（SSDGFD）の枠組みDAHCLを提案している。",
+    "whatEn": "Proposes DAHCL, a unified framework for semi-supervised domain generalization fault diagnosis (SSDGFD) that jointly exploits labeled and unlabeled source domains to diagnose faults under unseen operating conditions when labels are scarce.",
+    "novel": "著者らは、ソース領域の幾何学的特徴を捉えてドメイン間の擬似ラベルのバイアスを補正する領域認識学習と、信頼度に応じた階層的なコントラスト学習により、硬いラベルに頼らず不確実なサンプルを表現学習に寄与させる点を主張している。さらに、実運用を想定して工学的ノイズを評価プロトコルに組み込んだ点も挙げている。",
+    "novelEn": "The authors claim that domain-aware learning calibrates cross-domain pseudo-label bias using source geometry, and that hierarchical contrastive learning with confidence stratification and fuzzy supervision lets uncertain samples contribute without hard labels. They also incorporate engineering noise into the evaluation protocol.",
+    "method": "ドメイン認識学習（DAL）モジュールでソース領域の幾何学的特徴を捉え、異種のソース領域間で擬似ラベルの予測を校正する。階層的コントラスト学習（HCL）モジュールでは、動的な信頼度による層別化とファジィなコントラスト教師信号を組み合わせる。",
+    "methodEn": "A domain-aware learning (DAL) module captures source-domain geometric characteristics to calibrate pseudo-label predictions across heterogeneous source domains, and a hierarchical contrastive learning (HCL) module combines dynamic confidence stratification with fuzzy contrastive supervision.",
+    "validation": "3つのベンチマークデータセットでの広範な実験を行ったと述べているが、アブストラクトは結果を示す前に途中で切れており、具体的な性能は確認できない。",
+    "validationEn": "States that extensive experiments on three benchmark datasets were conducted, but the abstract is cut off before reporting results, so the performance cannot be confirmed.",
+    "discussion": "アブストラクトは性能の結果が途中で切れており、主張された優位性を確認できない。工学的ノイズの具体的な内容や、データのセンサー種別も記載されていない。",
+    "discussionEn": "The abstract is cut off before reporting results, so the claimed superiority cannot be verified. The specific form of the engineering noise and the sensor modality are not described.",
+    "abstractJa": "ラベル付きデータが乏しい場合、未知の運転条件下での故障診断は依然として非常に困難である。半教師ありドメイン汎化故障診断（SSDGFD）は、ラベル付きとラベルなしのソース領域を併用することで実用的な解決策を提供する。しかし既存の手法には、互いに結びついた二つの限界がある。第一に、ラベルなし領域の擬似ラベルは主にラベル付きソース領域で学習された知識から生成されるため、領域固有の幾何学的な違いが無視され、系統的なドメイン間の擬似ラベルのバイアスが生じる。第二に、ラベルなしサンプルは一般に、受理するか破棄するかの硬い判定で扱われるため、硬い閾値処理によって領域ごとのサンプル利用が不均衡になり、不確実なサンプルに対する硬いラベルの割り当てが追加のノイズを生みやすい。これらの課題に対処するため、我々はSSDGFDのためのドメイン認識型階層的コントラスト学習（DAHCL）と呼ばれる統合枠組みを提案する。具体的には、DAHCLは、ソース領域の幾何学的特性を明示的に捉え、異種のソース領域にわたって擬似ラベルの予測を校正するためのドメイン認識学習（DAL）モジュールを導入し、それによって擬似ラベル生成におけるドメイン間のバイアスを緩和する。加えて、DAHCLは、動的な信頼度による層別化とファジィなコントラスト教師信号を組み合わせた階層的コントラスト学習（HCL）モジュールを開発し、信頼性の低いハードラベルに頼ることなく、不確実なサンプルが表現学習に寄与できるようにする。このようにして、DAHCLは教師信号の質とラベルなしサンプルの利用の双方を同時に改善する。さらに、実際の産業現場の状況をより良く反映するために、工学的なノイズをSSDGFDの評価プロトコルに組み込む。三つのベンチマークデータセットでの広範な実験により、それが……（原文はここで途切れている）",
+    "nextReads": [
+      {"label": "Domain Generalization: A Survey (2022)", "id": null},
+      {"label": "FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence (2020)", "id": null},
+      {"label": "Supervised Contrastive Learning (2020)", "id": null}
+    ]
+  },
+  "2604.20255v1": {
+    "titleJa": "uLEAD-TabPFN：TabPFNを用いた不確実性を考慮した依存関係ベースの異常検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "uLEAD-TabPFN",
+    "datasets": [
+      "ADBench"
+    ],
+    "what": "表形式データの異常を、特徴量間の依存関係の違反として捉える依存関係ベースの枠組みuLEAD-TabPFNを提案している。Prior-Data Fitted Networks（PFN）を凍結して依存関係を推定し、不確実性を考慮したスコアリングと組み合わせる。",
+    "whatEn": "Proposes uLEAD-TabPFN, a dependency-based anomaly detection framework for tabular data that treats anomalies as violations of conditional dependencies among features, using frozen Prior-Data Fitted Networks (PFNs) and uncertainty-aware scoring.",
+    "novel": "著者らは、学習された潜在空間で条件付き依存関係の違反を検出する点、凍結したPFNを依存関係の推定に用いる点、そして不確実性を考慮したスコアリングを組み合わせた点を主張している。",
+    "novelEn": "The authors claim novelty in detecting violations of conditional dependencies in a learned latent space, using frozen PFNs for dependency estimation, and combining these with uncertainty-aware scoring.",
+    "method": "凍結したPFNを用いて、学習された潜在空間における条件付き依存関係を推定し、その違反を異常として検出する。不確実性を考慮したスコアリングと組み合わせて、頑健でスケーラブルな異常検知を実現する。",
+    "methodEn": "Uses frozen PFNs to estimate conditional dependencies in a learned latent space and flags violations as anomalies, combined with uncertainty-aware scoring for robust and scalable detection.",
+    "validation": "ADBenchの57の表形式データセットで評価し、中〜高次元の設定で最も高い平均順位を達成したと報告している。高次元データでは、平均ROC-AUCが平均的なベースラインより約20%、最良のベースラインより約2.8%改善し、既存の最先端手法と比べても全体として優れた性能を示したとされる。",
+    "validationEn": "Evaluated on 57 tabular datasets from ADBench; reportedly attains the top average rank in medium- and high-dimensional settings, and on high-dimensional datasets improves average ROC-AUC by nearly 20% over the average baseline and about 2.8% over the best baseline.",
+    "discussion": "アブストラクトでは低次元データにおける性能、計算コスト、個々のベースライン手法の名称、全データセットにおける勝敗の内訳は記載されていない。改善率は要約上の数値であり、その算出根拠は示されていない。",
+    "discussionEn": "The abstract does not report low-dimensional performance, computational cost, the names of individual baselines, or the per-dataset win/loss breakdown. The improvement percentages are summary figures without their derivation.",
+    "abstractJa": "表形式データにおける異常検知は、高次元性、複雑な特徴量間の依存関係、そして異種混合のノイズのために困難である。既存の多くの手法は近接性に基づく手がかりに依存しており、複雑な特徴量の依存関係の違反によって生じる異常を見逃すことがある。依存関係ベースの異常検知は、異常を特徴量間の依存関係の違反として特定することで、原理的に優れた代替手段を提供する。しかし既存の手法は、そのような依存関係を頑健にモデル化することや、複雑な依存構造を持つ高次元データに拡張することに苦戦することが多い。これらの課題に対処するため、我々はPrior-Data Fitted Networks（PFN）の上に構築された依存関係ベースの異常検知枠組みuLEAD-TabPFNを提案する。uLEAD-TabPFNは、学習された潜在空間における条件付き依存関係の違反として異常を特定し、依存関係の推定に凍結されたPFNを活用する。不確実性を考慮したスコアリングと組み合わせることで、本枠組みは頑健でスケーラブルな異常検知を可能にする。ADBenchの57の表形式データセットでの実験では、uLEAD-TabPFNが特に中〜高次元の設定で優れた性能を示し、最も高い平均順位を達成することが示された。高次元データセットでは、uLEAD-TabPFNは平均ROC-AUCを、平均的なベースラインに対しておよそ20%、最良のベースラインに対しておよそ2.8%改善し、同時に既存の最先端手法と比べて全体として優れた性能を維持している。さらなる分析により、uLEAD-TabPFNは相補的な異常検知能力を提供し、多くの既存手法が苦戦するデータセットで高い性能を達成することが示された。",
+    "nextReads": [
+      {"label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2022)", "id": null},
+      {"label": "ADBench: Anomaly Detection Benchmark (2022)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null}
+    ]
+  }
+}
