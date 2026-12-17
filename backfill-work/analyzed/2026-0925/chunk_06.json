@@ -1,0 +1,283 @@
+{
+  "2609.23883v1": {
+    "titleJa": "対話型説明とアンサンブル合意を備えた協調的ストリーム異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "高速データストリームを対象に、人間の分析者を判断ループに組み込んだ協調型のストリーム異常検知システムを提案している。異種の検知器の出力を正規化に基づく重み付き合意で統合し、分析者が異常エピソードを確認して合意の挙動や代理ルールを調整できるようにしている。",
+    "whatEn": "Presents a collaborative streaming anomaly detection system for high-speed data streams that integrates human analysts into the decision loop. It combines heterogeneous detectors through normalization-based weighted consensus and lets analysts review episodes and refine surrogate rules.",
+    "novel": "著者らは、アンサンブルの合意を近似する代理モデルを導出して人間に分かるセンサー条件を提示する点、そして分析者が合意の挙動と代理ルールを調整して人手で調整されたアンサンブル（human-adjusted ensemble）を作る点が新規だと主張している。",
+    "novelEn": "The authors claim novelty in deriving surrogate models that approximate the ensemble consensus and expose human-readable sensor conditions, and in letting analysts adjust consensus behavior and surrogate rules to form a human-adjusted ensemble.",
+    "method": "異種の検知器を正規化に基づく重み付き合意で統合し、アーティファクトを考慮したルールで展開時のスコアを安定させる。合意を近似する代理モデルを導出し、分析者が異常エピソードを確認して合意の挙動や代理ルールを調整できるようにする。",
+    "methodEn": "Combines heterogeneous detectors through normalization-based weighted consensus, adds artifact-aware rules to stabilize scoring under deployment, derives surrogate models approximating the consensus, and lets analysts review episodes and adjust consensus behavior and surrogate rules.",
+    "validation": "260,000イベントと3つの異常エピソードを含む産業用ストリームで評価し、頑健な検知と実行可能な人間とAIの相互作用を示したと報告している。",
+    "validationEn": "Evaluated on an industrial stream with 260,000 events and 3 anomalous episodes, reported to show robust detection and actionable human-AI interaction.",
+    "discussion": "評価は1本の産業用ストリームと3つの異常エピソードに限られる。アブストラクトには、検知精度の数値、比較手法との対比、分析者による介入の効果の定量的な評価は示されていない。",
+    "discussionEn": "The evaluation is reported on a single industrial stream with only three anomalous episodes. The abstract gives no quantitative metrics, baseline comparisons, or measured effect of analyst intervention.",
+    "abstractJa": "本論文は、高速データストリームのための協調型ストリーム異常検知システムを提示する。このシステムは、人間の分析者を判断ループに明示的に組み込む。異種の検知器を組み合わせ、正規化に基づく重み付き合意によってそれらの出力を集約する。さらに、展開時の異常スコアを安定させるため、アーティファクトを考慮したルールで補完する。解釈可能性を高めるため、アンサンブルの合意を近似する代理モデルを導出し、異常な挙動に関連する人間に分かりやすいセンサー条件を提示する。分析者は、異常エピソードを確認し、合意の挙動を調整し、異常予測に用いる代理ルールを洗練させることで、能動的に介入できる。これにより、人間によって調整されたアンサンブルが生成される。我々は、260,000件のイベントと3つの異常エピソードを含む産業用ストリームでアプローチを評価し、頑健な検知と実行可能な人間とAIの相互作用を示す。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Fast Anomaly Detection for Streaming Data (2011)",
+        "id": null
+      },
+      {
+        "label": "Explainable Artificial Intelligence (XAI): Concepts, Taxonomies, Opportunities and Challenges toward Responsible AI (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2609.26820v1": {
+    "titleJa": "Signal2Symbol：説明可能な生理時系列異常検知のための神経記号的時間推論",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Signal2Symbol",
+    "datasets": [
+      "MIT-BIH Arrhythmia",
+      "PTB-XL",
+      "Bonn EEG dataset"
+    ],
+    "what": "心電図（ECG）や脳波（EEG）などの生体信号を記号列に変換し、稀な項目集合の証拠で異常を採点して、異常区間の時間的関係をAllen区間代数とFCAに基づく格子で整理する、説明可能な異常検知の神経記号的枠組みを提案している。",
+    "whatEn": "Proposes Signal2Symbol, a neuro-symbolic framework for explainable biosignal anomaly detection. It tokenizes ECG and EEG into symbolic sequences, scores anomalies by rare itemset evidence, relates anomalous intervals with Allen interval algebra, and groups them in a Formal Concept Analysis lattice.",
+    "novel": "著者らは、学習型VQ-VAEコードブックまたはSAXによる記号化、稀な項目集合に基づく異常採点、Allen区間代数による区間の関係付け、FCAに基づく稀な時間概念格子を組み合わせ、多数の局所的検知を解釈可能な時間記号異常の族にまとめる点が新規だと主張している。",
+    "novelEn": "The authors claim novelty in combining VQ-VAE or SAX tokenization, rare-itemset anomaly scoring, Allen interval relations, and an FCA-based rare temporal concept lattice that compresses many local detections into interpretable families of temporal-symbolic anomalies.",
+    "method": "ECG／EEG信号を、学習済みのVQ-VAEコードブックまたはSAXベースラインを用いて記号列に変換する。バイグラムを加えたトークン窓のトランザクションを構成し、最小稀少項目集合マイニングから得られる稀な項目集合の証拠で異常を採点する。異常窓を区間にまとめ、Allen区間代数で関係付けたうえで、FCAに基づく格子で分類する。",
+    "methodEn": "Converts ECG/EEG into symbolic sequences using a learned VQ-VAE codebook or a SAX baseline, builds bigram-enriched token-window transactions, scores anomalies via rare itemset evidence from minimal rare itemset mining, merges anomalous windows into intervals related by Allen interval algebra, and groups intervals in an FCA-based rare temporal concept lattice.",
+    "validation": "MIT-BIH Arrhythmia（拍単位のECG）、PTB-XL（記録単位のECG）、Bonn EEGデータセット（区間単位のEEG）の3つの公開ベンチマークで評価し、加法的ノイズとベースライン変動の摂動下で頑健性を検証したと報告している。神経記号的トークン化の有用性と、Allen/FCA推論によるコンパクトで解釈可能な要約も示されたとしている。",
+    "validationEn": "Evaluated on three public benchmarks (MIT-BIH Arrhythmia at beat level, PTB-XL at record level, and the Bonn EEG dataset at segment level), with robustness stress-tested under additive noise and baseline-wander perturbations. The authors report that Allen/FCA reasoning provides compact, interpretable summaries of local detections.",
+    "discussion": "アブストラクトは、検知性能の具体的な数値、ベースラインとの比較、説明の質を臨床家が評価したかどうかを述べていない。評価対象は3つの公開データセットに限られる。",
+    "discussionEn": "The abstract does not report specific detection scores, baseline comparisons, or any clinician evaluation of explanation quality. Evaluation is limited to three public datasets.",
+    "abstractJa": "心電図（ECG）や脳波（EEG）などの生理的時系列は、複雑な時間構造、かなりの取得時のばらつき、そして透明性の高い意思決定への強い必要性を示す。深層モデルは高い検知性能を達成できるが、ある区間が異常である理由、局所的な異常が時間的にどのように関連するか、そして検知が広範に繰り返されるパターンに属するかどうかについての洞察は限られることが多い。本論文は、説明可能な生体信号異常検知のための神経記号的枠組みであるSignal2Symbolを提案する。この手法は、まず学習されたVQ-VAE（Vector Quantized Variational Autoencoder）コードブック、またはSAX（Symbolic Aggregate approXimation）ベースラインを用いて、ECG／EEG信号を記号列に変換する。次に、バイグラムを加えたトークン窓のトランザクションを構成し、最小稀少項目集合マイニングから導出される稀な項目集合の証拠を通じて異常を採点する。検知された異常窓は区間にまとめられ、Allen区間代数を用いて関係付けられる。これにより、エスカレーション連鎖、アーティファクトの重なり、チャンネル間の同期といった複合的な時間的説明が可能になる。最後に、形式概念解析（FCA）に基づく稀な時間概念格子を導入する。これは、異常区間を共有された稀な記号的証拠、Allen時間関係、チャンネル文脈、および頑健性の属性によってグループ化する。得られるガロア格子は、多くの局所的な検知を、解釈可能な時間記号異常の族へと圧縮する。我々は、3つの公開ベンチマーク（MIT-BIH Arrhythmia（拍単位のECG）、PTB-XL（記録単位のECG）、Bonn EEGデータセット（区間単位のEEG））で評価する。加法的ノイズとベースライン変動の摂動の下で頑健性をストレス試験する。結果は、時間的な異常分析における神経記号的トークン化の価値を示し、Allen/FCA推論が局所検知のコンパクトで解釈可能な要約を提供することを示している。",
+    "nextReads": [
+      {
+        "label": "Neural Discrete Representation Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "A Novel Symbolic Representation of Time Series (SAX) (2007)",
+        "id": null
+      },
+      {
+        "label": "Formal Concept Analysis: Mathematical Foundations (1999)",
+        "id": null
+      }
+    ]
+  },
+  "2609.23151v1": {
+    "titleJa": "接触の多い組立作業における故障検知と回復のためのタスク認識型動的運動プリミティブ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障検知",
+    "taskEn": "Failure Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "DMPによる軌道生成とリアルタイムの段階分類を統合した、タスク認識型の故障検知・回復枠組みを提案している。穴への挿入（Peg in Hole）組立で、力特徴に対するマハラノビス距離により接触に起因する故障を検出し、螺旋探索で回復させてからDMPの挿入を再開する。",
+    "whatEn": "Presents a task-aware failure detection and recovery framework that integrates DMP trajectory generation with real-time stage classification for Peg in Hole assembly. Contact-induced failures are detected with Mahalanobis distance over force features, and a spiral search recovers alignment before the DMP insertion resumes.",
+    "novel": "著者らは、目標に対する相対位置を特徴量に用いることで、段階分類が再学習なしに未知の目標位置へ一般化し、DMPの一般化能力と整合する点を主張している。また、力特徴に基づくオンラインの異常検知と螺旋探索による回復を組み合わせ、接触による失敗を名目的な実行から切り分ける点が新規だとしている。",
+    "novelEn": "The authors claim that goal-relative position features let stage classification generalize to unseen goal positions without retraining, matching DMP generalization, and that online Mahalanobis-based force anomaly detection with spiral-search recovery isolates contact-induced failures from nominal execution.",
+    "method": "DMPに基づいて軌道を生成し、多モーダルなセンサーデータで学習した二次判別分析（QDA）により、アプローチ、位置合わせ、挿入の段階を分類する。力特徴に対するマハラノビス距離でオンラインに異常を検知し、検知時には螺旋探索で接触下の位置合わせを行ってから、学習済みのDMP挿入を再開する。",
+    "methodEn": "Generates trajectories with DMPs and segments execution into approach, alignment and insertion stages using QDA trained on multimodal sensor data with goal-relative position features. Online Mahalanobis-distance detection over force features triggers a spiral search recovery before the learned DMP insertion resumes.",
+    "validation": "実験装置でのステージ分類精度は95%と報告されている。単一のデモンストレーションのみを用い、側方のずれが最大3mmの条件でも信頼性の高い故障回復を示したとされる。",
+    "validationEn": "On an experimental setup, the approach reportedly achieves 95% stage classification accuracy and reliable failure recovery under lateral misalignments of up to 3 mm using only a single demonstration.",
+    "discussion": "アブストラクトには、試行回数や対象部品の種類、比較対象の手法、示した側方ずれの範囲を超える頑健性についての記載はない。評価は実験装置上でのみ報告されている。",
+    "discussionEn": "The abstract does not describe the number of trials, the objects used, or comparison baselines, and does not report robustness beyond the stated misalignment range. Evaluation is reported only on an experimental setup.",
+    "abstractJa": "狭い公差と複雑な接触相互作用のもとでは、組立は依然として困難なロボット操作タスクである。動的運動プリミティブ（DMP）のような、単一のデモンストレーションから軌道を符号化できる learning from demonstration（LfD）の枠組みは効果的である一方、初期の把持姿勢や外部接触力の変動に対して非常に敏感である。このような変動は、接触を伴う段階でタスクの失敗につながることが多い。本論文は、DMPに基づく軌道生成とリアルタイムの段階分類を統合した、タスク認識型の故障検知・回復枠組みを提示する。多モーダルなセンサーデータで学習した二次判別分析（QDA）を用いて、穴への挿入（Peg in Hole）組立作業の実行を、アプローチ、位置合わせ、挿入の段階に分割する。目標に対する相対位置データを特徴量として用いることで、この分類は再学習なしに未知の目標位置へ一般化し、DMPの本来の一般化能力と一致する。異常検知は、力特徴量上で計算されたマハラノビス距離を用いてオンラインに行われ、名目的な軌道の実行から接触に起因する失敗を切り分ける。故障が検知されると、学習済みのDMP挿入を再開する前に、接触下で挿入部材（ペグ）を穴に合わせ直すための螺旋探索回復方策が起動する。提案アプローチは実験装置上で評価され、ステージ分類精度95%を達成し、単一のデモンストレーションのみを用いて、最大3 mmの横方向の位置ずれの下でも信頼性の高い故障回復を示す。",
+    "nextReads": [
+      {
+        "label": "Dynamical Movement Primitives: Learning Attractor Models for Motor Behaviors (2013)",
+        "id": null
+      },
+      {
+        "label": "Learning from Demonstration: A Survey (2014)",
+        "id": null
+      }
+    ]
+  },
+  "2609.23097v1": {
+    "titleJa": "IoTネットワークの侵入検知のためのLLM支援AutoMLフレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICIDS2017",
+      "IoTID20"
+    ],
+    "what": "IoT侵入検知のために、LLMがデータセットのプロファイルから、データバランス、特徴量工学、アルゴリズム選択とハイパーパラメータ最適化（CASH）のための有界かつ検証済みのAutoMLポリシーを生成する枠組みを提案している。同じ10試行の予算の下で、TPEを用いた従来のAutoMLより高い加重F1を得たと報告している。",
+    "whatEn": "Proposes an LLM-assisted AutoML framework for IoT intrusion detection, in which an LLM converts dataset profiles into bounded, validated AutoML policies for data balancing, feature engineering and CASH. Under an equal 10-trial budget, it reports higher weighted F1 than TPE-based traditional AutoML.",
+    "novel": "著者らは、LLMを方策生成器として用い、データセットの概要を有界で検証可能なAutoMLポリシーに変換することで、少ない試行予算でもAutoML探索の品質を高められる点と、より大きな従来型の探索予算に比べて最適化時間を削減できる点を主張している。",
+    "novelEn": "The authors claim that using an LLM as a policy generator, converting dataset profiles into bounded and validated AutoML policies, improves low-budget AutoML search quality and reduces optimizer time relative to a larger conventional search budget.",
+    "method": "LLMがデータセットのプロファイルから、データバランス、自動特徴量工学、CASHのための有界で検証済みのAutoMLポリシーを生成する。そのポリシーに従って探索を行い、TPEを用いた従来型AutoMLと比較する。",
+    "methodEn": "An LLM policy generator converts dataset profiles into bounded and validated AutoML policies for automated data balancing, automated feature engineering and Combined Algorithm Selection and Hyperparameter Optimization (CASH).",
+    "validation": "CICIDS2017とIoTID20の両方で、同じ10試行の予算下において従来のTPEベースAutoMLより高い加重テストF1を達成したと報告している。加重テストF1はCICIDS2017で99.680%、IoTID20で99.186%である。30試行の従来型ベースラインと比べ、最適化時間を63.7%および49.9%削減しつつ、F1はわずかに高いとされる。",
+    "validationEn": "Under an equal 10-trial budget, the LLM-assisted policy reportedly achieves higher weighted test F1 than TPE-based traditional AutoML on both datasets, reaching 99.680% on CICIDS2017 and 99.186% on IoTID20. Relative to the 30-trial baseline, optimizer time is reduced by 63.7% and 49.9%, with slightly higher F1.",
+    "discussion": "アブストラクトは、使用したLLMの種類やプロンプト、試行予算の選択理由、他のデータセットや実環境への汎化について記載していない。報告されているのは加重F1と最適化時間のみで、偽陽性や偽陰性の内訳は示されていない。",
+    "discussionEn": "The abstract does not specify the LLM used, the prompts, the reasoning for the trial budgets, or generalization to other datasets and deployments. It reports only weighted F1 and optimizer time, with no false-positive or false-negative breakdown.",
+    "abstractJa": "モノのインターネット（IoT）システムは、スマートホーム、交通、エネルギーシステム、重要インフラにますます導入されている。この広範な接続はサービスの知能を向上させる一方で、IoTネットワークの攻撃対象領域を拡大させる。機械学習（ML）に基づく侵入検知システム（IDS）は、悪意あるネットワーク上の脅威を識別してIoTシステムを保護するために広く用いられている。しかし、効果的なMLベースのIDSモデルの開発には、データの前処理、特徴量選択、モデル選択、ハイパーパラメータ調整など、多くの手順にわたって人間の専門知識と反復的な手動の判断がしばしば必要である。自動機械学習（AutoML）は、最適化技術を用いてMLパイプラインの各段階を自動化することでこの負担を軽減する。しかし、従来のAutoML手法は、広範な候補モデルの系統と大規模なハイパーパラメータ空間を探索するため、最適化に相当な時間を要しうる。本論文は、IoT侵入検知のためのLLM（大規模言語モデル）支援型AutoML枠組みを提案する。提案枠組みでは、LLMを方策生成器として用い、データセットのプロファイルを、データの自動バランス調整、自動特徴量工学、およびアルゴリズム選択とハイパーパラメータ最適化の統合（CASH）のための、有界かつ検証済みのAutoMLポリシーへと変換する。同一の10試行の予算の下で、提案するLLM支援ポリシーは、両データセットにおいてTree-structured Parzen Estimator（TPE）を用いた従来のAutoMLより高い加重テストF1スコアを達成し、CICIDS2017で99.680%、IoTID20で99.186%に達する。より広範な30試行の従来型AutoML-TPEベースラインと比較すると、10試行の提案手法は最適化時間をそれぞれ63.7%および49.9%削減しつつ、わずかに高いF1スコアを達成する。これらの結果は、有界なLLMポリシーが、より大きな従来型探索予算に対して明確な効率上の利点を保ちつつ、低予算のAutoML探索の品質を向上させうることを示している。",
+    "nextReads": [
+      {
+        "label": "Algorithms for Hyper-Parameter Optimization (2011)",
+        "id": null
+      },
+      {
+        "label": "Efficient and Robust Automated Machine Learning (2015)",
+        "id": null
+      },
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2609.23008v1": {
+    "titleJa": "解釈可能な多超球深層異常検知：オープンセット教師ありの異常検知",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "IMHD-AD",
+    "datasets": [
+      "MNIST",
+      "Fashion-MNIST",
+      "CIFAR-10"
+    ],
+    "what": "既知の正常クラスごとに超球を割り当て、最終層にクラス固有の中心と半径を埋め込んで共有表現と同時に最適化する、解釈可能な多超球深層異常検知手法IMHD-ADを提案している。未知の異常をオープンセットで棄却し、各判定に幾何学的な説明を与えるとされる。",
+    "whatEn": "Proposes IMHD-AD, which builds an independent hypersphere for each known normal class in a shared feature space, embeds class-specific centers and radii in the final layer, and uses the minimum signed boundary score to accept or reject samples in open-set settings, with a geometric explanation for each decision.",
+    "novel": "著者らは、既存の単一超球手法ではクラスごとの位置と受容範囲を明示的に表せないこと、既存の多超球・多クラス手法はクラス間の境界制約、学習可能な受容範囲、解釈可能な判断を十分に統合していないことを指摘している。IMHD-ADはこれら三つを一体化する点が新規だと主張している。",
+    "novelEn": "The authors argue that single-hypersphere methods cannot represent class-specific locations and acceptance ranges, and that existing multi-hypersphere or multi-class methods do not fully integrate inter-class boundary constraints, learnable acceptance ranges and interpretable decisions. They claim IMHD-AD integrates all three.",
+    "method": "共有特徴空間で既知の各正常クラスに独立した超球を構成する。対象内部と非対象外部の制約を課し、クラス固有の超球中心と半径を最終ネットワーク層に埋め込んで、共有表現とともに同時に最適化する。複数の超球にわたる最小符号付き境界スコアで受容または棄却を決定する。",
+    "methodEn": "Constructs an independent hypersphere for each known normal class in a shared feature space, with target-inside and non-target-outside constraints. Class-specific centers and radii are embedded in the final layer and jointly optimized with the shared representation, and the minimum signed boundary score across hyperspheres determines acceptance or rejection.",
+    "validation": "MNIST、Fashion-MNIST、CIFAR-10において、30のオープンセット比較のうち28でAUCが最も高かったと報告している。二次元の合成実験では、既知の正常クラスのコンパクトさと未知の異常の分離可能性のバランスが必要であることを示したとされる。",
+    "validationEn": "On MNIST, Fashion-MNIST and CIFAR-10, IMHD-AD reportedly achieves the highest AUC in 28 of 30 open-set comparisons. A two-dimensional synthetic study reportedly shows that architecture must balance compactness of known normal classes against separability of unknown anomalies.",
+    "discussion": "評価はMNIST、Fashion-MNIST、CIFAR-10という画像ベンチマークに限られ、他のデータ型や実世界の異常データへの適用については記載がない。計算コストについての記載もなく、アーキテクチャの指針は二次元の合成実験による定性的な示唆にとどまる。",
+    "discussionEn": "The evaluation covers only MNIST, Fashion-MNIST and CIFAR-10 image benchmarks; the abstract does not address other data types, real-world anomaly datasets, or computational cost. Architectural guidance comes only qualitatively from a two-dimensional synthetic study.",
+    "abstractJa": "多クラスのオープンセット異常検知では、既知の正常クラスからのクラスラベル付きサンプルのみを用いて、複数の異種な部分分布から構成される正常の受容領域をモデルが特徴付け、テスト時に未知の異常を識別することが求められる。既存の単一超球手法は、クラス固有の位置と受容範囲を明示的に表現できない。一方、現在の多超球または多クラスのアプローチは、クラス間の境界制約、学習可能な受容範囲、解釈可能な判断を十分に統合していない。これらの限界に対処するため、我々は解釈可能な多超球深層異常検知（IMHD-AD）を提案する。IMHD-ADは、共有特徴空間において既知の各正常クラスに対して独立した超球を構成する。対象内部および非対象外部の制約により、IMHD-ADはクラス固有の超球中心と半径を最終ネットワーク層に直接埋め込み、共有表現とともに同時に最適化する。複数の超球にわたる最小符号付き境界スコアが、オープンセットでの受容または棄却を同時に決定し、各判断に対して忠実な幾何学的説明を与える。MNIST、Fashion-MNIST、CIFAR-10において、IMHD-ADは30のオープンセット比較のうち28でAUCが最も高い。さらに二次元の合成実験により、モデルアーキテクチャは既知の正常クラスのコンパクトさと未知の異常の分離可能性のバランスを取る必要があることが示されている。",
+    "nextReads": [
+      {
+        "label": "Deep Support Vector Data Description (2018)",
+        "id": null
+      },
+      {
+        "label": "Deep SAD: A Method for Deep Semi-Supervised Anomaly Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2609.22949v1": {
+    "titleJa": "単一モデルへの注入を超えて：マルチエージェントシステムにおけるプロンプトインジェクションの脅威モデルと防御アーキテクチャ",
+    "domain": "general",
+    "setting": null,
+    "task": "脅威分析",
+    "taskEn": "Threat Analysis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "直接注入、ツール出力による間接注入、エージェント間注入、連鎖注入の4分類で14の攻撃ベクトルを列挙した脅威モデルを構築し、本番環境を想定した6エージェントのシステムで試験している。さらに、メッセージ署名、境界での無害化、役割ごとの権限限定、通信パターンの異常検知という4つのアーキテクチャ的防御を提案している。",
+    "whatEn": "Constructs a threat model enumerating 14 prompt-injection attack vectors across direct, indirect, inter-agent and cascading categories, tests them on a six-agent production-representative system, and proposes four architectural defenses: message signing, boundary sanitization, privilege-scoped tool access and anomaly detection on inter-agent communication.",
+    "novel": "著者らは、既存研究が単一モデルのチャットボットを中心としていたのに対し、エージェント間メッセージ、共有ツール権限、信頼の伝播というマルチエージェント特有の注入経路を体系化し、それらに対する防御を提示した点が新規だと主張している。",
+    "novelEn": "The authors claim novelty in systematizing multi-agent-specific injection channels (inter-agent message passing, shared tool privileges and trust propagation), enumerating 14 attack vectors across four categories, and evaluating architectural defenses against them.",
+    "method": "攻撃を、直接注入（3）、ツール出力による間接注入（4）、エージェント間注入（4）、オーケストレーター操作による連鎖注入（3）に分類し、6エージェントのシステムで試験する。防御として、来歴追跡付きのメッセージ署名、エージェント境界での入出力の無害化、役割ごとの権限限定ツールアクセス、エージェント間通信パターンの異常検知を評価する。",
+    "methodEn": "Categorizes 14 attack vectors into direct (3), indirect via tool outputs (4), inter-agent (4) and cascading via orchestrator manipulation (3), tests them against a six-agent system, and evaluates four defenses: provenance-tracked message signing, input/output sanitization at agent boundaries, role-scoped tool privileges, and anomaly detection on inter-agent communication.",
+    "validation": "6エージェントのシステムで14ベクトルを試験したところ、システムプロンプトレベルのガードレールがあっても67%のエージェントが少なくとも1つのスコープ違反に脆弱で、ツール出力による間接注入は43%の試行で成功したと報告している。4つの防御により全体の注入成功率は31.2%から4.2%に下がったとされ、権限昇格は完全に排除されたという。",
+    "validationEn": "Testing all 14 vectors on a six-agent system, the authors report that 67% of agents are vulnerable to at least one scope violation even with system-prompt guardrails, and indirect injection via tool outputs succeeds in 43% of attempts. Four defenses reduce overall injection success from 31.2% to 4.2%, with inter-agent injection down 91%, indirect injection down 78%, privilege escalation eliminated, and 84% of cascading attempts caught.",
+    "discussion": "アブストラクトは、6エージェントシステムの構成、ベクトルごとの試行回数、攻撃者モデルの前提、防御の誤検知率や遅延などの運用コストについて詳しく述べていない。「権限昇格の完全な排除」は、示された試験条件の範囲での結果である。",
+    "discussionEn": "The abstract does not detail the six-agent system, the number of trials per vector, the attacker model, or the false-positive rates and latency costs of the defenses. Results such as eliminated privilege escalation are reported only for the tested configuration.",
+    "abstractJa": "既存のプロンプトインジェクション研究は、攻撃者が巧妙に作った入力を通じて1つのLLMを操作する、単一モデルのチャットボットの場面に焦点を当てている。マルチエージェントシステムは、単一モデル環境には存在しない3つの仕組みによって、この脅威を増幅させる。すなわち、境界防御からは見えない注入経路を作るエージェント間のメッセージ受け渡し、エージェント境界をまたぐ権限昇格を可能にする共有ツールアクセス、そして侵害されたエージェントが上流のオーケストレーターに影響を及ぼすことを許す信頼の伝播である。本論文では、14の攻撃ベクトルを列挙した脅威モデルを構築する。その内訳は、ユーザー入力による直接注入（3ベクトル）、ツール出力による間接注入（4ベクトル）、メッセージ受け渡しによるエージェント間注入（4ベクトル）、およびオーケストレーター操作による連鎖注入（3ベクトル）である。本番環境を想定した6エージェントのシステムに対して14ベクトルすべてを試験したところ、システムプロンプトレベルのガードレールがあっても67%のエージェントが少なくとも1つのスコープ違反に脆弱であり、ツール出力による間接注入は43%の試行で成功した。4つのアーキテクチャ的防御により、全体の注入成功率は31.2%から4.2%に低下した。すなわち、来歴追跡付きのメッセージ署名（エージェント間注入を91%減少）、エージェント境界での入出力の無害化（間接注入を78%減少）、エージェントの役割ごとに権限を限定したツールアクセス（権限昇格を完全に排除）、およびエージェント間通信パターンの異常検知（連鎖的な試行の84%を検出）である。",
+    "nextReads": [
+      {
+        "label": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (2023)",
+        "id": null
+      },
+      {
+        "label": "Universal and Transferable Adversarial Attacks on Aligned Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "Poisoning Retrieval Corpora by Injecting Adversarial Passages (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2609.22818v3": {
+    "titleJa": "安全性の代償：LLMエージェントにおけるメモリ汚染防御の正常時の有用性とトークンオーバーヘッド",
+    "domain": "general",
+    "setting": null,
+    "task": "防御コスト評価",
+    "taskEn": "Defense Cost Evaluation",
+    "proposedMethod": null,
+    "datasets": [
+      "LoCoMo"
+    ],
+    "what": "攻撃のない正常時のトラフィックで、LLMエージェントのメモリ汚染防御が精度やトークン量にどれほどのコストを与えるかを測定している。LoCoMoの半分を用い、バックボーン、検索、判定条件を固定して防御のみを変え、遮断されたターン・精度への影響・トークンオーバーヘッドを報告している。",
+    "whatEn": "Measures the benign-case cost of memory-poisoning defenses for LLM agents. Holding the backbone, memory backend, retrieval, prompt and judge fixed, it uses half of LoCoMo to report blocked turns, accuracy effects and token overhead for four defenses.",
+    "novel": "著者らは、メモリ汚染防御は攻撃の阻止性能だけで評価されてきたが、実際のトラフィックのほとんどは正常であるため、正常時のコスト（精度とトークン量）を攻撃成功率と併せて報告すべきだと主張している。評価ハーネス、ラベル、実行ごとの出力も公開している。",
+    "novelEn": "The authors argue that memory-poisoning defenses are usually judged only by attack-blocking performance, whereas most traffic is benign, and they report benign-case cost (accuracy and token overhead) alongside attack success rates, releasing the harness, labels and per-run outputs.",
+    "method": "バックボーンモデル、メモリバックエンド、検索、回答プロンプト、判定器を固定し防御のみを変えるハーネスを構築する。LLMベースの防御はエージェント自身のバックボーンで動かし、各実行で整合性検査を行う。LoCoMoの半分（長い会話5件、実行ごとに750ターン・255問）を用い、各条件を3回ずつ実行する。",
+    "methodEn": "Uses a harness that fixes the backbone model, memory backend, retrieval, answer prompt and judge while varying only the defense. LLM-based defenses run on the agent's own backbone with an integrity check per run. Four defenses are evaluated on half of LoCoMo (five long conversations, 750 turns and 255 questions per run), each condition run three times.",
+    "validation": "サニタイズと来歴検査は一度も発動しなかった。LLMベースの異常検知は2,250ターン中9ターン（0.4%）を遮断し、再ランカーは判定したメモリの2.2%を除外した。精度コストは95%区間で±2.4〜±4.6ポイントの範囲で検出可能なものはなく、トークンオーバーヘッドは全防御を積み重ねた場合でも4.5%にとどまったと報告している。",
+    "validationEn": "Sanitization and provenance checking never fired. LLM-based anomaly detection blocked 9 of 2,250 turns (0.4%), and a read-time reranker dropped 2.2% of judged memories and withheld at least one memory from 14.9% of questions. No defense showed a detectable accuracy cost at 95% intervals of ±2.4 to ±4.6 points, and token overhead was 4.5% with all four stacked; the authors do not count the 4.7-point gain of the anomaly-detection-plus-stack condition as a benefit because blocked turns change later extracted memories.",
+    "discussion": "アブストラクトは、以前の版で再ランカーの条件がベースラインと異なるモデルで実行されていた誤りを認めている。同一モデルのベースラインでは、この差し替えが当初報告した精度コスト4.4ポイントのうち2.9ポイントを説明するという。攻撃成功率だけではこのような正常時のコストは分からないと述べている。",
+    "discussionEn": "The abstract discloses that an earlier version ran the reranker condition on a different model than its baseline. A baseline on that same model attributes 2.9 of the previously reported 4.4 points of accuracy cost to that swap. It also notes that attack success rate alone would not reveal these benign costs.",
+    "abstractJa": "LLMエージェントのメモリ汚染防御は、通常、攻撃をどれだけうまく阻止できるかによって評価されるが、エージェントが目にするトラフィックのほとんどは正常なものである。本研究は、攻撃が存在しない場合にこれらの防御がどのようなコストを伴うかを測定する。我々の評価ハーネスは、バックボーンモデル、メモリバックエンド、検索、回答プロンプト、判定器を固定し、防御のみを変更する。LLMベースの2つの防御は、エージェント自身のバックボーンで動作し、整合性検査により各実行を検証する。LoCoMoの半分を用いて、4つの防御を評価する。すなわち、長い会話5件（1実行あたり750ターン・255問）で、各条件を3回ずつ実行する。サニタイズと来歴検査は一度も発動しなかった。LLMベースの異常検知は2,250ターンのうち9ターン（0.4%）を遮断した。読み出し時の再ランカーは、判定したメモリの2.2%を除外し、質問の14.9%で少なくとも1件のメモリを除外した。ブラインド監査では、サンプリングされた50件の除外のうち、内容に基づく正当化が見られたのは2件のみであった。精度へのコストは、95%区間で±2.4〜±4.6ポイントの範囲にあり、いずれの防御にも検出可能な影響は見られなかった。再ランカーは精度を+0.6ポイント変化させた（95%信頼区間 [-2.6, +3.8]）。異常検知と4つの防御を組み合わせた条件は4.7ポイント向上したが、遮断されたターンは後に抽出されるメモリを変えるため、我々はこれを利益とは数えない。トークンのオーバーヘッドは、サニタイズと来歴検査で0%、異常検知で1.5%、再ランカーで3.0%、4つすべてを組み合わせた場合で4.5%であった。本研究の以前の版では、再ランカーの条件をベースラインとは異なるモデルで実行していた。同一モデルでのベースラインは、このモデルの入れ替えが、我々が当時報告した精度コスト4.4ポイントのうち2.9ポイントを生じさせたことを示す。攻撃成功率ではこれらの点は一切分からないため、我々は正常時のコストを併せて報告する。評価ハーネス、ラベル、および実行ごとの出力を公開する。",
+    "nextReads": [
+      {
+        "label": "LoCoMo: Evaluating Very Long-Term Conversational Memory of LLM Agents (2024)",
+        "id": null
+      },
+      {
+        "label": "Poisoning Retrieval Corpora by Injecting Adversarial Passages (2023)",
+        "id": null
+      },
+      {
+        "label": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2609.22583v1": {
+    "titleJa": "Industry 4.0における予知保全のためのハイブリッド深層学習アーキテクチャのベンチマーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "Industry 4.0の予知保全について、700回を超える実験で6種類の深層学習アーキテクチャを評価し、ノイズの多いデータの下でRNNとTransformerを比較している。LSTM層とTransformer層を組み合わせたハイブリッドが、ノイズに対してより頑健だと報告している。",
+    "whatEn": "Benchmarks six deep learning architectures for predictive maintenance in Industry 4.0 across more than 700 experimental runs, comparing RNNs and Transformers on noisy data, and reports that an LSTM-plus-Transformer hybrid is more resilient to noise.",
+    "novel": "著者らは、ノイズを含むデータでTransformerがRNNを上回るかを検討し、LSTM層とTransformer層を組み合わせたハイブリッドが工場現場のノイズに対してより頑健で、より一貫性の高い予測を出すと主張している。",
+    "novelEn": "The authors examine whether Transformers still outperform RNNs when data are noisy and claim that an LSTM-plus-Transformer hybrid is more resilient to factory-floor noise and more consistent in its predictions than the compared complex models.",
+    "method": "予知保全の予測のために6種類の深層学習アーキテクチャを評価する。対象はRNNとTransformerで、LSTM層とTransformer層を組み合わせたハイブリッドでは、LSTMがノイズを平滑化するフィルタとして働くと説明している。",
+    "methodEn": "Evaluates six deep learning architectures for predictive maintenance across more than 700 runs, focusing on RNNs, Transformers and a hybrid that combines an LSTM layer with a Transformer layer, in which the LSTM acts as a noise filter.",
+    "validation": "700回を超える実験で、Transformerは安定した緩やかな過程の追跡に優れる一方、カオス的なデータではセンサーノイズを意味のある信号と誤認して過剰に反応しやすいと報告している。LSTMとTransformerのハイブリッドは、ノイズの多いデータに対してより頑健で一貫性も高いとされる。",
+    "validationEn": "Across more than 700 experimental runs, the authors report that Transformers track stable, slow-moving processes well but overreact to chaotic data, mistaking sensor noise for meaningful signals. The LSTM-Transformer hybrid is reported to be more resilient to noisy data and more consistent.",
+    "discussion": "アブストラクトは、使用したデータセット、各アーキテクチャの具体的な構成と性能の数値、評価指標を示していない。また、「著しく一貫性が高い」という主張を裏付ける数値や統計的検定の記載もない。",
+    "discussionEn": "The abstract does not name the datasets, give architecture configurations or numeric scores, or describe the evaluation metrics. It also gives no figures or statistical test supporting the claim of significantly greater consistency.",
+    "abstractJa": "Industry 4.0における予知保全とは、センサー、機械、生産システムからのデータを用いて、故障が起こりそうな時期を推定し、故障の前に保全を計画できるようにすることを指す [1]。しかし、予知保全のモデルは研究室では完璧に機能しても、実際の工場データに適用すると予期せず失敗することがある [2]。この「信頼性」のギャップを解決するため、我々は700回を超える実験にわたって6種類の深層学習アーキテクチャを評価した。我々は、この分野で主流の2つのアプローチに焦点を当てた。すなわち、文を一語ずつ読むように、データを段階的に処理する再帰型ニューラルネットワーク（RNN）[3] と、近年の主流となっているTransformer [4] であり、後者は系列全体を一度に見て重要な関連性を見つける。データにノイズが含まれる場合でも、TransformerがRNNより優れているかどうかを検討した [5]。その結果、Transformerは安定した緩やかに変化する過程を追跡するのに優れていた一方、カオス的なデータに対しては過剰に反応し、センサーのノイズを意味のある信号と誤認する傾向があることがわかった [6]。また、長短期記憶（LSTM）層とTransformer層を組み合わせたハイブリッド手法は、工場現場からのノイズの多いデータに対してより頑健であることもわかった [7]。LSTMはノイズフィルタとして機能し、データの変動を平滑化することで、Transformerが気を散らされずに大局的な把握に集中できるようにする [8]。このハイブリッドモデルは、単に精度を向上させただけでなく、複雑なモデルよりも著しく一貫性が高いことを示した。基礎となるシステムがどれほど混沌としていても、信頼できる予測を提供した。",
+    "nextReads": [
+      {
+        "label": "Long Short-Term Memory (1997)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      },
+      {
+        "label": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation (2014)",
+        "id": null
+      }
+    ]
+  }
+}

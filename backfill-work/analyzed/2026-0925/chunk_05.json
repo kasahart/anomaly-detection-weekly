@@ -1,0 +1,284 @@
+{
+  "2609.24393v1": {
+    "titleJa": "Suricataと Random Forest を組み合わせたパッシブ型ハイブリッドNIDSの評価",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "Hybrid-NIDS",
+    "datasets": [
+      "UNSW-NB15"
+    ],
+    "what": "Suricataと Random Forest によるフロー分類、および集中化されたELKベースのアラート処理を組み合わせたパッシブ型ハイブリッドNIDSのプロトタイプを評価している。ベンチマーク評価とPCAP／実運用での検証を明確に分け、公開ベンチマーク上の高い性能が運用上の有効性に直結しないことを示している。",
+    "whatEn": "Evaluates a passive Hybrid-NIDS prototype that combines Suricata with Random Forest flow classification and centralized ELK-based alert handling. It separates benchmark evaluation from PCAP and live operational validation and reports that strong public-benchmark performance does not directly translate into operational effectiveness.",
+    "novel": "著者らは、ベンチマーク評価と運用検証を明示的に分離し、特徴量ハッシュとグループを考慮した分割で完全一致の特徴量重複を抑制する評価枠組みを示している。また、公開ベンチマークでの性能と実運用での効果との間に大きな乖離（ドメインシフト）があることを主張している。",
+    "novelEn": "The authors claim novelty in explicitly separating benchmark evaluation from operational validation, controlling exact feature-duplicate leakage with feature hashing and group-aware splitting, and documenting a substantial benchmark-to-deployment domain shift.",
+    "method": "UNSW-NB15のレコードから、矛盾するラベルを持つハッシュ群を除去してDevelopment集合とHold-out集合を構成し、Random Forest（RF-41、NFStream互換のRF-21）でフロー分類を行う。Suricataとの相関を含む構成を、ELKによる集中アラート処理を備えたパッシブ型プロトタイプとして評価している。",
+    "methodEn": "Removes conflicting-label hash groups from UNSW-NB15 and builds Development and Hold-out sets with zero exact feature-hash overlap. Random Forest flow classifiers (RF-41 and the NFStream-compatible RF-21) are evaluated within a passive prototype that combines Suricata with centralized ELK alert handling, including a strictly correlated branch.",
+    "validation": "UNSW-NB15のHold-out集合では、RF-41がF1=0.971360、ROC-AUC=0.999671、RF-21がF1=0.970148を報告している。一方、ラベル付きの研究室PCAPではRF-21と厳密相関分岐の再現率が0.0095にとどまり、追加の攻撃セッション5件ではRF-21がアラートを出さなかった。",
+    "validationEn": "On the UNSW-NB15 hold-out set, RF-41 reports F1 = 0.971360 and ROC-AUC = 0.999671, and RF-21 reports F1 = 0.970148. On a labeled laboratory PCAP, RF-21 and the strictly correlated branch reach recall of only 0.0095, and RF-21 produced no alerts in five additional 60-second attack sessions.",
+    "discussion": "アブストラクトは、ベンチマークから運用環境への大きなドメインシフトを明記し、現行のHybrid-NIDSはパッシブなプロトタイプおよび評価枠組みとして解釈すべきだとしている。Suricataと Random Forest の相関が Suricata単体より優れた運用検知をもたらすことは示されていないとも述べている。正常トラフィックでの439件のアラートは2,375フローに対するアラート比率として報告され、誤検知率としては扱われていない。",
+    "discussionEn": "The abstract explicitly states a substantial benchmark-to-deployment domain shift and says the current Hybrid-NIDS should be interpreted as a passive prototype and evaluation framework. It does not claim that Suricata-Random Forest correlation outperforms Suricata alone operationally. The normal-traffic result (439 alerts from 2,375 flows) is reported only as an alert ratio, not as a false-positive rate.",
+    "abstractJa": "本論文は、Suricataと Random Forest によるフロー分類、および集中化されたELKベースのアラート処理を組み合わせた、パッシブ型ハイブリッドネットワークIDS（Hybrid-NIDS）のプロトタイプを評価する。本研究はベンチマーク評価とPCAP／ライブの運用検証を明確に区別し、特徴量ハッシュとグループを考慮した分割を用いて、完全一致の特徴量重複リークを制御している。UNSW-NB15の2,540,047件のレコードから、矛盾するラベルを持つ453のハッシュ群（1,879行）を除去した。その結果得られたDevelopment集合とHold-out集合の間には、完全一致の特徴量ハッシュの重複はない。RF-41はF1 = 0.971360、ROC-AUC = 0.999671を達成し、NFStream互換のRF-21は同じ整備済みHold-out境界上でF1 = 0.970148を達成した。しかし、運用検証では大きなベンチマークから展開環境へのドメインシフトが明らかになった。ラベル付きの研究室PCAPでは、RF-21と厳密相関分岐の再現率はわずか0.0095であり、追加の60秒間の攻撃セッション5件ではRF-21はアラートを出さなかった。ラベルなしの正常トラフィックのテストでは、2,375フローから439件のアラートが生じた。この値はアラート比率としてのみ報告されており、誤検知率として解釈されてはいない。これらの結果は、公開ベンチマーク上の高い性能が運用上の有効性に直接結びつくわけではないことを示している。したがって、現在のHybrid-NIDSはパッシブなプロトタイプおよび評価フレームワークとして解釈されるべきであり、報告された実験は、Suricata-Random Forestの相関がSuricata単体よりも優れた運用検知をもたらすことを示すものではない。",
+    "nextReads": [
+      {
+        "label": "UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems (2015)",
+        "id": null
+      },
+      {
+        "label": "Random Forests (2001)",
+        "id": null
+      },
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2609.24389v1": {
+    "titleJa": "Name2Pkg：アプリ名とパッケージ名の対応モデリングによる軽量な one-class Androidマルウェアスクリーニング",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "マルウェア検知",
+    "taskEn": "Malware Detection",
+    "proposedMethod": "Name2Pkg",
+    "datasets": [],
+    "what": "Androidアプリのアプリ名とパッケージ名の対応の弱さを、低コストなスクリーニング信号として用いる軽量なone-class分類手法Name2Pkgを提案している。文字レベルのSeq2Seqモデルで、アプリ名が与えられたときのパッケージ名の条件付き尤度を推定し、大規模な事前フィルタリングを狙っている。",
+    "whatEn": "Proposes Name2Pkg, a lightweight one-class method that screens Android apps using only the app name and package name. A character-level sequence-to-sequence model estimates how likely a package name is given the app name, aiming to provide a low-cost pre-filtering signal for large-scale screening.",
+    "novel": "著者らは、APKの内部特徴や実行時挙動に依存する従来の深層学習型検知と異なり、アプリ名とパッケージ名のみを使い、良性データだけで学習と閾値の較正を行うことで、大規模・早期段階のスクリーニングに適した軽量さを実現したと主張している。",
+    "novelEn": "The authors claim that, unlike detectors relying on APK-internal features or runtime behavior, using only app and package names and training and calibrating solely on benign data yields a lightweight screen suited to large-scale, early-stage use.",
+    "method": "マルウェアスクリーニングを系列異常検知として定式化する。文字レベルのSeq2Seqモデルでアプリ名を条件とするパッケージ名の条件付き尤度を推定し、長さで正規化した負の対数尤度を異常スコアとする。閾値は良性データのみを用いて較正する。",
+    "methodEn": "Formulates malware screening as sequence anomaly detection. A character-level sequence-to-sequence model estimates the conditional likelihood of the package name given the app name, and the length-normalized negative log-likelihood serves as the anomaly score, with the threshold calibrated on benign data only.",
+    "validation": "67,129件の実アプリケーションのデータセットにおいて、保留テストデータ上でROC-AUC 0.982、達成された偽陽性率0.044でのマルウェア再現率0.885を報告している。チェックポイントは3.57 MiB、CPU推論遅延は1サンプルあたり28.20 msとされる。",
+    "validationEn": "On a dataset of 67,129 real-world applications, held-out test results report ROC-AUC of 0.982 and malware recall of 0.885 at an achieved false-positive rate of 0.044. The checkpoint is 3.57 MiB, and CPU inference latency is 28.20 ms per sample.",
+    "discussion": "アブストラクトは、Name2Pkgを完全な検知器ではなく事前フィルタリング用の信号として位置付けている。ただし、攻撃者による意図的な名前やパッケージ名の偽装への頑健性や、評価データセット以外への汎化については具体的な記載がない。",
+    "discussionEn": "The abstract positions Name2Pkg as a pre-filtering signal rather than a complete detector. It does not explicitly discuss robustness to deliberate name or package spoofing by attackers, or generalization beyond the evaluated dataset.",
+    "abstractJa": "深層学習に基づくマルウェア検知は、セキュリティが重要なサービスに広く採用されている。多くの検知手法は、APKファイルから抽出した内部特徴や実行時挙動に依存している。しかし、これらの特徴の抽出は計算コストが高い。このため、大規模かつ早期段階でのスクリーニングへの利用が制限される。悪意のあるアプリは、利用者に見えるアプリ名とパッケージ名の対応が弱い傾向を示す場合があり、これは低コストなスクリーニング信号となりうる。本論文では、アプリ名とパッケージ名のみを利用する軽量なone-class分類手法Name2Pkgを提案する。マルウェアのスクリーニングを系列異常検知問題として定式化する。文字レベルの系列対系列モデルにより、アプリ名が与えられたときのパッケージ名の条件付き尤度を推定する。長さで正規化された負の対数尤度を異常スコアとする。モデルの学習と閾値の較正は、良性データのみを用いて行う。67,129件の実世界アプリケーションのデータセットを用いた結果、Name2Pkgは保留テストデータ上で受信者動作特性曲線下面積（ROC-AUC）0.982、達成された偽陽性率0.044におけるマルウェア再現率0.885を達成している。チェックポイントは3.57 MiBであり、CPU推論遅延はサンプルあたり28.20 msである。Name2Pkgは、大規模なセキュリティシステムに対して効率的かつ有効な事前フィルタリング信号を提供する。",
+    "nextReads": [
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Sequence to Sequence Learning with Neural Networks (2014)",
+        "id": null
+      }
+    ]
+  },
+  "2609.24358v1": {
+    "titleJa": "海事分野での信頼できる意思決定のための説明可能なニューロファジー予測",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "海事システムの保守時期を予測するため、ニューロファジー予測モデルと2段階の説明コンポーネント（勾配ベースの顕著性マップ、ファジー決定木による局所ルール抽出）を統合した説明可能な意思決定フレームワークを提案している。舶用推進システムデータでの早期故障検知への適用も示されている。",
+    "whatEn": "Proposes an explainable decision-making framework for predicting when maritime systems need maintenance. It integrates a neuro-fuzzy prediction model with a two-stage explanation component (gradient-based saliency maps and fuzzy decision tree local rules) and demonstrates early fault detection on a naval propulsion system dataset.",
+    "novel": "著者らは、知る限りにおいて、黒箱モデルの特徴レベルと局所ルールベースの両方の説明を可能にする初のファジー論理ベースの枠組みであると主張している。また、この枠組みは任意の深層学習手法に統合でき、汎用的だとしている。",
+    "novelEn": "The authors claim, to their knowledge, to be the first fuzzy-logic-based framework enabling both feature-level and local rule-based explanations of black-box models, and state that it is generic and can be integrated into any deep learning approach.",
+    "method": "深層残差ネットワークを基盤とするニューロファジー予測モデルに対し、勾配ベースの顕著性マップで特徴量の寄与を説明する段階と、ファジー決定木で局所ルールを抽出する段階を組み合わせる。",
+    "methodEn": "Pairs a neuro-fuzzy prediction model built on a deep residual backbone with a two-stage explanation component: gradient-based saliency maps give feature-attribution explanations, and a fuzzy decision tree extracts local rules.",
+    "validation": "様々な汎用的公開ベンチマークデータセットでの評価と、舶用推進システムデータセットでの早期故障検知により有用性を示したと報告している。平均AUC-ROCは最大99%に達し、既存の最先端手法を上回る予測が得られたとされる。",
+    "validationEn": "Evaluated on various general-purpose public benchmark datasets and on a naval propulsion system dataset for early fault detection. The authors report predictions outperforming relevant state-of-the-art approaches, with average AUC-ROC reaching up to 99%.",
+    "discussion": "アブストラクトでは、ベンチマークデータセットや舶用推進データセットの名称、比較対象の最先端手法の名称は示されていない。説明の忠実性や利用者による理解度を評価したかどうかについても具体的な記載はない。",
+    "discussionEn": "The abstract does not name the benchmark datasets, the naval propulsion dataset, or the compared state-of-the-art methods. It does not report evaluation of explanation faithfulness or user comprehension, and the AUC-ROC figure is given only as an upper bound ('up to 99%').",
+    "abstractJa": "海事システムは、いつ保守が必要になるかを予測することが、危険や高額な結果を回避するうえで重要となりうる。この問題に対処するため、本論文はニューロファジー予測モデルと2段階の説明可能性コンポーネントを統合した、説明可能な意思決定フレームワークを提案する。このコンポーネントの第1段階は勾配ベースの顕著性マップを用いて特徴量の寄与の説明を生成し、第2段階はファジー決定木を用いて局所ルールを抽出する。提案フレームワークは汎用的であり、任意の深層学習ベースの手法に統合して説明可能にできる。我々の知る限り、これは黒箱モデルの特徴量レベルと局所ルールベースの両方の説明を可能にする初のファジー論理ベースの枠組みである。このアプローチは、利用者が理解できる機械推論を通じて意思決定における信頼性を高めることを目指している。深層残差ベースのニューラルバックボーンを用いた提案フレームワークの性能は、様々な汎用的な公開ベンチマークデータセットで評価され、その海事分野での有用性は、舶用推進システムデータセットにおける早期故障検知の文脈で示されている。結果は、提案フレームワークが関連する最先端のアプローチを上回る予測を提供でき、平均AUC-ROC（受信者動作特性曲線下面積）の値が最大99%に達し、説明可能性という利点も備えていることを示している。",
+    "nextReads": [
+      {
+        "label": "Deep Residual Learning for Image Recognition (2016)",
+        "id": null
+      },
+      {
+        "label": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization (2017)",
+        "id": null
+      },
+      {
+        "label": "Explainable Artificial Intelligence (XAI): Concepts, Taxonomies, Opportunities and Challenges toward Responsible AI (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2609.24265v1": {
+    "titleJa": "拡散事前分布を用いたベイズ逆問題としての教師なし脳異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ADNI",
+      "BraTS 2021"
+    ],
+    "what": "画素レベルの注釈なしに医用画像の異常領域を局在化する教師なし異常検知を、拡散事前分布の下でのベイズ逆問題として定式化している。潜在空間の異常マスクと生成過程の近似を導入し、アニーリング付き事後サンプリングで擬似健常画像と異常マスクを同時に推定する。",
+    "whatEn": "Formulates unsupervised anomaly detection in medical scans, without pixel-level annotations, as a Bayesian inverse problem under a diffusion prior. It introduces a latent spatial anomaly mask and an approximation of the generation process, and jointly infers the pseudo-healthy image and anomaly mask via annealed posterior sampling.",
+    "novel": "著者らは、拡散モデルによる従来のUADで用いられてきた経験的なノイズスケジュールや人工的な破壊処理に頼らず、確率的なベイズ定式化によって被験者固有の解剖構造と異常の除去のバランスを取る枠組みを提案したと主張している。",
+    "novelEn": "The authors claim that, instead of heuristic noise schedules or synthetic corruptions, a Bayesian inverse-problem formulation with a diffusion prior and a latent anomaly mask balances subject-specificity and anomaly removal in diffusion-based UAD.",
+    "method": "テスト画像と潜在空間上の擬似健常画像との画素単位の一貫性を表す潜在空間異常マスクを導入する。未知の生成過程を近似して尤度を定義し、拡散ベースの逆問題手法の枠組みで擬似健常画像と異常マスクを同時に推定する。",
+    "methodEn": "Introduces a latent spatial anomaly mask capturing pixel-wise consistency between a test image and its latent pseudo-healthy counterpart, approximates the unknown generation process to define a likelihood, and jointly infers the pseudo-healthy image and anomaly mask via annealed posterior sampling.",
+    "validation": "FDG PET（ADNI）とFLAIR MRI（BraTS 2021）で評価し、他の拡散ベースの手法と比べて異常箇所の局在化性能が向上したこと、および導入したモデルの寄与が検証されたと報告している。",
+    "validationEn": "Evaluated on FDG PET (ADNI) and FLAIR MRI (BraTS 2021), the authors report improved anomaly localization compared with other diffusion-based approaches and validation of the contribution of the introduced model.",
+    "discussion": "アブストラクトには、局在化性能の定量的な数値、比較対象の具体的な拡散ベース手法の名称、計算コストや推論時間についての記載はない。評価は示された2つのモダリティに限られるかどうかも明記されていない。",
+    "discussionEn": "The abstract does not report quantitative localization scores, name the compared diffusion-based methods, or describe computational cost. It also does not state whether the approach was tested beyond the two named modalities.",
+    "abstractJa": "教師なし異常検知（UAD）は、画素レベルの注釈なしに医用画像の異常領域を局在化することを目指す。典型的な戦略は、被験者固有の解剖構造を保持する擬似健常画像を再構成することである。近年、UADを行うために拡散モデルが提案されてきた。しかし、これらの手法は、被験者固有性と異常の除去のバランスを取るために、経験的なノイズスケジュールや人工的な破壊処理に依存している。本研究では、拡散事前分布の下でのベイズ逆問題としてUADを定式化する別のアプローチを提案する。まず、テスト画像とその潜在空間上の対応する擬似健常画像との間の画素単位の一貫性をモデル化する潜在空間異常マスクを導入する。次に、健常な解剖構造、異常、および観測画像を結びつける未知の生成過程の近似を提案し、ベイズの枠組みの中で明確に定義された尤度を可能にする。拡散ベースの逆問題手法の最近の進展に基づき、アニーリング付き事後サンプリングにより擬似健常画像と異常マスクを同時に推定する。FDG PET（ADNI）およびFLAIR MRI（BraTS 2021）でアプローチを評価し、他の拡散ベースのアプローチと比較して異常の局在化性能が向上したこと、ならびに導入したモデルの寄与が検証されたことを示す。コードは https://github.com/HuguesRoy/UAD_DAPS で公開されている。",
+    "nextReads": [
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": null
+      },
+      {
+        "label": "Diffusion Posterior Sampling for General Noisy Inverse Problems (2023)",
+        "id": null
+      },
+      {
+        "label": "Diffusion Models for Medical Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2609.24250v2": {
+    "titleJa": "ファジー論理を用いた舶用推進システムの説明可能な状態基準保全",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "船舶部品の故障予測と保全計画のため、ファジー決定木と深層残差ニューラルネットワークを組み合わせた、説明可能な予知保全（PdM）の新たな枠組みを提案している。ファジー局所ルールから因果関係に基づく説明を生成し、利用者の理解と信頼を得ることを目指している。",
+    "whatEn": "Proposes a novel framework combining a fuzzy decision tree and a deep residual neural network for explainable predictive maintenance on naval vessels. It generates fuzzy local rules and cause-and-effect explanations of outcomes intended to be understandable to users.",
+    "novel": "著者らは、既存のPdM手法は結果の説明を利用者に提供していないという限界を指摘し、データセットに基づくファジー局所ルールと因果関係に基づく説明を生成して利用者の信頼を得る点が新規であると主張している。",
+    "novelEn": "The authors argue that existing PdM methods do not explain their results to users, and claim novelty in generating fuzzy local rules and cause-and-effect explanations that build user trust.",
+    "method": "ファジー決定木と深層残差ニューラルネットワークを組み合わせ、データセットに基づくファジー局所ルールを生成する。予測結果に対して因果関係に基づく説明を付与する。",
+    "methodEn": "Combines a fuzzy decision tree and a deep residual neural network, generating fuzzy local rules from the dataset and providing cause-and-effect explanations of outcomes.",
+    "validation": "公開されているデータセットでの実験により枠組みの有効性を示し、精度99.24%を達成したと報告している。",
+    "validationEn": "Experiments on a publicly available dataset are reported to demonstrate effectiveness, with an accuracy of 99.24%.",
+    "discussion": "アブストラクトには、使用した公開データセットの名称、比較対象の手法、精度以外の評価指標、説明が利用者に理解されるかどうかの検証についての記載はない。",
+    "discussionEn": "The abstract does not name the public dataset or the compared methods, reports no metrics beyond accuracy, and does not state whether the explanations were validated with users.",
+    "abstractJa": "海運業は世界経済に大きな影響を及ぼしており、効果的な保全技術の利用を通じて運用の可用性と安全性を確保する必要性を強調している。過去数十年の間に、予知保全（PdM）は従来の保全システムに比べて有望な解決策として登場した。これは、船舶の構成部品の損傷予測、ダウンタイムの削減、機械の寿命の改善と延長、航海中の安全性の向上など、いくつかの有利な機能を提供するからである。しかし、PdMのために開発された既存の方法論は、利用者が発生しうる故障を理解できるよう、その結果の説明を提供しない。この限界に対処するため、本論文はファジー決定木と深層残差ニューラルネットワークに基づく新たな枠組みを提案し、舶用の説明可能なPdMを実行することを目指す。提案する枠組みは、使用するデータセットに基づいてファジー局所ルールを生成でき、利用者が理解できる因果関係を用いて結果の説明を提供できるため、利用者の信頼を得ることができる。公開されているデータセットを用いた実験により、提案枠組みの有効性が示され、99.24%の精度を達成している。",
+    "nextReads": [
+      {
+        "label": "Explainable Artificial Intelligence (XAI): Concepts, Taxonomies, Opportunities and Challenges toward Responsible AI (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Residual Learning for Image Recognition (2016)",
+        "id": null
+      },
+      {
+        "label": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2609.24204v1": {
+    "titleJa": "SAFe：異常を考慮したセグメンテーションのためのセグメント誘導型特徴密度集約",
+    "domain": "image",
+    "setting": null,
+    "task": "異常セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": "SAFe",
+    "datasets": [
+      "PANIC",
+      "OoDIS",
+      "SMIYC ObstacleTrack",
+      "ISSU"
+    ],
+    "what": "自己教師あり表現の上でクラス条件付きの密度推定を行い、分布外の物体領域を空間的に一貫したセグメントとして検出する生成的手法SAFeを提案している。凍結されたDINOv3特徴の上で軽量な正規化フローを学習し、SAM3に基づく後処理でインスタンスレベルの異常検知を可能にしている。",
+    "whatEn": "Proposes SAFe, a generative method that performs class-conditional density estimation over self-supervised representations. It trains lightweight normalizing flows on frozen DINOv3 features and uses SAM3-based post-processing to form spatially coherent anomalous segments and enable instance-level anomaly detection.",
+    "novel": "著者らは、変換器特徴と多スケール畳み込み特徴の密度を組み合わせ、大域的な意味情報と局所的な詳細の両方を捉える点、再学習なしにインスタンスレベルの異常検知を可能にする手法非依存の後処理、そして類似度に基づく凝集型クラスタリングで異常物体の中から新規カテゴリを区別する点が新規だと主張している。",
+    "novelEn": "The authors claim novelty in combining transformer and multi-scale convolutional feature densities, a method-agnostic SAM3-based post-processing step that yields spatially coherent segments and instance-level detection without retraining, and similarity-based agglomerative clustering to distinguish novel categories among anomalous objects.",
+    "method": "凍結されたDINOv3特徴に対し、軽量な正規化フローでクラス条件付きの正規化尤度を推定し、変換器特徴と多スケール畳み込み特徴の密度スコアを組み合わせる。位置ごとの尤度をSAM3に基づく後処理で空間的に一貫したセグメントに結びつけて偽陽性を抑制し、類似度に基づく凝集型クラスタリングで新規カテゴリを区別する。",
+    "methodEn": "Trains lightweight normalizing flows that yield class-conditional normalized likelihoods over frozen DINOv3 features, combining transformer and multi-scale convolutional feature densities. A method-agnostic SAM3-based post-processing step links per-location likelihoods into coherent segments and suppresses false positives, and similarity-based agglomerative clustering separates novel categories.",
+    "validation": "PANIC、OoDIS、SMIYC ObstacleTrackにおいて新たな最先端性能を達成し、ISSUベンチマークでも強い性能を示したと報告している。数値の詳細はアブストラクトには含まれていない。",
+    "validationEn": "The authors report a new state of the art on PANIC, OoDIS and SMIYC ObstacleTrack, with strong performance on the ISSU benchmark. Numerical details are not given in the abstract.",
+    "discussion": "アブストラクトには、具体的な数値指標、ベンチマークごとの比較の詳細、計算コストや推論速度、既存手法に対する改善の大きさについての記載はない。失敗事例の分析も示されていない。",
+    "discussionEn": "The abstract gives no numerical metrics, per-benchmark comparisons, compute or latency figures, or the size of improvement over prior methods. It does not describe failure cases.",
+    "abstractJa": "視覚的セグメンテーションシステムは、実世界での運用中に学習分布の外にある物体に遭遇し、知覚段階でシーン解析に依存する信頼性の高い自律システムの妨げとなる。多くの最近の手法は、自己教師あり基盤モデルを用いて密度推定器を学習し、異常な画像領域で低い尤度を出力させることでこの問題に対処している。有望ではあるものの、これらの手法は特徴の意味的質が低いか、空間的一貫性を欠くという問題があり、どちらも下流の重要な判断を損なう。我々は、自己教師あり表現上のクラス条件付き密度推定に基づく生成的手法SAFeによりこの問題に取り組む。SAFeは、凍結されたDINOv3特徴の上で、クラス条件付きの正規化された尤度推定を生成する軽量な正規化フローを学習する。変換器特徴からの密度推定と多スケール畳み込み特徴上の密度スコアを組み合わせ、大域的な意味情報と局所的な詳細の両方を捉える。我々はさらに、SAM3に基づく手法非依存の後処理ステップを導入する。これは位置ごとの尤度を空間的に一貫したセグメントに結びつけ、偽陽性を抑制し、再学習なしにインスタンスレベルの異常検知を可能にする。後処理はさらに、類似度に基づく凝集型クラスタリング方式により、異常な物体の中から新規カテゴリを区別する。SAFeはPANIC、OoDIS、SMIYC ObstacleTrackにおいて新たな最先端性能を達成し、ISSUベンチマークでも強い性能を示している。",
+    "nextReads": [
+      {
+        "label": "Density estimation using Real NVP (2017)",
+        "id": null
+      },
+      {
+        "label": "DINOv2: Learning Robust Visual Features without Supervision (2023)",
+        "id": null
+      },
+      {
+        "label": "Segment Anything (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2609.24090v1": {
+    "titleJa": "自律知的システムのための増分一貫性実行",
+    "domain": "general",
+    "setting": null,
+    "task": "増分実行",
+    "taskEn": "Incremental Execution",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "長期にわたって動作する自律知的システムにおいて、外部状態が変化するたびにワークフロー全体を再実行しなくて済むよう、タスク事実契約、フィールド単位の依存マスク、状態摂動の不変領域を用いる増分一貫性実行手法を提案している。",
+    "whatEn": "Proposes an incremental consistency execution method for long-horizon autonomous intelligent systems. It uses task fact contracts, field-level dependency masks and state-perturbation invariant domains to avoid re-executing entire workflows when external states change.",
+    "novel": "著者らは、変化した入力に対して保守的な不変領域を用い、下流の結果を高コストな構成要素を再呼び出しせずに安全に更新できるかを判定する点、必要な場合でも最小限の出力フィールドのみを再計算する点、そして副作用を伴う動作の安全性を提出時のバージョン整合性ゲートで確保する点が新規だと主張している。",
+    "novelEn": "The authors claim novelty in conservative invariant domains that decide whether downstream results can be renewed without re-invoking expensive components, field-level recomputation with an equivalence barrier, and a submission-time version-consistency gate for side-effecting actions.",
+    "method": "初回の検証済み実行の後に重要な入力について保守的な不変領域を構築し、下流の結果を更新してよいかを判定する。再実行が必要な場合は、最小の影響出力フィールドのみを再計算し、等価性バリアで下流への伝播を止める。副作用のある動作には提出時のバージョン整合性ゲートを適用する。",
+    "methodEn": "After an initial verified run, constructs conservative invariant domains for critical inputs to decide whether downstream results can be renewed. When needed, only the smallest affected output fields are recomputed, with an equivalence barrier stopping downstream propagation, and a submission-time version-consistency gate guards side-effecting actions.",
+    "validation": "産業用の故障診断、企業の分析、LLMベースの複数ツール支援の実験で、高価な構成要素の呼び出し回数とエンドツーエンドの遅延を大幅に削減し、高い一貫性と低い誤再利用率を維持したと報告している。",
+    "validationEn": "Experiments on industrial fault diagnosis, enterprise analytics and LLM-based multi-tool assistants are reported to significantly reduce expensive component calls and end-to-end latency while maintaining high consistency and low incorrect-reuse rates.",
+    "discussion": "アブストラクトは異常検知を主題としておらず、産業用の故障診断は評価領域の一つとして挙げられているにすぎない。具体的な削減率、使用したデータや評価指標の定義、誤再利用の定義、制約事項についての記載はない。",
+    "discussionEn": "The abstract is not primarily about anomaly detection; industrial fault diagnosis appears only as one evaluation domain. It gives no specific reduction percentages, datasets, metric definitions, or limitations.",
+    "abstractJa": "長期間にわたって動作する自律知的システムは、大規模言語モデル、データベース、外部API、ルールエンジンといった異種の構成要素に依存しており、その外部状態は実行中に絶えず変化する。変化のたびにワークフロー全体を再実行すると、大量の冗長な計算が発生する。本論文は、タスク事実契約、フィールド単位の依存マスク、および状態摂動結果の不変領域に基づく増分一貫性実行手法を提案する。最初の検証済み実行の後、システムは重要な入力に対する保守的な不変領域を構築し、それを用いて、高コストな構成要素を再呼び出しすることなく下流の結果を安全に更新できるかを判定する。再実行が必要な場合は、最小の影響を受ける出力フィールドのみを再計算し、等価性バリアによって不要な下流への伝播を防ぐ。さらに、提出時のバージョン整合性ゲートにより、副作用を伴う動作の安全性を確保する。産業用の故障診断、企業分析、LLMベースの複数ツールアシスタントに関する実験により、提案手法が高コストな構成要素の呼び出し回数とエンドツーエンドの遅延を大幅に削減し、高い一貫性と低い誤再利用率を維持することが示されている。",
+    "nextReads": [
+      {
+        "label": "ReAct: Synergizing Reasoning and Acting in Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "Toolformer: Language Models Can Teach Themselves to Use Tools (2023)",
+        "id": null
+      },
+      {
+        "label": "Self-Adjusting Computation (2005)",
+        "id": null
+      }
+    ]
+  },
+  "2609.24016v1": {
+    "titleJa": "AIシステムの文脈を考慮した導入前評価：ナイジェリアのフィンテックに向けた規制枠組み",
+    "domain": "general",
+    "setting": null,
+    "task": "AI安全性評価",
+    "taskEn": "AI Safety Evaluation",
+    "proposedMethod": "SafeAlert",
+    "datasets": [],
+    "what": "アフリカのフィンテックで利用される商用LLMについて、導入前にどのような評価を受けるべきかが規制文書で具体化されていないことを指摘し、ナイジェリアの規制機関向けの導入前評価要件を提案している。目的特化型の評価キットSafeAlertを用いて6つの商用モデルを検証し、一般的な安全ベンチマークでは見えにくい失敗を示している。",
+    "whatEn": "Argues that African fintech AI regulation affirms safety as a principle but leaves pre-deployment evaluation unspecified. Using the purpose-built SafeAlert evaluation kit on six commercial models, it shows failures that generic safety benchmarks miss and proposes pre-deployment evaluation requirements for Nigerian regulators.",
+    "novel": "著者らは、正当な金融通信を不正と誤分類する偽陽性を検査する目的特化型の評価キットによって、一般的な安全ベンチマークが捉えられない失敗モードを明らかにしたと主張している。また、このギャップは技術的・財政的資源の不足ではなく、規制上の仕様が存在しないことに起因すると論じている。",
+    "novelEn": "The authors claim that a purpose-built evaluation kit testing false-positive misclassification of legitimate Nigerian financial communications surfaces failure modes that generic safety benchmarks miss, and argue that the gap reflects absent regulatory specification rather than a lack of technical or financial resources.",
+    "method": "アフリカのフィンテックAIガバナンスについて、グローバル、大陸、ナイジェリアの各文書を整理・レビューする。SafeAlertを用いて、3種類のシステムプロンプト条件のもとで6つの商用モデルを評価し、導入前評価要件の規制枠組みを提案する。",
+    "methodEn": "Reviews AI governance instruments at global, continental and Nigerian levels, applies the SafeAlert evaluation kit to six commercial models under three system-prompt conditions, and builds a regulatory framework of pre-deployment evaluation requirements.",
+    "validation": "SafeAlertによる評価で、一般的な有害コンテンツ要求を拒否するモデルでも特定の枠組みの下では完全な詐欺スクリプトを生成することを報告している。また、複数のモデルが正当なナイジェリアの銀行連絡の大半を不審または詐欺的と誤分類したと述べている。",
+    "validationEn": "Evaluation with SafeAlert across six commercial models reports that models refusing generic harmful requests can still produce complete fraud scripts under specific framing, and that several models misclassify most legitimate Nigerian bank communications as suspicious or fraudulent.",
+    "discussion": "アブストラクトは、評価対象の具体的なモデル名、プロンプト条件の詳細、誤分類率などの数値を示していない。提案する規制要件の実施方法や、評価キットがナイジェリアの銀行通信以外へ一般化するかどうかは論じられていない。",
+    "discussionEn": "The abstract does not name the six models, give misclassification rates, or describe the prompt conditions in detail. It does not discuss how the proposed requirements would be implemented or how well the SafeAlert kit generalizes beyond Nigerian banking communications.",
+    "abstractJa": "商用の大規模言語モデルは、詐欺検知や顧客とのコミュニケーションのためにアフリカのフィンテック基盤へ導入されることが増えているが、ナイジェリアにも大陸単位にも、そのようなシステムが調達前にどの導入前評価を受けるべきかを定めた規制文書は存在しない。本論文は、グローバル、大陸、ナイジェリアの各文書にわたり、アフリカのフィンテックAIガバナンスをレビューし、安全性は原則として確認されている一方、導入前評価は運用上具体的に規定されていないことを示す。一般的な安全ベンチマークには、ナイジェリアの制度的内容が含まれておらず、正当な金融コミュニケーションを偽陽性として誤分類するかどうかを検査していないため、この領域で最も関連する失敗モードを明らかにできない。これらの主張は、SafeAlertという目的特化型の評価キットを用いて、3種類のシステムプロンプト条件の下で6つの商用モデルに適用して実証される。結果として、一般的な有害コンテンツ要求を拒否するモデルであっても、特定の枠組みの下では完全な詐欺スクリプトを生成すること、また複数のモデルが正当なナイジェリアの銀行連絡の大半を不審または詐欺的と誤分類することが示される。後者は標準的な安全性評価では見えない失敗である。本論文は、CBN、NITDA、SEC、およびAUを対象とした導入前評価要件を提案する規制枠組みで締めくくられる。そして、特定されたギャップは技術的・財政的資源の不足ではなく、規制上の仕様が存在しないことを反映していると論じる。",
+    "nextReads": [
+      {
+        "label": "Model Cards for Model Reporting (2019)",
+        "id": null
+      },
+      {
+        "label": "Datasheets for Datasets (2021)",
+        "id": null
+      },
+      {
+        "label": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (2023)",
+        "id": null
+      }
+    ]
+  }
+}

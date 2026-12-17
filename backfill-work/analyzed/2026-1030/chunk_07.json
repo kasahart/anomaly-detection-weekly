@@ -1,0 +1,285 @@
+{
+  "2610.32964v1": {
+    "titleJa": "Flownomaly：少数ショット異常検知のための単一ステップ条件付き平均復元",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Flownomaly",
+    "datasets": [
+      "MVTec-AD",
+      "VisA",
+      "Real-IAD"
+    ],
+    "what": "少数ショットの産業用異常検知を、凍結したDINOv2特徴空間で正常な対応物を復元する問題として定式化し、条件付きフローマッチングで学習した速度場による単一ステップの復元で正常トークンを推定する手法Flownomalyを提案している。",
+    "whatEn": "Proposes Flownomaly, which casts few-shot industrial anomaly detection as normal-counterpart recovery in frozen DINOv2 feature space, learning a velocity field via conditional flow matching and estimating the clean normal token with a single recovery step.",
+    "novel": "著者らは、格納された見本への依存や厳格な線形構造を避け、異常な内容を再現してしまうおそれを抑える点に加え、異常の検証データを用いずに正常な支持データのみから復元時刻を選ぶヤコビアン利得対ノイズ基準を導入した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in avoiding exemplar storage and rigid linear structure, and in selecting the recovery time using only normal supports through a normal-only Jacobian gain-to-noise criterion, without any anomalous validation samples.",
+    "method": "凍結したDINOv2のパッチトークン上で条件付きフローマッチングにより速度場を学習し、直線経路に沿って最適な場を1回評価する単一ステップの復元で正常トークンの事後平均を求める。クエリトークンとその復元結果との二乗残差を、密な局在化と画像レベルの検出の両方の異常信号として用いる。",
+    "methodEn": "Learns a velocity field over frozen DINOv2 patch tokens via conditional flow matching, recovers the posterior mean of the clean normal token with a single evaluation of the optimal field along straight paths, and uses squared residuals between query and recovered tokens for dense localization and image-level detection.",
+    "validation": "MVTec-ADおよびVisAにおける1・2・4ショットのベンチマーク、ならびにReal-IADにおけるサンプルショット評価で、最近のカテゴリ固有手法に対して最先端の性能を達成したと報告している。1ショット設定では、MVTec-ADの画像・画素レベルAUROCが97.8%・98.0%、VisAで95.3%・98.7%に達し、VisAでは最強のベースラインに対して画像レベルAUROCが2.1ポイント向上したとしている。",
+    "validationEn": "Reports state-of-the-art results against recent category-specific methods on 1-, 2-, and 4-shot benchmarks on MVTec-AD and VisA, and sample-shot evaluation on Real-IAD. In the 1-shot setting, image- and pixel-level AUROC are reported as 97.8% and 98.0% on MVTec-AD and 95.3% and 98.7% on VisA, with a 2.1-point image-level AUROC gain over the strongest baseline on VisA.",
+    "discussion": "アブストラクトは計算コストや推論時間を報告していない。異常の検証データを用いない設計であるため、運用時の動作時刻の選択は正常データのみに基づくことになる（推測）。",
+    "discussionEn": "The abstract does not report computational cost or inference time. Because no anomalous validation samples are used, operating-time selection relies only on normal data (inference).",
+    "abstractJa": "少数ショットの産業用異常検知は、欠陥のない画像わずか数枚からカテゴリ固有の正常性をモデル化することを要求する。一般的なアプローチは、推論を格納された見本に結びつけるか、厳格な線形構造を課すか、あるいは異常な内容を再現してしまうおそれがある。Flownomalyはこれに代えて、凍結したDINOv2特徴空間における正常な対応物の復元として問題を定式化する。正常な支持データが与えられると、凍結したパッチトークン上で条件付きフローマッチングにより速度場を学習し、ガウスノイズを正常特徴へと輸送する。直線経路に沿って、最適な場を1回評価する単一の復元ステップにより、軌道積分を行うことなく、クリーンな正常トークンの事後平均が得られる。動作時刻は、復元がクエリトークンをどの程度変更するかを制御する。異常な検証サンプルが利用できない状況でのチューニングのため、正常データのみから計算されるヤコビアン利得対ノイズ基準により、この時刻を支持データのみから選択する。クエリトークンとその復元された対応物との二乗残差が、密な局在化と画像レベル検出の両方に対する異常信号を与える。MVTec-ADおよびVisAにおける1・2・4ショットのベンチマーク、ならびにReal-IADにおけるサンプルショット評価にわたり、Flownomalyは最近のカテゴリ固有手法に対して最先端の性能を達成する。1ショット設定では、MVTec-ADにおける画像レベルおよび画素レベルのAUROCはそれぞれ97.8%および98.0%に、VisAではそれぞれ95.3%および98.7%に達し、VisAにおいては最強のベースラインに対して画像レベルAUROCが2.1ポイント向上している。コードはhttps://github.com/b-rbmp/Flownomalyで公開されている。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "DINOv2: Learning Robust Visual Features without Supervision (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2610.33143v2": {
+    "titleJa": "教師なし網膜OCT異常検知のための病変感受性表現学習",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "疾患固有の注釈を必要とせず、合成的な構造摂動で導かれる解剖学的認識型の再構成と対比的トリプレット学習により、事前学習済みの視覚表現を正常な網膜構造に適応させて、網膜OCTの異常を検出・局在化する教師なし枠組みを提案している。",
+    "whatEn": "Introduces an unsupervised framework for retinal OCT anomaly detection and localization that adapts pretrained visual representations to normal retinal anatomy via anatomy-aware reconstruction and contrastive triplet learning guided by synthetic structural perturbations, without disease-specific annotations.",
+    "novel": "著者らは、事前学習の戦略、解剖学的認識に基づく表現適応、異常スコアリングの機構が、未知の網膜異常の検出と局在化にどう影響するかを体系的に調査し、画素空間の再構成誤差と特徴空間の逸脱が相補的な信号を与えると主張している。",
+    "novelEn": "The authors systematically investigate how pretraining strategies, anatomy-aware representation adaptation, and anomaly scoring mechanisms affect detection and localization of unseen retinal abnormalities, and claim that pixel-space reconstruction errors and feature-space deviations provide complementary signals.",
+    "method": "事前学習済みの視覚表現を、解剖学的認識型の再構成と、合成的な構造摂動で導かれる対比的トリプレット学習によって正常な網膜構造に適応させ、画素空間の再構成誤差と特徴空間の逸脱を組み合わせて異常を評価する。",
+    "methodEn": "Adapts pretrained visual representations to normal retinal anatomy through anatomy-aware reconstruction and contrastive triplet learning guided by synthetic structural perturbations, and scores anomalies with pixel-space reconstruction errors and feature-space deviations.",
+    "validation": "アブストラクトは、事前学習済みの表現を正常な網膜構造に適応させることで異常への感度が向上したという知見を示している。評価に用いたデータセットや定量的な指標は、アブストラクトには記載されていない。",
+    "validationEn": "The abstract reports that adapting pretrained representations to normal retinal structure improves anomaly sensitivity. It does not specify evaluation datasets or quantitative metrics.",
+    "discussion": "アブストラクトには、具体的なデータセット、数値結果、比較対象の手法は記載されていない。疾患固有の注釈を用いないことから、特定の病変の種類に依存しない設計であると解釈しうる（推測）。",
+    "discussionEn": "The abstract does not name datasets, numerical results, or baseline comparisons. Not relying on disease annotations may suggest independence from specific pathology types (inference).",
+    "abstractJa": "網膜の光干渉断層計（OCT）に対する深層学習手法は、主に予め定義された疾患カテゴリに依存しており、稀な異常や未知の異常を検出する能力が制限されている。視覚基盤モデルは転移可能な表現を提供するものの、正常な網膜解剖から病理学的な逸脱を識別する能力については、十分に理解されていない。本研究では、疾患固有の注釈を必要とせず、合成的な構造摂動により導かれる解剖学的認識型の再構成と対比的トリプレット学習を通じて、事前学習済みの視覚表現を正常な網膜解剖に適応させる、網膜OCT異常の検出と局在化のための教師なし枠組みを導入する。事前学習の戦略、解剖学的認識型の表現適応、および異常スコアリングの機構が、未知の網膜異常の検出と局在化に与える影響を体系的に調査する。その結果、事前学習済みの表現を正常な網膜構造に適応させることで異常への感度が向上すること、ならびに画素空間の再構成誤差と特徴空間の逸脱が病理学的変化の特定に相補的な信号を与えることが示された。これらの知見は、解剖学的認識型の表現学習の重要性を裏付けるとともに、予め定義された疾患カテゴリを超えて汎化可能な網膜異常検出枠組みの開発に関する示唆を与えるものである。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "DINOv2: Learning Robust Visual Features without Supervision (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2610.32765v1": {
+    "titleJa": "車両ネットワーク連合学習に対するクリーンラベルポイズニング攻撃と防御のゲーム",
+    "domain": "structured",
+    "setting": null,
+    "task": "ポイズニング攻撃",
+    "taskEn": "Poisoning Attack",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "連合学習（FL）による車両ネットワークの基本安全メッセージ（BSM）分類と異常検知を対象に、特徴空間のクリーンラベル攻撃と、疑わしいサンプルを検出して再ラベル付けする防御を提案し、ゲーム理論の枠組みで攻撃と防御の均衡を分析している。",
+    "whatEn": "Studies clean-label poisoning attacks and defenses in federated learning for BSM-based anomaly detection in vehicular networks, proposing a feature-space clean-label attack, a feature-consistency relabeling defense, and a game-theoretic model of their equilibrium.",
+    "novel": "著者らは、ラベルを保ったまま特徴空間でクラス分離性を低下させるクリーンラベル攻撃、特徴の一貫性に基づく再ラベル付け防御、そして攻撃の効果とコストに基づいて攻防の均衡を特徴づけるゲーム理論的枠組みを組み合わせた点を主張している。",
+    "novelEn": "The authors claim novelty in a feature-space clean-label attack that preserves labels while degrading class separability, a feature-consistency relabeling defense, and a game-theoretic framework that characterizes attack-defense equilibria based on attack effectiveness and cost.",
+    "method": "動的トポロジーを持つ車両ネットワーク上で、BSM分類を分散学習問題としてモデル化する。良性サンプルを悪性の特徴極値へ摂動させる攻撃と、疑わしいサンプルを検出して再ラベル付けする防御を定式化し、両者の相互作用をゲームとして記述する。",
+    "methodEn": "Models BSM classification as distributed learning over a vehicular network with dynamic topology, formulates a feature-space clean-label attack that perturbs benign samples toward malicious feature extremes, a defense that detects and relabels suspicious samples, and captures their interaction as a game.",
+    "validation": "攻撃の効果は侵害ノード数に応じて効果的にスケールすること、提案防御は正常データの精度を低下させずに攻撃成功率を低く保つこと、そして均衡領域を攻撃回避的な領域へ移動させることを示したと報告している。アブストラクトは使用したデータセットを明記していない。",
+    "validationEn": "Reports that attack effectiveness scales with the number of compromised nodes, and that the proposed defense keeps attack success low without degrading clean accuracy, shifting equilibrium regions toward attack-averse regimes. The abstract does not specify the datasets.",
+    "discussion": "アブストラクトには、使用したデータセットやモデル構成、具体的な数値結果、適応的な攻撃者に対する防御の頑健性は記載されていない。",
+    "discussionEn": "The abstract does not specify datasets, model architecture, numerical results, or robustness of the defense against adaptive attackers.",
+    "abstractJa": "本論文は、連合学習（FL）を用いた車両ネットワークにおける、クリーンラベルポイズニング攻撃と防御の相互作用を研究する。異常検知のための基本安全メッセージ（BSM）分類は、動的トポロジーを持つ車両ネットワーク上の分散学習問題としてモデル化される。FLに対する重大な脅威として、特徴空間のクリーンラベル攻撃を導入する。これは、良性サンプルを悪性の特徴極値へ向けて摂動させ、ラベルを保ったままクラス間の分離性を低下させるものである。これに対抗するため、疑わしいサンプルを検出して再ラベル付けする特徴の一貫性に基づく再ラベル付け防御を提案する。攻撃と防御の相互作用を捉えるためにゲーム理論的枠組みを構築し、攻撃の有効性とコストのパラメータに基づいて均衡戦略を特徴づける。結果は、攻撃が侵害ノード数に応じて効果的にスケールすること、そして提案防御が正常データの精度を劣化させることなく攻撃成功率を低く抑え、均衡領域を攻撃回避的な領域へと移行させることを示している。",
+    "nextReads": [
+      {
+        "label": "Distributed Federated Learning for Vehicular Networks (2022)",
+        "id": null
+      },
+      {
+        "label": "How To Backdoor Federated Learning (2020)",
+        "id": null
+      },
+      {
+        "label": "VeReMi: A Dataset for Comparable Evaluation of Misbehavior Detection Mechanisms in VANETs (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2610.32742v1": {
+    "titleJa": "AWARE：ロボット動力学予測と内省のための適応型世界モデルによる異常認識フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AWARE",
+    "datasets": [],
+    "what": "搭載センサーにアクセスできない設備を想定し、外部カメラの映像のみからシステム動力学を推定して状態を予測する世界モデルで異常を検出するフレームワークAWAREを提案し、ロボットクレーンの軌道データで評価している。",
+    "whatEn": "Presents AWARE, a world model framework that detects anomalies using only external camera monitoring by estimating system dynamics and predicting state, evaluated on robotic crane trajectories.",
+    "novel": "著者らは、モーターエンコーダなどの搭載センサーを用いず、カメラのみで異常検知を行う点と、推定された動力学パラメータを復号して故障の発生源を特定できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in detecting anomalies from external camera observations alone, without onboard sensors, and in decoding the inferred dynamics parameter to identify the source of faults.",
+    "method": "外部カメラによる状態推定を入力として、システム動力学を推定し状態を予測する世界モデルを構築する。推定された動力学パラメータを復号することで、劣化したモーターを局在化する。",
+    "methodEn": "Builds a world model that estimates system dynamics and predicts states from external camera-based state estimates, and decodes the inferred dynamics parameter to localize degrading motors.",
+    "validation": "荷物衝突およびモーター劣化を含む240件の実世界ロボットクレーン軌道で評価し、ノイズのあるカメラのみの状態推定の下で、最強のベースラインに対して異常分類で26%の改善を示したと報告している。劣化したモーターの局在化では88%の精度を報告している。",
+    "validationEn": "Evaluated on 240 real-world robotic crane trajectories including payload collisions and motor degradations, reporting a 26% improvement in anomaly classification over the strongest baseline under noisy camera-only state estimation, and 88% accuracy in localizing the degrading motor.",
+    "discussion": "報告された結果はノイズのあるカメラのみの状態推定の条件下でのものである。他の機械種や異なる環境への一般化、ベースラインの詳細、計算コストはアブストラクトに記載されていない。",
+    "discussionEn": "The reported results are under noisy camera-only state estimation. The abstract does not address generalization to other machine types or environments, baseline details, or computational cost.",
+    "abstractJa": "重要インフラにおける未認識の異常は、急速に連鎖して壊滅的な物理的または運用上の故障に至る可能性がある。現行の異常検知手法は、モーターエンコーダなどの搭載センサーを用いて監視対象のシステムに直接アクセスし、異常な状態を検出することが多い。しかし、旧式のハードウェアにはこうしたセンサーが備わっていないことが多く、厳格なセキュリティ方針によりアクセス自体が禁止される場合もある。そこで我々は、システム動力学の推定と状態予測を通じて、外部カメラによる監視のみを用いて異常検知を行うことのできる世界モデルのフレームワークAWAREを提示する。荷物衝突およびモーター劣化を含む240件の実世界ロボットクレーンの軌道にわたって評価した結果、AWAREは、ノイズのあるカメラのみの状態推定の下で、最強のベースラインに対して異常分類において26%の改善を示した。さらに、推定された動力学パラメータを復号することで故障の原因を特定でき、劣化したモーターを88%の精度で局在化する。",
+    "nextReads": [
+      {
+        "label": "World Models (2018)",
+        "id": null
+      },
+      {
+        "label": "Learning Latent Dynamics for Planning from Pixels (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2610.32662v1": {
+    "titleJa": "隠密な不正流用攻撃のための反復的挙動同定",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "ステルス攻撃",
+    "taskEn": "Covert Attack",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "閉ループのネットワーク制御系を対象に、中間者攻撃者が傍受した入出力データのみからプラントの挙動部分空間を段階的に同定し、無限ノルム型の侵入検知システムに対して隠密性を保ちながら参照軌道を追従する攻撃を合成する3段階の枠組みを提案している。",
+    "whatEn": "Proposes a three-phase data-driven framework by which a man-in-the-middle adversary, using only intercepted input-output data, incrementally identifies the plant's behavioral subspace and synthesizes a covert attack that tracks a reference while respecting an infinity-norm IDS.",
+    "novel": "著者らは、因果的な予測器に基づくマスキングを伴うランク増加型の実験計画により、IDSの残差を抑えつつ閉ループ設定で同定を進められる点、および同定された部分空間が厳密に入れ子になり射影誤差が単調に減少することを示した点を主張している。",
+    "novelEn": "The authors claim that rank-increasing experiment design with causal predictor-based masking enables identification in the closed-loop setting while limiting IDS residuals, and show that the identified subspaces are strictly nested with monotonically decreasing projection error.",
+    "method": "低振幅のプロービング信号によりランク不足のHankel行列を収集し、因果的予測器によるマスキングを用いてランクを1から完全な挙動ランクまで増やしながら同定を行う。最終的なHankel行列をDeePC型の最適化に用いて、隠密な追従攻撃を合成する。",
+    "methodEn": "Collects an initial rank-deficient Hankel matrix with a low-amplitude probing signal, adapts online rank-increasing experiment design with causal predictor-based masking in closed loop, and synthesizes a covert tracking attack via a DeePC-style optimization.",
+    "validation": "PI制御されたDCモーターに対するシミュレーションにより、フルランクの同定と隠密な追従が示されたと報告している。隠密性は第1段階と第3段階では解析的に保証され、第2段階では数値的に裏付けられているとしている。",
+    "validationEn": "Simulations on a DC motor with PI control are reported to demonstrate full-rank identification and stealthy tracking. Stealth is analytically guaranteed in Phases 1 and 3 and numerically supported in Phase 2.",
+    "discussion": "アブストラクトは、手法がモデルフリーであることと、雑音のないLTI動力学を仮定していることを明記している。観測雑音、非線形系、実機での検証についてはアブストラクトに記載がない。",
+    "discussionEn": "The abstract states the method is model-free but assumes noise-free LTI dynamics. It does not address noisy measurements, nonlinear plants, or validation on physical hardware.",
+    "abstractJa": "我々は、閉ループのネットワーク制御系に対する隠密な不正流用攻撃のための、データ駆動型の3段階枠組みを提示する。中間者（MITM）攻撃者は、傍受した入出力データのみにアクセスしながら、無限ノルムの侵入検知システム（IDS）の下で隠密性を維持しつつ、プラントの挙動部分空間を段階的に同定する。第1段階では、解析的な隠密性の限界を満たす低振幅のプロービング信号を用いて、初期のランク不足Hankel行列を収集する。第2段階では、閉ループ設定に合わせてオンラインのランク増加型実験計画を適応させ、因果的予測器に基づくマスキングを用いてIDS残差を抑えつつ、Hankelランクを1から完全な挙動ランクn+mLまで、ちょうどn+mL-1ステップで増加させる。同定された部分空間は厳密に入れ子になっており、任意の目標軌道の射影誤差は単調に減少し、各ランク増加において殆ど確実に厳密に減少することを示す。第3段階では、最終的なHankel行列をDeePC型の最適化に用いて、IDS制約を尊重しつつ任意の参照を追従する隠密攻撃を合成する。PI制御されたDCモーターに対するシミュレーションにより、フルランクの同定と隠密な追従を示す。隠密性は第1段階と第3段階で解析的に保証され、第2段階では数値的に裏付けられる。本手法はモデルフリーであり、雑音のないLTI動力学を仮定する。",
+    "nextReads": [
+      {
+        "label": "DeePC: Data-Enabled Predictive Control (2019)",
+        "id": null
+      },
+      {
+        "label": "Subspace Identification for Linear Systems (1996)",
+        "id": null
+      },
+      {
+        "label": "Stealthy Deception Attacks on Cyber-Physical Systems (2011)",
+        "id": null
+      }
+    ]
+  },
+  "2610.32612v1": {
+    "titleJa": "DriveOSS：自動運転における3D異常セグメンテーションとオープンセット意味セグメンテーションのためのデータセットとベンチマーク",
+    "domain": "image",
+    "setting": null,
+    "task": "3D異常セグメンテーション",
+    "taskEn": "3D Anomaly Segmentation",
+    "proposedMethod": null,
+    "datasets": [
+      "DriveOSS"
+    ],
+    "what": "自動運転において未知の物体に対応するため、3D異常セグメンテーションとオープンセット意味セグメンテーションのための、実世界のマルチモーダルなデータセットおよびベンチマークDriveOSSを提案し、未知の物体が現行の3D認識システムにとって依然として大きな課題であることを示している。",
+    "whatEn": "Introduces DriveOSS, a real-world multimodal dataset and benchmark for 3D anomaly segmentation and open-set semantic segmentation in autonomous driving, showing that unseen objects remain a major challenge for current 3D perception systems.",
+    "novel": "著者らは、知る限り3D異常セグメンテーションとオープンセット意味セグメンテーションのために特化して設計された初の実世界マルチモーダルデータセット兼ベンチマークである点を主張している。",
+    "novelEn": "The authors claim that, to their knowledge, DriveOSS is the first real-world multimodal dataset and benchmark specifically designed for 3D anomaly segmentation and open-set semantic segmentation.",
+    "method": "6台のサラウンドビューRGBカメラ、128ビームLiDAR、GPS/IMUユニットを用いて、52の実世界走行シーンから12,661の同期・注釈付きフレームを収集する。既知クラスのみを含むID（分布内）部分集合は学習に、未知の物体を外れ値クラスとして注釈したOOD（分布外）部分集合は検証と評価に用いる。",
+    "methodEn": "Collects 12,661 synchronized and annotated frames from 52 real-world driving scenes using six surround-view RGB cameras, a 128-beam LiDAR, and a GPS/IMU unit, organized into ID subsets with only known classes for training and OOD subsets with unknown objects annotated as an outlier class for validation and testing.",
+    "validation": "大規模な実験により、未知の物体が現行の3D認識システムにとって依然として大きな課題であることを示したと報告している。具体的な評価指標や比較対象の手法は、アブストラクトには記載されていない。",
+    "validationEn": "Extensive experiments are reported to show that unseen objects remain a major challenge for current 3D perception systems. The abstract does not specify metrics or compared methods.",
+    "discussion": "アブストラクトは、晴天、夜間、曇天、雨天、雪天の条件を含むことを記述しているが、条件ごとの内訳、地域的な多様性、評価指標の詳細は記載されていない。",
+    "discussionEn": "The abstract lists clear, nighttime, cloudy, rainy, and snowy conditions but does not give per-condition breakdowns, geographic diversity, or evaluation metric details.",
+    "abstractJa": "3次元意味セグメンテーションの最近の進歩により、自動運転におけるシーン理解は大きく改善された。しかし既存手法は一般に閉集合の仮定の下で開発されており、すべてのカテゴリが事前に既知であるという前提で、標準的な走行条件において評価されている。実世界の走行では、自動運転車は必然的に未見の物体に遭遇するため、閉集合の認識では安全な実運用には不十分である。この課題に対処するため、我々は3D異常セグメンテーションとオープンセット意味セグメンテーションのために特に設計された、我々の知る限り初の実世界マルチモーダルデータセットおよびベンチマークであるDriveOSSを導入する。本データセットは、6台のサラウンドビューRGBカメラ、128ビームLiDAR、およびGPS/IMUユニットを用いて撮影された、同期・注釈付きの12,661フレームを含む。晴天、夜間、曇天、雨天、雪天の条件下で収集された52の実世界走行シーンから構成され、ID（分布内）とOOD（分布外）の部分集合に分けられている。IDシーンは既知クラスのみを含み学習に用いられ、OODシーンは外れ値クラスとして注釈された未知の物体を追加で含み、検証および評価に用いられる。大規模な実験により、未見の物体が現行の3次元認識システムにとって依然として大きな課題であることが示される。データセット、ベンチマークのプロトコル、およびコードはhttps://github.com/chrisyan/DriveOSSで公開されている。",
+    "nextReads": [
+      {
+        "label": "Open-set Recognition: A Good Closed-set Classifier Is All You Need (2021)",
+        "id": null
+      },
+      {
+        "label": "SemanticKITTI: A Dataset for Semantic Scene Understanding of LiDAR Sequences (2019)",
+        "id": null
+      },
+      {
+        "label": "Towards Open-world Semantic Segmentation via Contrastive Energy Calibration (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2610.32486v1": {
+    "titleJa": "信号認識型適応融合による効率的なゼロショット動画異常検知（SAAF）",
+    "domain": "video",
+    "setting": "zero_shot",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "SAAF",
+    "datasets": [
+      "XD-Violence",
+      "UCF-Crime",
+      "MSAD",
+      "ShanghaiTech"
+    ],
+    "what": "視覚言語モデルを動画異常検知に用いる際の計算コストを抑えるため、意味埋め込み空間での二重信号による適応サンプリング、閾値ゲートによる段階的なアーキテクチャ、信号に応じた重み付き融合を組み合わせた、学習を要しないゼロショット手法SAAFを提案している。",
+    "whatEn": "Proposes SAAF, a training-free zero-shot video anomaly detection framework that reduces vision-language model cost via dual-signal adaptive sampling in embedding space, threshold-gated cascaded scoring, and signal-aware weighted fusion.",
+    "novel": "著者らは、意味埋め込み空間での二重信号適応サンプラー、閾値ゲート型の段階的構成、信号依存の重み付き融合という3つの革新を主張し、学習を要しないゼロショット手法の中でXD-Violence、MSAD、ShanghaiTechのAUC-ROCにおいて最先端を達成したとしている。",
+    "novelEn": "The authors claim three innovations: a dual-signal adaptive sampler in semantic embedding space, a threshold-gated cascaded architecture, and signal-aware weighted fusion, and report state-of-the-art AUC-ROC among training-free zero-shot methods on XD-Violence, MSAD, and ShanghaiTech.",
+    "method": "意味埋め込み空間で、フレーム間のコサイン距離による突発事象の信号（デルタ）と、ローリングする時間文脈からの逸脱による静的・漸進的異常の信号（ドリフト）をOR結合し、EMAに基づく適応閾値とともに用いてフレームを選択する。軽量なフレーム単位のスコアリングの後に、必要な場合にのみ動画単位の時間解析を行い、トリガーとなった信号に応じてスコアの融合重みを変える。",
+    "methodEn": "Selects frames with a delta signal (frame-to-frame cosine distance) and a drift signal (deviation from rolling temporal context) combined by OR-gating with EMA-based adaptive thresholds, runs lightweight frame scoring before costly video-level analysis only when warranted, and fuses scores with weights depending on the triggering signal.",
+    "validation": "4つのベンチマークで評価し、学習を要しないゼロショット手法の中でXD-Violence（92.07%）、MSAD（86.70%）、ShanghaiTech（80.54%）のAUC-ROCにおいて最先端を達成し、XD-ViolenceとMSADでは教師ありのベースラインも上回ったと報告している。また、XD-Violence、UCF-Crime、MSADでそれぞれ44.95、48.61、41.06 FPSを達成し、先行する最良のゼロショット手法に対して2.43倍、2.63倍、2.22倍のスループット向上を示したとしている。",
+    "validationEn": "Across four benchmarks, reports state-of-the-art training-free zero-shot AUC-ROC on XD-Violence (92.07%), MSAD (86.70%), and ShanghaiTech (80.54%), with XD-Violence and MSAD also surpassing supervised baselines, and throughput of 44.95, 48.61, and 41.06 FPS on XD-Violence, UCF-Crime, and MSAD, respectively, which is 2.43x, 2.63x, and 2.22x the prior best zero-shot method.",
+    "discussion": "アブストラクトは計算コストと精度の間のトレードオフを示しているが、閾値などのハイパーパラメータへの感度、他の動画領域への汎化、サンプリング信号が異常を見逃す失敗事例については記載されていない。",
+    "discussionEn": "The abstract frames a cost-accuracy trade-off but does not report sensitivity to thresholds or other hyperparameters, generalization to other video domains, or failure cases where the sampling signals may miss anomalies.",
+    "abstractJa": "動画異常検知に視覚言語モデルを用いる場合、その意味的推論には、実世界の動画ストリームの規模と相容れない計算予算が必要となる。これに対し我々は、3つの主要な革新により効率的なゼロショット異常検知を実現する枠組み、信号認識型適応融合（SAAF）を提示する。第一に、意味埋め込み空間で動作する二重信号の適応サンプラーを導入する。デルタ信号はフレーム間のコサイン距離により突発的な事象を捉え、ドリフト信号はローリングする時間文脈からの逸脱により静的および漸進的な異常を検出する。これらのOR結合と、EMAに基づく適応閾値処理とを組み合わせることで、学習データを用いることなく包括的な異常の網羅性を実現する。第二に、軽量なフレーム単位のスコアリングを、高コストな動画単位の時間解析の前に配置する閾値ゲート型の段階的アーキテクチャを提案し、信頼度が追加の文脈を要する場合にのみ後者を起動する。第三に、どの信号によってフレーム選択が行われたかに応じて、スコアの組み合わせを動的に適応させる信号認識型の重み付き融合機構を設計する。4つのベンチマークにわたり、SAAFは大幅に低いコストで競争力のある精度を実現する。学習を要しないゼロショット手法の中で、SAAFはXD-Violence（92.07%）、MSAD（86.70%）、ShanghaiTech（80.54%）のAUC-ROCにおいて新たな最先端を達成し、XD-ViolenceとMSADでは教師ありのベースラインも上回る。SAAFは、XD-Violence、UCF-Crime、MSADにおいてそれぞれ44.95、48.61、41.06 FPSを維持し、先行する最良のゼロショット手法に対して2.43倍、2.63倍、2.22倍のスループット向上を示す。コード: https://github.com/kdawoud91/SAAF",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      },
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Not only Look, but also Listen: Learning Multimodal Violence Detection under Weak Supervision (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2610.32472v1": {
+    "titleJa": "エッジ・クラウドアプリケーションにおけるオンライン継続学習",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "継続学習",
+    "taskEn": "Continual Learning",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IoTおよびエッジ・クラウドシステムにおいて、非定常なデータストリームへの適応と破滅的忘却の抑制を両立させるため、継続学習とOOD検出・概念ドリフト検出を統合するエッジ・クラウドの方法論を提案し、自動車・医療・農業の各データセットでの適用可能性を示している。",
+    "whatEn": "Proposes an edge-cloud methodology that integrates continual learning with OOD detection and concept drift detection for IoT, using ODIN and ECDD to select informative samples for annotation and trigger rehearsal-based updates, and reports applicability on automotive, healthcare, and agricultural datasets.",
+    "novel": "著者らは、OOD検出と概念ドリフト検出を継続学習に統合し、アノテーション対象の有益なサンプルの選択とリハーサルに基づくモデル更新を結びつけるエッジ・クラウドの方法論を提案した点を主張している。",
+    "novelEn": "The authors present an edge-cloud methodology that integrates continual learning with OOD detection and concept drift detection, linking informative-sample selection for annotation with rehearsal-based model updates.",
+    "method": "エッジ・クラウドの方法論において、ODINおよびECDDを、アノテーション対象として有益なサンプルを特定し、リハーサルに基づくモデル更新を起動するための代替的な機構として組み込む。",
+    "methodEn": "An edge-cloud methodology in which ODIN and ECDD are used as alternative mechanisms to identify informative samples for annotation and to trigger rehearsal-based model updates.",
+    "validation": "自動車、医療、農業のデータセットでの実験結果により、提案方法論の適用可能性と、破滅的忘却を抑えつつモデル適応を支える可能性を示したと報告している。アブストラクトには具体的な評価指標は示されていない。",
+    "validationEn": "Experimental results on automotive, healthcare, and agricultural datasets are reported to demonstrate applicability and potential to support model adaptation while mitigating catastrophic forgetting. Specific metrics are not given in the abstract.",
+    "discussion": "アブストラクトには、具体的な評価指標、比較対象の手法、データセットの名称や規模は記載されていない。ODINとECDDを選んだ理由や両者の比較についても記述されていない。",
+    "discussionEn": "The abstract does not give specific metrics, baselines, or dataset names and sizes, nor the rationale for choosing ODIN and ECDD or comparisons between them.",
+    "abstractJa": "実世界のIoTおよびエッジ・クラウドシステムに展開された機械学習モデルは、重大な信頼性上のボトルネックに直面している。すなわち、元の学習データセット全体にアクセスできない状態で、非定常なデータストリームへのオンライン適応が必要となるのである。モデルが分布外（OOD）入力に遭遇する場合や、破滅的忘却を被る場合には、性能は著しく低下する。これらの課題に対処するには、進化するデータストリームから学習しつつ、既に獲得した知識を保持できる適応機構が必要である。本論文は、IoTアプリケーションにおいて継続学習（CL）をOOD検出および概念ドリフト検出と統合するためのエッジ・クラウドの方法論を提案する。本方法論は、アノテーションのための有益なサンプルを特定し、リハーサルに基づくモデル更新を起動するための代替的な機構として、ODINおよびECDDを組み込んでいる。自動車、医療、農業のデータセットにわたる実験結果は、提案方法論の適用可能性と、破滅的忘却を緩和しつつモデル適応を支える可能性を示している。",
+    "nextReads": [
+      {
+        "label": "Enhancing the Reliability of Out-of-distribution Image Detection in Neural Networks (2018)",
+        "id": null
+      },
+      {
+        "label": "Continual Learning with Tiny Episodic Memories (2019)",
+        "id": null
+      },
+      {
+        "label": "Exponentially Weighted Moving Average Charts for Detecting Concept Drift (2012)",
+        "id": null
+      }
+    ]
+  }
+}

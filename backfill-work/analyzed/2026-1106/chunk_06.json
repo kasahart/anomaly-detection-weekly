@@ -1,0 +1,286 @@
+{
+  "2611.02654v2": {
+    "titleJa": "VerdictAD：判定に基づく精緻化によるフューショット異常検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "フューショット異常検知",
+    "taskEn": "Few-Shot Anomaly Detection",
+    "proposedMethod": "VerdictAD",
+    "datasets": [
+      "MVTec AD",
+      "VisA",
+      "MVTec LOCO AD"
+    ],
+    "what": "少数の正常参照画像との特徴量の差に頼る従来のフューショット視覚異常検知の限界に対し、型付き判定モデルを用いて画像全体と局所領域を判定し、既存の異常検知器を改善する学習不要の枠組みVerdictADを提案している。",
+    "whatEn": "Proposes VerdictAD, a training-free framework that uses a typed decision model to judge the query image and its local regions against a few normal references, refining existing anomaly detectors without training.",
+    "novel": "著者らは、特徴量の差だけでは構造的・論理的な異常を捉えきれないという問題に対し、テキスト生成を介さずに構造化された判定確率を出力する型付き判定を導入し、大域と局所の判定精緻化を設計した点を主張している。",
+    "novelEn": "The authors claim that typed decisions, which produce structured decision probabilities without text generation, and the global and local verdict refinements address the limitation of feature differences for structural and logical anomalies.",
+    "method": "既存の異常検知器を活用し、型付き判定モデルでクエリ画像とその局所領域を少数の正常参照と比較する。画像レベルの判定で大域的な異常スコアを改善し、局所的な判定を集約して異常マップを精緻化する。",
+    "methodEn": "VerdictAD leverages existing anomaly detectors and a typed decision model that compares the query image and its local regions with a few normal references; global verdicts refine the image-level score and aggregated regional verdicts refine the anomaly map.",
+    "validation": "ワンショットとフューショットの両設定で優れた性能を示したと報告している。MVTec AD、VisA、MVTec LOCO ADの96の検出器・ショット数・指標の組み合わせすべてで既存の検知器を改善し、画像レベルの検出で大きな向上を、画素レベルの局在化で一貫した改善を示したとされる。",
+    "validationEn": "The authors report superior performance in both one-shot and few-shot settings and consistent improvements of existing detectors across all 96 detector-shot-metric comparisons on MVTec AD, VisA, and MVTec LOCO AD, with large image-level gains and consistent pixel-level gains.",
+    "discussion": "アブストラクトには、計算コストや推論時間、どの既存検知器を用いたかの詳細、および正常参照の枚数を増やしたときの挙動に関する記載はない。",
+    "discussionEn": "The abstract does not report computational cost or inference time, which underlying detectors were used in detail, or how behavior changes with more normal references.",
+    "abstractJa": "フューショット視覚異常検知は、クエリ画像と正常な参照画像との間の特徴量の差を測ることによって、近年取り組まれてきた。しかし、特徴量の差は視覚異常の信頼できる指標であるとは限らない。構造的または論理的な異常は参照との明確な差を示さないことがある一方、正常なサンプルがより顕著な差を生むこともあるからである。本論文は、正確なフューショット異常検知のための型付き判定を導入する学習不要の枠組みであるVerdictADを提示する。既存の異常検知器を活用し、VerdictADは型付き判定モデルを用いて、クエリ画像とその局所領域を少数の正常参照と照合して評価する。テキスト生成を介さずに構造化された判定確率を直接出力することで、このモデルは異なる空間領域やスケールにおける異常応答を強化する補完的な証拠を提供する。この能力に基づき、画像レベルの判定を利用して大域的な異常スコアを改善する大域的判定精緻化と、局所的な判定を集約して異常マップを精緻化する局所的判定精緻化を設計する。広範な実験により、VerdictADがワンショットおよびフューショットの両設定で優れた異常検知性能を達成することが示されている。さらに、プラグアンドプレイの枠組みとして、VerdictADはMVTec AD、VisA、MVTec LOCO ADにおける96の検出器・ショット数・指標の比較すべてで既存の異常検知器を一貫して改善し、強いベースラインにおいても、画像レベルの検出で大きな向上を、画素レベルの局在化で一貫した改善を示す。コードと実験ログはhttps://github.com/sgstq0811/VerdictAD-Jev-ADで公開されている。",
+    "nextReads": [
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2021)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2611.02648v1": {
+    "titleJa": "ReinSeg：3次元道路異常セグメンテーションのための検索誘導型の有界マルチモーダル精緻化",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "道路異常セグメンテーション",
+    "taskEn": "Road Anomaly Segmentation",
+    "proposedMethod": "ReinSeg",
+    "datasets": [
+      "Spotting the Unexpected (STU)"
+    ],
+    "what": "LiDARの点群に、周囲視点画像から検索したシーン固有の視覚文脈を相対ノルムで有界な残差として加え、点ごとの3次元道路異常セグメンテーションを精緻化する枠組みReinSegを提案している。",
+    "whatEn": "Proposes ReinSeg, which retrieves scene-specific visual context from surround-view images for LiDAR points and adds it through a relative-norm-bounded residual, refining point-wise 3-D road anomaly segmentation while keeping a frozen anomaly-scoring interface.",
+    "novel": "著者らは、キャリブレーション変数を用いずにLiDARの占有セルからシーン文脈を検索する点、凍結された異常スコアリングのインターフェースを保つ有界な残差、そして分布内の意味的ラベルのみで精緻化を最適化する点を主張している。",
+    "novelEn": "The authors claim novelty in retrieving scene imagery without calibration variables, a relative-norm-bounded residual that preserves a frozen anomaly-scoring interface, and optimization using in-distribution semantic labels only.",
+    "method": "LiDARの鳥瞰図で占有されたセルが、8枚の周囲視点画像からなる共有メモリからシーン文脈を検索する。相対ノルムで有界な残差をLiDAR点特徴量に加え、凍結されたLIDOのスコアリングを用いて点ごとの異常を評価する。",
+    "methodEn": "Occupied LiDAR bird's-eye-view cells retrieve scene context from a shared memory of eight surround-view images, and a relative-norm-bounded residual feeds this context back into LiDAR point features before scoring with the frozen LIDO interface.",
+    "validation": "Spotting the Unexpected（STU）ベンチマークで、検証の平均適合率を27.54%から35.67%に、異常再現率95%での偽陽性率を34.85%から10.61%に改善し、高再現率のスクリーニング集合を6,754万点から2,055万点に縮小したと報告している。構成要素の分離実験やカメラ入力が劣化した条件での評価も示している。",
+    "validationEn": "On the Spotting the Unexpected (STU) benchmark, ReinSeg reportedly raises validation average precision from 27.54% to 35.67% and lowers FPR at 95% anomaly recall from 34.85% to 10.61%, with component isolation and degraded-camera experiments; it runs at 21.8 frames per second.",
+    "discussion": "アブストラクトには、STUの外にある道路環境での一般化、学習に用いた意味的ラベルの具体的な内容、および本手法が採用するLIDOやRELとの比較条件の詳細は十分に記載されていない。",
+    "discussionEn": "The abstract does not establish generalization beyond the STU benchmark, detail the semantic labels used for training, or fully describe the matched comparison conditions with LIDO and REL.",
+    "abstractJa": "3次元道路異常セグメンテーションは、自動運転における危険を意識した知覚にとって不可欠である。その中心的な課題は、点ごとの計量的な局在化を保ちながら、まばらにしか観測されない危険を、豊富な正常な道路構造より上位に順位付けすることである。LiDARは正確な3次元の点の支えを提供する一方、周囲視点の画像は、予期しない危険と困難な正常構造を区別するための補完的な意味的文脈を提供する。我々はReinSegを提案する。これは点ごとの道路異常セグメンテーションのための、検索に基づく有界なマルチモーダル精緻化枠組みである。LiDARの鳥瞰図で占有されたセルは、キャリブレーション変数を検索モジュールに与えることなく、8枚の周囲視点画像からなる共有メモリからシーン固有の文脈を検索する。相対ノルムで有界な残差がこの文脈をLiDAR点特徴量へ返すため、凍結されたLIDO異常スコアリングのインターフェースは保たれ、精緻化は分布内の意味的ラベルのみで最適化される。Spotting the Unexpected（STU）ベンチマークにおいて、ReinSegは検証の平均適合率を27.54%から35.67%に向上させ、異常再現率95%における偽陽性率を34.85%から10.61%に低減し、高再現率のスクリーニング集合を6,754万点から2,055万点に縮小する。REL（比較対象）と比べて、APは24.99ポイント高く、FPR95は0.99ポイント低い。整合したインターフェースと構成要素の分離実験により、検索されたシーン画像と相対ノルムによる有界化の両方が不可欠であることが示される。また、ReinSegはカメラ入力が欠損、破損、または位置ずれしている場合でも、LiDARのみの性能を上回り、毎秒21.8フレームで動作する。これらの結果は、シーン固有の視覚的証拠の有界な検索が、信頼できる3次元道路危険の知覚への効果的な経路であることを確立するものである。",
+    "nextReads": [
+      {
+        "label": "PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space (2017)",
+        "id": "1706.02413"
+      },
+      {
+        "label": "Segment Anything (2023)",
+        "id": "2304.02643"
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      }
+    ]
+  },
+  "2611.02566v2": {
+    "titleJa": "CR-Bench-v2：AIコードレビューエージェントの実世界での有用性の評価",
+    "domain": "general",
+    "setting": null,
+    "task": "コードレビュー評価",
+    "taskEn": "Code Review Evaluation",
+    "proposedMethod": "CR-Bench",
+    "datasets": [
+      "SWE-Bench",
+      "SWE-Bench Verified"
+    ],
+    "what": "SWE-Benchの課題をリポジトリ全体の文脈を持つプルリクエストのレビュー課題に再構成し、既知の欠陥を検出できるかを測る欠陥中心の評価枠組みCR-Benchを提案している。",
+    "whatEn": "Proposes CR-Bench, a defect-centric evaluation framework that recasts SWE-Bench issues as pull-request review tasks with full repository context, measuring whether code review agents detect known defects and how many of their comments are actionable.",
+    "novel": "著者らは、ノイズの多い人間のレビューコメントとテキスト類似度指標に頼る既存の評価に対し、既知の欠陥を基準とする検出率と実行可能なコメントの割合という2つの指標を用いて精度を測る点を主張している。",
+    "novelEn": "The authors claim that grounding evaluation in labeled known defects, measured by Known-Defect Detection Rate and Usefulness Rate, addresses the weakness of text-similarity metrics that reward surface overlap.",
+    "method": "レビューで検出可能な欠陥に絞り込み、各欠陥を単一の発生元プルリクエストに対応づけて584件のインスタンスを構築する。各インスタンスは欠陥のラベルと正解修正を伴い、8つのコードレビューエージェントを3つの独立したLLM審査者で評価する。",
+    "methodEn": "The benchmark filters for review-detectable defects, grounds each to a single originating pull request, and builds 584 instances with ground-truth fixes and taxonomy labels; eight review agents are scored using three independent LLM judges.",
+    "validation": "最も強いシステムでも既知の欠陥の約3分の1（KDDR ≈ 33%）しか検出せず、Gemini Code Assistは8.1%の検出にとどまったと報告している。評価は4つのバックボーンと3つの独立したLLM審査者にわたって行われている。",
+    "validationEn": "Even the strongest systems reportedly detect only about one-third of known defects (KDDR ≈ 33%), and Gemini Code Assist detects 8.1%; the evaluation spans four backbones and three independent LLM judges.",
+    "discussion": "アブストラクトは、コードレビューが差分を超えた文脈や設計・保守性の判断に依存し、完全な自動化に抗うと述べている。LLM審査者の判定の信頼性や、SWE-Bench由来のデータに偏る点についての詳細は記載されていない。",
+    "discussionEn": "The abstract notes that code review depends on context beyond the diff and on design judgments where experts disagree. It does not detail the reliability of the LLM judges or any bias from the SWE-Bench-derived data.",
+    "abstractJa": "自動コード生成の急速な成長は、自動コードレビューへの切実な需要を生み出した。しかし、コードレビューは完全な自動化に抗う。それは、差分（diff）を超えた文脈、作成者の意図、そして熟練したレビュアーの間でも意見が分かれる設計や保守性の判断に依存するからである。既存のコードレビューのベンチマークは標準化が不十分で、主にノイズを含む人間のレビューコメントに依存し、テキスト類似度指標で評価している。この指標は表層的な重なりを報いるが、精度を測ることには失敗する。我々は欠陥中心の評価枠組みであるCR-Benchを導入する。これはSWE-Benchの課題を、リポジトリの完全な文脈を伴うプルリクエストのレビュー課題に再構成するものである。レビューで検出可能な欠陥に絞り込み、各欠陥を単一の発生元のプルリクエストに対応づけた後、CR-Benchは584件のインスタンスを含み、そのうち174件はSWE-Bench Verifiedから導かれたCR-Bench-Verifiedサブセットである。各インスタンスは、既知の欠陥を持つプルリクエストを、その正解修正およびバグのカテゴリ、影響、深刻度に関する分類ラベルと組み合わせる。我々は2つの補完的な指標を提案する。エージェントがラベル付けされた欠陥を特定するかを測るKnown-Defect Detection Rate（KDDR）と、レビューコメントのうち実行可能なものの割合を測るUsefulness Rateである。4つのバックボーンにわたる8つのコードレビューエージェントと、市販のGemini Code Assistを、3つの独立したLLM審査者を用いて評価する。最も強いシステムでも既知の欠陥の約3分の1しか検出できず（KDDR ≈ 33%）、Gemini Code Assistは8.1%を検出する。",
+    "nextReads": [
+      {
+        "label": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (2023)",
+        "id": "2310.06770"
+      },
+      {
+        "label": "Evaluating Large Language Models Trained on Code (2021)",
+        "id": "2107.03374"
+      },
+      {
+        "label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2611.02489v1": {
+    "titleJa": "異種産業時系列のための領域横断的な結合埋め込み事前学習",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": "JEPA-HITS",
+    "datasets": [],
+    "what": "バッテリー、CMP、CNC加工、軸受など異なる産業領域の時系列から単一のエンコーダを自己教師ありで事前学習し、ラベルの少ない下流の回帰・分類タスクで表現を再利用できるかを検討している。",
+    "whatEn": "Investigates cross-domain self-supervised pretraining with a joint-embedding predictive architecture (JEPA-HITS) on heterogeneous industrial time series from battery, CMP, CNC, and bearing domains, evaluating reuse of the learned representations under reduced labels.",
+    "novel": "著者らは、データセット固有の時間スケールを保ったまま異なる産業領域から単一のエンコーダを学習し、一つの領域を除いた事前学習（LODO）によって未知の領域への転移が可能であることを示した点を主張している。",
+    "novelEn": "The authors claim that a single encoder can be pretrained across heterogeneous industrial domains while preserving dataset-specific temporal scales, and that leave-one-domain-out pretraining yields reusable representations.",
+    "method": "異なる領域の時系列から単一のエンコーダを結合埋め込み予測アーキテクチャで自己教師あり学習し、回帰と分類の下流タスクで、ランダム初期化と比較して表現の再利用を評価する。",
+    "methodEn": "A single encoder is trained self-supervised with a joint-embedding predictive architecture on multiple industrial time-series domains, and its reuse is evaluated on downstream regression and classification with reduced labels against random initialization.",
+    "validation": "LODO事前学習により、バッテリーの残存有効寿命でRMSEが10.72から7.95に、CMPで4.34から3.89に、工具摩耗回帰で13.53から11.72に低下し、軸受の故障診断でマクロF1が0.547から0.737に改善したと報告している。",
+    "validationEn": "Compared with random initialization, LODO pretraining reportedly reduces RMSE from 10.72 to 7.95 for battery remaining useful life, from 4.34 to 3.89 for CMP, and from 13.53 to 11.72 for tool wear, while raising bearing fault diagnosis macro-F1 from 0.547 to 0.737.",
+    "discussion": "アブストラクトには、どの程度のラベル削減率で評価したか、各領域で用いたデータの規模、および未知の産業機器に対する一般化の限界についての具体的な記載はない。",
+    "discussionEn": "The abstract does not specify the exact label reduction ratios, the data sizes per domain, or the limits of generalization to unseen industrial equipment.",
+    "abstractJa": "産業の予知保全や製造のタスクには、豊富なセンサ計測値が含まれることが多いが、ラベル付きデータは限られている。我々は、異種の産業時系列に対する結合埋め込み予測アーキテクチャ（JEPA-HITS）を用いた領域横断的な自己教師あり事前学習を検討する。これは、バッテリー、半導体の化学機械研磨（CMP）、数値制御（CNC）加工、軸受などの様々な領域から、データセット固有の時間スケールを保ちながら単一のエンコーダを学習する。ラベルを減らした下流の学習の下で、回帰と分類の問題における表現の再利用を評価し、一つの領域を除いた（LODO）事前学習も評価する。同じアーキテクチャをランダムに初期化した場合と比べると、LODO事前学習は、バッテリーの残存有効寿命（RUL）でRMSEを10.72から7.95に、CMPで4.34から3.89に、工具摩耗回帰で13.53から11.72に低減し、軸受の故障診断ではマクロF1を0.547から0.737に改善する。全体として、異種の産業プロセスから得られるラベルのない時系列計測データは、ラベルの少ない下流の学習のために再利用可能な表現を提供しうることが示唆される。",
+    "nextReads": [
+      {
+        "label": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (2023)",
+        "id": "2301.08243"
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      }
+    ]
+  },
+  "2611.02312v1": {
+    "titleJa": "深層学習による詐欺取引検知を通じた金融サイバーセキュリティの向上",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正取引検知",
+    "taskEn": "Fraud Transaction Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "LSTM、CNN、ハイブリッド構造などの深層学習モデルを用いて、金融取引における異常な行動を特定し詐欺取引を検知する手法を提示し、従来の機械学習ベースラインと比較している。",
+    "whatEn": "Presents a deep learning approach for fraud transaction detection, evaluating LSTM, CNN, and hybrid neural architectures on real-world financial transaction data against conventional machine learning baselines.",
+    "novel": "著者らは、ルールベースのシステムでは進化する攻撃パターンに追いつけない問題に対し、深層学習のアーキテクチャを用いて誤検知を抑えつつ詐欺取引を検出する、企業向けに拡張可能な解決策を提供すると主張している。",
+    "novelEn": "The authors claim that deep neural architectures can detect fraudulent transactions with fewer false positives than rule-based and conventional machine learning systems, offering a scalable solution for enterprise financial cybersecurity.",
+    "method": "LSTM、CNN、およびそれらを組み合わせたハイブリッド構造のニューラルネットワークを、実世界の金融取引データに適用して異常な金融行動を識別する。",
+    "methodEn": "Neural architectures including LSTM, CNN, and hybrid models are applied to real-world financial transaction datasets to identify anomalous financial behavior.",
+    "validation": "複数の深層学習モデルを実世界の金融取引データセットで評価し、従来の機械学習ベースラインに対して大きな改善を示したと報告している。具体的な指標値はアブストラクトには記載されていない。",
+    "validationEn": "Multiple deep learning models are reportedly evaluated on real-world financial transaction datasets, showing significant improvements over conventional machine learning baselines; specific metric values are not given in the abstract.",
+    "discussion": "アブストラクトには、使用したデータセットの名称や規模、具体的な精度や誤検知率、および評価の時間的な分割方法についての記載はない。",
+    "discussionEn": "The abstract does not name the datasets or their size, report specific accuracy or false-positive rates, or describe how the data were split for evaluation.",
+    "abstractJa": "金融詐欺の検知は、サイバーセキュリティにおける依然として重大な課題であり、従来のルールベースのシステムは進化する攻撃パターンに追いつくのに苦労している。本論文は、ニューラルネットワークの構造を活用して、高い精度で異常な金融行動を識別する詐欺取引検知のための深層学習手法を提示する。LSTM、CNN、ハイブリッド構造を含む複数の深層学習モデルを実世界の金融取引データセットで評価し、従来の機械学習ベースラインに対する大きな改善を示す。本手法は、誤検知を抑えつつ詐欺取引を検出する頑健な性能を達成しており、企業の金融サイバーセキュリティシステムのためのスケーラブルな解決策を提供する。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      }
+    ]
+  },
+  "2611.02031v1": {
+    "titleJa": "SensOFormer：粒子加速器のための基盤モデル",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SensOFormer",
+    "datasets": [],
+    "what": "粒子加速器の多数のセンサから得られる不均一で欠損やノイズを含むテレメトリを、自己教師あり事前学習で汎用的に表現するノイズ除去マスク付きTransformerを提案し、欠損補完、異常検知、キャビティ同定、故障同定へ転移できることを示している。",
+    "whatEn": "Presents SensOFormer, a denoising masked Transformer pretrained self-supervised on accelerator telemetry to learn general-purpose sensor representations, transferred to imputation, anomaly detection, cavity identification, and fault identification.",
+    "novel": "著者らは、可変なセンサ集合と異種のサンプリング率を扱える基盤モデルとして、単一の自己教師ありモデルが大規模科学施設の多様な運用タスクに再利用可能な表現を学習できると主張している。",
+    "novelEn": "The authors claim that a single self-supervised foundation model handling variable sensor sets and heterogeneous sampling rates can learn reusable representations for diverse operational tasks in large scientific facilities.",
+    "method": "Perceiverスタイルのエンコーダ・デコーダ構造を持つノイズ除去マスク付きTransformerを、複数の粒子加速器データセットで事前学習し、下流タスクへ転移する。",
+    "methodEn": "A denoising masked Transformer with a Perceiver-style encoder-decoder is pretrained on multiple particle-accelerator datasets and transferred to downstream tasks.",
+    "validation": "欠損データ補完、異常検知、キャビティ同定、故障同定の複数の下流タスクで広範な評価と比較を行い、単一モデルが多様なタスクに再利用可能な表現を学習できることを示したと報告している。",
+    "validationEn": "Extensive evaluations and comparisons on missing-data imputation, anomaly detection, cavity identification, and fault identification are reported to show that a single self-supervised model learns reusable representations; specific numbers are not in the abstract.",
+    "discussion": "アブストラクトには、使用した事前学習データの規模、比較対象のベースライン、各下流タスクの定量的な結果、および施設が異なる場合への転移性についての具体的な記載はない。",
+    "discussionEn": "The abstract does not give the size of the pretraining data, the baselines, quantitative downstream results, or transfer to facilities with different configurations.",
+    "abstractJa": "粒子加速器などの大規模科学施設は、診断と制御を支え、安全で信頼性の高い運転を確保するために集団として動作する数千の相互作用する構成要素からなる複雑なシステムである。これらの施設は、大量で異種、不完全かつノイズの多いテレメトリを生成する広範なセンサネットワークに依存しており、そのサンプリング周期はサブシステムごとに異なることが多い。本論文では、自己教師あり事前学習を通じて過去の加速器データから汎用的なセンサ表現を学習するために、基盤モデルの枠組みを採用する。我々は、可変なセンサ集合を扱い、異種のサンプリング率に対応し、ノイズを含む計測から頑健な表現を学習するように設計された、Perceiverスタイルのエンコーダ・デコーダ構造を持つノイズ除去マスク付きTransformerであるSensOFormerを導入する。このモデルは複数の粒子加速器データセットで事前学習され、欠損データ補完、異常検知、キャビティ同定、故障同定を含む下流タスクへ転移される。広範な評価と比較により、単一の自己教師ありモデルが、大規模科学施設における多様な運用タスクのために再利用可能な表現を学習できることを示す。プロジェクトページ: https://mahindrautela.github.io/sensoformer。",
+    "nextReads": [
+      {
+        "label": "Perceiver: General Perception with Iterative Attention (2021)",
+        "id": "2103.03206"
+      },
+      {
+        "label": "Masked Autoencoders Are Scalable Vision Learners (2021)",
+        "id": "2111.06377"
+      },
+      {
+        "label": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (2023)",
+        "id": "2301.08243"
+      }
+    ]
+  },
+  "2611.01898v1": {
+    "titleJa": "エネルギー制約下での頑健な遠隔心電図モニタリング：上流の異常フィルタリング対予測不確実性",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常フィルタリング",
+    "taskEn": "Anomaly Filtering",
+    "proposedMethod": "Deep SVDD",
+    "datasets": [
+      "PTB-XL",
+      "BUT QDB"
+    ],
+    "what": "厳しい資源制約の下での遠隔心電図モニタリングにおいて、上流の教師なし異常検知による棄却が、分類器由来の不確実性（Monte Carlo DropoutやDeep ensembles）よりも効率的に監視判断を改善するかを検討している。",
+    "whatEn": "Investigates whether upstream unsupervised anomaly detection filtering can improve remote ECG monitoring decisions more energy-efficiently than classifier-derived uncertainty from Monte Carlo Dropout or deep ensembles under unseen disease and noise conditions.",
+    "novel": "著者らは、学習時に見られなかった疾患やノイズに対して、上流の異常検知によるフィルタリングが、マイクロコントローラ上のエネルギー制約の下で分類器の不確実性より効率的な監視判断をもたらすと主張している。",
+    "novelEn": "The authors argue that upstream anomaly filtering, rather than classifier uncertainty, yields more efficient monitoring decisions under unseen diseases and noise and tight microcontroller energy budgets.",
+    "method": "5つの検知器を評価し、二段階のフィルタ・分類器システムをMonte Carlo DropoutおよびディープアンサンブルとPTB-XLとBUT QDBの条件で比較する。マイクロコントローラのCPUおよびNPU上で、エネルギー・遅延・グラフメモリを測定する。",
+    "methodEn": "Five detectors are evaluated, and a two-stage filter-classifier system is compared with Monte Carlo Dropout and deep ensembles on PTB-XL and BUT QDB, with energy, latency, and graph memory measured on a microcontroller CPU and NPU.",
+    "validation": "4つの疾患シナリオで、Deep SVDDは試験したCPUエネルギー予算の範囲内で平均AUROCが最も高く、狭いCPU分類器では棄却を行わない場合より正しく分類または棄却された入力の割合を15.0-19.4ポイント増やしたと報告している。入力あたりの推定エネルギーは1.93-6.99 mJであった。",
+    "validationEn": "Across four disease scenarios, Deep SVDD reportedly achieves the highest mean AUROC within all tested CPU energy budgets; with a narrow CPU classifier, its two-stage system raises the fraction of correctly classified or rejected inputs by 15.0-19.4 points, at estimated energy of 1.93-6.99 mJ per input.",
+    "discussion": "アブストラクトは、独立した検証と完全なシステムでの計測が依然として必要であると述べている。また、エネルギー推定は各手法の事後的に選ばれたテスト精度のピークに基づいている点も明記されている。",
+    "discussionEn": "The abstract states that independent validation and complete-system measurements remain necessary. Energy estimates are taken at each method's retrospectively selected test-accuracy peak, which is also noted.",
+    "abstractJa": "遠隔心電図モニタリングのための機械学習は、学習時には存在しなかったノイズや疾患を、厳しい資源制約の下で扱わなければならない。我々は、上流の教師なし異常検知が、分類器から導かれる不確実性よりも効率的に監視判断を改善できるかを検討する。PTB-XLおよびBUT QDB上で5つの検知器を評価し、未知の疾患およびノイズの条件下で、二段階のフィルタ・分類器システムをMonte Carlo Dropoutおよびディープアンサンブルと比較する。性能は5つの学習シードにわたって平均される。マイクロコントローラの中央処理装置（CPU）およびニューラル処理装置（NPU）上で、単一パスあたりのエネルギー、遅延、グラフメモリを測定する。スコアごとのニューラルネットワークの計算コストは繰り返し評価を含むが、展開されたグラフの外でのスコアリングは除外する。エネルギーの式は、フィルタリングと棄却を、回避された分類器の実行に関連づける。4つの疾患シナリオにわたって、Deep Support Vector Data Description（Deep SVDD）は、試験したすべての有限なCPUエネルギー予算の範囲内で、受信者動作特性曲線下面積（AUROC）の平均値が最も高い。NPU上では、1 mJでDeep SVDDが優れ、一方Monte Carlo Dropoutは10 mJおよび100 mJでわずかに高い平均値を示す。狭いCPU分類器では、Deep SVDDの二段階システムが、棄却を行わない分類と比べて、正しく分類または正しく棄却された入力の割合を15.0-19.4ポイント増加させる。入力あたりの推定エネルギーは1.93-6.99 mJであり、Monte Carlo Dropoutの52.53 mJおよびディープアンサンブルの8.76-17.51 mJと比べて小さく、これは各手法の事後的に選ばれたテスト精度のピークにおけるものである。これらの結果は、効率的な遠隔モニタリングのための上流フィルタリングを支持するが、独立した検証と完全なシステムでの計測は依然として必要である。",
+    "nextReads": [
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      },
+      {
+        "label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2015)",
+        "id": "1506.02142"
+      },
+      {
+        "label": "PTB-XL, a large publicly available electrocardiography dataset (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2611.01661v1": {
+    "titleJa": "多変量時系列のためのハイブリッド異常検知手法",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "発電所やスマートハウスなどのスマートシステムの多変量センサ時系列を対象に、時間的情報と空間的情報を同時に捉えるハイブリッドな深層学習型の異常検知手法を提案している。",
+    "whatEn": "Proposes a hybrid deep learning method for anomaly detection in multivariate sensor time series from smart systems such as power plants and smart houses, capturing both temporal and spatial information.",
+    "novel": "著者らは、変分オートエンコーダの2次元畳み込みによる特徴抽出と、2次元畳み込みとGRUを組み合わせた予測ネットワークを組み合わせ、空間的情報と時間的情報の両方を捉える点を主張している。",
+    "novelEn": "The authors claim novelty in combining a 2D-convolutional variational autoencoder for feature extraction with a prediction network of 2D convolutions and a GRU to capture both spatial and temporal information.",
+    "method": "2次元畳み込みを用いた変分オートエンコーダで特徴を抽出し、2次元畳み込みとゲート付き再帰ユニット（GRU）からなる予測型の深層ニューラルネットワークと組み合わせて、時間的・空間的情報を捉える。",
+    "methodEn": "A variational autoencoder with 2D convolutional feature extraction is combined with a prediction-based deep network of 2D convolutions and a gated recurrent unit to capture spatial and temporal information.",
+    "validation": "公開データでの実験により、最先端の手法と比べて本手法の可能性が示されたと述べているが、具体的な指標値はアブストラクトには記載されていない。",
+    "validationEn": "Experiments on public data against state-of-the-art methods are reported to show the potential of the method; specific metric values are not given in the abstract.",
+    "discussion": "アブストラクトには、使用した公開データセットの名称、比較した最先端手法の内容、および評価指標や計算コストについての具体的な記載はない。",
+    "discussionEn": "The abstract does not name the public datasets, the state-of-the-art methods compared, the evaluation metrics, or computational costs.",
+    "abstractJa": "多変量時系列は、発電所、スマートハウス、サーバーなどのスマートシステムの監視においてどこにでも存在する。これらのシステムは複数のセンサを用いて、時間にわたるシステムの状態を収集する。それらのセンサは、システム全体の状態を一つの実体として表す。このようなスマートシステムにおける異常検知は、システム障害を防ぎ機能を維持するうえで極めて重要である。しかし、この種の多変量時系列データにおける異常検知は、時間的情報と空間的情報の両方を含むため非常に難しい。異常を検出するには、両方の情報を捉えることが重要である。本論文では、時間的情報と空間的情報の両方を捉える、深層学習に基づくハイブリッドな異常検知手法を提案する。我々は、変分オートエンコーダにおける2次元畳み込みネットワークの特徴抽出能力を活用し、空間的・時間的情報を捉えるために、2次元畳み込みネットワークとゲート付き再帰ユニット（GRU）ネットワークからなる予測ベースの深層ニューラルネットワークと組み合わせることを提案する。公開データでの最先端手法との比較実験は、本手法の可能性を示している。",
+    "nextReads": [
+      {
+        "label": "Auto-Encoding Variational Bayes (2013)",
+        "id": "1312.6114"
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "2610.00350v1": {
+    "titleJa": "Vmem-φ：膜電位統計量に基づくスパイキングニューラルネットワークの低計算量分布外検知",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "MDD",
+    "datasets": [
+      "Gen1-C",
+      "Prophesee Gen1"
+    ],
+    "what": "イベントカメラデータを処理する物体検出用スパイキングニューラルネットワーク（SNN）において、サブ閾値膜電位の各チャネル統計量から分布シフトを検知する低計算量の分布外（OOD）検知手法を提案している。あわせて、Prophesee Gen1データセットを基にした汚損ベンチマークGen1-Cを導入している。",
+    "whatEn": "Proposes a low-compute out-of-distribution (OOD) detection method for object-detection spiking neural networks (SNNs) on event-camera data, using simple per-channel statistics of subthreshold membrane potential, and introduces the Gen1-C corruption benchmark built on the Prophesee Gen1 dataset.",
+    "novel": "著者らは、物体検出SNNでは利用できない、あるいは低計算量の展開に適さないモデル出力や計算要素に既存のOOD検知手法が依存している点を課題とし、サブ閾値膜電位の統計量だけで分布シフトを検知できること、およびイベントカメラの汚損ベンチマークGen1-Cを整備したことを新規性として主張している。",
+    "novelEn": "The authors argue that existing OOD detectors often depend on outputs or components unavailable in object-detection SNNs or unsuited to low-compute deployment, and claim that membrane-potential statistics alone provide an effective, corruption-blind signal, supported by the new Gen1-C event-camera corruption benchmark.",
+    "method": "サブ閾値膜電位 V_mem(t) から各チャネルの単純な統計量を導き、それらに基づいて動作する Multi-Descriptor Deviation（MDD）を提案する。判定には境界のある64フレームの観測窓のみを用いる。",
+    "methodEn": "Derives simple per-channel statistics from subthreshold membrane potential and proposes the corruption-blind Multi-Descriptor Deviation (MDD) method, which operates on these membrane-potential statistics using a bounded 64-frame observation window.",
+    "validation": "最も高い汚損強度で、MDDは6種類の汚損のうち5種類においてAUROC 0.88超を達成したと報告している。これは境界のある64フレームの観測窓のみを用いた結果である。残りの1種類は、基礎となる検出器への影響が最も小さい汚損であるとされる。",
+    "validationEn": "At the highest corruption severity, MDD reportedly achieves an AUROC above 0.88 on five of the six Gen1-C corruptions using only a bounded 64-frame window; the remaining corruption is the one with the smallest effect on the underlying detector.",
+    "discussion": "残りの1種類の汚損に対する具体的なAUROCの値は記載されていない。また、SNN物体検出器やGen1ベースのベンチマーク以外の検出器・データセットへの一般化については、アブストラクトでは示されていない。",
+    "discussionEn": "The abstract does not report the AUROC for the remaining corruption, nor does it show generalization beyond the SNN object detector and the Gen1-based benchmark.",
+    "abstractJa": "スパイキングニューラルネットワーク（SNN）はイベントカメラデータの処理においてエネルギー効率の良いアプローチを提供するが、この設定では分布外（OOD）検知が依然として難しい。既存のOOD検知手法は、物体検出SNNでは利用できない、あるいは低計算量の展開に適さないモデル出力や計算要素に依存することが多い。この目的のため、我々はサブ閾値膜電位 V_mem(t) が分布シフトを検知するための有用な内部信号を提供することを示す。これらの膜ダイナミクスから導かれる単純なチャネル単位の統計量によりOOD検知が可能になる。このアプローチを評価するため、Prophesee Gen1自動車検出データセットを基に構築したイベントカメラの汚損ベンチマークGen1-Cを導入する。これは、センサに着想を得た6種類のヒストグラムレベルのストレステストを5段階の強度で含む。さらに、膜電位統計量に対して動作する汚損非依存（corruption-blind）の手法であるMulti-Descriptor Deviation（MDD）を提案する。最も高い汚損強度において、MDDは境界のある64フレームの観測窓のみを用いて、6種類のうち5種類の汚損でAUROC 0.88超を達成する。注目すべきことに、残りの1種類の汚損は、基礎となる検出器への影響が最も小さいものでもある。これらの結果は、時間的な膜電位ダイナミクスが、SNNベースのイベント知覚におけるOOD検知にとって効果的かつ低コストな信号を提供しうることを示している。",
+    "nextReads": [
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": "2010.03759"
+      },
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)",
+        "id": "1610.02136"
+      },
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2019)",
+        "id": "1812.04606"
+      }
+    ]
+  },
+  "2609.38476v1": {
+    "titleJa": "タスク特化型視覚認識のための合成データのキュレーション",
+    "domain": "image",
+    "setting": null,
+    "task": "合成データ生成",
+    "taskEn": "Synthetic Data Generation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "専門的な視覚システムでは、汎用データセットが与えないドメイン固有の事前知識を補うため、タスクを基準に内容・外観・センサ特性・注釈を意図的に設計した「キュレーション型合成データ」が重要であると論じている。手続き型レンダリング、物理ベースのシミュレーション、生成AIの三つのパラダイムを、欠陥検出、劣化した写真の復元、6DoF姿勢推定の事例で示す。",
+    "whatEn": "Argues that for specialized vision systems the key question is which synthetic data to generate, and discusses curated synthetic data designed around a task across three paradigms (procedural rendering, physically based simulation, generative AI), illustrated with industrial surface defect detection, restoration of degraded autochrome plates, and 6DoF pose estimation from RGB and event data.",
+    "novel": "著者らは、特化型視覚システムにとって中心的な問いは「どれだけ多くデータを生成するか」ではなく「どのデータを生成するか」であると主張している。三つの相補的なキュレーション・パラダイムを整理し、合成データは実データの補完物であり、制御可能な監督信号と学習された外観を組み合わせるハイブリッドなパイプラインが有望だと結論づけている。",
+    "novelEn": "The authors argue that the central question for specialized vision is which synthetic data to generate rather than how much, frame three complementary curation paradigms, and conclude that hybrid pipelines combining controllable supervision with learned appearance are the most promising direction for sim-to-real transfer.",
+    "method": "手続き型レンダリング（シーンパラメータの明示的な制御により注釈を構成上得る）、物理ベースのシミュレーション（観測される効果の機構を符号化し、位置の揃った教師ペアを得る）、生成AI（少数の実シードからセンサ固有の外観を学習する）の三つを整理し、合成データと実データを組み合わせるデータ体制と学習戦略を分析する。",
+    "methodEn": "Organizes three paradigms, namely procedural rendering with explicit scene control, physically based simulation yielding aligned supervision pairs, and generative AI learning sensor-specific appearance from small real seed sets, and analyzes data regimes and training strategies that combine synthetic and real data.",
+    "validation": "本稿は論考型の位置づけであり、産業用表面欠陥検出、劣化したオートクローム板の復元、RGBおよびイベントデータからの6DoF姿勢推定の事例を通じて各パラダイムを例示している。アブストラクトには定量的な実験結果は示されていない。",
+    "validationEn": "Each paradigm is illustrated with examples from industrial surface defect detection, autochrome plate restoration, and 6DoF pose estimation; the abstract does not report quantitative experimental results.",
+    "discussion": "生成AIは幻覚（hallucination）や不正確な注釈が生じやすいと指摘されている。また、アブストラクトには定量的な比較や具体的な適用条件の記載がない。",
+    "discussionEn": "The abstract notes that generative AI remains prone to hallucination and inaccurate annotation, and gives no quantitative comparisons or specific application conditions.",
+    "abstractJa": "合成データは、汎用データセットではタスクが必要とするドメイン固有の事前知識を提供できない場合や、手作業による注釈が高コストで不正確、あるいは実施不可能な場合に最も価値が高い。本稿では、特化型視覚システムにとって中心的な問いは、より多くのデータをどう生成するかではなく、どのデータを生成すべきかであると主張する。そのため、シーン内容、外観の変動、センシング特性、注釈がタスクに基づいて意図的に設計された、キュレーション型合成データについて論じる。3つの相補的なキュレーション・パラダイムを検討する。手続き型レンダリングは、シーンパラメータに対する明示的な制御を提供し、注釈は構成上そこから得られる。物理ベースのシミュレーションは、観測される効果の背後にある機構を符号化し、正確に位置の揃った教師ペアを生成する。生成AIは、少数の実シードからセンサ固有の外観を学習し、もっともらしい現実感を達成するが、幻覚や不正確な注釈が生じやすいままである。これらのパラダイムを、産業用表面欠陥検出、劣化したオートクローム板の復元、RGBおよびイベントデータからの6DoF姿勢推定の事例で示す。これらの例を用いて、各パラダイムにわたって合成データと実データを組み合わせる、異なるデータ体制と学習戦略を分析する。キュレーション型合成データは実観測の補完物として最もよく理解されること、そして制御可能な監督と学習された外観を組み合わせるハイブリッドなパイプラインが、信頼できるシムツーリアル転移にとって最も有望な方向であると結論づける。",
+    "nextReads": [
+      {
+        "label": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World (2017)",
+        "id": null
+      },
+      {
+        "label": "Synthetic Data for Deep Learning (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  },
+  "2609.38424v1": {
+    "titleJa": "グラフ異常検知を有限時間制御として捉える：経験ベイズによる訓練不要スコアリング",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "EB-GAD",
+    "datasets": [
+      "YelpChi",
+      "Amazon",
+      "Weibo",
+      "Reddit",
+      "Facebook"
+    ],
+    "what": "ノードレベルのグラフ異常検知において、正常性をグラフでフィルタされたテンプレートへの緩和として一般化Ornstein-Uhlenbeck過程でモデル化する訓練不要の枠組みEB-GADを提案している。経験ベイズでグラフ精度を当てはめ、有限時間の制御エネルギーに基づくスコア群を導く。",
+    "whatEn": "Proposes EB-GAD, a training-free framework for node-level graph anomaly detection that models normality as relaxation toward a graph-filtered template via a graph-aware generalized Ornstein-Uhlenbeck process, fits the graph precision by Empirical Bayes, and derives a family of finite-horizon control-energy scores.",
+    "novel": "著者らは、グラフ構造による正常性の定義、グラフスペクトル重み付け、異常スコアの選択が絡み合うことで既存手法のスコアが不安定で不透明になると指摘している。これらを分離し、共通の事前分布とラベルを使わない選択器を用いることで、学習なしに安定した解釈可能なスコアが得られると主張している。",
+    "novelEn": "The authors argue that entangled choices of graph trust, graph-spectral weighting and score function make existing GAD scores costly, opaque and unstable, and claim that separating these with one shared empirical-Bayes prior and a label-free score-family selector yields stable, interpretable scores without training.",
+    "method": "経験ベイズにより残差場の尤度からグラフ精度を当てはめ、GOU過程の下で有限時間の制御エネルギー（特徴が中立なノードを観測された終点へ誘導するのに必要な最小の労力）を閉形式で計算する。緩和時間と終点許容誤差を掃引してスコア群を作り、特徴の同質性、エッジ密度、特徴次元からスコア族を選び、帰無モデルからの逸脱と順位の安定性で候補を順位付けする。",
+    "methodEn": "Fits graph precision by Empirical Bayes from the residual-field likelihood, computes a closed-form finite-horizon control energy under a graph-aware generalized Ornstein-Uhlenbeck relaxation, sweeps relaxation horizon and endpoint tolerance to form a score bank sharing one prior, and uses a label-free selector based on feature homophily, edge density and feature dimension.",
+    "validation": "11のベンチマークにおいてラベルを使わずに評価し、9つでAUROCが最良または同点最良であったと報告している。これには4つの金融詐欺ネットワーク（最大370万ノード）、YelpChi、Amazon、Weibo、Reddit、Facebookが含まれ、差は最大21.7ポイントに達するという。BlogCatalogとACMでは2位であった。",
+    "validationEn": "On 11 benchmarks without labels, EB-GAD reportedly achieves the best or tied-best AUROC on 9, including four financial fraud networks (up to 3.7M nodes), YelpChi, Amazon, Weibo, Reddit and Facebook, with margins up to 21.7 points, and is second on BlogCatalog and ACM.",
+    "discussion": "BlogCatalogとACMでは最良とならなかったことが示されている。ラベルを使わない選択器の誤選択の事例や、計算コストの詳細は、アブストラクトに記載がない。",
+    "discussionEn": "The abstract reports that EB-GAD is only second on BlogCatalog and ACM; it does not detail the computational cost or failure cases of the label-free selector.",
+    "abstractJa": "ノードレベルのグラフ異常検知（GAD）は、属性と相互作用が支配的なグラフの規則性から逸脱するノードを特定する。既存のGADモデルは、アーキテクチャ、メッセージパッシング、再構成や対照的な目的関数、そして調整されたスコア族を通じて、正常性と異常スコアリングを間接的に符号化している。これにより、グラフの信頼性（グラフ構造が正常性をどの程度定めるべきか）、グラフスペクトル重み付け、異常スコアの選択が絡み合い、スコアはコストが高く、不透明で、グラフの条件によって不安定になる。我々は、グラフを意識した一般化Ornstein-Uhlenbeck（GOU）緩和によって正常性をグラフでフィルタしたテンプレートへの緩和としてモデル化する、訓練不要の枠組みEB-GAD（Empirical-Bayes GAD）を提案する。経験ベイズは残差場の尤度からグラフ精度を当てはめ、GOUはスコアリングを、特徴が中立なノードを観測された終点へグラフスペクトル緩和に沿って誘導するために必要な最小の労力である、閉形式の有限時間制御エネルギーに変換する。緩和時間と終点許容誤差を掃引すると、一つの当てはめた事前分布を共有するスコア群が得られる。平衡のマハラノビススコアリングはその一つの極限であり、有限時間の制御エネルギーと規模正規化された比率スコアは、静的な平衡スコアリングが見逃しうる異常を明らかにする。ラベルを使わない選択器は、特徴の同質性、エッジ密度、特徴次元からスコア族を選び、当てはめた帰無モデルからの逸脱と順位の安定性によって候補を順位付けする。11のベンチマークで、どの段階でもラベルを使わずに、EB-GADは9つでAUROCが最良または同点最良であった。これには、4つの金融詐欺ネットワーク（最大370万ノード）、YelpChiおよびAmazonのレビューグラフ、Weibo、Reddit、Facebookが含まれ、差は最大21.7ポイントに達する。BlogCatalogとACMでは2位である。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection on Attributed Networks via Contrastive Self-Supervised Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "BOND: Benchmarking Unsupervised Outlier Node Detection on Static Attributed Graphs (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  },
+  "2609.38004v1": {
+    "titleJa": "全スケールを取り残さない：時系列異常検知のための双方向注意付きマルチスケール・オートエンコーダ",
+    "domain": "timeseries",
+    "setting": "semi_supervised",
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "MSCAD",
+    "datasets": [
+      "TSB-AD"
+    ],
+    "what": "秒未満の点状スパイクから数時間のドリフトまで、時間スケールが大きく異なる時系列異常を扱うため、異なるパッチサイズに対応する並列オートエンコーダ分岐と双方向クロススケール注意を組み合わせた半教師あり時系列異常検知の枠組みMSCADを提案している。",
+    "whatEn": "Proposes MSCAD, a semi-supervised time series anomaly detection framework with parallel autoencoder branches for different patch sizes and stacked symmetric bidirectional cross-scale attention blocks that let all scale pairs exchange information before reconstruction.",
+    "novel": "著者らは、既存の多スケール設計が各スケールを個別に解析するか、事前定義された粗から細への階層に制約されていると指摘している。対称な双方向クロススケール注意により、どの単一スケールも優先せずに、スケール間の相互作用を捉えられると主張している。",
+    "novelEn": "The authors argue that prior multi-scale designs analyze scales in isolation or follow a predefined coarse-to-fine hierarchy, and claim that symmetric bidirectional cross-scale attention captures multi-scale interactions without privileging any single scale.",
+    "method": "異なるパッチサイズに対応する並列のオートエンコーダ分岐を持ち、対称な双方向クロススケール注意ブロックを積み重ねることで、再構成の前に全てのスケールの組が情報を交換する。",
+    "methodEn": "Uses parallel autoencoder branches for different patch sizes, with a stack of symmetric bidirectional cross-scale attention blocks that let every pair of scales exchange information before reconstruction.",
+    "validation": "TSB-AD（40データセット、530系列）において、50のベースラインに対し複数の指標で大きな性能向上を達成したと報告している。最先端と比べ、VUS-PRは単変量分割で0.57（+9.6%）、多変量分割で0.47（+9.3%）である。",
+    "validationEn": "On the TSB-AD benchmark (40 datasets, 530 series), MSCAD reportedly yields large gains over 50 baselines across multiple metrics, with VUS-PR of 0.57 (+9.6%) on the univariate split and 0.47 (+9.3%) on the multivariate split relative to the state of the art.",
+    "discussion": "計算コスト、パッチサイズ選択への感度、データセットごとの結果、そして半教師ありの設定に必要なラベル付きデータ量については、アブストラクトに記載がない。",
+    "discussionEn": "The abstract does not report computational cost, sensitivity to patch-size choices, per-dataset results, or the amount of labeled data required for the semi-supervised setting.",
+    "abstractJa": "時系列異常検知（TSAD）は、医療、金融、産業監視などの分野で重要な役割を果たす。これらの分野の内外において、異常は秒未満の点状のスパイクから数時間にわたるドリフトパターンまで、大きく異なる時間スケールにまたがる。しかし、既存のTSAD手法の多くは単一の時間粒度に固執しており、多スケール設計は各スケールを個別に解析するか、事前に定められた粗から細への階層に制約されているため、いずれもマルチスケール間の相互作用を十分に捉えられていない。この制約を解消するため、我々は異なるパッチサイズに対応する並列オートエンコーダ分岐に基づく、単純だが強力な半教師ありTSADの枠組みであるMulti-Scale Autoencoder with Cross-Scale Attention for TSAD（MSCAD）を提案する。対称な双方向クロススケール注意ブロックのスタックにより、いかなる単一のスケールも優先されることなく、全てのスケールの組が再構成の前に情報を交換できる。包括的なTSB-ADベンチマーク（40データセット、530系列）において、MSCADは複数の指標にわたって50のベースラインに対し大きな性能向上を達成し、最先端と比べて単変量分割でVUS-PR 0.57（+9.6%）、多変量分割で0.47（+9.3%）を示す。",
+    "nextReads": [
+      {
+        "label": "TSB-AD: Towards a Reliable Benchmark for Time Series Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": "2110.02642"
+      },
+      {
+        "label": "TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data (2022)",
+        "id": "2201.07284"
+      }
+    ]
+  },
+  "2609.37935v1": {
+    "titleJa": "Deep SVDDの異常検知後の統計的推論（PADI）",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PADI",
+    "datasets": [],
+    "what": "学習済みで凍結されたDeep SVDD検知器に、選択的推論の枠組みを用いて統計的に妥当な推論を付与するPADIを提案している。検知された異常であるという事象に条件付けた有効な選択的p値を導出し、利用者が指定する有意水準での偽陽性率（FPR）の制御を理論的に示す。さらにDeep SADへ拡張している。",
+    "whatEn": "Proposes PADI, which equips a trained and frozen Deep SVDD detector with statistically valid inference via Selective Inference, deriving valid selective p-values conditioned on an instance being flagged as anomalous, with theoretical FPR control at a user-specified level, and extends the framework to Deep SAD.",
+    "novel": "著者らは、Deep SVDDの異常判定がスコアのみに基づき、厳密な統計的保証を欠いている点を指摘している。検知事象に条件付けた推論により、異常判定に統計的有意性を与え、FPR制御を理論的に保証できると主張している。",
+    "novelEn": "The authors note that Deep SVDD decisions rest on anomaly scores without rigorous statistical guarantees, and claim that conditioning inference on the detection event yields valid selective p-values with provable FPR control, extended to Deep SAD.",
+    "method": "学習済みで凍結されたDeep SVDD検知器を前提に、テスト事例が異常と判定されたという事象に条件付けた選択的推論を行い、有効な選択的p値を導出する。さらに、半教師あり異常検知であるDeep SADへの拡張を示す。",
+    "methodEn": "Performs inference conditional on the event that a test instance is flagged by a frozen, trained Deep SVDD detector to derive valid selective p-values, and extends the framework to Deep SAD for semi-supervised anomaly detection.",
+    "validation": "合成データと実世界のベンチマークでの広範な実験により理論的結果を支持したと報告している。PADIは一貫して適切なFPR制御を達成し、既存手法と比べて高い真陽性率を示すという。",
+    "validationEn": "Theoretical FPR control is established, and extensive experiments on synthetic and real-world benchmarks reportedly support the theory, with PADI achieving proper FPR control and higher true positive rates than existing approaches.",
+    "discussion": "用いたベンチマークデータセットの名称や規模、真陽性率の具体的な数値、計算コスト、Deep SADへの拡張における実験結果の詳細は、アブストラクトに記載がない。",
+    "discussionEn": "The abstract does not name the benchmarks or report numerical TPR values, computational cost, or detailed Deep SAD results.",
+    "abstractJa": "Deep Support Vector Data Description（Deep SVDD）は、正常データを中心の周りにコンパクトに特徴づける潜在表現を学習することで、教師なし異常検知の代表的な枠組みとなっている。その実証的な成功にもかかわらず、Deep SVDDの異常判定は通常、厳密な統計的保証なしに異常スコアのみに基づいて行われるため、偽陽性を厳格に制御しなければならない安全性が重要な高リスク応用での信頼性が制限される。本稿では、学習済みで凍結されたDeep SVDD検知器に対して、選択的推論（Selective Inference）の枠組みを活用し統計的に妥当な推論を付与する新しい枠組みPADI（Post-Anomaly Detection Inference）を提案する。具体的には、PADIは、テスト事例がDeep SVDDによって異常と識別されたという事象に条件付けた推論を行い、異常判定の厳密な統計的評価を可能にする。この定式化に基づいて、検出された異常の統計的有意性を定量化する妥当な選択的p値を導出する。これらのp値を用いて、利用者が指定する有意水準α（例：α=0.05）での偽陽性率（FPR）の制御を理論的に示す。さらに、提案する枠組みを深層半教師あり異常検知（Deep SAD）へ拡張し、半教師あり異常検知の設定における統計的に信頼できる推論の原理的な手法を提供する。合成データと実世界のベンチマークデータセットの両方での広範な実験は、理論的な知見を強く支持している。結果は、PADIが一貫して適切なFPR制御を達成し、既存手法と比べて優れた真陽性率を実現することを示している。",
+    "nextReads": [
+      {
+        "label": "Deep Semi-Supervised Anomaly Detection (2020)",
+        "id": "1906.02694"
+      },
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  },
+  "2609.37360v1": {
+    "titleJa": "データ不足下でのモデル選択のための視覚的異常合成",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MVTecAD"
+    ],
+    "what": "工業用状態監視で欠陥サンプルが乏しい状況に対し、対象資産の欠陥参照なしに、欠陥のない実画像へ重大度別の欠陥を合成する枠組みを提示している。この合成欠陥を、モデル選択と検証に用いる。水力発電のペルトン水車ランナーに関する事例研究も含む。",
+    "whatEn": "Proposes a framework that synthesizes severity-graded defects on real defect-free images without defect references for the target asset, to support model selection and validation in industrial condition monitoring, with a case study on Pelton turbine runners in hydropower.",
+    "novel": "著者らは、欠陥サンプルが希少な状況でもモデル選択と検証を可能にするため、文献から抽出した欠陥分類に基づく重大度別の合成欠陥を用いる点を主張している。異常合成に重大度の段階を設けることが、検出器の感度を検証するうえで必要だと述べている。",
+    "novelEn": "The authors claim that severity-graded synthetic defects, generated from a literature-derived taxonomy, enable model selection and validation without target-asset defect references, and state that graded anomaly synthesis is needed to stress detector sensitivity.",
+    "method": "文献から抽出した欠陥分類を、重大度を変えた指示文（プロンプト）に変換する。欠陥のない画像から切り出した関心領域を、事前学習済みの画像生成モデル「FLUX.2 [klein]」で編集し、色合わせとブレンディングで構造的整合性を高める。生成画像は、スコアラーと推定検出難易度でフィルタリングする。",
+    "methodEn": "Distills a defect taxonomy from literature into severity-graded prompts, edits crops of defect-free images with a pretrained image generation model (FLUX.2 [klein]), applies color matching and blending, and filters generations with a scorer and estimated detection difficulty.",
+    "validation": "MVTecADでのモデル選択実験では、テストデータへのアクセスを持って選んだ最良の固定モデルと比べて、モデル選択による画像AUROCの選択後悔（regret）をほぼ半分に減らせたと報告している。ペルトン水車の事例では、合成画像で選択・検証したPatchCoreベースの検出モデルが、最適閾値で94%の正しい検出と0.97のAUROCを示したという。中程度および進行した欠陥は確実に検出されるが、初期段階の欠陥は難しいとされる。",
+    "validationEn": "On MVTecAD, the image-AUROC choice regret of model selection is reportedly nearly halved relative to the best fixed model selected with test-data access. In a Pelton turbine case study, a PatchCore-based model selected and validated on synthetic images reportedly reaches 94% correct detection at optimal threshold and AUROC 0.97, reliably detecting moderate and advanced defects while early-stage defects remain challenging.",
+    "discussion": "初期段階の欠陥は依然として難しいと報告されている。ペルトン水車の事例は単一の資産種に関するもので、他の資産への一般化はアブストラクトで示されていない。合成画像の現実性や注釈の正確性の評価は、アブストラクトに記載がない。",
+    "discussionEn": "Early-stage defects remain challenging per the abstract. The case study concerns Pelton turbine runners, and generalization to other assets is not shown. The abstract does not evaluate the realism or annotation accuracy of the synthetic images.",
+    "abstractJa": "産業用状態監視のための欠陥検出システムは、検証されない限り信頼できないが、欠陥のあるサンプルは稀であり、特定の資産については多くの場合存在しない。我々は、対象資産の欠陥参照なしに、実際の欠陥のない画像上に重大度別の欠陥を合成し、モデル選択と検証に用いることのできる枠組みを提示する。一般的な故障モードに対する欠陥分類を文献から抽出し、様々な欠陥重大度の規範的なプロンプトに変換する。関心領域を欠陥のない画像から切り出し、事前学習済みの画像生成モデル「FLUX.2 [klein]」で編集する。色合わせとブレンディングを用いて、元の画像との構造的整合性を高める。生成画像は、スコアラーと推定される検出難易度によってフィルタリングされる。MVTecADでのモデル選択実験では、モデル選択による画像AUROCの選択後悔（regret）が、テストデータへのアクセスを持って選ばれた最良の固定モデルと比べてほぼ半分に減らせることが示される。実験は、重大度別の異常合成の必要性を示す。水力発電のペルトン水車ランナーの現場監視に関する事例研究では、実際の欠陥画像が稀で収集が高コストである状況で提案手法を検討する。ペルトン水車の画像にPatchCoreベースの異常検知モデルを当てはめ、合成画像を用いて選択・検証したところ、最適閾値で94%の正しい検出と0.97のAUROCという強い検出性能を示す。このモデルは中程度および進行した欠陥を確実に検出するが、初期段階の欠陥は依然として難しく、合成データが検出器の感度を有意に試していることを示している。",
+    "nextReads": [
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "DRAEM: Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": "2108.07610"
+      },
+      {
+        "label": "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization (2021)",
+        "id": "2104.04015"
+      }
+    ]
+  },
+  "2609.37340v1": {
+    "titleJa": "HyperSAM：高分光リモートセンシングのためのプロンプト可能な基盤モデル",
+    "domain": "image",
+    "setting": null,
+    "task": "基盤モデル",
+    "taskEn": "Foundation Model",
+    "proposedMethod": "HyperSAM",
+    "datasets": [
+      "SpaceNet"
+    ],
+    "what": "高分光リモートセンシング向けのプロンプト可能な基盤モデルHyperSAMを提案している。高解像度のSpaceNet多重分光画像から、物理に着想を得た存在量転送生成器で全スペクトルの高分光キューブを合成するデータ側の仕組みと、SAM3を基にしたスペクトル適応アーキテクチャを組み合わせている。",
+    "whatEn": "Proposes HyperSAM, a promptable hyperspectral foundation model that couples a data-centric synthesis pipeline (full-spectrum cubes synthesized from SpaceNet multispectral imagery via a physics-informed abundance-transfer generator) with a spectral adaptation architecture built on SAM3.",
+    "novel": "著者らは、高分光コーパスが高解像度と信頼できる密な注釈を同時に備えることがまれであり、視覚基盤モデルの事前知識が十分に再利用されていないと指摘している。合成高分光データと凍結したSAM3のRGB分岐、学習可能な高分光サイドエンコーダを組み合わせることで、多様なタスクへの強い汎化が得られると主張している。",
+    "novelEn": "The authors argue that hyperspectral corpora rarely combine high resolution with dense annotations and that vision foundation priors are underused, and claim that physics-informed synthetic hyperspectral data combined with a frozen SAM3 RGB branch and a trainable hyperspectral side encoder yields strong generalization across diverse tasks.",
+    "method": "SAM3の凍結したRGB画像分岐に加え、RGBのViTで初期化した学習可能な高分光サイドエンコーダ、ControlNet型のゼロ初期化特徴注入、軽量なmixture-of-experts型マスク精緻化器を用いる。ノイズのある擬似ラベルへの頑健性のため、Cross-modal Sample Selection（CromSS）型の信頼度選択によりノイズラベルを重み付けする。",
+    "methodEn": "Combines a frozen SAM3 RGB image branch, a trainable hyperspectral side encoder initialized from an RGB vision transformer, ControlNet-style zero-initialized feature injection, and a lightweight mixture-of-experts mask refiner, with CromSS-style confidence selection to weight noisy pseudo-labels.",
+    "validation": "分類、異常検知、変化検出、目標検出、空中油流出マッピングなど多様な高分光タスクで強い汎化を示したと報告している。また、高品質な合成高分光データは、ノイズのある高分光の教師をスケールさせるよりも有効でありうるという。",
+    "validationEn": "Reportedly shows strong generalization on diverse hyperspectral tasks (e.g., classification, anomaly detection, change detection, target detection, airborne oil-spill mapping), and that high-quality synthetic hyperspectral data can be more effective than scaling noisy hyperspectral supervision.",
+    "discussion": "各タスクの定量的な性能値、比較対象のベースライン、合成データの現実性の評価、擬似ラベルのノイズ率については、アブストラクトに記載がない。",
+    "discussionEn": "The abstract gives no per-task quantitative values, named baselines, evaluation of synthetic-data realism, or pseudo-label noise rates.",
+    "abstractJa": "高分光リモートセンシングは、物質レベルの地球観測に不可欠な密な分光計測を提供するが、汎用の高分光基盤モデルの構築は依然として難しい。特に制約となる二つのボトルネックがある。第一に、大規模な高分光コーパスは、高い空間解像度と信頼できる密な注釈を同時に提供することがまれである。第二に、多くの高分光モデルは依然としてほぼゼロから学習されており、現代の視覚基盤モデルが学習した幾何学的・対話的な事前知識が十分に再利用されていない。これらの問題を緩和するため、我々は、データ中心の高分光合成パイプラインと、Segment Anything Model 3（SAM3）に基づくスペクトル適応アーキテクチャを組み合わせた、プロンプト可能な高分光基盤モデルHyperSAMを提示する。データ面では、HyperSAMは物理に着想を得た存在量転送生成器を通じて、高解像度のSpaceNet多重分光画像から全スペクトルの高分光キューブを合成し、SAM3由来の擬似マスクが物体中心の教師を提供する。モデル面では、最新の実装は凍結されたSAM3のRGB画像分岐、RGB視覚トランスフォーマ（ViT）で初期化された学習可能な高分光サイドエンコーダ、ControlNet型のゼロ初期化特徴注入、そして軽量なmixture-of-experts型マスク精緻化器を用いる。ノイズのある擬似ラベルに対する学習の頑健性を高めるため、ノイズラベルの重み付けにはCross-modal Sample Selection（CromSS）型の信頼度選択を組み込む。広範な実験により、HyperSAMは多様な高分光タスク（例：分類、異常検知、変化検出、目標検出、空中油流出マッピング）で強い汎化を示し、高品質な合成高分光データは、ノイズのある高分光教師をスケールさせるよりも有効でありうることが示される。",
+    "nextReads": [
+      {
+        "label": "Segment Anything (2023)",
+        "id": "2304.02643"
+      },
+      {
+        "label": "ControlNet: Adding Conditional Control to Text-to-Image Diffusion Models (2023)",
+        "id": "2302.05543"
+      },
+      {
+        "label": "SpaceNet: A Remote Sensing Dataset and Challenge Series (2018)",
+        "id": "1807.01232"
+      }
+    ]
+  },
+  "2609.37314v2": {
+    "titleJa": "FLASH：工業用異常検知のための合成異常生成における「一度生成し多数合成する」枠組み",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常データ合成",
+    "taskEn": "Synthetic Anomaly Generation",
+    "proposedMethod": "FLASH",
+    "datasets": [
+      "MVTec AD 2"
+    ],
+    "what": "正常画像のみから、視覚言語モデル（VLM）の指導と画像生成モデルで少数の欠陥画像を作り、再利用可能な欠陥パッチを抽出・検証して蓄積する合成異常生成の枠組みFLASHを提案している。合成時には、蓄積したパッチを新しい正常画像に配置しブレンドするため、画像生成を繰り返す必要がない。",
+    "whatEn": "Proposes FLASH, a 'generate once, synthesize many' framework for synthetic industrial anomaly generation: from normal images only, VLM-guided image generation produces a small set of defect images whose reusable patches are banked, and anomalous images are synthesized by blending retrieved defects onto new normal images without further generation.",
+    "novel": "著者らは、手続き的手法は複雑な異常を表現しにくく、生成的手法は1サンプルごとに高コストな生成を要するという二極化を指摘している。欠陥生成と合成を分離するパラダイムと、前景を考慮した領域推定（OBS）およびサイズ制御可能なマスクを作るノイズ（MRSP）により、サンプルごとの生成なしに多様な異常を得られると主張している。",
+    "novelEn": "The authors position FLASH between procedural and generative approaches, claiming that decoupling defect generation from synthesis, with Object Boundary Suppression (OBS) for foreground-aware placement and Multi-Resolution Spectral Pyramid (MRSP) noise for size-controllable masks, gives diverse anomalies without per-sample generation.",
+    "method": "正常画像から、VLMの指導と画像生成モデルによって少数の欠陥画像を生成し、そこから欠陥パッチを抽出・検証・保存する。合成時は、Object Boundary Suppression（OBS）で対象物の前景を考慮した領域を推定し、Multi-Resolution Spectral Pyramid（MRSP）ノイズでサイズを制御可能な多様なマスクを生成して欠陥の位置と範囲を決め、保存済みのパッチをブレンドする。",
+    "methodEn": "Uses a VLM-guided image generation model to produce a small set of defect images from normal images, extracts, validates and banks reusable defect patches, then localizes defect regions with Object Boundary Suppression (OBS) and Multi-Resolution Spectral Pyramid (MRSP) noise-based size-controllable masks to blend retrieved patches onto new normal images.",
+    "validation": "MVTec AD 2において、FLASHで生成した異常は実欠陥に対する較正ギャップをほぼ埋め、画像レベルF1で78.1%に達すると報告している。これは実異常の上限83.6%に近い値である。手続き的・生成的な代替手法の中で検出器間の較正の移転が最も一貫しており、サンプルごとに生成する生成的手法より11.95倍以上速く合成できたという。",
+    "validationEn": "On MVTec AD 2, FLASH-generated anomalies reportedly nearly close the calibration gap on real defects (78.1% image-level F1 vs an 83.6% real-anomaly upper bound), give the most consistent calibration transfer across detectors among procedural and generative alternatives, and synthesize more than 11.95x faster than per-sample generative approaches.",
+    "discussion": "実異常の上限（83.6%）との差は、報告された値で約5.5ポイント残っている。アブストラクトは、具体的なVLMや生成モデルの名称、評価した検出器の種類を詳しく示していない。",
+    "discussionEn": "The remaining gap to the real-anomaly upper bound is about 5.5 F1 points as reported. The abstract does not name the specific VLM or generation model, nor detail the detectors evaluated.",
+    "abstractJa": "合成異常生成は、実際の欠陥が乏しい、あるいは存在しない場合に工業用異常データセットを拡張するのに役立つ。既存のアプローチは両極端にある。手続き的アプローチは高速だが複雑な異常を表現しにくく、生成的アプローチは多様な欠陥を生むが、サンプルごとに高コストな生成を要する。我々は、「一度生成し、多数を合成する（generate once, synthesize many）」というパラダイムの下で、欠陥生成と異常合成を分離する枠組みFLASHを提示する。正常画像のみが与えられたとき、FLASHは視覚言語モデル（VLM）の指導と画像生成モデルを用いて少数の欠陥画像を生成し、そこから再利用可能な欠陥パッチを抽出・検証して蓄積する。異常画像の合成のため、Object Boundary Suppression（OBS）がまず、ホスト画像の前景の対象物を考慮した領域を特定し、一方でMulti-Resolution Spectral Pyramid（MRSP）ノイズが、欠陥の位置と空間的範囲を決定する、多様でサイズを制御可能なマスクを生成する。その後、欠陥領域を局在化し、サイズを制御可能な配置マスクをサンプリングし、取り出した欠陥を新しい欠陥のない画像へ継ぎ目なくブレンドすることで、大規模で多様な合成異常画像の集合を構成する。MVTec AD 2データセットでの実験は、FLASHで生成された異常が実欠陥に対する較正ギャップをほぼ埋め、画像レベルF1で78.1%に達し、実異常の上限83.6%に近いこと、そして手続き的・生成的な代替手法の中で検出器間で最も一貫した較正の移転をもたらすことを示す。さらに、FLASHは検体ごとに生成する生成的アプローチより11.95倍以上速く異常を合成する。",
+    "nextReads": [
+      {
+        "label": "AnomalyGPT: Detecting Industrial Anomalies Using Large Vision-Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "DRAEM: Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": "2108.07610"
+      },
+      {
+        "label": "MVTec AD 2 (2025)",
+        "id": null
+      }
+    ]
+  }
+}

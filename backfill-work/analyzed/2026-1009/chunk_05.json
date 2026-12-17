@@ -1,0 +1,208 @@
+{
+  "2610.08864v1": {
+    "titleJa": "侵入検知システムに対する敵対的強化学習によるポートスキャン回避：エッジ配備型IDSにおける攻撃者の特徴量可視性",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "DQN",
+    "datasets": [
+      "TON_IoT"
+    ],
+    "what": "Raspberry Pi 3B+に配備したZeekベースのIDSに対し、DQN攻撃エージェントが特徴量可視性（ブラックボックス・グレーボックス・ホワイトボックス）の設定下でプローブのタイミング、TCPフラグ、ペイロードサイズの回避的な組み合わせを学習する適応的ポートスキャン回避を調査している。",
+    "whatEn": "Investigates adaptive port-scan evasion against ML-based IDS models (XGBoost, MLP, 1D-CNN) deployed on a Raspberry Pi 3B+, where a DQN adversary learns evasive probe timing, TCP flags and payload size under black-box, gray-box and white-box feature-visibility settings.",
+    "novel": "著者らは、静的な攻撃に対してのみ評価されることの多いエッジ配備型のMLベースIDSが、検知フィードバックから学習する適応的な敵対者によって回避されうることを示し、特徴量可視性を高めても回避率が単調に増えるわけではないと主張している。",
+    "novelEn": "The authors argue that edge-deployed ML-based IDS, often evaluated only against static attacks, can be evaded by adaptive adversaries that learn from detection feedback, and that greater feature visibility does not monotonically increase evasion.",
+    "method": "Zeekベースのライブ検知パイプラインに XGBoost、多層パーセプトロン、1次元CNN を実装し、TON_IoT のテレメトリで学習させる。DQN 攻撃者が、プローブのタイミング、TCP フラグ、ペイロードサイズの組み合わせを学習する。標準 DQN の価値過大評価の影響を確認するため、代表的な条件では Double DQN による追加検証も行う。",
+    "methodEn": "Implements a live Zeek-based IDS pipeline with XGBoost, a multi-layer perceptron and a 1D-CNN trained on TON_IoT telemetry, and uses a DQN adversary to learn evasive combinations of probe timing, TCP flags and payload size; representative conditions are spot-checked with Double DQN.",
+    "validation": "配備されたIDSモデルは従来型のポートスキャンを91.1〜99.8%で検知する一方、DQNの最後の50エピソードの回避率は特徴量可視性の設定によって61.9%から98.3%に及ぶと報告している。XGBoostではブラックボックス条件で92.9%、1D-CNNではホワイトボックス条件で98.1%である。Double DQNによる確認ではグレーボックス条件が依然として不安定であった。",
+    "validationEn": "The abstract reports that the deployed IDS models detect conventional port scans at 91.1-99.8%, while DQN final-50-episode evasion rates range from 61.9% to 98.3% across feature-visibility settings (92.9% black-box against XGBoost; 98.1% white-box against 1D-CNN). A Double DQN spot check left the gray-box condition unstable.",
+    "discussion": "アブストラクトは、Double DQN による確認でもグレーボックス条件は不安定なままであり、過大評価バイアスだけでは観測された不安定性を説明できないことを述べている。より広い実環境での適用性や追加の制約事項については記載がない。",
+    "discussionEn": "The abstract notes that the gray-box condition remains unstable under Double DQN and that overestimation bias alone does not explain this instability. Broader real-world applicability and other limitations are not explicitly discussed.",
+    "abstractJa": "機械学習ベースの侵入検知システム（IDS）は、リソースが限られたモノのインターネット（IoT）環境でますます利用されているが、その頑健性は、検知フィードバックに適応する敵対者ではなく、静的な攻撃に対して評価されることが多い。本論文は、Raspberry Pi 3B+に配備されたMLベースのIDSモデルに対する適応的ポートスキャン回避を調査する。XGBoost、多層パーセプトロン、1次元畳み込みニューラルネットワークを用いたライブのZeekベースIDSパイプラインを実装し、TON_IoTのテレメトリで学習させる。そして、ブラックボックス、グレーボックス、ホワイトボックスの特徴量可視性設定の下で、プローブのタイミング、TCPフラグ、ペイロードサイズの回避的な組み合わせを学習するDeep Q-Network（DQN）敵対者を用いる。配備されたIDSモデルは従来型のポートスキャンを91.1〜99.8%の精度で検知するが、特徴量可視性設定にわたるDQNの最後の50エピソードの回避率は61.9%から98.3%に及ぶ。より多くの特徴量可視性が回避を単調に改善するわけではなく、その効果はモデルに依存する。XGBoostに対しては、ブラックボックスのエージェントが92.9%の回避率を達成し、グレーボックスとホワイトボックスのエージェントはそれぞれ61.9%と76.9%である一方、1D-CNNはホワイトボックスアクセス下で98.1%と最も脆弱である。標準のDQNは行動価値を過大評価しうるため、代表的な条件についてDouble DQNでも追加で確認している。この確認ではグレーボックス条件が不安定なままであり、過大評価バイアスのみが観測された不安定性を説明するという根拠は得られない。これらの結果は、限られた特徴量の知識であっても、静的なエッジ配備型IDSモデルに対して効果的な適応的回避が可能であることを示しており、IoTエッジ環境におけるより頑健な防御の必要性を示唆している。",
+    "nextReads": [
+      {"label": "Human-level control through deep reinforcement learning (2015)", "id": null},
+      {"label": "Deep Reinforcement Learning with Double Q-learning (2016)", "id": "1509.06461"},
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null}
+    ]
+  },
+  "2610.07399v1": {
+    "titleJa": "Fed-BRDECS：プライバシー保護と異質性を考慮した連合深層埋め込みクラスタリング",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "クラスタリング",
+    "taskEn": "Federated Clustering",
+    "proposedMethod": "Fed-BRDECS",
+    "datasets": [],
+    "what": "分散された未ラベルデータから、プライバシーを守りつつクラスタリングに適した表現を学習する連合深層クラスタリング手法を提案している。さらに、連合時系列異常検知に適用すると、推論コストを増やさずに再構成ベースの検知器を改善できることを示している。",
+    "whatEn": "Proposes a federated deep clustering method that learns clustering-friendly representations from decentralized unlabeled data while preserving client privacy, and reports that it can also improve reconstruction-based detectors for federated time-series anomaly detection without added inference cost.",
+    "novel": "著者らは、大域的なソフト割当統計の送信を避けるため、局所的に計算可能なサンプル安定性損失を導入し、真のラベルを使わずに非IIDのクライアント分布へ対処する予測バランスサンプリングと重心の再開始を組み合わせる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in replacing the globally normalized DEC-style objective with a locally computable sample-stability loss, avoiding transmission of soft-assignment distributions, and in handling non-IID clients with label-free prediction-balanced sampling and centroid-level restarting.",
+    "method": "DEC型の大域的な目的関数を、局所的に計算可能なサンプル安定性損失に置き換える。非IID分布に対しては、予測された局所的にまれなクラスタをオーバーサンプリングする予測バランスサンプリングと、偏ったまたは非活性な重心を定期的に更新する重心レベルの再開始を用いる。",
+    "methodEn": "Replaces the globally normalized DEC-style clustering objective with a locally computable sample-stability loss, and addresses non-IID clients with prediction-balanced sampling that oversamples locally rare predicted clusters and centroid-level restarting that refreshes biased or inactive centroids.",
+    "validation": "画像およびテキストのクラスタリングベンチマークにおいて、IIDおよび非IIDの分割の双方で、代表的な連合クラスタリングおよび深層クラスタリングのベースラインを一貫して上回ったと報告している。また、連合時系列異常検知において再構成ベースの検知器を改善する適用例を示している。",
+    "validationEn": "On image and text clustering benchmarks under both IID and non-IID partitions, the method reportedly consistently outperforms representative federated and deep clustering baselines. An application to federated time-series anomaly detection is reported to improve reconstruction-based detectors without added inference-time cost.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。時系列異常検知への適用は適用例として示されるにとどまり、詳細な評価条件やデータセットは記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. The time-series anomaly detection application is presented only as a demonstration, and its evaluation details and datasets are not described.",
+    "abstractJa": "連合深層クラスタリングは、クライアントのプライバシーを保ちながら、分散された未ラベルデータからクラスタリングに適した表現を学習することを目指す。しかし、Deep Embedded Clustering（DEC）型の目的関数は、クライアントが機密情報を明かすことを要求する大域的なソフト割当統計に依存する。本研究では、プライバシーを保護し異質性を考慮する連合深層埋め込みクラスタリングの枠組みであるFed-BRDECSを提案する。Fed-BRDECSは、大域的に正規化されたクラスタリング目的関数を、局所的に計算可能なサンプル安定性損失に置き換え、局所のソフト割当分布の送信を回避する。非IIDなクライアント分布に対処するため、真のラベルを必要とせず局所的にまれな予測クラスタをオーバーサンプリングする予測バランスサンプリングと、偏ったまたは非活性な重心を定期的に更新する重心レベルの再開始を導入する。画像およびテキストのクラスタリングベンチマークでの実験では、IIDおよび非IIDの分割の双方で、代表的な連合クラスタリングおよび深層クラスタリングのベースラインを一貫して上回ることが示されている。さらに、連合時系列異常検知への適用性を示し、推論時のコストを増やすことなく再構成ベースの検知器を改善することを示している。",
+    "nextReads": [
+      {"label": "Unsupervised Deep Embedding for Clustering Analysis (2016)", "id": "1511.06335"},
+      {"label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)", "id": null},
+      {"label": "Federated Learning with Non-IID Data (2018)", "id": null}
+    ]
+  },
+  "2610.07386v1": {
+    "titleJa": "NetAgent：実用的なマルチタスクのエージェント型ネットワークトラフィック分析",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "ネットワークトラフィック分析",
+    "taskEn": "Network Traffic Analysis",
+    "proposedMethod": "NetAgent",
+    "datasets": [],
+    "what": "侵入検知や暗号化トラフィック分類などにわたるネットワークトラフィック分析を、タスク固有の学習なしに一つのエージェント型フレームワークで扱うNetAgentを提案している。",
+    "whatEn": "Proposes NetAgent, an agentic framework that handles multiple network traffic analysis tasks, from intrusion detection to encrypted traffic classification, without task-specific training.",
+    "novel": "著者らは、タスクの理解、動的な分解と編成、再計画、長期的な分析を行うエージェントループを備えた、マルチタスクのトラフィック分析のための初のエージェント型フレームワークであると主張している。",
+    "novelEn": "The authors claim NetAgent is the first agentic framework for multi-task traffic analysis, with an agent loop supporting task understanding, on-the-fly decomposition, dynamic replanning and long-horizon analysis.",
+    "method": "攻撃知識をトラフィック特徴に対応付けるワークフロー計画、150以上の検証済みツールを含むツール行動空間、統一されたコード実行空間、三層メモリ、サンドボックス化と実行時修復という5つの設計を組み合わせる。",
+    "methodEn": "Combines five designs: knowledge-augmented workflow planning that maps attack knowledge to traffic features, a tool action space of 150+ verified tools, a unified code execution space, a three-tier memory, and sandboxing with runtime repair.",
+    "validation": "9つの主要ベンチマークで、23の単一タスクおよび5つのマルチタスクのベースラインをほぼすべてのタスクで上回ったと報告している。未見のトラフィック分布でのF1は90.04%（最良のベースラインは2.74%および3.04%）、背景分布の変化の下でのF1低下は4.85ポイント（ベースラインは74.88および74.80ポイント）である。",
+    "validationEn": "Across 9 major benchmarks, NetAgent reportedly outperforms 23 single-task and 5 multi-task baselines on nearly all tasks, reaching 90.04% F1 on unseen traffic distributions (vs. 2.74% and 3.04% for the best baselines) and a 4.85-point F1 drop under realistic background shift (vs. 74.88 and 74.80 points).",
+    "discussion": "アブストラクトは、既存手法の報告された成果の多くが、データセット固有のパターンへの過学習によるものであり、現実的なネットワーク環境では性能が大きく低下しうると指摘している。計算コストや実装の詳細に関する制約事項は記載されていない。",
+    "discussionEn": "The abstract argues that existing methods owe much of their reported success to overfitting dataset-specific patterns and degrade sharply in realistic networks. Computational cost and implementation details are not discussed.",
+    "abstractJa": "ネットワークトラフィック分析はネットワークセキュリティの中心であり、侵入検知から暗号化トラフィックの分類までの多様なタスクにわたる。既存のアプローチは、汎化性能の低いタスク固有のモデルを学習するか、高コストでありながら分布シフトの下で依然として苦戦するトラフィック基盤モデルに依存している。本論文は、マルチタスクのトラフィック分析のための初のエージェント型フレームワークであるNetAgentを提案する。慎重に設計されたエージェントループを通じて、NetAgentは、複雑なタスク理解、その場での分解と編成、動的な再計画、長期的な分析を、タスク固有の学習なしに支援する。5つの重要な設計を導入している。(1)攻撃知識をトラフィック特徴に対応付けて意味的ギャップを埋める知識拡張型ワークフロー計画、(2)50以上の公開システムから抽出された150以上の検証済みツールを含む包括的なツール行動空間、(3)柔軟な行動の組み合わせのための統一されたコード実行空間、(4)長期知識の統合のための三層メモリ、(5)信頼性の高い実行のためのサンドボックス化と実行時修復である。9つの主要ベンチマークにわたり、NetAgentは、ほぼすべてのタスクで全てのベースライン（23の単一タスクおよび5つのマルチタスク）を上回り、未見のトラフィック分布へのより強い汎化を示す（最良の単一タスクおよびマルチタスクのベースラインのF1 2.74%および3.04%に対し、F1 90.04%）。また、現実的な背景分布の変化の下でも、より小さい性能低下を示す（最良の単一タスクおよびマルチタスクのベースラインの74.88ポイントおよび74.80ポイントの低下に対し、F1の低下は4.85ポイント）。これらの結果は、既存手法が報告された成功の多くをデータセット固有のパターンへの過学習に負っており、現実的なネットワーク環境では急激に劣化することを明らかにしている。一方、NetAgentのエージェント設計は、正確で、汎化性が高く、頑健であり続けるとされている。",
+    "nextReads": [
+      {"label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)", "id": "2210.03629"},
+      {"label": "Deep Packet: A Novel Approach For Encrypted Traffic Classification Using Deep Learning (2017)", "id": null},
+      {"label": "ET-BERT: A Contextualized Datagram Representation with Pre-Training Transformers for Encrypted Traffic Classification (2022)", "id": null}
+    ]
+  },
+  "2610.07218v1": {
+    "titleJa": "定曲率スライスGromov-Wasserstein：異質な曲率間の幾何学的整合",
+    "domain": "general",
+    "setting": null,
+    "task": "分布整合",
+    "taskEn": "Distribution Alignment",
+    "proposedMethod": "CCSGW",
+    "datasets": [],
+    "what": "双曲空間や球面空間などの異なる曲率の定曲率空間上にある確率分布を比較・整合するための新しいダイバージェンス（CCSGW）を提案している。これを混合曲率学習に組み込むことで、グラフ異常検知などのタスクで性能向上が得られると報告している。",
+    "whatEn": "Proposes CCSGW, a divergence for aligning probability distributions supported on heterogeneous constant-curvature spaces (e.g., hyperbolic and spherical), and reports gains when integrating it into mixed-curvature learning tasks such as graph anomaly detection.",
+    "novel": "著者らは、異なる曲率の空間を比較するための測地線ベースの一次元射影を球面空間に対して導入し、それを定曲率空間へのスライスGWの拡張と組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in introducing geodesic-based one-dimensional projections for spherical spaces and extending sliced Gromov-Wasserstein to constant-curvature spaces, enabling comparison across manifolds with different curvatures.",
+    "method": "異なる曲率の多様体間で分布を比較するために、スライスGromov-Wasserstein距離を定曲率空間に拡張する。球面空間向けの測地線ベース射影を用いて、内部の幾何構造を保ちながら計算コストを抑える。",
+    "methodEn": "Extends sliced Gromov-Wasserstein to constant-curvature spaces using newly introduced geodesic-based one-dimensional projections for spherical spaces, preserving intrinsic geometry while avoiding high computational cost.",
+    "validation": "CCSGWを混合曲率学習タスク（グラフ異常検知、グラフノード分類、マルチモーダル学習）に統合し、多様な設定で一貫した性能向上が見られたと報告している。また、異質な空間間の幾何学的不一致を制御することを示す理論解析を提供している。",
+    "validationEn": "Integrating CCSGW into mixed-curvature learning tasks, including graph anomaly detection, graph node classification and multimodal learning, reportedly yields consistent performance gains. The abstract also states that a theoretical analysis shows CCSGW controls intrinsic geometric discrepancy.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。異常検知は下流タスクの一つとして示されており、その詳細な評価条件や比較対象は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Graph anomaly detection appears only as one downstream task, and its evaluation settings and baselines are not described.",
+    "abstractJa": "表現学習の近年の進展は、双曲空間や球面空間などの定曲率モデルが複雑なデータのモデル化に有用であることを示してきた。混合曲率モデルは、複数の定曲率成分を統合することでこれをさらに強化する。しかし、これらのモデルは通常、異なる曲率の空間が本質的に異質で統一的な計量を欠くため、各成分空間を独立に学習する。その結果、様々な空間にわたる幾何学的一貫性を強制する明示的な仕組みを欠く。さらに、混合曲率空間を横断して確率分布を比較する問題は未開拓のままである。異質な空間上で分布を比較するために、Gromov-Wasserstein（GW）距離は、各空間内の幾何構造を整合させることで原理的な枠組みを提供する。これに基づき、本研究では、異質な定曲率空間上に支持される分布を整合させるための新しいダイバージェンスである定曲率スライスGromov-Wasserstein（CCSGW）を提案する。まず球面空間に対して欠けていた測地線ベースの一次元射影を導入し、次いでスライスGWを定曲率空間に拡張して、異なる曲率の多様体間で効率的かつ原理的な比較を可能にする。この定式化は、本質的な幾何学的関係を保ちつつ、高い計算コストを回避する。CCSGWが異質な空間間の本質的な幾何学的不一致を制御し、分布レベルの幾何学的一貫性を促進することを示す理論解析を提供する。CCSGWを、グラフ異常検知、グラフノード分類、マルチモーダル学習を含む既存の混合曲率学習タスクに統合することで、多様な設定にわたって一貫した性能向上が観察される。",
+    "nextReads": [
+      {"label": "Sliced Gromov-Wasserstein (2019)", "id": null},
+      {"label": "Mixed-curvature variational autoencoders (2020)", "id": null},
+      {"label": "Hyperbolic neural networks (2018)", "id": null}
+    ]
+  },
+  "2610.06848v1": {
+    "titleJa": "TranScope：ソフトウェアが隠すLLM学習データの情報をハードウェアが大規模に明らかにし、アクセラレータが増幅する",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "TranScope",
+    "datasets": [],
+    "what": "大規模言語モデルとビジョントランスフォーマーの実行時のマイクロアーキテクチャ上の痕跡（TLBやアクセラレータなど）が、学習データに含まれていたかどうかに依存することを示し、それを利用して入力が学習データの分布内か分布外かを判定するツールTranScopeを提案している。",
+    "whatEn": "Shows that the microarchitectural execution footprint of LLMs and vision transformers (e.g., via TLBs and on-core accelerators) depends on whether an input was in their training distribution, and proposes TranScope, a hardware-level tool that uses this signal for membership inference.",
+    "novel": "著者らは、学習データへのメンバーシップが、入力依存の分岐や早期終了のない定時間モデルであっても、ハードウェアの痕跡として現れることを初めて示したと主張している。",
+    "novelEn": "The authors claim to be the first to show, at cycle level, that training-data membership leaves a hardware footprint even in constant-time models without input-dependent branches, and to build a low-cost microarchitectural detector that needs no surrogate model.",
+    "method": "LLMおよびビジョントランスフォーマーのサイクル単位の実行を解析し、学習中のトークン化が推論時の語彙アクセスの局所性を変え、ページテーブルのアクセスやTLBの状態を変化させるという根本原因を分析する。その信号を用いてメンバーシップを判定するTranScopeを構築する。",
+    "methodEn": "Performs cycle-level analysis of LLMs and vision transformers on modern microarchitecture, identifies a root cause in which training-time tokenization alters vocabulary-access locality and thus page-table and TLB behavior, and builds TranScope to detect membership from this signal.",
+    "validation": "TranScopeは、PETAL（従来の最良報告）の0.6 AUCに対し0.9 AUCを達成したと報告している。また、ハードウェア信号が分布内と分布外のメンバーシップを確実に分類するのに十分な情報量を持つかどうかも検証されたとしている。",
+    "validationEn": "The abstract reports that TranScope achieves 0.9 AUC, compared with 0.6 AUC for PETAL (the best previously reported result), and that the hardware signal is informative enough to classify in- versus out-of-distribution membership.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。ハードウェア構成や対象モデルの範囲、攻撃の前提条件についての詳細は示されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. The hardware configurations, the range of target models and the attacker assumptions are not detailed.",
+    "abstractJa": "メンバーシップは機械学習におけるプライバシーの根本的な基本概念である。これまで、マスクされた信頼度を持つ定時間の静的ニューラルネットワーク、かつブラックボックスのモデルに対して、ハードウェアベースの分布外検知は実証されていなかった。本論文は、統合アクセラレータを含む現代のマイクロアーキテクチャの構成要素が、LLMの規模の拡大に伴い、大規模言語モデルとビジョントランスフォーマーとどのように相互作用するかを、サイクル単位で初めて検証する。学習データが、入力依存の分岐、動的最適化、早期終了がなく、定時間のモデルであっても、モデルの実行の痕跡に影響するかどうかを問う。結果はその答えが「はい」であることを確認し、TLBやコア上のアクセラレータなど、どの現代のハードウェア構成要素がその効果を明らかにまたは増幅するかを特定する。結果は、この信号が、入力が分布内か分布外かというメンバーシップ特性を確実に分類するのに十分情報量があるかどうかも答える。その理由を明らかにするため、体系的な根本原因分析を行い、学習中に行われるトランスフォーマーのトークン化ステップが、推論中に語彙トークンを取り出す際のモデルのアクセスの局所性を変化させ、その結果、ページテーブルのアクセスパターンとTLBを、これまで知られていなかったデータ依存的な方法で変化させることを見出す。これにより、入力が変換器の学習データの分布内にあったかどうかに応じて、マイクロアーキテクチャの状態が大きく変化する。この観察に基づき、TranScopeを導入する。これは低コストで、代理モデルを必要とせず、かつ大幅に高い頑健性でメンバーシップ情報を検出する、初のマイクロアーキテクチャツールである（例：PETAL（従来の最良報告）の0.6 AUCに対し、本手法は0.9 AUC）。これにより、ハードウェアは、著作権侵害を確認するツールとしての初めての機会、そしてメンバーシップ推論（MIA）の新たなチャネルの両方として位置づけられる。",
+    "nextReads": [
+      {"label": "Membership inference attacks against machine learning models (2017)", "id": null},
+      {"label": "Cache Telepathy: Leveraging Shared Resource Attacks to Learn DNN Architectures (2020)", "id": null},
+      {"label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)", "id": null}
+    ]
+  },
+  "2610.06693v1": {
+    "titleJa": "表形式データの異常検知に向けた事前データ適合ネットワークの適応",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ZEN, FOCUS",
+    "datasets": [
+      "ADBench"
+    ],
+    "what": "表形式データの異常検知において、事前データ適合ネットワーク（PFN）の表現を活用する方法を検討している。凍結したTabPFN特徴量の近傍距離によるスコアリング（ZEN）と、参照集合を用いたファインチューニング（FOCUS）を提案している。",
+    "whatEn": "Investigates how prior-data fitted network (PFN) representations can be adapted for tabular anomaly detection, proposing ZEN (frozen TabPFN features scored by nearest-neighbour distance, no fine-tuning) and FOCUS (fine-tuned on the reference set).",
+    "novel": "著者らは、異常ラベルが利用できず、参照集合自体に異常が含まれうる状況でも、PFN表現を表形式データの異常検知に適応させられると主張している。ファインチューニングを要しないZENと、それを改善するFOCUSがADBenchで従来のベースラインを上回ったとしている。",
+    "novelEn": "The authors argue that PFN representations can be adapted to tabular anomaly detection even without anomaly labels and when the reference set may itself contain anomalies, with the fine-tuning-free ZEN and the fine-tuned FOCUS both reported to exceed baselines on ADBench.",
+    "method": "凍結したTabPFN特徴量の空間で最近傍までの距離により各サンプルをスコアリングし、タスクに適した層と特徴抽出手順を選ぶ。さらに参照集合を用いてモデルをファインチューニングし、正常サンプルと異常をより分離する特徴を得る。",
+    "methodEn": "Scores each sample by its nearest-neighbour distance in frozen TabPFN feature space after selecting suitable layers and a feature-extraction procedure, and further fine-tunes the model on the reference set to better separate normal samples from anomalies.",
+    "validation": "ADBenchベンチマークで、ファインチューニングを要しないZENがすべてのベースラインより高い平均AUROCを示し、ファインチューニング版のFOCUSがさらに改善したと報告している。異なるPFNモデル間での汎化も示されている。",
+    "validationEn": "On the ADBench benchmark, ZEN reportedly achieves a higher mean AUROC than every baseline, FOCUS improves on it further, and the approach generalizes across PFN models.",
+    "discussion": "展開前には異常が利用できないため教師ありのチューニングができず、参照集合自体に異常が含まれうる点が難しさとして挙げられている。計算コストや失敗条件の詳細は記載されていない。",
+    "discussionEn": "The abstract highlights that no anomalies are available before deployment, so supervised tuning is not possible, and that the reference set may itself contain the anomalies. Computational cost and failure cases are not described.",
+    "abstractJa": "深層特徴は画像や動画の異常検知を大きく変えてきたが、表形式データへの影響は、強力な深層表現が限られていることもあり、それほど大きくない。近年、事前データ適合ネットワーク（PFN）が表形式データに対する有望な表現の源として登場している。本研究では、PFN表現を異常検知にどのように適応し活用できるかを検討する。この問題は見た目より難しい。展開前には異常が利用できないため、モデルのパラメータは教師ありで調整できず、正常な振る舞いを定義する参照集合自体が、まさに明らかにすべき異常を含んでいる可能性がある。本研究では、凍結されたTabPFN特徴量を用いることから始める。特徴空間における最近傍までの距離で各サンプルをスコアリングすることは、すでに強い結果を与える。タスクに適した使用すべき層と特徴抽出の手順を特定する。次に、性能をさらに向上させるため、参照集合を用いてモデルを微調整し、得られる特徴が正常サンプルと異常をより良く分離するようにする。ADBenchベンチマークでは、微調整を要しないアプローチ（ZEN）が、すべてのベースラインより高い平均AUROCに到達し、微調整された手法（FOCUS）はそれをさらに改善する。また、このアプローチは異なるPFNモデルにわたって汎化する。",
+    "nextReads": [
+      {"label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2022)", "id": "2207.01848"},
+      {"label": "ADBench: Anomaly Detection Benchmark (2022)", "id": "2206.09426"},
+      {"label": "Deep learning for anomaly detection: A survey (2019)", "id": null}
+    ]
+  },
+  "2610.06674v1": {
+    "titleJa": "NASA Black Marble夜間光からの夜間異常検知：機械学習アンサンブルによる一般化した時空間頑健フレームワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "NASA Black Marble"
+    ],
+    "what": "NASAのBlack Marble夜間光データのMバンドとDay/Night Band（DNB）信号を共同でモデル化し、火災、火山噴火、ガス燃焼などの異常事象を検出する、一般化された時空間頑健な機械学習アンサンブルの枠組みを提案している。",
+    "whatEn": "Proposes a machine learning framework that jointly models the M-band and Day/Night Band (DNB) signals of NASA Black Marble nighttime imagery to derive a generalized, spatio-temporally robust ensemble of detectors for anomalous events such as fires, volcanic eruptions and gas flaring.",
+    "novel": "著者らは、熱バンドのみに依存する既存手法の感度の限界に対し、MバンドとDNBを併用して弱い信号を捉え、地域・季節・異常クラスをまたいで汎化する検知器アンサンブルを提案したと主張している。",
+    "novelEn": "The authors claim that jointly modelling M-band and DNB signals, rather than relying mainly on thermal bands, improves sensitivity to weaker signals and that the ensemble generalizes across regions, seasons, anomaly classes, land and ocean.",
+    "method": "地域・季節・異常クラスにわたって拡張する検知器を反復的に構築し、関連するバンドと検知器間の一致に基づいて複数の信頼度水準の検知セットを導出する。陸域と海域の双方に適用する。",
+    "methodEn": "Iteratively builds detectors that scale across regions, seasons and anomaly classes, and derives detection sets at several confidence levels from the relevant bands and agreement among detectors, applied over land and ocean.",
+    "validation": "真の検出率の向上と誤検知の低減、そして強い汎化性が結果として報告されている。評価指標や評価に用いたデータ量の詳細はアブストラクトに記載されていない。",
+    "validationEn": "The abstract reports an improved true detection rate, fewer spurious detections and strong generalizability. Specific metrics and the evaluation data volume are not detailed in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。応用としては自然災害の監視とエネルギー採取（ガス燃焼など）への言及にとどまる。",
+    "discussionEn": "The abstract does not explicitly state limitations. Applications are mentioned only as natural hazard monitoring and energy extraction.",
+    "abstractJa": "NASAのBlack Marble製品群の夜間光は、火災、火山噴火、ガス燃焼などの異常事象からの熱と発光の信号を捉える。既存の検知手法は主に熱バンドに依存しており、より弱い信号に対する感度が制限される。本研究では、Black MarbleのMバンドとDay/Night Band（DNB）の信号を共同でモデル化し、一般化され時空間的に頑健な異常検知器のアンサンブルを導出する、新たな機械学習の枠組みを提案する。この枠組みは、地域、季節、異常クラスにわたってスケールする検知器を反復的に構築し、陸域と海域の双方に拡張する。信頼度の異なる検知セットは、関連するバンドと検知器間の一致に基づいて導出される。このアプローチは真の検出率を向上させつつ、誤検知を減らす。結果は、自然災害の監視やエネルギー採取への応用を伴う強い汎化性を示している。",
+    "nextReads": [
+      {"label": "Ensemble Methods in Machine Learning (2000)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2610.06517v1": {
+    "titleJa": "GCTAuto-encoder：IoTネットワークにおけるセキュリティ欠陥検知のためのクロスモーダル枠組み",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "GCT auto-encoder",
+    "datasets": [],
+    "what": "エッジでのIoT侵入検知のために、コミュニティ検出と注意機構を取り入れた深層学習モデル（GCT auto-encoder）を提案し、クラウドベースのIoTフレームワークと組み合わせる研究である。",
+    "whatEn": "Proposes the GCT auto-encoder, a deep learning model for intrusion detection at the IoT edge that uses community detection with modelled attention, supported by a cloud-based IoT framework.",
+    "novel": "著者らは、エッジ知能を統合したクロスドメインのDNNアルゴリズムにより、複数の攻撃シナリオを含むIoT侵入検知データセットで性能と効率が大きく改善したと主張している。",
+    "novelEn": "The authors claim that their cross-domain DNN integrating edge intelligence significantly improves performance and efficiency for IoT intrusion detection across multiple attack scenarios.",
+    "method": "モデル化された注意機構を伴うコミュニティ検出を通じて、IoTシステムのエッジで侵入を検知する多手法型の深層学習モデルを評価する。提案するクロスモーダル深層学習アルゴリズムをベースラインと比較する。",
+    "methodEn": "Evaluates a multi-method deep learning model that detects intrusions at the IoT edge via community detection with modelled attention, comparing the proposed cross-modal algorithm against baseline models.",
+    "validation": "複数の攻撃シナリオを含むネットワーク侵入IoTデータセットで、精度0.908を達成し、学習損失を0.00156まで減らし、既存のアプローチを上回ったと報告している。",
+    "validationEn": "On a network intrusion IoT dataset covering multiple attack scenarios, the model reportedly achieves 0.908 accuracy, reduces learning loss to 0.00156 and outperforms existing approaches.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。比較対象となるベースラインの具体名や、比較条件の詳細は示されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. The specific baselines and comparison conditions are not identified.",
+    "abstractJa": "IoTは、スマートホーム機器から自動運転車まで多様な物理主体を包含し、異種混在するセキュリティモデルを伴う複雑な環境を作る。この異種性により、IoTのサブシステムは様々なネットワーク攻撃に対して脆弱になる。したがって、現代のセキュリティシステムは、IoTアプリケーションのセキュリティとプライバシーを確保するために、より頑健である必要がある。高度に安全なIoTシステムはまた、リアルタイムの洞察を要求し、計算層のエッジでのデータ収集を必要とする。この多様性は、基盤レベルで適用される統一されたセキュリティモデルを要請する。エッジ知能は、デバイスの多様性を扱う直接的なアプローチを提供する。IoTにおけるエッジ知能の重要な目標は、ローカルデータから洞察を抽出することであり、セキュリティモデルはこのデータを用いてローカルノードの保護を構築でき、AIモデルを統合することで高度なセキュリティソリューションが得られる。本研究は、クラウドベースのIoTフレームワークに支えられた、エッジでの効果的な侵入検知のための新たな深層学習アルゴリズムを提案する。提案したクロスモーダル深層学習アルゴリズムをベースラインモデルに対して評価する。貢献は、侵入検知のためのクロスドメインの深層ニューラルネットワーク（DNN）アルゴリズムである。目的は、モデル化された注意機構を伴うコミュニティ検出を通じて、IoTシステムのエッジでの侵入を検知する多手法の深層学習モデルを評価することである。セキュリティの欠陥を特定するためにエッジ知能を統合する新たなフレームワークであるGCT auto-encoderを評価する。このモデルは性能と効率を大きく改善する。複数の攻撃シナリオを含むネットワーク侵入IoTデータセットにおいて、0.908の精度を達成し、学習損失を0.00156まで減らし、既存のアプローチを上回った。",
+    "nextReads": [
+      {"label": "Edge Intelligence: Paving the Last Mile of Artificial Intelligence with Edge Computing (2019)", "id": null},
+      {"label": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection (2018)", "id": "1802.09089"},
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null}
+    ]
+  }
+}

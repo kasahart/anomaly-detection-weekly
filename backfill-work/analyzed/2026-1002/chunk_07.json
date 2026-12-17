@@ -1,0 +1,215 @@
+{
+  "2610.23899v1": {
+    "titleJa": "MicroSplat：3D小規模物体再構成の自動化に向けて",
+    "domain": "image",
+    "setting": null,
+    "task": "3D再構成",
+    "taskEn": "3D Reconstruction",
+    "proposedMethod": "MicroSplat",
+    "datasets": [],
+    "what": "マクロ光学系では視野と被写界深度がミリメートル単位にまで縮小するため、3D Gaussian Splatting（3DGS）が前提とする条件が崩れる。本研究は、低コストの民生用顕微鏡をマニピュレータアームに搭載し、対象物の位置特定を一度行えば無人で撮影から3DGS再構成までを実行するシステムMicroSplatを提案している。",
+    "whatEn": "Presents MicroSplat, which mounts a low-cost consumer microscope on a manipulator arm to generate 3D Gaussian Splatting (3DGS) reconstructions of small objects, where the shallow depth of field and narrow field of view of macro optics break assumptions of 3DGS. After one up-front object-localization step, the pipeline runs unattended, covering calibration, collision-free viewpoint planning, focal stacking, segmentation and warm-started 3DGS optimization.",
+    "novel": "著者らは、従来の自動マクロ撮影装置が古典的な写真測量やオフラインで人手を介する処理に依存していたのに対し、撮影から再構成までを無人で完結させる点を新規性として挙げている。また、制御された焦点掃引で鮮鋭度を計測する方が、鮮鋭度を推定するブラー対応3DGS手法より優れていると主張している。",
+    "novelEn": "The authors claim novelty in an unattended, end-to-end macro-capture pipeline in place of classical photogrammetry and offline human-in-the-loop processing, and report that measuring sharpness with a controlled focal sweep outperforms blur-aware 3DGS methods that infer sharpness.",
+    "method": "マニピュレータアームで顕微鏡の衝突のない視点を計画し、各視点で焦点スタックを撮影・融合する。全視点にわたって対象物をセグメントし、アームの姿勢を初期値として3DGSモデルを最適化する。",
+    "methodEn": "An arm positions a consumer microscope along collision-free viewpoints; at each view a focal stack is captured and fused, the object is segmented across all views, and a 3DGS model is optimized with the arm's own poses as a warm start.",
+    "validation": "アブストラクトでは、ブラー対応3DGS手法との比較において、制御された焦点掃引による鮮鋭度計測の方が優れていたと報告している。また、ロボットおよびカメラパラメータを含む実データと合成データセット、ならびに当てはめた3DGS再構成結果を提供すると述べている。定量的な数値は記載されていない。",
+    "validationEn": "The abstract reports that controlled focal-sweep sharpness measurement outperforms blur-aware 3DGS methods and states that real and synthetic datasets (including robot and camera parameters) and fitted 3DGS reconstructions are provided. No quantitative metrics are given in the abstract.",
+    "discussion": "アブストラクトには、再構成精度の定量的な数値、撮影にかかる時間、対象物の種類や大きさに関する制約は記載されていない。冒頭の対象物位置特定ステップでは人手が必要になる可能性がある（アブストラクトからの推測）。",
+    "discussionEn": "The abstract omits quantitative reconstruction accuracy, capture time, and limits on object type or size. The up-front object-localization step may still require manual input (inferred from the abstract).",
+    "abstractJa": "ミリメートル以下の細部を持つ小物体の再構成は、回路基板の欠陥検出、標本のデジタル化、アーカイブ化などの作業の基盤となる。3D Gaussian Splatting（3DGS）は、姿勢付きの画像のみからフォトリアルな再構成を可能にするが、マクロ光学系はそれが依存する二つの条件を破る。視野（FOV）と被写界深度（DoF）がミリメートル単位にまで縮小するため、視点の誤差によって試料が画角から外れうるうえ、フレーム内で鮮明なのは薄い焦点面のみとなる。既存の自動マクロ撮影装置は、浅い被写界深度に対して視点ごとの焦点スタックで対処しているが、通常は古典的な写真測量と、人手を介するオフラインの処理に依存している。本研究では、マニピュレータアームに搭載した低コストの民生用顕微鏡で3DGSを生成するMicroSplatを提案する。一度の初期的な対象物位置特定の後、本システムは無人で動作する。キャリブレーションを行い、衝突のない視点を計画し、各視点で焦点スタックを撮影して融合し、全視点にわたり対象物をセグメントし、アームの姿勢を初期値として3DGSモデルを最適化する。さらに、ぼけた画像から鮮明なシーンを推定するブラー対応3DGS手法と比較し、制御された焦点掃引によって鮮鋭度を計測する方が、それを推定するより優れていることを見出した。ロボットおよびカメラパラメータを含む実データと合成データセット、ならびに当てはめた3DGS再構成結果を提供する。",
+    "nextReads": [
+      {"label": "3D Gaussian Splatting for Real-Time Radiance Field Rendering (2023)", "id": null},
+      {"label": "Deblur-NeRF: Neural Radiance Fields from Blurry Images (2022)", "id": null},
+      {"label": "Focal Stack Photography: High-Resolution Imaging with a Shallow Depth of Field (2014)", "id": null}
+    ]
+  },
+  "2609.36039v1": {
+    "titleJa": "多クラス・多階層ネットワーク侵入検知：包括的かつ再現可能なベンチマーク",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CIC-IDS2017"
+    ],
+    "what": "CIC-IDS2017を対象に、PCAPレベルでラベルを修正したうえで、二値の攻撃検知、9クラスの攻撃系統分類、15クラスの細粒度分類という三階層でML・DLの表形式分類器11種を評価する包括的なベンチマークを提示している。",
+    "whatEn": "Presents a comprehensive intrusion-detection benchmark on CIC-IDS2017 with corrected PCAP-level labels and an open-source pipeline, evaluating eleven tabular classifiers at binary, nine-class attack-family and fifteen-class fine-grained levels.",
+    "novel": "著者らは、CIC-IDS2017における既存結果の比較困難性（ラベル誤り、不整合なフロー抽出、リーク、良性トラフィックに支配された評価指標）を指摘し、PCAPレベルでラベルを修正した再現可能な評価パイプラインを提供する点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in a corrected PCAP-level labeling of CIC-IDS2017 and a configurable, open-source evaluation pipeline that addresses label errors, inconsistent flow extraction, potential leakage, and benign-dominated metrics that make prior results hard to compare.",
+    "method": "Random Forest、XGBoost、LightGBMのソフトボーティングアンサンブルを含む11種の表形式分類器を、二値・9クラス・15クラスの三階層で学習・評価する。特徴量重要度に基づく特徴選択の検討も行う。",
+    "methodEn": "Eleven tabular classifiers, including a soft-voting ensemble of Random Forest, XGBoost and LightGBM, are trained and evaluated at three nested levels: binary, nine-class and fifteen-class. A feature-selection study based on feature importance is also conducted.",
+    "validation": "ソフトボーティングアンサンブルが細粒度（15クラス）のマクロF1で最良の0.955を達成し、粗い分類（9クラス）と二値分類ではマクロF1がそれぞれ0.980と0.999であったと報告している。",
+    "validationEn": "The soft-voting ensemble of Random Forest, XGBoost and LightGBM reportedly obtains the best fine-tier macro-F1 of 0.955, with coarse and binary macro-F1 of 0.980 and 0.999, respectively.",
+    "discussion": "アブストラクトでは、今後の研究でより豊かな特徴量、希少クラスの分析、新しいデータセットや攻撃クラスへの汎化を検討すべきだと述べられている。特徴選択研究の具体的な結果や、他データセットでの汎化性能は記載されていない。",
+    "discussionEn": "The abstract suggests future work on richer features, rare-class analysis and generalization to new datasets and attack classes. Specific feature-selection results and performance on other datasets are not reported in the abstract.",
+    "abstractJa": "機械学習（ML）と深層学習（DL）は近年、侵入検知システム（IDS）の研究を支配している。しかし、データ収集やラベリングから特徴量工学、モデルの学習と評価に至るML・DLパイプラインの重大な見落としや誤りにより、過大な結果や信頼できないベンチマークを生んでいる研究も多い。CIC-IDS2017はネットワーク侵入検知の標準的なベンチマークであるが、ラベルの誤り、一貫性のないフロー抽出、リークの可能性、良性トラフィックに支配された評価指標のために、このデータセットに関する多くの公表結果は比較が困難である。本論文では、PCAPレベルでラベルを修正し、多様なMLモデルを用いた完全な評価パイプラインを備えた包括的なベンチマークを提示する。11種の表形式分類器を、二値の攻撃検知、9クラスの攻撃系統の帰属、15クラスの細粒度分類という三つの入れ子の階層で評価する。Random Forest、XGBoost、LightGBMのソフトボーティングアンサンブルが、細粒度階層で最良のマクロF1 0.955を獲得し、粗い階層と二値階層のマクロF1はそれぞれ0.980と0.999であった。特徴量重要度の分析に基づく特徴選択の研究も行った。この包括的なベンチマークパイプラインは設定可能かつオープンソースであり、新しいデータセットに対する新たな特徴抽出やモデルのプラグインを可能にする。今後の研究では、このパイプラインを、より豊かな特徴量、希少クラスの分析、新しいデータセットや攻撃クラスへのモデルの汎化のための参照点として用いるべきである。",
+    "nextReads": [
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)", "id": null},
+      {"label": "XGBoost: A Scalable Tree Boosting System (2016)", "id": null},
+      {"label": "A Survey of Network-based Intrusion Detection Data Sets (2019)", "id": null}
+    ]
+  },
+  "2609.35703v1": {
+    "titleJa": "二重スペクトル確率的展開によるグラフニューラルネットワークの統一的不確実性表現",
+    "domain": "structured",
+    "setting": null,
+    "task": "不確実性推定",
+    "taskEn": "Uncertainty Estimation",
+    "proposedMethod": "DSS-GNN",
+    "datasets": [
+      "GOOD"
+    ],
+    "what": "グラフニューラルネットワークの信頼性に必要な較正、分布外（OOD）検知、分布シフトへの頑健性を、単一の表現から得られるDSS（二重スペクトル確率的）展開で統一的に扱う手法を提案している。",
+    "whatEn": "Proposes a doubly-spectral stochastic (DSS) expansion that models uncertain node embeddings as random graph signals, providing from one representation the readouts needed for calibration, energy-based OOD scoring and prediction in graph neural networks.",
+    "novel": "著者らは、較正、OOD検知、分布シフトへの頑健性を別々のモデルや目的関数で扱う既存手法に対し、単一の表現からタスクに合わせた出力を得る統一的な表現を提案した点を新規性として挙げている。また、制限された部分族が任意のガウス潜在変数のカオス係数に一致しうるという容量定理を示している。",
+    "novelEn": "The authors claim novelty in a single representation that yields task-matched outputs for calibration, OOD detection and shift robustness, supported by a capacity theorem showing a restricted subfamily can match chaos coefficients of any Gaussian-latent random graph signal under a full-rank assumption.",
+    "method": "ノード埋め込みを確率的なグラフ信号として扱い、グラフフーリエフィルタで構造的変動を、直交多項式カオス座標で潜在的な確率的変動を捉える。平均係数でエネルギーベースのOODスコアを計算し、カオス座標上の求積平均で予測分布を定める。スタンドアロン型とDSS-Hybrid（決定論的エンコーダと並列の残差分岐）の二つの配置が可能である。",
+    "methodEn": "Node embeddings are modeled as random graph signals: graph Fourier filters capture structural variation and an orthogonal-polynomial chaos coordinate captures latent stochastic variation. The mean coefficient gives an energy-based OOD score and quadrature averaging defines the predictive distribution, with standalone and hybrid (residual branch) deployment modes.",
+    "validation": "14のノード分類ベンチマークでスタンドアロン型DSS-GNNが比較対象の不確実性考慮ベースラインの中で最も低いBrierスコアを示し、DSS-Hybridがノードレベルの多くのOOD設定で最良のAUROCを示したと報告している。また、GOODの7つの概念シフトベンチマークでも標準的なERM下で最も高い精度を示したと述べている。",
+    "validationEn": "The abstract reports that standalone DSS-GNN attains the lowest Brier score among uncertainty-aware baselines on all 14 node classification benchmarks, that DSS-Hybrid gives the best AUROC on most node-OOD settings, and that it shows the strongest shifted accuracy on all 7 GOOD concept-shift benchmarks under standard ERM.",
+    "discussion": "アブストラクトでは、容量定理に関する主張は仮定（フルランク特徴量仮定や成長条件）の下にあり、タスク水準の主張は実験的に確立されたものとされている。一部の例外があることも記載されている。",
+    "discussionEn": "The abstract notes that the capacity theorem relies on assumptions (full-rank features and a growth condition), that task-level claims are established empirically, and that documented exceptions exist in cross-evaluation.",
+    "abstractJa": "グラフニューラルネットワークを信頼性高く展開するには、較正、分布外（OOD）検知、分布シフトへの頑健性が必要であるが、既存手法はこれらの要件をそれぞれ別のモデルや目的関数で扱っている。本研究では、不確実なノード埋め込みを確率的なグラフ信号としてモデル化する。グラフフーリエフィルタが構造的な変動を捉え、スカラーの直交多項式カオス座標が潜在的な確率的変動を捉える。その結果得られる二重スペクトル確率的（DSS）展開は、単一の表現からタスクに合わせた読み出しを提供する。平均係数はエネルギーベースのOODスコアのためのクラス証拠を符号化し、高次の係数は構造化されたロジットの変動を符号化し、カオス座標上の求積平均は予測と較正に用いる単一の予測分布を定める。容量定理は、フルランク特徴量の仮定の下で、制限された部分族が任意のガウス潜在変数のランダムグラフ信号のカオス係数に一致し、成長条件の下で打ち切り誤差が指数関数的に減衰することを示す。ただし、タスク水準の主張は実験的に確立されている。DSS-GNNには、単独で用いる方式と、決定論的エンコーダと並列の残差分岐として用いる方式（DSS-Hybrid）の二つの展開モードがある。単独のDSS-GNNは、事後補正なしで、14のすべてのノード分類ベンチマークにおいて、比較対象の不確実性考慮ベースラインの中で最も低いBrierスコアを達成する。DSS-Hybridは、多くのノードOOD設定で最良のAUROC、クロスグラフOOD検知で競争力のある結果、そして標準的な経験的リスク最小化（ERM）の下で7つのGOOD概念シフトベンチマークすべてにおいて最も強い分布シフト後の精度を達成する。両モードを3つのタスクすべてで相互評価すると、それぞれが他方のタスクでも有効であり、文書化された例外はあるものの、明確な展開指針が得られることが示される。",
+    "nextReads": [
+      {"label": "On Calibration of Modern Neural Networks (2017)", "id": null},
+      {"label": "Energy-based Out-of-distribution Detection (2020)", "id": null},
+      {"label": "GOOD: A Graph Out-of-Distribution Benchmark (2022)", "id": null}
+    ]
+  },
+  "2609.35341v1": {
+    "titleJa": "意味的類似度学習の自己教師信号としての生成的不確実性",
+    "domain": "video",
+    "setting": "self_supervised",
+    "task": "意味的類似度学習",
+    "taskEn": "Semantic Similarity Learning",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "テキストから動画を生成する拡散モデルの生成的不確実性を利用し、人手のアノテーションなしで動画の意味的類似度を学習する自己教師あり手法を提案している。事前学習済みの動画表現に対して、安定した意味特徴を残すマスクを学習する。",
+    "whatEn": "Proposes a self-supervised approach that uses generative uncertainty from text-to-video diffusion models to learn video semantic similarity without human annotations, learning a mask over pretrained video embeddings to retain features that remain consistent across generations.",
+    "novel": "著者らは、T2Vモデルが既知の概念には一貫した出力を、専門的な概念には高い分散と不確実性を示すという観察に基づき、人手の注釈なしに類似度を学習する新しい自己教師あり手法を提案したと主張している。",
+    "novelEn": "The authors claim novelty in learning semantic similarity without human annotations by exploiting the observation that text-to-video models produce consistent outputs for familiar concepts but high-variance outputs for specialized concepts.",
+    "method": "VideoMAEやV-JEPAなどの既存の事前学習済み表現に対し、生成データのみを用いてマスクを学習する。一般的な概念の生成間で一貫している特徴を残し、生成ノイズや不確実性に関連する特徴を捨てる。",
+    "methodEn": "A mask is learned over pretrained embeddings (such as VideoMAE and V-JEPA) using purely generated data, retaining features consistent across generations of general concepts and discarding features associated with generative noise or uncertainty.",
+    "validation": "3つの主要なタスクでの実験により、学習された特徴部分空間が元の事前学習特徴量や一般的な特徴選択手法を一貫して上回ったと報告している。具体的なタスク名や数値は記載されていない。",
+    "validationEn": "Experiments across three key tasks reportedly show that the learned feature subspaces consistently outperform original pretrained features and baseline feature selection methods. The abstract does not name the tasks or give numbers.",
+    "discussion": "アブストラクトには、具体的なタスク、データセット、定量的な結果、生成モデルの計算コストに関する記載がない。生成データに依存するため、生成モデルの品質や偏りが学習結果に影響する可能性がある（推測）。",
+    "discussionEn": "The abstract does not name the three tasks, datasets, quantitative results or the compute cost of generation. Because it relies on generated data, the quality and biases of the generative model may affect the learned features (inference).",
+    "abstractJa": "動画間の意味的類似度を評価することは、コンピュータビジョンにおける基本的な課題であり、分布外（OOD）検知から動画検索に至るタスクに不可欠である。しかし、動画の類似度は時空間的に複雑であるため、定義やラベリングは難しく、コストも高い。本論文では、テキストから動画を生成する（T2V）拡散モデルの生成的不確実性を利用し、人手による注釈なしで意味的類似度を学習する新しい自己教師あり手法を提案する。本手法は、T2Vモデルが馴染みのある概念に対しては一貫した出力を生成する一方、専門的な概念で促されると高い分散と不確実性を示すという観察に基づく。この振る舞いを利用して、VideoMAEやV-JEPAなど既存の事前学習済み表現の中から安定した意味的特徴を特定する。具体的には、純粋に生成されたデータのみを用いて、これらの埋め込み上にマスクを学習し、一般的な概念の生成間で一貫して残る特徴を保持し、生成ノイズや不確実性に関連する特徴を捨てるようモデルを促す。三つの主要なタスクでの実験結果は、学習された特徴部分空間が、元の事前学習特徴量や一般的な特徴選択手法を一貫して上回ることを示している。",
+    "nextReads": [
+      {"label": "VideoMAE: Masked Autoencoders are Data-Efficient Learners for Self-Supervised Video Pre-Training (2022)", "id": null},
+      {"label": "Revisiting Feature Prediction for Learning Visual Representations from Video (2024)", "id": null},
+      {"label": "Video Diffusion Models (2022)", "id": null}
+    ]
+  },
+  "2609.35059v2": {
+    "titleJa": "関係性の不整合モデル化による汎化可能な3D異常検知",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "3D異常検知",
+    "taskEn": "3D Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Anomaly-ShapeNet",
+      "Real3D-AD"
+    ],
+    "what": "点群データにおける欠陥を、隣接する構造間の幾何学的整合性の違反としてモデル化する関係性不整合フレームワークを提案している。疑似異常は、制御された関係性の違反として設計されている。",
+    "whatEn": "Proposes a relational inconsistency framework that characterizes defects in point-cloud data as violations of geometric consistency among neighboring structures, learning category-agnostic defect cues from pseudo-anomalies designed as controlled relational violations.",
+    "novel": "著者らは、従来の正常性中心の3D異常検知が欠陥を明示的にモデル化していないことを問題とし、欠陥を近傍構造間の幾何学的整合性の違反として定義する点を新規性として挙げている。また、ドメイン内とクロスドメインの両設定で既存の最先端手法を上回ったと主張している。",
+    "novelEn": "The authors argue that normality-centered 3D anomaly detection does not explicitly model defects, and claim novelty in defining defects as violations of geometric consistency among neighboring structures, with consistent gains over prior state-of-the-art in in-domain and cross-domain settings.",
+    "method": "局所領域間の幾何学的関係を符号化するEdge-aware Graph Refinement（EGR）と、構造的な同種群の中で関係的に不整合な領域を特定するCluster-Deviation Modeling（CDM）の2つのモジュールを用いる。",
+    "methodEn": "Two modules are used: Edge-aware Graph Refinement (EGR), which encodes geometric relations among local regions, and Cluster-Deviation Modeling (CDM), which identifies regions that are relationally incompatible within their structural peer group.",
+    "validation": "Anomaly-ShapeNetとReal3D-ADでの広範な実験により、ドメイン内とクロスドメインの両設定で、従来の最先端手法に対する一貫した改善が示されたと報告している。",
+    "validationEn": "Extensive experiments on Anomaly-ShapeNet and Real3D-AD reportedly show consistent improvements over prior state-of-the-art methods in both in-domain and cross-domain settings. The abstract gives no specific metric values.",
+    "discussion": "アブストラクトには、具体的な数値、計算コスト、モジュールの詳細な設計に関する情報は記載されていない。疑似異常の設計が実世界の欠陥をどこまで代表するかは、アブストラクトからは判断できない。",
+    "discussionEn": "The abstract gives no specific metric values, compute cost or detailed module design. How well the designed pseudo-anomalies represent real-world defects cannot be judged from the abstract.",
+    "abstractJa": "3D異常検知（3DAD）は、点群データの中の欠陥領域を特定することを目的とし、産業検査システムにおける重要な構成要素である。既存手法は正常性中心であり、正常サンプルの分布を学習して、そこからの逸脱を異常とみなすが、何が欠陥を構成するかを明示的にモデル化していない。その結果、誤検知や見逃しを増やす曖昧な決定境界が生じ、特に多様な正常分布が境界をさらにぼかす統一的かつクロスドメインの設定では、この問題が顕著になる。本論文では、欠陥を近傍構造間の幾何学的整合性の違反として特徴づける関係性不整合モデル化フレームワークを提案する。本手法は、制御された関係性の違反として設計された疑似異常を通じて、カテゴリに依存しない欠陥の手がかりを学習する。これは二つの主要なモジュールによって実現される。局所領域間の幾何学的関係を符号化するEdge-aware Graph Refinement（EGR）と、構造的な同種群の中で関係的に不整合な領域を特定するCluster-Deviation Modeling（CDM）である。Anomaly-ShapeNetおよびReal3D-ADでの広範な実験により、ドメイン内とクロスドメインの両設定において、従来の最先端手法に対する一貫した改善が示され、明示的で関係性に基づく欠陥基準を学習することの有効性が確認された。",
+    "nextReads": [
+      {"label": "Anomaly-ShapeNet: A Synthetic Dataset for 3D Anomaly Detection (2023)", "id": null},
+      {"label": "Real3D-AD: A Dataset of Point Cloud Anomaly Detection (2023)", "id": null},
+      {"label": "Looking 3D: Anomaly Detection with 2D-3D Alignment (2024)", "id": null}
+    ]
+  },
+  "2609.34949v1": {
+    "titleJa": "VD-DeepStack：少数ショット異常検知のための視覚比較と言語推論の橋渡し",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "VD-DeepStack",
+    "datasets": [],
+    "what": "少数ショットの視覚異常検知において、クエリ画像と正常な参照画像の間の視覚的差分に言語推論を明示的に条件づけるVD-DeepStackを提案している。DINO特徴と大規模視覚言語モデル（LVLM）の視覚階層を融合し、差分証拠をデコーダの複数の深さに注入する。",
+    "whatEn": "Proposes Visual Difference DeepStack (VD-DeepStack), which explicitly conditions language reasoning on visual differences between a query and reference images for few-shot visual anomaly detection, fusing DINO features with the LVLM visual hierarchy and injecting difference evidence at multiple decoder depths.",
+    "novel": "著者らは、LVLMの言語的な比較推論では離散的で抽象的な記述が密な視覚差分を十分に表現できないという問題を指摘し、比較表現の設計とデコーダへの統合を組み合わせることで視覚比較と言語表現の間のギャップを緩和する点を新規性として挙げている。",
+    "novelEn": "The authors argue that discrete, abstract language descriptions underrepresent dense visual differences, and claim novelty in closing the visual comparison-reasoning gap through the joint design of comparison representations and their integration into the decoder.",
+    "method": "DINO特徴とLVLMの視覚階層を融合して細粒度の表現を強化し、クエリと参照の残差から密な差分証拠を構成する。空間的に重み付けされた差分ベクトルを、複数のデコーダ深度でクエリ画像の状態に注入し、補助的な視覚文脈経路で外観情報を補う。",
+    "methodEn": "DINO features are fused with the LVLM visual hierarchy, dense difference evidence is built from residuals between query and softly matched reference features, and spatially weighted difference vectors are injected into query-image states at multiple decoder depths, with an auxiliary visual-context path.",
+    "validation": "4つの産業用と2つの医療用の異常検知ベンチマークでの実験により、テキストによる比較推論に依存するベースラインに対して、少数ショット異常検知が大幅に改善したと報告している。",
+    "validationEn": "Experiments on 4 industrial and 2 medical anomaly benchmarks reportedly show substantial improvements in few-shot anomaly detection over baselines that rely on textual comparative reasoning. Specific metric values are not given in the abstract.",
+    "discussion": "アブストラクトには、具体的な数値、使用したベンチマーク名、計算コストに関する記載がない。コードは採択後に公開予定と記載されている。",
+    "discussionEn": "The abstract gives no specific metric values, benchmark names or compute cost. Code is stated to be released upon acceptance.",
+    "abstractJa": "少数ショットの視覚異常検知は、本質的にはクエリを正常な参照と比較して細粒度に検査する視覚比較タスクである。大規模視覚言語モデル（LVLM）に基づく近年の多くの手法は、言語によるチェーン・オブ・ソートを通じた比較推論を重視している。しかし、離散的で抽象的な記述は、密で細粒度な視覚差分を十分に表現できない可能性があり、視覚比較と、その言語での表現との間にギャップを残している。このギャップに対処するため、本研究では視覚差分DeepStack（VD-DeepStack）を提案する。これは、クエリと参照の間の視覚差分に言語推論を明示的に条件づけるものである。具体的には、DINO特徴をLVLMの視覚階層と融合して細粒度の表現を強化し、クエリ特徴と、柔らかく対応付けられた参照特徴との残差から密な差分証拠を構築する。差分証拠の経路は、空間的に重み付けされた差分ベクトルを、複数のデコーダ深度でクエリ画像の状態に注入し、補助的な視覚文脈経路が、その解釈を支えるための細粒度な外観情報を提供する。4つの産業用と2つの医療用の異常検知ベンチマークでの実験は、テキストによる比較推論に依存するベースラインに対して、少数ショット異常検知が大幅に改善することを示している。これらの結果は、比較表現の共同設計と、それらのデコーダへの統合を通じて、視覚比較と推論のギャップを緩和できることを裏付けている。コードは採択後に公開される予定である。",
+    "nextReads": [
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": null},
+      {"label": "DINOv2: Learning Robust Visual Features without Supervision (2023)", "id": null},
+      {"label": "Visual Instruction Tuning (2023)", "id": null}
+    ]
+  },
+  "2609.34804v2": {
+    "titleJa": "物理的検証付き連合学習：重要水インフラにおける協調的異常検知の保護",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "SWaT",
+      "WADI",
+      "BATADAL"
+    ],
+    "what": "連合学習によるプラント制御テレメトリの侵入検知において、クリーンな運用データから自動的に抽出したプロセス不変量（質量保存など）を、連合更新の受け入れ要件として用いることで、データポイズニングを検出する手法を提案している。",
+    "whatEn": "Repurposes process invariants (physical relations such as conservation of mass) mined from clean operational data into a verifiable admission requirement for federated updates, to reject updates derived from fabricated telemetry in collaborative intrusion detection for water infrastructure.",
+    "novel": "著者らは、既存の防御が更新空間のみで動作し集約器がデータポイズニングを見抜けない点を指摘し、物理的不変量を連合更新の検証可能な受け入れ要件に転用する点を新規性として挙げている。また、ゼロ知識証明（zk-SNARKs）によって、運用テレメトリを明かさずに不変量の遵守を示せることを示している。",
+    "novelEn": "The authors argue that existing defenses operate only in update space and miss data poisoning, and claim novelty in repurposing physical process invariants as a verifiable admission gate for federated updates, with zk-SNARKs proving invariant compliance without revealing telemetry.",
+    "method": "クリーンな運用データから物理不変量を自動的に抽出し、それを連合学習の更新に対する受け入れゲートとして使用する。7種の集約ルールを、テレメトリの捏造、露出のみのリプレイ攻撃、不変量を意識した適応的攻撃者に対して評価する。",
+    "methodEn": "Physical invariants are mined automatically from clean operational data and used as an admission gate for federated updates; seven aggregation rules are tested against telemetry fabrication, exposure-only replay poisoning and an invariant-aware adaptive adversary.",
+    "validation": "2つの物理的な水処理テストベッドと1つの配電ベンチマークで評価し、SWaTにおいて5つのマイニングされた不変量が35件の攻撃のうち12件を、9つの不変量が20件を検出したと報告している。また、9つの不変量を用いるとゲートがリプレイ攻撃によって失われる標的攻撃の再現率の78%を回復し、FedAvgでは82%であったと述べている。",
+    "validationEn": "Evaluated on two physical water testbeds and one distribution benchmark, the abstract reports that five mined invariants detect 12 of SWaT's 35 attacks and nine invariants detect 20, and that with nine invariants the gate recovers 78% of lost targeted-attack recall under replay poisoning across five standard aggregators (82% under FedAvg).",
+    "discussion": "アブストラクトでは、物理的な不変量が実際のテレメトリのすべての攻撃を検出できるわけではないことが示されている（SWaTの35件中12件や20件のみ）。不変量の遵守を示すゼロ知識証明の計算コストや、異なる物理システムへの一般化は記載されていない。",
+    "discussionEn": "The abstract shows that mined invariants detect only a subset of attacks (12 of 35 and 20 of 35 on SWaT). The compute cost of the zero-knowledge proofs and generalization to other physical systems are not reported in the abstract.",
+    "abstractJa": "連合学習により、産業事業者は独自の運用テレメトリを開示することなく、共有の侵入検知モデルを学習できる。しかし既存の防御は厳密に更新空間の中でのみ動作するため、集約器はデータポイズニングを見抜けず、捏造されたテレメトリから導かれたモデル更新は正直な寄与と区別できない。本研究では、質量保存のように正常運用中に常に成り立つ物理的関係であるプロセス不変量を、実行時の検知ヒューリスティクスから、クリーンな運用データから自動的に抽出された連合更新に対する検証可能な受け入れ要件へと転用する。この受け入れゲートを、2つの物理的な水処理テストベッド（SWaT、WADI）と配電ベンチマーク（BATADAL）で評価し、テレメトリの捏造、露出のみのリプレイ・ポイズニング、不変量を意識した適応的攻撃者に対して7種の集約ルールを検証する。3つのテストベッド全体で、マイニングされた不変量は、25の正直なシャードを一つも拒絶せず、SWaTとBATADALにおけるすべてのチャネル間の捏造を拒絶する。これには、類似度ベースのFoolsGoldが全面的に通してしまう最適化された摂動も含まれる。実データのテレメトリにおいて、5つのマイニングされた不変量はSWaTの35件の攻撃のうち12件を検出し、9つの不変量は20件を検出する。9つの不変量を用いると、受け入れゲートは、5つの標準的な集約器にわたるリプレイ・ポイズニングによって失われた標的攻撃の再現率の78%を回復する（95%信頼区間57〜97%、20のシードにわたりp<0.001）。FedAvgでは82%である。物理的な受け入れ制御と連合学習のデータプライバシーを両立させるため、ゼロ知識証明（zk-SNARKs）を用いて、クライアントが運用テレメトリを明かさずにバッチが不変量に従っていることを証明できることを示す。",
+    "nextReads": [
+      {"label": "Federated Learning for Intrusion Detection in Industrial Control Systems (2021)", "id": null},
+      {"label": "Mitigating Sybil Attacks in Federated Learning with FoolsGold (2018)", "id": null},
+      {"label": "SWaT: A Water Treatment Testbed for Research and Training on ICS Security (2016)", "id": null}
+    ]
+  },
+  "2609.34211v2": {
+    "titleJa": "金融不正のモデリングと推論のための行動に基づく意味的拡張",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MS-FFSD"
+    ],
+    "what": "公開の金融取引データに不足しがちな意味的文脈を、元の取引行動に基づいて生成する多エージェントの意味的拡張フレームワークを提案し、構造化・テキストの意味情報を付与した多モーダル不正検知データセットMS-FFSDを提供している。",
+    "whatEn": "Proposes a multi-agent semantic enrichment framework that generates interpretable financial semantics grounded in original transaction behavior, and contributes MS-FFSD, a multimodal financial fraud dataset enriched with structured and textual semantics.",
+    "novel": "著者らは、プライバシー制約により公開データに意味情報が乏しい点と、合成データは行動の現実性を損なう点を指摘し、元データの行動に根ざした意味を生成する手法と、新たな多モーダル不正検知データセットMS-FFSDを提供する点を新規性として挙げている。",
+    "novelEn": "The authors argue that public financial datasets lack semantics due to privacy constraints and synthetic data sacrifices behavioral realism, and claim novelty in a role-specialized multi-agent enrichment framework grounded in real transaction behavior together with the new MS-FFSD dataset.",
+    "method": "役割を特化させた複数のエージェントと整合性の洗練を通じて、取引行動に根ざした解釈可能な金融意味情報を生成する。実データの取引行動を保ちながら、構造化された意味情報とテキスト情報を付加する。",
+    "methodEn": "Role-specialized agents with consistency refinement generate interpretable financial semantics grounded in transaction behavior, which are added as structured and textual semantics while preserving real-data-grounded transaction behavior.",
+    "validation": "意味的拡張の品質と有用性を体系的に分析し、統計的な忠実性と枠組みの汎化可能性が示されたと報告している。また、より豊かな意味情報が不正のモデリングや文脈を考慮したLLM推論に有益であることが示されたと述べている。",
+    "validationEn": "The authors systematically analyze the quality and utility of semantic enrichment, reporting statistical fidelity and framework generalizability, and state that richer semantics benefit fraud modeling and context-aware LLM reasoning. The abstract gives no specific metric values.",
+    "discussion": "アブストラクトには、具体的な数値、比較対象の手法、MS-FFSDの規模やラベル情報に関する記載がない。生成された意味情報が実際の不正パターンをどこまで反映するかについても、アブストラクトからは判断できない。",
+    "discussionEn": "The abstract gives no specific metric values, comparison baselines, or dataset size and label details for MS-FFSD. Whether the generated semantics reflect real fraud patterns cannot be judged from the abstract.",
+    "abstractJa": "金融不正検知において、豊かな意味的文脈は取引行動のモデリングや不正の推論にとって重要な証拠を提供しうる。しかし、公開されている実世界の金融データセットは、プライバシーの制約から豊かな意味情報を欠くことが多い。その結果、合成データセットは生成された意味情報を取り入れるが、行動の現実性を犠牲にしており、文脈的推論のためのテキスト記述も乏しいままである。本研究は、元の取引行動に根ざした意味的拡張フレームワークによって、このギャップに対処し、多モーダルな金融データをシミュレートする。第一に、役割を特化させたエージェントと整合性の洗練を通じて、取引行動に根ざした解釈可能な金融意味情報を生成する多エージェント意味的拡張フレームワークを提案する。第二に、構造化された意味情報とテキスト意味情報で拡張され、実データに根ざした取引行動を保持した、価値ある多モーダル金融不正データセットMS-FFSDを新たに提供する。さらに、意味的拡張の品質と有用性を体系的に分析する。結果は、統計的な忠実性と枠組みの汎化可能性を示すとともに、より豊かな意味情報が不正のモデリングと文脈を考慮したLLM推論に有益であることを示している。総じて、本研究は多モーダルな金融不正研究を前進させ、新興のLLMと多エージェントの能力を、実運用の不正対策の実務と結びつける。フレームワークとデータセットは https://github.com/AI4Risk/MS-FFSD で公開されている。",
+    "nextReads": [
+      {"label": "Graph-based Fraud Detection in Financial Transactions: A Survey (2023)", "id": null},
+      {"label": "Credit Card Fraud Detection with Deep Learning (2020)", "id": null},
+      {"label": "Large Language Models for Financial Tasks: A Survey (2024)", "id": null}
+    ]
+  }
+}

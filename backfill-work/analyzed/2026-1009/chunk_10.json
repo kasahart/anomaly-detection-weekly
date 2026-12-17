@@ -1,0 +1,145 @@
+{
+  "2610.02552v1": {
+    "titleJa": "同期のずれを突く攻撃：IIoT侵入検知に対するPhantom State Attack",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "PSA",
+    "datasets": [
+      "ToN-IoT",
+      "CIC IIoT 2025 (DataSense)"
+    ],
+    "what": "IIoT向け侵入検知システム（IDS）がテレメトリをウィンドウに集約する際の時間同期の依存性を突く、受動的でクエリ不要の回避攻撃Phantom State Attack（PSA）を提案している。最小限の時刻ドリフトによって観測をウィンドウ境界の向こうへ移し、IDSに誤った状態を再構成させる。",
+    "whatEn": "Proposes the Phantom State Attack (PSA), a passive, zero-query evasion attack that exploits the window-based temporal aggregation of IIoT intrusion detection systems by applying minimal timing drift that moves observations across window boundaries.",
+    "novel": "著者らは、PSAがパケットや特徴量を改変せず、分類器への問い合わせも良性トラフィックのモデル化も行わずに、時間的集約という攻撃面に到達する点を主張している。これは従来の回避手法より弱い仮定の下で成立するとしている。",
+    "novelEn": "The authors claim PSA reaches an attack surface through temporal aggregation under weaker assumptions than prior evasion techniques, since it modifies neither packets nor features, queries no classifier, and fits no model of benign traffic.",
+    "method": "攻撃フローが持つパケット間隔の変動に合わせた有界な時刻ドリフトを注入し、観測を最も近いウィンドウ境界の向こうへ必要最小限だけ移動させる。これにより、IDSは真のプロセス状態から乖離した幻の状態を再構成する。",
+    "methodEn": "Injects bounded timing drift calibrated to the attack flow's own inter-arrival variability, shifting observations across the nearest window boundary by the minimal amount so that the IDS reconstructs a phantom state diverging from the true process state.",
+    "validation": "ToN-IoTおよびCIC IIoT 2025（DataSense）上で、Random Forest、MLP、XGBoostに対して評価し、検出性能の低下、同期の歪み、ステルス性、攻撃者のコストを測定したと述べている。PSAはウィンドウ境界の再配分に十分なパケット数を持つフローでは検出を低下させ、それ以外のフローではほとんど変化させない。",
+    "validationEn": "Evaluated on ToN-IoT and CIC IIoT 2025 (DataSense) against Random Forest, MLP, and XGBoost, measuring detection degradation, synchronization distortion, stealth, and attacker cost. PSA degrades detection only on flows with enough packets for boundary redistribution and leaves others nearly unchanged; a query-based baseline reaches higher raw success but needs many queries per window.",
+    "discussion": "効果は、ウィンドウ境界の再配分に十分なパケット数を持つフローに限られ、その他のフローではほぼ変化しないとされている。アブストラクトには、検出低下の具体的な割合、ステルス性の定量値、防御策に対する評価は記載されていない。",
+    "discussionEn": "The effect is conditional on flows carrying enough packets for window-boundary redistribution, and the abstract does not give specific degradation rates, quantified stealth measures, or evaluation of defenses.",
+    "abstractJa": "機械学習ベースの侵入検知システム（IDS）は、産業用IoT（IIoT）環境を保護するうえで不可欠である。これらに対する敵対的研究の大半は、特徴ベクトルやそれを生成するトラフィックを摂動し、勾配へのアクセス、反復的なモデルへの問い合わせ、あるいは良性トラフィックの学習済みモデルに依存している。少数の研究は、検出器に問い合わせることなくパケットのタイミングを再形成するが、その場合は悪性トラフィックが良性タイミングの学習済みモデルを模倣するようにする。これらのアプローチに共通して、産業監視パイプラインの一つの仮定、すなわち時間同期は、ほとんど注目されてこなかった。IDSは、観測をスライディングまたはタンブリングのウィンドウに集約することで運用状態を再構成するため、その見え方は観測内容だけでなく、各観測がウィンドウ境界に対してどの時刻に位置するかにも依存する。本論文では、受動的かつクエリ不要の脅威モデルの下で、この依存性を利用するPhantom State Attack（PSA）を導入する。PSAはパケットの改変、特徴量の摂動、分類器への問い合わせ、良性トラフィックのモデル化を行わず、攻撃フローの自身のパケット間隔の変動に合わせて有界な時刻ドリフトを注入し、観測を最も近いウィンドウ境界の向こうへ必要最小限だけ移動させる。その結果、IDSは真のプロセス状態から乖離した幻の状態を再構成する。PSAを、ToN-IoTおよびCIC IIoT 2025（DataSense）上で、Random Forest、MLP、XGBoostに対して評価し、検出性能の低下、同期の歪み、ステルス性、攻撃者のコストを測定する。PSAはウィンドウ境界の再配分に十分なパケット数を持つフローでは検出を低下させ、その他のフローではほとんど変化させないため、その効果は条件付きである。クエリ型のベースラインは生の成功率が高いが、ウィンドウごとに多数のクエリを必要とするのに対し、PSAは一切のクエリを必要としない。これらの結果は、時間的集約が、従来の回避手法よりも弱い仮定の下で到達しうる攻撃面であることを明らかにしている。",
+    "nextReads": [
+      {
+        "label": "Intriguing properties of neural networks (2013)",
+        "id": "1312.6199"
+      },
+      {
+        "label": "Towards Evaluating the Robustness of Neural Networks (2016)",
+        "id": "1608.04644"
+      },
+      {
+        "label": "Adversarial Examples Are Not Bugs, They Are Features (2019)",
+        "id": "1905.02175"
+      }
+    ]
+  },
+  "2610.02413v1": {
+    "titleJa": "判別を促すプロンプト：実環境で悪性入力プローブを汎化させる",
+    "domain": "general",
+    "setting": null,
+    "task": "悪性入力検知",
+    "taskEn": "Malicious Input Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "LLMエージェントのランタイム監視に用いられる活性化プローブの精度を、ユーザーの発話の後に分類用の指示文（サフィックス）を付加することで高められるかを検証している。厳密なleave-one-dataset-out評価により、その効果が分類形式そのものに由来することを示している。",
+    "whatEn": "Examines whether appending a classification instruction after the user turn improves activation probes that monitor LLM agents for prompt injection, jailbreaks, and unsafe requests, under strict leave-one-dataset-out evaluation.",
+    "novel": "著者らは、どのサフィックスが効くかは指定した基準の内容ではなく分類という形式に由来すると主張している。内容を持たないラベルでも同等の効果があり、その効果は本番環境で用いられる多位置プーリングのプローブにも及ぶとしている。",
+    "novelEn": "The authors claim the gain comes from the classification format rather than the named criterion, since content-free labels match the malicious/benign suffix, and that the benefit carries to the multi-position pooling probes used in production.",
+    "method": "ユーザーのターンの後に、段階的な系列の異なる指示文（サフィックス）を付加した入力について、活性化プローブで隠れ状態を読み取る。13の安全性ベンチマークと3つのオープンウェイトモデル系列（Llama-3.1-8B、Qwen3.5-9B、Gemma-4-12B）を対象に、厳密なleave-one-dataset-out評価を行う。KVキャッシュのフォークにより、提供時のコストを抑えて実装できるとしている。",
+    "methodEn": "Reads hidden activations from probes after appending a ladder of post-user suffixes, evaluated under strict leave-one-dataset-out across 13 safety benchmarks and three open-weight model families (Llama-3.1-8B, Qwen3.5-9B, Gemma-4-12B), and served via KV-cache forking to limit serving cost.",
+    "validation": "単一位置のプローブでは、分類のサフィックスがサフィックスなしと比べてOOD検出を一貫して改善し（最大で約4 AUCポイント）、内容を持たないラベルでも同等の効果が得られると報告している。多位置プーリングのプローブ（attention、multi-max、MLP）でも効果が及ぶが、最良のサフィックスは読み出し方式に依存すると述べている。",
+    "validationEn": "On a single-position probe, a classification suffix consistently improves out-of-distribution detection over no suffix (up to about 4 AUC points), with content-free labels performing comparably, and the benefit reportedly carries to multi-position pooling probes (attention, multi-max, MLP), though the best suffix depends on the readout.",
+    "discussion": "効果の大きさや有効なサフィックスは、モデルと読み出し方式に依存するとされ、自動的に常に効くわけではないと明記している。アブストラクトには、ベンチマークの一覧、モデルごとの詳細な数値、推論コストの定量的な測定は記載されていない。",
+    "discussionEn": "The benefit depends on the model and readout and is explicitly described as not an automatic win; the abstract does not list the benchmarks, per-model numbers, or measured serving overhead.",
+    "abstractJa": "LLMエージェントは、プロンプトインジェクション、脱獄（jailbreak）、安全でない要求を検出するランタイム監視として、活性化プローブへの依存を強めている。モデル自身の隠れ状態を読み取り、エージェントが有害な入力に基づいて行動する前にそれを検出する。LLM-as-judgeのプロンプティングから借用された、安価で広く用いられるやり方は、ユーザーのターンの後に短い分類指示を付加し、その時点でプローブを読み取ることで、プローブが区別すべき信号を集中させて感度を高めることである。このコストは提供時にはわずかである。しかし、そのサフィックスの文言は重要なのか、また、その効果は実環境で、すなわち学習時に見ていない攻撃タイプ、つまり展開された監視器が直面する条件でも保たれるのか。これを検証するため、厳密なleave-one-dataset-out（LODO）評価の下で、事後サフィックスの制御された系列を、13の安全性ベンチマーク（脱獄、インジェクション、良性のチャット）と3つのオープンウェイトなモデル系列（Llama-3.1-8B、Qwen3.5-9B、Gemma-4-12B）にわたって試験する。単一位置のプローブでは、分類サフィックスが、サフィックスなしと比べてOOD検出を一貫して改善する（最大で約4 AUCポイント）。しかし、どのサフィックスが重要かという点では、モデルに入力を分類させるよう促すことが、たとえ内容を持たないラベルへの分類であっても、確実に優れている。無関係な内容や単に注意を向けさせるだけのサフィックスはほとんど効果がない。この利得は、基準の名称ではなく分類形式に由来する。内容を持たないサフィックスは、実際の悪性／良性の基準を持つサフィックスと同等であり、基準は厳しい閾値においてのみ精度を追加する。これは単一位置の読み出しによる人為的な結果ではない。この効果は、本番環境で用いられる多位置プーリングのプローブ（attention、multi-max、MLP）にも及ぶが、そこでの最良のサフィックスは読み出し方式に依存する。KVキャッシュのフォークを通じて提供されるため、あらゆる活性化プローブ型監視器に対する低コストの差し替えとして使えるが、自動的に常に効果があるわけではない。どのサフィックスが役立つか、またどの程度役立つかは、モデルと読み出し方式に依存する。",
+    "nextReads": [
+      {
+        "label": "Representation Engineering: A Top-Down Approach to AI Transparency (2023)",
+        "id": "2310.01405"
+      },
+      {
+        "label": "Discovering Latent Knowledge in Language Models Without Supervision (2022)",
+        "id": "2212.03827"
+      },
+      {
+        "label": "Universal and Transferable Adversarial Attacks on Aligned Language Models (2023)",
+        "id": "2307.15043"
+      }
+    ]
+  },
+  "2610.02399v1": {
+    "titleJa": "VisAudit：視覚的診断と修復のためのマルチモーダルエージェントの評価",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "VisAudit",
+    "datasets": [
+      "VisAudit"
+    ],
+    "what": "描画済みのグラフに対し、マルチモーダルエージェントが欠陥を自律的に診断・修復・検証できるかを評価するベンチマークVisAuditを提案している。21種類のグラフ型と10種類の欠陥カテゴリにわたる1,900件の欠陥事例と、300件の当初は正しいグラフを含む。",
+    "whatEn": "Proposes VisAudit, a benchmark for evaluating whether multimodal agents can diagnose, repair, and verify defects in rendered charts, containing 1,900 flawed instances across 21 chart types and 10 flaw categories, plus 300 initially correct charts.",
+    "novel": "著者らは、グラフ生成、指示に基づく編集、欠陥検出といった個別の能力ではなく、自律的なレビュー（診断、修復、検証）を評価対象とした点を主張している。また、検証済みの元の可視化への制御された摂動によって欠陥を構築し、回復可能であることを品質管理で確保している。",
+    "novelEn": "The authors claim novelty in evaluating autonomous review (diagnosis, repair, and verification) rather than isolated capabilities, and in constructing flaws through controlled perturbations of validated source visualizations with quality control to ensure they are recoverable.",
+    "method": "描画されたグラフと、元データの表、意図された要約文、可視化コードなどの補助的な根拠が与えられると、エージェントは欠陥を反復的に診断し、可視化コードを修正して実行し、実行結果と視覚的フィードバックを確認して、介入が不要かどうかを判断する。3つのトラック（診断に基づく修復、自律的修復、オープンワールド検証）で構成される。",
+    "methodEn": "Given a rendered chart and auxiliary evidence (source data table, intended summary, visualization code), an agent iteratively diagnoses defects, edits and executes code, inspects execution and visual feedback, and decides when no further intervention is needed; three tracks cover diagnosed repair, autonomous repair, and open-world verification.",
+    "validation": "欠陥のある事例は、検証済みの元の可視化への制御された摂動によって構築され、体系的な検証と人間に整合した品質管理により、注入された欠陥が利用可能な根拠から回復可能であることを確保したと述べている。評価された最強のモデルは、自律的修復の設定で欠陥のあるグラフを完全に修復できたのは47.4%にとどまると報告している。",
+    "validationEn": "Flawed instances are built by controlled perturbation of validated source visualizations, with systematic verification and human-aligned quality control; the strongest evaluated model fully recovers only 47.4% of flawed charts in the autonomous-repair setting.",
+    "discussion": "最も強いモデルでも、信頼できる自律的なレビューには大きな隔たりがあるとされている。アブストラクトは、評価したモデルの名称、欠陥カテゴリごとの内訳、評価指標の詳細、オープンワールド検証の結果を記載していない。",
+    "discussionEn": "Even the strongest evaluated model falls well short of reliable autonomous review; the abstract does not name the evaluated models, detail the per-category breakdown, or report open-world verification results.",
+    "abstractJa": "マルチモーダルエージェントはデータ可視化の作業でますます使われているが、自律的なレビューには依然として限界がある。人間と異なり、可視化が誤っていることを認識できず、何を変更すべきかを判断し、正しい内容を損なわずに修復し、介入が成功したかを検証することができない場合がある。既存のベンチマークは、グラフ生成、指示に基づく編集、欠陥検出といった、あらかじめ定められた個別の能力を主に評価しており、この自律的レビューの欠如を捉えられていない。本論文では、可視化の診断、修復、検証を評価するベンチマークVisAuditを導入する。描画されたグラフと、設定可能な補助的根拠（元データの表、意図されたテキスト要約、可視化コード）が与えられると、エージェントは潜在的な欠陥を反復的に診断し、可視化コードを修正・実行し、実行結果と視覚的フィードバックを検査して、さらなる介入が不要であるかを判断する。VisAuditは、診断に基づく修復、自律的修復、オープンワールド検証にまたがる3つのトラックを定義し、21種類のグラフ型と10種類の欠陥カテゴリにわたる1,900件の欠陥のある事例と、300件の当初は正しいグラフを含む。本ベンチマークは、検証済みの元の可視化に対する制御された摂動によって構築され、注入された欠陥が明確に定義され、利用可能な根拠から回復可能であることを確保するために、体系的な検証と人間に整合した品質管理を行っている。主要なマルチモーダルモデルによる実験は、信頼できる自律的レビューとの大きな隔たりを明らかにしている。評価された最強のモデルでも、自律的修復の設定において欠陥のあるグラフの47.4%しか完全には修復できない。",
+    "nextReads": [
+      {
+        "label": "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning (2022)",
+        "id": "2203.10244"
+      },
+      {
+        "label": "Visual Instruction Tuning (2023)",
+        "id": "2304.08485"
+      },
+      {
+        "label": "Chart-to-Text: Generating Natural Language Descriptions for Charts by Adapting the Transformer Model (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2610.02345v1": {
+    "titleJa": "カーネル・アンカー局所性正則化による固定ターゲット型異常検知器の収束崩壊の緩和",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "KAR",
+    "datasets": [
+      "ADBench"
+    ],
+    "what": "表形式データ向けの固定ターゲット型神経異常検知器において、最適化を進めると異常に対する残差信号が消失する「収束崩壊」を指摘している。局所性制約を課すため、カーネル回帰に対応する閉形式の手法KCMと、神経予測を訓練ターゲットのカーネル重み付き平均に近づける正則化項KARを提案している。",
+    "whatEn": "Identifies a convergence collapse in fixed-target neural anomaly detectors for tabular data, where better optimization removes the residual signal on anomalies, and proposes Kernel Contraction Matching (KCM) and the Kernel-Anchored Regularizer (KAR) to add a locality constraint.",
+    "novel": "著者らは、固定ターゲット型検知器の収束崩壊を構造的な問題として特徴づけ、有限帯域幅のNadaraya-Watson平滑化器に基づく学習不要のKCMを通じて神経検知器とカーネル回帰を結びつけた点、およびその橋渡しに基づいて神経予測を核重み付き平均に錨付けるKARを提案した点を主張している。",
+    "novelEn": "The authors claim to characterize the convergence collapse as structural, to bridge fixed-target neural detectors with kernel regression via the closed-form, training-free KCM, and to propose KAR, a regularizer that anchors neural predictions to kernel-weighted training targets.",
+    "method": "神経予測が、学習データの目標値のカーネル重み付き平均から逸脱することを罰する正則化項KARを導入する。その解析的な基盤として、固定ターゲット型検知器のカーネル回帰の類似物にあたる、有限帯域幅のNadaraya-Watson平滑化器KCMを定式化する。",
+    "methodEn": "Introduces KAR, which penalizes deviation of the neural prediction from a kernel-weighted average of training targets, grounded in KCM, the finite-bandwidth Nadaraya-Watson smoother that is the kernel-regression analog of fixed-target detectors.",
+    "validation": "ADBenchにおいて、KCMは確立された神経ベースラインに匹敵すると述べている。また、収束崩壊が起きやすいADBenchのデータセットと3つのバックボーンにわたり、KARは崩壊を緩和し、長時間の学習の下でAUROCを改善したと報告している。",
+    "validationEn": "On ADBench, KCM reportedly matches established neural baselines, and across collapse-prone ADBench datasets and three backbones, KAR mitigates collapse and improves AUROC under prolonged training.",
+    "discussion": "アブストラクトは、具体的なデータセット名、バックボーンの種類、AUROCの数値、学習時間の条件、計算コストの定量評価を記載していない。KCMについては、閉形式で学習が不要であり、CPUで効率的に動作するという記述にとどまる。",
+    "discussionEn": "The abstract does not name the specific datasets or backbones, report AUROC values, specify training durations, or quantify computational cost beyond describing KCM as closed-form, training-free, and CPU-efficient.",
+    "abstractJa": "表形式データ向けの異常検知器の一群は、二乗誤差損失の下で神経写像を固定ターゲットへ向けて学習し、テスト時の残差によって異常をスコアリングする。縮約マッチング（contraction matching）、一段階の整流フロー、再構成オートエンコーダはいずれもこの枠組みに当てはまる。我々は収束崩壊を特徴づける。すなわち、最適化を改善すると検知器が悪化する。収束時には、学習された写像は分布外であってもターゲットを追従するため、残差信号は正常データだけでなく異常においても消失する。したがってこれらの検知器は、信号を保持するために暗黙の非収束（早期停止や容量の上限）に依存している。我々はこれが構造的なものだと主張する。すなわち、有効な異常検知には、制約のない外挿を妨げる局所性制約が必要である。古典的な検知器（kNN、KDE、アイソレーションフォレスト、LOF）はこの局所性を明示的に課しているが、固定ターゲット型の神経検知器はそうしていない。固定ターゲット型検知器のカーネル回帰の類似物が、有限帯域幅のNadaraya-Watson平滑化器であることを示すことで、この関係を形式化し、これをカーネル対照マッチング（KCM）と呼ぶ。KCMは閉形式で、学習を必要とせず、CPU効率がよく、ADBenchにおいて確立された神経ベースラインに匹敵する。この橋渡しに基づき、神経予測と訓練ターゲットのカーネル重み付き平均との逸脱を罰するカーネル・アンカー正則化項（KAR）を導入する。収束崩壊が生じやすいADBenchのデータセットと3つのバックボーンにわたり、KARは崩壊を緩和し、長時間の学習の下でAUROCを改善する。",
+    "nextReads": [
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": "2206.09426"
+      },
+      {
+        "label": "Deep Semi-Supervised Anomaly Detection (2019)",
+        "id": "1906.02694"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  }
+}

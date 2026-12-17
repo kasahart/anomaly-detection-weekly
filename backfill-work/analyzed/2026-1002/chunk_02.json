@@ -1,0 +1,285 @@
+{
+  "2610.01168v1": {
+    "titleJa": "SHAD：時系列異常検知・説明可能性・解釈可能性のためのエンドツーエンドベンチマーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知ベンチマーク",
+    "taskEn": "Anomaly Detection Benchmark",
+    "proposedMethod": "SHAD",
+    "datasets": [
+      "SHAD"
+    ],
+    "what": "Scality社が運用する実世界の分散クラウドストレージシステムから収集した215の多変量・高次元時系列からなる、完全に注釈付けされたベンチマークSHADを提案している。検知、説明可能性、解釈可能性の各段階を評価する基準線を併せて提供している。",
+    "whatEn": "Introduces SHAD, a fully annotated benchmark of 215 multivariate, high-dimensional time series from real-world distributed cloud storage systems operated by Scality, and provides baseline evaluations covering detection, explainability, and interpretability.",
+    "novel": "著者らは、既存のベンチマークが検知精度に偏り、空間的な説明可能性や意味的注釈が乏しいという問題に対し、文脈情報を備えた実データのベンチマークを提供し、検知から凍結LLMによる解釈までTSADパイプライン全体を評価する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in providing a richly annotated real-world benchmark, and in evaluating the full TSAD pipeline (detection, dimension-level explainability, and LLM-based interpretability), whereas existing benchmarks focus mainly on detection accuracy.",
+    "method": "既存の異常検知器を提案データセットで評価し、各次元の寄与を異常スコアに基づいて測定することで説明可能性を検証する。さらに、凍結された大規模言語モデルのベースラインを用いて異常の局在化と解釈を調べる。",
+    "methodEn": "Benchmarks a range of existing anomaly detectors on the dataset, evaluates explainability by measuring each dimension's contribution to the anomaly score, and investigates frozen LLM baselines for localizing and interpreting anomalies.",
+    "validation": "215の多変量時系列から成るデータセットに対し、既存の検知器、説明可能性の評価、凍結LLMベースラインの解釈能力を評価したと述べている。具体的な数値結果はアブストラクトには記載されていない。",
+    "validationEn": "Baseline detectors, dimension-level attribution, and frozen LLM baselines are evaluated on the proposed dataset. Specific numerical results are not given in the abstract.",
+    "discussion": "アブストラクトは、3つの異常の系統の内容や重大度の定義、評価指標、ベースラインの具体的な性能については記載していない。データは単一の運用者（Scality）のシステム由来である点も、一般化の観点から留意が必要である（推察）。",
+    "discussionEn": "The abstract does not detail the three anomaly families, their severity definitions, evaluation metrics, or baseline performance. Since the data come from systems operated by a single company, generalization is an open question (an inference from the abstract).",
+    "abstractJa": "時系列異常検知（TSAD）への関心は、複雑な時系列データの利用可能性の高まりを背景に増している。この流れに伴い、多数の検知手法と、それらの性能を網羅的に評価するための多様なベンチマークが開発されてきた。しかし、既存の検知器の多くは、文脈的な領域情報に依然として無関心であり、説明可能性と解釈可能性を見落としている。その主な理由の一つは、現行のベンチマークが主に検知精度に焦点を当てており、空間的な説明可能性を評価するものはごくわずかであることにある。さらに、人間が理解できる異常の解釈を生成するための、十分に豊富な意味的注釈を備えたベンチマークは現在存在しない。これらの限界に対処するため、我々はSHAD（Scality High-dimensional Anomaly Detection benchmark）を導入する。これは、Scality社が運用する実世界の分散クラウドストレージシステムから収集された215の多変量・高次元時系列から構成される、完全に注釈付けされたベンチマークである。提案するデータセットは、重大度の異なる3つの系統の異常を網羅した豊かな文脈情報を含む。さらなる貢献として、TSADパイプラインのすべての段階を網羅する、検知、説明可能性、解釈可能性のための基準的な評価を提供し、今後の研究の基盤を築く。検知については、幅広い既存の異常検知器をベンチマークし、提案する実世界データセット上での有効性を検証する。次に、生成された異常スコアにおける各次元の寄与を測定することで、正確な異常の帰属を提供できるかを評価する形で説明可能性を検討する。最後に、解釈可能性について、凍結された大規模言語モデル（LLM）のベースラインが異常を局在化し解釈する上での有効性を調べる。",
+    "nextReads": [
+      {
+        "label": "TSB-AD: Towards a Reliable Time-Series Anomaly Detection Benchmark (2024)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models Are Zero-Shot Time Series Forecasters (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2610.01096v1": {
+    "titleJa": "データセットの同一性であって新規性ではない：OOD検知における過大評価の源",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ImageNet",
+      "CIFAR-100"
+    ],
+    "what": "事後的（post-hoc）なOOD検知器が、保持用のOODデータを用いて適合される際に、新規性ではなくOODデータセットの同一性を学習してしまうことで、報告される性能向上が過大評価される（インフレーション）ことを示している。OODデータセット全体を保留する評価によりそのギャップを測定し、ImageNetおよびCIFAR-100のバックボーンで検証している。",
+    "whatEn": "Shows that post-hoc OOD detectors fitted using a held-out OOD dataset can learn which dataset they are looking at rather than novelty, inflating reported gains. The inflation is measured by holding out the entire OOD dataset, across combiners on ImageNet and CIFAR-100 backbones.",
+    "novel": "著者らは、通常のプロトコル（同じOODデータの一部を保留する検証）では過大評価が検出されないことを示し、OOD全体を保留することでそのギャップを測るという評価手法を提案した点を新規性として主張している。また、インフレーションを閉形式で説明し、適合前に計算できるとしている。",
+    "novelEn": "The authors claim novelty in showing that the usual protocol, which validates on held-out samples of the same OOD dataset, cannot detect dataset-identity learning, and in measuring the inflation by holding out the whole OOD dataset. They also present a closed-form account that predicts which fits will inflate.",
+    "method": "入力がクラスの同一性を露わにするかという性質を変えた2つの対照実験を用い、OODデータ全体を保留する評価によりインフレーションを測定する。さらに、適合のための行列から、インフレーションが生じる条件を計算できる閉形式を導出している。",
+    "methodEn": "Measures inflation by holding out the entire OOD dataset rather than a sample, uses two controls that vary whether the input exposes class identity, and derives a closed form that computes the inflation from the fitting rows, so that inflating fits can be identified without the hold-out protocol.",
+    "validation": "ImageNetとCIFAR-100のバックボーンで、様々なコンバイナ（結合器）を対象に検証している。報告された利得の大部分はデータセットの同一性に由来し、フィット規模の増大ではこの影響は消えないとしている。また、通常の検証で得られた利得の多くは、保留したOODデータ全体で評価すると再現されないと報告している。",
+    "validationEn": "Evaluated across a range of combiners on ImageNet and CIFAR-100 backbones. Most of the gain reported under the usual protocol is attributed to dataset identity rather than novelty, and the effect is reported to persist regardless of fit size. On one benchmark, the surviving gain falls while the reported gain rises.",
+    "discussion": "アブストラクトは、検証で用いたコンバイナの具体的な一覧や、他のOODデータセットおよび他のバックボーン・アーキテクチャへの一般化については明示していない。例外として、既定の定数（指定された検証データセットで選ばれる定数）のみが保持されると述べている。",
+    "discussionEn": "The abstract does not explicitly list the combiners tested or address generalization to other OOD datasets and backbone architectures. It notes that only the single constant chosen on a designated validation dataset survives the hold-out protocol.",
+    "abstractJa": "事後的なOOD（分布外）検知器は、学習済み分類器の活性を読み取り、スコアを返す。そのスコアは学習データ上で適合されるが、ベンチマークは適合のために用いる第二のOODデータを提供する。定数を調整する検知器もあれば、特徴空間内の方向を適合させたり、柔軟な結合器を学習させたりして、利用可能な残りの利得として到達した数値を報告するものもある。こうした適合はいずれも、同じOODデータセットの保留サンプルで検証される。この検証は個々の画像の暗記を排除するが、そのデータセット自体がどれであるかを学習してしまった適合については何も示さない。そして、ある一つのOODデータセットを認識する方向は、新規性そのものを捉えていなくても、この検証をそのまま通過してしまう。実務者が導入する検知器は、適合に用いられなかった出所のOODデータに遭遇するため、その差が報告された数値の価値を左右する。本研究では、サンプルではなくOODデータセット全体を保留することでこの差を測定し、そのギャップをインフレーションと呼ぶ。ImageNetおよびCIFAR-100のバックボーン上で、様々な結合器にわたってこれを読み取る。通常のプロトコルで報告される利得の大部分は、新規性ではなくデータセットの同一性であることが判明した。適合の規模はどの程度が残るかを変えないため、効果は通常の過学習ではない。その割合は代わりに、入力がクラスの同一性を露わにするかどうかに依存し、その性質だけを変える二つの対照実験が、両ベンチマークのすべてのバックボーンでインフレーションを分離する。閉形式がこの効果を説明し、適合に用いる行（fitting rows）からそれを計算するため、実務者は保留プロトコルを実行せずともどの適合がインフレーションを起こすかを判断できる。これらの適合のうち一つだけが残る。すなわち、分野が既に指定された検証データセットで選んでいる単一の定数である。それを上回るものは、保留プロトコルが返さない利得を報告しており、一方のベンチマークでは、残るものが下がる一方で報告されるものは上昇する。",
+    "nextReads": [
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "ODIN: Enhancing the Reliability of Out-of-distribution Image Detection in Neural Networks (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2610.01079v1": {
+    "titleJa": "Jev-IDS：ネットワーク侵入検知のためのSystem One Model",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "JEV-IDS",
+    "datasets": [
+      "NSL-KDD"
+    ],
+    "what": "Jev System One Model（SOM）を基盤とする、ラベルが少ない状況でゼロデイ侵入を検知するためのオープンな汎用NIDS「JEV-IDS」を提案している。フロー記録を1リクエストに1フローずつ直列化し、攻撃確率と有限の選択肢からなるトラフィック分類の二つを問う。",
+    "whatEn": "Presents JEV-IDS, an open general-purpose network intrusion detection system based on the Jev System One Model (SOM) for detecting zero-day intrusions under label scarcity. Each request serializes one flow and asks for a binary attack probability and a finite-choice traffic category.",
+    "novel": "著者らは、学習データを大量に必要とする従来の機械学習IDSや、推論コストが高く出力の制約が弱いLLMベースの検知とは異なり、フロー記録を直接解析する低コストな大規模モデルの利用を提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using a System One Model that analyzes flow records directly, positioned against conventional ML IDS that need large labeled data and LLM-based detection with higher cost and less constrained outputs.",
+    "method": "フロー記録を一件ずつ直列化して問い合わせ、2つの出力（二値の攻撃確率と有限の選択肢からなる攻撃カテゴリ）を得る。パラメータkを変えて性能を比較しているが、kの意味はアブストラクトでは定義されていない。",
+    "methodEn": "Serializes one flow per request and asks the model for a binary attack probability and a finite-choice traffic category, comparing performance at different values of k.",
+    "validation": "k=1の条件で、GPT-5.6 Lunaと比べて4.8倍高速かつ3.8倍安価で、新規攻撃の再現率が1.5倍高かったと報告している。また低データのRandom Forestと比べて誤警報が15分の1だった。NSL-KDDの300フローのパイロット分割の5,400判定では、F1スコア0.859、適合率0.941、再現率0.790、新規攻撃の再現率0.838を達成したとしている。k=2ではF1スコアが0.839に低下した。",
+    "validationEn": "At k=1, reportedly 4.8 times faster and 3.8 times cheaper than GPT-5.6 Luna, with 1.5 times higher novel-attack recall, and 15 times fewer false alarms than a low-data Random Forest. On a 300-flow NSL-KDD pilot split (5,400 decisions), F1-score 0.859, precision 0.941, recall 0.790, and novel-attack recall 0.838 are reported; increasing k to 2 reduced F1 to 0.839.",
+    "discussion": "評価はNSL-KDDの300フローという小規模なパイロット分割で行われており、結果の一般化には限界がある。アブストラクトは、kが何を指すのか（例：提示する例の数）と、比較対象のGPT-5.6 Lunaの詳細な設定を明示していない。",
+    "discussionEn": "The evaluation uses a small 300-flow pilot split of NSL-KDD, which limits generalization. The abstract does not define k or detail the configuration of the GPT-5.6 Luna comparison.",
+    "abstractJa": "機械学習に基づくネットワーク侵入検知システム（IDS）は、大規模なラベル付きデータセットとタスク固有の学習に依存する。一方、大規模言語モデル（LLM）による検知はフロー記録を直接解析できるが、推論コストと遅延が大きく、出力の制約も弱い。本論文は、ラベルが少ない状況でゼロデイ侵入を検知することを目的とした、Jev System One Model（SOM）に基づくオープンな汎用NIDS「JEV-IDS」を提示する。JEV-IDSは、リクエストごとに一つのフローを直列化し、JEVに二つの問いを投げかける。すなわち、攻撃である確率（二値）と、有限の選択肢からなるトラフィックのカテゴリである。結果として、k=1のとき、JEVはGPT-5.6 Lunaの4.8倍高速で3.8倍安価であり、新規攻撃の再現率は1.5倍高かった。また、低データのRandom Forestと比べて誤警報が15倍少なかった。NSL-KDDの300フローのパイロット分割における5,400の判定では、JEVはF1スコア0.859、適合率0.941、再現率0.790、新規攻撃の再現率0.838を達成した。kを2に増やすと、F1スコアは0.839に低下した。",
+    "nextReads": [
+      {
+        "label": "A Detailed Analysis of the KDD CUP 99 Data Set (2009)",
+        "id": null
+      },
+      {
+        "label": "NSL-KDD: A New Data Set for Network Intrusion Detection (2009)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models for Cyber Security: A Systematic Literature Review (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2610.00978v1": {
+    "titleJa": "汎用表現、専門検知：時系列異常検知のためのTS-Router",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "時系列異常検知",
+    "taskEn": "Time-Series Anomaly Detection",
+    "proposedMethod": "TS-Router",
+    "datasets": [],
+    "what": "事前学習済みの時系列表現から、異種の異常検知器の相対的な適性を推定し、各対象系列に適した専門検知器を選択する「汎用表現・専門検知」の枠組みTS-Routerを提案している。実ラベルではなく、ラベル付きのシミュレーションタスクから得た軟らかい適性の教師信号を用いる。",
+    "whatEn": "Proposes TS-Router, a generalist-representation, specialist-detection framework that estimates the relative competence of heterogeneous anomaly detectors from pretrained temporal representations and selects suitable specialists for each target series, using soft competence supervision derived from simulated labeled tasks.",
+    "novel": "著者らは、基盤モデルを普遍的な異常基準を課すために用いるのではなく、特化した異常基準を調整するために用いるという視点の転換を主張している。実際の課題のラベルを使わずに適性を推定する点も新規性として挙げている。",
+    "novelEn": "The authors claim novelty in using foundation models to coordinate specialized anomaly criteria rather than imposing a single universal one, and in estimating specialist competence without real-task performance labels.",
+    "method": "事前学習済みの時系列表現から、異種の異常検知器の相対的な適性を推定し、各対象系列について適切な専門検知器を選ぶ。適性の教師信号はラベル付きのシミュレーションタスク上の専門検知器の相対性能から導き、展開時は選ばれた専門検知器のみを対象系列上で教師なしに適合させる。",
+    "methodEn": "Estimates the relative competence of heterogeneous anomaly detectors from pretrained temporal representations and selects specialists per target series. Soft competence supervision is derived from specialists' relative performance on labeled simulated tasks, and at deployment only the selected specialists are fitted unsupervised on the target series.",
+    "validation": "16の実世界ベンチマークと4つの補完的な評価指標にわたり、平均順位が全体で最良だったと報告している。凍結された複数の時系列基盤モデルのエンコーダを用いた制御実験により、事前学習表現が適性の推定と適応的な専門検知器の選択に有用であることを支持したとしている。",
+    "validationEn": "Across 16 real-world benchmarks and four complementary metrics, TS-Router reportedly achieves the best overall average rank. Controlled ablations with multiple frozen TSFM encoders are reported to support the use of pretrained representations for competence estimation and adaptive specialist selection.",
+    "discussion": "アブストラクトは、Top-k集合の適性の後悔（regret）に関する理論的な上界を示しているが、その条件（表現の被覆と条件付き適性の安定性）が現実のデータで満たされる程度は示されていない。シミュレーションタスクと実タスクの間のずれについても述べられていない。",
+    "discussionEn": "The abstract gives a bound on Top-k set-competence regret under representation coverage and conditional competence stability, but does not show how well these conditions hold on real data. The gap between simulated and real labeled tasks is not discussed.",
+    "abstractJa": "時系列異常検知（TSAD）は、データセット間で汎化することが難しい。その理由は、異種の時間的動態が異なる正常性の概念を含意し、異なる検知基準を好むためである。時系列基盤モデル（TSFM）は転移可能な表現を提供するが、それを固定の異常スコアリング機構と結びつけると、この変動を見落とす可能性がある。この動機から、基盤モデルに基づくTSADについて、普遍的な一つの基準を直接押し付けるのではなく、基盤モデルを特化した異常基準を調整するために用いるという別の視点が導かれる。この見方に基づき、我々はTS-Routerを提案する。これは、事前学習済みの時間的表現から異種の異常検知器の相対的な適性を推定し、各対象系列に適した専門検知器を選択する、「汎用表現・専門検知」の枠組みである。実タスクにおける専門検知器の性能ラベルへの依存を避けるため、ラベル付きのシミュレーションタスク上での専門検知器の相対性能から、軟らかい適性の教師信号を導く。展開時のルーティングには対象の異常ラベルを必要とせず、選択された専門検知器のみを対象系列上で教師なしに適合させる。Top-k集合の適性の後悔（regret）を、表現の被覆と条件付き適性の安定性のもとで上から抑える。16の実世界ベンチマークと4つの補完的な評価指標にわたり、TS-Routerは全体として最良の平均順位を達成する。複数の凍結されたTSFMエンコーダを用いた制御されたアブレーションは、適性の推定と適応的な専門検知器の選択に事前学習表現を用いることを支持する。コードはhttps://anonymous.4open.science/r/TS-Router-D8FF で公開されている。",
+    "nextReads": [
+      {
+        "label": "TSB-AD: Towards a Reliable Time-Series Anomaly Detection Benchmark (2024)",
+        "id": null
+      },
+      {
+        "label": "Mixture of Experts: A Literature Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Timer: Generative Pre-trained Transformers Are Large Time Series Models (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2610.02255v1": {
+    "titleJa": "MACTS-EM：創発的メモリを備えたマルチエージェント協調時系列予測",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列予測",
+    "taskEn": "Time Series Forecasting",
+    "proposedMethod": "MACTS-EM",
+    "datasets": [],
+    "what": "専門化された複数のエージェントが協調して時系列予測を行うフレームワークMACTS-EMを提案している。異常検知、因果推論、不確実性の定量化などを担うエージェントに、メタ認知層による動的な割り当て、創発的メモリ、マルチモーダルな文脈統合、敵対的な頑健性の要素を組み合わせている。",
+    "whatEn": "Proposes MACTS-EM, a framework in which specialised agents collaborate on time series forecasting, combining domain-specialised agents (for pattern recognition, anomaly detection, causal inference, and uncertainty quantification), a meta-cognitive allocation layer, an emergent memory mechanism, multimodal context integration, and adversarial robustness components.",
+    "novel": "著者らは、予測のための専門エージェントの協調、動的な割り当てを行うメタ認知層、領域をまたいだパターン転移を可能にする創発的メモリを組み合わせたエージェント型の枠組みを新規性として主張している。",
+    "novelEn": "The authors claim novelty in an agentic framework that combines collaborating specialist forecasting agents, a meta-cognitive layer for dynamic agent allocation, and an emergent memory mechanism enabling cross-domain pattern transfer.",
+    "method": "異常検知、因果推論、不確実性の定量化などを担う領域特化エージェントを、メタ認知層で動的に割り当て、創発的メモリにより領域間のパターンを転移させる。さらに、マルチモーダルな文脈情報を統合し、敵対的な頑健性の構成要素を加える。",
+    "methodEn": "Domain-specialised agents for pattern recognition, anomaly detection, causal inference, and uncertainty quantification are dynamically allocated by a meta-cognitive layer, with an emergent memory mechanism enabling cross-domain pattern transfer, multimodal context integration, and adversarial robustness components.",
+    "validation": "金融市場、気候パターン、エネルギー消費、パンデミックの伝播という4領域での評価で、ほとんどの場面で既存手法を上回ると報告している。予測精度は8〜12%、ゼロショット転移は22〜27%、レジーム変化時の耐性は16〜21%、分布変化後の回復は15〜18%改善したと述べている。",
+    "validationEn": "Evaluated across financial markets, climate patterns, energy consumption, and pandemic propagation, MACTS-EM reportedly outperforms existing approaches in most scenarios, with reported improvements of 8-12% in forecasting accuracy, 22-27% in zero-shot transfer, 16-21% in resilience during regime shifts, and 15-18% in recovery after distribution shifts.",
+    "discussion": "アブストラクトは、使用したデータセットの名称、比較対象の既存手法、評価指標の定義、改善率の統計的な有意性や計算コストを示していない。「ほとんどの場面で」という表現が、どの場面で劣るのかも明らかにされていない。",
+    "discussionEn": "The abstract does not name the datasets, the baseline methods, the metric definitions, or the statistical significance and compute cost of the reported improvements, and it does not say in which scenarios the method fails to outperform.",
+    "abstractJa": "時系列予測は、多くの領域にわたる重要な課題であり続けている。大きな進展があったにもかかわらず、既存の手法は、レジーム変化、領域をまたいだ知識の転移、マルチモーダルなデータの統合といった複雑な現象に苦戦している。本論文は、専門化されたエージェントが協調して優れた予測性能を達成する新たな枠組み、創発的メモリを備えたマルチエージェント協調時系列予測（MACTS-EM）を提示する。MACTS-EMのアーキテクチャは、(1) パターン認識、異常検知、因果推論、不確実性の定量化のための領域特化型予測エージェント、(2) 動的なエージェント割り当てのためのメタ認知層、(3) 領域をまたいだパターン転移を可能にする創発的メモリの仕組み、(4) マルチモーダルな文脈統合、(5) 敵対的な頑健性の構成要素を統合する。金融市場、気候パターン、エネルギー消費、パンデミックの伝播にわたる評価により、MACTS-EMは多くの場面で既存のアプローチを上回ることが示され、予測精度が8〜12%、ゼロショット転移能力が22〜27%優れ、レジーム変化時の耐性が16〜21%向上し、分布変化後の回復が15〜18%速くなった。本研究の知見は、時系列予測における協調的でエージェント型のアプローチが、従来のアーキテクチャを超える有望な方向性であることを示唆しており、特に多解像度の時間的理解と文脈への適応を要する複雑な実世界のシナリオにおいて有望である。",
+    "nextReads": [
+      {
+        "label": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "Multi-Agent Collaboration Mechanisms: A Survey of LLMs (2025)",
+        "id": null
+      },
+      {
+        "label": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2610.00519v1": {
+    "titleJa": "Harbormaster：証拠ゲート型でリプレイに安全な海上異常検知システム（AWS上）",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "海上異常検知",
+    "taskEn": "Maritime Anomaly Detection",
+    "proposedMethod": "Harbormaster",
+    "datasets": [
+      "AIS"
+    ],
+    "what": "AWS上に構築された、AIS（自動船舶識別装置）の位置報告を対象とする海上異常検知システムHarbormasterを提案している。物理チェックを学習モデルより先に実行し、PostgreSQLの変更ログを冪等に投影するDynamoDB読み取りストアと、ログ順序番号（LSN）によるガードを備える。",
+    "whatEn": "Describes Harbormaster, a production-shaped maritime anomaly detection system on AWS for AIS position reports. Physics checks run before any learned model, and a DynamoDB read store is an idempotent projection of PostgreSQL guarded by log sequence numbers.",
+    "novel": "著者らは、学習モデルの前に物理的整合性チェックを行うこと、変更ログのリプレイに対して安全な投影を保証すること、そして候補モデルをホールドアウトゲートとシャドウ比較の後にカナリア展開する運用の仕組みを新規性として主張している。",
+    "novelEn": "The authors claim novelty in running physics checks before learned models, in an idempotent LSN-guarded projection that is safe under replay of the change log, and in a gated canary rollout with holdout and shadow comparison and burn-rate checks.",
+    "method": "AIS報告の各々に対してまず物理チェックを実行し、その後に学習モデルを適用する。PostgreSQLの変更ログを、LSNによるガード付きでDynamoDBへ冪等に投影する。候補モデルは、ホールドアウトゲートとシャドウ比較を通過してからカナリアで展開し、各段階でバーンレートを確認する。",
+    "methodEn": "Runs physics checks on every AIS report before any learned model, projects the PostgreSQL change log idempotently into DynamoDB with an LSN guard on every write, and rolls out candidate models only after a holdout gate and shadow comparison, with a burn-rate check on each canary step.",
+    "validation": "境界付きのAWS環境で、1時間のソークテストにより36,000リクエスト中35,999件がHTTP 200を返し、クライアント側の95パーセンタイル遅延は142.751msだったと報告している。別の900秒の実行では、ストリーム経路が毎秒400レコードのバーストを受け、コンシューマ遅延が後にゼロへ戻ったとしている。さらに、リプレイの任意の接頭辞・接尾辞を再生しても、各投影キーは最も高く適用されたLSNの値に収束すると論文は証明したと述べている。",
+    "validationEn": "In a bounded AWS window, a one-hour soak returned 35,999 HTTP 200 responses to 36,000 requests with a p95 client latency of 142.751 ms, and a separate 900-second run showed the stream path handling a 400 records/s burst with consumer lag draining to zero. The paper states that replaying any prefix or suffix of the change log leaves each projected key at its highest applied LSN value, which it presents as a proven result.",
+    "discussion": "アブストラクトは、この結果が及ばない効果（繰り返されるキャッシュ無効化や監査行の重複など）を明示している。また、論文で扱われない設計部分が存在し、それらは実装されていないと述べている。性能数値は限定された環境の測定値であり、一般的な負荷での性能は示されていない。",
+    "discussionEn": "The abstract explicitly notes effects the replay result does not cover, such as repeated cache invalidations and repeated audit rows, and says the paper lists design parts that were never built. The performance numbers come from bounded AWS measurements and do not establish performance under general load.",
+    "abstractJa": "船舶はAIS（Automatic Identification System：自動船舶識別装置）によって自らの位置を放送するが、その報告は虚偽であったり欠落していたりすることがある。異常警報に基づいて行動する運用者にとって、その警報は帰属が明確で、レビュー可能で、障害後に回復可能である必要がある。本論文は、以下の三つの規則に従う、AWS上の本番環境を想定したシステムHarbormasterを記述する。学習モデルが実行される前に、すべての報告に対して物理チェックが実行される。DynamoDBの読み取りストアはPostgreSQLの冪等な投影であり、その各変更に対するログ順序番号（LSN）のガードが、その書き込みすべてを保護する。候補モデルは、カナリアがトラフィックを受ける前に、ホールドアウトゲートとシャドウ比較を通過しなければならず、カナリアの各ステップはバーンレートのチェックによって保護される。本論文は、変更ログの任意の接頭辞または接尾辞をリプレイしても、各投影キーは最も高く適用されたLSNの値に留まることを証明する。また、この結果がカバーしない効果、例えば繰り返されるキャッシュ無効化や繰り返される監査行についても言及している。境界付きのAWS環境では、1時間のソーク試験が36,000リクエストに対して35,999件のHTTP 200応答を返し、95パーセンタイルのクライアント遅延は142.751 msであった。別の境界付きAWS実行（900秒）では、ストリーム経路が毎秒400レコードのバーストを受け、そのコンシューマ遅延は後にゼロまで減少した。本論文の数値はすべて、それがどこで測定されたかを示すラベルを伴っており、構築されなかった設計の部分も列挙している。",
+    "nextReads": [
+      {
+        "label": "Kafka: A Distributed Messaging System for Log Processing (2011)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection for Maritime Vessel Trajectories: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Designing Data-Intensive Applications (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2609.40071v1": {
+    "titleJa": "デジタルツイン・トポロジーに基づく時系列基盤モデルの予知保全への適用",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "余寿命予測",
+    "taskEn": "Remaining Useful Life Prediction",
+    "proposedMethod": null,
+    "datasets": [
+      "C-MAPSS"
+    ],
+    "what": "凍結された時系列基盤モデル（TSFM）をデジタルツインの情報に基づく位相的制約で条件付けする融合手法を提案し、C-MAPSSデータセット上で余寿命（RUL）予測を行うことで、デジタルツインに由来する表現を組み込んだ凍結TSFMの有用性を検討している。",
+    "whatEn": "Benchmarks five time-series foundation models with frozen backbones on RUL prediction using C-MAPSS, and proposes a topology-informed fusion in which asset-structure constraints from a digital twin shape cross-attention, assessed with an ablation study.",
+    "novel": "著者らは、事前学習、対象タスクへの適応、デジタルツイン由来の表現という3つの要素の寄与と相互補完性を分離して調べたこと、そして資産の構造から導いた位相的制約を交差注意に組み込んだ融合が、制約のない全結合の相互作用より優れることを示したことを新規性として主張している。",
+    "novelEn": "The authors claim novelty in isolating the contributions of pretrained weights, target-task adaptation, and digital-twin-derived representations, and in showing that topology-constrained cross-attention outperforms unconstrained all-to-all fusion.",
+    "method": "凍結された5つのTSFMを、C-MAPSSのRUL回帰に用いる。デジタルツインが保持する情報モデルから導いた資産の位相的制約によって交差注意を制限し、物理システムの局所的な接続性を反映した融合表現を得る。",
+    "methodEn": "Benchmarks five frozen TSFM backbones on C-MAPSS RUL regression, then constrains cross-attention with topological constraints derived from the asset structure stored in the digital twin's information models, so fused representations respect local connectivity.",
+    "validation": "C-MAPSSのサブセットにおいて、多変量のアーキテクチャが、特に動作条件が変動する場合に単変量のものを大きく上回ったと報告している。アブレーション研究により、3つの情報源が冗長ではなく相補的であることを示し、位相制約付きの注意は制約のない融合をわずかな差で上回ったとしている。",
+    "validationEn": "On C-MAPSS, multivariate architectures reportedly substantially outperform univariate ones, particularly under varying operating conditions. An ablation across C-MAPSS subsets reports that the three sources are complementary rather than redundant, and topology-constrained attention outperforms unconstrained fusion, though by a small margin.",
+    "discussion": "アブストラクトは、位相制約付き融合が制約なしの融合をわずかな差でしか上回らないことを認めている。また、凍結TSFMが最先端の専用モデルを「競争的であるか、場合によっては上回る」と述べるにとどまり、具体的な比較指標や差は示していない。",
+    "discussionEn": "The abstract concedes that topology-constrained fusion outperforms unconstrained fusion only by a small margin, and says the frozen TSFM remains competitive with or in some cases exceeds state-of-the-art performance without giving the specific comparison values.",
+    "abstractJa": "デジタルツインは、時系列データに依存する下流の分析タスクをますます支えるようになっており、スケーラブルな基幹モデルとして時系列基盤モデル（TSFM）への関心を高めている。しかし、TSFMは主に時間的な継続（予測）のために事前学習されており、回帰などの未見のタスクでは性能が振るわないことが多い。また、デジタルツインの文脈において、最先端の専用モデルとの体系的な実証比較は限られている。本論文は三つの貢献を行う。第一に、凍結された五つのよく知られたTSFMを、C-MAPSSデータセットを用いた余寿命（RUL）予測でベンチマークし、多変量アーキテクチャが、特に動作条件が変動する場合に、単変量のものを大きく上回ることを見出す。この結果は、より深い問いを提起する。すなわち、事前学習された重み、対象タスクへの適応、デジタルツイン由来の表現によって、チャネル間の依存関係をモデル化できるとき、それぞれがどの程度寄与し、それらは相補的なのか。第二に、資産の構造（デジタルツインが情報モデルの中に保持する）から導かれる位相的制約が交差注意を明示的に形作る、位相に基づく融合アプローチを提案する。これにより、融合された表現は、制約のない全対全の相互作用に頼るのではなく、物理システムの局所的な接続性を尊重する。第三に、運用上の複雑さが異なるC-MAPSSのサブセット全体で、これら三つの情報源とその相互作用を分離するアブレーション研究を行う。その結果、情報源は冗長ではなく相補的であり、位相制約付きの注意は制約のない融合を、わずかな差ではあるものの上回ることが示された。これにより、デジタルツインの表現を取り入れた凍結TSFMは、この回帰タスクにおいて競争力を保ち、場合によっては最先端の性能を超えることができる。",
+    "nextReads": [
+      {
+        "label": "Large Language Models Are Zero-Shot Time Series Forecasters (2023)",
+        "id": null
+      },
+      {
+        "label": "Chronos: Learning the Language of Time Series (2024)",
+        "id": null
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2609.39843v1": {
+    "titleJa": "BayesNDE：ニューラル密度推定のためのベイズ生成モデル",
+    "domain": "general",
+    "setting": null,
+    "task": "密度推定",
+    "taskEn": "Density Estimation",
+    "proposedMethod": "BayesNDE",
+    "datasets": [],
+    "what": "可逆ネットワークやヤコビアン行列式の計算を必要とせずに、ベイズ生成モデルを用いて密度を評価するニューラル密度推定器BayesNDEを提案している。観測ごとに標本固有の潜在事後分布から適応的な提案分布を構成し、ブリッジサンプリングにより密度を推定する。",
+    "whatEn": "Proposes BayesNDE, a neural density estimator based on Bayesian generative modeling that evaluates density without invertible networks or Jacobian determinants, using a sample-specific latent posterior to build an adaptive proposal and bridge sampling to estimate the density.",
+    "novel": "著者らは、可逆ネットワークやヤコビアン行列式を必要としない密度評価の仕組みと、観測ごとの適応的な提案分布を用いたブリッジサンプリングによる推定を組み合わせた点を新規性として主張している。実データでは異常検知の改善も示されたとしている。",
+    "novelEn": "The authors claim novelty in evaluating density without invertible networks or Jacobian determinants, using an observation-specific adaptive proposal combined with bridge sampling, and report improved anomaly detection on real-world datasets.",
+    "method": "観測ごとに標本固有の潜在事後分布を推論して適応的な提案分布を作り、その提案分布からのサンプルと別途得た事後サンプルをブリッジサンプリングで組み合わせて密度を推定する。",
+    "methodEn": "For each observation, infers a sample-specific latent posterior to construct an adaptive proposal, then combines samples from this proposal with separate posterior samples via bridge sampling to estimate the density.",
+    "validation": "非線形で多峰性の合成データセットで、最先端のニューラル密度推定器と比べて密度値の推定と密度構造の再現が改善したと報告している。実世界データへの適用では、異常検知の改善も示されたとしている。具体的な数値はアブストラクトには記載されていない。",
+    "validationEn": "Experiments on nonlinear and multimodal synthetic datasets reportedly show improved density-value estimation and better recovery of density structure compared with state-of-the-art neural density estimators. Applications to real-world datasets reportedly show improved anomaly detection. Specific numbers are not given in the abstract.",
+    "discussion": "アブストラクトは、使用した実世界データセットの名称、異常検知の評価指標、比較した最先端手法の具体的な設定、ブリッジサンプリングに伴う計算コストを示していない。",
+    "discussionEn": "The abstract does not name the real-world datasets or the anomaly detection metrics, does not specify the state-of-the-art baselines, and does not report the computational cost of bridge sampling.",
+    "abstractJa": "密度推定は、統計学と機械学習における基本的な問題である。本研究では、ベイズ生成モデリングに基づくニューラル密度推定器BayesNDEを提案する。BayesNDEは、可逆ネットワークやヤコビアン行列式の計算を必要とせずに、ベイズ生成モデルを学習しその密度を評価する。各観測について、標本固有の潜在事後分布を推論して適応的な提案分布を構成し、密度の寄与が大きい領域に計算を集中させる。ブリッジサンプリングは、その提案分布からのサンプルと、別に得られた事後サンプルを組み合わせて密度を推定する。非線形かつ多峰性の合成データセットでの実験では、最先端のニューラル密度推定器と比べて、密度値の推定と密度構造の再現が改善することが示された。実世界データへの応用では、異常検知の改善がさらに示された。これらの結果は、BayesNDEが柔軟で効果的なニューラル密度推定器であり、事後推論によって生成モデルを密度推定のための道具に転換できることを示している。コードとチュートリアルはhttps://github.com/liuq-lab/BayesNDE で公開されている。",
+    "nextReads": [
+      {
+        "label": "Masked Autoregressive Flow for Density Estimation (2017)",
+        "id": null
+      },
+      {
+        "label": "Bridge Sampling for Marginal Likelihood Estimation (2002)",
+        "id": null
+      },
+      {
+        "label": "Auto-Encoding Variational Bayes (2014)",
+        "id": null
+      }
+    ]
+  }
+}

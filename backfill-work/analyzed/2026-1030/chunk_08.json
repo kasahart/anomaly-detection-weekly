@@ -1,0 +1,286 @@
+{
+  "2610.32438v1": {
+    "titleJa": "長期LoRaWANネットワークのデータ品質監査と温湿度の二変量解析：異常検知、PCA、クラスタリング、機械学習",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "データ品質監査",
+    "taskEn": "Data Quality Audit",
+    "proposedMethod": null,
+    "datasets": [
+      "Tour Perret LoRaWAN dataset"
+    ],
+    "what": "5台のデバイスからなる長期のLoRaWANデータセットを対象に、解析の前に各変数のカバレッジを監査するC++17の処理パイプラインを提案し、カバレッジが不十分なCO2と気圧を除外して温度と湿度の対に焦点を当て、異常検知、PCA、クラスタリング、ドリフト検出用のMLPを適用している。",
+    "whatEn": "Presents a C++17 pipeline applied to a long-term LoRaWAN dataset that audits per-variable coverage before analysis, refocuses on the temperature-humidity pair, and applies anomaly detection, bivariate PCA, clustering, and an MLP whose residuals detect slow drift.",
+    "novel": "著者らは、異種の複数センサーからなるIoTデータセットにおいては、モデル化の前に変数ごとのカバレッジを監査することが必要な方法論上の工程であると主張している。",
+    "novelEn": "The authors argue that per-variable coverage auditing before modeling is a necessary methodological step for heterogeneous multi-sensor IoT datasets.",
+    "method": "C++17による処理パイプラインで、修正Zスコア、Isolation Forest、二変量PCA、K-means・DBSCANによるクラスタリング、および気温と時刻から湿度を予測する多層パーセプトロンを順次適用し、その残差を緩やかなドリフトの検出に用いる。",
+    "methodEn": "A C++17 pipeline sequentially applies modified Z-score, Isolation Forest, bivariate PCA, K-means and DBSCAN clustering, and a multilayer perceptron predicting humidity from temperature and time, whose residuals serve as a slow-drift detector.",
+    "validation": "実データにおいて、温度と湿度の相関はr=-0.662、2成分PCAの第1主成分が分散の83.1%を説明すると報告している。Isolation Forestは多変量の異常を2.12%検出した一方、単変量のZスコアは検出しなかった。キャリブレーションしたDBSCANは13クラスタにわたり0.17%のノイズを分離し、MLPは交差検証でR²=0.672（RMSE=10.54%）を達成したとしている。",
+    "validationEn": "On real data, reports temperature-humidity correlation r=-0.662, first PCA component explaining 83.1% of variance, Isolation Forest detecting 2.12% multivariate anomalies while univariate Z-score detects none, calibrated DBSCAN isolating 0.17% noise across 13 clusters, and an MLP achieving R²=0.672 (RMSE=10.54%) in cross-validation.",
+    "discussion": "アブストラクトは、CO2が完全に欠損しており（カバレッジ0%）、気圧は単一の基地局モジュールからのみ得られたため、当初の四変量解析の仮定が成り立たなかったことを示している。検出結果が今回の展開以外にも一般化するかについては論じられていない（推測）。",
+    "discussionEn": "The abstract notes CO2 has zero coverage and pressure comes from a single base module, invalidating the initial four-variable hypothesis. Whether the detection results generalize beyond this deployment is not discussed (inference).",
+    "abstractJa": "長期の環境IoT/LPWAN展開では、解析前に各変数の実際のカバレッジを体系的に監査することなく、多様なデバイスからの異種のデータストリームを集約することが多い。これは、同一ネットワーク内で複数種類のセンサーが共存する場合には、リスクの増大を招く。本研究は、Tour Perret LoRaWANデータセット（421,937フレーム、2021年6月から2023年6月、5台のデバイス）に適用するC++17の処理パイプラインを提案する。抽出段階に統合された体系的なカバレッジ監査により、CO2が完全に欠損している（カバレッジ0%）こと、また気圧は孤立した基地局モジュール（Wyres、コーパスの4.24%）からのみ報告されていることが明らかになり、当初の四変数の同時解析という仮定は成立しないことが判明した。解析は、4台のElsys EMSセンサーから205,005フレーム（95.76%）にわたって同時に利用可能な温度と湿度の対に再焦点化される。パイプラインは、修正Zスコア、Isolation Forestによる異常検知、二変量主成分分析、クラスタリング（K-means、DBSCAN）、および気温と時刻から湿度を予測する多層パーセプトロンを順次実行し、その残差を緩やかなドリフトの検出器として用いる。実データに対して、温度と湿度の相関はr=-0.662、2成分PCAの第1主成分は分散の83.1%を説明し、Isolation Forestは2.12%の多変量異常を検出する一方、単変量のZスコアは何も検出せず、キャリブレーションしたDBSCANは13クラスタにわたり0.17%のノイズを分離し、MLPは交差検証においてR²=0.672（RMSE=10.54%）を達成した。本研究は、異種の複数センサーIoTデータセットにおいて、モデル化の前に変数ごとのカバレッジを監査することが必要な方法論上の工程であることを示している。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise (1996)",
+        "id": null
+      },
+      {
+        "label": "How to Detect and Handle Outliers (1993)",
+        "id": null
+      }
+    ]
+  },
+  "2610.32337v1": {
+    "titleJa": "TENET：多変量時系列異常検知のための時点エンコーディングネットワーク",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TENET",
+    "datasets": [],
+    "what": "教師なしの多変量時系列異常検知において、観測空間での再構成や予測の誤差に頼らず、現在時点のシステム状態の整合性を潜在空間で推定する一クラス手法TENETを提案し、ベンチマークで最先端の性能を報告している。",
+    "whatEn": "Proposes TENET, a one-class multivariate time series anomaly detection method that reframes detection as estimating current-point system-state compatibility in latent space instead of reconstructing or forecasting observations, reporting state-of-the-art results on benchmarks.",
+    "novel": "著者らは、入力窓を再構成・予測・スコアリングの対象ではなく、潜在表現を構築するための文脈として扱う設計を主張し、その利点は特殊なスコアリング規則ではなく、判断に整合した表現構築に由来すると述べている。",
+    "novelEn": "The authors claim that treating the input window as context for constructing a latent representation, rather than as an object to reconstruct, forecast, or score, yields its advantage, which they attribute to decision-aligned representation construction rather than a specialized scoring rule.",
+    "method": "現在時点の状態を、入力窓内の変数レベルの時間文脈から構築する。時間層が現在時点に対して窓の文脈を取り出し、現在時点を中心とした時刻埋め込みで時間を符号化し、取り出した文脈を現在の表現と適応的に混合する。その上で、固定された標準正規分布の負の対数尤度でスコアリングする。",
+    "methodEn": "Constructs a current-point system-state latent representation via a temporal layer that retrieves window context relative to the current point, encodes time with current-point-centered embeddings, and adaptively mixes context with the current representation, scored by a fixed standard-normal negative log-likelihood.",
+    "validation": "ベンチマークデータセットにおいて最先端の性能を達成したと報告している。加えて、代替の一クラス目的関数の下でも有効であり、一般的な系列エンコーダに基づく置き換えより優れていることを追加実験で示したとしている。アブストラクトはデータセット名や評価指標を明記していない。",
+    "validationEn": "Reports state-of-the-art performance across benchmark datasets, with additional experiments showing effectiveness under alternative one-class objectives and superiority over substitutions based on generic sequence encoders. The abstract does not name the datasets or metrics.",
+    "discussion": "アブストラクトには、使用したベンチマークデータセットの名称、評価指標、具体的な数値、計算コストは記載されていない。現在時点の表現設計が特定の周期性や変数構成に依存するかについても論じられていない。",
+    "discussionEn": "The abstract does not name the benchmark datasets, metrics, numerical results, or computational cost, and does not discuss whether the current-point design depends on particular periodicities or variable structures.",
+    "abstractJa": "教師なしの多変量時系列異常検知（MTSAD）では、局所的な変動によって再構成誤差や予測誤差が膨らみ、観測空間での不一致が異常なシステム挙動の信頼できる指標とならない場合がある。潜在空間でのスコアリングはこの制約を緩和しうるため、我々は一クラスのMTSADを、現在時点のシステム状態の整合性推定として再定式化し、多変量時系列異常検知のための時点エンコーディングネットワークであるTENETを提案する。我々は、現在時点のシステム状態を、対象時点の潜在表現として定義し、これは入力窓内の変数レベルの時間文脈から構成される。TENETは、現在時点に相対的な窓の文脈を取り出す時間層を通じてこの状態を構築し、現在時点を中心とした埋め込みで時刻を符号化し、取り出した文脈を現在の表現と適応的に混合する。この設計により、TENETは入力窓を再構成、予測、要約、スコアリングの対象としてではなく、固定された標準正規分布の負の対数尤度スコアで評価される潜在表現を構成するための文脈として扱う。ベンチマークデータセットにわたり、TENETは最先端の性能を達成する。追加の実験により、代替の一クラス目的関数の下でも有効であること、また一般的な系列エンコーダに基づく置き換えよりも優れていることが更に示される。これらの結果は、その優位性が特殊なスコアリング規則ではなく、判断に整合した表現構築に由来することを示唆している。これらの結果は、現在時点を中心に潜在表現を設計した場合に、一クラスのMTSADが強力になりうることを示している。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      },
+      {
+        "label": "USAD: UnSupervised Anomaly Detection on Multivariate Time Series (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2610.32255v2": {
+    "titleJa": "分布外検知のための反一貫性正則化付き絶対値スケーリング",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "Absolute Fix with Anti-coherence regularization",
+    "datasets": [
+      "CIFAR-10",
+      "ImageNet",
+      "OpenOOD v1.5"
+    ],
+    "what": "活性化整形型の事後OOD検知手法SCALEが、ViTなど負の活性化を持つバックボーンで退化する問題に対し、負の活性化を破棄せず絶対値で比率を計算する修正と、予測クラスへの信頼性の低い根拠を抑制する反一貫性正則化を提案し、学習データを用いずに学習データに依存する既存手法と同等以上の性能を報告している。",
+    "whatEn": "Addresses the degeneration of the post-hoc OOD detector SCALE on backbones such as ViT that have negative activations, by proposing an Absolute Fix that computes the ratio over absolute activations and an Anti-coherence regularization that suppresses unreliable class evidence, requiring no training data.",
+    "novel": "著者らは、負の活性化によって比率の定義が曖昧になる問題を絶対値によって修正する点と、最大ロジットへの寄与のうち符号が一致しない割合によってスケーリング係数を罰する反一貫性正則化を新規性として主張している。",
+    "novelEn": "The authors claim novelty in an Absolute Fix that resolves the ill-defined ratio caused by negative activations, and in Anti-coherence regularization that penalizes the scaling factor by the fraction of sign-mismatched max-logit contributions.",
+    "method": "最終段の直前の活性化を、ReLUで負の値を捨てる代わりに絶対値で評価し、パーセンタイルに基づく大きさの比率を計算する。その補正されたスケールの上で、最大ロジットへの寄与のうち符号が食い違う割合によってスケーリング係数を罰する反一貫性正則化を適用する。",
+    "methodEn": "Computes the percentile-based magnitude ratio over absolute-valued penultimate activations instead of discarding negatives via ReLU, and penalizes the scaling factor by the fraction of max-logit contributions with mismatched signs.",
+    "validation": "OpenOOD v1.5のプロトコルの下で、CIFAR-10およびImageNetにおいて、AUROCおよびFPR@95の点で、学習データに依存する活性化整形手法と同等またはそれを上回ったと報告している。",
+    "validationEn": "Under the OpenOOD v1.5 protocol, reports that the method ties or outperforms activation-shaping methods that rely on training data in terms of AUROC and FPR@95 on CIFAR-10 and ImageNet.",
+    "discussion": "アブストラクトは、ViT以外の具体的なバックボーン、数値の詳細、計算コストを記載していない。正則化の強さに対する感度や、学習データを用いる手法の方が優れる条件については明記されていない。",
+    "discussionEn": "The abstract does not give numerical values, backbones beyond ViT, or computational cost, and does not describe sensitivity to the regularization strength or conditions where training-data methods remain stronger.",
+    "abstractJa": "分布外（OOD）検知は、AI安全性における重要な課題として認識されている。SCALEは、活性化整形の系統に属する効果的な事後OOD検知手法であり、学習データを必要とせず、パーセンタイルに基づく大きさの比率を用いて最終段直前の活性化を再スケールする。しかし、この比率は負の活性化が存在する場合には定義が曖昧になる。正の寄与と負の寄与が基礎となる和の中で打ち消し合うため、ViTなどのバックボーンではSCALEが退化する。我々は、ReLUによって負の活性化を捨てるのではなく、絶対値をとった活性化上で比率を計算する絶対値修正（Absolute Fix）でこの問題に対処する。この補正されたスケールに基づき、反一貫性正則化を提案する。これは、サンプルの最大ロジットへの寄与のうち符号が一致しない割合によってスケーリング係数を罰し、予測クラスに対する信頼性の低い根拠を抑制するものである。学習データや学習ラベルへのアクセスを必要としないにもかかわらず、本手法はCIFAR-10およびImageNet上でOpenOOD v1.5プロトコルの下、AUROCおよびFPR@95の点で、学習データに依存する活性化整形手法と同等またはそれを上回る。",
+    "nextReads": [
+      {
+        "label": "Scaling for Training Time and Post-hoc Out-of-distribution Detection Enhancement (2024)",
+        "id": null
+      },
+      {
+        "label": "ReAct: Out-of-distribution Detection With Rectified Activations (2021)",
+        "id": null
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2610.33119v2": {
+    "titleJa": "複数データセットにおける侵入検知のための古典・量子機械学習のベンチマーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "QKA-MI",
+    "datasets": [
+      "NSL-KDD",
+      "UNSW-NB15",
+      "MQTTEEB-D2025"
+    ],
+    "what": "NSL-KDD、UNSW-NB15、MQTTEEB-D2025の3つのデータセットを対象に、古典的機械学習と量子機械学習のモデルを、前処理、特徴選択、量子符号化の観点から統一パイプラインで比較し、量子モデルは特徴表現とカーネル整列に強く依存することを報告している。",
+    "whatEn": "Benchmarks classical and quantum machine learning models for intrusion detection on NSL-KDD, UNSW-NB15, and MQTTEEB-D2025 under a unified pipeline, examining how preprocessing, feature selection, and quantum encoding affect performance.",
+    "novel": "著者らは、量子カーネル整列と相互情報量を組み合わせた量子意識型の特徴選択（QKA-MI）が、特にデータのノイズが少ない場合に量子モデルの性能を大きく改善すると主張している。",
+    "novelEn": "The authors highlight that quantum-aware feature selection combining Quantum Kernel Alignment with Mutual Information (QKA-MI) yields marked gains for quantum models, especially on cleaner datasets.",
+    "method": "正規化、クラス不均衡への対処、次元削減、そして2種類の特徴選択（Random Forestの重要度、およびQKA-MI）を含む統一パイプラインを適用し、SVM、Random Forest、Quantum SVM、Pegasos Quantum SVMの4つの分類器を比較する。",
+    "methodEn": "Applies a unified pipeline covering normalization, class-imbalance handling, dimensionality reduction, and two feature selection methods (Random Forest importance and QKA-MI), comparing four classifiers: SVM, Random Forest, Quantum SVM, and Pegasos Quantum SVM.",
+    "validation": "古典モデルは3つのデータセットすべてにわたって一貫した性能を示す一方、量子モデルは特徴表現とカーネル整列にいっそう強く依存すると報告している。Pegasos Quantum SVMは精度と計算コストの間に良好なトレードオフを示したとしている。",
+    "validationEn": "Reports that classical models perform consistently across all three datasets, quantum models depend more strongly on feature representation and kernel alignment, and Pegasos Quantum SVM offers a good accuracy-compute trade-off. Heterogeneous traffic is noted as remaining difficult.",
+    "discussion": "アブストラクトは、異種のトラフィックは依然として困難であると述べているが、具体的な精度の数値、評価指標、計算時間は記載されていない。量子モデルのハードウェア上での実行についても言及されていない。",
+    "discussionEn": "The abstract notes that heterogeneous traffic remains difficult but gives no specific accuracy figures, metrics, or runtimes, and does not discuss hardware execution of quantum models.",
+    "abstractJa": "侵入検知を、NSL-KDD、UNSW-NB15、MQTTEEB-D2025の3つのデータセットにおける古典的機械学習と量子機械学習モデルの比較ベンチマークを通じて検討する。解析は、前処理の判断、特徴選択の戦略、量子符号化方式が、ノイズと複雑さの水準が異なるデータ上でモデル性能をどのように形作るかに焦点を当てる。正規化、クラス不均衡への対処、次元削減、そして2つの特徴選択手法（Random Forestの重要度、および量子カーネル整列と相互情報量を組み合わせた量子意識型のアプローチ（QKA-MI））を網羅する単一の統一パイプラインを適用する。4つの分類器、すなわちサポートベクターマシン、Random Forest、量子サポートベクターマシン、Pegasos量子SVMを比較する。古典モデルは3つのデータセットすべてにわたって一貫した性能を示す一方、量子モデルは特徴表現とカーネル整列にいっそう強く依存する。量子意識型の特徴選択は、特にデータがよりクリーンな場合に量子モデルに顕著な改善をもたらすが、異種のトラフィックは依然として困難なままである。Pegasos量子SVMは精度と計算コストの間に良好なトレードオフを提供し、実用的な量子侵入検知における前処理の整合の重要性を示している。",
+    "nextReads": [
+      {
+        "label": "A Detailed Analysis of the KDD CUP 99 Data Set (2009)",
+        "id": null
+      },
+      {
+        "label": "UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems (2015)",
+        "id": null
+      },
+      {
+        "label": "Quantum Support Vector Machine for Big Data Classification (2014)",
+        "id": null
+      }
+    ]
+  },
+  "2610.32189v1": {
+    "titleJa": "EVOLVE：適応的プロトタイプメモリを用いた不確実性を考慮する多変量時系列異常予測",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常予測",
+    "taskEn": "Anomaly Prediction",
+    "proposedMethod": "EVOLVE",
+    "datasets": [],
+    "what": "教師なしの多変量時系列異常予測において、変数や文脈に応じた摂動と不確実性を考慮した将来推論を統合するEVOLVEを提案し、復号された将来軌道どうしの不一致から将来の異常リスクを推定している。",
+    "whatEn": "Proposes EVOLVE, an unsupervised multivariate time series anomaly prediction framework using variable- and context-conditioned perturbations from an adaptive prototype memory, and uncertainty-aware future reasoning that estimates future anomaly risk from disagreement among decoded trajectories.",
+    "novel": "著者らは、既存の教師なし異常予測が摂動を変数間で共有し、履歴から将来への決定論的な写像を学習している点を批判し、変数や文脈ごとの異常摂動と、復号された複数の将来軌道の不一致を利用する不確実性考慮型の推論を導入した点を新規性として主張している。",
+    "novelEn": "The authors argue that existing unsupervised anomaly prediction shares perturbations across variables and learns deterministic history-to-future mappings, and claim novelty in variable- and context-conditioned perturbations and uncertainty-aware reasoning that uses disagreement among decoded trajectories.",
+    "method": "適応的な異常プロトタイプメモリにより、変数レベルで関連する摂動を動的に更新・検索し、文脈固有の異常摂動を構成する。さらに、履歴の潜在状態を複数サンプルし、滑らかな進化仮説と逸脱を増幅する進化仮説で復号して、その不一致を将来の異常リスクの推定に用いる。",
+    "methodEn": "Constructs context-specific anomaly perturbations via an adaptive prototype memory updated and retrieved at the variable level, samples multiple latent historical states, decodes them through smooth and deviation-amplifying evolution hypotheses, and uses the disagreement among future trajectories to estimate anomaly risk.",
+    "validation": "6つの実世界ベンチマークデータセットでの広範な実験により、最先端の異常予測ベースラインを一貫して上回ったと報告している。",
+    "validationEn": "Extensive experiments on six real-world benchmark datasets are reported to show consistent outperformance over state-of-the-art anomaly prediction baselines.",
+    "discussion": "アブストラクトは、個々の評価指標、ベースラインの名称、データセットの名称、予測の時間範囲、計算コストを記載していない。プロトタイプメモリの容量や更新方式に対する感度も述べられていない。",
+    "discussionEn": "The abstract does not specify metrics, baseline names, dataset names, prediction horizons, or computational cost, nor the sensitivity to prototype memory size or update rules.",
+    "abstractJa": "教師なしの多変量時系列異常予測（AP）は、現在の観測から将来の異常リスクを推定し、複雑なシステムにおける能動的な介入や保守のための早期警告信号を与えることを目的とする。既存の教師なしAP手法は摂動に基づくパラダイムに従い、予め定めた摂動またはランダムな摂動を履歴窓に注入して、異常な将来の推移を模擬する。しかし、これらの手法は変数や文脈をまたいで摂動を共有し、履歴から将来への決定論的な推移を学習する。実際には、異常の推移は変数と文脈に依存する。同じ摂動であっても、ある変数や文脈では増幅されて異常な将来の動態となり、別の変数や文脈では正常な揺らぎとして吸収されうる。さらに、将来の推移は履歴窓だけでは一意に定まらない。類似した履歴が、緩やかな劣化や急激な変化といった複数の妥当な軌道につながりうるからである。これらの問題に対処するため、変数および文脈に条件付けられた摂動と、不確実性を考慮した将来推論を通じて教師なしAPをモデル化する統一的な枠組みEVOLVEを提案する。EVOLVEは、動的に更新・検索されうる適応的な異常プロトタイプメモリを通じて、文脈固有の異常摂動を変数レベルで構成する。また、履歴の潜在状態を複数サンプルし、滑らかな進化仮説と、逸脱を増幅する補完的な進化仮説によって復号することで不確実性をモデル化し、復号された将来軌道どうしの不一致を将来の異常リスクの推定に用いる。6つの実世界ベンチマークデータセットでの広範な実験により、EVOLVEが最先端の異常予測ベースラインを一貫して上回ることが示される。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      },
+      {
+        "label": "USAD: UnSupervised Anomaly Detection on Multivariate Time Series (2020)",
+        "id": null
+      },
+      {
+        "label": "DeepAR: Probabilistic Forecasting with Autoregressive Recurrent Networks (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2610.32073v1": {
+    "titleJa": "プライバシー保護された群衆映像監視のための誘導付きゼロショット異常説明：文脈、分類、空間的局在化（XAVAD）",
+    "domain": "video",
+    "setting": "zero_shot",
+    "task": "異常説明",
+    "taskEn": "Anomaly Explanation",
+    "proposedMethod": "XAVAD",
+    "datasets": [],
+    "what": "匿名化された映像の異常検知に対して、ゼロショットの全身匿名化、異常種別の分類、視覚的局在化、シーン文脈の記述を統合した説明可能な異常分析手法XAVADを提案し、公開されたCCTVなどの映像データセットで評価している。",
+    "whatEn": "Proposes XAVAD, a unified descriptive anomaly explanation approach for anonymized video anomaly detection integrating zero-shot full-body anonymization, anomaly-type categorization, visual localization, and scene context description, evaluated on public CCTV and video datasets.",
+    "novel": "著者らは、プライバシーを保護する動画異常検知において、異常の分類・局在化・文脈記述を統一的に扱う点と、プロンプト誘導のパッチ自動集中機構によってGrad-ECLIPの空間局在化を強化した点を主張している。",
+    "novelEn": "The authors claim a unified explanation approach for privacy-preserving video anomaly detection covering categorization, localization, and context, and a prompt-guided patching autofocus mechanism that enhances Grad-ECLIP spatial localization.",
+    "method": "動画にマルチモーダルなCLIP埋め込みを用い、LLM支援のプロンプトとプール型スコアリングで異常種別を特定する。Grad-ECLIPをプロンプト誘導のパッチ自動集中で拡張して異常のヒートマップを局在化し、VLMにより検出された異常の文脈と推論の説明を生成する。",
+    "methodEn": "Uses multimodal CLIP embeddings with LLM-assisted prompting and pool-scoring for anomaly-type identification, extends Grad-ECLIP with prompt-guided patching autofocus for spatial heatmaps, and employs VLMs to generate context and reasoning descriptions.",
+    "validation": "複数の公開CCTVおよび映像データセットで精度と計算コストを評価し、最先端のベンチマーク手法に対して大きな改善を示したと報告している。さらに、アブレーション研究と多様な構成での評価を提示している。",
+    "validationEn": "Accuracy and computational cost are evaluated on several publicly available CCTV and video datasets, with reported substantial gains over state-of-the-art benchmark approaches, supported by ablation studies and assessments across configurations.",
+    "discussion": "アブストラクトはプライバシー保護と説明の精度とのトレードオフに触れているが、具体的な数値、使用したデータセットの名称、VLMの具体的な種類は記載されていない。生成された説明の定性的評価の手順や基準の詳細も記述されていない。",
+    "discussionEn": "The abstract mentions privacy-protection trade-offs but gives no specific figures, dataset names, or VLM identities, and does not detail the procedure or criteria of the qualitative assessment of generated explanations.",
+    "abstractJa": "深層学習による動画異常検知（VAD）の進展にもかかわらず、これらのモデルの説明可能性（XAI）は依然として課題である。説明可能でプライバシーを保護するVADは、安全・セキュリティ監視を含むコンピュータビジョンシステムの導入を促す透明性と信頼を構築する。しかし、プライバシー保護型VADシステムにおける異常の説明可能性は十分に研究されていない。本研究では、匿名化された動画のための統一的な記述的異常XAIであるXAVADを提示する。XAVADは、柔軟なゼロショットの匿名化、異常種別の分類、視覚的な局在化、およびシーン文脈の記述を統合する。プライバシー保護のための全身の視覚的匿名化と統合された多面的な説明について、実証的および定性的な評価を提供する。動画に対してマルチモーダルなCLIP埋め込みを採用し、改良されたLLM支援プロンプトとプールスコアリング機構により異常種別を特定する。プロンプト誘導型のパッチ自動集中機構を新たに設計し、Grad-ECLIPを拡張して空間的な異常ヒートマップの局在化を行い、計算量と精度の両立を図る。VLMを用い、検出された異常の文脈と推論の記述を、キュレートされたプロンプト設計により生成する。XAVADの精度と計算コストを、複数の公開されたCCTVおよび映像データセット上で評価した。実験は、XAVADが最先端のベンチマーク手法を大きく上回ることを示し、VADのためのXAIにおけるプライバシー保護のトレードオフに関する知見を与える。さらに、提案手法の有効性を示すため、アブレーション研究と多様な構成およびモデリング上の代替案にわたる評価を提示する。コード: https://github.com/muleina/XAVAD",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      },
+      {
+        "label": "Visual Explanations from Deep Networks via Gradient-based Localization (2017)",
+        "id": null
+      },
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2610.31984v1": {
+    "titleJa": "WADE：WebAssemblyアプリケーションのためのLSTMベース異常検知エンジン",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "WADE",
+    "datasets": [],
+    "what": "ブラウザで実行されるWebAssemblyアプリケーションの関数レベル実行トレースを用い、正常動作を学習したLSTMにより実行時の逸脱を検出して潜在的な攻撃を識別するシステムWADEを提案し、67アプリケーションの評価で偽陰性ゼロ・偽陽性率0.42%を報告している。",
+    "whatEn": "Presents WADE, a system that trains an LSTM on function-level execution traces from benign runs of each WebAssembly application to flag runtime deviations as potential attacks, reporting zero false negatives and a 0.42% false positive rate on 67 applications.",
+    "novel": "著者らは、攻撃のシグネチャに依存せず、アプリケーションごとの振る舞いモデルを構築することで、既知の攻撃と未見の攻撃の両方を、脆弱性ごとのシグネチャなしに検知できる点を主張している。",
+    "novelEn": "The authors claim that by building application-specific behavioral models instead of signatures, WADE can detect both known and previously unseen attacks without per-vulnerability signatures.",
+    "method": "正常条件下で収集された関数レベルの実行トレースを監視し、各アプリケーションの正常な実行挙動を学習するLSTMネットワークを訓練する。実行時には、学習したパターンからの逸脱を潜在的な攻撃としてフラグ付けする。",
+    "methodEn": "Monitors function-level execution traces collected under benign conditions, trains an LSTM network per application to learn normal execution behavior, and flags deviations at runtime as potential attacks.",
+    "validation": "10の脆弱性クラスにまたがる67のWebAssemblyアプリケーションのデータセットで評価し、偽陰性ゼロと0.42%の偽陽性率を達成したと報告している。",
+    "validationEn": "Evaluated on a dataset of 67 WebAssembly applications spanning ten vulnerability classes, reporting zero false negatives and a 0.42% false positive rate.",
+    "discussion": "アブストラクトは、正常な学習トレースの収集条件への依存、評価した脆弱性クラス以外の攻撃に対する性能の限界、アプリケーションが変更された場合の再学習の必要性については記載していない。",
+    "discussionEn": "The abstract does not discuss dependence on benign training trace collection, limits against attacks outside the evaluated classes, or retraining needs when applications change.",
+    "abstractJa": "WebAssembly（Wasm）は、移植可能でサンドボックス化された実行モデルを通じて、Webアプリケーションにほぼネイティブ並みの性能をもたらす。しかし、その実行時保護機構は限定的であり（例：スタックカナリアやアドレス空間配置のランダム化（ASLR）の欠如）、Wasmアプリケーションは従来型の攻撃に対して脆弱なままである。本研究では、ブラウザで実行されるWebAssemblyアプリケーションにおける異常な実行時挙動を検出するシステムWADE（WebAssembly Anomaly Detection Engine）を提示する。WADEは、正常な条件下で収集された関数レベルの実行トレースを監視し、各アプリケーションの正常な実行挙動を学習するために長・短期記憶（LSTM）ネットワークを訓練する。実行時には、このモデルが学習したパターンからの逸脱を潜在的な攻撃としてフラグ付けする。シグネチャに基づく手法とは異なり、WADEはアプリケーション固有の挙動モデルを構築するため、脆弱性ごとのシグネチャを必要とせずに既知および未知の攻撃の検出を可能にする。WADEを、10の脆弱性クラスにわたる67のWebAssemblyアプリケーションのデータセットで評価し、偽陰性ゼロと0.42%の偽陽性率を達成した。",
+    "nextReads": [
+      {
+        "label": "Long Short-Term Memory (1997)",
+        "id": null
+      },
+      {
+        "label": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2610.31889v1": {
+    "titleJa": "高品質な画像合成のためのTransformerエネルギーベースモデルのスケーリング",
+    "domain": "image",
+    "setting": null,
+    "task": "画像生成",
+    "taskEn": "Image Synthesis",
+    "proposedMethod": "TEM",
+    "datasets": [
+      "ImageNet"
+    ],
+    "what": "潜在空間で動作するスケーラブルなTransformerエネルギー関数（TEM）を提案し、複数層のエネルギーの和と視覚基盤モデルによる表現整合（PRA）を組み合わせることで、エネルギーベースモデルを高解像度の画像合成へスケールさせ、ImageNetでFIDを報告している。",
+    "whatEn": "Introduces the Transformer Energy-Based Model (TEM), a scalable transformer energy function in latent space that sums multi-layer energies and uses Positive Representation Alignment with a vision foundation model, scaling energy-based image synthesis to ImageNet at 512x512 resolution.",
+    "novel": "著者らは、潜在空間におけるTransformerエネルギー関数、表現整合、推論時のサンプリング戦略によって、対照型のエネルギーベースモデルでも高忠実度の画像を生成でき、より高い解像度へスケールできることを示したと主張している。",
+    "novelEn": "The authors claim that a latent-space transformer energy function, Positive Representation Alignment, and inference-time sampling strategies allow a contrastive energy-based model to generate high-fidelity images and scale to higher resolutions, addressing prior high-dimensional and training-instability bottlenecks.",
+    "method": "潜在空間内で動作するTransformerエネルギー関数を構築し、複数の層からエネルギーを抽出して和をとることで、局所的なテクスチャから大域的な意味までの制約を組み合わせる。中間表現を視覚基盤モデルで教師する表現整合（PRA）と、推論時に品質を高めるサンプリング戦略を用いる。",
+    "methodEn": "Builds a Transformer energy function in latent space, summing energies extracted from multiple layers to compose constraints from local texture to global semantics, with Positive Representation Alignment supervising intermediate representations via a vision foundation model and advanced inference-time sampling strategies.",
+    "validation": "クラス条件付きのImageNet 256×256において、classifier-free guidanceなしでTEM-XLのFID-50Kが3.82、ImageNet 512×512ではTEMのFID-50Kが8.24を達成したと報告している。さらに、合成的生成、ゼロショットのインペインティング、分布外検知の有効性も検証したとしている。",
+    "validationEn": "Reports FID-50K of 3.82 for TEM-XL on class-conditional ImageNet 256×256 without classifier-free guidance, and 8.24 for TEM on ImageNet 512×512. Also reports validation of compositional generation, zero-shot inpainting, and out-of-distribution detection.",
+    "discussion": "アブストラクトは、分布外検知の定量的な結果、比較対象の手法、計算コストやサンプリングステップ数の詳細を記載していない。画像品質の評価がFIDに依拠している点についても論じられていない。",
+    "discussionEn": "The abstract gives no quantitative results for out-of-distribution detection, no baselines, and no compute or sampling-step costs, and relies on FID for image quality.",
+    "abstractJa": "エネルギーベースモデル（EBM）は、確率的モデリングを生成過程から切り離す柔軟な生成モデルの一群である。この分離により、サンプリングステップを増やすだけで標本品質を改善しうる、合成的生成と推論時スケーリングが直接可能になる。しかし、高次元のサンプリングや深いアーキテクチャにおける学習の不安定性といった深刻な課題があり、EBMは低次元の領域に制限されてきた。これらのボトルネックを解消するため、潜在空間内で完全に動作するスケーラブルなTransformerエネルギー関数であるTransformerエネルギーベースモデル（TEM）を導入する。このバックボーンの上で、複数の層からエネルギーを抽出して和をとり、局所的なテクスチャから大域的な意味までの相補的な制約を合成する。さらに、規模において高品質を実現する2つの要素がある。すなわち、視覚基盤モデルでTEMの中間表現を教師する正の表現整合（PRA）、および推論時の標本品質を高める高度なサンプリング戦略である。TEM-XLは、クラス条件付きのImageNet 256×256において、classifier-free guidanceなしでFID-50Kが3.82を達成し、対照型EBMが高忠実度の画像を生成しうることを示している。ImageNet 512×512ではTEMがFID-50Kで8.24を達成し、このアプローチがより高い解像度へとスケールすることを示している。さらに、EBMの核心的な約束である、合成的生成、ゼロショットのインペインティング、および分布外検知を検証する。",
+    "nextReads": [
+      {
+        "label": "Implicit Generation and Modeling with Energy-Based Models (2019)",
+        "id": null
+      },
+      {
+        "label": "Scalable Diffusion Models with Transformers (2023)",
+        "id": null
+      },
+      {
+        "label": "How to Train Your Energy-Based Models (2021)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "2610.06453v1": {
+    "titleJa": "正規性制約学習：時系列異常検知のための基盤モデルの適応",
+    "domain": "timeseries",
+    "setting": "few_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "NCL",
+    "datasets": [],
+    "what": "事前学習済みの時系列基盤モデル（TSFM）を、そのパラメータを変更せずに異常検知へ適応させる軽量なプラグアンドプレイ型フレームワーク「NCL」を提案している。少数の正常パッチ特徴から構成した正常性部分空間へ特徴を誘導する。",
+    "whatEn": "Proposes NCL, a lightweight plug-and-play framework that adapts pre-trained time series foundation models (TSFMs) to anomaly detection without modifying their pre-trained parameters, by steering patch features toward a normality subspace built from a few normal patches.",
+    "novel": "著者らは、TSFMが異常も正常と同程度に再構成・予測してしまうことで異常スコアが弱まる問題を、TSFMの広いパターン空間を対象系列の正常構造へ制約することで抑制できると主張している。",
+    "novelEn": "The authors argue that TSFMs can reconstruct or forecast anomalies as well as normal patterns, which weakens error-based anomaly scores, and that constraining the model's pattern space to the normal structure of the target series mitigates this.",
+    "method": "少数の正常パッチ特徴からコンパクトな正常性部分空間を構築し、対照的制約によって各パッチ特徴をその部分空間内で正常方向へ適応的に誘導する。較正された特徴を集約して元のTSFM出力と融合し、誤差ベースの異常スコアの差を増幅する。",
+    "methodEn": "Builds a compact normality subspace from a few normal patch features, adaptively steers each patch feature toward normality within it under contrastive constraints, and fuses the calibrated features with the original TSFM output to amplify the gap in reconstruction or forecasting error scores.",
+    "validation": "多様なTSFMファミリーとベンチマークでの広範な実験により、NCLが異常検知性能を一貫して向上させると報告している。",
+    "validationEn": "Extensive experiments across diverse TSFM families and benchmarks reportedly show that NCL consistently improves anomaly detection performance.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。前提として再構成・予測誤差に基づく異常スコアを用いており、それ以外のスコアリング方式への適用性は述べられていない（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations. As an inference, the method is framed around reconstruction- or forecasting-error scoring, so its applicability to other scoring schemes is not addressed.",
+    "abstractJa": "時系列基盤モデル（TSFM）は、事前学習の際に大規模な時系列から広範な時間パターンを再構成または予測することを学習することで、強い汎化を達成する。しかし、この強みは異常検知では弱みになりうる。すなわち、TSFMは稀な異常パターンを正常なものと同程度に効果的にモデル化してしまい、異常が正確に再構成または予測され、再構成・予測誤差に基づく異常スコアが小さくなってしまう。本論文は、事前学習済みのパラメータを変更することなく、事前学習済みTSFMを正確な異常検知に適応させる軽量なプラグアンドプレイ型フレームワークであるNCLを提案する。鍵となる洞察は、TSFMの広いパターン空間を対象の時系列の正常構造に制約し、その広範なモデリング能力が異常な逸脱を覆い隠すことを防ぐことである。具体的には、NCLは少数の正常なパッチ特徴からコンパクトな正常性部分空間を構築し、コントラスト制約によりコンパクトで識別的な正常性多様体を形成するように、各パッチ特徴を部分空間内で適応的に正常性に向けて誘導する。較正された特徴は集約されて正常成分を強化し、元のTSFM出力と融合される。これにより、再構成・予測誤差に基づく異常スコアリングのために、正常と異常の観測値の差が増幅される。多様なTSFMファミリーとベンチマークにわたる広範な実験により、NCLが異常検知性能を一貫して改善し、TSFMを異常検知に適応させる汎用的な枠組みを提供することが示される。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": "2110.02642"},
+      {"label": "TimesFM: A Decoder-Only Foundation Model for Time-Series Forecasting (2024)", "id": "2310.10688"},
+      {"label": "TSB-AD: Towards a Comprehensive Benchmark for Anomaly Detection in Time Series (2024)", "id": null}
+    ]
+  },
+  "2610.06444v1": {
+    "titleJa": "建物システムの診断支援のためのエネルギー効率の良いソフトウェアアーキテクチャの選択",
+    "domain": "general",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "建物の故障検出・診断（FDD）ソフトウェアについて、ソフトウェアが消費するエネルギーと診断性能を合わせて評価するエネルギー消費モデルを提案し、ルールベース、モデルベース、古典的機械学習、LLMベースの各アーキテクチャを比較している。",
+    "whatEn": "Proposes an energy-consumption model that combines the energy used by fault detection and diagnosis (FDD) software with its diagnostic performance, and compares rule-based, model-based, classical machine learning and LLM-based architectures in simulation.",
+    "novel": "著者らは、FDDソフトウェアの環境負荷は計算に使うエネルギーだけでなく診断性能も含めて評価すべきであり、精度を考慮すると各アプローチの相対的な利点が変わりうると主張している。",
+    "novelEn": "The authors argue that the environmental impact of FDD software should account for diagnostic performance as well as computational energy, since including accuracy can change the relative benefit of different architectures.",
+    "method": "先行文献から集めた性能とエネルギーの値を用いて、ルールベース、モデルベース、古典的機械学習、LLMベースのFDDアーキテクチャをシミュレーションで比較する。",
+    "methodEn": "Compares rule-based, model-based, classical machine learning and LLM-based FDD architectures in simulation, using performance and energy-consumption values collected from prior literature.",
+    "validation": "先行文献の値を用いた初期的なシミュレーション実験として報告されている。ランダムフォレストは小規模な建物で最大の正味の節約をもたらし、建物の規模が大きくなると微調整されたLLMが有利になると述べている。",
+    "validationEn": "Reported as an initial experiment in simulation using values from prior literature. Random forest reportedly gives the largest net savings in smaller buildings, while fine-tuned LLMs become advantageous as building size increases.",
+    "discussion": "実験は初期的かつシミュレーションであり、先行文献の値に基づくことが示されている。実建物での検証はアブストラクトに報告されていない。",
+    "discussionEn": "The experiment is described as initial and simulation-based, using values from prior literature; real-building validation is not reported in the abstract.",
+    "abstractJa": "建物部門は世界のエネルギー消費の約30%を占めており、その大部分は既存の故障を修復することで回避できる可能性がある。故障検出と診断（FDD）ソフトウェアはこの問題に対処するが、その作成と運用も環境負荷を伴う。その影響の大きさは診断アーキテクチャに左右される。異なるアーキテクチャと手法は異なるエネルギー需要を持つからである。しかし、ソフトウェア自体が消費するエネルギーのみを考慮するだけでは、その全体的な環境影響を評価するには不十分である。診断性能、例えば検出された故障の数や見逃された故障の数も、その環境負荷に寄与するからである。本論文では、FDD性能とFDDソフトウェアが直接消費するエネルギーを考慮するエネルギー消費モデルを提案する。予備実験では、ルールベース、モデルベース、古典的機械学習、大規模言語モデルベースというFDDアーキテクチャの系統を比較し、先行文献から収集した性能値とエネルギー消費値を用いてシミュレーションで評価する。結果は、FDDの計算エネルギーと精度を考慮すると、異なるアプローチの相対的な利点が変わりうることを示している。ランダムフォレストなどの計算効率の良い機械学習手法は、小規模な建物で最大の正味の節約をもたらす一方、微調整された大規模言語モデルなどのより資源集約的なアプローチは、建物の規模が大きくなるにつれて有利になる。これらの知見は、全体的なエネルギー効率が、FDDソフトウェアの計算需要だけでなく、その診断性能と建物の規模にも依存することを示唆している。",
+    "nextReads": [
+      {"label": "Random Forests (2001)", "id": null},
+      {"label": "Language Models are Few-Shot Learners (2020)", "id": "2005.14165"},
+      {"label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)", "id": "2106.09685"}
+    ]
+  },
+  "2610.06180v1": {
+    "titleJa": "Anlu：反事実的教師信号による基盤モデルの文脈内時系列異常検知",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Anlu",
+    "datasets": [
+      "TSB-AD-U"
+    ],
+    "what": "時系列異常検知を、参照記録によって期待される正常挙動を条件付ける文脈内学習として扱う手法「Anlu」を提案している。凍結した時系列基盤モデルに参照メモリとゲート付きアダプタを追加する。",
+    "whatEn": "Proposes Anlu, which treats time series anomaly detection as in-context learning in which a reference record conditions the expected normal behaviour, adding a reference memory and gated adapters to a frozen time series foundation model.",
+    "novel": "著者らは、一つのクエリを異なる正常ルールを支持する二つの参照でラベル付けする反事実的教師信号により、参照を無視する検知器では両方の目標に適合できず、参照の利用を強制できると主張している。",
+    "novelEn": "The authors claim that counterfactual supervision, which labels one query under two references supporting different normal rules, makes reference-ignoring detectors unable to fit both targets, thereby forcing use of the reference.",
+    "method": "凍結した時系列基盤モデル（TSFM）に参照メモリとゼロ初期化のゲート付きアダプタを加え、反事実的教師信号から学習する。推論時にはモデルのパラメータは固定されている。",
+    "methodEn": "Adds a reference memory and zero-initialized gated adapters to a frozen TSFM pretrained for anomaly detection, trained on counterfactual supervision; model parameters remain fixed at inference.",
+    "validation": "TSB-AD-Uの350系列で、凍結TSFMの平均VUS-PRが0.542から0.607に向上したと報告している。参照をゼロに置き換えると、スコアは0.499に低下するとされ、参照の寄与が示されている。",
+    "validationEn": "On 350 TSB-AD-U evaluation sequences, the mean VUS-PR of the frozen TSFM reportedly rises from 0.542 to 0.607 with Anlu. Replacing the reference with zeros lowers Anlu's score to 0.499.",
+    "discussion": "アブストラクトには、他のデータセットや運用条件への汎化についての記載はない。参照を用いない場合（ゼロ置換）の評価のみが示されている。",
+    "discussionEn": "The abstract does not discuss generalization to other datasets or operating conditions; it reports only the zero-reference ablation.",
+    "abstractJa": "時系列パターンが異常かどうかは、しばしば監視対象プロセスの運用状態に依存する。欠落したイベントは、ある状態では故障を示すが、別の状態では日常的なものでありうる。そして、クエリだけでは、どの状態が適用されるかが明らかにならないことがある。本研究では、参照条件付き検知を通じて時系列異常検知（TSAD）における文脈内学習（ICL）を研究する。参照記録は期待される振る舞いに関する証拠を提供し、推論時にはモデルのパラメータは固定されたままである。参照を与えるだけでは十分ではない。訓練における異常がクエリだけから認識できる場合、検知器は参照を無視しながら目標に適合することができてしまう。そこで我々は反事実的教師信号を導入する。これは、異なる正常ルールを支持する2つの参照と1つのクエリを対にし、それぞれの参照の下でクエリにラベルを付与する。2つのラベルが不一致となる位置では、参照を無視する検知器は両方の目標に適合させることができない。Anluは、この教師信号から学習する。すなわち、異常検知のために事前学習された凍結された時系列基盤モデル（TSFM）に、参照メモリとゼロ初期化のゲート付きアダプタを追加する。TSB-AD-Uの350の評価系列において、Anluは凍結TSFMの平均VUS-PRを0.542から0.607に引き上げる。参照をゼロに置き換えると、Anluのスコアは0.499に低下する。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": "2110.02642"},
+      {"label": "Language Models are Few-Shot Learners (2020)", "id": "2005.14165"},
+      {"label": "TSB-AD: Towards a Comprehensive Benchmark for Anomaly Detection in Time Series (2024)", "id": null}
+    ]
+  },
+  "2610.06133v1": {
+    "titleJa": "仕訳テストのための機械学習：レビュー予算の下での異常検知器のタイプを考慮した評価",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "FSR",
+    "datasets": [],
+    "what": "仕訳の異常検知器を、レビュー予算と異常タイプごとの検出状況を考慮して評価する、タイプを考慮した評価手法を提案している。異常タイプごとの再現率、公平配分再現率（FSR）、タイプカバレッジ、初回発見順位を組み合わせる。",
+    "whatEn": "Proposes a type-aware evaluation for journal entry anomaly detectors that accounts for the review budget and which anomaly types are found, combining per-type recall, fair-share type recall (FSR), type coverage and first-hit rank.",
+    "novel": "著者らは、全体のROC-AUCや適合率・再現率では、どの異常タイプが見つかるかやレビュー予算が考慮されず、高いヒット率が体系的な盲点を隠しうると主張している。",
+    "novelEn": "The authors argue that standard ROC-AUC, precision and recall ignore the review budget and which anomaly types are found, and that high hit rates can conceal systematic blind spots.",
+    "method": "異常タイプごとの再現率、タイプごとの配分上限を設けたFSR、タイプカバレッジ、初回発見順位を用いて、9つの教師なし検知器、教師ありの参照、フィードバック型のDeepSADを評価する。",
+    "methodEn": "Evaluates nine unsupervised detectors, a supervised reference and feedback-driven DeepSAD using per-type recall, fair-share type recall (credit capped at each type's budget share), type coverage and first-hit rank.",
+    "validation": "4つの実顧客元帳と注入された型付き異常を持つ公開合成元帳で評価している。最大の顧客元帳では、PCA・AE・VAEがそれぞれ上位100件に平均約98件の異常を置くが、少なくとも95.8件は1つのタイプに属する。FSRでは4つの顧客元帳のうち3つで最上位の検知器が変わると報告している。",
+    "validationEn": "Evaluated on four real client ledgers with injected typed anomalies and a public synthetic ledger. On the largest client ledger, PCA, AE and VAE each place about 98 anomalies among the first 100 postings, at least 95.8 of which belong to one type; FSR changes the top-ranked detector on three of four ledgers.",
+    "discussion": "高いヒット率が体系的な盲点を隠しうること、フィードバックが既存の検知パターンを強化しても異常の網羅性は広がらないことが示唆されている。その他の具体的な制約事項の記載はない。",
+    "discussionEn": "The abstract suggests that high hit rates can hide systematic blind spots and that feedback can reinforce existing detection patterns without broadening anomaly coverage. Other limitations are not explicitly stated.",
+    "abstractJa": "仕訳の異常検知器は、通常、レビュー予算と発見される異常の種類を無視して、全体の母集団上でROC-AUC、適合率、再現率により評価される。本研究では、タイプごとの再現率、タイプごとの公平配分再現率（FSR：各タイプの貢献を予算の比率で頭打ちにする）、タイプカバレッジ、初回発見順位を組み合わせた、タイプを考慮した評価を提案する。注入された型付きの異常を持つ4つの実際の顧客元帳と、公開された合成元帳を用いて、9つの教師なし検知器、教師ありの参照、フィードバック駆動型のDeep Semi-Supervised Anomaly Detection（DeepSAD）を評価する。最も大きい顧客元帳では、主成分分析（PCA）、オートエンコーダ（AE）、変分オートエンコーダ（VAE）がそれぞれ、上位100件の転記のうち平均約98件の異常を配置するが、そのうち少なくとも95.8件は1つのタイプに属する。一方、FSRは最近傍（kNN）検知器を優先し、4つの顧客元帳のうち3つで最上位の検知器を変える。表現も重要である。one-hot符号化は未見の勘定科目を露出させるが、頻度符号化は未見の相殺勘定を大部分検出しないままにする。公開元帳では、ヒストグラムベースの外れ値スコア（HBOS）と経験的累積分布ベースの外れ値検出（ECOD）が、1,386件以内で8つのマークすべてに到達する。一方、1,000件でのヒット数首位であるkNNは、クロスリンクされた照合に初めて到達するのが4,641位であり、教師ありの行レベル参照は1,000件以内にこのマークを見逃す。そこでは、適応型DeepSAD のレビュー手順が、100レビューあたりの平均ヒット数を40.0から68.3に引き上げるが、タイプカバレッジは2.7から3.0にしか上がらない。これらの知見は、高いヒット率が体系的な盲点を隠しうること、そしてフィードバックが異常の網羅性を広げずに既存の検知パターンを強化しうることを示している。",
+    "nextReads": [
+      {"label": "Deep Semi-Supervised Anomaly Detection (2020)", "id": "1906.02694"},
+      {"label": "ECOD: Unsupervised Outlier Detection Using Empirical Cumulative Distribution Functions (2022)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null}
+    ]
+  },
+  "2610.06128v1": {
+    "titleJa": "生存ベースの劣化モデルとデータ駆動型RUL予知の統合",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "余寿命推定",
+    "taskEn": "RUL Estimation",
+    "proposedMethod": null,
+    "datasets": [
+      "N-CMAPSS"
+    ],
+    "what": "摩耗ベースの生存モデルとセンサーベースの1次元CNNを、故障確率分布を介した確率的融合によって統合し、残存耐用期間（RUL）の不確実性を考慮して推定する枠組みを提案している。",
+    "whatEn": "Proposes a probabilistic fusion framework that integrates a wear-based survival model and a sensor-based 1D-CNN with uncertainty, via failure probability distributions, for remaining useful life (RUL) estimation.",
+    "novel": "著者らは、摩耗、潜在的な健全性、センサー観測、故障を結ぶ明示的な構造的仮定から原理的な結合則を導出し、不確実性を考慮した適応的な重み付け統合を可能にしたと主張している。",
+    "novelEn": "The authors claim a principled combination rule, derived from explicit structural assumptions linking wear, latent health, sensor observations and failure, enabling uncertainty-aware integration with adaptive weighting.",
+    "method": "パラメトリックな生存モデルで摩耗ベースの成分を学習し、事後的な不確実性モデルを備えた1次元CNNでセンサーベースの成分を学習する。両者を故障確率分布の枠組みで組み合わせる。",
+    "methodEn": "Learns the wear-based component with a parametric survival model and the sensor-based component with a 1D-CNN equipped with a post-hoc uncertainty model, then combines them through failure probability distributions.",
+    "validation": "複数のN-CMAPSSデータセットでの評価により、融合モデルは単独の成分に比べて点推定精度を改善し、C-indexを維持し、より狭くかつよく校正された予測区間を示したと報告している。",
+    "validationEn": "On multiple N-CMAPSS datasets, the fused model reportedly improves point accuracy, preserves the C-index, and produces narrower yet well-calibrated prediction intervals than either component alone.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。結合則は明示された構造的仮定に基づいており、それらの仮定が成り立たない場合の挙動は述べられていない（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations. The combination rule rests on the explicitly stated structural assumptions; behaviour when those assumptions do not hold is not described (inference).",
+    "abstractJa": "予知保全には信頼できる残存耐用期間（RUL）の推定が必要である。既存の手法は主に2つのパラダイムに従う。すなわち、累積的な劣化を捉える摩耗ベースの劣化モデルと、瞬間的な健全性状態を反映するセンサー駆動型のデータモデルであり、それぞれは部分的な情報しか提供しない。本研究では、摩耗ベースとセンサーベースの予測成分を故障確率分布を介して統合する確率的融合の枠組みを提案する。摩耗、潜在的な健全性、センサー観測、故障を結びつける明示的な構造的仮定に基づき、不確実性を考慮した統合を、成分の適応的重み付けを伴って可能にする原理的な結合則を導出する。実験では、パラメトリックな生存モデルを用いて摩耗ベースの成分を学習し、事後的な不確実性モデルを備えた1次元畳み込みニューラルネットワーク（1D-CNN）を用いてセンサーベースの成分を学習することにより、この結合則を評価する。複数のN-CMAPSSデータセットでの評価により、融合されたモデルは、どちらかの成分単独と比べて点推定の精度を改善し、C-indexを維持し、より狭くかつよく校正された予測区間を生むことが示される。結果は、摩耗ベースの生存モデルとセンサーベースの深層学習モデルの相補的な役割を強調し、それらの確率的統合が、生涯にわたるより頑健で一貫した予後への構造化された経路を提供することを示している。",
+    "nextReads": [
+      {"label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2017)", "id": "1612.01474"},
+      {"label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2016)", "id": "1506.02142"},
+      {"label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (2008)", "id": null}
+    ]
+  },
+  "2610.05835v1": {
+    "titleJa": "適応ショット型ハイブリッド量子異常検知による触覚インターネットのセキュリティ：資源制約下での信頼性を考慮した測定割当",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AS-VQC",
+    "datasets": [
+      "CESNET-TimeSeries24"
+    ],
+    "what": "触覚インターネット（TI）のセキュリティ分析のため、有限ショットの量子測定を異常スコアが閾値付近にある場合に限って段階的に増やす適応的な量子異常検知方策「AS-VQC」を提案している。",
+    "whatEn": "Proposes AS-VQC, an adaptive-shot variational quantum circuit policy for Tactile Internet security analytics that escalates finite-shot measurements (128 to 1024) only when the anomaly score is close to a validation-selected threshold.",
+    "novel": "著者らは、有限ショットの量子測定を推論資源として扱い、閾値境界に近い判定にのみ測定回数を集中させることで、資源の節約と判定の信頼性を両立できると主張している。",
+    "novelEn": "The authors argue that finite quantum measurements can be treated as an inference resource and concentrated on boundary-sensitive decisions, saving resources while keeping decisions reliable.",
+    "method": "各レコードを128ショットで開始し、有限ショットの異常スコアが検証で選ばれたセキュリティ閾値に近い場合にのみ256・512・1024ショットへと段階的に増やす。量子スコアラーは触覚の重要経路の外にあるオフパスの分析コンポーネントとして扱う。",
+    "methodEn": "Starts each record at 128 shots and escalates cumulatively to 256, 512 and 1024 shots only when the finite-shot anomaly score stays close to a validation-selected threshold; the quantum scorer is treated as an off-path analytics component rather than part of the haptic critical path.",
+    "validation": "CESNET-TimeSeries24由来の4,875レコードのベンチマークで、3種類のホールドアウト設定と各5つの量子ニューラルネットワーク（QNN）チェックポイントを用いて評価している。AS-VQC-95は平均で1レコードあたり129.2、276.9、131.2ショットを使い、Fixed-1024に対して87.4%、73.0%、87.2%を節約したと報告している。解析的推論との判定不一致は、Fixed-128および同予算のシャッフル割当の対照よりも低い。",
+    "validationEn": "On a 4,875-record CESNET-TimeSeries24-derived benchmark with three holdout settings and five QNN checkpoints per holdout, AS-VQC-95 reportedly averages 129.2, 276.9 and 131.2 shots per record, saving 87.4%, 73.0% and 87.2% versus Fixed-1024. Its decision disagreement with exact inference is lower than both Fixed-128 and a matched-budget shuffled-allocation control.",
+    "discussion": "アブストラクトは、Fixed-1024の方が判定の安定性が高く、コストなしの同等性ではなく測定可能な信頼性と資源のトレードオフであることを明記している。未見のエンティティ条件ではチェックポイントに依存した挙動が見られるとも述べている。",
+    "discussionEn": "The abstract states a reliability-resource trade-off rather than cost-free equivalence, with Fixed-1024 remaining more decision-stable, and notes checkpoint-dependent escalation under unseen-entity conditions.",
+    "abstractJa": "触覚インターネット（TI）のセキュリティ分析は、信頼できる閾値に基づく判定と、限られた計算・測定資源とのバランスをとらなければならない。この緊張関係を、有限ショットのハイブリッド量子異常推論について検討し、Adaptive-Shot Variational Quantum Circuit（AS-VQC）方策を導入する。この検証で較正された方策は、各レコードを128ショットで開始し、有限ショットの異常スコアが検証で選ばれたセキュリティ閾値に近いままである場合にのみ、256、512、1024ショットへと累積的にショットを増やしていく。量子スコアラーは、触覚の重要経路の一部ではなく、オフパスのセキュリティ分析コンポーネントとして評価される。4,875レコードのCESNET-TimeSeries24由来の集約フローベンチマーク、リークを防止したランダム、エンティティグループ分離、時間的なホールドアウト、そして各ホールドアウトあたり5つの学習済み量子ニューラルネットワーク（QNN）チェックポイントを用いると、主要なAS-VQC-95（beta = 0.95）方策は、レコードあたり平均129.2、276.9、131.2ショットを使い、均一の1024ショットのベースライン（Fixed-1024）に対して、それぞれ87.4%、73.0%、87.2%を節約する。解析的（厳密な期待値の）推論との判定の不一致は0.771%、0.409%、0.635%であり、均一の128ショットのベースライン（Fixed-128）と、予算を揃えたシャッフル割当の対照の双方より低い。Fixed-1024の方が判定の安定性は高く、コストなしの同等性ではなく、測定可能な信頼性と資源のトレードオフを確立する。より保守的なAS-VQC-99（beta = 0.99）は、判定の不一致をさらに減らしつつ、全ホールドアウトで平均512ショット未満を使う。これらの結果は、有限の量子測定を推論資源として扱い、境界に敏感なTIセキュリティの判定に集中させることができる一方、未見のエンティティ条件下ではチェックポイントに依存したエスカレーションが現れることを示している。",
+    "nextReads": [
+      {"label": "Quantum Machine Learning (2016)", "id": "1611.09347"},
+      {"label": "Parameterized Quantum Circuits as Machine Learning Models (2019)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null}
+    ]
+  },
+  "2610.05825v1": {
+    "titleJa": "極端に不均衡な表形式データに対する分位点を考慮した拡散モデルの有用性",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "Quantile-TabDDPM",
+    "datasets": [],
+    "what": "拡散モデルで少数クラスの合成データを生成する際に、二乗誤差損失に分位点損失を加えた正則化付きデノイズ目的関数（Quantile-TabDDPM）を提案し、極端な不均衡のある表形式データでの不正検知に適用している。",
+    "whatEn": "Proposes Quantile-TabDDPM, a diffusion model for tabular data whose denoising objective adds a quantile loss to the standard quadratic loss, to better capture rare extreme values when generating synthetic minority-class data for fraud detection.",
+    "novel": "著者らは、標準的な二乗誤差ベースの拡散損失は歪んだ分布や裾の重いデータの稀な極値を捉えにくいという課題に対し、分位点損失の併用によって稀な事象を明示的に捉えつつ元の目的関数の理論的基盤を保てると主張している。",
+    "novelEn": "The authors argue that the quadratic loss in standard diffusion models under-captures rare extreme values in skewed or heavy-tailed data, and that adding a quantile loss term explicitly targets rare events while preserving the theoretical grounding of the denoising objective.",
+    "method": "二乗誤差損失と分位点損失を組み合わせた分位点で正則化されたデノイズ目的関数を用い、拡散モデルで合成データを生成することで、不均衡データを緩和する。",
+    "methodEn": "Uses a quantile-regularized denoising objective that combines quadratic error loss with a quantile loss, and generates synthetic data with a diffusion model to mitigate class imbalance.",
+    "validation": "極端なクラス不均衡のある実世界のクレジットカード取引データセットで広範に評価し、拡散ベースの合成データ生成と分位点正則化の組み合わせが不正検知に対して頑健で効果的であると報告している。",
+    "validationEn": "Extensively evaluated on a real-world credit card transaction dataset with extreme class imbalance; the abstract reports the combined framework as robust and effective for fraud detection.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。比較対象となる手法や具体的な評価指標の数値も示されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, and it does not name comparison baselines or specific metric values.",
+    "abstractJa": "極端に不均衡なデータにおける分類問題は、多くの現実の応用（例えばFinTech、医療など）における大きな課題である。このような場合、大多数の事例は単一のクラスに属し、少数のみが少数派クラス（しばしば最も重要なクラス）を表す。最近、拡散モデルは、複雑なデータ分布を反復的な変換によって捉えて合成データを生成することで、データセットの不均衡さを減らす強力な手法として登場した。しかし、標準的な拡散モデルは、内在する二次誤差損失のため、高度に偏った分布や裾の重いデータには本質的に適さない。二次誤差損失は、稀で極端な値や少数派クラスのニュアンスを捉えるための構造的な感度を欠くためである。本研究では、標準的な二次誤差損失と分位点損失項を組み合わせた、分位点で正則化されたデノイズ目的関数に基づく新たな手法、Quantile-TabDDPMを提案する。これは、元のデノイズ目的関数の理論的基盤を保ちつつ、稀な事象を明示的に捉えるためのものである。極端なクラス不均衡のある実世界のクレジットカード取引データセットで、本手法を広範に評価した。結果は、拡散ベースの合成データ生成と分位点で正則化されたデノイズ目的関数の統合が、高度に不均衡なデータセットにおける不正検知に対して、頑健で効果的な枠組みを提供することを示している。",
+    "nextReads": [
+      {"label": "TabDDPM: Modelling Tabular Data with Diffusion Models (2022)", "id": "2209.15421"},
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": "2006.11239"},
+      {"label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)", "id": null}
+    ]
+  },
+  "2610.05812v1": {
+    "titleJa": "パラメータ抽出と欠陥検出のための機械学習による特徴識別",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "高速走査プローブ顕微鏡による画像を用いて、先端半導体プロセスの制御のための寸法パラメータ抽出用の特徴検出、または欠陥識別のためのネットワークを学習させる一般的な枠組みを提案している。",
+    "whatEn": "Provides a general framework for using high-speed scanning probe microscopy images to train a network for either feature detection (parameter extraction) or defect identification in advanced semiconductor process control.",
+    "novel": "著者らは、層や装置ごとに専用のアルゴリズム開発が必要となる現状に対し、機械学習ベースの画像処理によってそのアルゴリズム開発を加速できる一般的な枠組みを示したと主張している。",
+    "novelEn": "The authors frame a general machine-learning-based image-processing framework as a way to accelerate what is otherwise custom, layer- and equipment-specific algorithm development.",
+    "method": "高速走査プローブ顕微鏡による画像を用いて、特徴検出（寸法パラメータ抽出）または欠陥識別のためのネットワークを学習させる枠組みを提示する。",
+    "methodEn": "Presents a framework in which images from high-speed scanning probe microscopy are used to train a network for either feature detection (dimensional parameter extraction) or defect identification.",
+    "validation": "アブストラクトには定量的な検証結果は記載されていない。",
+    "validationEn": "The abstract does not report quantitative validation results.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations.",
+    "abstractJa": "先端半導体ノードのプロセス制御は、分解能とスループットに関して計測装置の要件の限界を押し広げているだけでなく、エンジニアがプロセスステップを微調整して歩留まりを高めるためのデータの豊富さの点でも限界を押し広げている。3次元構造への移行には、層ごとに大きく異なりうる構造から、限界寸法のパラメータを抽出する必要がある。インラインのプロセス制御では、必要な自動化により、層と装置に特化した専用の画像処理アルゴリズムの開発が必要となる。同様に、EUV時代における確率的欠陥の増加に伴い、nmスケールの欠陥を検出するには、低分解能で捉えられた特徴を識別する必要があり、HVM工場のスループット要件を満たすために、これもまたカスタムアルゴリズムの開発を必要としうる。MLベースの画像処理手法の登場により、両方のケースにおけるアルゴリズム開発のプロセスは加速されうる。本研究では、高速走査プローブ顕微鏡ベースのシステムから得られた画像を、パラメータ抽出のための特徴検出または欠陥識別のいずれかのためにネットワークを学習させるのに用いることができる、一般的な枠組みを提供する。",
+    "nextReads": [
+      {"label": "U-Net: Convolutional Networks for Biomedical Image Segmentation (2015)", "id": "1505.04597"},
+      {"label": "Deep Residual Learning for Image Recognition (2016)", "id": "1512.03385"},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  }
+}

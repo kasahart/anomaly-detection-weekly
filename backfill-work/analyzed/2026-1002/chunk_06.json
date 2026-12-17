@@ -1,0 +1,287 @@
+{
+  "2609.36968v1": {
+    "titleJa": "TaskBridge：仮想タスクによる教師なし表形式異常検知と文脈内学習の架橋",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "表形式異常検知",
+    "taskEn": "Tabular Anomaly Detection",
+    "proposedMethod": "TaskBridge",
+    "datasets": [],
+    "what": "事前学習済みの汎用表形式基盤モデル（TFM）を、仮想的な教師ありタスクの構築によって教師なしの表形式異常検知へ転用する枠組みTaskBridgeを提案している。異常検知を、TFMによる教師ありの文脈内推論として捉え直し、異常はその推論構造の中で低い支持度として現れるとしている。",
+    "whatEn": "Proposes TaskBridge, which repurposes pretrained general-purpose tabular foundation models for unsupervised tabular anomaly detection by constructing virtual supervised tasks, recasting detection as supervised in-context inference where anomalies receive low support.",
+    "novel": "著者らは、異常特化の事前学習や高コストな定式化に頼らずに汎用TFMを転用する点を課題とし、仮想タスクによって異常の直接的な証拠を得られるようにしたこと、および790の実世界データセットで30のベースラインを上回ったことを新規性として主張している。",
+    "novelEn": "The authors claim that virtual supervised tasks let general-purpose tabular foundation models yield direct anomaly evidence without anomaly-specific pretraining or dataset-specific optimization, and report outperforming 30 baselines across 790 real-world datasets.",
+    "method": "通常の訓練サンプルから仮想的な教師あり課題を構築し、正常なクエリとその対象ペアが高い支持を受け、異常は誘導された構造に反して低い支持を受けるようにする。事前学習済みの汎用TFMの文脈内推論により異常の証拠を得て、データセット固有のモデル最適化は行わない。",
+    "methodEn": "Constructs virtual supervised tasks from normal training samples so that normal queries and their target pairs receive high support while anomalies violate the induced structure and receive low support, applied via in-context inference of pretrained general-purpose TFMs without dataset-specific optimization.",
+    "validation": "790の実世界データセットにおいて、最先端のTFMベース手法を含む30のベースラインを一貫して上回ったと報告している。異常特化のTFM事前学習やデータセット固有のモデル最適化は用いていないという。",
+    "validationEn": "Across 790 real-world datasets, TaskBridge reportedly consistently outperforms 30 baselines, including state-of-the-art TFM-based approaches, without anomaly-specific TFM pretraining or dataset-specific optimization.",
+    "discussion": "評価指標の数値や性能差の大きさ、計算コスト、欠損値や高次元などデータ特性ごとの分析は、アブストラクトに記載がない。",
+    "discussionEn": "The abstract gives no metric values or effect sizes, computational cost, or analysis of data characteristics such as missing values or dimensionality.",
+    "abstractJa": "教師なし表形式異常検知（TAD）は、正常な訓練サンプルを用いて表データ中の異常な行を特定することを目的とする。従来の手法はデータセット固有の訓練と設定探索に依存するが、近年の表形式基盤モデル（TFM）は文脈内学習によって、未知のデータセット上でのゼロショット異常検知を可能にしている。しかし、多くのTFMベースの手法は異常特有の事前学習を最初から必要とするため、検知は本質的に合成的なTAD特有の事前分布に依存し、更新にもコストがかかる。代わりに、事前学習済みの汎用TFMをTADに転用してこの負担を避けるアプローチもあるが、それらは制約の強い異常の帰納的バイアスを伴う、計算コストの高い定式化に依存している。本研究では、事前学習済みの汎用TFMを効率的に教師なしTADへ転用する新しい枠組みTaskBridgeを導入する。これは、異常検知を、TFMによる教師ありの文脈内推論として直接書き換える仮想的な教師ありタスクを構築することによる。得られる仮想タスクは、正常なクエリとその対象ペアが高い支持を受けるような予測構造を誘導する一方、異常はその誘導された構造に違反しやすく低い支持を受けることで、異常の直接的な証拠を与える。790の実世界データセットにわたり、TaskBridgeは、最先端のTFMベースのアプローチを含む30のベースラインを一貫して上回り、異常特有のTFM事前学習やデータセット固有のモデル最適化を用いない。",
+    "nextReads": [
+      {
+        "label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2022)",
+        "id": "2207.01848"
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": "2206.09426"
+      },
+      {
+        "label": "Deep Isolation Forest for Anomaly Detection (2023)",
+        "id": "2206.06602"
+      }
+    ]
+  },
+  "2609.36765v1": {
+    "titleJa": "グラフスペクトル・フローマッチングによる多変量時系列異常検知（GRASP）",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "時系列異常検知",
+    "taskEn": "Multivariate Time Series Anomaly Detection",
+    "proposedMethod": "GRASP",
+    "datasets": [],
+    "what": "多変量時系列の異常検知のため、変数間の依存を確率経路に組み込んだフローマッチングの枠組みGRASPを提案している。正常データで学習した速度場の予測器により、重み付けした速度の不一致を用いて異常を判定するとしている。",
+    "whatEn": "Proposes GRASP, a flow matching framework with a graph-spectral probability path for multivariate time series anomaly detection, trained on normal data and scoring anomalies by weighted velocity discrepancies.",
+    "novel": "著者らは、標準的なフローマッチングの線形確率経路は変数間の依存を無視し、構造化されたデータ分布と整合しないと指摘している。固定端点の作用（運動エネルギーとグラフのDirichletエネルギーの和）から導かれる閉形式のグラフスペクトル経路を新規性として主張し、その不変性と分解に関する理論的結果も示したとしている。",
+    "novelEn": "The authors argue that linear probability paths in standard flow matching ignore variable dependencies, and claim a closed-form graph-spectral path derived from a fixed-endpoint action (kinetic plus graph Dirichlet energy), with theoretical invariance to the choice of Laplacian eigenbasis.",
+    "method": "運動エネルギーとグラフのDirichletエネルギーを組み合わせた固定端点の作用を最小化して得られる、グラフ周波数に依存する双曲線補間の閉形式の経路を用いる。正常データで学習した速度予測器により、ソース試料、フロー時刻、グラフ周波数にわたって重み付けした速度の不一致を集約し、異常を判定する。",
+    "methodEn": "Uses a closed-form path based on graph-frequency-dependent hyperbolic interpolation, obtained by minimizing a fixed-endpoint action that combines kinetic energy with graph Dirichlet energy, and detects anomalies with a velocity predictor trained on normal data using weighted velocity discrepancies aggregated over source samples, flow times and graph frequencies.",
+    "validation": "4つのベンチマークで優れた異常検知性能を示し、グラフスペクトル経路と重み付け機構の有効性を検証したと報告している。理論面では、ラプラシアン固有基底の選択に対する不変性を示し、期待されるオラクル異常スコアが有界な端点不確実性とグラフ周波数で重み付けしたFisher差異に分解されるとしている。",
+    "validationEn": "Experiments on four benchmarks reportedly demonstrate superior detection performance and validate the graph-spectral path and weighting mechanism; theoretically, the method is shown invariant to the Laplacian eigenbasis choice, and its expected oracle anomaly score decomposes into bounded endpoint uncertainty and graph-frequency-weighted Fisher discrepancy.",
+    "discussion": "4つのベンチマークの名称、比較対象の手法、具体的な指標の値、計算コストはアブストラクトに記載がない。理論的分解の前提（有界性の仮定など）も示されていない。",
+    "discussionEn": "The abstract does not name the four benchmarks, the baselines, metric values, or computational cost, nor the assumptions behind the theoretical bounds.",
+    "abstractJa": "多変量時系列異常検知は通常、正常データで学習したモデルが出力する観測値との差異を評価することに依存する。別の視点は、フローマッチングモデルの生成ダイナミクス、すなわち速度場を通じて正常データの分布を特徴づけることである。しかし、標準的なフローマッチングは通常、変数間の依存関係を無視する線形確率経路を採用するため、構造化されたデータ分布と整合しない。この問題に対処するため、我々は多変量時系列異常検知のためのグラフスペクトル経路を持つフローマッチングの枠組みGRASPを提案する。GRASPは、運動エネルギーとグラフのDirichletエネルギーを組み合わせた固定端点の作用を最小化することで、グラフ構造を確率経路に組み込む。この定式化は、グラフ周波数に依存する双曲線補間に基づく閉形式の経路をもたらす。正常データで学習された速度予測器は、ソース試料、フロー時刻、グラフ周波数にわたって集約された重み付き速度の不一致を用いて異常を検知する。理論的には、GRASPがラプラシアン固有基底の選択に対して不変であることを示し、その期待されるオラクル異常スコアを、有界な端点不確実性とグラフ周波数で重み付けされたFisher差異に分解する。4つのベンチマークでの実験は、GRASPの優れた異常検知性能を示し、そのグラフスペクトル経路と重み付け機構の有効性を検証している。",
+    "nextReads": [
+      {
+        "label": "Flow Matching for Generative Modeling (2022)",
+        "id": "2210.02747"
+      },
+      {
+        "label": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (2021)",
+        "id": "2106.06947"
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": "2211.05244"
+      }
+    ]
+  },
+  "2609.36762v1": {
+    "titleJa": "局所・大域のクラスタ数が未知の連合クラスタリング",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "連合クラスタリング",
+    "taskEn": "Federated Clustering",
+    "proposedMethod": "ASM",
+    "datasets": [],
+    "what": "各クライアントが自身のデータから局所的なクラスタ数を推定し、その推定値を、局所数を必要とする連合クラスタリング手法（FedGEMなど）に与える二段階の枠組みを提案している。局所数の推定には、BIC駆動の分割と余剰成分の併合を行うAdaptive Split-Merge（ASM）を用いる。",
+    "whatEn": "Proposes a two-phase framework for federated clustering in which neither the global nor the local number of clusters is known: each client estimates its local cluster count with Adaptive Split-Merge (ASM), and an aggregator such as FedGEM uses these estimates.",
+    "novel": "著者らは、独立に運用される産業拠点にまたがる故障診断のような場面では、クライアントが局所的なクラスタ数を既知とみなすのは正当化しにくいと指摘している。ASMはラベルを使わず、保留したクライアントデータのみでハイパーパラメータを選び、クラスタのクライアント間共有について仮定を置かないことを新規性として主張している。",
+    "novelEn": "The authors argue that local cluster counts are hard to assume known in settings such as multi-site industrial fault diagnosis, and claim that ASM estimates counts without labels, selects hyperparameters only on held-out client data, and makes no assumption about how clusters are shared across clients.",
+    "method": "BIC駆動の分割により球面ガウス混合を成長させ、その後に余剰の成分を併合する。分割の閉形式の基準を導出し、推定した局所クラスタ数を、FedGEMのように局所数を必要とする集約器に入力する。",
+    "methodEn": "Grows a spherical Gaussian mixture by BIC-driven splitting, merges excess components, derives a closed-form split criterion, and feeds the estimated local counts to an aggregator such as FedGEM that requires them.",
+    "validation": "8つのデータセットにおいて、ASMをFedGEMと組み合わせると平均ARIが0.333に達し、ラベルを使わない次善の推定器（0.256）や、真の局所数を与えた場合（0.361）と比較したと報告している。大域的なKの推定が最も信頼でき、クライアントサイズが局所的なクラスタ数と切り離された場合にも頑健だという。",
+    "validationEn": "Across eight datasets, ASM with FedGEM reportedly attains a mean ARI of 0.333, versus 0.256 for the next-best label-free estimator and 0.361 when true local counts are supplied, with the most reliable global K estimates and robustness when client size is decoupled from local cardinality.",
+    "discussion": "真の局所数を与えた場合（0.361）との差が残ることが示されている。過分割はクラスタあたりの点数とともに増えるという経験的観察が示されているが、8つのデータセット以外や他の集約手法への一般性は、アブストラクトでは評価されていない。",
+    "discussionEn": "The abstract reports a remaining gap to the oracle local counts (0.333 vs 0.361) and notes that over-fragmentation grows with points per cluster; generality beyond the eight datasets and other aggregators is not evaluated in the abstract.",
+    "abstractJa": "大域的なクラスタ数Kを必要としない連合クラスタリング手法も、各クライアントが局所的なクラスタ数K_gを知っていると依然として仮定している。この仮定は、独立に運用される産業拠点にまたがる故障診断のように、クライアントがデータについてサーバより多くを知らない場合には正当化が難しい。我々は、どちらの数も既知でない二段階の枠組みを提案する。まず各クライアントが自身のデータからK_gを推定し、次に、FedGEMのように局所数を必要とする集約器が、真の値の代わりにこれらの推定値を用いる。第一段階のため、BIC駆動の分割によって球面ガウス混合を成長させ、その後余剰の成分を併合するAdaptive Split-Merge（ASM）を導入する。ASMはラベルを用いず、ハイパーパラメータは保留したクライアントデータのみで選択し、クラスタがクライアント間でどのように共有されるかについていかなる仮定も置かない。分割の臨界クラスタサイズが異方性とともに低下し次元とともに上昇する、閉形式の分割基準を導出し、過分割が、連合によってクライアント間で分けられるクラスタあたりの点数とともに増加することを経験的に示す。8つのデータセットにわたって、ASMをFedGEMと組み合わせると平均ARIは0.333に達し、次善のラベルなし推定器の0.256、真の局所数を与えた場合の0.361と比較される。また、大域的なKの推定が最も信頼でき、クライアントサイズが局所的な濃度から切り離された場合にも頑健である。",
+    "nextReads": [
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)",
+        "id": "1602.05629"
+      },
+      {
+        "label": "Federated Learning: Strategies for Improving Communication Efficiency (2016)",
+        "id": "1610.05492"
+      },
+      {
+        "label": "X-means: Extending K-means with Efficient Estimation of the Number of Clusters (2000)",
+        "id": null
+      }
+    ]
+  },
+  "2609.36583v1": {
+    "titleJa": "スマートグリッドの広域制御系に対する攻撃耐性解析",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "攻撃耐性分析",
+    "taskEn": "Attack-Resiliency Analysis",
+    "proposedMethod": null,
+    "datasets": [
+      "IEEE 39-bus system",
+      "IEEE 118-bus system"
+    ],
+    "what": "広域監視・保護・制御（WAMPAC）系を対象に、同期PMU計測への偽データ注入（FDI）攻撃を最適なステルス攻撃として混合整数線形計画（MILP）で定式化する攻撃耐性解析の枠組みを提案している。異常検知モデル（ADM）は置換可能な制約集合として組み込み、静的な不良データ検出規則と良性運転から学習した境界を比較している。",
+    "whatEn": "Presents an attack-resiliency analytics framework for wide-area monitoring, protection and control (WAMPAC) systems, formulating optimal stealthy false data injection attacks as a MILP, with the anomaly detection model as a replaceable constraint set comparing static bad-data detection rules with boundaries learned from benign operation.",
+    "novel": "著者らは、広域減衰ループ、自動発電制御、調速機と励磁系の結合動態を形式的にモデル化し、広域アクセスを持つ最適なステルス攻撃が、自動発電制御のみに限られる攻撃より大きな影響を与えることを示したと主張している。また、学習境界を用いても残留リスクは検知器の族ではなく、学習境界の幅に沿って変化するとしている。",
+    "novelEn": "The authors claim a formal model of the coupled dynamics of the wide-area damping loop, automatic generation control, governors and excitation systems, showing that optimal stealthy FDI with wide-area access is more damaging than AGC-confined attacks, and that residual risk tracks the width of the learned boundary rather than the detector family.",
+    "method": "広域減衰ループ、自動発電制御、調速機と励磁系の結合動態をモデル化し、最適なステルスFDI攻撃を混合整数線形計画（MILP）として定式化する。ADMは静的な不良データ検出（BDD）規則か、良性運転から学習して共通の誤警報率に較正した境界のいずれかを、置換可能な制約集合として組み込む。",
+    "methodEn": "Formally models the coupled dynamics of the wide-area damping loop, automatic generation control, and governor and excitation systems, and formulates optimal stealthy FDI attacks as a MILP, with the anomaly detection model as a replaceable constraint set (a static BDD rule or a boundary learned from benign operation and calibrated to a common false-positive rate).",
+    "validation": "IEEE 39母線系と118母線系において、OPAL-RTのハードウェア・イン・ザ・ループ試験台で検証した参照動態を用いて評価したと報告している。広域アクセスを持つ最適攻撃は良性時の目的値の3.3倍と8.1倍に達し、自動発電制御のみに限定された攻撃より2倍以上速く0.5Hzの周波数逸脱に到達するという。学習境界は攻撃目的を15.5〜55.0%削減し、全構成で過周波数リレーの誤動作を防ぐが、実行可能なステルス攻撃はどの場合にも残る。",
+    "validationEn": "On IEEE 39- and 118-bus systems, with reference dynamics validated on an OPAL-RT hardware-in-the-loop testbed, the optimal wide-area attack reportedly attains 3.3 and 8.1 times the benign objective and reaches a 0.5 Hz frequency excursion more than twice as fast as AGC-only attacks. Learned boundaries reduce the attack objective by 15.5–55.0% and prevent over-frequency relay trips in all configurations, yet feasible stealthy attacks remain in every case.",
+    "discussion": "アブストラクトでは、実際の運用系統での検証は示されていない。境界の具体的な学習手順やデータ量、他の攻撃類型への一般性についても記載がない。",
+    "discussionEn": "The abstract does not report validation on operational grid systems, the specific learning procedure for the boundary, or generality to other attack types.",
+    "abstractJa": "広域監視・保護・制御（WAMPAC）システムは、大規模な相互接続系統の系統間振動を減衰させるが、広域ネットワーク上で伝送される同期PMU計測に依存するため、偽データ注入（FDI）攻撃にさらされる。本論文は、広域減衰ループ、自動発電制御、調速機および励磁系の結合動態を形式的にモデル化し、最適なステルスFDI攻撃を混合整数線形計画（MILP）として定式化する攻撃耐性解析の枠組みを提示する。異常検知モデル（ADM）は置換可能な制約集合として組み込まれ、静的な不良データ検出（BDD）規則か、良性運転から学習され共通の誤警報率に較正された境界のいずれかとなる。IEEE 39母線系および118母線系において、OPAL-RTのハードウェア・イン・ザ・ループ試験台で検証された参照動態を用いると、広域アクセスを持つ最適攻撃は良性時の目的値の3.3倍および8.1倍に達し、自動発電制御のみに限定された攻撃の2倍以上の速さで0.5Hzの周波数逸脱に到達する。学習された境界は攻撃目的を15.5〜55.0%削減し、全ての構成で過周波数リレーの誤動作を防ぐが、実行可能なステルス攻撃はどの場合にも残る。残留リスクは、検知器の族ではなく、学習された境界の幅に沿って変化する。",
+    "nextReads": [
+      {
+        "label": "False Data Injection Attacks against State Estimation in Electric Power Grids (2011)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": "2110.02642"
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": "2211.05244"
+      }
+    ]
+  },
+  "2609.36556v1": {
+    "titleJa": "MAADBench：マルチエージェントシステムの異常検知のための更新可能なベンチマーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MAADBench",
+    "datasets": [
+      "MAADBench-Full"
+    ],
+    "what": "LLMベースのマルチエージェントシステム（MAS）の異常検知を体系的に評価するための、初の更新可能なベンチマークMAADBenchを提案している。タスク空間からのサンプリング、設定可能なLLMバックボーンでのトレース生成、ステップ単位の決定的ラベルの自動付与を組み合わせ、5,200のステップラベル付きトレースからなるMAADBench-Fullを公開している。",
+    "whatEn": "Introduces MAADBench, the first refreshable benchmark for anomaly detection in LLM-based multi-agent systems, combining sampled-and-coupled generative tasks, refreshable trace generation under configurable LLM backbones, and automatically provided deterministic step-level labels; releases MAADBench-Full with 5,200 step-labeled traces.",
+    "novel": "著者らは、LLMの進化やタスクの訓練データへの漏えいにより、既存のMAS異常検知ベンチマークが陳腐化しやすい点を課題としている。サンプリングされたタスクと自動生成ラベルにより更新可能性を備えた、初めてのMAS異常検知ベンチマークであることを新規性として主張している。",
+    "novelEn": "The authors argue that MAS anomaly-detection benchmarks go stale as LLM backbones evolve and tasks leak into training data, and claim MAADBench is the first refreshable benchmark for this, using sampled tasks and automatically generated labels.",
+    "method": "約10^37通りのタスク空間から生成的なタスクをサンプリングして結合し、タスク漏えいを抑える。設定可能なLLMバックボーンのもとでトレースを再生成し、コストのかからない決定的なステップ単位ラベルを自動で付与する。",
+    "methodEn": "Samples and couples generative tasks from an approximately 10^37-task space to mitigate task leakage, regenerates traces under configurable LLM backbones, and automatically provides cost-free, deterministic step-level labels.",
+    "validation": "5つの最先端LLMバックボーンでMAADBenchを実行し、5,200のステップラベル付きトレースからなるMAADBench-Fullを公開したと報告している。25の異常検知手法をベンチマークした結果、多くは教師情報に強く依存し、MAS特有の微妙な異常に苦戦し、LLMバックボーン間の頑健性に欠けるという。",
+    "validationEn": "MAADBench was run with five state-of-the-art LLM backbones, releasing 5,200 step-labeled traces; benchmarking 25 AD methods reportedly reveals heavy reliance on supervision, difficulty with subtle MAS-specific anomalies, and lack of robustness across backbones.",
+    "discussion": "約10^37という規模は理論上のタスク空間の大きさであり、実際に生成されたトレースの多様性や、ラベルの妥当性に対する人手による検証は、アブストラクトに記載がない。個々の手法のスコアも示されていない。",
+    "discussionEn": "The roughly 10^37 figure describes the theoretical task space; the abstract does not describe human validation of labels, the diversity of realized traces, or per-method scores.",
+    "abstractJa": "最近の研究では、LLMベースのマルチエージェントシステム（MAS）が41%〜87%の割合で失敗すると報告されているが、我々の知る限り、それらに対する体系的な異常検知（AD）を支えるベンチマークはこれまでになかった。MASのADベンチマークの構築は難しい。LLMシステムの進化に合わせて新鮮さを保つ必要があるからである。タスクは訓練データに漏れ込み、LLMによって記憶されうる。また、トレースや異常パターンはバックボーンの進化とともに陳腐化し、ラベルは各更新で確実に提供されなければならない。これらの課題に対処するため、我々はMAADBench（MA：マルチエージェント、AD：異常検知）を提示する。これは、エージェントの基盤となる多様で進化するLLMバックボーンのために設計された、初の更新可能なMAS ADベンチマークである。MAADBenchは、(1)タスク漏えいを緩和するため、約10^37通りのタスク空間上でサンプリングされ結合された生成的タスク、(2)設定可能なLLMバックボーンの下で更新可能なトレース生成、(3)細粒度のAD評価のための、コストのかからない決定的なステップ単位ラベルの自動提供、を組み合わせる。パラダイムそのものを提供することに加え、5つの最先端LLMバックボーンでMAADBenchを実行し、5,200のステップラベル付きトレースからなるMAADBench-Fullデータセットを公開する。MAADBenchデータセット上で25のAD手法をベンチマークしたところ、現在のアプローチに実質的な限界があることが明らかになった。すなわち、それらは教師情報に強く依存し、MAS特有の微妙な異常に苦戦し、LLMバックボーン間の頑健性に欠ける。これらのギャップは、MAS特有の異常検知に関する豊かな研究課題を示しており、MAADBenchは手法の開発と評価のための体系的で更新可能な検証基盤を提供する。MAADBench-Fullはhttps://huggingface.co/datasets/hww123/MAADBench-fullで公開している。",
+    "nextReads": [
+      {
+        "label": "AgentBench: Evaluating LLMs as Agents (2023)",
+        "id": "2308.03688"
+      },
+      {
+        "label": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation (2023)",
+        "id": "2308.08155"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  },
+  "2609.36494v1": {
+    "titleJa": "正常挙動を知り、攻撃を追跡する：システム来歴に対する文脈に根ざした状態保持型LLM調査",
+    "domain": "structured",
+    "setting": null,
+    "task": "攻撃調査",
+    "taskEn": "Attack Investigation",
+    "proposedMethod": "ANCHOR",
+    "datasets": [
+      "DARPA Transparent Computing E3",
+      "DARPA Transparent Computing E5"
+    ],
+    "what": "来歴（provenance）ベースの侵入検知システムの出力を一貫した攻撃の物語へ組み立てる、調査指向の来歴システムANCHORを提案している。関係タイプごとに異常判定を較正して証拠を整理し、環境固有の正常挙動の文脈と、信頼度でゲートされた攻撃追跡キャッシュを用いて、LLMが攻撃の経緯を段階的に再構成する。",
+    "whatEn": "Proposes ANCHOR, an investigation-oriented provenance system that calibrates anomaly judgments by relation type, curates evidence queues across windows, and uses context-grounded LLM reasoning (deployment context and a confidence-gated Attack-Tracking Cache) to incrementally reconstruct kill-chain-organized attack narratives.",
+    "novel": "著者らは、局所的な異常部分グラフに対する直接的なLLM分析には、環境固有の正常挙動の知識が欠け、時間的に分散した証拠を誤って攻撃段階に帰属させる問題があると指摘している。展開環境の正常挙動の文脈と、信頼度でゲートされた攻撃追跡キャッシュにより、キルチェーン段階で整理された攻撃の物語を段階的に再構成できると主張している。",
+    "novelEn": "The authors argue that direct LLM analysis of local anomalous subgraphs lacks deployment-specific normal-behavior knowledge and misattributes temporally dispersed evidence, and claim that ANCHOR's deployment context and confidence-gated attack-tracking cache enable incremental, kill-chain-organized narrative reconstruction.",
+    "method": "関係タイプごとに異常判定を較正し、希少な関係と役割のパターンを通じて異常な時間窓をリンクして証拠キューを構成する。調査器は、環境固有の相互作用・オブジェクトのベースラインと高リスクのセキュリティ知識を組み合わせた展開文脈と、信頼度でゲートされた攻撃追跡キャッシュを用いる。",
+    "methodEn": "Calibrates anomaly judgments per relation type, links anomalous windows via rare relation-role patterns into evidence queues, and uses an LLM investigator with deployment context (environment-specific baselines plus high-risk security knowledge) and a confidence-gated Attack-Tracking Cache.",
+    "validation": "3種のオペレーティングシステムにわたる6つのDARPA Transparent Computing E3/E5データセットで評価し、証拠レベルとエンドツーエンドの比較で、最先端の来歴ベース手法と比べてIoC回収と攻撃段階の帰属が向上したと報告している。この利得は評価に用いた固定LLMバックボーンのもとでも持続し、1日分の完全な監査をドル単位のAPI費用で処理できるという。",
+    "validationEn": "Evaluated on six DARPA TC E3/E5 datasets across three operating systems, controlled evidence-level and end-to-end comparisons reportedly show improved overall IoC recovery and attack-stage attribution over state-of-the-art provenance baselines, persisting under a fixed LLM backbone; a full audit day is reportedly processed at dollar-level API cost.",
+    "discussion": "比較対象の具体的な手法名、IoC回収率や段階帰属の数値、使用したLLMバックボーンの種類と正確なコストは、アブストラクトに記載がない。「ドル単位」という表現は概算である。",
+    "discussionEn": "The abstract does not give numeric IoC recovery or attribution scores, name the baselines or LLM backbone, or specify exact cost figures; 'dollar-level' is an approximate description.",
+    "abstractJa": "来歴（provenance）ベースの侵入検知システム（PIDS）は、監査ストリーム中の不審な活動を識別するが、その出力を一貫した攻撃の物語に変換することは依然として難しい。局所的な異常部分グラフに対する直接的なLLM分析には、展開環境固有の正常挙動の知識が欠けており、証拠の断片にわたって検証された攻撃状態もない。このため、日常的な活動への根拠のない攻撃解釈や、時間的に分散した証拠を攻撃段階へ誤って帰属させることが生じうる。我々はANCHORを提示する。これは証拠の整理と文脈に根ざしたLLM推論を組み合わせる、調査指向の来歴システムである。関係タイプごとに異常判定を較正し、希少な関係と役割のパターンを通じて異常な時間窓をリンクする。得られる証拠キューは、因果構造、時間的境界、窓をまたぐ連続性を保持する。調査器は、2種類の補完的な文脈を用いてプロセス中心の証拠を解釈する。展開文脈は、環境固有の相互作用およびオブジェクトのベースラインを、高リスクのセキュリティ知識と組み合わせる。事例文脈は、信頼度でゲートされた攻撃追跡キャッシュを用いて、窓をまたぐ調査状態を保持する。現在の証拠を高信頼度の先行する発見と相関させることで、ANCHORはキルチェーン段階で整理された攻撃の物語を段階的に再構成する。我々はANCHORを、3種のオペレーティングシステムにわたる6つのDARPA Transparent Computing E3/E5データセットで評価する。制御された証拠レベルおよびエンドツーエンドの比較は、最先端の来歴ベースのベースラインと比べて、全体的なIoC回収と攻撃段階の帰属が向上したことを示す。これらの利得は、我々の評価における固定LLMバックボーンのもとでも持続する。ANCHORは1日分の完全な監査を、ドル単位のAPI費用で処理し、窓をまたぐ実用的で文脈に根ざした調査を支える。",
+    "nextReads": [
+      {
+        "label": "Unicorn: Runtime Provenance-Based Detector for Advanced Persistent Threats (2020)",
+        "id": null
+      },
+      {
+        "label": "Holmes: Real-time APT Detection through Correlation of Suspicious Information Flows (2019)",
+        "id": null
+      },
+      {
+        "label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)",
+        "id": "2210.03629"
+      }
+    ]
+  },
+  "2610.14009v2": {
+    "titleJa": "パースされたログが重要な情報を失うとき：分散GPU処理の故障検出",
+    "domain": "structured",
+    "setting": null,
+    "task": "ログ異常検知",
+    "taskEn": "Log Anomaly Detection",
+    "proposedMethod": "GF-Bench",
+    "datasets": [
+      "GF-Bench"
+    ],
+    "what": "分散GPU実行における制御された故障（CUDAのメモリ不足による停止型故障と、持続的なストラグラーによる低速化型故障）を生成するPyTorchベースの枠組みとデータセットGF-Benchを提案している。マルチGPU通信ログを対象に、系列ベースの手法とLLMベースのLogPromptを、パース済みの入力と生ログの両方で評価している。",
+    "whatEn": "Introduces GF-Bench, a PyTorch framework and dataset of 220 labeled two-GPU runs with controlled failures in distributed GPU workloads (CUDA out-of-memory fail-stop and persistent-straggler fail-slow faults), and evaluates sequence-based methods and LLM-based LogPrompt on parsed and raw logs.",
+    "novel": "著者らは、既存の異常検知手法が分散GPU実行の故障検出に転用できるかという問いに対し、制御された故障注入の再現可能な基盤と公開データセットを整備したことを新規性として主張している。さらに、パース済みログは LLMのトークン使用量を減らすが、実行文脈を失いうるという有効性と効率のトレードオフを示したとしている。",
+    "novelEn": "The authors claim a reproducible, extensible framework for generating controlled failures in distributed GPU workloads, and report a trade-off between effectiveness and cost, showing that parsed logs reduce LLM token use but can discard execution context.",
+    "method": "PyTorchベースの故障注入フレームワークで2GPU実行のログを生成する。DeepLog、LogAnomaly、LogBERTの系列ベース手法と、文脈内学習（ICL）および連鎖思考（CoT）のプロンプト戦略を用いるLLMベースのLogPromptを、パース済みログで評価し、さらにLogPromptは生ログでも評価する。",
+    "methodEn": "Generates logs from two-GPU runs with a PyTorch-based fault-injection framework, and evaluates the sequence-based methods DeepLog, LogAnomaly and LogBERT and the LLM-based LogPrompt with in-context learning (ICL) and chain-of-thought (CoT) prompting on parsed logs, with LogPrompt also evaluated on raw logs.",
+    "validation": "パース済みの入力では、両方の故障クラスを確実に検出できる手法はなく、全体のF1の最高値は0.667であった。生ログを入力するとICL-LogPromptの全体F1は0.983に向上したが、平均入力トークン量は9.0倍、実行あたりのコストは8.9倍になったと報告している。",
+    "validationEn": "On parsed inputs, no method reliably detects both failure classes; the best overall F1 is 0.667. Raw inputs raise ICL-LogPrompt's overall F1 to 0.983, at 9.0x its average input-token usage and 8.9x its per-run cost.",
+    "discussion": "評価は2GPUの実行と2種類の故障クラスに限られており、他のワークロードや故障類型への一般化はアブストラクトでは示されていない。トークン量とコストの比は、本データセット上での値である。",
+    "discussionEn": "The evaluation covers two-GPU runs and two failure classes only; the abstract frames extension to other workloads and failure types as future work, and the token and cost ratios are specific to this dataset.",
+    "abstractJa": "大規模AIモデルは分散GPU実行にますます依存しているが、既存の異常検知手法がこの設定へ効果的に転用できるかは不明なままである。我々は、分散GPU処理において制御された故障を生成するPyTorchベースの枠組みGF-Benchと、それによって生成されたデータセットを導入する。この枠組みは拡張可能なワークロードと故障注入のロジックをサポートし、この設計に基づいて、現在のリリースはマルチGPU通信ログに現れる故障を対象とし、正常動作、CUDAのメモリ不足による停止型（fail-stop）故障、持続的なストラグラーによる低速化型（fail-slow）故障を網羅する220の二GPUラベル付き実行を提供する。GF-Benchを用いて、3つの系列ベース手法（DeepLog、LogAnomaly、LogBERT）と、文脈内学習（ICL）および連鎖思考（CoT）のプロンプト戦略を持つ大規模言語モデル（LLM）ベースのLogPromptを、パース済みログで評価し、さらにLogPromptは生ログでも評価する。パース済みの入力では、両方の故障クラスを確実に検出できる手法はなく、全体のF1スコアの最高値は0.667である。生の入力は、ICL-LogPromptの全体F1スコアを0.983に引き上げるが、その平均入力トークン使用量は9.0倍、実行ごとのコストは8.9倍となる。これらの結果は、有効性と効率の間のトレードオフを明らかにする。すなわち、パース済みの入力はLLMのトークン使用量と推論コストを減らすが、正確な故障検出に必要な分散実行の文脈を捨ててしまう可能性がある。GF-Benchは、コスト効率の高い異常検知手法を研究するための再現可能な基盤を提供し、追加のGPUワークロードや故障の類型へ拡張できる。",
+    "nextReads": [
+      {
+        "label": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "LogBERT: Log Anomaly Detection via BERT (2021)",
+        "id": "2103.04475"
+      },
+      {
+        "label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)",
+        "id": "2201.11903"
+      }
+    ]
+  },
+  "2609.36247v1": {
+    "titleJa": "DER-Fault：多様な運転条件下におけるDER統合配電系統のシミュレーションベース故障データセット",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "DER-Fault",
+    "datasets": [
+      "DER-Fault",
+      "Iowa 240-bus distribution system"
+    ],
+    "what": "分散型エネルギー資源（DER）を統合した配電系統の故障診断手法を開発・評価するため、OpenDSSで生成したシミュレーションデータセットDER-Faultを提示している。Iowa 240母線系統にPV、EV充電、V2G運転を組み込み、60の代表的な運転条件、6つのDERシナリオ、正常運転と10種類の短絡故障クラスを含む19,800件のケースを収録している。",
+    "whatEn": "Presents DER-Fault, a simulation-based dataset generated in OpenDSS on the Iowa 240-bus distribution system with PV, EV charging and V2G, covering 60 representative operating conditions, six DER scenarios, normal operation and ten short-circuit fault classes with varying fault resistance, comprising 19,800 simulation cases.",
+    "novel": "著者らは、DER統合により配電系統の運転条件の変動が大きくなる点に対し、年間の負荷変動を代表的な条件に縮約しつつ、PV・EV・V2Gの浸透度と参加度を変えた包括的な故障データセットを整備したことを新規性として主張している。",
+    "novelEn": "The authors claim a comprehensive DER-integrated fault dataset that captures annual load variability through 60 representative conditions and varied PV, EV and V2G penetration, providing a structured resource for data-driven fault analysis.",
+    "method": "8,760時間の負荷プロファイルから、ピーク、オフピーク、遷移、典型的な平日・週末の代表条件60件を選ぶ。6つのDERシナリオと各種の短絡故障を組み合わせ、故障前後の電圧と線路電流のフェーザ計測値を選択された計測地点で記録する。",
+    "methodEn": "Selects 60 representative operating conditions from 8,760 hourly load profiles (peak, off-peak, transition, typical weekday and weekend), combines six DER scenarios with short-circuit fault classes, and records pre- and post-fault voltage and line-current phasor measurements at selected measurement locations.",
+    "validation": "技術検証により、年間負荷とDER運転条件の広い網羅性、故障類型に対応する相ごとの明確な応答、故障抵抗が増加するにつれて電圧フェーザの乱れが一貫して減少することを示したと報告している。",
+    "validationEn": "Technical validation reportedly shows broad coverage of annual loading and DER operating conditions, distinct phase-specific responses corresponding to each fault type, and consistently smaller voltage-phasor disturbance as fault resistance increases.",
+    "discussion": "本稿はデータセットの提示が主であり、シミュレーションと実計測との比較や、データを用いたベースライン手法の性能評価は、アブストラクトに記載がない。単一の配電系統モデルに基づく点も、一般化の制約となりうる。",
+    "discussionEn": "The abstract does not compare the simulated data with field measurements or report baseline method performance, and it relies on a single distribution-system model, which may limit generality.",
+    "abstractJa": "分散型エネルギー資源（DER）の統合の拡大は、配電系統の運転条件に大きな変動をもたらし、データ駆動型の故障診断手法を開発・評価するための包括的なデータセットの必要性を生んでいる。本論文は、OpenDSSで生成したシミュレーションに基づくデータセットDER-Faultを提示する。これは、太陽光発電（PV）、電気自動車（EV）充電、車両対系統（V2G）運転を含むIowa 240母線配電系統を用いる。年間の負荷変動を捉えつつ、管理可能な数のシミュレーションケースを維持するために、8,760時間の負荷プロファイルから、ピーク、オフピーク、遷移、典型的な平日、典型的な週末の条件を網羅する60の代表的な運転条件を選択する。PVとEVの浸透度およびV2G参加の度合いを変えた6つのDERシナリオを考慮する。データセットには正常運転と、故障抵抗を変化させた10種類の短絡故障クラスが含まれる。選択された計測地点で故障前後の電圧および線路電流のフェーザ計測値を記録し、19,800件のシミュレーションケースを得る。技術検証では、年間負荷とDER運転条件の広い網羅性、シミュレートされた故障類型に対応する相ごとの明確な応答、故障抵抗の増加に伴う電圧フェーザの乱れの一貫した減少を示す。得られるデータセットは、DER統合配電系統における故障検出、分類、局在化のための機械学習やその他のデータ駆動型手法を開発・評価するための構造化された資源を提供する。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": "2211.05244"
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": "2110.02642"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  }
+}

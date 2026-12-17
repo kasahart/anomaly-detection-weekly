@@ -1,0 +1,288 @@
+{
+  "2609.29580v1": {
+    "titleJa": "同一行が食い違うとき：ベンチマークの識別可能性から複製に頑健な異常検知へ",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SCOUT",
+    "datasets": [
+      "OddBench"
+    ],
+    "what": "公開された表データの繰り返し行が、異常検知のベンチマーク評価と検出器の学習を歪めうることを示し、複製に対して不変な支持（support）証拠と露出を考慮した件数証拠を分離する因子化された教師なし検出器SCOUTを提案している。",
+    "whatEn": "Shows that repeated rows in released tables can distort anomaly detection benchmark evaluation and detector training, and proposes SCOUT, a factorized unsupervised detector that separates replication-invariant support evidence from exposure-aware count evidence.",
+    "novel": "著者らは、公開表の行の多重度がベンチマークにおける隠れた測定層となることを指摘し、特徴量が同一の行による評価上限、行重み付きAUROCの複製感度、行で学習した検出器の多重度に比例するバイアスという三つの帰結を示した。そのうえで、複製不変な支持証拠を件数証拠から分離する検出器SCOUTを新規性として主張している。",
+    "novelEn": "The authors claim novelty in identifying row multiplicity as a hidden measurement layer in anomaly detection benchmarks, linking it to three effects (an evaluation ceiling from identical-feature rows, replication-sensitive AUROC, and multiplicity-biased detector training), and in proposing SCOUT to separate replication-invariant support evidence from count evidence.",
+    "method": "690のOddBenchデータセットで完全一致行の監査を行い、支持（support）ベースの重み付けに基づく因子化検出器SCOUTを構築する。支持チャネルは正の行複製に対して厳密に不変であり、件数チャネルは条件付き件数モデリングで扱う。さらに因子ごとの分割コンフォーマル較正により、周辺的な誤検知率の制御を行う。",
+    "methodEn": "Audits exact-duplicate rows across 690 OddBench datasets and builds SCOUT, a factorized detector whose support channel is exactly invariant to positive row replication and whose count channel is modeled conditionally, with factorwise split-conformal calibration for marginal false-positive-rate control.",
+    "validation": "686のOddBenchデータセットと5つのシードでの評価では、支持のみのSCOUTが生のAUROCで行単位のIsolation Forestに対し非劣性であり、複製不変AUROCを改善したと報告されている。件数モデリングの効果は強い発生率の不均一性がある場合に限られるとアブストラクトは述べている。",
+    "validationEn": "On 686 OddBench datasets over five seeds, support-only SCOUT is reported as non-inferior to row-wise Isolation Forest in raw AUROC and better on replication-invariant AUROC; the abstract states that conditional count modeling helps materially only under strong rate heterogeneity.",
+    "discussion": "アブストラクトは、多重度を信号・撹乱要因・追加情報がなければ解釈不能のいずれとして扱うべきかは状況に依存すると結論づけている。件数モデリングの効果が限定的とされている点から、適用範囲は狭い可能性がある（推論）。",
+    "discussionEn": "The abstract concludes that multiplicity should be treated as signal, nuisance, or uninterpretable depending on context, and that count modeling helps only under strong rate heterogeneity, which suggests a narrow range of applicability (inference).",
+    "abstractJa": "公開された表は独立同分布の標本として扱われることが多いが、その繰り返し行には業務上の頻度、反復されるエンティティ、結合、再サンプリング、あるいは抽出誤りが埋め込まれている可能性がある。我々は、この曖昧さが三つの帰結をもたらす隠れた測定層を生むことを示す。すなわち、特徴量が同一の行は達成可能な評価上限を課し、行重み付きAUROCは複製に対して敏感であり、行で学習した検出器は多重度に比例してサイズ偏倚した分布を学習する。OddBenchの全690データセットに対する完全一致行の監査では、355件で訓練・テスト間の重複、147件で特徴量が同一のラベル競合、137件でテスト時の異常が訓練時の正常と同一であることが判明した。行重み付けから支持（support）重み付けへの切り替えは、4種類の古典的検出器の幾何構造にわたり、50〜61のデータセットでAUROCを少なくとも0.05変化させる。我々は、複製不変な支持証拠と露出を考慮した件数証拠を分離する因子化異常検知器SCOUT（Support-Count Orthogonalized Unsupervised Testing）を導入する。因子ごとの分割コンフォーマル較正により周辺的な誤検知率の制御が得られ、支持チャネルは任意の正の行複製に対して厳密に不変である。686のOddBenchデータセットと5つのシードでの評価では、支持のみのSCOUTは生のAUROCにおいて行単位のIsolation Forestに対し非劣性であり、複製不変AUROCを改善する。外部の正常支持評価は名目上の誤検知水準に追従し、制御された複製下で4つのバックボーンは厳密に変化しないままである。半合成介入は、条件付き件数モデリングが強い発生率の不均一性のもとでのみ実質的に有効であることを示している。これらの結果は、追加情報がない場合に多重度をいつ信号、撹乱要因、あるいは解釈不能として扱うべきかを明らかにするものである。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": null
+      },
+      {
+        "label": "Distribution-Free Predictive Inference for Regression (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2608.26724v1": {
+    "titleJa": "GeoMAD：変形可能融合と分布整合による幾何認識型多視点異常検知",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "多視点異常検知",
+    "taskEn": "Multi-View Anomaly Detection",
+    "proposedMethod": "GeoMAD",
+    "datasets": [
+      "Real-IAD",
+      "MANTA-Tiny"
+    ],
+    "what": "複数カメラ視点の観測を融合する多視点異常検知（MvAD）において、高コストな3D構築を避けつつ幾何的な対応を学習する統一的な多視点・多クラス枠組みGeoMADを提案し、産業用途での検出と局在化を目指している。",
+    "whatEn": "Proposes GeoMAD, a unified multi-view, multi-class anomaly detection framework that learns geometric cross-view correspondence on 2D feature maps without 3D construction, targeting detection and localization for industrial inspection.",
+    "novel": "著者らは、ボクセルベースの融合（幾何的整合は明示的だが高コスト）と、パッチベースの融合（効率的だが離散的な候補マッチングに依存）の両極端の弱点を指摘し、カメラ較正やクラス固有の3D監督なしに階層的な視点間対応を得る変形可能融合モジュール（CDFM）と、画素対応なしに大域的な一貫性を強制する自己教師ありの分布視点整合（DVA）損失の組み合わせを新規性として主張している。",
+    "novelEn": "The authors claim novelty in bridging the efficiency of 2D patch-based fusion and the geometric alignment of voxel-based fusion, via a Cross-view Deformable Fusion Module (CDFM) that learns hierarchical correspondences without calibration or 3D supervision, and a self-supervised Distributional View Alignment (DVA) loss that enforces global consistency without pixel-level correspondence.",
+    "method": "2次元特徴マップ上で視点ペアごとの内容適応的なサンプリングオフセットを学習し、画像全体の参照サンプリングを伴うマルチスケールのウィンドウピラミッドに配置するCDFMを用いる。さらに、各視点のボトルネック分布をインスタンスごとの視点中心の目標分布に整合させるDVA損失を加え、2次元特徴空間での学習効率を保つ。",
+    "methodEn": "Uses a Cross-view Deformable Fusion Module that learns content-adaptive, view-pair-specific sampling offsets on 2D feature maps arranged in a multi-scale window pyramid with image-global reference sampling, plus a Distributional View Alignment loss that aligns each view's bottleneck distribution to a per-instance view-centric target, all within 2D feature-space learning.",
+    "validation": "Real-IADおよびMANTA-Tinyでの広範な実験により、GeoMADが統一的なMvAD設定で強い検出性能と局在化性能を達成したと報告されている。定量的な数値はアブストラクトには示されていない。",
+    "validationEn": "Extensive experiments on Real-IAD and MANTA-Tiny are reported to show strong detection and localization performance in the unified multi-view setting; the abstract does not give specific numerical scores.",
+    "discussion": "アブストラクトには具体的な精度数値、既存手法との定量比較、計算コストの実測値、およびクラス数や視点数に対するスケーラビリティの詳細は記載されていない。学習時に用いる監督の詳細も限定的にしか示されていない。",
+    "discussionEn": "The abstract does not provide specific metric values, quantitative baseline comparisons, measured compute costs, or details on scalability with respect to class and view counts; the training supervision details are also only briefly described.",
+    "abstractJa": "多視点異常検知（MvAD）は、複数のカメラ視点からの相補的な観測を活用して欠陥を検出する。中心的な課題は、幾何学的な認識を十分に備えつつ、多クラスの産業用途にも拡張可能な形で視点を融合することである。既存手法は二つの極端に分かれる。ボクセルベースの融合は明示的な幾何学的整合を提供するが、高コストな3D構築とクラス固有の仮定を必要とする。一方、軽量なパッチベースの融合は効率的であるが、離散的な候補マッチングに依存し、連続的な視点間対応を欠く。本論文では、幾何学的対応の不足と分布の不整合の両方に対処する統一的な多視点・多クラスAD枠組みGeoMADを提案する。我々のCross-view Deformable Fusion Module（CDFM）は、2次元特徴マップ上で内容適応的かつ視点ペア固有のサンプリングオフセットを直接学習し、画像全体の参照サンプリングを伴うマルチスケールのウィンドウピラミッドに配置する。これにより、カメラ較正、ボクセル構築、クラス固有の3D監督を必要とせず、階層的な視点間対応が可能となる。さらに、Distributional View Alignment（DVA）を導入する。これは自己教師ありの視点間正則化損失であり、各視点のボトルネック分布を、インスタンスごとの視点中心の目標分布に整合させ、画素レベルの対応なしに大域的な一貫性を強制する。CDFMとDVAは相まって局所的な幾何学的対応と大域的な分布の一貫性を橋渡しし、2次元特徴空間での学習の効率を保ちつつ、幾何を認識し分布を一貫させた融合を実現する。Real-IADおよびMANTA-Tinyでの広範な実験により、GeoMADは統一的なMvADにおいて強い検出および局在化性能を達成することが示された。",
+    "nextReads": [
+      {
+        "label": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Deformable Convolutional Networks (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2609.22179v1": {
+    "titleJa": "モチーフベース異常分析を用いた、ECG信号からの解釈可能なストレス検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "ストレス検知",
+    "taskEn": "Stress Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "WESAD"
+    ],
+    "what": "心電図（ECG）信号から反復する心拍パターン（モチーフ）を抽出して被験者ごとのベースラインを学習し、そこからの逸脱を距離ベースの異常スコアで捉えることで、解釈可能で個人化されたストレス検知を行う枠組みを提案している。",
+    "whatEn": "Proposes an interpretable, personalized framework for stress detection from ECG signals that learns subject-specific baseline heartbeat motifs and flags stress as a distance-based anomaly score deviating from that baseline.",
+    "novel": "著者らは、分類器を学習せずに被験者固有のベースライン心臓挙動をモチーフ発見とMatrix Profile解析で学習し、ECGパターンの直接比較による解釈性を備えた代替手段を提示した点を新規性として主張している。また、HRV特徴量の寄与が被験者間で一貫しないことも示している。",
+    "novelEn": "The authors claim novelty in a classifier-free, personalized stress detection approach based on motif discovery and Matrix Profile analysis that offers interpretability through direct ECG pattern comparison, and they note that HRV contributions are inconsistent across subjects.",
+    "method": "Matrix Profile解析によって被験者ごとの反復する心拍モチーフを抽出してベースラインを構築し、ストレスをそのベースラインからの距離ベースの異常スコアの逸脱として検出する。HRV特徴量を加えた追加解析も行われている。",
+    "methodEn": "Extracts recurring heartbeat motifs per subject with Matrix Profile analysis to build a baseline, then detects stress as a deviation from it using a distance-based anomaly score; an additional analysis adds heart rate variability features.",
+    "validation": "WESADデータセットを用い、慎重に設計された訓練・検証・テストの手順で評価した結果、複数の被験者でストレスを効果的に検出できたと報告されている。性能は被験者間で大きくばらつき、一部の被験者では形態変化がほとんど見られない。HRVは一部の場合に性能を改善しうるが、一貫しないとされる。",
+    "validationEn": "Evaluated on the WESAD dataset with a carefully designed train-validation-test protocol, the approach is reported to detect stress effectively for several subjects, while performance varies across individuals and HRV features help only in certain cases.",
+    "discussion": "アブストラクトは、個人差により性能がばらつくこと、一部の被験者ではストレス下でも形態変化が小さいことを限界として挙げている。具体的な精度数値や他手法との定量比較は記載されていない。",
+    "discussionEn": "The abstract acknowledges performance variation across individuals, with some subjects showing minimal morphological change under stress, and does not report specific accuracy figures or quantitative comparisons with other methods.",
+    "abstractJa": "生理信号を用いたストレス検知は、身体と精神の健康への影響から大きな注目を集めている。機械学習や深層学習に基づく既存手法は強い予測性能を示すものの、ブラックボックスモデルに依存することが多く、生理反応の個人差を捉えられない。本研究では、モチーフ発見とMatrix Profile解析に基づき、心電図（ECG）信号を用いた解釈可能かつ個人化されたストレス検知の枠組みを提案する。分類器を学習する代わりに、本手法はECG信号から反復する心拍パターン（モチーフ）を抽出することで、被験者固有のベースラインの心臓挙動を学習する。ストレスは、距離ベースの異常スコアを用いて、このベースラインパターンからの逸脱として検出される。実験はWESADデータセットを用い、信頼性のある評価を確保するために慎重に設計された訓練・検証・テストのプロトコルで行われた。結果は、提案手法が複数の被験者についてストレスを効果的に検出でき、ECGパターンの直接比較によって明確な解釈性を提供できることを示している。ただし、生理反応の差異により個人間で性能にばらつきがあり、ストレス下でも形態の変化がほとんど見られない被験者も存在する。心拍変動（HRV）特徴量を加えた追加解析では、HRVが一部の場合に性能を改善しうるものの、その寄与はすべての被験者で一貫しないことが明らかになった。これらの知見は、生理的ストレス検知における個人化と解釈性の重要性を強調するとともに、モチーフベースの手法がブラックボックスモデルに対する有意義な代替手段となりうる一方で、被験者間の変動に起因する本質的な限界も存在することを示している。",
+    "nextReads": [
+      {
+        "label": "WESAD: Multimodal Dataset for Wearable Stress and Affect Detection (2018)",
+        "id": null
+      },
+      {
+        "label": "Matrix Profile I: All Pairs Similarity Joins for Time Series (2016)",
+        "id": null
+      },
+      {
+        "label": "Heart Rate Variability: Standards of Measurement, Physiological Interpretation, and Clinical Use (1996)",
+        "id": null
+      }
+    ]
+  },
+  "2608.26595v2": {
+    "titleJa": "データセンター向けLLC型ソリッドステートトランスの故障時ライドスルーのための限流制御",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障電流制限",
+    "taskEn": "Fault Current Limiting",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "データセンター向けソリッドステートトランス（SST）の直流-直流段に組み込む限流制御と復旧戦略を提案し、LLC共振コンバータのプロトタイプにより、負荷分岐の短絡故障時に直流電流をマイクロ秒単位で制限できることを検証している。",
+    "whatEn": "Proposes a current-limiting and recovery control strategy embedded in the DC-DC stage of a solid-state transformer for data centers, verified on an LLC converter prototype to limit fault current within microseconds during a load-branch short circuit.",
+    "novel": "著者らは、追加のハードウェアを要さずSSTの直流-直流段の制御に直接組み込む協調的な故障耐性限流・復旧戦略と、スイッチング周波数の急増とデューティ比調整による閉ループ電流制御器を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a coordinated fault-tolerant current-limiting and ramped-recovery strategy embedded in SST DC-DC control without extra hardware, using a closed-loop controller that surges switching frequency and adjusts duty cycle.",
+    "method": "LLC共振コンバータの故障メカニズムを解析したうえで、故障検出の枠組みを実装し、スイッチング周波数の急増とデューティ比の調整により直流電流を指定値に制限する閉ループ電流制御器を設計する。故障分離後は、突入電流を生じさせない傾斜的な復旧段で直流母線を回復させる。",
+    "methodEn": "Analyzes the fault mechanism of an LLC resonant converter, implements a fault detection framework, and designs a closed-loop current controller that surges switching frequency and adjusts duty cycle to limit DC current, followed by a ramped recovery stage that restores the bus without inrush current.",
+    "validation": "LLCコンバータのプロトタイプによる実験により、提案する限流戦略の実現可能性が検証されたと報告されている。数値的な電流値や応答時間の具体値はアブストラクトには示されていない。",
+    "validationEn": "Experiments on an LLC converter prototype are reported to verify the feasibility of the current-limiting strategy; specific current values and response-time figures are not given in the abstract.",
+    "discussion": "アブストラクトには、プロトタイプの定格、限流値、比較対象となる既存手法、および異なる故障条件での頑健性に関する記載がない。対象は単一のLLCコンバータ例であり、一般化の範囲は明示されていない。",
+    "discussionEn": "The abstract does not state prototype ratings, the designated current-limit values, comparisons with existing methods, or robustness across different fault conditions; the study addresses one example LLC converter, and generalization is not explicitly stated.",
+    "abstractJa": "ソリッドステートトランス（SST）は、柔軟な電力潮流と高速な動的応答から、配電網とデータセンターの間のインターフェースとして提案されることが増えている。しかし、負荷分岐で短絡故障が発生すると、電圧源型の直流-直流段を持つSSTは故障電流により停止を余儀なくされる。したがって、大電流の急増を瞬時に制限し、故障分岐の保護機器が作動するための十分な電流を確保するための限流策が強く求められる。本論文は、SSTの直流-直流段の制御に直接組み込まれ、追加のハードウェアコストを避ける、協調的な直流負荷の耐故障限流および復旧戦略を提案する。具体的には、一例としてのLLC共振コンバータの故障メカニズムを検討する。これに基づき、故障検出の枠組みを実装し、マイクロ秒単位で直流電流を指定値に制限するために、スイッチング周波数を急増させ、デューティ比を調整する閉ループ電流制御器を提案する。その後、故障切り離し後の直流母線の復旧には、突入電流を生じない傾斜的な復旧段を用いる。LLCコンバータのプロトタイプによる実験により、提案する限流戦略の実現可能性が検証された。これにより、回復力のあるデータセンターの電力アーキテクチャに適した、より迅速で低コストな故障応答が可能になる。",
+    "nextReads": [
+      {
+        "label": "Solid-State Transformers in Power Distribution: A Review (2018)",
+        "id": null
+      },
+      {
+        "label": "LLC Resonant Converter: Design and Analysis (2012)",
+        "id": null
+      },
+      {
+        "label": "Power Architecture for Data Centers with Solid-State Transformers (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2608.26525v1": {
+    "titleJa": "Tolles-Lawson法を超える、融合ベースの動的プラットフォーム磁気補償",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "磁気補償",
+    "taskEn": "Magnetic Compensation",
+    "proposedMethod": "KFF",
+    "datasets": [
+      "DAF-MIT MagNav"
+    ],
+    "what": "航空機搭載の磁力計測において、プラットフォーム干渉を補償しつつ動的な外部磁場をリアルタイムに推定する二段階の較正・補償枠組みを提案し、基準位置データを必要としない方式を示している。",
+    "whatEn": "Proposes a two-stage calibration and compensation framework for airborne magnetometry that estimates the dynamic external field in real time and removes platform interference without reference position data.",
+    "novel": "著者らは、古典的な帯域通過フィルタに伴う情報損失を避ける拡張線形化モデルによる較正パラメータ推定と、事前推定パラメータを用いたマップレスのカルマンフィルタ融合（KFF）による動的推定を組み合わせ、非因果的な制約を克服する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining an augmented linearized model for calibration, which avoids band-pass filtering information loss, with a map-less Kalman Filter Fusion that jointly estimates the dynamic field in real time and overcomes the non-causal limits of prior approaches.",
+    "method": "拡張線形化モデルでセンサベースの較正パラメータを推定し、その事前推定値を用いてマップレスのカルマンフィルタ融合（KFF）アルゴリズムにより、多センサ計測から外部磁場を動的に推定するとともに、プラットフォーム干渉を直接補償する。",
+    "methodEn": "Estimates sensor-based calibration parameters with an augmented linearized model, then applies a map-less Kalman Filter Fusion algorithm using those parameters to dynamically estimate the external field and compensate platform interference directly from multi-sensor measurements.",
+    "validation": "公開のDAF-MIT MagNavデータセットでの検証により、平均補償誤差が359.2 nTから12.3 nTに低減し、大きく劣化したセンサチャネルに対しても頑健性を維持したと報告されている。",
+    "validationEn": "Validated on the public DAF-MIT MagNav dataset, the framework is reported to reduce average compensation error from 359.2 nT to 12.3 nT while remaining robust against heavily corrupted sensor channels.",
+    "discussion": "アブストラクトは、基準位置データや事前の異常マップを必要としない点を強調している。一方、評価は公開データセット1件に基づき、他の飛行条件や機体での一般化については記載がない。",
+    "discussionEn": "The abstract emphasizes that no reference position data or prior anomaly maps are required; however, validation is reported on a single public dataset, and generalization to other flight conditions or platforms is not described.",
+    "abstractJa": "航空機搭載プラットフォームのための空中磁気補償は、プラットフォームによる干渉を除いた動的な外部磁場のリアルタイム追跡に不可欠であり、堅牢な磁気航法（MagNav）、磁気異常検出（MAD）、その他の地球物理学的応用を可能にする。古典的なTolles-Lawson（TL）枠組みは補償モデルのパラメータ推定に重点を置く一方、動的な外部磁場のリアルタイム推定にはあまり注意を払っていない。このギャップを埋めるため、本論文は二段階の較正および補償の枠組みを提案する。第一に、古典的な帯域通過フィルタ（BPF）に内在する情報損失を避けつつ、センサベースの較正パラメータ推定のための拡張線形化モデルを構築する。第二に、これらの事前推定されたパラメータを利用し、プラットフォーム干渉によって劣化した多センサ計測から動的に外部磁場を推定し、プラットフォーム干渉を直接補償するマップレスのカルマンフィルタ融合（KFF）アルゴリズムを開発する。第二段階により、（MagNavの目的に反する）基準位置データや事前の異常マップを必要とせず、リアルタイムの動的な同時推定と多センサ補償が可能となる。公開のDAF-MIT MagNavデータセットでの検証により、本枠組みは既存手法の非因果的な制約を克服し、平均補償誤差を359.2 nTから12.3 nTに低減するとともに、大きく劣化したセンサチャネルに対しても優れた頑健性を維持することが示された。",
+    "nextReads": [
+      {
+        "label": "Kalman Filtering: Theory and Practice Using MATLAB (2015)",
+        "id": null
+      },
+      {
+        "label": "Matrix Profile I: All Pairs Similarity Joins for Time Series (2016)",
+        "id": null
+      },
+      {
+        "label": "Aeromagnetic Compensation for Airborne Magnetic Navigation: Tolles-Lawson Revisited (2010s)",
+        "id": null
+      }
+    ]
+  },
+  "2609.22172v1": {
+    "titleJa": "ウェーブレットとSTFT特徴量を用いたe-トランスアクスルの段階別品質異常検知",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SWIF",
+    "datasets": [],
+    "what": "電気自動車のe-トランスアクスル組立品の品質スクリーニングのため、前後の加速度計による振動信号を段階別に解析する二つの解釈可能な枠組み（ウェーブレットを用いたSWIFとSTFTに基づく診断）を提案している。",
+    "whatEn": "Presents two interpretable frameworks for quality screening of EV e-transaxle assemblies from stage-wise vibration signals: a wavelet-based Stagewise Wavelet Isolation Forest (SWIF) and an STFT-based diagnostic approach.",
+    "novel": "著者らは、受入れ品のみで学習し、潜在的欠陥が少数であることを仮定する段階別の異常検知と、ウェーブレットの詳細係数から抽出した多尺度特徴量とIsolation Forestの組み合わせを新規性として主張している。また、動作条件ごとの局在化によって根本原因分析を支援する点も挙げている。",
+    "novelEn": "The authors claim novelty in a stagewise anomaly detection scheme trained only on accepted production units under the assumption that few contain latent defects, combining multiscale wavelet-detail features with Isolation Forest, and in localizing anomalies to operating conditions to support root-cause analysis.",
+    "method": "前後の加速度計の振動信号を5段のDaubechies-4離散ウェーブレット変換で分解し、選択した詳細レベルからブロック単位の平均二乗係数を抽出する。これをIsolation Forestに入力して異常検知を行う。STFT枠組みでは支配的周波数の傾向を瞬時モータ回転数に対する回帰係数で要約する。",
+    "methodEn": "Decomposes accelerometer vibration signals with a five-level Daubechies-4 discrete wavelet transform, extracts blockwise mean-squared coefficients from a selected detail level, and feeds them to Isolation Forest; the STFT framework summarizes dominant-frequency trends by regression coefficients against instantaneous motor speed.",
+    "validation": "生産ユニットおよび検証済みの品質結果を持つ路上試験ユニットでの実験により、両手法が解釈可能な診断情報を提供し、SWIFが欠陥検出と誤検知抑制の最も良いバランスを示したと報告されている。受入れ母集団での異常率の低減と、拒否母集団からの高リスクユニットの特定も示されている。",
+    "validationEn": "Experiments on production and road-tested e-transaxle units are reported to show that both approaches yield interpretable diagnostics and that SWIF with Isolation Forest gives the most favorable balance between defect detection and false-positive control, with lower anomaly rates in the Accept population and high-risk units identified in the Reject population.",
+    "discussion": "アブストラクトは、受入れ品に潜在欠陥が少数含まれるという仮定に依拠している点を明示している。具体的な比率や数値的な指標、対象部品以外への一般化についての記載は限定的である。",
+    "discussionEn": "The abstract relies on the assumption that only a small fraction of accepted assemblies contain latent defects; specific rates, numerical metrics, and generalization beyond this e-transaxle product are described only briefly.",
+    "abstractJa": "本論文は、電気自動車のe-トランスアクスル組立品の品質スクリーニングのための、二つの解釈可能な機械学習枠組みを提示する。すなわち、段階別ウェーブレット分離フォレスト（SWIF）枠組みと、短時間フーリエ変換（STFT）に基づく診断枠組みである。前後の加速度計から取得された高次元の振動信号を、複数の動作段階にわたって解析し、段階に依存した振動挙動を捉える。SWIF枠組みでは、信号を5段のDaubechies-4離散ウェーブレット変換で分解し、選択されたウェーブレット詳細レベルからブロック単位の平均二乗係数を抽出して、コンパクトな多尺度特徴量を得る。STFTに基づく枠組みでは、時間周波数表現から支配的周波数の傾向を抽出し、瞬時モータ回転数に対する回帰係数として要約する。異常検知モデルは、受入れられた生産ユニットのみを用いて学習され、受入れられた組立品のうち潜在的欠陥を含むのはごく一部に過ぎないという仮定のもとで行われる。性能は、検証済みの品質結果を持つ路上試験ユニットを用いて評価される。生産ユニットおよび路上試験ユニットでの実験により、いずれの手法も解釈可能な診断情報を提供し、SWIFが欠陥検出と誤検知抑制の間で最も好ましいバランスを達成することが示された。STFTに基づく手法および他の代替的な異常検知器と比較して、Isolation Forestと組み合わせたSWIFは、受入れ（Accept）母集団内での異常率を低く抑えつつ、拒否（Reject）母集団から高リスクのユニットを特定する。段階的な構造は、異常な挙動を特定の動作条件に局在化させ、根本原因分析と的を絞った工程改善を支援する。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "A Wavelet Tour of Signal Processing (1999)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2608.26433v1": {
+    "titleJa": "FedCMAPSS：連合学習による残存有効寿命推定のためのベンチマーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "残存有効寿命推定",
+    "taskEn": "Remaining Useful Life Estimation",
+    "proposedMethod": null,
+    "datasets": [
+      "NASA C-MAPSS",
+      "FedCMAPSS"
+    ],
+    "what": "NASA C-MAPSSデータセットに基づき、連合学習による残存有効寿命（RUL）推定のための標準化されたベンチマークFedCMAPSSを提示し、IIDから極端な統計的不均一性までの五つのタスクで既存の連合最適化手法を評価している。",
+    "whatEn": "Introduces FedCMAPSS, a benchmark for federated remaining useful life estimation built on NASA C-MAPSS, with five standardized tasks from IID to extreme heterogeneity and a systematic evaluation of federated optimization algorithms.",
+    "novel": "著者らは、連合学習によるRUL推定に共通の評価枠組みが欠けていたことを指摘し、五つの標準化タスクと再現可能なベースライン、公開されたソースコードとデータ分割を提供する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in providing the first common evaluation framework for federated RUL estimation, with five standardized tasks, reproducible baselines, and publicly released source code and data splits.",
+    "method": "NASA C-MAPSSを基に連合分割のタスクを五つ定義し、複数のニューラルアーキテクチャにわたって最先端の連合最適化アルゴリズムを体系的に評価する。ソースコードとデータ分割も公開されている。",
+    "methodEn": "Defines five federated partitioning tasks on NASA C-MAPSS and systematically evaluates state-of-the-art federated optimization algorithms across multiple neural architectures, releasing code and data splits.",
+    "validation": "理想的なIID設定から極端な統計的不均一性までの五つのタスクにおいて、複数のニューラルアーキテクチャと連合最適化アルゴリズムの体系的評価を行い、再現可能なベースラインを確立したと報告されている。具体的な数値はアブストラクトには示されていない。",
+    "validationEn": "Systematic evaluation of federated optimization algorithms and neural architectures across five tasks, from IID to extreme heterogeneity, is reported to establish reproducible baselines; specific numerical results are not given in the abstract.",
+    "discussion": "アブストラクトは、データの統計的不均一性を扱う五つのタスクを示しているが、その具体的な分割方法や評価指標の詳細は記載されていない。対象は単一の公開データセットに限られる。",
+    "discussionEn": "The abstract describes five heterogeneity tasks but does not detail the partitioning schemes or evaluation metrics, and the benchmark is built on a single public dataset.",
+    "abstractJa": "データ駆動型の予知と健全性管理は、Industry 4.0を実現する重要な要素として台頭してきたが、堅牢な残存有効寿命（RUL）推定モデルの開発は、故障までの運転（run-to-failure）データの不足によってしばしば制約されている。連合学習は、センサデータを共有することなく予測モデルを協調的に学習する有望なパラダイムを提供するが、これまでの研究は共通の評価枠組みを欠いたまま行われてきた。このギャップに対処するため、本論文は、広く用いられるNASA C-MAPSSデータセットに基づく連合RUL推定のためのベンチマークFedCMAPSSを提示する。理想的なIID設定から極端な統計的不均一性に至るまで、現実の産業上の課題を模擬するよう設計された5つの標準化タスクを定義し、複数のニューラルアーキテクチャにわたり、最先端の連合最適化アルゴリズムの体系的評価を実施する。再現可能なベースラインを確立し、ソースコードとデータ分割を公開することで、本研究は連合型の予知保全ソリューションを開発・比較するための標準的な基盤を提供することを目指している。",
+    "nextReads": [
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)",
+        "id": null
+      },
+      {
+        "label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (2008)",
+        "id": null
+      },
+      {
+        "label": "Federated Learning: Strategies for Improving Communication Efficiency (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2608.26416v2": {
+    "titleJa": "IoMT-SecAlarmBench：IoMTにおける完全性攻撃のための半合成反事実ベンチマーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "IoMT-SecAlarmBench"
+    ],
+    "what": "実際のECG＋PPG記録に制御された完全性攻撃を注入した半合成ベンチマークIoMT-SecAlarmBenchを提示し、生理的事象、機器故障、サイバー攻撃を区別するための反事実的な正解を提供している。",
+    "whatEn": "Presents IoMT-SecAlarmBench, a semi-synthetic benchmark that injects controlled integrity attacks into genuine coupled ECG and PPG recordings, providing counterfactual ground truth to distinguish physiological events, device faults, and cyber-attacks.",
+    "novel": "著者らは、注入された各窓について原因、攻撃の下位分類、攻撃がなかった場合のクリーンな信号を保持する反事実的な正解を提供する点を既存データセットにない新規性として主張している。また、既存のIoMT侵入検知の性能が識別情報の利用によって部分的に生じているという漏洩監査の結果も示している。",
+    "novelEn": "The authors claim novelty in providing counterfactual ground truth, including attack cause, subtype, and the clean signal per injected window, which they say no existing dataset offers, and in a leakage audit suggesting previously reported IoMT intrusion-detection performance is partly driven by identifying information.",
+    "method": "実際のECG+PPG記録に、四つの攻撃形態、四つの重大度水準、二つの生理学的妥当性条件、およびリプレイ攻撃を組み合わせた構造化された実験設計で完全性攻撃を注入する。六つの検出器（五つの手法系統）を、閾値に依存しない指標と一致した誤報予算で評価する。",
+    "methodEn": "Injects integrity attacks into genuine coupled ECG and PPG recordings using a structured design that combines four attack morphologies, four severity levels, two physiological plausibility conditions, and replay attacks, then evaluates six detectors from five method families.",
+    "validation": "閾値に依存しない指標と一致した誤報予算を用いた評価により、リプレイ攻撃と低振幅の一時的スパイクは検出器を問わず偶然水準に近いことが示された。最良の検出器は、困難事例で正常データの誤報率の5.3倍の頻度で故障・アーティファクト窓を検出していると報告されている。",
+    "validationEn": "Under threshold-independent measures and a matched false-alarm budget, replay attacks and low-amplitude transient spikes are near chance for all detectors, and the best detector on hard cases flags fault or artifact windows at 5.3 times its normal-data false-alarm rate.",
+    "discussion": "アブストラクトは、攻撃の検出と、センサ故障からの区別の間にトレードオフがあることを示している。三者分類は真の生理的事象に対して性能が低いとされている。データは半合成であり、実環境の攻撃への一般化は別途検討が必要と読める（推論）。",
+    "discussionEn": "The abstract highlights a trade-off between detecting attacks and distinguishing them from sensor faults, and reports poor three-way classification for genuine physiological events; because the data are semi-synthetic, generalization to real-world attacks is not established (inference).",
+    "abstractJa": "IoMT（Internet of Medical Things）は、臨床の生理学的データとサイバーシステム情報を組み合わせるため、異常な計測値が、真の生理学的事象を反映しているのか、機器の故障を反映しているのか、あるいは生理学的に想定される範囲内に隠れたサイバー攻撃を反映しているのかを判定することが難しい。これに答えるには反事実的な正解（ground truth）が必要であるが、既存のデータセットはそれを提供していない。本論文は、IoMT-SecAlarmBenchを提示する。これは、実際の連成されたECG＋PPG記録に、四つの攻撃形態、四つの重大度水準、二つの生理学的妥当性条件、およびリプレイ攻撃を組み合わせた構造化された実験設計を用いて、制御された完全性攻撃を注入する半合成ベンチマークである。注入された各窓は、その原因、攻撃の下位分類、および攻撃がなければ観測されたはずのクリーンな信号を保持する。閾値に依存しない指標と、一致した誤報予算を用いて、5つの手法系統に属する6つの検出器を評価する。結果として、最も困難な事例を一貫して検出できる手法は存在しないことが示された。リプレイ攻撃と低振幅の一時的スパイクは、検出器を問わず偶然水準に近い性能にとどまる。また、攻撃の検出とセンサ故障からの区別との間にトレードオフがあることも明らかになった。困難事例で最も良好な性能を示した検出器は、正常データ上の誤報率の5.3倍の頻度で故障・アーティファクト窓を検出していた。三者分類は、真の生理学的事象に対しては性能が低い。さらに、二つのモダリティを持つネットワークデータセットに対する漏洩監査により、これまで報告されてきたIoMTの侵入検知性能は、部分的に識別情報の利用によって生じていることが示唆された。ベンチマーク、生成コード、前処理、評価ツール、およびデータシートが公開されている。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "The PhysioNet/Computing in Cardiology Challenge 2017: AF Classification from a Short Single Lead ECG Recording (2017)",
+        "id": null
+      }
+    ]
+  }
+}

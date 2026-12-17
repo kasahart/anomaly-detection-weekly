@@ -1,0 +1,102 @@
+{
+  "2610.41387v1": {
+    "titleJa": "残差としての異常：コーシー変位ネットワーク",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CDN（Cauchy Displacement Network）",
+    "datasets": [],
+    "what": "KNN、LOF、LUNARといった近傍ベースの表形式データ異常検知器は精度が高いが、クエリごとに学習データを参照するため推論コストとメモリが増大する。本研究は、その近傍幾何構造を単一の順伝播で動作する小型ネットワークに圧縮するCauchy Displacement Network（CDN）を提案している。",
+    "whatEn": "Near-neighbour tabular anomaly detectors such as KNN, LOF and LUNAR are accurate but must store and scan the training set at inference time. The paper proposes the Cauchy Displacement Network (CDN), a compact network that aims to compile this neighbourhood geometry into a single forward pass.",
+    "novel": "著者らは、近傍平均への変位を予測する単一隠れ層のCauchy活性化ネットワークによって、近傍ベース検知器の幾何構造を学習データ量に依存しないモデルサイズで表現できると主張している。さらに、Student-t専門家密度族のスコア場をCauchyユニットが厳密に表現できることや、近似境界と線形な残差スコア成長の保証を示したとしている。",
+    "novelEn": "The authors claim that a single-hidden-layer Cauchy network regressing points onto their k-nearest-neighbour means can reproduce the neighbourhood geometry of distance-based detectors with a model size independent of the training set. They also claim exact representation of Student-t expert score fields, a constructive approximation bound, and asymptotically linear residual-score growth.",
+    "method": "各正常データ点を学習データ中のk近傍の平均へ回帰する単一隠れ層のCauchy活性化ネットワークを学習し、予測される変位ベクトルの長さを異常スコアとして用いる。変位は経験的な平均シフトベクトルであり、その母集団版は対数密度の勾配に局所的に対応すると述べている。",
+    "methodEn": "A single-hidden-layer network with Cauchy activations is trained to regress each normal point onto the mean of its k nearest training neighbours. The length of the predicted displacement is used as the anomaly score, and the authors relate the empirical mean-shift vector to a scaled gradient of the log density.",
+    "validation": "46のベンチマークデータセットで28の比較手法と比較し、AUC-ROCとAUC-PRの両方で最良の平均順位を得たと報告している。また、単一CPUスレッドで10^4クエリを数ミリ秒でスコア化でき、近傍ベース検知器より最大3桁高速だとしている。",
+    "validationEn": "On 46 benchmark datasets against 28 baselines, the authors report the best mean rank under both AUC-ROC and AUC-PR. They also report scoring 10^4 queries in a few milliseconds on one CPU thread, up to three orders of magnitude faster than neighbourhood-based detectors.",
+    "discussion": "アブストラクトには個々のデータセット名や結果の内訳、学習データ量が大きい場合の精度低下の有無は記載されていない。理論的保証は近似境界と漸近的な性質に関するもので、実データでの振る舞いを直接保証するものではないと解釈できる（推論）。",
+    "discussionEn": "The abstract does not explicitly state limitations. The theoretical results are approximation bounds and asymptotic properties, and the abstract does not name the 46 datasets or give per-dataset results. These cautions are inferences from the abstract.",
+    "abstractJa": "KNN、LOF、LUNARなどの近傍ベースの検知器は、表形式データの異常検知において依然として最も精度の高い手法の一つであるが、各クエリを保存された学習データ全体と比較するため、推論コストとメモリ使用量がデータ量とともに増大し、デプロイ時にもデータを保持しておく必要がある。本研究では、これらの検知器が利用する近傍の幾何構造を、単一の順伝播でクエリをスコア化できる小型ネットワークにコンパイルできるかを問う。我々はCauchy Displacement Network（CDN）を提案する。これは単一隠れ層のCauchy活性化ネットワークにより、各正常点を学習データ中のk近傍の平均へ回帰させ、予測される変位の長さによってクエリをスコア化するものである。この変位は経験的な平均シフトベクトルであり、その固定半径の母集団版は対数密度のスケールされた勾配を局所的に近似することを示す。Cauchyユニットが構造化されたStudent-t専門家密度族のスコア場を厳密に表現できることを示し、単一隠れ層のCauchyネットワークを用いた対応する母集団近傍平均写像について構成的な近似境界を確立する。さらに、有界なネットワーク出力により、任意の固定方向に沿った残差スコアが漸近的に線形に増加することを保証することを示す。46のベンチマークデータセットにおいて28の基準手法と比較したところ、CDNはAUC-ROCとAUC-PRの両方で最良の平均順位を得た。また、単一CPUスレッドで10^4クエリを数ミリ秒でスコア化し、近傍ベースの検知器より最大3桁高速であり、そのモデルサイズは学習データ量に依存しない。",
+    "nextReads": [
+      {"label": "LOF: Identifying Density-Based Local Outliers (2000)", "id": null},
+      {"label": "LUNAR: Unifying Local Outlier Detection Methods via Graph Neural Networks (2022)", "id": null},
+      {"label": "ADBench: Anomaly Detection Benchmark (2022)", "id": null}
+    ]
+  },
+  "2610.41199v1": {
+    "titleJa": "CLIPを超えて：決定モデルによる較正された（少数ショット）欠陥検出",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "外観検査",
+    "taskEn": "Visual Inspection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "製造現場の外観検査で、クラスあたり2枚程度の参照画像しか使えない状況に対し、構造化決定モデル（JevおよびClef-Flash）の少数ショット学習、テキスト記述の自動改善、欠陥確率の較正という3つの手法を検討している。",
+    "whatEn": "For manufacturing visual inspection with only about two reference images per class, the paper examines two structured decision models (Jev and Clef-Flash) and proposes k-shot learning, agentic refinement of text descriptions, and calibration of defect probabilities.",
+    "novel": "著者らは、構造化決定モデルを少数ショットの外観検査に適用するための枠組み、テキスト記述を自動改善するエージェント型アプローチ、および検査判断の信頼性を高める確率の較正手法を提示し、CLIPより高い精度と低いBrierスコアを得られたと主張している。",
+    "novelEn": "The authors claim novelty in a k-shot framework for applying structured decision models to inspection, an agentic method for refining text descriptions, and a probability calibration approach that they report improves accuracy and Brier score relative to CLIP.",
+    "method": "クラスごとに2枚の参照画像を用いて、JevとClef-Flashの決定モデルを少数ショットで学習させる枠組みを構成する。分類を導くテキスト記述をエージェント的に改善し、得られた欠陥確率をBrierスコアの低減を目的として較正する。",
+    "methodEn": "The framework adapts two structured decision models (Jev and Clef-Flash) to k-shot inspection using two reference images per class. An agentic procedure refines the text descriptions that guide classification, and the resulting defect probabilities are calibrated to improve reliability.",
+    "validation": "5つの製造事例研究で評価し、参照画像2枚の条件でJevは0.75〜1.00、Clef-Flashは0.71〜0.99の精度を示し、同じ参照画像を用いたCLIP（0.67〜0.84）を上回ったと報告している。テキスト記述の改善は8組中6組で、較正は15構成中13構成でBrierスコアを低減したとしている。",
+    "validationEn": "Across five manufacturing case studies with two reference images per class, the authors report accuracies of 0.75-1.00 for Jev and 0.71-0.99 for Clef-Flash, versus 0.67-0.84 for CLIP. They report that agentic refinement improved accuracy in 6 of 8 model-application combinations and that calibration reduced the Brier score in 13 of 15 configurations.",
+    "discussion": "アブストラクトでは、不良品画像を集めることが難しい状況を動機としているが、実際の欠陥種類の多様性や、製造工程をまたいだ一般性については記載がない。また、評価の詳細（使用した事例の内容やデータ量）は示されていない。",
+    "discussionEn": "The abstract does not provide details of the five manufacturing case studies, such as defect types or dataset sizes, and does not establish generalisation beyond the reported configurations. The abstract does not explicitly state further limitations.",
+    "abstractJa": "製造現場の製品・工程検査では、カメラや視覚センサが広く使われている。従来、このプロセスには正常品と不良品の画像を数千枚学習させる必要があった。近年の研究では、CLIPなどのVision Transformer（ViT）モデルにより、必要な画像数をクラスごとの正常・不良それぞれ50〜100枚程度まで減らせることが示されている。しかし、歩留まりの高い製造や少量生産の工程では、不良品画像を50枚集めることさえ難しい場合がある。本論文では、推論時に1クラスあたり最低 k=2 枚の参照画像のみを用いる場合に、最近提案された2つの構造化決定モデル（JevおよびClef-Flash）の有用性を検討する。その過程で3つの主要な貢献を示す。(a) 画像分類・検査応用のためにこれらのモデルをk-shot学習させる枠組み、(b) 決定モデルで画像分類を導くテキスト記述をエージェント的に自動改善する手法、(c) 検査判断の信頼性を高めるため、得られた欠陥確率を較正する手法。5つの製造事例研究でこれらを検証する。参照画像を1クラス2枚用いた場合、JevとClef-Flashはいずれも、同じ参照画像を用いたCLIPのテスト精度（0.67〜0.84）を上回る（Jevは0.75〜1.00、Clef-Flashは0.71〜0.99）。さらに、テキスト記述のエージェント的改善は8つのモデル・応用の組み合わせのうち6つで精度を大きく向上させ、較正手法は15のモデル・応用構成のうち13でBrierスコアを低減する。再現性を支援するため、再現用コードを提供し、追加のモデルを評価するためのRパッケージ「decisions」を作成した。また、利用者がコードなしで自分の画像を検査できる公開Webアプリも提供している。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (CLIP, 2021)", "id": null},
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": null},
+      {"label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)", "id": null}
+    ]
+  },
+  "2610.41085v1": {
+    "titleJa": "合成HR/ERPグラフにおける給与不正検知：ルール、経路特徴量、グラフニューラルネットワークの帰納的比較",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": ["Synthetic HR/ERP graphs"],
+    "what": "給与不正の調査において、従業員と支払先の隠れた関係を見つける問題を、合成の人事・ERPグラフ上の帰納的リンク予測として扱い、分析者ルール、経路特徴量、GNNを比較している。",
+    "whatEn": "The paper treats payroll-fraud screening as inductive link prediction and entity ranking on synthetic HR/ERP graphs, and compares analyst rules, explicit path features and graph neural networks.",
+    "novel": "著者らは、未見の組織を対象とした合成評価設計の下で、多ホップの候補発見、記録ベースの識別、レビューの優先順位付けを切り分けて示したと主張している。また、構造のみの監査により初期生成器のショートカットを明らかにし、対応する正常な対照データで除去できたとしている。",
+    "novelEn": "The authors claim that, within an explicit synthetic evaluation design with unseen organisations, they separate multi-hop candidate discovery, record-based discrimination and review prioritisation. They also claim that structure-only auditing exposed a shortcut in the initial generator that matched benign twins reduced.",
+    "method": "従業員と支払先のリンクを、未見組織を含む合成HR/ERPグラフ上の帰納的リンク予測およびエンティティランキングとして定式化する。連鎖結合特徴量を用いて調整した勾配ブースティングモデル、明示的な経路特徴量、GraILスタイルのGNN、関係性エンティティGNNを比較する。",
+    "methodEn": "The task is formulated as inductive link prediction and entity ranking on synthetic HR/ERP graphs with unseen organisations. Tuned gradient boosting on chained-join features, explicit path features, a GraIL-style GNN and a relational entity GNN are compared against analyst rules.",
+    "validation": "24の未見組織を対象とした元の研究と、新たな合成コホートおよび事前に凍結された拡張研究で比較したと報告している。連鎖結合ブースティングは全体APで0.823と最も高く、GraILスタイルのGNN（0.663）を上回った。2%のレビュー予算では、関係性エンティティGNNの精度が0.695で、記録ルールの0.602を上回ったとしている。",
+    "validationEn": "The authors report comparisons on 24 held-out organisations and on a prospectively frozen extension and a new synthetic cohort. Chained-join boosting reportedly achieved the highest overall link AP (0.823), above the GraIL-style GNN (0.663). At a 2% review budget, the relational entity GNN reportedly reached precision 0.695 versus 0.602 for record-aware rules.",
+    "discussion": "アブストラクトは合成データに基づく評価であることを明記しており、実際の給与データでの有効性は示されていない。また、識別子の結合失敗が40%の条件での比較は記述的な位置づけとされている（推論）。アブストラクトからは、対象となる実データへの一般化は確認できない。",
+    "discussionEn": "The evaluation is explicitly on synthetic graphs, so real payroll performance is not shown. The abstract describes the 40% failed-identifier comparison as descriptive. These cautions are inferences from the abstract; the abstract does not state further limitations.",
+    "abstractJa": "給与不正のスクリーニングでは、従業員と支払先の間に隠れた関係を見つけつつ、不審な関係を正当な関係と区別する必要がある。本研究では、この問題を合成の人事・ERP（HR/ERP）グラフ上での帰納的リンク予測およびエンティティランキングとして定式化する。対象は未見の組織であり、各不正事例にはそれと対になる正常な対照データ（matched benign twin）が用意されている。24の未見組織を対象とした元の研究と、事前に凍結された拡張実験では、分析者ルール、明示的な経路特徴量、グラフニューラルネットワーク（GNN）を比較する。連鎖結合（chained-join）特徴量で調整した勾配ブースティングモデルは、全体のリンク平均適合率（AP；0.823）が最も高く、GraILスタイルのGNN（0.663）を上回った。4ホップのAPは0.646対0.272であった。したがって、観測された多ホップの利得はGNNに特有のものではない。陽性エンティティの割合が2.0%の新しい合成コホートでは、連鎖結合ブースティングが再び首位（AP 0.798）となった。関係性エンティティGNNは、記録を考慮したルール（0.707対0.504）も上回った。2%のレビュー予算では、その精度は0.695対0.602であった。識別子の結合失敗が40%の条件下では、エンティティGNNが連鎖結合ブースティングを上回った（AP 0.712対0.683、記述的な比較）。構造のみの監査により、初期生成器に存在するショートカットが明らかになり、対応する対照データを用いることで、監査対象の対照プールのAUROCは0.493〜0.514に低下した。これらの結果は、明示的な合成評価設計の中で、多ホップの候補発見、記録に基づく識別、レビューの優先順位付けを切り分けるものである。コードとデータは著者に要望すれば入手可能である。",
+    "nextReads": [
+      {"label": "GraIL: Inductive Relation Prediction by Subgraph Reasoning (2020)", "id": null},
+      {"label": "XGBoost: A Scalable Tree Boosting System (2016)", "id": null},
+      {"label": "Graph Neural Networks: A Review of Methods and Applications (2020)", "id": null}
+    ]
+  },
+  "2610.40848v1": {
+    "titleJa": "エッジでの予知保全：量子最適化で学習した組込み異常検知パイプライン",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": "VQE-mRMR + PCE-OCSVM",
+    "datasets": ["Paderborn bearing dataset"],
+    "what": "低コストのマイクロコントローラ上で動作する、振動信号による軸受異常検知の予知保全パイプラインを提示している。特徴量選択と1クラスSVMの学習の2段階で量子最適化を利用する。",
+    "whatEn": "The paper presents an edge-deployable predictive-maintenance pipeline that detects bearing anomalies from vibration signals on low-cost microcontrollers. Quantum optimisation is used in two training steps: feature selection and one-class SVM training.",
+    "novel": "著者らは、振動特徴量の選択と1クラスSVMの学習の両方に量子最適化を用い、浮動小数点演算を使わないOCSVMの推論を組み込み機器向けに適合させた点を主張している。また、古典的なベースラインが探索なしで同等の結果を得ることも併せて報告している。",
+    "novelEn": "The authors claim novelty in using quantum optimisation in two training steps of a bearing anomaly-detection pipeline, together with an OCSVM adapted for floating-point-free inference on microcontrollers. They also report that a classical baseline matched their results without search.",
+    "method": "振動信号から特徴量を抽出し、計算時間の制約下で最小冗長・最大関連（mRMR）による特徴選択をVQEで行う。その後、浮動小数点演算を使わずにエッジ推論できるよう適合させた1クラスSVMを、Pauli相関エンコーディング（PCE）を用いた変分量子アルゴリズムで学習する。",
+    "methodEn": "Vibration features are selected by mRMR, with the selection optimised by the variational quantum eigensolver (VQE) under a computing-time limit. A one-class SVM adapted for floating-point-free edge inference is trained by a variational quantum algorithm with Pauli-correlation encoding (PCE).",
+    "validation": "Paderborn軸受データセットを用いた小規模なシミュレータ上の試験で、VQEはAdamを用いた実行の36%で最適な特徴量選択を見つけたと報告している。PCEは偶然より良いサポートベクトルを選んだが、古典的局所探索を加えると両者は同等になったとしている。古典的ベースライン（SMOで学習し重みを丸めたOCSVM）は探索なしで同等の結果を示した。",
+    "validationEn": "In small-scale simulator tests on the Paderborn bearing dataset, the authors report that VQE found the optimal feature selection in 36% of runs with Adam. PCE reportedly chose better support vectors than chance, until a classical local search made the two equal. A classical OCSVM with rounded weights matched them without any search.",
+    "discussion": "アブストラクトは小規模なシミュレータ上の試験であると明記しており、実機のマイクロコントローラ上での性能や、量子ハードウェアでの動作は示されていない。また、古典的ベースラインが同等の結果を示した点から、量子最適化による利得は限定的である可能性がある（推論）。",
+    "discussionEn": "The tests are described as small-scale and run on a simulator, so performance on physical microcontrollers or quantum hardware is not shown. The classical baseline matching the quantum results suggests the quantum advantage may be limited (an inference). The abstract does not state further limitations.",
+    "abstractJa": "本論文は、低コストのマイクロコントローラ上でのエッジ展開に適合させた予知保全パイプラインを提示する。このパイプラインは振動信号から軸受の異常を検知し、その学習の2つのステップで量子最適化を用いる。パイプラインは振動特徴量の抽出ステップと、1クラスサポートベクターマシン（OCSVM）による分類ステップからなる。特徴量は、計算時間の制限のもとで、変分量子固有値ソルバー（VQE）を用いて最小冗長・最大関連（mRMR）により選択される。OCSVMは浮動小数点演算なしでエッジ推論ができるよう適合されており、Pauli相関エンコーディング（PCE）を用いた変分量子アルゴリズムで学習される。Paderborn軸受データセットを用いたシミュレータ上の小規模試験では、VQEはAdamを用いた実行の36%で最適な特徴量選択を見つけ、PCEは偶然より良いサポートベクトルを選んだ。ただし、古典的な局所探索を加えると両者は同等になった。古典的ベースラインとして、SMOで学習し重みを丸めた通常のOCSVMは、探索を行わずにこれらと同等の結果を得た。",
+    "nextReads": [
+      {"label": "Estimating the Support of a High-Dimensional Distribution (2001)", "id": null},
+      {"label": "Minimum Redundancy Feature Selection from Microarray Gene Expression Data (2005)", "id": null},
+      {"label": "A Variational Eigenvalue Solver on a Photonic Quantum Processor (2014)", "id": null}
+    ]
+  }
+}

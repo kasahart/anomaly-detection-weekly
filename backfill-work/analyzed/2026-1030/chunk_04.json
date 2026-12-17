@@ -1,0 +1,211 @@
+{
+  "2610.36585v1": {
+    "titleJa": "想起か再学習か：再帰的な概念ドリフトのための文脈内専門家混合",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "概念ドリフト適応",
+    "taskEn": "Concept Drift Adaptation",
+    "proposedMethod": "MICE",
+    "datasets": [],
+    "what": "表形式基盤モデル（TFM）を用いるWebデータストリーム（ネットワーク侵入検知など）において、過去の概念が再出現した際に格納済みの文脈を復元するか再学習するかを選ぶ、訓練不要の学習器MICEを提案している。",
+    "whatEn": "Proposes MICE, a training-free learner for tabular foundation models on Web data streams such as network intrusion detection, which decides whether to restore stored contexts or relearn when a past concept returns after drift.",
+    "novel": "著者らは、変化点で区切られたセグメントを、TFMの追加誤差が許容範囲内であれば格納文脈に統合し、容量制約の下で文脈を重み付けする二階層の枠組みを主張している。さらに、格納文脈が一定の条件のもとで再学習より期待精度で優れることを示したとしている。",
+    "novelEn": "The authors claim a two-level framework that merges closed drift segments into stored contexts when estimated extra error is within tolerance under a capacity limit, and argue that under a margin condition the fast level gains over relearning in expected accuracy.",
+    "method": "検出された変化点でストリームを区切り、TFMの推定追加誤差が許容範囲内なら閉じたセグメントを格納文脈へ統合する。高速層は直近のラベル付きバッチに対する対数損失で格納文脈とFIFOウィンドウに重みを付け、低速層はその予測と最後のラベル付き行のFIFOウィンドウの予測を混合する。",
+    "methodEn": "Cuts the stream at detected changes and merges a closed segment into a stored context if the TFM's estimated additional error is within tolerance; a fast level weights stored contexts and FIFO windows by log-loss on the last labelled batch, and a slow level mixes its prediction with the FIFO window's.",
+    "validation": "ランダムな境界位相を持つグリッドストリームでは、検出された変化で文脈を空にするresetより優れ、全期間の専門家を保存するプールより少ない専門家数で済んだと報告している。実ストリームでは、比較した全ポリシーの中で最も高い平均精度を示したとされる。",
+    "validationEn": "On grid streams with random boundary phases, MICE is reported to outperform reset and to keep fewer experts than pools storing every segment; on real streams it reportedly has the highest mean accuracy among all compared policies.",
+    "discussion": "抄録は、実ストリームの具体名やデータ量、理論の前提（マージン条件）が実際のストリームでどの程度成り立つか、計算コストや遅延、使用したTFMの種類については限定的にしか記載していない。",
+    "discussionEn": "The abstract gives limited detail on the real streams, the strength of the margin condition in practice, compute cost or latency, and the specific TFM used.",
+    "abstractJa": "表形式基盤モデル（TFM）は、ネットワーク侵入検知などのWebデータストリームに適用されつつあり、再学習を行わずに文脈内のラベル付き行を更新することで適応する。過去の概念が文脈から外れた後に再び現れる場合、TFMは格納された行を復元するか、新しいラベルから再学習するかという選択に直面する。我々は、ストリームを検出された変化で区切り、訓練を行わない学習器MICE（Mixture of In-Context Experts）を提案する。MICEは、TFMが閉じたセグメントに対して見積もる追加誤差が許容範囲内であれば、そのセグメントを格納文脈に統合し、格納文脈の数には容量制限を設ける。高速層は、直近のラベル付きバッチに対する予測の対数損失によって格納文脈とFIFOウィンドウに重みを付ける。純粋な格納文脈と境界条件のもとで、この高速層は期待精度において、格納文脈の精度とTFMの学習曲線との間の正規化された正の面積（先頭バッチの項を除く）の分だけ再学習に勝ることを示す。低速層は、高速層の予測と直近のラベル付き行のFIFOウィンドウの予測を混合し、MICEの割引付き半ブライヤー後悔を、どの時点においてもこのウィンドウに対して有界にする。事前に測定した学習曲線は、観測された再想起の利得の順序を予測する。MICEは、ランダムな境界位相を持つグリッドストリームにおいて、検出された変化で文脈を空にするresetより優れている。統合により、全セグメントを格納するプールよりも少ない専門家しか保持しない。また、固定セグメンテーションの下では、時刻を合わせたスナップショットプールがずらしたグリッド上でMICEと同等となる。実ストリームでは、比較したすべてのポリシーの中でMICEが最も高い平均精度を示す。",
+    "nextReads": [
+      {"label": "Learning under Concept Drift: A Review (2018)", "id": null},
+      {"label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2022)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null}
+    ]
+  },
+  "2610.36572v1": {
+    "titleJa": "点とパッチからの学習：時系列解析のための事前学習型ハイブリッド注意Transformer",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "時系列表現学習",
+    "taskEn": "Time-Series Representation Learning",
+    "proposedMethod": "TimeHAT",
+    "datasets": [],
+    "what": "時系列解析のための汎用事前学習フレームワークTimeHATを提案し、点レベルとパッチレベルの監督を統合したマスキング戦略と、ランクの退化を抑えるハイブリッド注意エンコーダにより、分類・予測・補完・異常検知に転移させる。",
+    "whatEn": "Proposes TimeHAT, a general-purpose pre-training framework for time-series analysis that combines a unified point-patch masking strategy with a hybrid attention encoder, evaluated on classification, forecasting, imputation, and anomaly detection.",
+    "novel": "著者らは、点レベルとパッチレベルの監督を一つの枠組みに統合して文脈的再構成と因果的外挿を行うマスキング戦略（UPPMS）と、初期層の接頭辞制約付き双方向注意と深層の方向性ハイブリッド注意を組み合わせるエンコーダ（HAE）を主張している。",
+    "novelEn": "The authors claim novelty in a unified point-patch masking strategy for contextual reconstruction and causal extrapolation, and a hybrid attention encoder that uses prefix-constrained bidirectional attention in early layers and directional hybrid attention in deeper layers to mitigate rank degeneration.",
+    "method": "点レベルとパッチレベルの教師を統合したマスキングにより文脈的再構成と因果的外挿を行う事前学習を実施する。エンコーダは初期層で接頭辞制約付きの双方向注意、深層で方向性ハイブリッド注意を用いる。",
+    "methodEn": "Pre-trains with a unified point-patch masking scheme for contextual reconstruction and causal extrapolation, using a hybrid attention encoder with prefix-constrained bidirectional attention in initial layers and directional hybrid attention in deeper layers.",
+    "validation": "実世界データセットでの評価として、分類・長期予測・補完・異常検知の4つの下流タスクを、ファインチューニング、少数ショット、ゼロショット転移の設定で行い、多様な時系列解析タスクで競争力のある性能を示したと報告している。",
+    "validationEn": "Evaluated on real-world datasets across classification, long-term forecasting, imputation, and anomaly detection under fine-tuning, few-shot, and zero-shot transfer settings, with competitive performance reported across tasks.",
+    "discussion": "抄録は、具体的なデータセット名、各タスクの定量的な数値、比較対象、ランク退化を抑えたことの直接的な証拠、計算コストを記載していない。異常検知は四つの下流タスクの一つにすぎない。",
+    "discussionEn": "The abstract names no datasets or metric values, gives no direct evidence that rank degeneration was mitigated, and does not report compute cost; anomaly detection is only one of four downstream tasks.",
+    "abstractJa": "Webサービスや接続されたシステムによって生成される時系列データは、ユーザー活動の分析、サービス監視、リソース管理などの用途を支えている。しかし、多様な時間パターン、可変の系列長、限られた高品質なアノテーションのため、異種の時系列から転移可能な表現を学習することは依然として難しい。自然言語処理やコンピュータビジョンにおける事前学習の成功にもかかわらず、効果的な時系列の事前学習には、時間データに合わせた戦略が必要である。我々は、時系列解析のための汎用的な事前学習枠組みTimeHAT（Hybrid Attention Transformer）を提案する。この枠組みは、何を学習するか、どのように学習するかという二つの相補的な問いに取り組む。何を学習するかについては、文脈的再構成と因果的外挿のための統一された枠組みの中で点レベルとパッチレベルの監督を統合する統一点・パッチマスキング戦略（UPPMS）を導入し、細かな時間変動と広い時間パターンの両方を捉えられるようにする。どのように学習するかについては、初期層の接頭辞制約付き双方向注意と深層の方向性ハイブリッド注意を組み合わせるハイブリッド注意エンコーダ（HAE）を開発し、有効な文脈的相互作用を保ちつつランクの退化を抑えることを目指す。TimeHATは実世界のデータセットと四つの下流タスク（分類、長期予測、補完、異常検知）で評価する。ファインチューニング、少数ショット、ゼロショット転移の各設定を対象とし、多様な時系列解析タスクで競争力のある性能を示す。コードは https://github.com/TangPeiwang/TimeHAT で公開されている。",
+    "nextReads": [
+      {"label": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (2023)", "id": null},
+      {"label": "TS2Vec: Towards Universal Representation of Time Series (2022)", "id": null},
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null}
+    ]
+  },
+  "2610.36344v1": {
+    "titleJa": "DNAメチル化データに基づく深層表現学習型OOD検知による臨床分類器の頑健性向上",
+    "domain": "structured",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "1D-SSA",
+    "datasets": [
+      "GSE140686",
+      "GSE90496"
+    ],
+    "what": "DNAメチル化アレイに基づく腫瘍分類器が学習時の分布に含まれない腫瘍型で誤った予測を行う問題に対し、ボトルネック層の特徴量を用いる深層表現学習型の分布外検知フレームワークを提案している。",
+    "whatEn": "Proposes an end-to-end deep representation learning framework for out-of-distribution detection on DNA methylation array data, to flag tumor types absent from the training cohorts that classifiers would otherwise misclassify.",
+    "novel": "著者らは、DNAmアレイデータに対してエンドツーエンドの深層表現学習によるOOD検知枠組みを提案し、五つのOOD手法の中で1D-SSAが最も有効であったと主張している。臨床の品質管理層としての実用性を示した点を強調している。",
+    "novelEn": "The authors claim an end-to-end deep representation learning framework for OOD detection on DNAm array data, reporting that 1D-SSA was the most effective of five methods and positioning the approach as a practical quality-control layer for clinical methylation-based classifiers.",
+    "method": "肉腫と脳腫瘍の公開コホートでDNNを学習し、ボトルネック層から特徴ベクトルを抽出する。1D-SSA、KNN、リッジ回帰、マハラノビス距離、平方距離和の5手法を200次元と500次元の埋め込みで検討し、スペクトル的な差異を用いて学習内分布のサンプルと分布外のサンプルを区別する。",
+    "methodEn": "Trains DNN classifiers on public sarcoma and brain tumor cohorts, extracts bottleneck-layer feature vectors, and compares five OOD methods (1D-SSA, KNN, ridge regression, Mahalanobis distance, sum of squared distances) with 200- and 500-dimensional embeddings, using spectral discrepancy to separate in-distribution from OOD samples.",
+    "validation": "交差検証、ホールドアウトサンプル、独立した臨床データセットで評価している。肉腫を内分布、脳腫瘍を分布外とした設定でAUROC 0.975、TNR@95TPR 0.930、その逆の設定でAUROC 0.9569、TNR@95TPR 0.8660を報告した。独立した臨床テストセットでは平均AUROC 0.976、DE 0.032、FPR@95TPR 0.065、TNR@95TPR 0.935としている。",
+    "validationEn": "Performance was measured by cross-validation, holdout samples, and an independent clinical dataset; the sarcoma-in-distribution setting reports AUROC 0.975 and TNR@95TPR 0.930, the reverse setting AUROC 0.9569 and TNR@95TPR 0.8660, and the independent clinical test set mean AUROC 0.976, DE 0.032, FPR@95TPR 0.065, and TNR@95TPR 0.935.",
+    "discussion": "抄録は、DEなどの指標の定義、五手法の中で1D-SSAが選ばれた過程の詳細、データ数、他の腫瘍型や異なる測定プラットフォームへの一般化については具体的に記載していない。臨床利用に向けた検証の範囲も限定されている。",
+    "discussionEn": "The abstract does not define metrics such as DE, detail how 1D-SSA was selected, report sample sizes, or address generalization to other tumor types or measurement platforms, and the clinical validation scope is limited.",
+    "abstractJa": "DNAメチル化（DNAm）アレイに基づく腫瘍分類は強力な臨床診断ツールであるが、固定された参照コホートで学習したモデルは、学習分布に含まれない腫瘍型に対して誤った予測を生みうる。我々は、DNAmアレイデータに対するエンドツーエンドの深層表現学習に基づく分布外（OOD）検知の枠組みを提案する。公開の肉腫（SARC）コホート（GSE140686）と脳腫瘍（BT）コホート（GSE90496）で深層ニューラルネットワーク（DNN）分類器を学習し、ボトルネック層から特徴ベクトルを抽出した。1次元部分空間解析（1D-SSA）、K近傍法（KNN）、リッジ回帰、マハラノビス距離（MD）、平方距離和（SSD）の5つのOOD手法を、200次元と500次元の埋め込みで検討した。スペクトル的な差異を用いて、学習分布内（IND）のサンプルとOODのサンプルを区別した。性能は交差検証、ホールドアウトサンプル、独立した臨床データセットで評価した。1D-SSAが最も有効な手法であった。肉腫をIND、脳腫瘍をOODとした設定では、本枠組みはAUROC 0.975とTNR@95TPR 0.930を達成し、脳腫瘍をIND、肉腫をOODとした設定ではAUROC 0.9569とTNR@95TPR 0.8660を達成した。独立した臨床テストセットでは、平均AUROC 0.976、DE 0.032、FPR@95TPR 0.065、TNR@95TPR 0.935を得た。これらの結果は、深層表現に基づくOOD検知が、臨床水準のメチル化に基づく腫瘍分類システムのための実用的な品質管理層となりうることを示している。",
+    "nextReads": [
+      {"label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)", "id": null},
+      {"label": "Energy-based Out-of-distribution Detection (2020)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2610.36234v1": {
+    "titleJa": "MARQ：システムズエンジニアリング知識を注入したモジュール型・LLM非依存の要求品質評価器",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "要求品質評価",
+    "taskEn": "Requirement Quality Assessment",
+    "proposedMethod": "MARQ",
+    "datasets": [
+      "NASA requirement set"
+    ],
+    "what": "大規模言語モデルによる要求品質評価を改善するため、INCOSEの要求品質基準を運用化した基準固有の知識スタックを凍結LLMに付与するモジュール型プロトタイプMARQを提案し、専門家ラベル付きのNASA要求集合で既成のベースラインと比較している。",
+    "whatEn": "Presents MARQ, a modular, LLM-agnostic prototype that adds a criterion-specific knowledge stack, operationalizing INCOSE requirement quality criteria, to LLMs and compares it against off-the-shelf baselines on an expert-labeled NASA requirement set.",
+    "novel": "著者らは、専門家の導出したシステムズエンジニアリング知識を注入することで、既成のLLMを上回る要求品質評価が可能になり、信頼できるLLMベースの要求工学支援のためのモデル非依存の経路になると主張している。",
+    "novelEn": "The authors argue that infusing expert-derived systems engineering knowledge improves LLM-based requirement quality evaluation beyond off-the-shelf capability, positioning it as a model-agnostic pathway for trustworthy LLM-based requirements support.",
+    "method": "INCOSEの要求品質基準を運用化した基準固有の知識スタックをLLMに補う、モジュール型でLLM非依存のプロトタイプである。Claude Opus 5、GPT-5.6 Sol、オープン重みのGemma 3 12Bを用い、各モデルで100回ずつ実行して既成のベースラインと比較する。",
+    "methodEn": "A modular, LLM-agnostic prototype that supplements LLMs with a criterion-specific knowledge stack operationalizing INCOSE requirement quality criteria, evaluated with Claude Opus 5, GPT-5.6 Sol, and the open-weight Gemma 3 12B over 100 executions per model.",
+    "validation": "専門家ラベル付きのNASA要求集合で、MARQの中央値F1は Claude Opus 5 で0.80、GPT-5.6 Sol で0.62、Gemma 3 12Bで0.53であり、既成ベースラインはそれぞれ0.55、0.52、0.18であったと報告している。",
+    "validationEn": "On an expert-labeled NASA requirement set, median F1 is reported as 0.80 for Claude Opus 5, 0.62 for GPT-5.6 Sol, and 0.53 for Gemma 3 12B, compared with off-the-shelf baselines of 0.55, 0.52, and 0.18 respectively.",
+    "discussion": "利得はモデルによって性質が異なる。Claude Opus 5は欠陥検出と誤警報の抑制が改善し、GPT-5.6 Solは検出と実行間の一貫性が向上する一方で誤警報が増え、Gemma 3 12Bは既成の独自モデル並みに達するが変動が大きい。基準ごとにミスと誤警報のトレードオフがあり、著者らは人間によるレビューの必要性を強調している。",
+    "discussionEn": "Gains are model-dependent: Claude Opus 5 improves defect detection and false-alarm control, GPT-5.6 Sol gains detection and consistency at the cost of more false alarms, and Gemma 3 12B reaches proprietary baselines but is highly variable; trade-offs between misses and false alarms occur within criteria, and the authors stress human-in-the-loop review. The abstract does not give the NASA set size or statistical tests.",
+    "abstractJa": "要求工学（RE）はシステムズエンジニアリング（SE）の基礎であり、要求の欠陥は下流の開発に伝播して成果に悪影響を与えうる。大規模言語モデル（LLM）は要求品質評価に有望であるが、先行研究は、既成のモデルが専門家の特定した欠陥の多くを見逃し、品質基準ごとに性能にばらつきがあり、実行ごとに結果が変わることを示している。本研究は、専門家が導出したSE知識を注入することで、既成の能力を超えてLLMによる要求品質評価を改善できるかを検討する。我々はMARQを提示する。これは、INCOSEの要求品質基準を運用化した基準固有の知識スタックでLLMを補う、モジュール型でLLM非依存のプロトタイプである。専門家がラベルを付けたNASAの要求集合を用い、Claude Opus 5、GPT-5.6 Sol、オープン重みのGemma 3 12Bで、各モデル100回の実行によって既成のベースラインと比較した。MARQの中央値F1は、Claude Opus 5で0.80、GPT-5.6 Solで0.62、Gemma 3 12Bで0.53であり、既成のベースラインはそれぞれ0.55、0.52、0.18であった。ただし、これらの利得の性質はモデルに依存する。Claude Opus 5は欠陥検出と誤警報の抑制を改善し、GPT-5.6 Solは検出と実行レベルの一貫性を高める一方で誤警報が増え、Gemma 3 12Bは既成の独自モデルの性能に到達するが、依然として変動が大きい。基準ごとの分析では、利得は正確性と適合性に集中し、個々の基準内ではミスと誤警報のトレードオフがあり、いくつかの基準ではモデルに依存した応答が見られた。これらの知見は、SE知識の注入が信頼できるLLMベースの要求工学支援を強化するための、有望なモデル非依存の経路であることを示す一方、基準固有の介入と人間が関与するレビューの必要性も浮き彫りにしている。",
+    "nextReads": [
+      {"label": "Language Models are Few-Shot Learners (2020)", "id": null},
+      {"label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)", "id": null},
+      {"label": "Gemma 3 Technical Report (2025)", "id": null}
+    ]
+  },
+  "2610.35753v1": {
+    "titleJa": "CLOSURE：多変量時系列異常検知のためのチャネル間閉包",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CLOSURE",
+    "datasets": [],
+    "what": "産業設備やサーバクラスタの多変量時系列における異常検知で、再構成誤差だけでは捉えにくい変数間の関係の崩れを検出するため、回復可能性とチャネル間の整合性を別々に学習するCLOSUREを提案している。",
+    "whatEn": "Proposes CLOSURE for multivariate time series anomaly detection, which learns recoverability and cross-channel consistency as separate normal-data prediction tasks to catch breakdowns in inter-variable relationships that residual-based detectors can miss.",
+    "novel": "著者らは、回復可能性とチャネル間の一貫性を、正常データ上で分離して学習される二つの予測タスクとして扱い、二つのスコアを正常データでの較正によってのみ統合する点を主張している。",
+    "novelEn": "The authors claim novelty in treating recoverability and cross-channel consistency as two separately learned normal-data prediction tasks, reconciled only through calibration on normal data.",
+    "method": "回復可能性は、正常な時間基底の離散メモリで条件付けた拡散再構成器で評価する。一貫性は、対象チャネル自身の軌跡を除き他のチャネルのみから予測する関係閉包オペレータで評価し、疎な符号付きゲートにより実際に用いる近傍チャネルを決める。",
+    "methodEn": "Scores recoverability with a diffusion reconstructor conditioned on a discrete memory of normal temporal bases, and consistency with a relation-closure operator that predicts each channel only from the others, using sparse signed gates to select which peers are used.",
+    "validation": "公開のベンチマーク系列での広範な実験において、CLOSUREが再構成ベース、周波数ベース、トポロジーベースの検出器を一貫して上回ったと報告している。",
+    "validationEn": "Extensive experiments on public benchmark streams are reported to show CLOSURE consistently outperforming reconstruction-, frequency-, and topology-based detectors; the abstract gives no metric values.",
+    "discussion": "抄録は、計算コスト、具体的なベンチマーク名と数値結果、学習の安定性、通常運転から急に変わる運転移行への挙動を明示していない。二つのスコアの較正の方法の詳細も限定的である。",
+    "discussionEn": "The abstract does not report compute cost, benchmark names or numeric results, training stability, or behavior under abrupt operating transitions, and gives limited detail on how the two scores are calibrated.",
+    "abstractJa": "産業設備やサーバクラスタによって生成される多変量時系列は継続的に監視されており、異常検知は局所的な故障がシステム全体の障害へと進展する前の第一の防御線である。ラベルがない場合、支配的な方式は正常データで再構成モデルを学習し、残差をスコア化して判定を下す。最近の研究は、Transformer、拡散モデル、スケールを横断する関連性によって、回復写像の表現力を着実に高めてきた。しかし残差は、観測が回復可能であることを証明するだけで、変数同士が正常運転時と同様に互いを説明し続けていることを証明しない。協調的だが未知の運転遷移は、いかなる関係も壊さずに残差を膨らませる一方、ピアから逸脱したセンサは残差を静かなままにしうる。変数間の依存関係を再構成目的に組み込む手法は、その関係的な証拠が結局は同じ回復損失によって教師付けされるため、この曖昧さを引き継いでしまう。そこで我々はCLOSUREを提案する。これは、回復可能性とチャネル間の一貫性を、分離して学習される二つの正常データ上の予測タスクとして評価する。回復可能性タスクは、正常な時間基底の離散メモリで条件付けた拡散再構成器によって解かれる。一貫性タスクは、対象チャネルの軌跡を差し控え、そのチャネルを他のチャネルのみから予測する関係閉包オペレータによって解かれ、疎な符号付きゲートが実際に用いるピアを決める。二つのスコアは、正常データ上での較正によってのみ統合される。公開のベンチマーク系列での広範な実験により、CLOSUREは最近の再構成ベース、周波数ベース、トポロジーベースの検出器を一貫して上回ることが示され、回復可能性と並んで一貫性を検討することの価値が確かめられた。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null},
+      {"label": "GDN: Graph Deviation Network for Multivariate Time Series Anomaly Detection (2021)", "id": null},
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": null}
+    ]
+  },
+  "2610.35710v1": {
+    "titleJa": "ニテロイのバス遅延と運行異常の検知：オートエンコーダ潜在特徴表現の利用",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "NetMob 2026 Niterói bus dataset"
+    ],
+    "what": "ニテロイのバスGPSテレメトリに対し、オートエンコーダの潜在表現を用いて個々のトリップの遅延検知と、日単位の運行異常検知の両方を担えるかを検証した研究である。",
+    "whatEn": "Examines whether one unsupervised autoencoder representation of raw bus GPS telemetry in Niterói can serve both per-trip delay detection and day-level service anomaly detection, reporting largely negative results for the latent representation.",
+    "novel": "著者らは、単一の教師なし表現で遅延検知と運行異常検知の両方を担えるかを問い、いくつかの外部検証が循環的であったことを示す負の結果を中心に報告している。",
+    "novelEn": "The authors ask whether one unsupervised representation can serve both diagnoses and emphasize negative findings, including that two of three external checks of the anomaly score were circular.",
+    "method": "各トリップを64次元の潜在ベクトルに圧縮するオートエンコーダを用いる。凍結したエンコーダの特徴量で教師ありの遅延分類器を学習し、再構成誤差を異常スコアとする。",
+    "methodEn": "An autoencoder compresses each trip into a 64-dimensional latent vector; the frozen encoder feeds supervised delay classifiers, and reconstruction error serves as the anomaly score.",
+    "validation": "勾配ブースティングを用いた走行単位の要約特徴量は ROC-AUC 0.846 ± 0.013 に達し、最良の潜在設定の 0.838 ± 0.016 を上回った。前処理フィルタを緩めると差が有意になると報告している。異常スコアの外部検証のうち雨との関連と3月23日の市全域の混乱は循環的であった一方、3種のオートエンコーダ間で安定した日単位の信号（Spearman ρ≥0.96）が残り、主に日の種類で説明されるとしている。",
+    "validationEn": "Gradient boosting on per-trip summary features reaches ROC-AUC 0.846 ± 0.013 against 0.838 ± 0.016 for the best latent setup, a gap reported to become significant when preprocessing filters are relaxed; the rain association and an apparent citywide disruption were circular, while a day-level signal stable across three autoencoders (Spearman ρ≥0.96) remains, driven mostly by day type.",
+    "discussion": "遅延モデルはほぼ一つの特徴量に依存しており、潜在次元は個別には解釈できない。閾値の設定が異常スコア自体よりも検知を制限しており、慢性的な22の路線と方向が遅延トリップの半分を占めている。",
+    "discussionEn": "The delay model rests almost entirely on one feature, no latent dimension is individually interpretable, the alarm threshold limits detection more than the score does, and 22 chronic line-directions carry half of all delayed trips.",
+    "abstractJa": "バス利用者はサービスを二つの失敗で判断する。一つは個々の運行が遅れること、もう一つはシステム全体が不調となる日である。我々は、生のGPSテレメトリに対する一つの教師なし表現が、NetMob 2026のニテロイ・バスデータセットで両方の診断に使えるかを問う。オートエンコーダは各トリップを64次元の潜在ベクトルに圧縮し、凍結したエンコーダが教師あり遅延分類器に入力を与え、再構成誤差が異常スコアとなる。二つの結果は否定的であった。第一に、潜在表現は遅延検知を改善しない。トリップごとの要約特徴量に対する勾配ブースティングは ROC-AUC 0.846 ± 0.013 に達し、最良の潜在設定の 0.838 ± 0.016 を上回った。その差は前処理フィルタを緩めると有意になる。第二に、異常スコアの三つの外部検証のうち二つは循環的であった。降雨を除いて再学習すると雨との関連は消え（5.4%対5.0%が警報、p = 0.84）、3月23日の市全域にわたる混乱も見かけ上のものであった。残るのは、三つのオートエンコーダ間で安定した日単位の信号（Spearman ρ≥0.96）であり、主に日の種類によって駆動され、劣化したテレメトリの日は平日と週末の層内でも分離できる。警報の閾値は、スコア自体よりも検知を制限する。全体でまとめた百分位カットは最悪の劣化日のトリップの5.7%に警報を出すが、各バス路線内で再スケールすると29.3%に警報を出す。遅延モデルはほぼ一つの特徴量に依存し、個々の潜在次元は個別には解釈できず、22の慢性的な路線と方向が遅延トリップの半分を占める。",
+    "nextReads": [
+      {"label": "Anomaly Detection: A Survey (2009)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null},
+      {"label": "Reducing the Dimensionality of Data with Neural Networks (2006)", "id": null}
+    ]
+  },
+  "2610.35568v1": {
+    "titleJa": "ExCal：過剰キャリブレーションによる最適化不要の多変量時系列異常検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ExCal",
+    "datasets": [
+      "TSB-AD-M"
+    ],
+    "what": "勾配最適化も異常ラベルも用いない、正常データのみで学習する多変量時系列異常検知器ExCalを提案している。生の状態検索、信号と微分の部分空間、スケールを横断するロバストな統計量を組み合わせる。",
+    "whatEn": "Proposes ExCal, a normal-only multivariate time series anomaly detector that uses no gradient optimization or anomaly labels, combining raw state retrieval, a signal/derivative subspace, and robust cross-scale statistics.",
+    "novel": "著者らは、各専門家マップに高い正常性フロアを設けて正の過剰分のみを保持し、広く発火するマップを減衰させ、小さなランク項と組み合わせる点を主張している。勾配最適化や異常ラベルを必要としない点も強調している。",
+    "novelEn": "The authors claim novelty in retaining positive excess above a high normality floor per expert map, attenuating broadly firing maps, and combining with a small rank term, without gradient optimization or anomaly labels.",
+    "method": "訓練区間の先頭から各専門家マップに高い正常性フロアを設定する。スコアリングの際は正の過剰分を保持し、広く発火するマップでは減衰させ、小さなランク項と組み合わせる。参照メモリと射影は勾配最適化なしで当てはめる。",
+    "methodEn": "Sets a high normality floor per expert map from the training prefix; at scoring time retains positive excess, attenuates broadly firing maps, and combines the result with a small rank term; reference memories and projections are fitted without gradient optimization.",
+    "validation": "TSB-AD-Mの17ファミリーに属する180系列で、3シードにわたり AUC-PR 0.421 ± 0.37、VUS-PR 0.452 ± 0.37 を得て、24手法中2位であったと報告している。Holm補正付きの対応のある検定では、非事前学習の主要手法であるAxonADおよびStreamVAEとの差は有意ではなく、残る21のベースラインに対しては有意に上回った。",
+    "validationEn": "On 180 series from 17 TSB-AD-M families over three seeds, ExCal reports AUC-PR 0.421 ± 0.37 and VUS-PR 0.452 ± 0.37, ranking second among 24 methods; Holm-adjusted paired tests show no significant difference from AxonAD or StreamVAE but significant gains over the other 21 baselines.",
+    "discussion": "推論はバッチ的かつトランスダクティブであり、系列全体の有病率と順位に依存するためオンラインでは動作しない。診断的な有用性とオンライン適性は未検証であると抄録が明記している。",
+    "discussionEn": "The abstract states that inference is batch and transductive because prevalence and ranks depend on the complete scored sequence, so it is not online, and that diagnostic utility and online suitability remain untested.",
+    "abstractJa": "我々はExCalを提案する。これは、生の状態検索、信号と微分の部分空間、およびスケールを横断するロバストな統計量を組み合わせる、正常データのみで学習する多変量時系列異常検知器である。各専門家マップには、訓練区間の先頭から高い正常性フロアが設定される。スコアリングの際には正の過剰分が保持され、広く発火するマップでは減衰され、小さなランク項と組み合わされる。本手法は、勾配最適化や異常ラベルを用いずに、参照メモリと射影を当てはめる。有病率と順位は完全なスコア化対象の系列全体に依存するため、推論はバッチ的かつトランスダクティブであり、オンラインではない。TSB-AD-Mの17ファミリーに属する180系列において、ExCalは3つのシードにわたり AUC-PR 0.421 ± 0.37、VUS-PR 0.452 ± 0.37 を得て、24手法中2位であった。Holm補正付きの対応のある検定では、TSB-AD-M上で非事前学習の主要手法である AxonAD や StreamVAE との差は、どちらの主要指標でも有意ではなかった。一方、残る21のベースラインに対しては有意な正の差が見られた。3つの系列を対象とした別途の単一実行の試験では、モデルラッパーの中央値の時間は 0.0662 秒であった。アブレーションでは、主要指標の最大の変化は生の検索と過剰の大きさの保持に関連していた。評価されたスコアは専門家ごとに分解可能であるが、その診断的な有用性とオンラインへの適性は未検証のままである。",
+    "nextReads": [
+      {"label": "TSB-AD: Towards a Reliable Time-Series Anomaly Detection Benchmark (2024)", "id": null},
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": null}
+    ]
+  },
+  "2610.35457v1": {
+    "titleJa": "ベイズLoRAのための事前予測量マッチング",
+    "domain": "general",
+    "setting": null,
+    "task": "事前分布選択",
+    "taskEn": "Prior Selection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ベイズ型のLoRAで必要となる低ランク重み更新の事前分布を、微調整の前に閉形式の事前予測推定量で選ぶ手法を提案している。",
+    "whatEn": "Proposes a closed-form prior-predictive estimator that selects the prior over low-rank LoRA weight updates before fine-tuning, removing the need for manual prior-scale tuning in Bayesian LoRA.",
+    "novel": "著者らは、事前予測量が事前分布へ「ランク×事前スケールの4乗」という形でしか依存しないことを示し、最適な事前精度がランクに対して r^{-1/2} で変化するため、単一の推定値がすべてのランクに一般化できると主張している。",
+    "novelEn": "The authors claim that prior-predictive quantities depend on the prior only through the product of rank and the fourth power of the prior scale, and that the optimal prior precision scales as r^{-1/2}, so one estimate generalizes across ranks.",
+    "method": "二次展開によりネットワークの関数空間でのずれを解析し、学習目標が共有する潜在的な重み更新の一つの実現値を前提として、例ごとの残差の共分散を用いたモーメント整合推定量を導出する。",
+    "methodEn": "Analyzes a second-order expansion of the network to quantify function-space deviations from pretrained outputs, then derives a moment-matching estimator using the covariance between example residuals, since training targets share a single draw of the latent weight update.",
+    "validation": "回帰と分類の統制実験で近似を検証し、推定量が真の事前スケールを回復することを示した。RoBERTa-largeでは、MAPおよび周辺尤度による選択と比べて予測負の対数尤度と較正が改善し、検証データを必要とせず、分布外検知でも競争力があると報告している。",
+    "validationEn": "Controlled regression and classification experiments validate the approximation and show recovery of the true prior scale; on RoBERTa-large the estimator improves predictive NLL and calibration over MAP and marginal-likelihood selection without validation data, while remaining competitive for out-of-distribution detection.",
+    "discussion": "抄録は、二次展開による近似誤差の大きさ、大規模モデルや他の微調整タスクへの一般性、計算コスト、ランクや事前分布の範囲外での振る舞いを明示していない。",
+    "discussionEn": "The abstract does not quantify the error of the second-order approximation, establish generality to larger models or other fine-tuning tasks, report compute cost, or describe behavior outside the tested ranks and prior scales.",
+    "abstractJa": "低ランク適応（LoRA）のベイズ的な変種は、大規模な基盤モデルを微調整する際に原理に基づく不確実性の推定を提供するが、低ランクの重み更新に対する事前分布を指定する必要がある。我々は、微調整の前に動作する閉形式の事前予測推定量を導入することで、この超パラメータの選択問題に取り組む。ネットワークの二次展開を解析し、低ランクの事前分布が事前学習済みの出力からの関数空間上のずれをどのように駆動するかを定量化する。また、これらの事前予測量は、事前分布に対して適応ランクと事前スケールの4乗の積を通してのみ依存することを示す。学習目標は潜在的な重み更新の単一の実現値を共有するため、例ごとの残差の間の共分散を利用してモーメント整合推定量を導出できる。さらに、我々の理論解析により、最適な事前精度はランク r に対して r^{-1/2} でスケールすることが示され、一つの推定値がすべてのランクにわたって一般化できる。回帰および分類タスクでの統制実験により、我々の近似が検証され、推定量が真の事前スケールを回復することが示される。RoBERTa-largeにおいて、我々の手法は、検証データを必要とせずに、MAPおよび周辺尤度による選択の両方に比べて予測負の対数尤度と較正を改善し、分布外検知においても競争力のある性能を達成する。",
+    "nextReads": [
+      {"label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)", "id": null},
+      {"label": "Laplace Redux: Effortless Bayesian Deep Learning (2021)", "id": null},
+      {"label": "RoBERTa: A Robustly Optimized BERT Pretraining Approach (2019)", "id": null}
+    ]
+  }
+}
