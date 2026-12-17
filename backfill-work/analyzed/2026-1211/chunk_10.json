@@ -1,0 +1,287 @@
+{
+  "2612.07247v1": {
+    "titleJa": "シーングラフ推論によるニューロシンボリックな分布外検知",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "SGR",
+    "datasets": [
+      "RIVAL10",
+      "CUB-200",
+      "Celeb-A"
+    ],
+    "what": "画像を物体中心の述語構造に写像し、マルコフ論理ネットワークで制約の充足度を評価することで、解釈可能な分布外検知を行うニューロシンボリックな枠組みSGRを提案している。評価データセット上での概念検出器のタスク固有の学習は必要としない。",
+    "whatEn": "Proposes Scene Graph Reasoning (SGR), a neuro-symbolic OOD detector that maps images to object-centric predicate structures and scores them with a Markov Logic Network, yielding interpretable detection without task-specific training of concept detectors on evaluation datasets.",
+    "novel": "著者らは、神経統計量に依拠する既存の分布外検知器が入力の異常性の理由をほとんど示さない点に対し、解釈可能な述語構造を重み付き一階述語制約で評価する仕組みと、LLM誘導型の多目的進化探索による知識ベースの自動構築を新規性として主張している。",
+    "novelEn": "The authors argue that many OOD detectors rely on neural statistics and give little insight into why inputs are anomalous; they claim novelty in scoring interpretable predicate structures with weighted first-order constraints, with an LLM-guided multi-objective evolutionary search building the knowledge bases automatically.",
+    "method": "画像を、単項述語（物体の性質）と二項述語（物体間の関係）からなる物体中心の述語構造に写像し、マルコフ論理ネットワークを用いて、その構造が重み付き一階述語制約をどの程度満たすかで画像を評価する。検知性能と制約の複雑さを同時に最適化するLLM誘導型の多目的進化探索により、知識ベースを構築する。",
+    "methodEn": "Maps images to object-centric predicate structures (unary properties and binary relations), scores each image with a Markov Logic Network against weighted first-order constraints, and builds knowledge bases via LLM-guided multi-objective evolutionary search optimizing detection performance and constraint complexity.",
+    "validation": "RIVAL10、CUB-200、Celeb-Aでの実験により、SGRは構造的に規則性の高いドメインにおいて非常に有効であったと報告している。",
+    "validationEn": "Experiments on RIVAL10, CUB-200, and Celeb-A reportedly show that SGR is highly effective on structurally regular domains.",
+    "discussion": "アブストラクトは、構造的に規則性の高いドメインでの有効性を述べる一方、規則性の低いドメインでの性能、既存手法との具体的な数値比較、計算コストについては記載していない。",
+    "discussionEn": "The abstract reports effectiveness on structurally regular domains but gives no results on less regular domains, no specific numerical comparisons with prior methods, and no compute cost.",
+    "abstractJa": "分布外（OOD）検知は、開かれた環境でニューラルネットワークを展開するうえで不可欠であるが、既存の多くの検知器は神経統計量に基づいて動作し、入力が異常と見なされる理由についての洞察をほとんど与えない。我々は、画像を物体中心の述語構造に写像するニューロシンボリックなOOD検知フレームワーク、シーングラフ推論（SGR）を提案する。単項述語は物体の性質を、二項述語は物体間の関係を符号化する。SGRはマルコフ論理ネットワークを用い、抽出された構造が重み付き一階述語制約をどの程度満たすかに応じて各画像を評価する。得られる検知器は解釈可能であり、評価データセット上で追加の概念検出器をタスク固有に学習する必要はない。効果的な知識ベースを自動的に構築するため、検知性能と制約の複雑さを同時に最適化する、LLM誘導型の多目的進化探索を導入する。RIVAL10、CUB-200、Celeb-Aでの実験は、SGRが構造的に規則性の高いドメインにおいて非常に有効であることを示している。コードは公開されている。",
+    "nextReads": [
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2019)",
+        "id": "1812.04606"
+      },
+      {
+        "label": "Markov Logic Networks (2006)",
+        "id": null
+      },
+      {
+        "label": "Scene Graph Generation by Iterative Message Passing (2017)",
+        "id": "1701.02426"
+      }
+    ]
+  },
+  "2612.07216v1": {
+    "titleJa": "Harness-AD：連続的な外観ドリフト下における凍結された異常検知器のための、プラグアンドプレイ型の証拠検証フレームワーク",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Harness-AD",
+    "datasets": [
+      "MTD"
+    ],
+    "what": "凍結された産業用異常検知器の予測を検証し、必要に応じて選択的に修正するプラグアンドプレイ型のフレームワークを提案している。照明や材料バッチの変化による連続的な外観ドリフトに対応し、判定を、ラベルの採用・追加証拠の要求・判断の保留のいずれかに振り分ける。",
+    "whatEn": "Proposes Harness-AD, a plug-and-play framework that verifies and selectively corrects predictions from frozen industrial anomaly detectors under continual appearance drift, accepting a label, requesting targeted evidence, or abstaining.",
+    "novel": "著者らは、生産ラインにおける照明や材料などの外観の変化によって、凍結された検知器が良性の変化を欠陥と誤認したり局所的な欠陥を見逃したりする問題に対し、検知器を変更せずに予測を検証し、修復介入と対照による証拠で判断を支える仕組みを主張している。",
+    "novelEn": "The authors claim a plug-and-play way to verify and correct frozen detectors under continual appearance drift, using prespecified repair interventions and matched controls to validate evidence while leaving the detector itself unchanged.",
+    "method": "異なる検知器の出力を較正し、軽微な外観摂動の下での信頼性をスクリーニングする。さらなる検討を要する主張は、証拠として受け入れられる前に審査を経る局所的な視覚的手がかりによって裏付けられる。未解決の欠陥説明と良性の説明に対しては、修復介入と対照を事前に定めて両方の編集を検証し、同一の検知器からの応答を比較する。その上で、有界な検証方針により、支持されたラベルを採用するか、対象を絞った証拠を要求するか、判断を保留する。",
+    "methodEn": "Calibrates heterogeneous detector outputs and screens their reliability under mild appearance perturbations. Claims needing further examination are supported by local visual cues reviewed before admission as evidence; for unresolved defect and benign explanations, repair interventions and matched controls are prespecified and validated, and a bounded policy then accepts a label, requests targeted evidence, or abstains.",
+    "validation": "MTD連続ドリフトベンチマークの30タスクにわたり、対応する4つの凍結検知器に対して、画像単位の精度を12.13〜27.46ポイント、再現率を20.27〜58.07ポイント向上させ、判定カバレッジは97.99〜99.70%を維持したと報告している。",
+    "validationEn": "Across 30 tasks in the MTD continuous-drift benchmark, the framework reportedly improves image-level accuracy by 12.13–27.46 points and recall by 20.27–58.07 points over four corresponding frozen detectors, while maintaining 97.99–99.70% decision coverage.",
+    "discussion": "アブストラクトは、コードは論文の受理後に公開されると述べている。また、比較した四つの検知器の名称やMTDベンチマークの詳細、判断保留がカバレッジと精度のどちらにどう影響するかの説明は記載されていない。",
+    "discussionEn": "The abstract notes that code will be released after acceptance. It does not name the four detectors, detail the MTD benchmark, or explain how abstention trades off against accuracy beyond the coverage figures.",
+    "abstractJa": "生産ラインにおける産業用異常検知は、継続的な外観ドリフトに直面している。照明、撮像条件、材料バッチが変化する一方で、真の欠陥は稀で、しばしば微細である。凍結された検知器は、良性の変化を欠陥と誤認したり、局所的な欠陥を見逃したりすることがあり、追加の観測がその曖昧さを必ず解消するとは限らない。我々は、凍結された産業用異常検知器の予測を検証し、選択的に修正するプラグアンドプレイ型のフレームワーク、Harness-ADを導入する。このフレームワークは、異種の検知器出力を較正し、軽微な外観摂動の下でのその信頼性をスクリーニングする。さらなる検討を要する主張は、証拠として受け入れられる前に審査される局所的な視覚的手がかりによって裏付けられる。未解決の欠陥説明と良性の説明に対して、Harness-ADは修復介入と対照を事前に定め、両方の編集を検証し、同一の検知器からのそれらの応答を比較する。有界な検証方針が、支持されたラベルを採用するか、対象を絞った証拠を要求するか、判断を保留するかを決める。MTD連続ドリフトベンチマークの30タスクにわたり、Harness-ADは、対応する4つの凍結検知器に対して、画像単位の精度を12.13〜27.46パーセントポイント、再現率を20.27〜58.07ポイント向上させ、判定カバレッジは97.99〜99.70%を維持する。コードは論文の受理後に公開される予定である。",
+    "nextReads": [
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2021)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "A Continual Learning Survey: Defying Forgetting in Classification Tasks (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2612.07162v1": {
+    "titleJa": "大規模DRTモデル：インピーダンススペクトルのブルートフォース的なデコンボリューション",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "状態監視",
+    "taskEn": "Condition Monitoring",
+    "proposedMethod": "Large DRT Model",
+    "datasets": [],
+    "what": "電気化学インピーダンス分光（EIS）スペクトルから、任意の長さ・任意の周波数格子で緩和時間分布（DRT）を推定する物理情報付きTransformerのエンコーダ・デコーダを提案し、長期運転における変化の検出に用いられる固定長の表現を示している。",
+    "whatEn": "Presents a physics-informed transformer encoder-decoder that estimates the distribution of relaxation times (DRT) from EIS spectra of any length and frequency grid without per-spectrum tuning, with its fixed-size encoder output tracking changes in long-term campaigns.",
+    "novel": "著者らは、回路トポロジーや正則化パラメータを解析者が選ぶ必要があった従来のDRT手法に対し、規模に依存しない規格化と固定長のエンコーダ表現によって、単一の事前学習済みモデルを技術横断的に適用でき、スペクトルごとの調整を不要とする点を主張している。",
+    "novelEn": "The authors claim that a single pretrained model applies across technologies without per-spectrum parameter tuning, via scale-agnostic normalization and a fixed-size encoder representation, unlike conventional DRT methods that require analyst-chosen regularization or circuit topology.",
+    "method": "オーム抵抗と分極抵抗による規格化を行い、5つの素子族を混合した約1,700万の合成スペクトルを、解析的なDRTの教師データと現実的なノイズを用いて学習させたTransformerのエンコーダ・デコーダを構築する。エンコーダ出力は正規化スペクトルの形状を要約する固定長のベクトルであり、参照スペクトルとの距離の時間変化により運転上の変化を捉える。",
+    "methodEn": "Applies normalization by ohmic and polarisation resistance and trains a physics-informed transformer on about 17 million synthetic spectra from five element families, with analytical DRT targets and realistic noise; the fixed-size encoder output summarizes the normalized spectrum shape and its distance to a reference tracks operational changes.",
+    "validation": "微調整を行わずに、固体酸化物形燃料電池（SOFC）、固体酸化物形電解セル（SOEC）、固体高分子形（PEM）、電池系の5データセットに含まれる2,050の実測スペクトルに適用し、範囲正規化誤差0.16〜0.56%でスペクトルを再構成したと報告している。公表された結果のある3データセットでは、各データセットに個別に当てはめた畳み込みネットワークより誤差が小さいとしている。",
+    "validationEn": "Applied without fine-tuning to 2,050 measured spectra from five datasets (SOFC, SOEC, PEM, and battery systems), reconstructing spectra with a range-normalised error of 0.16–0.56%, which is reportedly lower than per-dataset convolutional networks on the three datasets with a published result.",
+    "discussion": "アブストラクトは、DRTのピークを用いたECMの選択の指針は、スペクトルのノイズによりピークが分解できる場合に限られると述べている。また、長期運転キャンペーンにおける変化の検出能力は事例的に示されるにとどまり、体系的な定量評価は示されていない。",
+    "discussionEn": "The abstract limits the use of predicted DRT peaks to guiding ECM choice only where noise allows peaks to be resolved, and describes change detection on long-term campaigns without a systematic quantitative evaluation of that capability.",
+    "abstractJa": "電気化学インピーダンス分光法（EIS）は、電気化学システムの特性評価と状態監視のための主要な技術である。その解釈は、等価回路モデル（ECM）や緩和時間分布（DRT）といった表現に依存しており、それには回路トポロジーや、解析者が選ぶ正則化パラメータが必要である。本研究は、任意の長さ・任意の周波数格子のEISスペクトルからDRTを推定する、物理情報を取り入れたTransformerのエンコーダ・デコーダを提示する。各スペクトルごとに調整すべきパラメータはない。オーム抵抗と分極抵抗による規格化により、規模に依存しない正規化が行われ、単一の事前学習済みモデルを技術横断的に適用できる。モデルは、5つの素子族を混合した約1,700万の合成スペクトルを、解析的なDRTの教師データと現実的なノイズを用いて学習される。微調整なしで、固体酸化物形燃料電池（SOFC）、固体酸化物形電解セル（SOEC）、固体高分子形（PEM）、電池系の5つのデータセットに含まれる2,050の実測スペクトルに適用すると、範囲正規化誤差0.16〜0.56%でスペクトルを再構成する。公表された結果のある3つのデータセットでは、これは各データセットに個別に当てはめた畳み込みネットワークの誤差より小さい。エンコーダの出力は任意の周波数格子に対して固定長のベクトルであり、正規化されたスペクトルの形状を要約する。その参照スペクトルとの距離は、長期的な運転キャンペーンにおける運転上の事象や位相の変化で変化し、予測されたDRTの時間変化は、どの周波数で変化が生じているかを示す。予測されたDRTのピークは、スペクトルのノイズにより分解可能な場合に、ECMの選択の指針となり得る。",
+    "nextReads": [
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      },
+      {
+        "label": "Impedance Spectroscopy: Theory, Experiment, and Applications (2018)",
+        "id": null
+      },
+      {
+        "label": "Physics-informed machine learning (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2612.07141v1": {
+    "titleJa": "PRG-GDRNet：ハードウェア・イン・ザ・ループのドメインギャップを越えた、物理・信頼性誘導型の単眼宇宙機6D姿勢推定",
+    "domain": "image",
+    "setting": null,
+    "task": "姿勢推定",
+    "taskEn": "6D Pose Estimation",
+    "proposedMethod": "PRG-GDRNet",
+    "datasets": [
+      "SPEED+",
+      "SHIRT"
+    ],
+    "what": "合成データのみで学習する単眼6D姿勢推定ネットワークを提案し、照明変化や反射などの実カメラのドメインギャップに対し、照度不変な幾何補正と信頼度を用いた注意機構で頑健性を高める。さらに、再投影残差を用いて故障検知にも利用する。",
+    "whatEn": "Proposes a monocular 6D pose network trained only on synthetic data that improves robustness to real-camera domain gaps via illumination-invariant geometry refinement and reliability-guided attention, and reuses reprojection residuals for fault gating.",
+    "novel": "著者らは、合成画像で学習した姿勢推定器が実カメラの厳しい照明などで性能を落とすこと、また汎用の注意機構が合成画像の外観統計に過学習する問題に対し、物理と信頼性に基づく誘導を組み込み、テスト時の適応なしでドメインを越えた転移を改善する点を主張している。",
+    "novelEn": "The authors argue that generic attention overfits synthetic appearance statistics and that physics- and reliability-guided design can improve cross-domain transfer without target images or test-time adaptation.",
+    "method": "照度不変な構造的幾何補正モジュールにより輪郭と細長い付属物を保持し、不確実性ヘッドで密な幾何学的信頼度を学習して、その対数信頼度をパッチ自己注意にバイアスとして注入し、影や鏡面反射のパッチを抑える。さらに、微分可能な透視再投影の自己整合性損失を学習時に用い、推論時にはその残差と予測された信頼度から、真値を必要としない GNC（誘導・航法・制御）の故障ゲーティングを行う。",
+    "methodEn": "Uses an illumination-invariant structural geometry refinement module, a heteroscedastic uncertainty head whose log-reliability bias is injected into patch self-attention, and a differentiable reprojection self-consistency loop whose residual with predicted reliability enables ground-truth-free GNC fault gating.",
+    "validation": "実2D検出器と組み合わせたエンドツーエンドの評価を、2つのハードウェア・イン・ザ・ループ・ベンチマークと軌道上ストレスベンチマークで実施した。SPEED+のlightboxとsunlampにおける平均姿勢誤差は0.6013から0.5052、0.5622から0.5064に低下し、SHIRTのアプローチ誤差は0.4828から0.3909に低下したと報告している。故障検知のAUROCは0.903〜0.964、単一GPUで74.6 FPS（エンドツーエンドでは28.6 FPS）であるとしている。",
+    "validationEn": "End-to-end evaluation with a real 2D detector on two hardware-in-the-loop benchmarks and an orbital stress benchmark reportedly lowers mean pose error on SPEED+ (lightbox and sunlamp) and SHIRT approach error, with fault-detection AUROC of 0.903–0.964 at 74.6 FPS (28.6 end-to-end) on a single GPU.",
+    "discussion": "アブストラクトは、既知の3D目標モデルへの依存、単一フレームでの推論、長距離の回転対称性による曖昧さを限界として挙げている。",
+    "discussionEn": "The abstract lists limitations including reliance on a known 3D target model, single-frame inference, and long-range rotational symmetry ambiguity.",
+    "abstractJa": "協力的でない宇宙機の単眼6D姿勢推定は、自律的なランデブーや軌道上サービシングにとって重要であるが、合成データで学習された推定器は、厳しい照明、グレア、自己遮蔽、切り取りの下で実カメラに対して著しく劣化する。汎用の注意モジュールは合成画像の外観統計に過学習しやすく、ドメインを越えた転移を損なう。我々は、物理と信頼性に基づいて誘導される幾何駆動型の姿勢ネットワークPRG-GDRNetを提案する。これは目標画像やテスト時の適応を用いず、合成データのみで厳密に学習され、畳み込みベースラインに対してわずか0.99Mパラメータ（+2.4%）を追加する。第一に、照度不変な構造的幾何補正モジュールが、アフィン照度不変のコントラストと正規化勾配を、インスタンス正規化された異方性のストリップ文脈と融合し、放射量の変化の下でも輪郭と細長い付属物を保持する。第二に、ヘテロスケダスティックな不確実性ヘッドが、追加のラベルなしに較正された密な幾何学的信頼度を学習し、対数信頼度のキーのバイアスをマルチヘッドのパッチ自己注意に注入して、影や鏡面反射のパッチを抑制する。第三に、微分可能な透視再投影の自己整合性ループが、学習時に高密度の3D座標と回帰された姿勢を結びつけ、推論時の追加コストはなく、テスト時にはその残差と予測された信頼度を再利用して、真値を必要としないGNCの故障ゲーティングを行う。2つのハードウェア・イン・ザ・ループ・ベンチマークと軌道上のストレスベンチマークにおいて、実2D検出器と組み合わせて端から端まで評価したところ、SPEED+のlightboxとsunlampにおける平均姿勢誤差を0.6013から0.5052、0.5622から0.5064に低下させ、SHIRTのアプローチ誤差を0.4828から0.3909に低下させた。単一GPU上では74.6 FPS（エンドツーエンドでは28.6 FPS）において、0.903〜0.964の故障検知AUROCに達する。限界には、既知の3D目標モデルへの依存、単一フレームでの推論、長距離の回転対称性の曖昧さが含まれる。",
+    "nextReads": [
+      {
+        "label": "SPEED+: Next-Generation Dataset for Spacecraft Pose Estimation across Domain Gap (2021)",
+        "id": null
+      },
+      {
+        "label": "GDR-Net: Geometry-Guided Direct Regression Network for Monocular 6D Object Pose Estimation (2021)",
+        "id": null
+      },
+      {
+        "label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2016)",
+        "id": "1506.02142"
+      }
+    ]
+  },
+  "2612.07101v1": {
+    "titleJa": "攻撃ごとに単一モデルでは対応できない：IEEE 802.11侵入検知のためのスパースな専門家特化",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "AS-MoE",
+    "datasets": [
+      "AWID3"
+    ],
+    "what": "IEEE 802.11企業網の無線侵入検知において、攻撃族ごとに特化した専門家を持つスパースな混合専門家（MoE）モデルAS-MoEを提案し、クラス不均衡と攻撃族間の特徴分布の異質性に対処する。",
+    "whatEn": "Proposes AS-MoE, a sparse mixture-of-experts wireless intrusion detector for IEEE 802.11 enterprise networks with attack-specialized experts, addressing class imbalance and heterogeneous feature distributions across attack families.",
+    "novel": "著者らは、既存の無線侵入検知システムが全攻撃種に単一の共有モデルを用いるため、クラス間の勾配干渉が生じ、出現頻度の低い攻撃族の検知が損なわれる点を指摘し、条件付き計算により攻撃族ごとに専門家を割り当てる構造を新規性として主張している。",
+    "novelEn": "The authors argue that single shared models cause inter-class gradient interference that degrades detection of rare attack families, and propose conditional computation with attack-specialized experts plus a permanently active shared expert to address this.",
+    "method": "勾配ブースティングによる重要度と相互情報量による関連度を組み合わせた二基準の特徴選択、プロトコルスタックの4つの境界に沿って潜在空間を構成するグループ認識型のクロス特徴注意エンコーダ、ノイジーなルーターにより攻撃特化専門家と常時有効な共有専門家を活性化するスパース混合専門家層、そしてクラス平衡型の交差エントロピーに負荷均衡と直交性の正則化を加えた複合目的関数から構成される。",
+    "methodEn": "Streaming preprocessing with dual-criterion feature selection (gradient-boosted importance and mutual information), a group-aware cross-feature attention encoder structuring the latent space along four protocol-stack boundaries, a sparse MoE layer whose noisy router activates attack-specialized experts and a shared expert, and a composite class-balanced cross-entropy objective with load-balance and orthogonality regularization.",
+    "validation": "AWID3ベンチマーク（3,690万フレーム、14クラス）でMacro-F1 0.9963を、180万パラメータで達成し、最強の公表ベースラインを+0.0022上回ったと報告している。最も希少な4つの攻撃族で最大の改善を示し、ルーターは平均ルーティングエントロピー0.61ビットで意味的に一貫した攻撃族の役割を自己組織化し、一様ベースラインから69.5%減少したとしている。",
+    "validationEn": "On AWID3 (36.9M frames, 14 classes), reports Macro-F1 0.9963 with 1.8M parameters, exceeding the strongest published baseline by +0.0022, with the largest gains on the four rarest attack families; router entropy is 0.61 bits, a 69.5% reduction from the uniform baseline.",
+    "discussion": "アブストラクトは、比較対象とした最強の公表ベースラインの名称や、AWID3以外のネットワーク環境への汎化については記載していない。また、報告されたMacro-F1の差（+0.0022）は数値的に小さい。",
+    "discussionEn": "The abstract does not name the strongest published baseline or report generalization beyond AWID3. The reported Macro-F1 margin (+0.0022) is numerically small.",
+    "abstractJa": "IEEE 802.11企業ネットワーク向けの無線侵入検知システム（WIDS）は、二つの相互に関連する課題に直面している。攻撃族間の深刻なクラス不均衡と、クラス条件付きの特徴分布の構造的な異質性である。後者では、容量型攻撃、プロトコル悪用型攻撃、アプリケーション層攻撃が、それぞれ異なる識別部分空間を占める。既存手法は、すべての攻撃種に単一の共有モデルを用いるため、クラス間の勾配干渉を招き、出現頻度の低い攻撃族の検知を損なう。我々は、条件付き計算を次の4つの構成要素により実現する、攻撃特化型の混合専門家（AS-MoE）を提案する。(i) 勾配ブースティングによる重要度と相互情報量による関連度を組み合わせた二基準の特徴選択を伴う、ストリーミング前処理。(ii) プロトコルスタックの4つの境界に沿って潜在空間を構造化する、グループ認識型のクロス特徴注意エンコーダ。(iii) 常時有効な共有専門家とともに攻撃特化型の専門家を活性化する、ノイジーなルーターを備えたスパース混合専門家層。(iv) クラス平衡型の交差エントロピーに、負荷均衡と直交性の正則化を組み合わせた複合目的関数。AWID3ベンチマーク（3,690万のIEEE 802.11フレーム、14クラス）において、AS-MoEは180万パラメータでMacro-F1 0.9963を達成し、最強の公表ベースラインを+0.0022上回り、最も希少な4つの攻撃族で最大の改善を示す。そのルーターは、一様ベースラインから69.5%減少した平均ルーティングエントロピー0.61ビットで、意味的に一貫した攻撃族の役割を自己組織化する。",
+    "nextReads": [
+      {
+        "label": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (2017)",
+        "id": "1701.06538"
+      },
+      {
+        "label": "AWID3: A New Dataset for Wireless Intrusion Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": "1603.02754"
+      }
+    ]
+  },
+  "2612.08172v1": {
+    "titleJa": "デジタル変電所のGOOSEベースの異常検知のための教師なし深層LSTMオートエンコーダ",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "LSTM-Autoencoder",
+    "datasets": [],
+    "what": "デジタル変電所のプロセスバスおよびステーションバス上を伝送されるGOOSEメッセージに対し、LSTMオートエンコーダの再構成誤差を用いて、正常な通信パターンからの逸脱を検知する教師なし手法を提案している。",
+    "whatEn": "Proposes an unsupervised LSTM-autoencoder that detects anomalies in GOOSE messages on process and station bus networks of digital substations, flagging deviations from normal communication via reconstruction error.",
+    "novel": "著者らは、ラベル付きの攻撃データが入手しにくい状況に対応するため、デジタル変電所のGOOSE通信に教師なし学習のアプローチを適用する点を主張している。",
+    "novelEn": "The authors frame their contribution as an unsupervised approach, motivated by limited labeled attack data, applying an LSTM-autoencoder to GOOSE traffic in digital substations.",
+    "method": "正常な通信と攻撃時のネットワークトラフィックの双方を捕捉し、LSTMオートエンコーダの学習と評価に用いる。再構成誤差を分析して、正常な通信パターンからの逸脱を特定する。",
+    "methodEn": "Captures both normal and attack network traffic to train and evaluate an LSTM-autoencoder, identifying deviations from normal communication patterns by analyzing reconstruction errors.",
+    "validation": "正常および攻撃時のネットワークトラフィックのデータによる実験で、提案手法は高い精度で侵入を検知できたと報告している。ただし、具体的な精度指標や比較対象の記載はない。",
+    "validationEn": "Experiments on captured normal and attack traffic reportedly achieve high-accuracy intrusion detection; the abstract gives no specific metric values or baseline comparisons.",
+    "discussion": "アブストラクトには、具体的な精度の数値、比較対象のベースライン、使用したデータセットの名称や規模、攻撃の種類、ならびに実際の変電所での検証は記載されていない。",
+    "discussionEn": "The abstract gives no specific accuracy figures, baselines, dataset names or sizes, attack types, or field validation at a real substation.",
+    "abstractJa": "近代的なデジタル変電所では、情報通信技術（ICT）とサイバーフィジカルシステム（CPS）の統合が進み、監視と制御の能力が向上している。しかし、この統合により、変電所がサイバー攻撃にさらされるリスクも高まりつつあり、サイバーセキュリティが重要な課題となっている。侵入検知システム（IDS）は、異常な振る舞いを特定し、潜在的な脅威を検知するための有望な解決策である。ラベル付きの攻撃データが入手しにくいことから、本論文は、プロセスバスおよびステーションバスのネットワーク上を伝送される汎用オブジェクト指向変電所事象（GOOSE）メッセージの異常を検知するために、長短期記憶オートエンコーダ（LSTM-Autoencoder）を用いた教師なし学習の手法を提案する。本手法は、再構成誤差を分析して正常な通信パターンからの逸脱を特定することに依拠する。正常および攻撃時のネットワークトラフィックの双方を捕捉して、モデルの学習と評価を行う。実験結果は、提案手法が高精度の侵入検知を達成し、変電所のサイバーセキュリティを高めることに有効であることを示している。",
+    "nextReads": [
+      {
+        "label": "Long Short-Term Memory (1997)",
+        "id": null
+      },
+      {
+        "label": "IEC 61850 Communication Networks and Systems in Substations (2003)",
+        "id": null
+      },
+      {
+        "label": "Long Short Term Memory Networks for Anomaly Detection in Time Series (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2612.06885v1": {
+    "titleJa": "LLMエージェントは強力な侵入検知器を上書きすべきか？修正と害の測定",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICIDS2017"
+    ],
+    "what": "CICIDS2017上でXGBoostを基準とし、Qwen3-4Bを用いた標準LLMとツール利用型のエージェントAIが、その判定をどの程度修正し、どの程度害を生むかを評価する。AIによる判定レビューの便益と害の双方を測る評価枠組みも導入している。",
+    "whatEn": "Using CICIDS2017, compares XGBoost with a standard LLM and a tool-assisted agentic AI (both Qwen3-4B) for reviewing intrusion decisions, and introduces an evaluation framework measuring both the benefits and harms of AI-based decision review.",
+    "novel": "著者らは、追加のツールや説明を与えることが侵入検知を必ずしも改善しないことを示し、AIによる判定レビューの便益と害の双方を測定する評価枠組みを導入した点を主張している。",
+    "novelEn": "The authors claim that access to additional tools and explanations does not necessarily improve intrusion detection and introduce an evaluation framework that measures both benefits and harms of AI-based decision review.",
+    "method": "CICIDS2017の約283万フローで5つの機械学習モデルを比較し、最も高精度なXGBoostを基準とする。信頼度で層別化した97件のテストケースに対して、標準LLMとツール支援型のエージェントAIを比較し、判定の変更、誤りの訂正、新たな誤りの発生を分析する。",
+    "methodEn": "Evaluates five ML models on CICIDS2017 (2,830,743 flows), selects XGBoost as the top model, and compares a standard LLM and a tool-assisted agentic AI, both using Qwen3-4B, on 97 confidence-stratified test cases, tracking corrections and new errors.",
+    "validation": "XGBoostは424,612件のテストフローで99.9341%の精度を達成した。信頼度で層別化した97件のテストケースでは、標準LLMがXGBoostの判定をすべて再現した一方、エージェントAIは18件の判定を変更し、2件の誤りを訂正したが16件の新たな誤りを生んだと報告している。その結果、精度は82.47%から68.04%に低下し、偽陽性は4件から18件に増えた。",
+    "validationEn": "XGBoost reached 99.9341% accuracy on 424,612 test flows. On 97 confidence-stratified cases, the standard LLM reproduced all XGBoost decisions, while the agentic AI changed 18 decisions, correcting 2 errors and introducing 16 new ones, lowering accuracy from 82.47% to 68.04% and raising false positives from 4 to 18.",
+    "discussion": "アブストラクトは、信頼度による層別化の根拠、97件という小規模な評価サンプルに伴う統計的な不確かさ、より大規模なLLMやツール設計を変えた場合の結果については記載していない。",
+    "discussionEn": "The abstract does not justify the confidence stratification, does not address statistical uncertainty from the small 97-case evaluation set, and does not report results for other LLM sizes or tool designs.",
+    "abstractJa": "大規模言語モデル（LLM）エージェントはサイバーセキュリティ分野で用いられることが増えているが、侵入検知を改善する能力は不明確である。本研究は、2,830,743のネットワークフローを含むCICIDS2017データセットを用いて、5つの機械学習モデルを評価する。XGBoostは、他のモデルと比べて、424,612のテストフローで最も高い精度99.9341%を達成した。次に、XGBoostを、標準のLLMおよびツール支援型のエージェントAIと比較した。両者ともQwen3-4Bを用いている。信頼度で層別化した97件のテストケースのうち、標準LLMはXGBoostのすべての判定を再現したが、エージェントAIは18件の判定を変更し、2件の誤りを訂正した一方で、16件の新たな誤りを導入した。その結果、精度は82.47%から68.04%に低下し、偽陽性は4件から18件に増加した。これらの知見は、追加のツールや説明へのアクセスが、必ずしも侵入検知を改善しないことを示唆している。本研究はまた、AIに基づく判定レビューの便益と害の双方を測定する評価枠組みを導入する。",
+    "nextReads": [
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (2018)",
+        "id": null
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": "1603.02754"
+      },
+      {
+        "label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)",
+        "id": "2210.03629"
+      }
+    ]
+  },
+  "2612.06701v2": {
+    "titleJa": "モデル空間は、いつ妨害情報を取り除けるのか？故障診断のための実現可能性理論と閉形式の機構",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "振動信号の各区間に当てはめた動的モデルのパラメータ空間で、タスクラベルなしに運転条件や個体差の妨害を取り除ける条件を、健全データと候補となる故障変位だけで定める実現可能性理論と、その各領域に対する閉形式の機構を提案している。",
+    "whatEn": "Proposes a feasibility theory and closed-form mechanisms showing when model-parameter representations of vibration segments can strip operating-condition nuisance without task labels, using only healthy data and candidate fault displacements.",
+    "novel": "著者らは、振動の動的モデルのパラメータ表現が運転条件や個体差を強く符号化するという課題に対し、健全データのみで検知則と故障の方向性の分類を定める実現可能性理論を示し、実現可能な各領域に閉形式の機構を与える点を主張している。",
+    "novelEn": "The authors claim a feasibility theory, requiring only healthy data and candidate fault displacements, that sets the detection law and directional fault typing, with a closed-form mechanism for each feasible regime and a proven floor on how tightly a new unit's false-alarm rate can be calibrated.",
+    "method": "各区間の振動信号に当てはめた動的モデルのパラメータ空間を表現として用いる。健全データが運転条件を横断して描く軌道に対して横断する成分により検知則を、故障クラス間の角度的な分離により方向性の分類を定める。その上で、実現可能な各領域に閉形式の機構を与える。",
+    "methodEn": "Represents vibration segments by the parameters of fitted dynamical models; the component transverse to the healthy-data orbit across operating conditions sets the detection law, and the angular separation between fault classes sets directional typing, with a closed-form mechanism per feasible regime.",
+    "validation": "4つの軸受およびモーターのベンチマークで、リーケージのないプロトコルの下で評価したところ、モデル空間表現は同じ幾何を信号特徴量に適用した場合より改善し、比較した最強の古典的・学習ベースのベースラインと並び、学習手法のコストのごく一部で同等であった。また、単純な閾値が破綻する箇所を早期に警告し、理論が実現不可能と判定する領域では、手法は予測どおり失敗したと報告している。",
+    "validationEn": "Across four bearing and motor benchmarks under leakage-free protocols, the model-space representation reportedly improves over the same geometry on signal features, ties the strongest classical and learned baselines at a fraction of the learned methods' cost, warns early where naive thresholds break down, and fails as predicted where the theory marks a regime infeasible.",
+    "discussion": "理論上、故障が健全データから得たモデル空間の軌道上に乗る場合、その故障は測定されていない運転条件と区別できない。アブストラクトは、理論が実現不可能と判定する領域では手法が予測どおり機能しないことを述べている。一方、ベンチマークの名称・規模、比較した基準手法の具体名、候補となる故障変位の設定方法は記載されていない。",
+    "discussionEn": "Per the theory, a fault landing on the healthy-data orbit is indistinguishable from an unseen operating condition unless that condition is measured. The abstract notes the method fails where the theory marks a regime infeasible, but does not name the benchmarks or baselines, or explain how candidate fault displacements are chosen.",
+    "abstractJa": "機械の振動信号の各区間に当てはめた動的モデルのパラメータは、その区間を表す表現となるが、それは初期の故障（incipient fault）よりも、運転条件や個々のユニットの特性を強く符号化する。ラベルなしで、モデル空間は妨害情報をどのようにして取り除けるのか。本研究は、2つの量のみを必要とする実現可能性理論でこの問いに答える。その量とは、健全データが運転条件を横断して描く軌道に対して横断する成分（検知則を定める）と、故障クラス間の角度的な分離（方向性の分類を定める）であり、いずれも健全データと候補となる故障変位のみを必要とする。軌道上に乗る故障は、その条件が測定されない限り、未知の運転条件と区別できないことが本理論により示される。また、ある下限も証明される。どのような手続きも、観測されたユニットが許す以上に新しいユニットの期待誤報率を厳密には較正できない。窓の数がいくつであっても、この下限は変わらない。実現可能な各領域には、故障ラベルを必要としない閉形式の機構が与えられる。リーケージのないプロトコルの下での4つの軸受およびモーターのベンチマークにわたって、モデル空間表現は、同じ幾何を信号特徴量に適用した場合を改善し、比較した最強の古典的・学習ベースのベースラインと並び、学習手法のコストのごく一部で同等である。また、単純な閾値が破綻する箇所を早期に警告する。理論が実現不可能と判定する領域では、本手法は予測どおりに失敗する。",
+    "nextReads": [
+      {
+        "label": "Deep Learning and Its Applications to Machine Health Monitoring (2019)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      },
+      {
+        "label": "Subspace Identification for Linear Systems (1996)",
+        "id": null
+      }
+    ]
+  }
+}
