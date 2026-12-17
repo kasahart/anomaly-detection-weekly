@@ -1,0 +1,284 @@
+{
+  "2509.04449v3": {
+    "titleJa": "ChronoGraph：実世界のグラフベース多変量時系列データセット",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列予測",
+    "taskEn": "Time Series Forecasting",
+    "proposedMethod": null,
+    "datasets": [
+      "ChronoGraph"
+    ],
+    "what": "本番環境のマイクロサービスから得た、依存関係グラフ付きの多変量時系列予測データセットChronoGraphを提案している。専門家が注釈したインシデント区間を異常ラベルとして含み、異常検知手法の評価にも使えるとしている。",
+    "whatEn": "Introduces ChronoGraph, a graph-structured multivariate time series forecasting dataset built from real-world production microservices, with explicit service dependency edges and expert-annotated incident windows as anomaly labels.",
+    "novel": "著者らは、多変量時系列、機械可読な依存グラフ、実際のインシデントと整合した異常ラベルを同時に備える点が、産業制御系や交通・大気質系の既存ベンチマークにはない独自性だと主張している。",
+    "novelEn": "The authors claim that ChronoGraph uniquely combines multivariate time series, an explicit machine-readable dependency graph, and anomaly labels aligned with real incidents, which they say existing industrial or traffic benchmarks do not offer together.",
+    "method": "マイクロサービスごとのCPU、メモリ、ネットワーク使用量の指標を収集し、サービス間の依存関係を有向エッジとして表現したデータセットを構成している。予測と異常検知の両方を評価できる設計である。",
+    "methodEn": "Constructs a dataset where each microservice node emits multivariate system metrics (CPU, memory, network) and directed edges encode inter-service dependencies, supporting both forecasting and anomaly detection evaluation.",
+    "validation": "予測モデル、事前学習済み時系列基盤モデル、標準的な異常検知器によるベースライン結果を報告している。具体的な数値はアブストラクトには示されていない。",
+    "validationEn": "The authors report baseline results spanning forecasting models, pretrained time-series foundation models, and standard anomaly detectors; the abstract does not give specific numerical results.",
+    "discussion": "アブストラクトには、データの収集期間やサービス数、インシデントの件数、ベースライン結果の数値といった詳細は記載されていない。データセットがどの程度一般化するかについての議論も示されていない。",
+    "discussionEn": "The abstract does not state the collection period, number of services or incidents, baseline numbers, or how well the dataset generalizes beyond the described production system.",
+    "abstractJa": "我々は、実世界の本番環境のマイクロサービスから構築された、グラフ構造を持つ多変量時系列予測データセットChronoGraphを提示する。各ノードはCPU、メモリ、ネットワーク使用パターンを捉えるシステムレベルの性能指標の多変量ストリームを発するサービスであり、有向エッジはサービス間の依存関係を符号化する。主要なタスクは、サービスレベルでこれらの信号の将来値を予測することである。加えて、ChronoGraphは異常ラベルとして専門家が注釈したインシデント区間を提供し、異常検知手法の評価や、運用上の障害時における予測の頑健性の評価を可能にする。産業制御システムや交通・大気質の領域の既存ベンチマークと比較して、ChronoGraphは(i)多変量時系列、(ii)明示的で機械可読な依存グラフ、(iii)実際のインシデントと整合した異常ラベルを独自に組み合わせている。予測モデル、事前学習済みの時系列基盤モデル、標準的な異常検知器にわたるベースライン結果を報告する。ChronoGraphは、マイクロサービスシステムにおける構造を考慮した予測と、インシデントを意識した評価の研究のための現実的なベンチマークを提供する。",
+    "nextReads": [
+      {
+        "label": "Monash Time Series Forecasting Archive (2021)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Chronos: Learning the Language of Time Series (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2509.04376v3": {
+    "titleJa": "AnomalyLMM：テキストベース人物異常検索のための生成知識と識別的検索の橋渡し",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検索",
+    "taskEn": "Anomaly Retrieval",
+    "proposedMethod": "AnomalyLMM",
+    "datasets": [
+      "PAB",
+      "UCC"
+    ],
+    "what": "テキストクエリで示された異常な人物を画像から検索するタスクに対し、大規模マルチモーダルモデルを追加学習なしで再利用するAnomalyLMMを提案している。一般的な検索モデルの初期ランキングを、穴埋め形式の再ランキングで洗練する。",
+    "whatEn": "Proposes AnomalyLMM, a training-free coarse-to-fine framework that repurposes generative large multimodal models for zero-shot text-based person anomaly retrieval, refining an initial ranking with a cloze-based re-ranking mechanism.",
+    "novel": "著者らは、生成的事前学習で得られたLMMを、微調整なしに識別的な検索タスクへ適応させる穴埋め（クローズ）ベースの再ランキング機構を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a cloze-based re-ranking mechanism that adapts generative LMMs to discriminative anomaly retrieval without task-specific fine-tuning.",
+    "method": "一般的な検索モデルで初期ランキングを作成した後、テキストクエリを穴埋めプロンプトに変換し、LMMに特定の視覚領域について異常の記述を生成させる。生成された記述と元のクエリの意味的整合性を再ランキングスコアとして用いる。",
+    "methodEn": "A general retrieval model produces an initial ranking; the text query is converted into a fill-in-the-blank prompt, the LMM generates a description of a potential anomaly in focused visual regions, and the semantic alignment between that completion and the query is used as the re-ranking score.",
+    "validation": "PABおよびUCCデータセットにおいて、競合するベースラインに対しRecall@1で+1.93%および+1.79%の改善を示したと報告している。",
+    "validationEn": "On the PAB and UCC datasets, the authors report Recall@1 gains of +1.93% and +1.79% over a competitive baseline.",
+    "discussion": "アブストラクトは、コードが今後公開予定であることのみを述べている。ベースラインの詳細、計算コスト、LMMの具体的な種類、他のデータセットへの一般化については記載されていない。",
+    "discussionEn": "The abstract only states that code will be released; it does not detail the baseline, computational cost, the specific LMM used, or generalization to other datasets.",
+    "abstractJa": "テキストベースの人物異常検索には、言語クエリと微妙な視覚的手がかりとの間の細粒度な対応付けが必要であり、異常行動のロングテールな性質によってその困難さが増す。大規模マルチモーダルモデル（LMM）は強力な視覚理解能力を提供するが、その生成的な事前学習は、この検索タスクの識別的な要求と根本的に噛み合わない。コストの高い微調整なしにこれらを適応させることは、依然として大きな障壁である。我々は、生成型LMMをゼロショットの異常検索に効果的に再利用する、学習不要の粗から細への枠組みAnomalyLMMを提案する。本手法はまず、一般的な検索モデルを用いて初期ランキングを生成する。このリストを洗練するため、三段階からなる新しいクローズ（穴埋め）ベースの再ランキング機構を導入する。第一段階のCloze Generationでは、テキストクエリを「穴埋め」形式のプロンプトに変換する。次のCloze Completionでは、LMMに特定の視覚領域への注目を強い、潜在的な異常の記述を生成させる。最後のComparison & Re-rankingでは、LMMが生成した補完文と元のクエリとの意味的整合性を計算し、これを強力な再ランキングスコアとして用いる。PABおよびUCCデータセットでの実験では、AnomalyLMMが二つのデータセットにおいて競合するベースラインをRecall@1でそれぞれ+1.93%および+1.79%上回ることが示される。重要なことに、本手法は、タスク固有の学習なしに、高度に解釈可能な視覚とテキストの対応付けを提供し、これは実世界への展開にとって重要な特徴である。コードは今後公開される予定である。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "Text-Based Person Search with Limited Data (2021)",
+        "id": null
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2509.04326v1": {
+    "titleJa": "効率的な奇妙な一つ（Odd-One-Out）異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "複数物体のシーンから外観が異なるインスタンスを特定する奇妙な一つ（odd-one-out）異常検知に対し、DINOベースのモデルを提案し、パラメータ数と学習時間を削減することを目指している。",
+    "whatEn": "Proposes a DINO-based model for odd-one-out anomaly detection in multi-object scenes that aims to reduce parameters and training time while remaining competitive with the state of the art.",
+    "novel": "著者らは、最先端手法と比べて競争力のある性能を保ちつつ、パラメータ数を約3分の1削減し、学習時間を約3分の1に短縮できる効率的なDINOベースモデルを主張している。",
+    "novelEn": "The authors claim a DINO-based model that cuts parameters by about one third and shortens training time by about a factor of three relative to the current state of the art while keeping competitive performance.",
+    "method": "複数視点にわたる空間推論と関係推論を必要とするタスクに対し、DINOベースのモデルを用いて効率化を図る。また、マルチモーダル大規模言語モデルを用いたベースラインも評価に含めている。",
+    "methodEn": "Uses a DINO-based architecture to address spatial and relational reasoning across views for odd-one-out detection, with efficiency as the primary design goal; an MLLM baseline is also evaluated.",
+    "validation": "実験評価により、提案モデルが競争力のある性能を維持しつつパラメータ数と学習時間を削減できることを示したと報告している。MLLMベースラインの評価により、構造化された視覚推論における限界が示されたとしている。",
+    "validationEn": "The experimental evaluation reportedly shows competitive performance with reduced parameters and training time, and an MLLM baseline that exposes limitations in structured visual reasoning.",
+    "discussion": "アブストラクトには、具体的な精度数値、使用データセット、MLLMベースラインの詳細、対象とする物体カテゴリの範囲は記載されていない。",
+    "discussionEn": "The abstract omits concrete accuracy numbers, the datasets used, details of the MLLM baseline, and the range of object categories covered.",
+    "abstractJa": "近年導入された奇妙な一つ（odd-one-out）の異常検知タスクは、多物体シーン内で外観が奇妙なインスタンスを特定することを含む。この問題は、現代の深層学習モデルに対していくつかの課題を提示し、複数視点にわたる空間推論と、文脈を理解しさまざまな物体カテゴリや配置を横断して汎化するための関係推論を要求する。我々は、これらの課題は効率を念頭に置いて取り組まれるべきだと主張する。この目的のために、現在の最先端手法と比較して、パラメータ数を3分の1削減し、学習時間を3分の1に短縮しつつ、競争力のある性能を維持するDINOベースのモデルを提案する。また、我々の実験評価ではマルチモーダル大規模言語モデル（MLLM）のベースラインを導入し、構造化された視覚推論タスクにおける現在の限界についての知見を提供する。プロジェクトページは https://silviochito.github.io/EfficientOddOneOut/ にある。",
+    "nextReads": [
+      {
+        "label": "DINO: Emerging Properties in Self-Supervised Vision Transformers (2021)",
+        "id": "2104.14294"
+      },
+      {
+        "label": "DINOv2: Learning Robust Visual Features without Supervision (2023)",
+        "id": "2304.07193"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Review (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2509.04191v1": {
+    "titleJa": "KubeGuard：設定ファイルと実行時ログ分析によるLLM支援のKubernetes強化",
+    "domain": "structured",
+    "setting": null,
+    "task": "設定強化",
+    "taskEn": "Configuration Hardening",
+    "proposedMethod": "KubeGuard",
+    "datasets": [],
+    "what": "過度に許可された構成によるリスクを減らすため、実行時ログを基に新規リソースの最小権限構成を作成し、既存マニフェストを洗練するKubernetes向け推奨フレームワークKubeGuardを提案している。",
+    "whatEn": "Presents KubeGuard, a runtime log-driven recommender framework that uses LLMs to create least-privilege Kubernetes configurations for new resources and refine existing manifests to reduce overly permissive settings.",
+    "novel": "著者らは、静的解析や異常検知によるミスコンフィグ検出とは異なり、実行時ログに基づいて最小権限の構成を作成・洗練する点が新規であると主張している。",
+    "novelEn": "The authors claim novelty in using runtime logs reflecting actual system behavior, rather than only static analysis or anomaly detection, to generate and refine least-privilege Kubernetes configurations.",
+    "method": "マニフェストと実行時ログを入力として、モジュール化されたプロンプトチェーンのワークフローでLLMに分析させ、リソース作成とリソース洗練の二つのタスクを実行する。出力は開発者や運用者がレビューできる推奨マニフェストである。",
+    "methodEn": "Feeds manifests and runtime logs into modular prompt-chaining workflows with LLMs to perform two tasks, Resource Creation and Resource Refinement, producing recommended manifests for human review.",
+    "validation": "Roles、NetworkPolicies、Deploymentのマニフェストを生成・洗練できることを、商用およびオープンソースのLLMを用いて評価したと報告している。高い精度、再現率、F1スコアを示したとしている。",
+    "validationEn": "The evaluation reportedly shows KubeGuard generating and refining Roles, NetworkPolicies, and Deployments with both proprietary and open-source LLMs, with high precision, recall, and F1-scores.",
+    "discussion": "アブストラクトには、具体的な精度数値、評価に用いたクラスタや設定の規模、LLMの種類、出力推奨の実運用上の採用率に関する情報は記載されていない。",
+    "discussionEn": "The abstract does not give specific metric values, the size of the evaluated clusters or configurations, which LLMs were used, or how often recommendations would be adopted in practice.",
+    "abstractJa": "クラウドネイティブアプリケーションを編成するKubernetes（K8s）の広範な採用は、誤設定されたリソースや過度に許可された構成などの重大なセキュリティ課題をもたらしている。これらに対処しなければ、不正アクセス、権限昇格、クラスタ内での横方向移動につながりうる。既存のK8sセキュリティソリューションの多くは、通常は静的解析や異常検知を通じて誤設定の検出に焦点を当てている。これに対し本論文は、過度に許可された構成に対処することでリスクを軽減することを目的とした、実行時ログ駆動型の推奨フレームワークKubeGuardを提示する。KubeGuardは、リソース作成とリソース洗練という二つの相補的なタスクを通じてK8s環境を強化するよう設計されている。モジュール化されたプロンプトチェーンのワークフローを用いて、マニフェストと実際のシステム挙動を反映する実行時ログを分析するために大規模言語モデル（LLM）を活用する。このアプローチにより、KubeGuardは新規リソースに対して最小権限の構成を作成し、既存のマニフェストを洗練して攻撃対象領域を縮小できる。KubeGuardの出力マニフェストは、開発者や運用者などのユーザーがレビューし採用できる推奨として提示される。評価では、KubeGuardがRoles、NetworkPolicies、Deploymentsのマニフェストを効果的に生成・洗練でき、独自およびオープンソースの両方のLLMを活用できることを示している。高い精度、再現率、F1スコアは、実行時の可観測性を実行可能な最小権限の構成ガイダンスに変換するフレームワークとしての実用性を裏付けている。",
+    "nextReads": [
+      {
+        "label": "AI Chains: Transparent and Controllable Human-AI Interaction by Chaining Large Language Model Prompts (2022)",
+        "id": null
+      },
+      {
+        "label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)",
+        "id": "2201.11903"
+      },
+      {
+        "label": "Language Models are Few-Shot Learners (2020)",
+        "id": "2005.14165"
+      }
+    ]
+  },
+  "2509.04156v1": {
+    "titleJa": "風力発電設備のUAVマルチスペクトル欠陥検出のためのYOLOアンサンブル",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "可視光と熱画像のチャネルを組み合わせたYOLOベースのモデルのアンサンブルで、風力発電設備の欠陥検出精度を高める手法を提案している。汎用YOLOv8と熱画像専用モデルを融合するバウンディングボックス融合を用いている。",
+    "whatEn": "Proposes an ensemble of YOLO-based models that fuse visible and thermal channels from UAV imagery to improve defect detection on wind turbine components, combining a general YOLOv8 model with a thermal-specialized model via bounding box fusion.",
+    "novel": "著者らは、汎用モデルと熱画像専用モデルを、洗練されたバウンディングボックス融合で統合し、マルチスペクトルデータを活用する点が、単体のYOLOv8より信頼性の高い解決策を与えると主張している。",
+    "novelEn": "The authors claim that combining a general YOLO model and a thermal-specialized model through sophisticated bounding box fusion on multispectral data yields a more reliable solution than a standalone YOLOv8.",
+    "method": "汎用のYOLOv8モデルと熱画像専用モデルの予測を、洗練されたバウンディングボックス融合アルゴリズムで統合する。入力として可視光と熱画像のチャネルを用いる。",
+    "methodEn": "Integrates the predictions of a general-purpose YOLOv8 model and a specialized thermal model using a bounding box fusion algorithm, operating on visible and thermal channels.",
+    "validation": "アンサンブルはmAP@.5で0.93、F1スコアで0.90を達成し、単体のYOLOv8（mAP@.5で0.91）を上回ったと報告している。",
+    "validationEn": "The ensemble reportedly achieves mAP@.5 of 0.93 and F1-score of 0.90, outperforming a standalone YOLOv8 model with mAP@.5 of 0.91.",
+    "discussion": "アブストラクトには、使用したデータセットの規模、欠陥の種類内訳、統計的な有意性の検定、推論速度や計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not describe the dataset size, defect-type breakdown, statistical significance testing, or inference speed and computational cost.",
+    "abstractJa": "高度なセンサを搭載した無人航空機（UAV）は、ブレード、塔、その他の重要部品を含む風力発電所の監視に新たな機会をもたらしている。しかし、信頼性の高い欠陥検出には高解像度データと、マルチスペクトル画像を効率的に処理する手法が必要である。本研究では、可視光と熱画像のチャネルの両方を統合したYOLOベースの深層学習モデルのアンサンブルを開発することで、欠陥検出精度を高めることを目指す。汎用のYOLOv8モデルと特化した熱画像モデルを統合し、洗練されたバウンディングボックス融合アルゴリズムを用いて両者の予測を結合するアンサンブル手法を提案する。実験の結果、本手法はmAP@.5で0.93、F1スコアで0.90を達成し、mAP@.5で0.91を記録した単体のYOLOv8モデルを上回ることが示された。これらの知見は、複数のYOLOアーキテクチャを融合したマルチスペクトルデータと組み合わせることで、より信頼性の高い解決策が得られ、視覚的欠陥と熱的欠陥の両方の検出が向上することを示している。",
+    "nextReads": [
+      {
+        "label": "YOLOv4: Optimal Speed and Accuracy of Object Detection (2020)",
+        "id": "2004.10934"
+      },
+      {
+        "label": "Weighted Boxes Fusion: Ensembling Boxes from Different Object Detection Models (2019)",
+        "id": "1910.13302"
+      },
+      {
+        "label": "Deep Learning for Generic Object Detection: A Survey (2019)",
+        "id": "1809.02165"
+      }
+    ]
+  },
+  "2509.04070v1": {
+    "titleJa": "耐量子暗号のFPGA上CT-BUにおけるBarrett削減のための誤り検出手法",
+    "domain": "general",
+    "setting": null,
+    "task": "故障検出",
+    "taskEn": "Fault Detection",
+    "proposedMethod": "RESWO",
+    "datasets": [],
+    "what": "耐量子暗号Kyberのハードウェア実装において、サイドチャネル攻撃などで意図的に注入される故障を検出するため、Barrett削減に対する再計算ベースの三つの軽量な故障検出手法を提案している。新たに提案するRESWOは、既存手法と同程度の回路資源で遅延を小さくできるとしている。",
+    "whatEn": "Proposes three lightweight recomputation-based fault detection methods for Barrett reduction in the Cooley-Tukey butterfly unit of Kyber on an FPGA, including a new method called RESWO that is claimed to have lower delay than existing methods at similar resource cost.",
+    "novel": "著者らは、Barrett削減に対して既存のRENOとRESOを適用した例はこれまでなく、新たに提案するRESWOが、同程度のスライス数でより小さい遅延を実現する点を新規性として主張している。",
+    "novelEn": "The authors claim that RENO and RESO have not previously been applied to Barrett reduction, and that their new RESWO method achieves lower delay than both at a similar slice count.",
+    "method": "CT-BUにおけるBarrett削減の演算を、被演算子を入れ替えたり否定・シフトしたりして再計算し、結果を照合することで故障を検出する。FPGA上に実装して評価している。",
+    "methodEn": "Detects faults in Barrett reduction within the CT-BU by recomputing the operation with a swapped operand (RESWO), and compares it with negated (RENO) and shifted (RESO) operand variants on an FPGA.",
+    "validation": "RESWO、RENO、RESOの故障検出効率がほぼ100%であったと報告している。資源使用量（スライス数）と遅延の比較も示されている。",
+    "validationEn": "The authors report fault detection efficiency of nearly 100% for RESWO, RENO, and RESO, and compare slice usage and delay across the three methods.",
+    "discussion": "アブストラクトには、具体的な遅延やスライス数の数値、評価に用いた故障モデル、対象以外のPQCアルゴリズムへの適用性についての記載はない。",
+    "discussionEn": "The abstract does not give concrete delay or slice values, the fault model evaluated, or whether the methods apply to other PQC algorithms beyond the Kyber CT-BU setting.",
+    "abstractJa": "故障は自然に発生することもあれば、意図的に引き起こされることもある。しかし、耐量子暗号（PQC）アルゴリズムのハードウェアアクセラレータに故障を意図的に注入すると、機密情報が漏えいするおそれがある。サイドチャネル攻撃におけるこのような意図的な故障注入は、PQC実装の信頼性を損なう。最近NISTが標準化した鍵カプセル化機構（KEM）であるKyberも、ハードウェア実装のレベルで情報を漏えいさせる可能性がある。本研究は、FPGA上のKyberのCooley-Tukeyバタフライユニット（CT-BU）におけるBarrett削減に対する、三つの効率的で軽量な再計算ベースの故障検出手法を提案する。CT-BUとBarrett削減は、Kyber、NTRU、Falcon、CRYSTALS-Dilithiumなどを含む格子ベースのPQCアルゴリズムの基本的な構成要素である。本論文は、故障検出のための新しいアルゴリズムであるRecomputation with Swapped Operand（RESWO）を導入する。一方、Recomputation with Negated Operand（RENO）とRecomputation with Shifted Operand（RESO）は、他のPQCハードウェアアルゴリズムで用いられてきた既存手法である。著者らの知る限り、RENOとRESOがBarrett削減に用いられたことはこれまでにない。提案するRESWO手法は、RENOおよびRESOと同程度のスライス数しか消費しないが、両者と比べて遅延が小さいことを示している。RESWO、RENO、RESOの故障検出効率はほぼ100%である。",
+    "nextReads": [
+      {
+        "label": "CRYSTALS-Kyber: Algorithm Specifications and Supporting Documentation (2021)",
+        "id": null
+      },
+      {
+        "label": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (2024)",
+        "id": null
+      },
+      {
+        "label": "FIPS 204: Module-Lattice-Based Digital Signature Standard (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2509.05370v1": {
+    "titleJa": "サイバーセキュリティ強化のための量子AIアルゴリズム開発：マルウェア検知へのハイブリッドアプローチ",
+    "domain": "structured",
+    "setting": null,
+    "task": "マルウェア検知",
+    "taskEn": "Malware Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Intrusion dataset",
+      "ObfuscatedMalMem2022"
+    ],
+    "what": "高次元データにおけるマルウェア分類と侵入検知のため、量子ニューラルネットワーク、量子SVM、ハイブリッド量子畳み込みネットワークを評価し、解釈可能性を持つリアルタイム解析フレームワークを提案している。",
+    "whatEn": "Evaluates quantum machine learning methods (QNN, QSVM, hybrid QCNN) for malware and intrusion detection on high-dimensional memory-based datasets, and proposes a real-time malware analysis framework with quantum feature extraction and explainable AI components.",
+    "novel": "著者らは、量子特徴抽出、量子特徴マップ、変分量子回路による分類を組み合わせたリアルタイム解析フレームワークと、GradCAM++やScoreCAMによる量子意思決定の解釈可能性を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a real-time malware analysis framework combining quantum feature extraction, quantum feature maps, and variational quantum circuit classification, with GradCAM++ and ScoreCAM for interpretability.",
+    "method": "Volatilityで抽出したメモリ特徴量を入力とし、量子フーリエ変換による特徴抽出、量子特徴マップ、変分量子回路による分類を組み合わせる。説明可能AI手法を統合して判断根拠を可視化する。",
+    "methodEn": "Applies quantum feature extraction via the Quantum Fourier Transform, quantum feature maps, and classification with variational quantum circuits, combined with GradCAM++ and ScoreCAM explanations.",
+    "validation": "QNNで95%、QSVMで94%の精度を達成し、古典的手法より優れていたと報告している。提案フレームワークの具体的な評価結果はアブストラクトには示されていない。",
+    "validationEn": "The authors report accuracies of 95% for QNN and 94% for QSVM, claiming superiority over classical approaches; the abstract does not report results for the proposed real-time framework.",
+    "discussion": "アブストラクトには、Intrusionデータセットが150サンプルと小規模であること以外に、量子ハードウェアでの実行条件、ノイズの影響、計算時間、古典手法との比較条件の詳細は記載されていない。",
+    "discussionEn": "Beyond the small sample size of the Intrusion dataset (150 samples), the abstract does not describe the quantum hardware or simulator used, noise effects, runtime, or the exact conditions of the classical comparison.",
+    "abstractJa": "本研究は、量子機械学習（QML）アルゴリズムを、サイバーセキュリティの脅威検知、特に高次元データセットにおけるマルウェアの分類と侵入検知を強化するために応用することを検討する。従来の機械学習手法は、複雑で難読化されたマルウェアのパターンや大量のネットワーク侵入データを扱う際に限界がある。これらの課題に対処するため、マルウェア検知タスクに対して、量子ニューラルネットワーク（QNN）、量子サポートベクターマシン（QSVM）、ハイブリッド量子畳み込みニューラルネットワーク（QCNN）を含む各種のQMLアルゴリズムを実装し評価する。実験的分析には二つのデータセットを用いた。一つは、Volatilityフレームワークの解析から得られた56のメモリベース特徴量を持つ150サンプルのIntrusionデータセット、もう一つは良性・悪性のソフトウェアを表す57特徴量を持つ58,596サンプルのObfuscatedMalMem2022データセットである。注目すべきことに、QMLの手法は古典的アプローチより優れた性能を示し、QNNで95%、QSVMで94%の精度を達成した。これらの量子強化手法は、量子の重ね合わせとエンタングルメントの原理を活用し、古典的手法には見えなかった、高度に難読化されたマルウェアサンプル内の複雑なパターンを正確に識別した。マルウェア解析をさらに進めるため、量子フーリエ変換による量子特徴抽出、量子特徴マップ、変分量子回路による分類を組み込んだ、新しいリアルタイムのマルウェア解析フレームワークを提案する。このシステムは、GradCAM++やScoreCAMを含む説明可能AI手法を統合し、量子の意思決定過程に対する解釈可能な洞察を提供する。",
+    "nextReads": [
+      {
+        "label": "Quantum Machine Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "Quantum Support Vector Machine for Big Data Classification (2014)",
+        "id": "1307.0471"
+      },
+      {
+        "label": "Quantum Convolutional Neural Networks (2019)",
+        "id": "1810.03787"
+      }
+    ]
+  },
+  "2509.03951v4": {
+    "titleJa": "ANTS：テスト時MLLM理解・推論によるOOD検知のための適応的負のテキスト空間形成",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "ANTS",
+    "datasets": [
+      "ImageNet"
+    ],
+    "what": "負のラベルを用いる分布外（OOD）検知に対し、テスト時の画像をマルチモーダル大規模言語モデルで記述・推論して負のテキスト空間を適応的に形成するANTSを提案している。遠方OODと近似OODの両方に対応する重み付きスコアを用いる。",
+    "whatEn": "Proposes ANTS, which shapes an adaptive negative textual space by using multimodal LLMs to describe and reason about likely OOD test images, handling both far-OOD and near-OOD settings through an adaptive weighted score.",
+    "novel": "著者らは、MLLMの理解・推論を使って遠方OODと近似OODの両方に適した負のラベルを生成し、適応的重み付けでそれらをバランスさせる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using MLLM understanding and reasoning to generate far-OOD and near-OOD negative labels, balanced by an adaptive weighted score.",
+    "method": "過去のテスト画像からOODの可能性が高いものをキャッシュし、MLLMに記述させて負の文を生成する。近似OOD向けには、類似するID クラスの部分集合を選び、その部分集合に合わせた負のラベルを推論で生成する。",
+    "methodEn": "Caches likely OOD test images and prompts an MLLM to generate negative sentences for far-OOD, and caches visually similar ID class subsets to generate tailored negative labels for near-OOD, combined through an adaptive weighted score.",
+    "validation": "ImageNetベンチマークでFPR95を3.1%削減し、新たな最先端性能を示したと報告している。",
+    "validationEn": "On the ImageNet benchmark, the authors report a 3.1% reduction in FPR95 and new state-of-the-art performance.",
+    "discussion": "アブストラクトには、MLLMの具体的なモデル名、キャッシュのサイズや更新方式、推論時の計算コスト、ImageNet以外のOODベンチマークでの結果は記載されていない。",
+    "discussionEn": "The abstract does not name the MLLM, state the cache size or update policy, report inference cost, or show results on OOD benchmarks other than ImageNet.",
+    "abstractJa": "負のラベル（NL）の導入は、分布外（OOD）検知の強化に有効であることが示されている。しかし既存手法は、OOD画像の理解を欠くことが多く、正確な負の空間を構築することを困難にしている。さらに、ID（分布内）ラベルと意味的に類似した負のラベルが欠如していることが、近似OOD検知における能力を制約している。これらの問題に対処するため、マルチモーダル大規模言語モデル（MLLM）の理解と推論の能力を活用して、適応的負のテキスト空間（ANTS）を形成することを提案する。具体的には、過去のテスト画像からOODサンプルである可能性の高い画像をキャッシュし、MLLMにそれらを記述させることで、OOD分布を正確に特徴づけ遠方OOD検知を強化する表現力豊かな負の文を生成する。OODサンプルがID部分集合に類似する近似OOD設定では、過去のテスト画像と視覚的に類似するIDクラスの部分集合をキャッシュし、MLLMの推論を活用して、その部分集合に合わせた視覚的に類似する負のラベルを生成する。これにより偽の負例を減らし、近似OOD検知を改善する。これら二種類の負のテキスト空間のバランスをとるため、適応的な重み付きスコアを設計し、近似OODと遠方OODという異なるOODタスク設定に対応できるようにして、開かれた環境への高い適応性を持たせる。ImageNetベンチマークにおいて、ANTSはFPR95を3.1%大きく削減し、新たな最先端性能を確立する。さらに本手法は学習不要かつゼロショットであり、高いスケーラビリティを可能にする。コードは https://github.com/ZhuWenjie98/ANTS で公開されている。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "Negative Label Guided OOD Detection with Pretrained Vision-Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)",
+        "id": null
+      }
+    ]
+  }
+}

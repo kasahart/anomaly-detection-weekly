@@ -1,0 +1,70 @@
+{
+  "2509.04894v1": {
+    "titleJa": "SynGen-Vision：産業用視覚モデル学習のための合成データ生成",
+    "domain": "image",
+    "setting": null,
+    "task": "摩耗検出",
+    "taskEn": "Wear and Tear Detection",
+    "proposedMethod": "SynGen-Vision",
+    "datasets": [],
+    "what": "産業設備の摩耗・腐食（錆）検出に必要な学習データの収集コストを下げるため、視覚言語モデルと3Dシミュレーション・レンダリングエンジンを組み合わせて、錆の状態を変化させた合成データを生成する手法を提案している。",
+    "whatEn": "Proposes SynGen-Vision, an approach that combines a vision language model with a 3D simulation and rendering engine to generate synthetic images of varying rust conditions for training computer vision models that detect industrial wear and tear.",
+    "novel": "著者らは、摩耗・腐食シナリオごとの実データが入手しにくいという課題に対し、視覚言語モデルと3Dレンダリングを組み合わせた合成データ生成によって学習データを作成でき、その手法は他の産業用摩耗検出シナリオにも容易に拡張できると主張している。",
+    "novelEn": "The authors claim that combining a vision language model with a 3D simulation and rendering engine can produce training data for industrial wear and tear scenarios where real datasets are scarce, and that the approach can be readily extended to other such scenarios.",
+    "method": "視覚言語モデルと3Dシミュレーション・レンダリングエンジンを用いて、錆の状態を変えた合成画像を生成し、その合成データで錆検出用のCVモデルを学習する。",
+    "methodEn": "A vision language model and a 3D simulation and rendering engine generate synthetic data covering varying rust conditions, which is then used to train a CV model for rust detection.",
+    "validation": "合成データで学習したモデルを実際の錆が付いた産業用物体の画像で評価し、他のアプローチより高いmAP50（0.87）を示したと報告している。",
+    "validationEn": "A rust detection model trained on the generated data was tested on real images of rusted industrial objects, and the authors report that it outperforms other approaches with an mAP50 of 0.87.",
+    "discussion": "アブストラクトには、比較対象とした他手法の具体名、使用したデータセットの名称・規模、対象とする錆の種類や撮影条件の範囲は記載されていない。また、他の摩耗シナリオへの拡張性は著者の主張にとどまり、検証結果は示されていない。",
+    "discussionEn": "The abstract does not name the baseline approaches, the real evaluation dataset, or the range of rust types and imaging conditions. The claimed extensibility to other wear and tear scenarios is stated by the authors without reported validation.",
+    "abstractJa": "本研究では、産業分野における摩耗・腐食（錆）検出のためのコンピュータビジョン（CV）モデルを学習させる合成データを生成する手法を提案する。摩耗・腐食の検出は、あらゆる産業において予知保全のタスクに関わる重要なCV課題である。しかし、さまざまな摩耗シナリオのデータセットが存在しないため、こうしたモデルの学習用データを整備するにはコストと時間がかかる。本手法では、視覚言語モデルと3Dシミュレーション・レンダリングエンジンを用いて、錆の状態を変化させた合成データを生成する。生成したデータセットを用いて錆検出用のCVモデルを学習させ、錆が付いた産業用物体の実画像でその学習済みモデルを検証した。本手法で生成した合成データで学習したモデルは、他のアプローチを上回り、mAP50スコア0.87を達成した。本手法はカスタマイズ可能であり、他の産業用摩耗・腐食検出シナリオにも容易に拡張できる。",
+    "nextReads": [
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  },
+  "2509.04655v2": {
+    "titleJa": "Polysemantic Dropout：特化型LLMのための共形OOD検知",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "Polysemantic Dropout",
+    "datasets": [],
+    "what": "特化型大規模言語モデル（LLM）が分布外（OOD）の入力に対して誤った出力を返すリスクに対処するため、モデルのドロップアウト耐性を用いた推論時のOOD検知アルゴリズムを提案している。",
+    "whatEn": "Proposes an inference-time out-of-domain (OOD) detection algorithm for specialized LLMs that uses the model's dropout tolerance as a non-conformity measure within the Inductive Conformal Anomaly Detection (ICAD) framework.",
+    "novel": "著者らは、LLMの多義性（polysemanticity）と冗長性に関する知見に基づき、学習データ内の入力ほど分布外の入力よりドロップアウト耐性が高いという仮説を立て、それを非適合度尺度として用いる新しい推論時OOD検知手法を主張している。",
+    "novelEn": "The authors claim novelty in a new non-conformity measure based on dropout tolerance, motivated by findings on polysemanticity and redundancy in LLMs and the hypothesis that in-domain inputs show higher dropout tolerance than OOD inputs.",
+    "method": "ICADフレームワークを用い、複数層のドロップアウト耐性を有効なアンサンブル手法で集約して非適合度を算出する。ICADの理論的な誤警報率の上限を維持したまま検知性能を高める。",
+    "methodEn": "Within the ICAD framework, dropout tolerance is aggregated across multiple layers through a valid ensemble approach to form the non-conformity measure, intended to preserve ICAD's theoretical false alarm bounds.",
+    "validation": "医療分野に特化したLLMを用いた実験で、OOD入力を陽性、域内テスト入力を陰性とした場合のAUROCが、ベースライン手法より2%から37%改善したと報告している。",
+    "validationEn": "Experiments with medical-specialized LLMs report AUROC improvements of 2% to 37% over baseline methods when OOD datapoints are treated as positives and in-domain test datapoints as negatives.",
+    "discussion": "アブストラクトには、使用したLLMの具体名、ベースライン手法の詳細、データセット名、計算コストや推論時間は記載されていない。理論的な誤警報率の保証は、ICADフレームワークに基づくという説明にとどまる。",
+    "discussionEn": "The abstract does not name the specific LLMs, the baseline methods, the datasets, or the computational cost. The false alarm guarantee is described only as inherited from the ICAD framework.",
+    "abstractJa": "本論文では、特化型大規模言語モデル（LLM）のための新しい推論時分布外（OOD）検知アルゴリズムを提案する。特化型LLMは、ファインチューニングによってドメイン内タスクで最先端の性能を達成する一方、OOD入力に対しては誤った、あるいは信頼できない出力を返しやすく、重要な応用において危険をもたらす。本手法は、帰納的共形異常検知（ICAD）フレームワークを利用し、モデルのドロップアウト耐性に基づく新しい非適合度尺度を用いる。LLMにおける多義性（polysemanticity）と冗長性に関する最近の知見に動機づけられ、ドメイン内の入力はOOD入力よりも高いドロップアウト耐性を示すと仮定する。複数層にわたるドロップアウト耐性を有効なアンサンブル手法によって集約し、ICADの理論的な誤警報率の上限を維持しながら検知性能を向上させる。医療分野に特化したLLMを用いた実験では、OODデータ点を陽性、ドメイン内のテストデータ点を陰性とした場合に、本手法がベースライン手法よりもOOD入力を良好に検知し、AUROCが2%から37%改善することが示されている。",
+    "nextReads": [
+      {
+        "label": "Polysemanticity and Capacity in Neural Networks (2022)",
+        "id": "2210.01892"
+      },
+      {
+        "label": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting (2014)",
+        "id": null
+      },
+      {
+        "label": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning (2023)",
+        "id": null
+      }
+    ]
+  }
+}

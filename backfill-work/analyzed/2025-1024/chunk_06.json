@@ -1,0 +1,288 @@
+{
+  "2510.17146v1": {
+    "titleJa": "物理情報を組み込んだLLMによるHVAC異常検知と自律的ルール生成",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PILLM",
+    "datasets": [
+      "Building Fault Detection dataset"
+    ],
+    "what": "HVACシステムの異常検知において、説明可能性に優れるルールベース手法と予測力の高い深層学習の双方が抱える適応性・透明性・物理的妥当性の課題に対し、熱力学と制御理論の制約を組み込んだLLMを進化的ループで動かし、異常検知ルールを自動生成・評価・改良するPILLMを提案している。",
+    "whatEn": "Proposes PILLM, a physics-informed LLM framework that runs in an evolutionary loop to generate, evaluate, and refine HVAC anomaly detection rules, embedding thermodynamic and control-theoretic constraints to address the adaptability and transparency limits of rule-based and deep learning approaches.",
+    "novel": "著者らは、既存のLLMを用いた異常検知が物理原理を無視している点に対し、物理情報に基づく反省（reflection）演算子と交叉（crossover）演算子を導入し、熱力学・制御理論の制約を埋め込んだ適応的かつ物理的に根拠のあるルールを生成できる点を主張している。",
+    "novelEn": "The authors claim that physics-informed reflection and crossover operators embed thermodynamic and control-theoretic constraints into LLM-generated rules, making them both adaptive and physically grounded, unlike prior LLM-based anomaly detection that largely ignores physical principles.",
+    "method": "LLMを進化的ループに組み込み、異常検知ルールの生成・評価・改良を自動で行う。物理情報を組み込んだ反省演算子と交叉演算子によって、熱力学および制御理論の制約を反映したルールの生成を導く。",
+    "methodEn": "Embeds an LLM in an evolutionary loop that automatically generates, evaluates, and refines anomaly detection rules, guided by physics-informed reflection and crossover operators that embed thermodynamic and control-theoretic constraints.",
+    "validation": "公開のBuilding Fault Detectionデータセットでの実験により、PILLMは最先端の性能を達成し、解釈可能で実行可能な診断ルールを生成できたと報告している。",
+    "validationEn": "Experiments on the public Building Fault Detection dataset reportedly show that PILLM achieves state-of-the-art performance while producing interpretable and actionable diagnostic rules.",
+    "discussion": "具体的な評価指標の数値、比較対象の手法、LLMの計算コストや推論時間、生成されたルールの物理的妥当性の定量的な検証については記載がない。",
+    "discussionEn": "The abstract omits concrete metric values, the baseline methods compared against, LLM compute cost and inference time, and any quantitative verification of the physical plausibility of the generated rules.",
+    "abstractJa": "暖房・換気・空調（HVAC）システムは世界の建物のエネルギー使用量の大きな割合を占めており、効率を向上させ排出量を削減するために信頼性の高い異常検知が不可欠である。従来のルールベース手法は説明可能性を提供するが適応性に欠け、一方、深層学習手法は予測能力を提供するが透明性、効率性、物理的妥当性の点で代償を払う。大規模言語モデル（LLM）を異常検知に用いる最近の試みは解釈可能性を改善するが、HVAC運用を支配する物理原理をほとんど無視している。我々は、異常検知ルールを自動的に生成、評価、改良するために進化的ループ内で動作する物理情報付きLLMフレームワークPILLMを提案する。我々のアプローチは、熱力学および制御理論の制約を埋め込む物理情報に基づく反省（reflection）および交叉（crossover）演算子を導入し、適応的かつ物理的に根拠のあるルールを可能にする。公開のBuilding Fault Detectionデータセットでの実験により、PILLMは最先端の性能を達成すると同時に、解釈可能で実行可能な診断ルールを生成することが示される。これは、スマートビルシステムのための信頼でき展開可能なAIを前進させるものである。",
+    "nextReads": [
+      {
+        "label": "Mathematical discoveries from program search with large language models (2023)",
+        "id": null
+      },
+      {
+        "label": "Evolution through Large Models (2022)",
+        "id": null
+      },
+      {
+        "label": "Physics-informed machine learning (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2510.17131v2": {
+    "titleJa": "GOOD：OOD検知のための学習不要なガイド付き拡散サンプリング",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "GOOD",
+    "datasets": [],
+    "what": "テキスト条件付き埋め込みの摂動に依存する既存のOOD合成手法が意味の不安定さや分布シフトの多様性不足を抱える問題に対し、既製のID分類器を用いて拡散サンプリングの軌道をOOD領域へ直接誘導するフレームワークGOODを提案している。",
+    "whatEn": "Proposes GOOD, a framework that directly guides diffusion sampling trajectories toward OOD regions using off-the-shelf in-distribution classifiers, instead of perturbing text-conditioned embeddings, to synthesize more diverse OOD samples for detector training.",
+    "novel": "著者らは、テキスト条件付き埋め込みへの依存をやめ、既製のID分類器の勾配（画像レベル）と特徴空間のk-NN距離（特徴レベル）による二重のガイダンスでOODサンプルを生成する点を主張している。さらに、画像と特徴の不一致を適応的に統合する統一OODスコアも新規性として挙げている。",
+    "novelEn": "The authors claim dual-level guidance (image-level likelihood reduction and feature-level k-NN sparsity) that steers diffusion sampling without text-embedding perturbation, plus a unified OOD score that adaptively combines image and feature discrepancies.",
+    "method": "画像レベルでは対数分配関数の勾配を用いて入力尤度を下げ、ピクセル空間の低密度領域へサンプルを誘導する。特徴レベルでは分類器の潜在空間におけるk-NN距離により、特徴の疎な領域でのサンプリングを促す。両者から得られる不一致を適応的に組み合わせる統一OODスコアで検知を行う。",
+    "methodEn": "Image-level guidance uses the gradient of the log partition function to reduce input likelihood and push samples toward low-density pixel regions, while feature-level guidance uses k-NN distance in the classifier's latent space to favor feature-sparse regions; a unified OOD score adaptively combines both discrepancies.",
+    "validation": "定量的・定性的な分析によりGOODの有効性を評価し、GOODで生成したサンプルを用いて学習するとOOD検知性能が顕著に向上することを報告している。",
+    "validationEn": "Quantitative and qualitative analyses reportedly show that training with GOOD-generated samples notably improves OOD detection performance.",
+    "discussion": "使用した具体的なベンチマーク、比較手法、数値指標、生成コストは要約に記載されていない。既製のID分類器の品質への依存や、生成された擬似OODが実際の未知のOODをどの程度代表するかについての記述もない。設定は、合成したOODサンプルを学習信号とする点から推論して自己教師ありに分類しており、要約には明記されていない。",
+    "discussionEn": "The abstract does not name the benchmarks or baselines, give numeric metrics or generation cost, or discuss how dependent the method is on the quality of the ID classifier or how well synthesized pseudo-OOD samples represent real unseen OOD. The setting label is an inference from the use of synthetic OOD samples as the training signal and is not stated explicitly.",
+    "abstractJa": "近年の進展により、テキストから画像を生成する拡散モデルを用いて分布外（OOD）サンプルを合成し、OOD検知の性能を大きく向上させる試みが探究されている。しかし、既存のアプローチは通常、テキスト条件付き埋め込みを摂動させることに依存しており、その結果、意味の不安定性と不十分な分布シフトの多様性を招き、現実的なOODへの汎化を制限している。これらの課題に対処するため、我々は既製の分布内（ID）分類器を用いて拡散サンプリングの軌道をOOD領域へ直接誘導する、新規かつ柔軟なフレームワークGOODを提案する。GOODは二段階のガイダンスを組み込む。(1) 対数分配関数の勾配に基づく画像レベルのガイダンスは入力尤度を低下させ、ピクセル空間の低密度領域へとサンプルを誘導する。(2) 分類器の潜在空間におけるk近傍（k-NN）距離から導かれる特徴レベルのガイダンスは、特徴が疎な領域でのサンプリングを促進する。したがって、この二重のガイダンス設計により、より制御可能で多様なOODサンプルの生成が可能になる。さらに、画像と特徴の不一致を適応的に組み合わせる統一OODスコアを導入し、検知の頑健性を高める。GOODの有効性を評価するため、定量的・定性的な分析を徹底的に行い、GOODで生成されたサンプルを用いた学習がOOD検知の性能を顕著に向上させることを示す。",
+    "nextReads": [
+      {
+        "label": "Diffusion Models Beat GANs on Image Synthesis (2021)",
+        "id": null
+      },
+      {
+        "label": "Score-Based Generative Modeling through Stochastic Differential Equations (2021)",
+        "id": null
+      },
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2510.21793v1": {
+    "titleJa": "2D・3D特徴融合：クロスモーダル潜在合成と注意機構誘導型復元による産業異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MAFR",
+    "datasets": [
+      "MVTec 3D-AD",
+      "Eyecandies"
+    ],
+    "what": "産業異常検知においてRGB画像と点群という2D・3Dデータを頑健に融合する難しさに対し、共有の融合エンコーダで統一潜在空間を合成し、注意機構で誘導されるモダリティ別デコーダで復元する教師なしフレームワークMAFRを提案している。",
+    "whatEn": "Proposes MAFR, an unsupervised framework for industrial anomaly detection that fuses RGB images and point clouds into a unified latent space with a shared encoder and restores each modality with attention-guided decoders, localizing anomalies by reconstruction error.",
+    "novel": "著者らは、RGB画像と点群から共通の潜在空間を合成する融合エンコーダと、注意機構で誘導されるモダリティ別デコーダを組み合わせ、視覚情報と幾何情報を統合する原理的なアプローチを主張している。",
+    "novelEn": "The authors claim a principled approach to fusing visual and geometric information, combining a shared fusion encoder that synthesizes a unified latent space from RGB images and point clouds with attention-guided modality-specific decoders.",
+    "method": "RGB画像と点群を共有の融合エンコーダで統一潜在空間に写像し、注意機構で誘導されるモダリティ別デコーダで入力特徴を復元する。入力特徴と復元特徴の再構成誤差により異常箇所を局在化し、複合損失関数で学習する。",
+    "methodEn": "Maps RGB images and point clouds into a unified latent space with a shared fusion encoder, restores input features with attention-guided modality-specific decoders trained with a composite loss, and localizes anomalies by reconstruction error.",
+    "validation": "MVTec 3D-ADとEyecandiesで評価し、平均I-AUROCでそれぞれ0.972と0.901を達成して最先端の結果を得たと報告している。少数ショット設定でも強い性能を示し、アブレーションにより融合アーキテクチャと複合損失の重要性を確認したとしている。",
+    "validationEn": "Evaluated on MVTec 3D-AD and Eyecandies, reportedly achieving mean I-AUROC of 0.972 and 0.901 and state-of-the-art results; strong performance in few-shot settings is reported, and ablations confirm the importance of the fusion architecture and composite loss.",
+    "discussion": "ベースラインとの具体的な比較、推論速度、点群の前処理やノイズ・欠損に対する頑健性、少数ショットの設定（サンプル数など）に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not detail the baseline comparisons, inference speed, robustness of point cloud preprocessing to noise or missing points, or the exact few-shot configuration such as the number of samples.",
+    "abstractJa": "産業異常検知（IAD）は、2Dデータと3Dデータの統合から恩恵を受けることが増えているが、頑健なクロスモーダル融合は依然として困難である。我々は、新規の教師なしフレームワークであるMulti-Modal Attention-Driven Fusion Restoration（MAFR）を提案する。これは、共有の融合エンコーダを用いてRGB画像と点群から統一された潜在空間を合成し、続いて注意機構で誘導されるモダリティ別のデコーダで復元を行う。異常は、入力特徴と復元された特徴の間の再構成誤差を測定することによって局在化される。MVTec 3D-ADおよびEyecandiesのベンチマークでの評価により、MAFRがそれぞれ平均I-AUROC 0.972および0.901で最先端の結果を達成することが示される。本フレームワークは、少数ショット学習の設定においても強い性能を示し、アブレーション研究により融合アーキテクチャと複合損失の重要な役割が確認される。MAFRは視覚的情報と幾何学的情報を融合するための原理的なアプローチを提供し、産業異常検知の頑健性と精度を向上させる。コードは https://github.com/adabrh/MAFR で公開されている。",
+    "nextReads": [
+      {
+        "label": "The MVTec 3D-AD Dataset for Unsupervised 3D Anomaly Detection and Localization (2021)",
+        "id": null
+      },
+      {
+        "label": "Eyecandies: A Synthetic Dataset for Unsupervised Anomaly Detection and Localization (2022)",
+        "id": null
+      },
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2510.17088v3": {
+    "titleJa": "適応的エキスパートルーティングによる金融ネットワークの説明可能な異種異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "100 U.S. equities (2017-2024)"
+    ],
+    "what": "金融市場の異常が価格ショック、流動性凍結、連鎖的波及などの異なるメカニズムに由来するにもかかわらず既存の検知器が一様なスコアしか出せない課題に対し、市場状況に応じて適応的にグラフを構築し、メカニズム別の専門家のルーティング重みで異常の要因を解釈できるようにする枠組みを提案している。",
+    "whatEn": "Proposes an adaptive graph learning framework for financial anomaly detection that builds stress-modulated graphs and routes anomalies through four mechanism-specific experts, whose routing weights serve as interpretable proxies for which mechanism drives each anomaly.",
+    "novel": "著者らは、解釈可能性を事後的な説明ではなくアーキテクチャに組み込むこと、ストレスに応じて変化する適応的グラフ、四つのメカニズム特化型専門家のルーティング重みによる要因の解釈、階層的な市場圧力指数による市場全体の警報を主張している。",
+    "novelEn": "The authors claim architecturally built-in interpretability rather than post hoc explanation, stress-modulated adaptive graphs, mechanism-specific experts whose routing weights attribute anomalies, and a hierarchical Market Pressure Index that aggregates entity-level scores into market-wide alerts.",
+    "method": "既知のセクター・地理的関係とデータ駆動型の相関を市場状況に応じて補間するストレス変調グラフを構築する。異常を四つのメカニズム特化型専門家（Price-Shock、Liquidity、Systemic-Contagion、Momentum-Reversal）で分解し、そのルーティング重みを要因帰属の解釈指標とする。階層的な市場圧力指数でエンティティ単位のスコアを市場全体の警報へ集約する。",
+    "methodEn": "Constructs stress-modulated graphs that interpolate between known sector and geographic relationships and data-driven correlations, decomposes anomalies through four mechanism-specific experts (Price-Shock, Liquidity, Systemic-Contagion, Momentum-Reversal) whose routing weights serve as attribution proxies, and aggregates entity scores into a hierarchical Market Pressure Index.",
+    "validation": "米国株100銘柄（2017〜2024年）で、6つの主要な市場ストレス事象をすべて平均3.7日の先行時間で検知し、最強のベースラインを検出率で33ポイント上回った（AUC 0.888、AP 0.626）と報告している。SVBの破綻（2023年3月）と日本のキャリートレードの巻き戻し（2024年8月）のケーススタディでは、ルーティング重みが局所的なセクター危機と多セクターへの体系的波及を区別したとしている。",
+    "validationEn": "On 100 U.S. equities (2017-2024), reportedly detects all six major market stress events with a 3.7-day mean lead time, beating the strongest baseline by 33 percentage points in detection rate (AUC 0.888, AP 0.626); case studies on the SVB collapse and the August 2024 yen carry-trade unwind are reported to show routing weights distinguishing localized sector crises from systemic multi-sector propagation.",
+    "discussion": "ベースラインの具体名、評価対象とした事象の定義、6事象という少ない事例数に対する統計的な頑健性、取引コストや実運用への適用性は記載されていない。ルーティング重みを「メカニズム帰属の解釈可能な代理指標」とする点は、真の要因との一致を検証した結果がアブストラクトには示されていないため、推論を含む主張である。",
+    "discussionEn": "The abstract does not name the baselines, define the evaluated events in detail, address statistical robustness given only six events, or discuss transaction costs or live deployment. Calling routing weights interpretable attribution proxies goes beyond what the abstract validates against ground-truth mechanisms.",
+    "abstractJa": "金融異常は、価格ショック、流動性凍結、連鎖的な波及（contagion）、モメンタム反転など、異種のメカニズムに由来する。それにもかかわらず、既存の検知器は、どのメカニズムが機能不全に陥っているのか、またリスクがどこに集中しているのかを明らかにせず、一様な異常スコアを生成する。これは的確な対応を妨げる。流動性凍結にはマーケットメイキングの支援が必要であるのに対し、情報の非対称性に起因する価格ショックにはサーキットブレーカーが求められる。未解決の課題は三つある。(1) 静的なグラフ構造は、相関が局面によって変化しても適応できない。(2) 一様な検知器は異種の異常の特徴を見落とす。(3) ブラックボックスのスコアは、どのメカニズムが異常を引き起こしているかについて実行可能な指針を与えない。我々はこれらの課題に、解釈可能性を事後的にではなくアーキテクチャに組み込んだ適応的グラフ学習フレームワークで対処する。本フレームワークは、市場の状況が変化するにつれて、既知のセクターおよび地理的関係とデータ駆動型の相関との間を適応的に補間する、ストレス変調グラフを構築する。異常は、Price-Shock、Liquidity、Systemic-Contagion、Momentum-Reversalという四つのメカニズム特化型の専門家によって分解される。それらのルーティング重みは、メカニズムの帰属を示す解釈可能な代理指標として機能する。階層的な市場圧力指数（Market Pressure Index）は、エンティティ単位の異常スコアを段階的な市場全体の警報へと集約する。米国株100銘柄（2017〜2024年）において、本フレームワークは6つの主要な市場ストレス事象をすべて、平均3.7日の先行時間で検知し、最強のベースラインを検出率で33パーセントポイント上回る（AUC 0.888、AP 0.626）。SVBの破綻（2023年3月）と日本のキャリートレードの巻き戻し（2024年8月）に関するケーススタディでは、ルーティング重みが、局所的なセクター特有の危機と、多セクターへ体系的に波及する危機とを、ラベル付き教師情報なしで自動的に区別できることが示される。",
+    "nextReads": [
+      {
+        "label": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (2017)",
+        "id": null
+      },
+      {
+        "label": "Mixture-of-Experts with Expert Choice Routing (2022)",
+        "id": null
+      },
+      {
+        "label": "Graph Attention Networks (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2510.16865v1": {
+    "titleJa": "位置合わせは3D異常検知のための強力な回転不変性学習器である",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Anomaly-ShapeNet",
+      "Real3D-AD"
+    ],
+    "what": "点群データの3D異常検知において、記憶ベース手法は特徴変換の不一致、局所幾何の識別力不足、回転不変性の欠如に悩まされるという課題に対し、点群の位置合わせ学習と記憶ベースの異常検知を統合し、回転不変な特徴抽出を行う枠組みを提案している。",
+    "whatEn": "Proposes a registration-induced, rotation-invariant feature extraction framework for 3D point-cloud anomaly detection that embeds feature extraction into point-cloud registration learning and jointly optimizes alignment with memory-based anomaly detection.",
+    "novel": "著者らは、点群の位置合わせが幾何構造の整列だけでなく、回転不変かつ局所的に識別的な特徴抽出の誘導にも役立つと主張し、位置合わせ学習に特徴抽出を埋め込んで整列と表現学習を同時に最適化する点を新規性として挙げている。",
+    "novelEn": "The authors argue that point-cloud registration can also guide feature extraction toward rotation-invariant and locally discriminative representations, and embed feature extraction into registration learning so that alignment and representation are jointly optimized.",
+    "method": "位置合わせの学習目的と記憶ベースの異常検知を統合し、特徴抽出を位置合わせの学習プロセス内で行う。局所的な幾何構造と試料間の特徴類似性の両方を利用して、整列と表現学習を共同で最適化する。",
+    "methodEn": "Integrates registration objectives with memory-based anomaly detection, performing feature extraction inside the registration learning process and jointly optimizing alignment and representation using local geometric structure and cross-sample feature similarity.",
+    "validation": "Anomaly-ShapeNetとReal3D-ADのデータセットでの広範な実験により、既存手法を有効性と汎化性において一貫して上回ったと報告している。",
+    "validationEn": "Extensive experiments on Anomaly-ShapeNet and Real3D-AD reportedly show consistent outperformance over existing approaches in effectiveness and generalizability.",
+    "discussion": "具体的な数値、計算コスト、位置合わせに失敗した場合の挙動の詳細、比較対象の手法名は記載されていない。",
+    "discussionEn": "The abstract does not report numeric results, computational cost, behavior when registration fails in detail, or the names of the compared methods.",
+    "abstractJa": "点群データにおける3D異常検知は、高い信頼性で構造的欠陥を識別することを目指す産業品質管理にとって極めて重要である。しかし、現在のメモリバンクベースの手法は、一貫性のない特徴変換と限られた識別能力にしばしば悩まされ、特に局所的な幾何学的詳細の捕捉や回転不変性の実現において顕著である。これらの限界は、位置合わせが失敗する場合にさらに顕著となり、信頼性の低い検知結果を招く。我々は、点群の位置合わせが幾何学的構造の整列に不可欠であるだけでなく、回転不変かつ局所的に識別的な表現へと特徴抽出を導く上でも重要な役割を果たすと主張する。この目的のため、点群の位置合わせの目的と記憶ベースの異常検知を統合する、位置合わせに誘導された回転不変な特徴抽出フレームワークを提案する。我々の重要な洞察は、両タスクがともに局所的な幾何学的構造のモデル化と、試料間の特徴類似性の活用に依存しているという点にある。特徴抽出を位置合わせの学習プロセスに埋め込むことにより、本フレームワークは整列と表現学習を共同で最適化する。この統合により、ネットワークは回転に対して頑健であり、かつ異常検知に非常に有効な特徴を獲得できる。Anomaly-ShapeNetおよびReal3D-ADデータセットでの広範な実験により、本手法が有効性と汎化性において既存のアプローチを一貫して上回ることが示される。",
+    "nextReads": [
+      {
+        "label": "Real3D-AD: A Dataset of Point Cloud Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation (2017)",
+        "id": null
+      },
+      {
+        "label": "PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2510.16511v2": {
+    "titleJa": "解釈可能な多変量時系列異常検知のための構造化時間因果性",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "OracleAD",
+    "datasets": [],
+    "what": "実世界の多変量時系列では異常がまれでラベルがないことが多く、既存手法は複雑化してベンチマークに過適合し、異常区間を断片的にしか検知できず性能を過大評価するという問題に対し、単純で解釈可能な教師なし枠組みOracleADを提案している。",
+    "whatEn": "Proposes OracleAD, a simple and interpretable unsupervised framework for multivariate time series anomaly detection that encodes each variable's past into a causal embedding, aligns embeddings to a Stable Latent Structure, and scores anomalies by prediction error and SLS deviation.",
+    "novel": "著者らは、各変数の過去系列を単一の因果的埋め込みに圧縮し、自己注意で共有潜在空間へ射影して正常時の関係を表す安定潜在構造（SLS）へ整列させる点を主張している。さらに、SLSからの逸脱が学習された時間因果性に違反した埋め込みに由来するため、根本原因となる変数を埋め込みレベルで特定できる点を新規性として挙げている。",
+    "novelEn": "The authors claim per-variable causal embeddings aligned to a Stable Latent Structure (SLS) representing normal relationships, and that SLS deviations originate from embeddings violating learned temporal causality, enabling root-cause variable pinpointing at the embedding level.",
+    "method": "各変数の過去系列を単一の因果的埋め込みに符号化し、現時点の予測と入力窓の再構成を同時に行う。その後、自己注意で共有潜在空間へ射影して空間的関係を捉え、射影された埋め込みを正常状態の関係を表すSLSへ整列させる。予測誤差とSLSからの逸脱に基づく二重のスコアで異常を特定する。",
+    "methodEn": "Encodes each variable's past sequence into a single causal embedding that jointly predicts the present time point and reconstructs the input window, applies self-attention to project embeddings into a shared latent space, aligns them to the SLS, and identifies anomalies with a dual score combining prediction error and SLS deviation.",
+    "validation": "複数の実世界データセットと評価プロトコルにわたって最先端の結果を達成したと報告している。",
+    "validationEn": "Reports state-of-the-art results across multiple real-world datasets and evaluation protocols.",
+    "discussion": "使用したデータセット名、比較手法、数値指標、ハイパーパラメータ感度や計算コストの記載がない。「ベンチマーク過適合」の問題提起に対して、提案手法がそれを回避したことを示す具体的な根拠は要約からは読み取れない。",
+    "discussionEn": "The abstract omits dataset names, baseline methods, numeric metrics, hyperparameter sensitivity, and computational cost; concrete evidence that the method avoids the benchmark overfitting it criticizes is not given.",
+    "abstractJa": "実世界の多変量時系列における異常はまれであり、しばしばラベルが付与されていない。さらに、既存の主流の手法は、ベンチマークに合わせて調整された複雑化するアーキテクチャに依存しており、異常区間の断片しか検知せず、性能を過大評価している。本論文では、多変量時系列の異常検知のための、単純で解釈可能な教師なし枠組みであるOracleADを提案する。OracleADは、各変数の過去の系列を単一の因果的埋め込みに符号化し、現時点を予測すると同時に入力窓を再構成することで、時間的ダイナミクスを効果的にモデル化する。これらの埋め込みは、次に自己注意機構を経て共有の潜在空間へ射影され、空間的関係を捉える。これらの関係は静的ではなく、各変数の時間的ダイナミクスから生じる性質によってモデル化される。射影された埋め込みは、正常状態の関係を表す安定潜在構造（Stable Latent Structure: SLS）へと整列される。異常は、予測誤差とSLSからの逸脱に基づく二重のスコアリング機構によって特定され、各時点および個々の変数にわたるきめ細かい異常診断を可能にする。顕著なSLSからの逸脱は、正常データの学習された時間的因果性を破る埋め込みに由来するため、OracleADは埋め込みレベルで根本原因となる変数を直接特定できる。OracleADは、複数の実世界データセットおよび評価プロトコルにわたって最先端の結果を達成すると同時に、SLSを通じて解釈可能性を保持する。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": null
+      },
+      {
+        "label": "TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data (2022)",
+        "id": null
+      },
+      {
+        "label": "Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2510.16370v1": {
+    "titleJa": "MIRAD：大量個別化生産のための包括的な実世界ロバスト異常検知データセット",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MIRAD"
+    ],
+    "what": "社会的製造における大量個別化では、製品構成の多様さ、小ロット生産、拠点ごとに異なる撮像環境が品質管理を難しくする課題に対し、六つの分散製造拠点から収集し撮像条件の異質性を含む、社会的製造向けの初の異常検知ベンチマークMIRADを提案している。",
+    "whatEn": "Introduces MIRAD, a real-world benchmark for robust anomaly detection in social manufacturing, collected from six geographically dispersed nodes and covering individualized products and heterogeneous imaging conditions, and evaluates state-of-the-art one-class, multi-class, and zero-shot methods on it.",
+    "novel": "著者らは、社会的製造における異常検知を明示的に対象とした最初のベンチマークであり、大きなクラス内変動を持つ個別化製品、六つの分散製造拠点からのデータ、照明・背景・動きの条件を含む撮像の異質性を含む点を主張している。",
+    "novelEn": "The authors claim MIRAD is the first benchmark explicitly designed for anomaly detection in social manufacturing, capturing large intra-class variation, data from six geographically dispersed nodes, and substantial imaging heterogeneity.",
+    "method": "社会的製造の複数拠点から収集した個別化製品の画像からなるデータセットを構築し、一クラス、多クラス、ゼロショットの最先端異常検知手法を評価する。",
+    "methodEn": "Constructs a dataset of individualized product images from multiple manufacturing nodes and evaluates state-of-the-art one-class, multi-class, and zero-shot anomaly detection methods on it.",
+    "validation": "一クラス、多クラス、ゼロショットの最先端手法を評価し、従来のベンチマークと比べて全モデルで性能が大幅に低下したと報告している。",
+    "validationEn": "Evaluates one-class, multi-class, and zero-shot state-of-the-art methods and reports a significant performance drop across all models compared with conventional benchmarks.",
+    "discussion": "個別手法の具体的な数値、ラベル付けの手順や品質、各撮像条件（照明・背景・動き）が性能に与える影響の分解、データセットの規模は記載されていない。",
+    "discussionEn": "The abstract does not give per-method numeric results, labeling procedures or quality, the separate effects of lighting, background, and motion conditions, or the dataset size.",
+    "abstractJa": "社会的製造は、コミュニティの協働と分散した資源を活用して、現代産業における大量個別化（mass individualization）を実現する。しかし、このパラダイムシフトは品質管理、特に欠陥検出において重大な課題も生み出す。主な困難は三つの側面に由来する。第一に、製品は高度にカスタマイズされた構成を持つことが多い。第二に、生産は通常、断片的で小ロットの注文を伴う。第三に、撮像環境は分散した拠点間で大きく異なる。実世界のデータセットとカスタマイズされたアルゴリズムの不足を克服するため、我々は大量個別化のための頑健な異常検知（MIRAD）データセットを導入する。社会的製造における異常検知を明示的に対象とした最初のベンチマークとして、MIRADはこの領域の三つの重要な次元を捉えている。（1）クラス内変動が大きい多様な個別化製品、（2）地理的に分散した六つの製造拠点から収集されたデータ、そして（3）照明、背景、動きの条件の変化を含む大きな撮像の不均一性である。次に、一クラス、多クラス、およびゼロショットのアプローチを含む最先端（SOTA）の異常検知手法について、MIRAD上で広範な評価を行う。その結果、従来のベンチマークと比べて、すべてのモデルで性能が大幅に低下することが示され、個別化生産における欠陥検出の未解決の複雑さが浮き彫りになる。産業上の要求と学術研究を橋渡しすることにより、MIRADは Industry 5.0に不可欠な頑健な品質管理ソリューションを開発するための現実的な基盤を提供する。データセットはhttps://github.com/wu33learn/MIRAD で公開されている。",
+    "nextReads": [
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation (2022)",
+        "id": null
+      },
+      {
+        "label": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2510.17883v2": {
+    "titleJa": "フローから言語へ：ゼロ・フューショットLLMはネットワーク侵入を検知できるか？ UNSW-NB15上の文法制約付き・較正済み評価",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "UNSW-NB15"
+    ],
+    "what": "ファインチューニングなしのプロンプトのみで、ネットワークフローを解釈可能な手がかりを含むテキストに変換してLLMに判定させる侵入検知の可能性を、UNSW-NB15上で評価している。ドメイン由来のフラグ、文法制約付きの応答、較正された判定閾値を組み合わせ、表形式・ニューラルのベースラインと比較している。",
+    "whatEn": "Evaluates whether prompt-only LLMs can perform network intrusion detection on UNSW-NB15 without fine-tuning, by converting flows to text with domain-inspired boolean flags, constraining outputs to a grammar, calibrating a decision threshold, and comparing against tabular and neural baselines.",
+    "novel": "著者らは、フローを解釈可能な手がかりを含むテキストに変換するプロトコル、判定閾値の較正手法、体系的なベースライン比較、プロンプトや文法などを含む再現可能なバンドルを貢献として挙げ、指示とフラグがファインチューニングなしでも検知品質を改善すると主張している。",
+    "novelEn": "The authors list a flow-to-text protocol with interpretable cues, a calibration method for thresholding, a systematic baseline comparison, and a reproducibility bundle, and claim that instructions plus flags improve detection quality without fine-tuning.",
+    "method": "各ネットワークフローをコンパクトな文字列レコードに変換し、非対称性、バースト率、TTLの不規則性、タイマー異常などのブール型フラグを付加する。モデルの出力は文法に従う構造化形式に制約し、開発用の分割で単一の判定閾値を較正する。ゼロショット、指示付き、フューショットのプロンプトを比較する。",
+    "methodEn": "Converts each network flow into a compact textual record augmented with boolean flags (asymmetry, burst rate, TTL irregularities, timer anomalies, and others), constrains outputs to a grammar-valid structure, calibrates a single decision threshold on a development split, and compares zero-shot, instruction-guided, and few-shot prompting.",
+    "validation": "UNSW-NB15上で、同一の分割条件のもと精度・適合率・再現率・F1・マクロスコアを報告している。200フローの均衡サブセットでは、フラグ付きの7B指示調整済みモデルがマクロF1で約0.78に達し、1000例ではフューショットの手がかりと較正を備えた3Bモデルが約0.68を得たとしている。評価セットが2000フローに増えると判定品質は低下したとし、表形式ベースラインの方が安定して高速であるとしている。",
+    "validationEn": "On UNSW-NB15 under identical splits, reports accuracy, precision, recall, F1, and macro scores; a flagged 7B instruction-tuned model reportedly reaches macro-F1 near 0.78 on a balanced 200-flow subset, and a 3B few-shot model with calibration reaches F1 near 0.68 on 1,000 examples; quality declines as the evaluation set grows to 2,000 flows, and tabular baselines are reported as more stable and faster.",
+    "discussion": "無指示のプロンプティングは信頼性が低く、評価規模が増えると品質が低下してプロンプトやカバレッジに敏感であることが示されている。表形式ベースラインに対する優位性は示されておらず、むしろ安定性と速度で劣るとされている。結果は小規模なサブセットが中心で、全データでの性能は記載がない。",
+    "discussionEn": "Unguided prompting is reported as unreliable, and quality falls as evaluation size grows, showing sensitivity to coverage and prompting. The approach is not shown to beat tabular baselines, which are described as more stable and faster, and the headline results are on small subsets without full-dataset figures.",
+    "abstractJa": "大規模言語モデル（LLM）は自然言語の入力に基づいて推論できるが、ファインチューニングなしでの侵入検知における役割は依然として不確かである。本研究は、UNSW-NB15上で、各ネットワークフローをコンパクトなテキスト記録に変換し、軽量でドメインに着想を得た二値フラグ（非対称性、バースト率、TTLの不規則性、タイマー異常、稀なサービス・状態、短いバースト）を付加する、プロンプトのみのアプローチを評価する。出力のずれを抑え、測定を支援するために、モデルは文法的に妥当な構造化された応答を生成するよう制約され、単一の判定閾値が小規模な開発用分割で較正される。ゼロショット、指示に基づく、そしてフューショットのプロンプティングを、同一の分割条件の下で強力な表形式およびニューラルのベースラインと比較し、精度、適合率、再現率、F1、およびマクロスコアを報告する。実証的には、指示なしのプロンプティングは信頼性に欠けるが、指示とフラグを組み合わせると検知品質が大きく向上し、較正されたスコアリングを加えることで結果がさらに安定することが示される。均衡の取れた200フローのサブセットでは、フラグを付けた7Bの指示調整済みモデルがマクロF1で約0.78に達する。フューショットの手がかりと較正を備えたより軽量な3Bモデルは、1000例でF1約0.68を達成する。評価セットが2000フローに増えると、判定品質は低下し、カバレッジやプロンプティングに対する感度が明らかになる。表形式のベースラインの方が依然として安定しており高速だが、プロンプトのみのパイプラインは勾配による訓練を必要とせず、読み取り可能な成果物を生み出し、指示とフラグを通じて容易に適応できる。貢献として、解釈可能な手がかりを伴うフローからテキストへの変換プロトコル、閾値設定のための較正手法、体系的なベースライン比較、そしてプロンプト、文法、指標、図表を含む再現性のためのパッケージが挙げられる。",
+    "nextReads": [
+      {
+        "label": "UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems (2015)",
+        "id": null
+      },
+      {
+        "label": "Language Models are Few-Shot Learners (2020)",
+        "id": null
+      },
+      {
+        "label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)",
+        "id": null
+      }
+    ]
+  }
+}

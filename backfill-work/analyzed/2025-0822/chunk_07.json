@@ -1,0 +1,156 @@
+{
+  "2508.11528v1": {
+    "titleJa": "物理情報付き拡散モデルによる多変量時系列の教師なし異常検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "多変量時系列データに対する教師なし異常検知の手法として、物理情報を取り入れた拡散モデルを提案している。拡散モデルの学習時に重み付き物理情報損失を用い、物理に依存する時間的分布を学習する。",
+    "whatEn": "Proposes an unsupervised anomaly detection approach for multivariate time series based on a physics-informed diffusion model, learning the physics-dependent temporal distribution through a weighted physics-informed loss during training.",
+    "novel": "著者らは、拡散モデルの学習時に静的な重みスケジュールで構成した重み付き物理情報損失を用いることで、物理に依存する時間的分布を学習する新たな手法を主張している。これにより、異常検知性能に影響するデータ分布の近似精度が高まるとしている。",
+    "novelEn": "The authors claim a new way to learn the physics-dependent temporal distribution of multivariate time series by using a weighted physics-informed loss with a static weight schedule during diffusion model training, which they state improves the approximation of the underlying data distribution.",
+    "method": "拡散モデルの学習において、静的な重みスケジュールを持つ重み付き物理情報損失を用いる。これによりデータ分布をより正確に近似させ、教師なし異常検知の性能向上を図る。",
+    "methodEn": "During diffusion model training, a weighted physics-informed loss with a static weight schedule is used so that the model better approximates the data distribution for unsupervised anomaly detection.",
+    "validation": "合成データセットと実世界データセットでの実験により、物理情報を取り入れた学習が異常検知のF1スコアを改善し、データの多様性と対数尤度も向上したと報告している。合成データセットおよび実世界データセットの一つでは既存の物理情報手法やデータ駆動型拡散モデルを上回り、他のデータセットでは競争力を保ったとしている。",
+    "validationEn": "Experiments on synthetic and real-world datasets report that physics-informed training improves the F1 score in anomaly detection and yields better data diversity and log-likelihood. The authors report outperforming baselines, and surpassing prior physics-informed work and purely data-driven diffusion models on a synthetic dataset and one real-world dataset, while remaining competitive on the others.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。推測として、静的な重みスケジュールという設計上の選択に結果が依存しうる点が挙げられる。",
+    "discussionEn": "The abstract does not explicitly state limitations. As an inference, results may depend on the static weight schedule, which is a fixed design choice.",
+    "abstractJa": "我々は、多変量時系列データに対する物理情報付き拡散モデルに基づく教師なし異常検知手法を提案する。ここ数年、拡散モデルは時系列領域において予測、補完、生成、異常検知で有効性を示してきた。本論文では、拡散モデルの学習中に重み付き物理情報損失を用いて、多変量時系列データの物理に依存した時間的分布を学習する新たな手法を提示する。重み付き物理情報損失は静的な重みスケジュールで構成される。この手法により、拡散モデルは基礎となるデータ分布を正確に近似でき、それが教師なし異常検知の性能に影響しうる。合成データセットと実世界データセットでの実験により、物理情報を取り入れた学習が異常検知のF1スコアを改善し、より良いデータの多様性と対数尤度を生むことが示された。本モデルはベースライン手法を上回り、さらに合成データセットと実世界データセットの一つにおいて、従来の物理情報研究や純粋にデータ駆動型の拡散モデルを上回る一方、他のデータセットでは競争力を保っている。",
+    "nextReads": [
+      {"label": "Physics-Informed Neural Networks: A Deep Learning Framework for Solving Forward and Inverse Problems Involving Nonlinear PDEs (2019)", "id": null},
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": null},
+      {"label": "Score-Based Generative Modeling through Stochastic Differential Equations (2021)", "id": null}
+    ]
+  },
+  "2508.11478v1": {
+    "titleJa": "TACR-YOLO：座標およびタスク認識表現を強化した異常行動検出のためのリアルタイム検出フレームワーク",
+    "domain": "video",
+    "setting": "supervised",
+    "task": "異常行動検知",
+    "taskEn": "Abnormal Behavior Detection",
+    "proposedMethod": "TACR-YOLO",
+    "datasets": [
+      "PABD"
+    ],
+    "what": "特殊なシナリオにおける異常行動検知（AHBD）のために、YOLOベースのリアルタイム検出フレームワークTACR-YOLOを提案している。小物体、タスク間の競合、多スケール融合という課題への対処を目指している。",
+    "whatEn": "Proposes TACR-YOLO, a real-time framework for abnormal human behavior detection (AHBD) in special scenarios, aiming to address small object, task conflict, and multi-scale fusion challenges in YOLO-based detectors.",
+    "novel": "著者らは、座標注意モジュール、タスク認識注意モジュール、強化ネック網を組み合わせた新たなリアルタイムAHBDフレームワークを主張している。また、4つの行動カテゴリにわたる8,529サンプルからなるPABDデータセットを提示している。",
+    "novelEn": "The authors claim a new real-time AHBD framework that combines a Coordinate Attention Module, a Task-Aware Attention Module, and a Strengthen Neck Network, and present the PABD dataset with 8,529 samples across four behavior categories.",
+    "method": "小物体検出の強化に座標注意モジュール、分類と回帰の競合への対処にタスク認識注意モジュール、多スケール融合に強化ネック網を用いる。さらにK-means法でアンカーボックスのサイズを最適化し、DIoU損失で境界ボックス回帰を改善する。",
+    "methodEn": "A Coordinate Attention Module enhances small object detection, a Task-Aware Attention Module addresses classification-regression conflicts, and a Strengthen Neck Network refines multi-scale fusion; anchor box sizes are optimized with K-means clustering and DIoU-Loss is used for bounding box regression.",
+    "validation": "PABDデータセットでの広範な実験により、TACR-YOLOは91.92%のmAPを達成し、競争力のある速度と頑健性を示したと報告している。アブレーション研究により各改良の寄与を示している。",
+    "validationEn": "Extensive experiments on the PABD dataset report 91.92% mAP for TACR-YOLO with competitive speed and robustness, and ablation studies are reported to highlight the contribution of each improvement.",
+    "discussion": "本アブストラクトには具体的な制約事項の記載はない。推測として、評価は著者らが提示する独自のPABDデータセットに基づくため、他の環境への一般化はアブストラクトからは判断できない。",
+    "discussionEn": "The abstract does not explicitly state limitations. As an inference, since evaluation is reported on the authors' own PABD dataset, generalization to other environments cannot be judged from the abstract.",
+    "abstractJa": "特殊なシナリオ下における異常行動検知（AHBD）の重要性は高まっている。YOLOベースの検出手法はリアルタイム処理に優れるが、AHBDでは小物体、タスク競合、多スケール融合といった課題により依然として制約がある。これに対処するため、我々はAHBDのための新たなリアルタイムフレームワークであるTACR-YOLOを提案する。小物体検出を強化する座標注意モジュール、分類と回帰の競合に対処するタスク認識注意モジュール、そして精緻な多スケール融合のための強化ネック網を導入する。加えて、K-means法によりアンカーボックスのサイズを最適化し、DIoU損失を用いて境界ボックス回帰を改善する。4つの行動カテゴリにわたる8,529サンプルからなる人員異常行動検知（PABD）データセットも提示する。広範な実験結果から、TACR-YOLOはPABD上で91.92%のmAPを達成し、競争力のある速度と頑健性を示すことが分かった。アブレーション研究により各改良の寄与が示されている。本研究は特殊なシナリオにおける異常行動検知に新たな知見を与え、その進展に寄与する。",
+    "nextReads": [
+      {"label": "YOLOv4: Optimal Speed and Accuracy of Object Detection (2020)", "id": null},
+      {"label": "Coordinate Attention for Efficient Mobile Network Design (2021)", "id": null},
+      {"label": "Distance-IoU Loss: Faster and Better Learning for Bounding Box Regression (2020)", "id": null}
+    ]
+  },
+  "2508.11472v1": {
+    "titleJa": "RMSL：頑健な多球面学習による弱教師あり内部脅威検知",
+    "domain": "structured",
+    "setting": "weakly_supervised",
+    "task": "内部脅威検知",
+    "taskEn": "Insider Threat Detection",
+    "proposedMethod": "RMSL",
+    "datasets": [],
+    "what": "ユーザーの操作ログを分析して悪意ある振る舞いを特定する内部脅威検知において、系列単位の弱いラベルを用いて行動レベルの異常を検知する手法を提案している。",
+    "whatEn": "Proposes a method for insider threat detection that uses weak sequence-level labels to detect behavior-level anomalies in user interaction logs.",
+    "novel": "著者らは、行動レベルの細粒度アノテーションを必要とせず、アノテーションコストの低い系列単位の弱いラベルを用いて識別的特徴を学習する点を主張している。また、複数の超球面で正常パターンを表現するRobust Multi-sphere Learning（RMSL）フレームワークを提案している。",
+    "novelEn": "The authors claim that using sequence-level weak labels, which have lower annotation cost, can enhance behavior-level anomaly detection, and propose the Robust Multi-sphere Learning (RMSL) framework, which represents normal behavior patterns with multiple hyper-spheres.",
+    "method": "正常な振る舞いを複数の超球面で表現し、まず異常の監視を必要としない一クラス分類器で初期化する。その後、多重インスタンス学習と予測信頼度に基づく適応的な行動レベル自己学習によるデバイアスを用い、系列レベルの弱いラベルで超球面と特徴表現を改善する。",
+    "methodEn": "Normal behavior patterns are represented by multiple hyper-spheres, initialized with a one-class classifier that requires no anomaly supervision. Multiple instance learning and adaptive behavior-level self-training debiasing based on prediction confidence then refine the hyper-spheres and feature representations using weak sequence-level labels.",
+    "validation": "広範な実験により、RMSLが行動レベルの内部脅威検知の性能を大きく改善したと報告している。アブストラクトには具体的な比較条件や数値は示されていない。",
+    "validationEn": "Extensive experiments are reported to show that RMSL significantly improves behavior-level insider threat detection performance. The abstract does not provide specific comparison conditions or numerical results.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。推測として、学習に系列単位のラベルが必要であり、完全な教師なし設定とは異なる前提に立つ点が挙げられる。",
+    "discussionEn": "The abstract does not explicitly state limitations. As an inference, the method requires sequence-level labels, which is a different assumption from fully unsupervised settings.",
+    "abstractJa": "内部脅威検知は、ユーザーの操作を記録したログを分析して悪意のあるユーザー行動を特定することを目的とする。行動レベルの細粒度アノテーションが不足しているため、ユーザー行動系列内の行動レベルの異常を検出することは困難である。教師なし手法は、正常と異常な行動の本質的な曖昧さにより、高い誤検知率と見逃し率に直面する。本研究では、アノテーションコストの低い行動系列の弱いラベル（異常または正常の学習ラベルを行動単位ではなく系列単位で与えるもの）を導入し、識別的特徴を学習することで行動レベルの異常の検知能力を高める。これを実現するため、Robust Multi-sphere Learning（RMSL）と呼ぶ新たなフレームワークを提案する。RMSLは複数の超球面を用いて行動の正常パターンを表現する。まず、異常の監視を必要としない良好な出発点として一クラス分類器を構築する。その上で、多重インスタンス学習と、モデル予測の信頼度に基づく適応的な行動レベルの自己学習デバイアスを用い、弱い系列レベルのラベルで超球面と特徴表現をさらに洗練する。この手法により、正常と異常な行動を区別するモデルの能力が高まる。広範な実験により、RMSLが行動レベルの内部脅威検知の性能を大きく改善することが示されている。",
+    "nextReads": [
+      {"label": "Deep One-Class Classification (2018)", "id": null},
+      {"label": "Deep Semi-Supervised Anomaly Detection (2020)", "id": null},
+      {"label": "Attention-based Deep Multiple Instance Learning (2018)", "id": null}
+    ]
+  },
+  "2508.11317v1": {
+    "titleJa": "論理の死角：視覚言語モデルの論理的盲点の解明",
+    "domain": "general",
+    "setting": null,
+    "task": "論理理解評価",
+    "taskEn": "Logical Understanding Evaluation",
+    "proposedMethod": "LogicCLIP",
+    "datasets": [
+      "LogicBench"
+    ],
+    "what": "CLIPに代表される視覚言語モデル（VLM）の論理理解能力を診断するため、9つの論理カテゴリと4つのシナリオにわたる5万超の視覚言語ペアからなるベンチマークLogicBenchを提示し、改善のための学習枠組みLogicCLIPを提案している。",
+    "whatEn": "Introduces LogicBench, a benchmark of over 50,000 vision-language pairs across nine logical categories and four scenarios, to diagnose logical understanding in VLMs such as CLIP, and proposes LogicCLIP, a training framework to improve it.",
+    "novel": "著者らは、既存のVLMが論理的理解に大きな欠陥を持つことを体系的に示し、データ生成と最適化目的の両面から論理感度を高める学習枠組みLogicCLIPを提案した点を主張している。論理構造を考慮した新たな目的関数も導入している。",
+    "novelEn": "The authors claim to systematically reveal logical blindspots in VLMs and propose LogicCLIP, a training framework that improves logical sensitivity through logic-aware data generation and a contrastive objective that includes a novel logical structure-aware term.",
+    "method": "論理を考慮したデータ生成を行い、粗粒度の整合、細粒度の多肢選択目的、新規の論理構造を考慮した目的を組み合わせた対照学習によりCLIP系モデルを学習する。",
+    "methodEn": "Logic-aware data generation is combined with a contrastive learning strategy that jointly uses coarse-grained alignment, a fine-grained multiple-choice objective, and a novel logical structure-aware objective.",
+    "validation": "LogicBenchの全領域で論理理解が大きく改善し、ベースラインを有意に上回ったと報告している。さらに一般的な視覚言語ベンチマークでも競争力を維持し、しばしば上回るとしている。",
+    "validationEn": "Experiments are reported to show substantial improvements in logical comprehension across all LogicBench domains, significantly outperforming baselines, with competitive and often better performance on general vision-language benchmarks.",
+    "discussion": "本アブストラクトには提案手法の具体的な制約事項の記載はない。なお、既存のVLMは人間の性能を40ポイント以上下回ると報告されており、論理推論に大きな改善余地があることを示唆している。",
+    "discussionEn": "The abstract does not explicitly state limitations of the proposed method. It reports that existing VLMs fall more than 40 accuracy points below human performance, suggesting substantial room for improvement in logical reasoning.",
+    "abstractJa": "視覚言語モデル（VLM）は、CLIPに代表されるように、マルチモーダル知能の基盤として登場してきた。しかし、その論理理解能力はほとんど検討されておらず、実用上の信頼性を制限する重大な「論理的盲点」が存在する。これを体系的に診断するため、9つの論理カテゴリと4つの多様なシナリオ（画像、動画、異常検知、医療診断）にわたる5万を超える視覚言語ペアからなる包括的なベンチマークLogicBenchを導入する。評価の結果、最先端のものを含む既存のVLMは人間の性能を40ポイント以上下回り、特に因果性や条件性のような難しいタスクで顕著であった。これは、重要な論理構造ではなく表層的な意味に依存していることを示している。このギャップを埋めるため、データ生成と最適化目的の両面から論理感度を高める新たな学習枠組みLogicCLIPを提案する。LogicCLIPは、論理を考慮したデータ生成と、粗粒度の整合、細粒度の多肢選択目的、新規の論理構造を考慮した目的を組み合わせた対照学習戦略を用いる。広範な実験により、LogicBenchの全領域において論理理解が大きく向上し、ベースラインを大きく上回ることが示されている。さらに、LogicCLIPは一般的な視覚言語ベンチマークでの競争力を維持し、しばしば上回っており、論理理解の強化が一般的な整合性を犠牲にしないことを示している。LogicBenchとLogicCLIPは、VLMの論理能力を高めるうえで重要な資源になると我々は考えている。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "Sigmoid Loss for Language Image Pre-Training (2023)", "id": null},
+      {"label": "Visual Instruction Tuning (2023)", "id": null}
+    ]
+  },
+  "2508.11277v2": {
+    "titleJa": "視覚モデルにおけるスパースオートエンコーダの表現力の検証",
+    "domain": "image",
+    "setting": null,
+    "task": "表現解析",
+    "taskEn": "Representation Analysis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "大規模言語モデルの解釈に広く使われるスパースオートエンコーダ（SAE）を視覚モデルに適用し、画像ベースの多様なタスクで表現力を広く評価している。視覚埋め込みモデル、マルチモーダルLMM、拡散モデルの3種を対象とする。",
+    "whatEn": "Extensively evaluates the representational power of sparse autoencoders (SAEs), originally popular for interpreting LLMs, on vision models across image-based tasks, covering vision embedding models, multimodal LMMs, and diffusion models.",
+    "novel": "著者らは、視覚領域におけるSAEの体系的評価を初めて行ったとして、SAE特徴が意味的に意味を持ち、分布外汎化を改善し、制御可能な生成を可能にすることを示したと主張している。",
+    "novelEn": "The authors claim a systematic evaluation of SAEs in the visual domain, arguing that SAE features are semantically meaningful, improve out-of-distribution generalization, and enable controllable generation.",
+    "method": "視覚埋め込みモデルで学習されたSAE特徴をOOD検知に用い、拡散モデルではテキストエンコーダの操作による意味的な制御を行う。人間が解釈できる属性を発見する自動化パイプラインも開発し、マルチモーダルLLMでは視覚と言語の共有表現を探索的に調べる。",
+    "methodEn": "Learned SAE features from vision embedding models are used for OOD detection, diffusion models are semantically steered through text encoder manipulation, and an automated pipeline discovers human-interpretable attributes; exploratory experiments on multimodal LLMs examine shared representations across vision and language.",
+    "validation": "視覚埋め込みモデル、マルチモーダルLMM、拡散モデルにわたる画像ベースのタスクで広範な評価を行い、SAE特徴の有効性を示したと報告している。マルチモーダルLLMに関する結果は探索的な実験として記されている。",
+    "validationEn": "Extensive evaluation across image-based tasks on three vision model architectures is reported, with the authors stating that the results demonstrate the usefulness of SAE features. Results on multimodal LLMs are described as exploratory experiments.",
+    "discussion": "本アブストラクトには具体的な制約事項の記載はない。マルチモーダルLLMに関する結果は探索的な実験と記されており、確定的な証拠としては扱われていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Findings on multimodal LLMs are described as exploratory experiments rather than conclusive evidence.",
+    "abstractJa": "スパースオートエンコーダ（SAE）は、大規模言語モデル（LLM）の隠れ状態を解釈するための一般的なツールとして登場した。疎なボトルネック層から活性を再構成することを学習することで、SAEはLLMの高次元の内部表現から解釈可能な特徴を発見する。言語モデルでの人気にもかかわらず、SAEは視覚領域ではまだ十分に研究されていない。本研究では、幅広い画像ベースのタスクを用いて、視覚モデルにおけるSAEの表現力を広範に評価する。実験結果から、SAE特徴は意味的に意味を持ち、分布外汎化を改善し、3つの視覚モデル構造（視覚埋め込みモデル、マルチモーダルLMM、拡散モデル）にわたって制御可能な生成を可能にすることが示された。視覚埋め込みモデルでは、学習されたSAE特徴がOOD検知に利用でき、基盤となるモデルの存在論的構造を回復していることを示す証拠が得られた。拡散モデルでは、SAEがテキストエンコーダの操作による意味的な制御を可能にし、人間が解釈できる属性を発見する自動化パイプラインを開発した。最後に、マルチモーダルLLMに関する探索的実験を行い、SAE特徴が視覚と言語の両モダリティにわたる共有表現を明らかにする証拠を見出した。本研究は視覚モデルにおけるSAE評価の基盤を提供し、視覚領域における解釈可能性、汎化性、制御性を高める強い可能性を示している。",
+    "nextReads": [
+      {"label": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning (2023)", "id": null},
+      {"label": "Sparse Autoencoders Find Highly Interpretable Features in Language Models (2023)", "id": null},
+      {"label": "High-Resolution Image Synthesis with Latent Diffusion Models (2022)", "id": null}
+    ]
+  },
+  "2508.11021v2": {
+    "titleJa": "マルチモーダル（推論型）LLMは文書改ざんを検知できるか？",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "文書改ざん検知",
+    "taskEn": "Document Forgery Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "実際の取引文書を含む標準データセットを用いて、最先端のマルチモーダルLLMが文書詐欺（改ざん）を検知できるかを評価している。複数のモデル同士および従来の文書詐欺検知手法と比較し、プロンプト最適化と推論過程の分析を行っている。",
+    "whatEn": "Evaluates whether state-of-the-art multimodal LLMs can detect document fraud on a standard dataset of real transactional documents, comparing them with each other and with prior document fraud detection methods, using prompt optimization and reasoning analysis.",
+    "novel": "著者らは、トップクラスのマルチモーダルLLMが優れたゼロショット汎化を示し、分布外データセットで従来手法を上回ると主張している。また、モデルサイズや高度な推論能力と検知精度の相関は限定的であり、タスク固有の微調整が重要である可能性を示唆している。",
+    "novelEn": "The authors claim that top-performing multimodal LLMs show superior zero-shot generalization, outperforming conventional methods on out-of-distribution datasets, and suggest that model size and reasoning ability correlate only weakly with accuracy, implying task-specific fine-tuning may be critical.",
+    "method": "複数のマルチモーダルLLMに対してプロンプト最適化を行い、改ざんされたテキスト、書式のずれ、取引金額の不整合といった兆候を識別させる。あわせて、モデルの推論過程を詳細に分析する。",
+    "methodEn": "Multimodal LLMs are evaluated with prompt optimization and detailed analysis of their reasoning processes, to identify indicators such as tampered text, misaligned formatting, and inconsistent transaction sums.",
+    "validation": "標準的なデータセットで複数のモデルを互いに、また従来の文書詐欺検知手法と比較している。アブストラクトは分布外データセットでの評価にも言及しているが、具体的な数値は示されていない。",
+    "validationEn": "Models are benchmarked against each other and against prior document fraud detection techniques on a standard dataset of real transactional documents; the abstract mentions out-of-distribution datasets but gives no specific numerical results.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。いくつかのビジョンLLMは一貫性がないか低性能であったと報告されており、モデル間のばらつきが大きいことが示唆される。",
+    "discussionEn": "The abstract does not explicitly state limitations. It reports that several vision LLMs performed inconsistently or below par, suggesting substantial variability across models.",
+    "abstractJa": "文書詐欺は、安全で検証可能な文書に依存する産業に重大な脅威をもたらすため、頑健な検知機構が必要である。本研究は、OpenAI O1、OpenAI 4o、Gemini Flash（thinking）、Deepseek Janus、Grok、Llama 3.2および4、Qwen 2および2.5 VL、Mistral Pixtral、Claude 3.5および3.7 Sonnetを含む最先端のマルチモーダル大規模言語モデル（LLM）が、不正な文書を検知する有効性を検討する。標準的な実取引文書データセットを用いて、これらのモデルを相互に、また文書詐欺検知の従来技術と比較評価する。プロンプト最適化とモデルの推論過程の詳細な分析を通じて、改ざんされたテキスト、書式の不整合、取引金額の矛盾といった詐欺の微細な兆候を識別する能力を評価する。結果から、高性能なマルチモーダルLLMは優れたゼロショット汎化を示し、分布外データセットにおいて従来手法を上回る一方、いくつかのビジョンLLMは一貫性を欠くか低性能であることが明らかになった。特に、モデルの規模や高度な推論能力と検知精度の相関は限定的であり、タスク固有の微調整が重要であることが示唆される。本研究は、文書詐欺検知システムを強化するうえでのマルチモーダルLLMの可能性を強調し、解釈可能でスケーラブルな詐欺対策戦略の将来研究の基盤を提供する。",
+    "nextReads": [
+      {"label": "Visual Instruction Tuning (2023)", "id": null},
+      {"label": "Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution (2024)", "id": null},
+      {"label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)", "id": null}
+    ]
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "2510.07513v1": {
+    "titleJa": "MLLM4TS：汎用時系列解析のための視覚・マルチモーダル言語モデルの活用",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列解析",
+    "taskEn": "Time Series Analysis",
+    "proposedMethod": "MLLM4TS",
+    "datasets": [],
+    "what": "多変量時系列を複合画像として描画し、視覚分岐を加えたマルチモーダル大規模言語モデル（MLLM）で分類・異常検知・予測などの汎用的な時系列解析を行う枠組みMLLM4TSを提案している。",
+    "whatEn": "Proposes MLLM4TS, a framework that renders multivariate time series as a composite color-coded line-plot image and adds a vision branch to a multimodal large language model for general time-series analysis, including classification, anomaly detection, and forecasting.",
+    "novel": "著者らは、時系列の各チャネルを一枚の複合画像に描画してチャネル間の空間依存を捉える点と、時間認識型の視覚パッチ整合戦略によって視覚パッチを対応する時間区間に揃える点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in rendering each time-series channel as a horizontally stacked color-coded line plot in a single composite image to capture cross-channel dependencies, and in a temporal-aware visual patch alignment strategy that aligns visual patches with their time segments.",
+    "method": "多変量時系列の各チャネルを水平に並べた色分けされた折れ線グラフの複合画像として描画し、時間認識型の視覚パッチ整合戦略で視覚パッチを時間区間に対応づける。数値データの細かな時間情報と視覚表現の大域的文脈を融合する。",
+    "methodEn": "Renders each channel of a multivariate series as a horizontally stacked color-coded line plot in one composite image, then applies a temporal-aware visual patch alignment strategy that maps visual patches to time segments. Fine-grained temporal details from numerical data are fused with global context from the visual representation.",
+    "validation": "標準的なベンチマークでの広範な実験により、分類などの予測タスクと、異常検知や予測などの生成タスクの両方で有効性を示したと報告している。",
+    "validationEn": "Extensive experiments on standard benchmarks are reported to demonstrate effectiveness on both predictive tasks (e.g., classification) and generative tasks (e.g., anomaly detection and forecasting).",
+    "discussion": "アブストラクトは、異常検知や予測を含む複数のタスクでの有効性を述べているが、使用したベンチマーク名、数値指標、ベースMLLMの詳細は記載されていない。異常検知の性能がどの程度かは判断できない。",
+    "discussionEn": "The abstract covers effectiveness across several tasks, including anomaly detection and forecasting, but does not name the benchmarks, report numerical metrics, or specify the underlying MLLM. The strength of the anomaly detection results cannot be judged from the abstract.",
+    "abstractJa": "時系列データの効果的な解析は、多変量データにおける複雑な時間的依存関係やチャネル間相互作用のために大きな課題がある。人間の分析者が時系列を視覚的に観察して隠れたパターンを発見する様子に着想を得て、視覚表現を取り入れることで自動化された時系列解析を高められるかを問う。近年のマルチモーダル大規模言語モデルは、優れた汎化能力と視覚理解能力を示しているが、連続的な数値データと離散的な自然言語のモダリティ間ギャップのために、時系列への応用は制約されてきた。このギャップを埋めるため、我々は専用の視覚分岐を組み込むことで、マルチモーダル大規模言語モデルを汎用時系列解析に活用するフレームワークMLLM4TSを提案する。各時系列チャネルを1枚の複合画像に水平に積み重ねた色分けされた折れ線グラフとして描画し、チャネル間の空間依存関係を捉える。さらに、時間認識型の視覚パッチ整合戦略により、視覚パッチを対応する時間区間に整合させる。MLLM4TSは、数値データからの細粒度な時間情報と視覚表現から得られる大域的な文脈情報を融合し、マルチモーダル時系列解析のための統一的な基盤を提供する。標準的なベンチマークでの広範な実験は、予測タスク（例：分類）と生成タスク（例：異常検知や予測）の両方においてMLLM4TSの有効性を示している。これらの結果は、視覚モダリティと事前学習済み言語モデルを統合することで、頑健で汎化可能な時系列解析を実現できる可能性を示している。",
+    "nextReads": [
+      {
+        "label": "Visual Instruction Tuning (2023)",
+        "id": null
+      },
+      {
+        "label": "Time-Series Forecasting with Deep Learning: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07363v2": {
+    "titleJa": "L2M-AID：大規模言語モデルの意味推論と多エージェント強化学習を融合した自律的サイバー物理防御",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "L2M-AID",
+    "datasets": [
+      "SWaT",
+      "MITRE ATT&CK for ICS-based synthetic dataset"
+    ],
+    "what": "産業用IoTのサイバー物理システムに対する多段階攻撃に備え、LLMで得た文脈的状態表現を用いてMAPPOによる協調防御を学習させる枠組みL2M-AIDを提案している。",
+    "whatEn": "Introduces L2M-AID, a framework for autonomous industrial cyber-physical defense in which LLM-driven agents supply a semantic state representation to a multi-agent reinforcement learning (MAPPO) policy that is penalized for disrupting physical process stability.",
+    "novel": "著者らは、LLMを非構造的なテレメトリを文脈的な状態表現に変換する意味的な橋渡しとして用い、その状態でMARL（MAPPO）が攻撃者の意図を推論しながら協調戦略を学習する深い融合を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using an LLM as a semantic bridge that turns unstructured telemetry into a contextual state, so that a MARL (MAPPO) algorithm can reason about adversary intent, with a reward that penalizes actions disrupting physical process stability.",
+    "method": "各エージェントをLLMで駆動する協調エージェント群を構成し、LLMが非構造的なテレメトリを文脈的な状態表現へ変換する。この状態に基づいてMAPPOによる多エージェント強化学習を行い、脅威の無力化と物理プロセスの安定性を両立する報酬関数を設計する。",
+    "methodEn": "Organizes a team of LLM-driven collaborative agents in which an LLM converts unstructured telemetry into a contextual state representation. MAPPO-based multi-agent reinforcement learning then learns cooperative defense strategies under a reward that balances threat neutralization with physical process stability.",
+    "validation": "SWaTデータセットと、MITRE ATT&CK for ICSの枠組みに基づいて生成された新規の合成データセットで実験を行ったと報告している。検知率97.2%、誤検知の80%超の削減、応答時間の4倍の改善、物理プロセスの安定性維持において既存のIDS、深層学習型異常検知器、単一エージェントRLを上回ったとされる。",
+    "validationEn": "Experiments on the SWaT benchmark and a synthetic dataset built on the MITRE ATT&CK for ICS framework are reported to show a 97.2% detection rate, over 80% fewer false positives, four times faster response, and better physical process stability than traditional IDS, deep learning detectors, and single-agent RL baselines.",
+    "discussion": "アブストラクトは提案手法を「重大インフラの防御」に資すると位置付けているが、合成データセットの現実性や、実運用環境での検証については記載がない。報酬設計の重みや計算コスト、LLMの推論遅延に関する情報もアブストラクトからは読み取れない。",
+    "discussionEn": "The abstract positions the approach for critical infrastructure defense but does not discuss how realistic the synthetic dataset is or any validation on operational plants. Reward weighting, computational cost, and LLM inference latency are not described in the abstract.",
+    "abstractJa": "産業用IoT（IIoT）の普及が進むにつれ、重要なサイバー物理システムは、文脈認識を欠く従来型の防御をすり抜ける高度な多段階攻撃にさらされている。本論文では、LLMを活用したマルチエージェント強化学習による自律的産業防御のための新規フレームワークL2M-AIDを提案する。L2M-AIDは、それぞれがLLMによって駆動される協調エージェントのチームを編成し、適応的で回復力のあるセキュリティを実現する。中核となる革新は、2つのAIパラダイムの深い融合にある。すなわち、LLMを意味的な橋渡しとして用い、膨大で非構造的なテレメトリを豊かな文脈的状態表現へ変換することで、エージェントが単にパターンを照合するのではなく敵の意図について推論できるようにする。この意味的に認識された状態は、協調戦略を学習するマルチエージェント強化学習（MARL）アルゴリズムであるMAPPOを強化する。MARLの報酬関数は、セキュリティ目標（脅威の無力化）と運用上の要請とのバランスをとるよう独自に設計されており、物理プロセスの安定性を乱す行動を明示的に罰する。提案手法の検証として、ベンチマークであるSWaTデータセットと、MITRE ATT&CK for ICSの枠組みに基づいて生成された新規の合成データセットで広範な実験を行った。結果として、L2M-AIDは従来型のIDS、深層学習型の異常検知器、単一エージェントRLのベースラインを主要指標で大きく上回ることが示された。検知率は97.2%に達し、誤検知は80%超削減され、応答時間は4倍に改善された。とりわけ、物理プロセスの安定性を維持する点で優れた性能を示しており、重要な国家インフラを守るための頑健な新しいパラダイムを提示している。",
+    "nextReads": [
+      {
+        "label": "The Surprising Effectiveness of PPO in Cooperative, Multi-Agent Games (2021)",
+        "id": null
+      },
+      {
+        "label": "A Dataset to Support Research in the Design of Secure Water Treatment Systems (2016)",
+        "id": null
+      },
+      {
+        "label": "Visual Instruction Tuning (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07285v3": {
+    "titleJa": "GTCN-G：不均衡な侵入検知のための残差型グラフ・時系列融合ネットワーク",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "GTCN-G",
+    "datasets": [
+      "UNSW-NB15",
+      "ToN-IoT"
+    ],
+    "what": "ネットワークフローの時間的特徴とグラフ構造を同時に学習し、クラス不均衡に対処するため残差学習機構を組み込んだ侵入検知モデルGTCN-Gを提案している。",
+    "whatEn": "Proposes GTCN-G, a deep learning intrusion detection model that fuses a gated temporal convolutional network with a graph convolutional network and adds a residual mechanism via graph attention to address class imbalance.",
+    "novel": "著者らは、ゲート付きTCNとGCNを統合する点に加え、GATで実装した残差学習機構によって元の特徴情報を保持し、少数派の悪意ある活動の検知感度を高める点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in fusing a Gated TCN with a GCN, with a residual learning mechanism implemented through a Graph Attention Network that preserves original feature information and improves sensitivity to rare malicious activity.",
+    "method": "ネットワークフローから階層的な時間的特徴を抽出するゲート付きTCN（G-TCN）と、基礎となるグラフ構造を学習するGCNを融合する。残差接続をGraph Attention Network（GAT）により実装し、特徴情報を保持しながら不均衡の影響を緩和する。",
+    "methodEn": "Fuses a Gated TCN (G-TCN) that extracts hierarchical temporal features from network flows with a GCN that learns the underlying graph structure. Residual connections implemented via a Graph Attention Network preserve original feature information to mitigate class imbalance.",
+    "validation": "UNSW-NB15とToN-IoTの2つの公開ベンチマークデータセットで、二値分類と多クラス分類の両方において既存のベースラインを有意に上回り、最先端の性能を示したと報告している。",
+    "validationEn": "Experiments on the public UNSW-NB15 and ToN-IoT benchmarks are reported to show state-of-the-art performance, significantly outperforming existing baselines in both binary and multi-class classification.",
+    "discussion": "アブストラクトは、少数派クラスへの感度向上を主張しているが、クラス別の再現率や不均衡への対処法の詳細な比較は示していない。また、計算コストや未知の攻撃への汎化はアブストラクトには記載されていない。",
+    "discussionEn": "The abstract claims improved sensitivity for minority classes but does not present per-class recall or a detailed comparison of imbalance-handling methods. Computational cost and generalization to unseen attacks are not described in the abstract.",
+    "abstractJa": "ネットワーク脅威の複雑化と、トラフィックデータに内在するクラス不均衡は、現代の侵入検知システム（IDS）にとって大きな課題である。グラフニューラルネットワーク（GNN）は位相構造のモデリングに優れ、時間畳み込みネットワーク（TCN）は時系列の依存関係の捕捉に長けているが、両者を相乗的に統合し、データ不均衡を明示的に扱う枠組みは未解決の課題である。本論文では、これらの限界を克服するために設計された新規の深層学習フレームワーク、Gated Temporal Convolutional Network and Graph（GTCN-G）を提案する。本モデルは、ネットワークフローから階層的な時間的特徴を抽出するゲート付きTCN（G-TCN）と、基礎となるグラフ構造から学習するように設計されたグラフ畳み込みネットワーク（GCN）を独自に融合する。中核となる革新は、グラフアテンションネットワーク（GAT）を介して実装された残差学習機構の統合にある。この機構は残差接続を通じて元の特徴情報を保持し、クラス不均衡の緩和と、希少な悪意ある活動（少数クラス）に対する検知感度の向上に重要な役割を果たす。提案手法を検証するため、UNSW-NB15とToN-IoTという2つの公開ベンチマークデータセットで広範な実験を行った。実験結果は、提案するGTCN-Gモデルが最先端の性能を達成し、二値分類と多クラス分類の両タスクにおいて既存のベースラインモデルを大きく上回ることを示している。",
+    "nextReads": [
+      {
+        "label": "UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems (2015)",
+        "id": null
+      },
+      {
+        "label": "Graph Attention Networks (2018)",
+        "id": null
+      },
+      {
+        "label": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07206v1": {
+    "titleJa": "EigenScore：拡散モデルの共分散を用いた分布外検知",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "EigenScore",
+    "datasets": [
+      "CIFAR-10",
+      "CIFAR-100"
+    ],
+    "what": "拡散モデルが誘導する事後共分散の固有値スペクトルを用いて分布外（OOD）入力を判定するEigenScoreを提案し、近OOD設定でも頑健だと主張している。",
+    "whatEn": "Proposes EigenScore, an OOD detection method that uses the eigenvalue spectrum of the posterior covariance induced by a diffusion model, and reports robustness in near-OOD settings such as CIFAR-10 versus CIFAR-100.",
+    "novel": "著者らは、拡散モデルが誘導する事後共分散の固有値スペクトルを分布外検知のシグナルとして用いる点、そして固有値を前向き評価のみで推定するJacobian不要の部分空間反復法により実用性を確保した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using the eigenvalue spectrum of the diffusion-induced posterior covariance as an OOD signal, and in a Jacobian-free subspace iteration that estimates leading eigenvalues using only forward denoiser evaluations.",
+    "method": "拡散モデルの事後共分散の固有値スペクトル（トレースや主要固有値）を計算し、分布外入力で大きくなるというスペクトルの特徴を検知に用いる。Jacobianを使わない部分空間反復法で、ノイズ除去器の順伝播のみから主要固有値を推定する。",
+    "methodEn": "Computes the eigenvalue spectrum of the posterior covariance induced by a diffusion model, using trace and leading eigenvalues as OOD indicators. A Jacobian-free subspace iteration estimates leading eigenvalues using only forward evaluations of the denoiser.",
+    "validation": "最良のベースラインに対して最大5%のAUROC改善を示し、CIFAR-10対CIFAR-100のような近OOD設定でも既存の拡散ベース手法が失敗する中で頑健に動作したと報告している。",
+    "validationEn": "Reports up to a 5% AUROC improvement over the best baseline and robustness in near-OOD settings such as CIFAR-10 versus CIFAR-100, where existing diffusion-based methods often fail.",
+    "discussion": "アブストラクトは理論的な結びつきを主張しているが、その前提条件や適用範囲は要約されていない。使用した拡散モデルの種類や、他のデータ型への適用可能性はアブストラクトには記載されていない。",
+    "discussionEn": "The abstract asserts a theoretical link between posterior covariance and distribution mismatch, but the assumptions and scope of that analysis are not summarized. The diffusion models used and applicability to other data types are not described.",
+    "abstractJa": "分布外（OOD）検知は、安全性が重視される領域で機械学習システムを安全に展開するために重要である。拡散モデルは反復的なノイズ除去によって複雑なデータ分布を捉えることができる強力な生成モデルとして近年登場し、そのOOD検知への応用も探られてきた。こうした進展を基に、本研究では拡散モデルが誘導する事後共分散の固有値スペクトルを利用する新たなOOD検知手法EigenScoreを提案する。事後共分散は分布シフトに対して一貫したシグナルを提供し、OOD入力ではトレースと主要固有値が大きくなり、明確なスペクトル的特徴を示すと我々は論じる。さらに、事後共分散と分布の不一致を明示的に結びつける解析を示し、OOD検知にとって信頼できるシグナルであることを確立する。計算を扱いやすくするため、ノイズ除去器の順伝播評価のみを用いて主要固有値を推定する、Jacobianを必要としない部分空間反復法を採用する。実験的に、EigenScoreは最先端の性能を達成し、最良のベースラインに対して最大5%のAUROC改善を示す。特に、既存の拡散ベース手法がしばしば失敗するCIFAR-10対CIFAR-100のような近OOD設定でも頑健に動作する。",
+    "nextReads": [
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": null
+      },
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": null
+      },
+      {
+        "label": "Likelihood Regret: An Out-of-Distribution Detection Score for Variational Auto-encoder (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07171v1": {
+    "titleJa": "プログラマブルロジックコントローラ向けの多層型組込み侵入検知フレームワーク",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "侵入された信頼できる端末からPLCへの不正な指令を防ぐため、コントローラ内部で動作しヘッダレベルのテレメトリを用いて攻撃を検知・対応する組込み型IDSを提示している。",
+    "whatEn": "Presents an embedded intrusion detection system that runs inside a programmable logic controller (PLC), using header-level telemetry to detect and respond to network attacks that could relay unsafe actuator commands through compromised trusted endpoints.",
+    "novel": "著者らは、既存のPLCには多層防御が不足しているという問題意識の下、コントローラ内部に組み込む形で半教師あり異常検知器と教師あり攻撃分類器を組み合わせた多層型の組込みセキュリティ構成を新規性として主張している。",
+    "novelEn": "The authors claim novelty in an intrusion detection system embedded inside the controller that combines a semi-supervised anomaly detector with a supervised attack classifier, providing multi-layer security for PLCs that otherwise lack layered defenses.",
+    "method": "PLC内部で動作する組込みIDSとして、ヘッダレベルのテレメトリを入力とし、半教師ありの異常検知器と教師ありの攻撃分類器を組み合わせる。石油ターミナルのテストベッドで収集された3つのデータセットで評価する。",
+    "methodEn": "An IDS embedded in the PLC takes header-level telemetry as input and combines a semi-supervised anomaly detector with a supervised attack classifier. The approach is evaluated on three datasets collected from a midstream oil-terminal testbed during tanker-truck loading.",
+    "validation": "異常検知器は見逃しゼロで、マシューズ相関係数0.998を達成したと報告している。教師ありの段階はホールドアウトで97.37%、外部データで97.03%の精度を示した。組込み設計による遅延中央値は2,031マイクロ秒で、PLCのサイクルタイムには影響しないとしている。",
+    "validationEn": "The anomaly detector reportedly misses zero attacks with a Matthews correlation of 0.998. The supervised stage reaches 97.37% hold-out and 97.03% external accuracy, and the embedded design adds a median of 2,031 microseconds of latency without affecting PLC cycle time.",
+    "discussion": "アブストラクトでは、3つのデータセットが1つの石油ターミナルのテストベッドで収集されたものである点が評価の範囲を限定しうる。他の産業環境や実際の攻撃シナリオへの汎化については記載がない。",
+    "discussionEn": "The evaluation draws on three datasets from a single oil-terminal testbed, which may limit generalizability. The abstract does not address other industrial environments or realistic attack scenarios beyond the testbed.",
+    "abstractJa": "産業制御システム（ICS）の運用では、ヒューマンマシンインタフェース（HMI）やワークステーションといった信頼された端末を用いて、プログラマブルロジックコントローラ（PLC）に指令を中継している。ほとんどのPLCは多層的な防御を備えていないため、信頼された端末が侵害されると、危険なアクチュエータ指令が送られ、安全上重要な運転が危険にさらされうる。本研究では、コントローラ内部で動作し、ヘッダレベルのテレメトリを用いてネットワーク攻撃を検知し対応する組込み型侵入検知システムを提示する。このシステムは、半教師あり異常検知器と教師あり攻撃分類器を組み合わせている。本手法は、タンカートラックの積込み中に収集された3つのデータセットを用いて、中流の石油ターミナルのテストベッドで評価した。異常検知器は見逃しゼロを達成し、マシューズ相関係数は0.998に相当する。教師あり段階は、ホールドアウト精度97.37%、外部精度97.03%を達成した。組込み設計は、中央値で2,031マイクロ秒のエンドツーエンド遅延を加えるが、PLCのサイクルタイムには影響を与えない。提案するアーキテクチャは、産業システムのリアルタイム要件を満たす多層の組込みセキュリティを提供する。",
+    "nextReads": [
+      {
+        "label": "A Dataset to Support Research in the Design of Secure Water Treatment Systems (2016)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "Random Forests (2001)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07109v1": {
+    "titleJa": "次世代SDN対応家電ネットワーク向けのGNN強化型トラフィック異常検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "ネットワーク異常検知",
+    "taskEn": "Network Anomaly Detection",
+    "proposedMethod": "GNN-NAD",
+    "datasets": [],
+    "what": "SDNとCFNを統合した家電ネットワーク向けに、静的な脆弱性認識型攻撃グラフと動的トラフィック特徴を融合するGNNベースの異常検知フレームワークGNN-NADを提案している。",
+    "whatEn": "Proposes GNN-NAD, a graph neural network-based network anomaly detection framework for SDN- and CFN-enabled consumer electronics networks that fuses a static vulnerability-aware attack graph with dynamic traffic features.",
+    "novel": "著者らは、静的な脆弱性認識型攻撃グラフと動的トラフィック特徴を融合する点、そしてGSAGEによるグラフ表現学習とランダムフォレスト分類器を組み合わせた構成（GSAGE+RF）を新規性として主張している。",
+    "novelEn": "The authors claim novelty in fusing a static vulnerability-aware attack graph with dynamic traffic features, and in a GSAGE graph representation model followed by a Random Forest classifier (GSAGE+RF) that they report outperforms existing feature selection methods.",
+    "method": "SDNベースの家電ネットワークとCFNアーキテクチャを組み合わせたネットワークモデルを構築する。静的な脆弱性認識型攻撃グラフと動的トラフィック特徴を融合し、GSAGEによるグラフ表現学習の後にランダムフォレストで分類する。",
+    "methodEn": "Builds a network model combining SDN-based consumer electronics networks with the CFN architecture. A static vulnerability-aware attack graph is fused with dynamic traffic features, then a GSAGE graph representation model is followed by a Random Forest classifier.",
+    "validation": "家電環境での実験的評価により、少数のサンプルでも精度・再現率・適合率・F1スコアで既存のネットワーク異常検知手法を上回ったと報告している。",
+    "validationEn": "Experimental evaluation in a consumer electronics environment is reported to show superior accuracy, recall, precision, and F1 score compared with current network anomaly detection methods, even with small sample sizes.",
+    "discussion": "アブストラクトは、既存手法が複雑すぎて静的インフラに依存すると述べているが、評価に用いたデータの規模や公開性、比較対象の具体名は記載されていない。学習に用いたラベルの有無も明示されていない。",
+    "discussionEn": "The abstract argues existing methods are overly complex and rely on static infrastructure, but it does not describe the scale or public availability of the evaluation data or name the compared methods. Whether labeled data was used for training is not stated.",
+    "abstractJa": "インターネットに接続されたIoT家電（CE）は、DDoSやWebベースの脅威を含むさまざまな攻撃に対して脆弱であり、機能を損なわれたりリモートで乗っ取られたりする恐れがある。これらの脆弱性は、攻撃者がCEを悪用してより広範なシステム攻撃を行うことや、CEネットワーク内で悪意あるコードが伝播して機器の故障を引き起こすことを可能にする。従来の深層学習ベースのトラフィック異常検知システムは、従来型のネットワーク環境では高い精度を示すものの、過度に複雑で静的なインフラに依存しており、手動の設定や管理を必要とする。これらの限界に対処するため、次世代CEネットワーク向けに、ソフトウェア定義ネットワーク（SDN）とCompute First Networking（CFN）を統合したスケーラブルなネットワークモデルを提案する。このネットワークモデルでは、SDNベースのCEネットワークに統合され、CFNアーキテクチャを可能にするグラフニューラルネットワークベースのネットワーク異常検知フレームワーク（GNN-NAD）を提案する。GNN-NADは、静的で脆弱性を考慮した攻撃グラフと動的なトラフィック特徴を独自に融合し、ネットワークセキュリティの全体像を提供する。フレームワークの中核は、グラフ表現学習のためのGNNモデル（GSAGE）であり、その後にランダムフォレスト（RF）分類器が続く。この設計（GSAGE+RF）は、既存の特徴選択手法と比べて優れた性能を示す。CE環境での実験的評価により、GNN-NADは小規模なサンプルサイズでも精度、再現率、適合率、F1スコアで優れた指標を達成し、現在のネットワーク異常検知手法の性能を上回ることが明らかになった。本研究は、次世代のインテリジェントCEネットワークのセキュリティと効率を向上させるものである。",
+    "nextReads": [
+      {
+        "label": "Inductive Representation Learning on Large Graphs (2017)",
+        "id": null
+      },
+      {
+        "label": "Random Forests (2001)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Networks: A Review of Methods and Applications (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2510.08631v1": {
+    "titleJa": "階層的GMMの認識論的不確実性を用いたLiDARセマンティックセグメンテーションにおける分布外検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "SemanticKITTI"
+    ],
+    "what": "補助的なOODデータを必要とせず、深層ネットワークの特徴空間上で階層的ベイズGMMから得た認識論的不確実性により、LiDAR点群の未知物体を検知する教師なし手法を提案している。",
+    "whatEn": "Proposes an unsupervised OOD detection approach for LiDAR semantic segmentation that uses epistemic uncertainty from hierarchical Bayesian modeling of Gaussian Mixture Model parameters in the feature space of a deep network, requiring no auxiliary OOD data.",
+    "novel": "著者らは、従来の予測エントロピーが認識論的（モデル）と偶然的（データ）の不確実性を混同し、曖昧な分布内領域を誤ってOODとみなすという問題に対し、階層ベイズGMMの認識論的不確実性を用いる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using epistemic uncertainty from hierarchical Bayesian GMM modeling, arguing that predictive entropy conflates epistemic and aleatoric uncertainty and misclassifies ambiguous in-distribution regions as OOD.",
+    "method": "深層ニューラルネットワークの特徴空間において、GMMのパラメータに対する階層ベイズモデリングを行い、そこから認識論的不確実性を導出する。補助データや追加の学習段階を必要とせずにOOD物体を検知する。",
+    "methodEn": "Performs hierarchical Bayesian modeling of GMM parameters in the feature space of a deep neural network and derives epistemic uncertainty from it, detecting OOD objects without auxiliary data or additional training stages.",
+    "validation": "SemanticKITTIデータセットで、予測エントロピーを用いた従来手法と比べてAUROCが18%、AUPRCが22%向上し、FPR95が76%から40%へ36%低減したと報告している。",
+    "validationEn": "On the SemanticKITTI dataset, the approach is reported to improve AUROC by 18%, AUPRC by 22%, and reduce FPR95 by 36% (from 76% to 40%) compared with the predictive entropy approach used in prior work.",
+    "discussion": "アブストラクトは、補助データを使わない点を強みとしているが、比較対象はSemanticKITTIにおける予測エントロピー手法に限られる。他のデータセットや他の不確実性手法との比較、計算コストについての記述はない。",
+    "discussionEn": "The abstract highlights not needing auxiliary data, but its comparison is limited to the predictive entropy approach on SemanticKITTI. Other datasets, other uncertainty methods, and computational cost are not discussed.",
+    "abstractJa": "LiDAR点群の精密な意味的セグメンテーションによるシーン理解に加えて、学習時に出会わなかった物体（分布外（OOD）物体）を検知することは、未知の物体を既知のクラスに誤って割り当てることを防ぐために不可欠である。教師ありのOOD検知手法は補助的なOODデータセットに依存するが、教師なし手法はこの要件を回避する一方で、通常は予測エントロピーに頼っている。予測エントロピーとは、アンサンブルや複数の事後重みサンプルの平均により得られる予測分布のエントロピーである。しかし、これらの手法は認識論的（モデル）不確実性と偶然的（データ）不確実性を混同しがちで、分布内の曖昧な領域をOODとして誤分類してしまう。この問題に対処するため、本研究では深層ニューラルネットワークの特徴空間におけるガウス混合モデル（GMM）のパラメータに対する階層ベイズモデリングから導かれる認識論的不確実性を用いる、教師なしOOD検知手法を提示する。補助データや追加の学習段階を必要とせず、本手法はSemanticKITTIデータセットにおいて、従来研究で用いられた予測エントロピー手法と比べて、既存の不確実性ベース手法を上回った。具体的には、AUROCで18%、AUPRCで22%の改善、FPR95で36%の低減（76%から40%へ）を達成している。",
+    "nextReads": [
+      {
+        "label": "SemanticKITTI: A Dataset for Semantic Scene Understanding of LiDAR Sequences (2019)",
+        "id": null
+      },
+      {
+        "label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2017)",
+        "id": null
+      },
+      {
+        "label": "Deep Ensembles: A Loss Landscape Perspective (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07030v1": {
+    "titleJa": "多指操作における復旧のための軌道最適化問題の拡散モデル化",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "拡散モデルで学習した分布から外れたロボット状態を検知し、接触を多用する復旧軌道を最適化するフレームワークを提案し、ドライバーの回し操作で作業を回復させる評価を示している。",
+    "whatEn": "Proposes a framework that uses a diffusion model to detect when a multi-fingered robot state is out of distribution, then optimizes contact-rich recovery trajectories, and further distills the recovery optimization problem into a diffusion model to save time during online execution.",
+    "novel": "著者らは、復旧軌道最適化問題全体（制約、目標状態、初期化を含む）を拡散モデルで蒸留する新規な手法を主張しており、これによりオンライン実行時の計算時間を節約できるとしている。",
+    "novelEn": "The authors claim novelty in a diffusion-based approach that distills the full parameterization of the recovery trajectory optimization problem (constraints, goal state, and initialization), saving online computation time.",
+    "method": "学習済みの拡散モデルでタスクに適さない状態を分布外問題として検知し、拡散サンプリングで分布内に射影した上で、接触を含む復旧軌道を軌道最適化で計画する。さらに、その最適化問題のパラメータ全体を拡散モデルで生成するよう蒸留する。",
+    "methodEn": "A diffusion model trained on the task flags states unsuitable for execution as out-of-distribution, diffusion sampling projects them back in-distribution, and trajectory optimization plans contact-rich recovery. A diffusion model is further distilled to generate the full parameterization of that optimization problem.",
+    "validation": "強化学習のベースラインや、接触相互作用を明示的に計画しない他手法と比較し、ハードウェアのドライバー回し作業で復旧により作業性能が96%改善し、他の評価手法の中で破局的な失敗を起こさずに復旧を試みられるのは本手法のみだったと報告している。",
+    "validationEn": "Compared against a reinforcement learning baseline and methods without explicit contact planning, the approach is reported on a hardware screwdriver-turning task to improve task performance by 96% and to be the only evaluated method that attempts recovery without catastrophic failure.",
+    "discussion": "アブストラクトは単一のハードウェア作業での結果を示しており、他の作業や他のロボットへの一般化は示されていない。また、拡散モデルの学習データの量や、オンライン時間の具体的な削減量も記載されていない。",
+    "discussionEn": "The abstract reports results on a single hardware task, with no evidence of generalization to other tasks or robots. The amount of training data and the magnitude of the online time savings are not specified.",
+    "abstractJa": "多指ハンドは、道具の使用を含む精密な操作タスクを行うための強力なプラットフォームとして登場しつつある。しかし、環境の摂動や実行エラーは作業の遂行を妨げうるため、通常の作業を再開できる復旧行動の利用が求められる。本研究では、拡散モデルの近年の進展を活用し、復旧が必要な時を自律的に特定し、復旧のために接触を多用する軌道を最適化する枠組みを構築する。タスクで学習させた拡散モデルを用いて、状態がタスク実行に適しているかを推定する。これは分布外検知の問題として定式化される。その後、拡散サンプリングによってこれらの状態を分布内へ射影し、軌道最適化を用いて接触を多用する復旧軌道を計画する。さらに、復旧軌道最適化問題の全体のパラメータ化（制約、目標状態、初期化を含む）を効率的に拡散させるよう蒸留する新たな拡散ベースの手法を提案し、オンライン実行時の時間を節約する。提案手法を、接触相互作用を明示的に計画しない強化学習ベースラインや他の手法と比較し、ハードウェア上のドライバー回し作業で評価した。その結果、本手法による復旧は作業性能を96%改善し、評価された他の手法の中で、破局的な作業失敗を起こさずに復旧を試みられる唯一の手法であることが示された。",
+    "nextReads": [
+      {
+        "label": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion (2023)",
+        "id": null
+      },
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": null
+      },
+      {
+        "label": "Learning Dexterous In-Hand Manipulation (2020)",
+        "id": null
+      }
+    ]
+  }
+}

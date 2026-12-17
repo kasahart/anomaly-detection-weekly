@@ -1,0 +1,208 @@
+{
+  "2510.11388v2": {
+    "titleJa": "残差最小化によるクアッドロータのモータ効率のデータ駆動推定",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "モータ効率推定",
+    "taskEn": "Motor Efficiency Estimation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "計測された飛行データと、クアッドロータの力学モデルによる予測との軌道残差を最小化することで、モータ効率をオンラインで推定するデータ駆動型フレームワークを提案している。故障検出・隔離（FDI）や予知保全への応用も想定されている。",
+    "whatEn": "Proposes a data-driven framework for online estimation of quadrotor motor efficiency by minimizing trajectory residuals between measured flight data and dynamics-model predictions, with potential use in fault detection and isolation and predictive maintenance.",
+    "novel": "著者らは、バッチ形式の定式化により、IRLSの再重み付けとハード除外によってデータ区間を選択的に組み込むことができ、フィルタベースの従来手法よりもオンライン推定に適した構造であると主張している。",
+    "novelEn": "The authors claim that their batch-mode formulation, which allows selective inclusion of data segments through IRLS reweighting and hard rejection, is better suited for online estimation than traditional filter-based approaches.",
+    "method": "スライディングウィンドウによりオンライン推定を行い、制約付き非線形最適化を、IRLSと主双対内点法を組み合わせて解く。不等式制約は対数バリア関数で課し、ロバストなz-score重み付けによって外れ値を除去する。",
+    "methodEn": "A sliding-window strategy enables online estimation; the constrained nonlinear optimization is solved with IRLS combined with a primal-dual interior-point method, with inequality constraints enforced by a logarithmic barrier and outliers rejected via robust z-score weighting.",
+    "validation": "各種の劣化シナリオの下でのシミュレーションにより、推定器の精度と頑健性を示したと報告している。モータのクリッピング（飽和）が発生する場面では、EKFベースラインよりもスパイクが小さいとしている。",
+    "validationEn": "Simulations under various degradation scenarios are reported to demonstrate accuracy and robustness; in motor clipping scenarios the estimator exhibits smaller spikes than an EKF baseline.",
+    "discussion": "アブストラクトには実機実験の有無、EKFとの定量的な比較結果、計算時間、故障検出・隔離（FDI）や予知保全への適用による検証結果は明示されていない。",
+    "discussionEn": "The abstract does not state whether real-flight experiments were performed, nor give quantitative comparisons with the EKF, computation time, or direct validation for FDI or predictive maintenance.",
+    "abstractJa": "クアッドロータのモータ効率をオンラインで推定するためのデータ駆動フレームワークを提案する。本問題は、計測された飛行データと、クアッドロータの力学モデルが生成する予測値との間の軌道残差を最小化する制約付き非線形最適化として定式化される。オンライン推定のためにスライディングウィンドウ戦略を採用し、最適化は反復再重み付け最小二乗法（IRLS）と主双対内点法を組み合わせることで効率的に解かれる。不等式制約は対数バリア関数によって課される。ロバストなz-score重み付けを用いて外れ値を除去しており、これはモータのクリッピングの場面で特に効果的で、提案する推定器はEKFベースラインよりも小さいスパイクを示す。従来のフィルタベース手法と比較して、バッチ形式の定式化により、IRLSの再重み付けとハードな除外によってデータ区間を選択的に組み込むことができる。この構造はオンライン推定に適しており、空中ロボットシステムにおける故障検出・隔離（FDI）、状態監視、予知保全などの応用を支える。様々な劣化シナリオにおけるシミュレーション結果は、提案する推定器の精度と頑健性を示している。",
+    "nextReads": [
+      {"label": "Convex Optimization (2004)", "id": null},
+      {"label": "Robust Statistics (1981)", "id": null},
+      {"label": "Time-Series Anomaly Detection Service at Microsoft (2019)", "id": null}
+    ]
+  },
+  "2510.11335v1": {
+    "titleJa": "DiffStyleTS：時系列のスタイル転送のための拡散モデル",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "時系列スタイル転送",
+    "taskEn": "Time Series Style Transfer",
+    "proposedMethod": "DiffTSST",
+    "datasets": [],
+    "what": "時系列の内容（content）とスタイル（style）の表現を、畳み込みエンコーダと自己教師ありの注意機構付き拡散過程によって分離・再結合する拡散ベースの枠組みDiffTSSTを提案している。これにより、ある系列の内容と別の系列のスタイルを組み合わせた新規サンプルを条件付きで生成できるとしている。",
+    "whatEn": "Proposes DiffTSST, a diffusion-based framework that disentangles a time series into content and style representations via convolutional encoders and recombines them through a self-supervised attention-based diffusion process for conditional generation of style-transferred samples.",
+    "novel": "著者らは、時系列に対するスタイル転送手法は視覚や言語に比べて未整備であるという問題意識に基づき、自己教師ありの注意機構付き拡散過程によって内容とスタイルを分離する手法を主張している。さらに、データ拡張が少データ環境での異常検知を改善することも実用的な価値として示している。",
+    "novelEn": "The authors address the limited development of style transfer for time series by proposing a self-supervised attention-based diffusion process that disentangles content and style, and they show that data augmentation with the method improves anomaly detection in data-scarce regimes.",
+    "method": "畳み込みエンコーダによって時系列を内容表現とスタイル表現に分解し、自己教師ありの注意機構付き拡散過程によって再結合する。推論時には、二つの異なる系列からそれぞれ内容とスタイルを抽出し、新規サンプルを条件付きで生成する。",
+    "methodEn": "Convolutional encoders decompose a series into content and style representations, which are recombined via a self-supervised attention-based diffusion process; at inference, content and style are extracted from two distinct series to condition the generation of novel samples.",
+    "validation": "定性的および定量的に効果的なスタイル転送を示したと報告している。また、DiffTSSTによるデータ拡張が、データが少ない環境での異常検知を改善することも示したとしている。",
+    "validationEn": "Reported as demonstrating effective style transfer both qualitatively and quantitatively, and as showing that data augmentation with DiffTSST improves anomaly detection in data-scarce regimes.",
+    "discussion": "アブストラクトには定量指標の具体的な値、比較対象の手法、使用したデータセット、異常検知の改善幅は記載されていない。また、手法名がタイトル（DiffStyleTS）と本文（DiffTSST）とで異なって表記されている。",
+    "discussionEn": "The abstract gives no quantitative metric values, baseline methods, datasets, or magnitude of the anomaly detection improvement. It also uses different names for the method in the title (DiffStyleTS) and in the body (DiffTSST).",
+    "abstractJa": "スタイル転送は、ある信号の内容と別の信号のスタイルを組み合わせるものである。これはデータ拡張やシナリオシミュレーションなどの応用を支え、データの少ない領域で機械学習モデルの汎化を助ける。視覚や言語の分野ではスタイル転送の手法が十分に発展している一方、時系列データに対する手法は依然として限られている。本研究では、畳み込みエンコーダによって時系列を内容表現とスタイル表現に分解し、自己教師ありの注意機構付き拡散過程によってそれらを再結合する拡散ベースの枠組みDiffTSSTを提案する。推論時には、エンコーダが二つの異なる系列から内容とスタイルをそれぞれ抽出し、スタイル転送を実現するために新規サンプルを条件付きで生成することができる。定性的および定量的な評価により、DiffTSSTが効果的なスタイル転送を達成することを示す。さらに、DiffTSSTによるデータ拡張が、データの少ない環境における異常検知を改善することを示し、実世界での有用性を検証する。",
+    "nextReads": [
+      {"label": "Denoising Diffusion Probabilistic Models (2020)", "id": "2006.11239"},
+      {"label": "A Neural Algorithm of Artistic Style (2015)", "id": "1508.06576"},
+      {"label": "Time Series Data Augmentation for Deep Learning: A Survey (2021)", "id": null}
+    ]
+  },
+  "2510.11296v3": {
+    "titleJa": "ΔEnergy：視覚言語アライメント中のエネルギー変化の最適化によるOOD検知とOOD汎化の同時改善",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知・汎化",
+    "taskEn": "OOD Detection and Generalization",
+    "proposedMethod": "ΔEnergy",
+    "datasets": [],
+    "what": "視覚言語モデル（VLM）において、分布外（OOD）データの検知と、共変量シフト下でのOOD汎化を同時に向上させることを目指し、視覚言語モダリティを再整列させた際のエネルギー変化に基づく新しいOODスコアΔEnergyと、それを用いた統一的なファインチューニング枠組みを提案している。",
+    "whatEn": "Proposes ΔEnergy, a new OOD score based on the energy change when re-aligning vision-language modalities, together with a unified fine-tuning framework that aims to improve both OOD detection and OOD generalization of VLMs.",
+    "novel": "著者らは、閉集合データにおいて視覚言語モダリティを再整列させた際に観察される大きなエネルギー変化をOOD検知スコアとして用いることで、従来のエネルギーベースのスコアを上回ると主張している。さらに、同じ最適化によって共変量シフト下のOOD汎化も改善できるとしている。",
+    "novelEn": "The authors claim that the substantial energy change observed in closed-set data when re-aligning vision-language modalities yields an OOD score (ΔEnergy) that significantly outperforms the vanilla energy score, and that the same optimization also improves OOD generalization under covariate shift.",
+    "method": "最大コサイン類似度を低い値まで下げるように視覚言語モダリティを再整列させた際のエネルギー変化を、OOD検知に用いる。さらに、ΔEnergyの下界を最大化するEBMによりファインチューニングを行い、OOD検知と汎化を同時に改善するとしている。",
+    "methodEn": "ΔEnergy measures the energy change under vision-language re-alignment that reduces the maximum cosine similarity; a fine-tuning objective maximizes a lower bound on ΔEnergy (EBM) to improve OOD detection and generalization jointly.",
+    "validation": "挑戦的なOOD検知および汎化のベンチマークでの広範な実験により優位性を示したと報告している。AUROCにおいて、最近の手法を10%から25%上回ったとしている。",
+    "validationEn": "Extensive experiments on challenging OOD detection and generalization benchmarks are reported to demonstrate superiority, with AUROC outperforming recent approaches by 10% to 25%.",
+    "discussion": "アブストラクトには使用したベンチマークの名称、基盤となるVLMの種類、計算コスト、ファインチューニングに用いるデータの構成は記載されていない。また、理論的な結果（EBMがOOD検知を高め、ドメイン一貫的なヘッセ行列を与えるという主張）が成り立つ前提条件も示されていない。",
+    "discussionEn": "The abstract does not name the benchmarks or base VLM, nor specify compute cost or the composition of fine-tuning data. It also does not state the assumptions under which the claimed theoretical results (EBM enhancing OOD detection and yielding a domain-consistent Hessian) hold.",
+    "abstractJa": "視覚言語モデル（VLM）の近年の手法は、下流タスクへの高速な適応において顕著な成功を収めている。実世界の下流タスクに適用する際、VLMは必然的に、学習分布内（ID）データと分布外（OOD）データの双方に遭遇する。OODデータには、共変量シフト（例：既知のクラスで画像のスタイルが変化するもの）と意味的シフト（例：テスト時に現れる未知のクラス）の両方がしばしば含まれる。このことから、共変量シフトを受けたOODデータに対するVLMの汎化能力を向上させるとともに、オープンセットにおける意味的シフトを受けたOODクラスを効果的に検出することの重要性が浮き彫りになる。本論文では、視覚言語モダリティを再整列させる際（具体的には、最大コサイン類似度を低い値まで直接下げる場合）に閉集合データで観察される大きなエネルギー変化に着想を得て、新しいOODスコアΔEnergyを導入する。ΔEnergyは、従来のエネルギーベースのOODスコアを大幅に上回り、OOD検知のためのより信頼性の高い手法を提供する。さらに、ΔEnergyは共変量シフト下のOOD汎化も同時に改善でき、これはΔEnergyの下界最大化（EBMと呼ぶ）によって達成される。EBMは、OOD検知を高めるだけでなく、OOD汎化の強い指標となるドメイン一貫的なヘッセ行列をもたらすことが理論的に証明されている。この知見に基づき、VLMのOOD汎化とOOD検知の双方における頑健性を向上させる統一的なファインチューニング枠組みを開発した。挑戦的なOOD検知および汎化のベンチマークでの広範な実験により、本手法の優位性が示され、AUROCにおいて最近のアプローチを10%から25%上回った。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": "2103.00020"},
+      {"label": "Learning to Prompt for Vision-Language Models (2022)", "id": "2109.01134"},
+      {"label": "Energy-based Out-of-distribution Detection (2020)", "id": null}
+    ]
+  },
+  "2510.11286v1": {
+    "titleJa": "スマートグリッド向けソフトウェア定義エネルギーネットワークにおけるエッジからクラウドへのComputations-as-a-Service",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "エッジ・クラウド計算最適化",
+    "taskEn": "Edge-to-Cloud Computation Offloading",
+    "proposedMethod": "SDEN",
+    "datasets": [],
+    "what": "電力網において、計算の配置場所がデータ発生源から離れることで生じる遅延とエネルギー浪費の課題に対し、5G URLLC、SDN、NFVを統合したソフトウェア定義エネルギーネットワーク（SDEN）により、エッジ・フォグ・クラウドの計算資源を横断するComputations-as-a-Service（CaaS）を提案している。",
+    "whatEn": "Proposes a Software Defined Energy Network (SDEN) for Computations-as-a-Service that unifies edge, fog, and cloud compute with 5G URLLC, SDN, and NFV to co-optimize energy, latency, and reliability in smart grids.",
+    "novel": "著者らは、知る限り初めてのCaaS向けSDENの提案であるとし、エッジ専用またはクラウド専用の既存方式とは異なり、分散した電力網の計算資源を単一のプログラマブルな基盤として統合する点を主張している。",
+    "novelEn": "The authors state that, to their knowledge, this is the first SDEN for CaaS, unifying fragmented grid compute into a single programmable substrate unlike prior edge-only or cloud-only schemes.",
+    "method": "URLLC制約の下で計算配置と通信容量を結合したタスクオフロードの定式化と、実行可能性を保つ軽量な貪欲ヒューリスティックを用いる。階層的なAIパイプライン（エッジでは反応的、フォグでは予測的、クラウドでは戦略的）を構成し、プライバシーを保護する連合学習のGNNにより故障検出とマイクログリッドの協調を行う。",
+    "methodEn": "A joint task-offloading formulation couples computation placement with network capacity under URLLC constraints, solved with a feasibility-preserving greedy heuristic; a tiered AI pipeline (reactive at the edge, predictive in the fog, strategic in the cloud) uses privacy-preserving federated GNNs for fault detection and microgrid coordination.",
+    "validation": "アブストラクトでは、定量的な評価結果や実験条件は示されていない。貪欲ヒューリスティックが最適なエネルギーと遅延のトレードオフに近い性能を示すと述べるにとどまる。",
+    "validationEn": "The abstract does not present quantitative results or an experimental setup; it only states that the heuristic closely tracks optimal energy and latency trade-offs.",
+    "discussion": "アブストラクトには、実装環境、評価に用いたシミュレーションまたは実測データ、フェデレーテッドGNNによる故障検出の精度、実運用上の課題は記載されていない。",
+    "discussionEn": "The abstract does not describe the implementation environment, the simulation or measured data used for evaluation, the fault-detection accuracy of the federated GNNs, or operational deployment challenges.",
+    "abstractJa": "現代の電力網は、データが発生する場所と処理できる場所の間に深刻な不一致を抱えている。保護リレー、EV（電気自動車）の充電、分散型再生可能エネルギーは、エッジでのミリ秒単位の分析を求める一方、電力を多く消費する処理は遠方のクラウドに置かれがちであり、リアルタイムの期限を逃したり電力を浪費したりしている。我々はこれに対し、5G URLLC（超高信頼低遅延通信）、SDN（ソフトウェア定義ネットワーク）、NFV（ネットワーク機能仮想化）を統合し、エッジ、フォグ、クラウドの計算を一体化してエネルギー、遅延、信頼性をエンドツーエンドで同時最適化する、CaaS（Computations-as-a-Service）向けの SDEN（ソフトウェア定義エネルギーネットワーク）を、知る限り初めて提案する。本研究の貢献は三つある。第一に、URLLCの制約の下で計算配置と通信容量を結合する、共同タスクオフロードの定式化である。第二に、実行可能性を保ちつつ軽量でスケールする貪欲ヒューリスティックであり、最適なエネルギーと遅延のトレードオフに近い性能を示す。第三に、階層化されたAIパイプラインであり、エッジでは反応的、フォグでは予測的、クラウドでは戦略的に動作し、故障検出とマイクログリッドの協調のための、プライバシーを保護する連合型GNN（グラフニューラルネットワーク）を含む。エッジのみ、あるいはクラウドのみに依存する従来方式とは異なり、SDENは分散した電力網の計算資源を単一のプログラマブルな基盤へと変え、信頼性が高くエネルギーを意識したリアルタイム分析を提供し、実用的でグリッド規模のCaaSに向けた、初のソフトウェア定義の道筋を確立する。",
+    "nextReads": [
+      {"label": "Semi-Supervised Classification with Graph Convolutional Networks (2016)", "id": "1609.02907"},
+      {"label": "Federated Learning: Strategies for Improving Communication Efficiency (2016)", "id": "1610.05492"},
+      {"label": "Software-Defined Networking: A Comprehensive Survey (2015)", "id": null}
+    ]
+  },
+  "2510.11203v1": {
+    "titleJa": "TraceAegis：階層的・行動的異常検知によるLLMベースエージェントの保護",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TraceAegis",
+    "datasets": [
+      "TraceAegis-Bench"
+    ],
+    "what": "LLMベースのエージェントがツール汚染や悪意ある指示などの攻撃に対して脆弱である課題に対し、実行トレースから階層構造と制約付きの行動ルールを構築し、異常な挙動を検知するprovenance（来歴）ベースの分析枠組みTraceAegisを提案している。",
+    "whatEn": "Proposes TraceAegis, a provenance-based analysis framework that builds a hierarchical structure and constrained behavioral rules from LLM agent execution traces to detect anomalous behaviors caused by attacks such as tool poisoning and malicious instructions.",
+    "novel": "著者らは、事前に定義したルールに依存する従来の安全対策は網羅性に欠け偽陰性を生むという問題に対し、ソフトウェアシステムのセキュリティの発想を取り入れ、正常な挙動を実行トレースから自動的に抽象化する点を主張している。",
+    "novelEn": "The authors claim that, inspired by software system security, deriving normal agent behavior automatically from execution traces avoids the manual effort and coverage gaps of hand-written rules that lead to false negatives.",
+    "method": "実行トレースから安定した実行単位を抽出して階層構造を構築し、それらを、タスクを完了するために必要な条件を規定する制約付きの行動ルールに要約する。実行トレースを、階層的制約と行動的制約の双方に照らして検証する。",
+    "methodEn": "Stable execution units are abstracted into a hierarchical structure and summarized into constrained behavioral rules that specify the conditions required to complete a task; execution traces are validated against both hierarchical and behavioral constraints.",
+    "validation": "医療と企業の調達という二つのシナリオを含むTraceAegis-Benchで評価し、強い性能を示して異常な挙動の大部分を特定できたと報告している。各シナリオには1,300件の正常な挙動と300件の異常な挙動が含まれる。",
+    "validationEn": "Evaluated on TraceAegis-Bench, which covers healthcare and corporate procurement scenarios with 1,300 benign and 300 abnormal behaviors per scenario; the authors report strong performance and identification of the majority of abnormal behaviors.",
+    "discussion": "アブストラクトには具体的な検出率、ベースラインとの比較、誤検知率、計算オーバーヘッドは記載されていない。「大部分」と述べられるのみで、見逃された異常の内容や特徴についての記述もない。",
+    "discussionEn": "The abstract gives no specific detection rates, baseline comparisons, false-positive rates, or computational overhead. It only states that the majority of abnormal behaviors were identified and does not characterize the missed cases.",
+    "abstractJa": "LLMベースのエージェントは、実世界の応用において有望な適応性を示してきた。しかし、これらのエージェントは、ツール汚染や悪意ある指示などの幅広い攻撃に対して依然として脆弱であり、実行の流れを損ない、データ漏洩や金銭的損失といった深刻な結果を招きかねない。既存の研究は一般に、特定のルールを事前に定義し、実行時にそれを適用することでこうした異常を緩和しようとしてきた。しかし、包括的なルールを設計することは難しく、大きな手作業を要し、それでもなお偽陰性につながる欠落が残る。エージェントシステムが複雑なソフトウェアシステムへと進化するにつれ、我々はソフトウェアシステムのセキュリティの発想を取り入れ、エージェントの実行トレースを活用して潜在的な異常を検出する、来歴（provenance）ベースの分析枠組みTraceAegisを提案する。具体的には、TraceAegisは階層構造を構築し、正常なエージェントの挙動を特徴づける安定した実行単位を抽象化する。これらの単位は、タスクを完了するために必要な条件を規定する制約付きの行動ルールへと要約される。実行トレースを階層的制約と行動的制約の双方に照らして検証することで、TraceAegisは異常な挙動を効果的に検出できる。TraceAegisの有効性を評価するため、医療と企業の調達という二つの代表的なシナリオを対象とするデータセットTraceAegis-Benchを導入する。各シナリオには1,300件の正常な挙動と300件の異常な挙動が含まれ、異常はエージェントの実行順序に違反するか、実行系列の意味的一貫性を破るものである。実験結果は、TraceAegisがTraceAegis-Bench上で強い性能を示し、異常な挙動の大部分を特定できることを示している。",
+    "nextReads": [
+      {"label": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (2023)", "id": "2302.12173"},
+      {"label": "Deep Learning for Anomaly Detection: A Survey (2019)", "id": "1901.03407"},
+      {"label": "Isolation Forest (2008)", "id": null}
+    ]
+  },
+  "2510.11141v1": {
+    "titleJa": "時系列異常検知のための予測ベース枠組み：Numenta Anomaly Benchmark（NAB）でのベンチマーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Numenta Anomaly Benchmark (NAB)"
+    ],
+    "what": "古典的手法（Holt-Winters、SARIMA）と深層学習（LSTM、Informer）を、共通の残差ベースの検知インターフェースのもとで統合した予測ベースの時系列異常検知フレームワークを提案し、NABでの体系的なベンチマーク評価を行っている。",
+    "whatEn": "Presents a forecasting-based time series anomaly detection framework that unifies classical methods (Holt-Winters, SARIMA) and deep learning models (LSTM, Informer) under a residual-based detection interface, with systematic benchmarking on the Numenta Anomaly Benchmark.",
+    "novel": "著者らは、NAB全体（58データセット、7カテゴリ）にわたる初の完全な評価を実施したと主張している。また、予測モデルをどう選ぶべきかについて、エビデンスに基づく指針を提示している。",
+    "novelEn": "The authors claim the first complete evaluation on the Numenta Anomaly Benchmark (58 datasets, 7 categories) and provide evidence-based guidance on which forecasting model to use in which setting.",
+    "method": "前処理（正規化、STL分解）、四つの予測モデル、四つの検知手法からなるモジュラー型のパイプラインにより、予測残差に基づいて異常を検出する。予測の指標（MAE、RMSE、PCC）と検知の指標（適合率、再現率、F1、AUC）の双方で評価する。",
+    "methodEn": "A modular pipeline with preprocessing (normalization, STL decomposition), four forecasting models, and four detection methods flags anomalies from forecast residuals, evaluated with forecasting metrics (MAE, RMSE, PCC) and detection metrics (Precision, Recall, F1, AUC).",
+    "validation": "58データセットに対して232回のモデル学習と464回の検知評価を実施し、成功率100%を達成したと報告している。LSTMが最も良い性能（F1 0.688、データセットの81%で1位または2位）を示し、Informerは学習時間を約30%短縮しつつF1 0.683と競争力のある精度を示したとされる。検知手法間のF1の差（0.621〜0.688）は、予測モデル間の差（0.344〜0.688）より小さいと報告している。",
+    "validationEn": "Across 58 datasets, 232 training runs and 464 detection evaluations are reported with a 100% success rate. LSTM achieves the best performance (F1 0.688, ranking first or second on 81% of datasets), and Informer is competitive (F1 0.683) with about 30% faster training. Differences between detection methods (F1 0.621–0.688) are reported as smaller than differences between forecasting models (F1 0.344–0.688).",
+    "discussion": "アブストラクトは、予測モデルの品質が検知性能を支配すると主張している。一方で、NAB以外のデータや実運用での検証については述べておらず、合成データと実データの間の差についての具体的な数値も限られている。古典的手法のコストに関する記述は判読が難しい。",
+    "discussionEn": "The abstract argues that forecasting quality dominates detection performance, but does not discuss validation beyond NAB or in production deployments, and gives limited numeric detail on the gap between synthetic and real-world data. The description of the classical methods' cost reduction is ambiguous.",
+    "abstractJa": "時系列異常検知は現代のデジタルインフラにとって極めて重要であるが、既存の手法には体系的な横断的評価が欠けている。本研究では、古典的手法（Holt-Winters、SARIMA）と深層学習アーキテクチャ（LSTM、Informer）を、共通の残差ベースの検知インターフェースのもとで統合する、包括的な予測ベースの枠組みを提示する。我々のモジュラー型パイプラインは、前処理（正規化、STL分解）、四つの予測モデル、四つの検知手法、そして予測指標（MAE、RMSE、PCC）と検知指標（適合率、再現率、F1、AUC）による二重の評価を統合する。Numenta Anomaly Benchmark（58データセット、7カテゴリ）について、232回のモデル学習と464回の検知評価を行い、成功率100%で初の完全な評価を実施した。LSTMは最良の性能（F1: 0.688、データセットの81%で1位または2位）と、複雑なパターンに対する例外的な相関（PCC: 0.999）を達成した。Informerは競争力のある精度（F1: 0.683）を、30%速い学習時間で提供する。古典的手法は単純な合成データでは完全な予測を達成し、原文では「60」と記された低いコストで動作するとされる（原文の数値表記は不明瞭である）。一方、実世界のデータセットでは2〜3低いF1スコアを示す。予測の品質が検知性能を支配しており、検知手法間の差（F1: 0.621〜0.688）は予測モデル間の差（F1: 0.344〜0.688）より小さい。本研究の知見は、エビデンスに基づく指針を提供する。複雑なパターンにはLSTM、効率が重要な導入にはInformer、単純な周期的データでリソースに制約がある場合には古典的手法を用いるべきである。完全な実装と結果は、今後の予測ベースの異常検知研究のためのベースラインを確立するものである。",
+    "nextReads": [
+      {"label": "The Numenta Anomaly Benchmark (2015)", "id": "1510.03336"},
+      {"label": "Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting (2021)", "id": "2012.07436"},
+      {"label": "Attention Is All You Need (2017)", "id": "1706.03762"}
+    ]
+  },
+  "2510.11084v1": {
+    "titleJa": "多変量時系列の正確な異常検知のための因果的分離表現学習",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CDRL4AD",
+    "datasets": [],
+    "what": "多変量時系列における異常を検知し、その因果関係を特定するために、時間的異種グラフを入力とし、異なる時間区間をまたぐ因果関係を推論して潜在変数を因果要因へ分離するCDRL4AD（因果的分離表現学習による異常検知）を提案している。",
+    "whatEn": "Proposes CDRL4AD, a causally disentangled representation learning approach for anomaly detection in multivariate time series, which uses a temporal heterogeneous graph as input and infers causal relationships across different time periods to detect anomalies and identify their causes.",
+    "novel": "著者らは、グラフ表現学習が捉えるのは特徴量間の相関にとどまり、異なる時間区間をまたぐ因果関係を明示的に推論できないという既存手法の限界を指摘している。そのうえで、因果過程を入力の設計に組み込み、潜在変数を対応する因果要因に分離する点を新規性として主張している。",
+    "novelEn": "The authors point out that existing graph-based representations capture feature correlations but do not explicitly infer causal relationships across time periods; CDRL4AD addresses this by building the causal process into the input and disentangling latent variables into causal factors.",
+    "method": "因果過程を時間的異種グラフとして入力に設計し、表現学習により異なる時間区間の因果関係を識別する。同時に潜在変数を分離し、対応する因果因子を推論する。",
+    "methodEn": "The causal process is designed as a temporal heterogeneous graph input; the representation identifies causal relationships across time periods and disentangles latent variables to infer the corresponding causal factors.",
+    "validation": "実世界のデータセットでの実験により、精度と根本原因分析の両面で最先端手法を上回ったと報告している。ハイパーパラメータ感度と時間計算量の分析、ならびに専門家が異常の根本原因を診断するのを支援する事例研究も行ったとしている。",
+    "validationEn": "Experiments on real-world datasets are reported to outperform state-of-the-art methods in both accuracy and root cause analysis, with hyperparameter sensitivity and time complexity analyzed, and a case study showing how the approach assists human experts in diagnosing root causes.",
+    "discussion": "アブストラクトには使用したデータセットの名称、具体的な精度の値、事例研究の詳細、計算コストの数値は記載されていない。推定された因果関係の妥当性をどのように検証したかも明示されていない。",
+    "discussionEn": "The abstract does not name the datasets, give specific accuracy values or case study details, or quantify computational cost. It also does not describe how the inferred causal relationships were validated.",
+    "abstractJa": "複雑な因果関係を分離することは、異常を正確に検知するために重要である。多変量時系列解析において、データ変数間の動的な相互作用は時間とともに変化し、因果関係の解釈を複雑にする。従来の手法は、教師なし設定において変数間の統計的独立性を仮定していたが、近年の手法はグラフ表現学習により特徴量の相関を捉えている。しかし、それらの表現は、異なる時間区間にわたる因果関係を明示的に推論することができない。この問題を解決するため、我々は異常を検知し、多変量時系列における因果関係を特定するCDRL4AD（Causally Disentangled Representation Learning for Anomaly Detection）を提案する。第一に、因果過程をモデルの入力として、時間的異種グラフおよび因果関係として設計する。第二に、我々の表現は異なる時間区間にわたる因果関係を識別し、潜在変数を分離して対応する因果因子を推論する。第三に、実世界のデータセットでの実験により、CDRL4AD が精度と根本原因分析において最先端手法を上回ることを示す。第四に、モデル分析によりCDRL4ADのハイパーパラメータ感度と時間計算量を検証する。最後に、事例研究を行い、本手法が人間の専門家による異常の根本原因の診断をどのように支援するかを示す。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)", "id": "2110.02642"},
+      {"label": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (2021)", "id": "2106.06947"},
+      {"label": "USAD: UnSupervised Anomaly Detection on Multivariate Time Series (2020)", "id": null}
+    ]
+  },
+  "2510.11028v1": {
+    "titleJa": "ゼロショット異常検知の強化：カスケード型プロンプトによるCLIP-SAM協調",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Zero-shot Anomaly Segmentation",
+    "proposedMethod": "CLIP-SAM",
+    "datasets": [
+      "VisA"
+    ],
+    "what": "産業用異常検知におけるゼロショット異常領域セグメンテーションのため、CLIPの異常局在化能力とSAMの境界認識能力を組み合わせた二段階の枠組みを提案している。",
+    "whatEn": "Proposes a two-stage framework for zero-shot anomaly segmentation in industrial anomaly detection that combines CLIP's anomaly localization capability with SAM's boundary perception ability.",
+    "novel": "著者らは、(1) CLIPとSAMを協調させて正例・負例の点プロンプトを生成し、SAMが物体全体ではなく異常領域を切り出すよう誘導する点（Co-Feature Point Prompt Generation）、(2) カスケード型のプロンプトを軽量なSAMデコーダに組み合わせ、粗い境界や孤立したノイズを改善する点（CPS）を新規性として主張している。",
+    "novelEn": "The authors claim novelty in (1) co-feature point prompt generation (PPG), in which CLIP and SAM jointly generate positive and negative point prompts to steer SAM toward anomalous regions rather than whole objects, and (2) Cascaded Prompts for SAM (CPS), which refines rough boundaries and isolated noise through a lightweight SAM decoder.",
+    "method": "CLIPとSAMが協調して正例・負例の点プロンプトを生成するPPGモジュールと、ハイブリッドプロンプトをSAMの軽量デコーダにカスケード接続して異常領域を精密に分割するCPSモジュールから構成される。",
+    "methodEn": "A Point Prompt Generation (PPG) module uses CLIP and SAM collaboratively to produce positive and negative point prompts; a Cascaded Prompts for SAM (CPS) module feeds hybrid prompts into SAM's lightweight decoder for precise segmentation of anomalous regions.",
+    "validation": "複数のデータセットで一貫した実験を行い、ゼロショット異常領域セグメンテーションで最先端の結果を得たと報告している。VisAデータセットでは、F1-maxとAPの指標においてそれぞれ最先端手法を10.3%、7.7%上回ったとしている。",
+    "validationEn": "Consistent experiments across multiple datasets are reported to achieve state-of-the-art zero-shot anomaly segmentation results; on the VisA dataset the method outperforms state-of-the-art methods by 10.3% in F1-max and 7.7% in AP.",
+    "discussion": "アブストラクトには明示的な制約事項の記載はない。定量的な結果はVisAデータセットに関するものに限られ、計算コストや失敗事例についても記述されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations. Quantitative results are given only for the VisA dataset, and computational cost and failure cases are not described.",
+    "abstractJa": "近年、基盤モデルが示す強力な汎化能力は、ゼロショット異常領域セグメンテーションのタスクに新たな解決策をもたらしている。しかし、これらの基盤モデルを下流タスクに対して正しく導くことは依然として課題である。本論文では、産業用異常検知におけるゼロショット異常領域セグメンテーションのための新しい二段階の枠組みを提案する。この枠組みは、CLIPの優れた異常局在化能力と、SAMの境界認識能力を効果的に活用する。(1) SAMが物体全体を切り出そうとする傾向を緩和するために、Co-Feature Point Prompt Generation（PPG）モジュールを提案する。このモジュールはCLIPとSAMを協調的に利用して正例および負例の点プロンプトを生成し、SAMが物体全体ではなく異常領域を切り出すように誘導する。(2) SAMのセグメンテーション結果をさらに最適化し、粗い境界や孤立したノイズを緩和するために、SAM向けのカスケード型プロンプト（CPS）モジュールを導入する。このモジュールは、軽量なSAMデコーダにハイブリッドプロンプトをカスケード接続し、異常領域の精密なセグメンテーションを実現する。複数のデータセットにわたる一貫した実験的検証により、本手法がゼロショット異常領域セグメンテーションにおいて最先端の結果を達成することが示されている。特に注目すべきは、Visaデータセットにおける性能であり、F1-maxおよびAPの指標でそれぞれ最先端手法を10.3%および7.7%上回っている。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": "2103.00020"},
+      {"label": "Segment Anything (2023)", "id": "2304.02643"},
+      {"label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)", "id": null}
+    ]
+  }
+}

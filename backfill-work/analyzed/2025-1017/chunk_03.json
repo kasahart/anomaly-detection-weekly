@@ -1,0 +1,278 @@
+{
+  "2510.13643v3": {
+    "titleJa": "視覚基盤モデルによる敵対的に頑健な少数ショット異常検知",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "異常検知",
+    "taskEn": "Few-Shot Anomaly Detection",
+    "proposedMethod": "DistanceProbe / PatchShift / FeaturePurifier",
+    "datasets": [
+      "MVTec-AD",
+      "VisA",
+      "MPDD"
+    ],
+    "what": "DINOv2などの視覚基盤モデルの凍結パッチ特徴量に対するk近傍（k-NN）スコアリングによる少数ショット異常検知を、敵対的攻撃に対して頑健にする手法を提案している。既存の頑健な異常検知は大量の正常学習データと特徴抽出器の敵対的学習を前提としており、凍結バックボーンと非パラメトリックなスコア器からなる少数ショット設定は未対応だったと位置づけている。",
+    "whatEn": "Proposes a method that makes few-shot anomaly detection (FSAD) based on k-NN scoring over frozen patch features from vision foundation models such as DINOv2 robust to adversarial attacks. The authors note that existing robust methods assume large normal training sets and adversarial training of the feature extractor, leaving the frozen-backbone few-shot regime unaddressed.",
+    "novel": "著者らは、k近傍メモリバンク型検知器に適応させた白箱攻撃フレームワークを構築し、バックボーンに対して学習不要な敵対的頑健FSAD手法を導入した点を主張している。また、正常な参照サポート画像のみを用いる入力・特徴の二段階防御を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in a white-box attack framework adapted to k-NN memory-bank detectors and a training-free (with respect to the backbone) adversarially robust FSAD method whose two-level defense uses only the normal reference support images.",
+    "method": "非パラメトリックなk-NN距離を回帰により凍結特徴量から予測する軽量MLP「DistanceProbe」を、勾配ベース攻撃の微分可能な代理として用いる。防御は入力側の「PatchShift」（ランダムピクセルシフトと要素ごとの中央値プーリングによる複数視点のスコア集約）と特徴側の「FeaturePurifier」（摂動特徴を正常特徴多様体へ戻す残差MLP）からなる。",
+    "methodEn": "A lightweight MLP, DistanceProbe, is trained by regression to predict per-patch k-NN distances from frozen features, serving as a differentiable proxy for gradient-based attacks. The two-level defense combines PatchShift, which applies random pixel shifts and element-wise median pooling across shifted views at the input, and FeaturePurifier, a residual MLP that projects perturbed features back toward the clean feature manifold.",
+    "validation": "MVTec-AD、VisA、MPDDのk=4ショット設定での実験により、無防御の攻撃を受けたベースラインに対して画像レベルAUROCで約27%、画素レベルPROで約51%の改善を報告している。クリーン精度の低下は3%以内、画素レベルAUROCは全ショット敵対的学習ベースラインに匹敵し、適応的攻撃下でも性能が保たれたとしている。",
+    "validationEn": "Experiments on MVTec-AD, VisA, and MPDD at k=4 shots report about 27% image-level AUROC and 51% pixel-level PRO gains over the undefended attacked baseline, clean accuracy within 3%, pixel-level AUROC comparable to full-shot adversarially trained baselines, and performance holding under an adaptive attack.",
+    "discussion": "アブストラクトは「様々な敵対的設定」としか述べておらず、個々の攻撃条件や適応的攻撃の詳細、計算コストは記載されていない。提示された改善率はいずれも攻撃を受けた無防御ベースラインに対するものである。",
+    "discussionEn": "The abstract refers only to 'various adversarial settings' without specifying them, and does not give adaptive attack details or computational cost. All reported gains are relative to the undefended attacked baseline.",
+    "abstractJa": "DINOv2などの視覚基盤モデルは、凍結されたパッチ特徴量に対する単純な非パラメトリックのk近傍（k-NN）スコアリングによって、強力な少数ショット異常検知（FSAD）を可能にする。既存の頑健な異常検知手法は、大規模な正常クラス学習セットと特徴抽出器の敵対的学習を前提としている。凍結されたバックボーンと非パラメトリックなスコア器から構成される少数ショット設定は、広く展開されているにもかかわらず、これまで未対応のままであった。我々は、k-NNメモリバンク型検知器に適応させた白箱攻撃フレームワークを開発し、バックボーンに対して学習不要な、敵対的に頑健なFSAD手法を導入する。非パラメトリックなスコア器に対する勾配ベース攻撃に必要な微分可能な代理関数を提供するため、凍結特徴量から各パッチのk-NN距離を回帰により直接予測するよう学習させた軽量MLPであるDistanceProbe（DP）を導入する。さらに、正常な参照サポート集合の画像のみを用いて動作する二段階の組み合わせ防御を提案する。入力レベルでは、PatchShift（PS）がランダムなピクセルシフトを適用し、敵対的摂動がエンコーダのパッチグリッドと整合しないことを利用して、複数のシフトされた視点にわたるスコアを要素ごとの中央値プーリングによって集約する。特徴レベルでは、クリーンおよび敵対的に拡張された支持特徴量で学習させた軽量な残差MLPであるFeaturePurifier（FP）を用い、摂動された表現をクリーンな特徴多様体へ戻すよう射影する。様々な敵対的設定での包括的な実験により、本手法が頑健な検知と局在化を示し、k=4ショットにおいてMVTec-AD、VisA、MPDDにわたり、攻撃を受けた無防御ベースラインに対して画像レベルAUROCで約27%、画素レベルPROで約51%の性能向上を達成し、クリーン精度を3%以内に保ち、画素レベルAUROCにおいては全ショットの敵対的学習ベースラインに匹敵し、適応的攻撃下でも性能を維持することを示す。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "DINOv2: Learning Robust Visual Features without Supervision (2023)",
+        "id": "2304.07193"
+      },
+      {
+        "label": "Adversarial Examples Are Not Bugs, They Are Features (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2510.13925v1": {
+    "titleJa": "IoTトラフィックの包括的解釈のためのLLMベースAIエージェントフレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "トラフィック解釈",
+    "taskEn": "Network Traffic Interpretation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IoTネットワークの生パケットキャプチャを構造化・意味付けされた表現に変換し、特徴抽出、Transformerベースの異常検知、要約、脅威情報付与、検索拡張型の質問応答を統合するLLMベースのAIエージェントフレームワークを提案している。",
+    "whatEn": "Presents an LLM-powered AI agent framework that converts raw IoT packet captures into structured, semantically enriched representations, integrating feature extraction, transformer-based anomaly detection, packet and flow summarization, threat intelligence enrichment, and retrieval-augmented question answering.",
+    "novel": "著者らは、孤立した検知ではなく、振る舞い・プロトコル・文脈を横断的に解釈する包括的な枠組みを示した点を主張している。また、語彙検索と意味検索を再順位付けと組み合わせたハイブリッド検索が、密ベクトルのみの検索よりも生成結果を改善することを示した点を挙げている。",
+    "novelEn": "The authors claim novelty in a holistic, cross-layer interpretation framework for IoT traffic rather than isolated detection, and report that hybrid retrieval combining lexical and semantic search with reranking outperforms dense-only retrieval.",
+    "method": "生パケットを特徴抽出・要約し、脅威インテリジェンスで補強したうえで検索可能な形で索引化する。LLM駆動のエージェントが、索引化されたトラフィック成果物を対象に推論し、証拠を組み立てて人間が読める解釈を生成する。",
+    "methodEn": "Raw packets are processed through feature extraction and summarization, enriched with threat intelligence, and indexed for retrieval. An LLM-guided agent reasons over the indexed artifacts, assembling evidence to produce human-readable interpretations.",
+    "validation": "複数のIoTキャプチャと6種のオープンモデルを用いた評価で、ハイブリッド検索がBLEU、ROUGE、METEOR、BERTScoreを密ベクトル検索のみより大きく改善したと報告している。システムプロファイリングでは、CPU、GPU、メモリの負荷が低いことも示している。",
+    "validationEn": "Evaluation on multiple IoT captures with six open models reports that hybrid retrieval substantially improves BLEU, ROUGE, METEOR, and BERTScore over dense-only retrieval, with low CPU, GPU, and memory overhead in system profiling.",
+    "discussion": "アブストラクトには、使用したキャプチャの内容、6種のモデル名、異常検知器の具体的な構成や精度、また生成された解釈の正確性を人手で検証した結果は記載されていない。評価指標は生成文の類似度であり、検知性能そのものの評価ではない。",
+    "discussionEn": "The abstract does not name the captures or the six models, nor give detection accuracy for the transformer-based detector or human verification of generated interpretations. The reported metrics measure text similarity rather than detection performance.",
+    "abstractJa": "インターネット・オブ・シングズ（IoT）ネットワークは、正常な活動と潜在的な脅威の双方を反映する多様で大量のトラフィックを生成する。そのようなテレメトリから意味のある知見を得るには、孤立した検知ではなく、振る舞い、プロトコル、文脈にわたるクロスレイヤーの解釈が必要である。本研究では、生のパケットキャプチャを、対話的分析のための構造化され意味的に拡張された表現へと変換する、LLM駆動のAIエージェントフレームワークを提示する。本フレームワークは、特徴抽出、Transformerベースの異常検知、パケットおよびフローの要約、脅威インテリジェンスによる拡張、検索拡張型の質問応答を統合している。大規模言語モデルに導かれたAIエージェントは、索引化されたトラフィック成果物に対して推論を行い、正確で人間が読める解釈を生成するための証拠を組み立てる。複数のIoTキャプチャと6種のオープンモデルを用いた実験的評価により、語彙検索と意味検索を再順位付けと組み合わせたハイブリッド検索が、密ベクトル検索のみと比べてBLEU、ROUGE、METEOR、BERTScoreの結果を大幅に改善することが示された。システムプロファイリングからは、CPU、GPU、メモリのオーバーヘッドが低いことも示され、本フレームワークがIoTネットワークトラフィックの包括的かつ効率的な解釈を達成することが実証された。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Network Intrusion Detection: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models for Cyber Security: A Systematic Literature Review (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2510.16017v1": {
+    "titleJa": "InfraGPT スマートインフラ：都市インフラの欠陥検出と管理のためのエンドツーエンドVLMフレームワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "InfraGPT",
+    "datasets": [],
+    "what": "街頭CCTV映像からYOLO系検出器で道路の穴・ひび割れ・漏水などを検出し、その結果を視覚言語モデル（VLM）に渡して、補修作業に使える構造化JSON形式の行動計画を生成するパイプラインを提案している。",
+    "whatEn": "Proposes a pipeline that uses street CCTV streams for multi-defect detection and segmentation with the YOLO family of detectors, then passes the detections to a vision-language model that generates a structured JSON action plan for maintenance crews.",
+    "novel": "著者らは、個別の欠陥種別ごとに分かれていた既存の自動化システムや非構造化された出力に対し、CCTV映像から複数種類の欠陥を検出し、補修担当者が直接使える構造化された行動計画を生成する一貫したパイプラインを示した点を主張している。",
+    "novelEn": "The authors claim novelty in an end-to-end pipeline that covers multiple defect types from CCTV video and turns detections into structured, directly actionable maintenance plans, in contrast to single-defect systems or unstructured outputs.",
+    "method": "YOLO系の物体検出器で道路の穴、ひび割れ、漏水を検出・セグメンテーションし、その結果を視覚言語モデルに入力する。VLMは事故説明、推奨工具、寸法、補修計画、緊急警告を含むJSON形式の計画を出力する。",
+    "methodEn": "YOLO-family detectors perform detection and segmentation of potholes, cracks, and leaks, and the detections are fed to a vision-language model that outputs a JSON plan including incident description, recommended tools, dimensions, repair plan, and urgent alerts.",
+    "validation": "公開データセットと実際に撮影したCCTVクリップでの実験評価により、多様な欠陥を正確に識別し、一貫性のある要約を生成できることを示したと報告している。",
+    "validationEn": "Experimental evaluation on public datasets and captured CCTV clips is reported to show accurate identification of diverse defects and coherent summaries.",
+    "discussion": "アブストラクトは、都市全域への展開に向けた課題と今後の方向性に言及しているが、具体的な精度、使用データセットの名称、VLMの出力の正しさを人手で評価した結果は記載されていない。本研究は初期プロトタイプの設計である旨が示されている。",
+    "discussionEn": "The abstract mentions challenges and directions for city-wide scaling but does not give quantitative accuracy, dataset names, or human evaluation of the correctness of VLM outputs. It describes the work as an early prototype.",
+    "abstractJa": "スマートシティにおけるインフラは、ますます閉回路テレビ（CCTV）カメラのネットワークによって監視されるようになっている。道路、橋、トンネルには、公共の安全を脅かし、適時の補修を必要とするひび割れ、穴、漏液が生じる。手作業による点検は費用がかかり危険を伴い、既存の自動化システムは個々の欠陥種別にのみ対応するか、補修担当者を直接導くことのできない非構造化された出力しか提供しないことが多い。本論文は、街頭CCTVの映像ストリームを利用して、YOLOファミリーの物体検出器により複数の欠陥を検出・セグメンテーションし、その検出結果を場面を考慮した要約のために視覚言語モデル（VLM）に渡す包括的なパイプラインを提案する。VLMは、事故の説明、推奨工具、寸法、補修計画、緊急警告を含むJSON形式の構造化された行動計画を生成する。我々は、穴、ひび割れ、漏水の検出に関する文献をレビューし、QwenVLやLLaVAなどの大規模視覚言語モデルの最近の進展を強調し、初期プロトタイプの設計を記述する。公開データセットと撮影したCCTVクリップを用いた実験評価により、本システムが多様な欠陥を正確に識別し、一貫性のある要約を生成することが示される。最後に、本システムを都市全域での展開へと拡張するための課題と今後の方向性について議論する。",
+    "nextReads": [
+      {
+        "label": "YOLOv8-based Pothole and Crack Detection for Road Maintenance (2023)",
+        "id": null
+      },
+      {
+        "label": "LLaVA: Large Language and Vision Assistant (2023)",
+        "id": null
+      },
+      {
+        "label": "Visual Inspection of Civil Infrastructure with Deep Learning: A Review (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2510.13368v1": {
+    "titleJa": "クラウドサービスの異常検知のための対照学習ベース依存関係モデリング",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "クラウドサービス間の相互作用を依存グラフとして表現し、対照学習とグラフ畳み込みによって文脈を考慮したサービス表現を学習して異常を検知する手法を提案している。時間的一貫性制約により、短期的な変動やノイズの影響を抑えるとしている。",
+    "whatEn": "Proposes a dependency-modeling anomaly detection method for cloud services that abstracts service interactions into a dependency graph, uses graph convolution for context-aware representations, and applies contrastive learning with a temporal consistency constraint.",
+    "novel": "著者らは、依存関係のモデリングと対照学習を統合し、クラウドサービス異常検知のための完全な技術的解決策を提供したと主張している。また、時間ステップ間で表現の安定性を保つ時間的一貫性制約を設計した点を挙げている。",
+    "novelEn": "The authors claim that integrating dependency modeling with contrastive learning provides a complete technical solution for cloud service anomaly detection, with a temporal consistency constraint designed to keep representations stable across time steps.",
+    "method": "サービス間相互作用を依存グラフで表し、埋め込み関数で時間的・構造的特徴を抽出する。グラフ畳み込みで近傍情報を集約し、正例と負例の対を用いる対照学習で正常と異常の分離性を高める。対照損失と時間的一貫性損失を組み合わせて最適化する。",
+    "methodEn": "Service interactions are represented as a dependency graph, with embedding functions extracting temporal and structural features. Graph convolution aggregates neighborhood information, and contrastive learning on positive and negative pairs improves separability of normal and abnormal patterns. The contrastive and temporal consistency losses are optimized jointly.",
+    "validation": "公開データセットで、ハイパーパラメータ、環境、データ量に対する感度の観点から系統的に評価したと報告している。適合率、再現率、F1、AUCなどの主要指標で既存手法を大きく上回り、疎なラベル、監視ノイズ、トラフィック変動の下でも頑健性を保ったとしている。",
+    "validationEn": "Evaluated on public datasets from hyperparameter, environmental, and data sensitivity perspectives, the method is reported to significantly outperform existing methods on Precision, Recall, F1-Score, and AUC while remaining robust under sparse labeling, monitoring noise, and traffic fluctuations.",
+    "discussion": "アブストラクトは使用した公開データセットの名称、比較した既存手法の名称、具体的な数値を示していない。計算コストや、大規模な実運用環境での挙動についても記載はない。",
+    "discussionEn": "The abstract does not name the public datasets or the baselines, nor give numerical results. Computational cost and behavior in large-scale production environments are not stated.",
+    "abstractJa": "本論文は、クラウドサービス環境における複雑な依存関係と多様な異常パターンという課題に取り組み、対照学習を統合した依存関係モデリングおよび異常検知手法を提案する。本手法はサービス間の相互作用を依存グラフに抽象化し、埋め込み関数によって時間的および構造的特徴を抽出し、グラフ畳み込み機構を用いて近傍情報を集約することで、文脈を考慮したサービス表現を得る。続いて対照学習の枠組みを導入し、正例と負例の対を構成することで、表現空間における正常パターンと異常パターンの分離性を高める。さらに、時間ステップ間で表現の安定性を保ち、短期的な変動やノイズの影響を低減するための時間的一貫性制約を設計する。全体の最適化は対照損失と時間的一貫性損失を組み合わせ、多次元の特徴にわたって安定かつ信頼性の高い検知を実現する。公開データセットでの実験により、ハイパーパラメータ、環境、データの感度の観点から本手法を系統的に評価する。結果として、提案手法は適合率、再現率、F1スコア、AUCなどの主要指標において既存手法を大幅に上回り、ラベルが疎な場合、監視ノイズがある場合、トラフィックが変動する場合においても頑健性を維持することが示された。本研究は、依存関係モデリングと対照学習を統合することの有効性を検証し、クラウドサービスの異常検知のための完全な技術的解決策を提供し、複雑な環境において高い適応性と安定性を示すものである。",
+    "nextReads": [
+      {
+        "label": "Contrastive Learning of Visual Representations (2020)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Cloud Services: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Graph Convolutional Networks for Multivariate Time Series Anomaly Detection (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2510.13311v2": {
+    "titleJa": "表形式データ異常検知のための分離ベース球面アンサンブル表現",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ISER",
+    "datasets": [],
+    "what": "分離ベース手法を拡張し、超球の半径を局所密度の単調変換として用いるアンサンブル表現ISERを提案している。あわせて、理論的な異常参照パターンとの一致度でスコアを算出する方法と、Isolation Forestの改良を示している。",
+    "whatEn": "Proposes ISER (Isolation-based Spherical Ensemble Representations), which extends isolation-based methods by using hypersphere radii as a monotonic transform of local density, along with a similarity-based scoring method against a theoretical anomaly reference pattern and an enhancement of Isolation Forest.",
+    "novel": "著者らは、超球半径を密度の単調変換として用いる新しいアンサンブル表現と、理論的な異常参照パターンとの比較に基づく類似度スコアリングを新規性として主張している。線形時間・定数空間の計算量を維持しつつ、軸平行バイアスと局所異常検知の制約に対処する点も挙げている。",
+    "novelEn": "The authors claim novelty in ensemble representations using hypersphere radii as a monotonic transform of density, and a similarity-based score measuring pattern consistency against a theoretical anomaly reference, while retaining linear time and constant space complexity.",
+    "method": "ISERは超球の半径を用いて局所的な疎密を符号化するアンサンブル表現を構成する。スコアは、そのアンサンブル表現を理論的な異常参照パターンと比較して算出する。また、ISERの表現と調整した評価関数を用いてIsolation Forestを改良する。",
+    "methodEn": "ISER builds ensemble representations in which hypersphere radii encode local sparsity via a monotonic density transform. Scores are computed by comparing these representations with a theoretical anomaly reference pattern, and Isolation Forest is enhanced by applying ISER with an adapted scoring function.",
+    "validation": "20の実世界データセットでの包括的な実験により、ISERが12の最先端手法に対して競争力のある性能を示したと報告している。",
+    "validationEn": "Comprehensive experiments on 20 real-world datasets are reported to show ISER's competitive performance over 12 state-of-the-art methods.",
+    "discussion": "アブストラクトは、使用した20のデータセットや12の比較手法の名称、具体的な評価指標の数値を示していない。「競争力がある」という表現にとどまり、どの指標で優れるかは明示されていない。",
+    "discussionEn": "The abstract does not name the 20 datasets or the 12 baselines, nor report specific metric values. It only states 'competitive performance', without specifying the metrics on which ISER leads.",
+    "abstractJa": "教師なし表形式データの異常検知は、攻撃的言語の検出、ネットワークセキュリティ、品質管理など多岐にわたる応用を持つ重要な課題である。広範な研究があるにもかかわらず、既存の教師なし異常検知手法は、相反する分布の仮定、計算の非効率性、異なる種類の異常への対応困難さという根本的な課題に依然として直面している。これらの問題に対処するため、我々はISER（分離ベース球面アンサンブル表現）を提案する。これは、超球の半径を局所密度特性の単調変換として用いることで既存の分離ベース手法を拡張し、データセットサイズに対して線形時間かつ定数空間の計算量を維持する。ISERはアンサンブル表現を構成し、超球の半径が密度の単調変換を通じて局所的な疎性を符号化する。小さい半径は密な領域に、大きい半径は疎な領域に対応する。我々は、アンサンブル表現を理論的な異常参照パターンと比較することでパターンの一貫性を測定する、新しい類似度ベースのスコアリング手法を導入する。さらに、ISERを用いてIsolation Forestの性能を向上させ、スコアリング関数を適応させることで、軸平行バイアスおよび局所異常検知の制約に対処する。20の実世界データセットでの包括的な実験により、ISERが12の最先端手法に対して競争力のある性能を示すことが実証された。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Deep Isolation Forest for Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2510.16014v1": {
+    "titleJa": "STAR：状態認識アダプタによる異常検知のための時系列基盤モデルの強化",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "STAR",
+    "datasets": [],
+    "what": "時系列基盤モデル（TSFM）が離散的な状態変数を適切に扱えていない問題に対し、ファインチューニング段階で状態変数をモデルに組み込む、プラグアンドプレイ型の状態認識アダプタSTARを提案している。",
+    "whatEn": "Proposes STAR, a plug-and-play state-aware adapter that improves how time series foundation models handle discrete state variables during fine-tuning for multivariate time series anomaly detection.",
+    "novel": "著者らは、状態変数を数値変数と同一に扱う既存のTSFMの問題を指摘し、状態変数の分類的な性質と条件としての役割を明示的にモデル化する点を主張している。また、状態変数自体の異常を検出するための数値-状態マッチングモジュールを新規性として挙げている。",
+    "novelEn": "The authors claim novelty in explicitly modeling the categorical nature and conditioning role of state variables in TSFMs, rather than treating them like numerical variables, together with a Numeral-State Matching module for anomalies in state variables themselves.",
+    "method": "学習可能な状態メモリを用いる同一性誘導型の状態エンコーダ、現在の状態に条件付けて低ランク適応パラメータを動的に生成する条件付きボトルネックアダプタ、状態変数自体の異常を検出する数値-状態マッチングモジュールの三要素から構成される。",
+    "methodEn": "STAR comprises an Identity-guided State Encoder with a learnable State Memory, a Conditional Bottleneck Adapter that dynamically generates low-rank adaptation parameters conditioned on the current state, and a Numeral-State Matching module for anomalies in state variables.",
+    "validation": "実世界のデータセットでの広範な実験により、STARが既存のTSFMのMTSADにおける性能を向上させることを報告している。",
+    "validationEn": "Extensive experiments on real-world datasets are reported to show that STAR improves the performance of existing TSFMs on MTSAD.",
+    "discussion": "アブストラクトは使用したデータセットの名称、比較対象のTSFMの種類、具体的な数値を示していない。プラグイン対象となるTSFMのうち、どのモデルで有効かも明記されていない。",
+    "discussionEn": "The abstract does not name the datasets or the TSFM backbones evaluated, nor give numerical results. It does not specify which existing TSFMs benefit from the module.",
+    "abstractJa": "時系列基盤モデル（TSFM）は多変量時系列異常検知（MTSAD）において顕著な成功を示している。しかし、実世界の産業シナリオでは、多くの時系列は温度や流量のような数値変数だけでなく、バルブの開閉や曜日のようなシステムの状態を表す多数の離散的な状態変数も含んでいる。既存のTSFMは、状態変数の明確な分類的性質と、条件としての重要な役割をしばしば見落とし、それらを数値変数と一様に扱う。この不適切なモデリングにより、モデルは状態情報を十分に活用できず、状態変数を統合した後に検知性能が著しく低下することさえある。この重要な制約に対処するため、本論文はTSFMにおける状態変数のモデリングと活用を強化する新規の状態認識アダプタ（STAR）を提案する。STARはファインチューニング段階でTSFMの能力を高めるよう設計された、プラグアンドプレイ型のモジュールである。具体的には、STARは三つの主要な構成要素からなる。第一に、学習可能な状態メモリを通じて状態変数の複雑な分類的意味を効果的に捉える、同一性誘導型の状態エンコーダを設計する。第二に、現在の状態に条件付けて低ランク適応パラメータを動的に生成する条件付きボトルネックアダプタを提案し、状態変数の影響を柔軟にバックボーンモデルへ注入する。第三に、状態変数自体に内在する異常をより効果的に検出するため、数値-状態マッチングモジュールを導入する。実世界のデータセットでの広範な実験により、STARが既存のTSFMのMTSADにおける性能を向上させることが示される。",
+    "nextReads": [
+      {
+        "label": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": null
+      },
+      {
+        "label": "Lag-Llama: Towards Foundation Models for Probabilistic Time Series Forecasting (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2510.13257v1": {
+    "titleJa": "GRIDAI：複数のLLMベースエージェントの協調による侵入検知ルールの生成と修復",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "GRIDAI",
+    "datasets": [],
+    "what": "新規攻撃サンプルが既存ルールでカバーされているかを判定し、未知の攻撃には新しいルールを生成し、既存ルールの変種には署名を更新して修復する、Webへの攻撃向けのエンドツーエンドのルール管理フレームワークを提案している。",
+    "whatEn": "Proposes GRIDAI, an end-to-end framework in which multiple LLM-based agents assess incoming attack samples, generate new detection rules for novel attacks, and repair existing rules for variants of covered attacks.",
+    "novel": "著者らは、新規攻撃のルール生成のみに注目していた既存研究に対し、新規攻撃と既存ルールの関係を判定し、既存ルールの修復を行うことでルールセットの冗長性を抑える点を主張している。また、ツールによるリアルタイム検証と代表攻撃サンプルの保持によりLLMの幻覚による誤りを軽減する点を挙げている。",
+    "novelEn": "The authors claim novelty in determining the relationship between new attack samples and existing rules to reduce ruleset redundancy through repair, and in mitigating LLM hallucination errors with tool-based real-time validation and a representative attack sample kept per rule.",
+    "method": "攻撃サンプルの性質を評価し、新規攻撃なら新規ルールを生成し、既知の変種なら対応するルールの署名を更新する。生成・修復されたルールは、ツールによるリアルタイム検証と各ルールに保持された代表攻撃サンプルによって構文・意味の誤りを確認する。",
+    "methodEn": "Incoming attack samples are first assessed; novel attacks trigger new rule generation, while variants trigger updates to the corresponding rule's signature. Generated or repaired rules are checked by tool-based real-time validation and a representative attack sample maintained for each rule.",
+    "validation": "7種の攻撃を含む公開データセットと43種の攻撃を含む非公開データセットでの包括的な実験により、新規攻撃と既存ルールの関係を正確に識別し、ルールを効率的に生成・修復し、LLMの幻覚の影響を軽減できることを示したと報告している。",
+    "validationEn": "Comprehensive experiments on a public dataset with seven attack types and a private dataset with 43 attack types are reported to show accurate identification of relationships between new samples and existing rules, efficient rule generation and repair, and mitigation of LLM hallucination effects.",
+    "discussion": "アブストラクトは、検知率や誤検知率などの定量的な評価結果、公開データセットの名称、比較した既存手法の詳細を示していない。非公開データセットは再現が困難である点も限界として考えられる。",
+    "discussionEn": "The abstract gives no quantitative detection or false-positive results, does not name the public dataset or the baselines, and the private dataset may limit reproducibility.",
+    "abstractJa": "ルールベースのネットワーク侵入検知システムは、Web攻撃のリアルタイム検知において重要な役割を果たしている。しかし、既存研究の多くは新規攻撃のための検知ルールを自動生成することに主眼を置き、新規攻撃と既存ルールとの関係をしばしば見落としている。その結果、拡大し続けるルールセットに大きな冗長性が生じる。この問題に対処するため、我々は複数のLLMベースエージェントの協調によって侵入検知ルールの自動生成と修復を行う、新規のエンドツーエンドフレームワークGRIDAIを提案する。従来手法と異なり、GRIDAIはまず到来した攻撃サンプルの性質を評価する。そのサンプルが新規の攻撃種別を表す場合、新規ルールを生成するために用いる。そうでない場合、そのサンプルは既存ルールでカバーされている攻撃の変種と判定され、対応する署名を更新することでルールを修復し、その汎化能力を高めるために用いられる。加えて、LLMの幻覚に起因するルールの構文的・意味的な誤りを軽減するため、ツールに基づくリアルタイム検証機構と、各ルールに対して保持される代表的な攻撃サンプルを組み込み、完全に自動化されたルールの生成と修復を可能にする。7種類の攻撃を含む公開データセットと、43種類の攻撃種別を含む非公開データセットを用いて包括的な実験を行った。結果は、GRIDAIが新規攻撃サンプルと既存ルールとの関係を正確に識別し、新規攻撃と変種に対処するためのルールを効率的に生成・修復し、LLMの幻覚の影響を効果的に軽減することを示している。",
+    "nextReads": [
+      {
+        "label": "Snort Rule Generation via Large Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Network Intrusion Detection: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Multi-Agent Collaboration for Automated Security Tasks (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2510.13226v1": {
+    "titleJa": "産業用表面欠陥の検出とセグメンテーションのためのサンプル中心マルチタスク学習",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "共有エンコーダ構造により、サンプル単位の欠陥有無の分類と画素単位のマスク局在化を同時に学習するマルチタスク学習手法と評価指標を提案している。サンプル単位の判定と欠陥局在化の品質を連動させることを狙いとしている。",
+    "whatEn": "Proposes a sample-centric multi-task learning framework and evaluation suite built on a shared encoder that jointly learns sample-level defect classification and pixel-level mask localization, with decision-linked metrics for evaluation.",
+    "novel": "著者らは、画素単位の評価による偏りに対し、サンプル単位の判定と結びついた学習目標と評価指標（Seg_mIoU、Seg_Recall）を導入した点を主張している。これにより、空のサンプルや真陰性サンプルによる従来のmIoUの偏りを取り除くとしている。",
+    "novelEn": "The authors claim novelty in a sample-level training objective and evaluation metrics, Seg_mIoU and Seg_Recall, which remove the bias of classical mIoU caused by empty or true-negative samples and tie localization quality to sample-level decisions.",
+    "method": "共有エンコーダの上で、サンプル単位の欠陥分類と画素単位のマスク局在化を同時に学習する。サンプル単位の監督が特徴分布を調整し、小さく低コントラストな欠陥の再現率を高める。セグメンテーションの分岐は境界や形状の詳細を保持する。",
+    "methodEn": "A shared encoder jointly learns sample-level defect classification and pixel-level mask localization. Sample-level supervision modulates the feature distribution to boost recall for small and low-contrast defects, while the segmentation branch preserves boundary and shape details.",
+    "validation": "2つのベンチマークデータセットでの実験により、サンプル単位の判定の信頼性と欠陥局在化の完全性が大きく改善したと報告している。",
+    "validationEn": "Experiments on two benchmark datasets are reported to substantially improve the reliability of sample-level decisions and the completeness of defect localization.",
+    "discussion": "アブストラクトは、使用した2つのベンチマークデータセットの名称、比較した手法、具体的な数値を示していない。学習時に画素単位の欠陥マスクが用いられるかは明示されていないため、設定の分類は行わず「null」としている。",
+    "discussionEn": "The abstract does not name the two benchmark datasets or the baselines, nor give numerical results. Whether pixel-level defect masks are used as supervision is not explicitly stated, so no learning setting is assigned.",
+    "abstractJa": "サンプル単位の品質管理（QC）を目的とした産業用表面欠陥検査では、ある試料に欠陥が含まれるかを判定するとともに、その欠陥の空間的な位置を特定することが同時に求められる。実際の生産ラインでは、前景と背景の極端な不均衡、長い裾を持つスケール分布を伴う欠陥の希少性、低コントラストがよく見られる。その結果、画素中心の学習と評価は大きな均質領域に支配されやすく、小さい欠陥や低コントラストの欠陥に注意を向けさせることが難しい。これは展開における主要な障壁の一つである。経験的には、既存モデルは画素の重なりの指標（例：mIoU）で高い値を示すが、特に疎で細い欠陥に対して、サンプルレベルでの安定性が不十分である。その根本原因は、最適化目標とQC判定の粒度との不一致にある。これに対処するため、我々はサンプル中心のマルチタスク学習フレームワークと評価スイートを提案する。共有エンコーダ構造に基づき、本手法はサンプルレベルの欠陥分類と画素レベルのマスク局在化を同時に学習する。サンプルレベルの監督は特徴分布を調整し、勾配のレベルにおいて小さく低コントラストな欠陥に対する再現率を継続的に高める。一方、セグメンテーションの分岐は境界と形状の詳細を保持し、サンプルごとの判定の安定性を高めて見落としを減らす。評価については、判定に連動した指標であるSeg_mIoUとSeg_Recallを提案する。これは、空のサンプルや真陰性サンプルに起因する従来のmIoUの偏りを取り除き、局在化の品質をサンプルレベルの判定と密接に結びつけるものである。二つのベンチマークデータセットでの実験により、本手法がサンプルレベルの判定の信頼性と欠陥局在化の完全性を大幅に改善することが示される。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "Multi-Task Learning Using Uncertainty to Weigh Losses (2017)",
+        "id": null
+      },
+      {
+        "label": "U-Net: Convolutional Networks for Biomedical Image Segmentation (2015)",
+        "id": null
+      }
+    ]
+  }
+}

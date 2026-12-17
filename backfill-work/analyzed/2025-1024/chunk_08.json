@@ -1,0 +1,74 @@
+{
+  "2510.15202v3": {
+    "titleJa": "マハラノビス距離に基づくOOD検知の幾何学的視点",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "事前学習済み視覚基盤モデルにおけるマハラノビス系の分布外（OOD）検知の性能が表現によって大きく異なる理由を、分布内（ID）特徴空間の幾何（クラス内スペクトル構造と局所固有次元）から説明し、半径方向にスケーリングしたℓ2正規化による幾何の制御を提案している。",
+    "whatEn": "Studies why Mahalanobis-based OOD detection varies across pretrained vision backbones, links performance to in-distribution geometry (within-class spectral structure and local intrinsic dimensionality), and introduces radially scaled ℓ2 normalization as a geometric control.",
+    "novel": "著者らは、多様な基盤モデルの大規模比較から、マハラノビス系の検知が普遍的には信頼できないことを示し、ID幾何を要約する二項目の指標を特定したうえで、方向を保ったままノルムだけを調整する正規化φβを導入して、βを分布内データのみから得られる幾何信号から選ぶ点を主張している。",
+    "novelEn": "The authors claim that Mahalanobis OOD detection is not universally reliable, identify a two-term ID geometry summary that tracks its behavior, and introduce radially scaled ℓ2 normalization, choosing its exponent from ID-only geometry signals.",
+    "method": "多様な基盤モデルのバックボーンとマハラノビス系検知器の組合せを大規模に比較し、クラス内スペクトル構造と局所固有次元からなるID幾何の指標との関係を検討する。さらに、特徴ベクトルの方向を保ちながら半径を伸縮する正規化φβ(z)=z/‖z‖^βを導入し、βを分布内データのみから選ぶ。",
+    "methodEn": "Compares Mahalanobis-style detectors across diverse foundation-model backbones and variants, relates performance to ID geometry (within-class spectral structure and local intrinsic dimensionality), and applies radially scaled ℓ2 normalization z/‖z‖^β with β chosen from ID-only signals.",
+    "validation": "大規模な比較研究により、マハラノビス系OOD検知の性能が表現と事前学習・微調整の設定に強く依存すること、ID幾何の二項指標がその挙動と一貫して対応することを示したと報告している。また、提案する正規化は典型的に固定正規化のベースラインを上回るとしている。",
+    "validationEn": "A large-scale study reportedly shows that Mahalanobis OOD performance depends strongly on the representation and pretraining/fine-tuning regime, that the two-term ID summary consistently tracks detector behavior, and that the proposed normalization typically outperforms fixed normalization baselines.",
+    "discussion": "アブストラクトでは使用したデータセット名、対象とした基盤モデルの名称、OOD指標の具体的な数値が記載されていない。「典型的に上回る」とする場合の例外や失敗ケースの説明もなく、マハラノビス系以外の検知器への一般化は示されていない。",
+    "discussionEn": "The abstract does not name the datasets or backbones, or give numerical OOD metrics, and does not describe failure cases behind the phrase 'typically outperform'. Generalization beyond the Mahalanobis family is not stated.",
+    "abstractJa": "分布外（OOD）検知は、信頼できる視覚モデルの展開にとって重要である。マハラノビス系の検知器は依然として強力なベースラインであるが、その性能は現代の事前学習済み表現によって大きく異なり、どの特徴空間の性質が手法の成功や失敗を引き起こすのかは明らかでない。我々は、多様な基盤モデルのバックボーンとマハラノビス系の変種を対象とした大規模な研究を行う。まず、マハラノビス系のOOD検知は普遍的に信頼できるわけではないことを示す。性能は表現に強く依存し、事前学習データや微調整の方式によって大きく変化しうる。次に、この変動を分布内（ID）の幾何と結び付け、検知器の横断的に、マハラノビス系のOOD挙動を一貫して追跡する二項目のID要約を特定する。それは、クラス内スペクトル構造と局所固有次元である。最後に、正規化を幾何学的な制御機構として扱い、方向を保ちながら特徴の半径を縮小または拡大する、半径方向にスケーリングしたℓ2正規化 φβ(z)=z/‖z‖^β を導入する。βを変えると方向は保たれたまま半径が変わるため、同じ二次の検知器でも異なるID幾何を見ることになる。βは分布内データのみから得られる幾何信号から選び、典型的には固定正規化のベースラインを上回る性能を示す。",
+    "nextReads": [
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": "1807.03888"
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": "2010.03759"
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": "2210.07242"
+      }
+    ]
+  },
+  "2510.15188v2": {
+    "titleJa": "OCR-APT：サブグラフ異常検知とLLMを用いた監査ログからのAPT攻撃ストーリーの再構成",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "OCR-APT",
+    "datasets": [
+      "DARPA TC3",
+      "OpTC",
+      "NODLINK"
+    ],
+    "what": "監査ログから構築されるプロベナンスグラフ上で高い誤検知率と粗いアラートに悩まされてきた高度持続的脅威（APT）の検知に対し、ファイルパスやIPなどの属性に依らずGNNでサブグラフの異常を検知し、LLMで多段階の攻撃ストーリーを検証しながら再構成するOCR-APTを提案している。",
+    "whatEn": "Proposes OCR-APT, which detects anomalous provenance-graph subgraphs with GNNs based on node behavior patterns rather than attributes like file paths or IPs, then uses LLMs to reconstruct validated, human-readable multi-stage APT attack stories.",
+    "novel": "著者らは、ファイルパスやIPといった脆い属性ではなく周辺の振る舞いパターンを学習するGNNによるサブグラフ異常検知と、各段階を検証しながら多段階の攻撃ストーリーを再構成するLLMの反復的な利用を組み合わせることで、検知の頑健性と解釈可能な報告書の両立を実現した点を主張している。",
+    "novelEn": "The authors claim that learning behavior patterns around nodes with GNNs, rather than fragile attributes, makes subgraph anomaly detection more robust, and that validating each stage of LLM-based story reconstruction reduces hallucinations and yields interpretable reports.",
+    "method": "監査ログからプロベナンスグラフを構築し、GNNでノード周辺の振る舞いを学習してサブグラフの異常を検出する。検出されたサブグラフを順にLLMへ与えて多段階の攻撃ストーリーを再構成し、各段階を検証してから次へ進めることで、解釈可能な最終報告を生成する。",
+    "methodEn": "Builds provenance graphs from audit logs, detects anomalous subgraphs with GNNs that learn behavior patterns around nodes, then iterates over detected subgraphs with LLMs to reconstruct multi-stage attack stories, validating each stage before proceeding.",
+    "validation": "DARPA TC3、OpTC、NODLINKデータセットでの評価により、検知精度とアラートの解釈可能性の両面で最先端システムを上回り、攻撃の全体像を包括的に捉えた人間的な報告書を生成したと報告している。",
+    "validationEn": "Evaluations on DARPA TC3, OpTC, and NODLINK reportedly show OCR-APT outperforms state-of-the-art systems in both detection accuracy and alert interpretability, producing reports that comprehensively capture the attack story.",
+    "discussion": "アブストラクトには比較した最先端システムの名称、使用したLLMの種類、各データセットでの定量的な精度や誤検知率、計算コストや大規模運用時の遅延に関する記載がない。LLMによる幻覚の抑制は各段階の検証に依拠しているが、その検証手続きの詳細は示されていない。",
+    "discussionEn": "The abstract does not name the compared state-of-the-art systems or the LLM used, give quantitative detection or false-positive figures, or report computational cost. Hallucination reduction relies on per-stage validation whose procedure is not detailed.",
+    "abstractJa": "高度持続的脅威（APT）は、システムレベルの監査ログにおいて検知を逃れることの多い、ステルス性の高いサイバー攻撃である。プロベナンスグラフは、これらのログを接続された実体と事象としてモデル化し、線形のログ表現では見逃される関係性を明らかにする。既存のシステムは、これらのグラフに異常検知を適用してきたが、高い誤検知率と粗粒度のアラートに悩まされることが多い。ファイルパスやIPアドレスといったノード属性への依存は見せかけの相関を生み、検知の頑健性と信頼性を低下させる。攻撃の進行と影響を完全に理解するために、セキュリティアナリストは、攻撃全体について正確で人間が理解しやすい説明を生成できるシステムを必要とする。これらの課題に対処するため、我々はAPTの検知と、人間が理解しやすい攻撃ストーリーの再構成を行うシステムOCR-APTを提案する。OCR-APTは、ファイルパスやIPアドレスといった脆弱な属性ではなく、ノードの周辺の振る舞いパターンを学習することで、サブグラフ異常検知にグラフニューラルネットワーク（GNN）を用いる。これにより、より頑健な異常検知が実現する。次に、検出されたサブグラフを順に大規模言語モデル（LLM）で反復的に処理し、多段階の攻撃ストーリーを再構成する。各段階は次に進む前に検証され、幻覚が抑えられ、解釈可能な最終報告書が保証される。DARPA TC3、OpTC、NODLINKデータセットでの評価により、OCR-APTは検知精度とアラートの解釈可能性の双方において最先端のシステムを上回ることが示された。さらに、OCR-APTは攻撃の全体像を包括的に捉えた人間的な報告書を再構成する。",
+    "nextReads": [
+      {
+        "label": "Unicorn: Runtime Provenance-Based Detector for Advanced Persistent Threats (2020)",
+        "id": null
+      },
+      {
+        "label": "ThreaTrace: Detecting and Tracing Host-Based Threats in Node Level Through Provenance Graph Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "MAGIC: Detecting Advanced Persistent Threats via Masked Graph Representation Learning (2023)",
+        "id": null
+      }
+    ]
+  }
+}

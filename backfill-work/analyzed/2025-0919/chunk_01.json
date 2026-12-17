@@ -1,0 +1,279 @@
+{
+  "2509.15170v2": {
+    "titleJa": "LoRa RFフィンガープリンティングのための機械学習モデルにおける電子透かしと異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "LoRa dataset"
+    ],
+    "what": "無線機器の個体識別（RFFI）において、深層学習モデルが複製・改ざん・回避攻撃に脆弱である点に対し、所有権証明のための電子透かし3種と、不審な入力を検出する変分オートエンコーダ（VAE）ベースの異常検知を組み合わせたシステムを提案している。",
+    "whatEn": "Proposes an RF fingerprinting identification system that combines three watermarks embedded in a ResNet-34 classifier on log-Mel spectrograms (for ownership proof) with a convolutional VAE-based detector that flags off-distribution queries, targeting copying, tampering, and evasion of deep-learning RFFI models.",
+    "novel": "著者らは、所有権を証明する透かしと不審な入力を検出する異常検知を一体化することで、検証可能で改ざんに強い認証を実現する、より強固なRFFIシステムであると主張している。",
+    "novelEn": "The authors claim that integrating ownership-proving watermarks with anomaly detection of suspicious inputs yields a stronger RFFI system offering verifiable, tamper-resistant authentication.",
+    "method": "log-Melスペクトログラムに対してResNet-34を用い、単純なトリガー、ノイズやフィルタリングに頑健な敵対的学習トリガー、隠れた勾配・重み署名の3種類の透かしを埋め込む。さらに、KLダイバージェンスのウォームアップとfree-bitsを備えた畳み込みVAEで分布外クエリを検出する。",
+    "methodEn": "Embeds three watermarks into a ResNet-34 operating on log-Mel spectrograms: a simple trigger, an adversarially trained trigger robust to noise and filtering, and a hidden gradient/weight signature. A convolutional VAE with KL warm-up and free-bits flags off-distribution queries.",
+    "validation": "LoRaデータセットにおいて、分類精度94.6%、透かしの成功率98%、AUROC 0.94を達成したと報告している。",
+    "validationEn": "On the LoRa dataset, the authors report 94.6% accuracy, 98% watermark success rate, and 0.94 AUROC.",
+    "discussion": "アブストラクトには、LoRaデータセットの規模や機器数、ベースラインとの比較、敵対的な攻撃に対する評価手順、異常検知の閾値の設定方法は記載されていない。「改ざんに強い」という主張の定量的な裏付けも示されていない。",
+    "discussionEn": "The abstract does not describe the dataset size or device count, baseline comparisons, the adversarial evaluation protocol behind the robustness claims, or how the anomaly threshold is set.",
+    "abstractJa": "無線周波数指紋識別（RFFI）は、アナログ回路の微小なばらつきによって無線機器を区別するものであり、重い暗号認証を必要としない。スペクトログラム上の深層学習は精度を高めるが、モデルは依然として複製、改ざん、回避に対して脆弱である。本研究では、所有権証明のための電子透かしと、不審な入力を見つけるための異常検知を組み合わせた、より強固なRFFIシステムを提示する。log-Melスペクトログラムに対してResNet-34を用い、3種類の透かしを埋め込む。すなわち、単純なトリガー、ノイズやフィルタリングに頑健になるよう敵対的に学習したトリガー、そして隠れた勾配・重み署名である。KL（カルバック・ライブラー）ダイバージェンスのウォームアップとfree-bitsを備えた畳み込み変分オートエンコーダ（VAE）が、分布外のクエリにフラグを立てる。LoRaデータセットにおいて、本システムは94.6%の精度、98%の透かし成功率、0.94のAUROCを達成し、検証可能で改ざんに強い認証を提供する。",
+    "nextReads": [
+      {
+        "label": "Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring (2018)",
+        "id": null
+      },
+      {
+        "label": "Intriguing Properties of Neural Networks (2013)",
+        "id": "1312.6199"
+      },
+      {
+        "label": "Auto-Encoding Variational Bayes (2013)",
+        "id": "1312.6114"
+      }
+    ]
+  },
+  "2509.16277v1": {
+    "titleJa": "情報フローエントロピーの安定化：安全で解釈可能な自動運転知覚のための正則化",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Eloss",
+    "datasets": [
+      "KITTI",
+      "nuScenes"
+    ],
+    "what": "自動運転の深層知覚エンコーダを、生のセンサ入力を段階的に圧縮する情報通信チェーンとして捉え、層間の相互情報量の滑らかさと潜在エントロピーの単調減少という2つの設計原則を導出している。さらに、それを促すエントロピーベースの軽量な正則化項Elossを提案し、センサ入力の異常検知への感度向上を狙う。",
+    "whatEn": "Reconceptualizes deep perception encoders for autonomous driving as hierarchical information-compression chains, derives two design principles (smooth mutual information between layers and monotonic latent entropy decay), and proposes Eloss, a lightweight entropy-based regularizer aimed at improving sensitivity to anomalous sensor inputs.",
+    "novel": "著者らは、情報理論的な安定性を標準的な知覚タスクと統合し、エントロピーの逸脱によって異常なセンサ入力を明示的に検出できるようにする点を、単なる精度改善ではない概念的転換として位置づけている。",
+    "novelEn": "The authors frame their contribution as a conceptual shift rather than marginal accuracy gains: unifying information-theoretic stability with standard perception so that anomalous sensor inputs can be detected through entropy deviations.",
+    "method": "隣接する層間の相互情報量の滑らかな変化（D1）と、深さに伴う潜在エントロピーの単調減少（D2）を設計原則として定め、現実的なアーキテクチャ仮定のもとではD1がD2を自然に促すことを解析で示す。そのうえで、軽量でプラグアンドプレイの学習目的関数としてElossを導入する。",
+    "methodEn": "Derives two design principles, smooth mutual information between consecutive layers (D1) and monotonic latent entropy decay with depth (D2), argues analytically that D1 encourages D2 under realistic architectural assumptions, and adds Eloss as a lightweight plug-and-play training objective.",
+    "validation": "KITTIおよびnuScenesの大規模3D物体検出ベンチマークで、Elossを組み込むと競合するか改善された精度を維持しつつ、異常への感度が大幅に向上し、分布シフトの信号が最大2桁まで増幅されたと報告している。",
+    "validationEn": "On the KITTI and nuScenes 3D object detection benchmarks, adding Eloss reportedly keeps accuracy competitive or improved while substantially increasing sensitivity to anomalies, amplifying distribution-shift signals by up to two orders of magnitude.",
+    "discussion": "アブストラクトには、「現実的なアーキテクチャ仮定」の具体的条件、Elossの重みの設定、ベースラインとの定量比較、異常や分布シフトの具体的な設定と評価指標は記載されていない。「最大2桁」の増幅が対象とした分布シフトの種類も明示されていない。",
+    "discussionEn": "The abstract does not specify the realistic architectural assumptions, the Eloss weighting, quantitative baseline comparisons, or the anomaly and distribution-shift settings and metrics behind the up-to-two-orders-of-magnitude amplification.",
+    "abstractJa": "自動運転における深層知覚ネットワークは、従来、データ集約的な学習と事後的な異常検知に依存しており、安定した情報処理を支配する情報理論的制約を無視することが多い。我々は深層ニューラルエンコーダを、生のセンサ入力を段階的にタスク関連の潜在特徴へ圧縮する階層的な通信チェーンとして再概念化する。この枠組みにおいて、頑健な知覚のための2つの理論的に裏付けられた設計原則を確立する。すなわち、(D1) 連続する層間の相互情報量の滑らかな変化、(D2) 潜在エントロピーのネットワーク深さに伴う単調減少である。我々の解析は、現実的なアーキテクチャ仮定のもと、特に類似の容量を持つ層を反復して構成されるブロックにおいて、滑らかな情報の流れ（D1）を強制するとエントロピーの減衰（D2）が自然に促され、安定した圧縮が保たれることを示す。これらの知見に導かれ、軽量でプラグアンドプレイの学習目的関数として、エントロピーベースの新しい正則化項Elossを提案する。わずかな精度向上ではなく、本アプローチは概念的な転換を表す。すなわち、情報理論的安定性を標準的な知覚タスクと統合し、エントロピーの逸脱を通じて異常なセンサ入力を明示的かつ原理的に検出することを可能にする。大規模な3次元物体検出ベンチマーク（KITTIおよびnuScenes）での実験的検証により、Elossを組み込むと、競合するか改善された精度を一貫して達成しつつ、異常に対する感度を大幅に高め、分布シフトの信号を最大2桁まで増幅することが示された。この安定した情報圧縮の視点は、解釈可能性を高めるだけでなく、より安全で頑健な自動運転知覚システムのための堅固な理論的基盤を確立する。",
+    "nextReads": [
+      {
+        "label": "Deep Variational Information Bottleneck (2016)",
+        "id": null
+      },
+      {
+        "label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2015)",
+        "id": "1506.02142"
+      },
+      {
+        "label": "PointPillars: Fast Encoders for Object Detection from Point Clouds (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2509.15153v1": {
+    "titleJa": "AnoF-Diff：強制的な工具使用のための一段階拡散ベース異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AnoF-Diff",
+    "datasets": [],
+    "what": "ノイズが多く非定常で、タスクや工具によって変動する強制的な工具使用の多変量時系列データに対し、拡散モデルで力・トルク特徴を抽出して異常を検出するAnoF-Diffを提案している。さらに、一段階拡散に基づく並列の異常スコア評価により、オンライン異常検知への適用も示している。",
+    "whatEn": "Proposes AnoF-Diff, which uses a diffusion model to extract force-torque features from multivariate time-series data of forceful tool-use tasks and detects anomalies from them, with a parallel anomaly-score evaluation based on one-step diffusion for online use.",
+    "novel": "著者らは、ノイズや非定常性、タスク・工具による変動を持つ力・トルクデータに対して、拡散モデルによる特徴抽出と一段階拡散に基づく並列異常スコア評価を組み合わせた点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in combining diffusion-based force-torque feature extraction with a parallel anomaly-score evaluation based on one-step diffusion, enabling online detection in forceful tool-use settings.",
+    "method": "拡散モデルを用いて時系列データから力・トルク特徴を抽出し、その特徴から異常を検出する。加えて、一段階拡散に基づく並列異常スコア評価を提案し、いくつかの実験でオンライン異常検知への適用を示している。",
+    "methodEn": "Uses a diffusion model to extract force-torque features from time-series data and detects anomalies from those features; additionally proposes a parallel anomaly-score evaluation based on one-step diffusion for online detection.",
+    "validation": "4つの強制的工具使用タスクにおいて、F1スコアとAUROCの観点から最先端手法と比較し、より優れた性能を示し、ノイズの多いデータセットに対してより頑健であると報告している。",
+    "validationEn": "On four forceful tool-use tasks, the authors compare F1-score and AUROC against state-of-the-art methods, reporting better performance and greater robustness on a noisy dataset, and demonstrate online anomaly detection in several experiments.",
+    "discussion": "アブストラクトには、4タスクの具体的な名称、データ量、比較対象の手法名、F1やAUROCの具体的な数値、ノイズの性質、拡散モデルの学習条件は記載されていない。",
+    "discussionEn": "The abstract omits the names of the four tasks, dataset sizes, the baseline method names, numerical F1 and AUROC values, the noise characteristics, and the diffusion model training details.",
+    "abstractJa": "多変量時系列の異常検知は、予期しない事象を識別するうえで重要であり、機械学習の分野で数十年にわたって研究されてきた。しかし、強制的な工具使用タスクのデータにこれらの手法を直接適用することは難しい。実世界のストリーミングセンサデータは本質的にノイズが多く、非定常な挙動を示し、タスクや工具によって異なるからである。これらの課題に対処するため、拡散モデルに基づいて時系列データから力・トルク特徴を抽出し、その特徴を用いて異常を検出する手法AnoF-Diffを提案する。4つの強制的工具使用タスクにおいて、F1スコアと受信者動作特性曲線下面積（AUROC）の観点から、本手法を最先端の手法と比較し、より優れた性能を示し、ノイズの多いデータセットに対してより頑健であることを示す。また、一段階拡散に基づく並列異常スコア評価の手法も提案し、いくつかの強制的工具使用の実験においてオンライン異常検知にどのように利用できるかを示す。",
+    "nextReads": [
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": "2006.11239"
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  },
+  "2509.15141v1": {
+    "titleJa": "オンライン傾斜経験リスク最小化の利点：外れ値検出と頑健回帰の事例研究",
+    "domain": "general",
+    "setting": "supervised",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "Online TERM",
+    "datasets": [],
+    "what": "逐次到着するストリーミングデータにおいて、古典的な傾斜経験リスク最小化（TERM）の目的関数が通常の経験リスク最小化（ERM）に退化してしまう問題に対し、対数を取り除いたオンライン定式化（Online TERM）を提案している。傾斜ハイパーパラメータtにより、平均精度・公平性・外れ値に対する頑健性の間の連続的なトレードオフを制御できるとしている。",
+    "whatEn": "Proposes Online TERM, which removes the logarithm from the classical Tilted Empirical Risk Minimization objective so that tilt sensitivity is preserved in single-sample streaming settings, with the tilt parameter controlling a continuous trade-off among average accuracy, fairness, and outlier robustness.",
+    "novel": "著者らは、ストリーミング設定で古典的TERMがERMに退化する問題に対し、ERMと同等の計算量・メモリで傾斜効果を保つ定式化を提案した点を新規性として主張している。",
+    "novelEn": "The authors claim that removing the logarithm from the classical TERM objective restores tilt sensitivity in streaming settings with no computational or memory overhead beyond ERM.",
+    "method": "古典的TERMの目的関数から対数を取り除いたオンライン定式化を導入する。傾斜パラメータtの値に応じて、ERM（t→0）、公平性の重視（t>0）、外れ値への頑健性（t<0）の間を連続的に補間し、1サンプルごとの学習でERMと同じ計算コストを保つとしている。",
+    "methodEn": "Introduces an online formulation of TERM that drops the logarithm, interpolating between ERM (t→0), fairness emphasis (t>0), and outlier robustness (t<0), with per-sample cost equal to ERM.",
+    "validation": "敵対的な外れ値を含むロバスト線形回帰と、二値分類における少数クラス検出という2つの代表的なストリーミングタスクで検証し、負の傾斜が外れ値の影響を抑制し、正の傾斜が適合率への影響を小さく保ちながら再現率を向上させたと報告している。",
+    "validationEn": "Validated on two streaming tasks, robust linear regression with adversarial outliers and minority-class detection in binary classification, where negative tilt suppresses outlier influence and positive tilt improves recall with minimal impact on precision.",
+    "discussion": "アブストラクトには、使用したデータセット、比較対象の手法、性能差の数値、外れ値の割合や種類の詳細、傾斜パラメータtの選び方は記載されていない。",
+    "discussionEn": "The abstract does not report the datasets, baseline comparisons, numerical effect sizes, outlier proportions or types, or guidance for choosing the tilt parameter t.",
+    "abstractJa": "経験リスク最小化（ERM）は教師あり学習の基礎的な枠組みであるが、主として平均的な場合の性能を最適化するため、公平性や頑健性への配慮がおろそかになることが多い。傾斜経験リスク最小化（TERM）は、指数的な傾斜のハイパーパラメータ t を導入することでERMを拡張し、平均的な精度と最悪ケースの公平性・頑健性とのバランスをとる。しかし、データが一度に1サンプルずつ到着するオンラインまたはストリーミングの設定では、古典的なTERMの目的関数は標準的なERMに退化し、傾斜に対する感度を失ってしまう。我々は、古典的な目的関数から対数を取り除いたオンラインTERMの定式化を提案することで、この制約に対処する。これにより、計算量やメモリの追加負荷なしに傾斜の効果を保持できる。この定式化は、tによって制御される連続的なトレードオフを可能にし、ERM（t → 0）、公平性の重視（t > 0）、外れ値に対する頑健性（t < 0）の間を滑らかに補間する。我々は、敵対的な外れ値を伴う頑健線形回帰と、二値分類における少数クラスの検出という2つの代表的なストリーミングタスクでオンラインTERMを実証的に検証する。結果は、負の傾斜が外れ値の影響を効果的に抑制し、正の傾斜が適合率への影響を最小限に抑えつつ再現率を向上させること、そしてすべてがサンプルごとにERMと同等の計算コストで実現されることを示している。したがってオンラインTERMは、効率的な単一サンプル学習の枠組みにおいて、古典的TERMの頑健性と公平性の全スペクトルを回復する。",
+    "nextReads": [
+      {
+        "label": "Tilted Empirical Risk Minimization (2021)",
+        "id": null
+      },
+      {
+        "label": "Distributionally Robust Neural Networks for Group Shifts: On the Importance of Regularization for Worst-Case Generalization (2020)",
+        "id": "1911.08731"
+      },
+      {
+        "label": "Online Learning and Online Convex Optimization (2012)",
+        "id": null
+      }
+    ]
+  },
+  "2509.15044v1": {
+    "titleJa": "クレジットカード不正検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "クラス不均衡と不正者の正規行動の模倣という課題に対し、ロジスティック回帰、ランダムフォレスト、XGBoost、KNN、MLPの5モデルを、アンダーサンプリング、SMOTE、およびそのハイブリッド手法で比較評価している。",
+    "whatEn": "Compares five classifiers (Logistic Regression, Random Forest, XGBoost, KNN, and MLP) on a real-world credit card dataset under undersampling, SMOTE, and a hybrid resampling approach to address class imbalance in fraud detection.",
+    "novel": "アブストラクトでは新規のアルゴリズムは主張されていない。著者らは、元の不均衡なテストセットで評価することで実運用の性能をより正確に反映させる点を強調している。",
+    "novelEn": "The abstract does not claim a new algorithm; the authors emphasize evaluating on the original imbalanced test set to better reflect real-world performance.",
+    "method": "5つの標準的な機械学習モデルを、アンダーサンプリング、SMOTE、およびそれらのハイブリッドによる学習データのリサンプリングのもとで学習し、比較する。",
+    "methodEn": "Trains five standard classifiers under undersampling, SMOTE, and a hybrid resampling approach, and compares them.",
+    "validation": "実世界のデータセットにおいて、元の不均衡なテストセットを用いて評価し、ハイブリッド手法が再現率と適合率のバランスを最も良くし、特にMLPとKNNの性能を改善したと報告している。",
+    "validationEn": "Evaluated on a real-world dataset using the original imbalanced test set, the hybrid method reportedly gives the best recall-precision balance, especially improving MLP and KNN.",
+    "discussion": "アブストラクトには、データセットの規模や不正の発生率、各指標の具体的な数値、統計的な有意性の検定、ハイパーパラメータの設定は記載されていない。",
+    "discussionEn": "The abstract omits dataset size, fraud rate, numerical metric values, significance testing, and hyperparameter settings.",
+    "abstractJa": "クレジットカード不正は、クラス不均衡と、不正者が正当な行動を模倣することにより、依然として重大な課題である。本研究は、実世界のデータセットにおいて、ロジスティック回帰、ランダムフォレスト、XGBoost、K近傍法（KNN）、多層パーセプトロン（MLP）という5つの機械学習モデルを、アンダーサンプリング、SMOTE、およびハイブリッド手法を用いて評価する。実世界の性能をより良く反映させるため、評価は元の不均衡なテストセットで行う。結果は、ハイブリッド手法が再現率と適合率の間で最も良いバランスを達成し、特にMLPとKNNの性能を改善することを示している。",
+    "nextReads": [
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": "1603.02754"
+      },
+      {
+        "label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)",
+        "id": null
+      },
+      {
+        "label": "Learning from Imbalanced Data (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2509.15033v1": {
+    "titleJa": "周辺分布を超えて：多変量異常検知のための結合時空間パターンの学習",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "多変量時系列における時変的で非線形な時空間相関をモデル化し、個々の変数が単独では異常を示さない場合でも、相互に関連する変数の同時的なずれを捉える多変量異常検知を提案している。",
+    "whatEn": "Proposes a multivariate time-series anomaly detection approach that models time-varying nonlinear spatio-temporal correlations, decoupling marginal distributions, temporal dynamics, and inter-variable dependencies so that collective anomalies invisible in any single series can be detected.",
+    "novel": "著者らは、多くの既存手法が変数の（条件付き）独立を仮定する点を批判し、潜在空間において周辺分布・時間的ダイナミクス・変数間の依存関係を分離して結合依存をモデル化する点を新規性として挙げている。",
+    "novelEn": "The authors argue that many existing methods assume conditional independence among variables, and claim novelty in modeling joint dependencies in latent space by decoupling marginal distributions, temporal dynamics, and inter-variable dependencies.",
+    "method": "時間的パターンを捉えるためにTransformerエンコーダを用い、変数間の空間的依存は多変量尤度とコピュラによってモデル化する。時間的成分と空間的成分を、潜在空間で自己教師ありのコントラスト学習目的関数を用いて共同学習し、正常と異常のサンプルを分離する特徴表現を獲得する。",
+    "methodEn": "A transformer encoder captures temporal patterns, while a multivariate likelihood and a copula model inter-variable dependencies; both components are trained jointly in latent space with a self-supervised contrastive objective to separate normal and anomalous samples.",
+    "validation": "アブストラクトには評価データセットや定量的な結果は記載されていない。",
+    "validationEn": "The abstract does not report evaluation datasets or quantitative results.",
+    "discussion": "アブストラクトには、実験的な評価結果、計算コスト、コピュラや多変量尤度の具体的な設定、対象とする異常の種類の範囲は記載されていない。そのため、結合モデル化の利点は本アブストラクトだけでは定量的に確認できない（推測）。",
+    "discussionEn": "The abstract provides no empirical evidence and no stated limitations. Inferred caution: the benefits of joint modeling are not quantified here, and computational cost and the copula specification are not described.",
+    "abstractJa": "本論文では、多変量時系列データに見られる時変的で非線形な時空間相関をモデル化することにより、多変量異常検知（AD）の改善を目指す。多変量時系列データでは、個々の時系列が単独では明確な異常パターンを示さなくても、相互に関連する時系列が期待される集合的な振る舞いから同時にずれることで、異常が示されることがある。既存の多くの手法では、時系列変数が（条件付きで）独立であると仮定されており、これは現実の相互作用を単純化しすぎている。本手法は、潜在空間における結合依存をモデル化し、周辺分布、時間的ダイナミクス、変数間の依存関係のモデル化を分離することでこの問題に対処する。時間的パターンを捉えるためにトランスフォーマーエンコーダを用い、空間的（変数間）依存をモデル化するために、多変量尤度とコピュラを当てはめる。時間的成分と空間的成分は、潜在空間において自己教師ありの対照学習目的関数を用いて共同で学習され、正常サンプルと異常サンプルを分離する有意味な特徴表現を獲得する。",
+    "nextReads": [
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      },
+      {
+        "label": "Representation Learning with Contrastive Predictive Coding (2018)",
+        "id": "1807.03748"
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2509.14693v2": {
+    "titleJa": "RationAnomaly：Chain-of-Thoughtと強化学習による合理性を備えたログ異常検知",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RationAnomaly",
+    "datasets": [],
+    "what": "ソフトウェアシステムのログ異常検知において、従来の深層学習モデルの解釈性・汎化性の欠如と、大規模言語モデルの信頼性・事実誤りの問題に対処するため、Chain-of-Thought（CoT）付きの教師ありファインチューニングと強化学習を組み合わせたRationAnomalyを提案している。",
+    "whatEn": "Proposes RationAnomaly, a log anomaly detection framework that combines Chain-of-Thought supervised fine-tuning on an expert-corrected dataset with reinforcement learning using a multi-faceted reward for accuracy and logical consistency, aiming for interpretable step-by-step outputs.",
+    "novel": "著者らは、専門家が修正した高品質なデータセットに基づくCoT指導の教師ありファインチューニングと、正確さと論理的一貫性を最適化する多面的報酬による強化学習を組み合わせることで、幻覚を抑えつつ透明性の高い分析過程を出力できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining expert-corrected CoT supervised fine-tuning with a reinforcement learning phase using a multi-faceted reward, which they say mitigates hallucinations while yielding transparent step-by-step analyses.",
+    "method": "CoTにより導かれた教師ありファインチューニングで専門家的な推論パターンを与え、その後、正確さと論理的一貫性を最適化する多面的報酬関数を用いた強化学習で仕上げる二段階の枠組みである。",
+    "methodEn": "A two-stage pipeline: CoT-guided supervised fine-tuning instills expert-like reasoning on a corrected dataset, followed by reinforcement learning with a multi-faceted reward for accuracy and logical consistency.",
+    "validation": "主要なベンチマークにおいて最先端のベースラインを上回り、より優れたF1スコアを達成したと報告している。",
+    "validationEn": "On key benchmarks, the authors report outperforming state-of-the-art baselines with superior F1-scores, along with transparent step-by-step outputs.",
+    "discussion": "アブストラクトには、使用したベンチマークの名称、基盤となるLLMの種類、F1の具体的な数値、報酬関数の構成要素の詳細は記載されていない。推論コストに関する議論も見当たらない（推測）。",
+    "discussionEn": "The abstract does not name the benchmarks or the base LLM, give numerical F1 values, or detail the reward components. Inferred caution: inference cost of the LLM-based approach is not discussed.",
+    "abstractJa": "ログは、ソフトウェアシステムの運用状態を示す証拠の一形態である。自動化されたログ異常検知は、現代のソフトウェアシステムの信頼性を確保するうえで極めて重要である。しかし、既存のアプローチには重大な限界がある。従来の深層学習モデルは解釈可能性と汎化性能に欠け、大規模言語モデルを用いる手法は信頼性や事実の正確さの点で妨げられることが多い。これらの課題に対処するため、我々は、Chain-of-Thought（CoT）ファインチューニングと強化学習を相乗的に組み合わせることでログ異常検知を強化する新たな枠組みRationAnomalyを提案する。本手法はまず、厳密な専門家主導のプロセスによって修正された高品質なデータセットに基づき、CoTにより導かれた教師ありファインチューニングによって専門家的な推論パターンを与える。続いて、正確さと論理的一貫性を最適化する多面的な報酬関数を用いた強化学習の段階を経て、幻覚を効果的に抑制する。実験により、RationAnomalyは最先端のベースラインを上回り、主要なベンチマークにおいて優れたF1スコアを達成すると同時に、透明性の高い段階的な分析出力を提供することが示された。対応するリソース（コードおよびデータセットを含む）を公開している。",
+    "nextReads": [
+      {
+        "label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)",
+        "id": "2201.11903"
+      },
+      {
+        "label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)",
+        "id": "2501.12948"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection in Log Data: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2509.14622v3": {
+    "titleJa": "オンライン悪意ある意図検知のための敵対的蒸留型検索拡張ガードモデル",
+    "domain": "general",
+    "setting": null,
+    "task": "悪意意図検知",
+    "taskEn": "Malicious Intent Detection",
+    "proposedMethod": "ADRAG",
+    "datasets": [],
+    "what": "対話型LLMアプリケーションに対するオンラインでの悪意あるクエリの検知を目的として、敵対的摂動を加えた検索拡張入力で学習した大規模な教師モデルの知識を、オンラインで更新される知識ベースを参照する小型の生徒モデルへ蒸留する二段階フレームワークADRAGを提案している。",
+    "whatEn": "Proposes ADRAG, a two-stage guard framework for online malicious intent detection in LLM applications, which distills an adversarially trained retrieval-augmented teacher into a compact student that retrieves safety exemplars from an online-updated knowledge base.",
+    "novel": "著者らは、敵対的摂動を含む検索拡張学習と、オンラインで更新される知識ベースを用いた蒸留により、小型モデルで大型のガードモデルに近い性能と低い遅延を両立できる点を新規性として主張している。",
+    "novelEn": "The authors claim that adversarial retrieval-augmented teacher training, combined with distillation into a compact student that uses an online-updated knowledge base, achieves near-large-guard performance with low latency.",
+    "method": "教師モデルを敵対的摂動付きの検索拡張入力で学習し、蒸留スケジューラにより149Mパラメータの生徒モデルへ知識を移す。推論時、生徒モデルはオンラインで更新される知識ベースから類似の安全事例上位K件を検索して判定に用いる。",
+    "methodEn": "A high-capacity teacher is trained on adversarially perturbed, retrieval-augmented inputs; a distillation scheduler transfers its knowledge to a 149M-parameter student, which at inference retrieves the top-K similar safety exemplars from an online-updated knowledge base.",
+    "validation": "10の安全性ベンチマークで評価し、149Mパラメータのモデルが WildGuard-7B の性能の98.5%に達し、分布外検知でGPT-4を3.3%、Llama-Guard-3-8Bを9.5%上回ったと報告している。また、300 QPSで最大5.6倍低い遅延を示したとしている。",
+    "validationEn": "Evaluated on ten safety benchmarks, the 149M-parameter model reportedly reaches 98.5% of WildGuard-7B's performance, surpasses GPT-4 by 3.3% and Llama-Guard-3-8B by 9.5% on out-of-distribution detection, and shows up to 5.6x lower latency at 300 QPS.",
+    "discussion": "アブストラクトには、10ベンチマークの名称、性能差が相対値か絶対値かの定義、蒸留スケジューラや知識ベース更新の詳細、評価に用いた攻撃の種類、計算資源の情報は記載されていない。",
+    "discussionEn": "The abstract does not name the ten benchmarks, define whether the percentage gains are relative or absolute, detail the distillation scheduler or the knowledge-base update policy, or specify the adversarial attack types and compute resources.",
+    "abstractJa": "大規模言語モデル（LLM）が対話型アプリケーションに展開されるにつれ、オンラインでの悪意ある意図の検知の重要性が増している。しかし、既存のアプローチは、リアルタイムで多様かつ複雑なユーザークエリを扱うには不十分である。これらの課題に対処するため、我々は頑健かつ効率的なオンライン悪意ある意図検知のための二段階の枠組みADRAG（Adversarial Distilled Retrieval-Augmented Guard）を提案する。学習段階では、多様で複雑なユーザークエリにわたる頑健な決定境界を学習するため、敵対的に摂動された検索拡張入力を用いて高容量の教師モデルを学習する。推論段階では、蒸留スケジューラが教師の知識を、オンラインで収集され継続的に更新される知識ベースを伴う小型の生徒モデルへ移す。デプロイ時には、この小型の生徒モデルが、オンラインで更新される知識ベースから検索された類似の安全事例上位K件を活用し、オンラインかつリアルタイムの悪意あるクエリ検知を可能にする。10の安全性ベンチマークによる評価では、1億4900万パラメータのモデルを用いたADRAGが、分布外検知においてWildGuard-7Bの性能の98.5%を達成し、GPT-4を3.3%、Llama-Guard-3-8Bを9.5%上回った。同時に、リアルタイム応用において300クエリ毎秒（QPS）で、最大5.6倍低い遅延を実現している。",
+    "nextReads": [
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": "2005.11401"
+      },
+      {
+        "label": "Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations (2023)",
+        "id": null
+      },
+      {
+        "label": "WildGuard: Open One-Stop Moderation Tools for Safety Risks, Jailbreaks, and Refusals of LLMs (2024)",
+        "id": null
+      }
+    ]
+  }
+}

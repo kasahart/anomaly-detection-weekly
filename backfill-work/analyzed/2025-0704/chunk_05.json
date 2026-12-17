@@ -1,0 +1,283 @@
+{
+  "2506.23881v2": {
+    "titleJa": "信頼性の高い分布外検知のためのスプリアス認識型プロトタイプ精緻化",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "SPROD",
+    "datasets": [
+      "CelebA",
+      "Waterbirds",
+      "UrbanCars",
+      "Spurious Imagenet",
+      "Animals MetaCoCo"
+    ],
+    "what": "既存の分布外（OOD）検知手法が未知のスプリアス相関に影響を受けやすく頑健性を損なう問題に対し、クラスプロトタイプを後処理で精緻化してスプリアス特徴に由来するバイアスを緩和するプロトタイプベースの手法SPRODを提案している。",
+    "whatEn": "Proposes SPROD, a post-hoc prototype-based OOD detection method that refines class prototypes to reduce bias from unknown spurious correlations, addressing the vulnerability of existing OOD detectors to such correlations.",
+    "novel": "著者らは、未知のスプリアス相関を明示的に扱うプロトタイプベースのOOD検知手法であり、追加データやハイパーパラメータ調整を必要とせず、多様なバックボーンやOOD検知設定に適用できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in an explicitly spurious-aware prototype-based OOD detection method that needs no additional data or hyperparameter tuning and applies across diverse backbones and OOD detection settings.",
+    "method": "クラスプロトタイプを後処理で精緻化し、スプリアス特徴に由来するバイアスを抑えたうえでOOD判定を行う。アブストラクトでは、追加データやハイパーパラメータ調整を要しない後処理手法として説明されている。",
+    "methodEn": "A post-hoc procedure refines class prototypes to mitigate bias from spurious features before OOD scoring; the abstract describes it as requiring no additional data or hyperparameter tuning.",
+    "validation": "CelebA、Waterbirds、UrbanCars、Spurious Imagenet、新たに導入したAnimals MetaCoCoを含むスプリアス相関OODベンチマークで既存手法と比較し、次点の手法に対して平均でAUROCが4.8%、FPR@95が9.4%改善したと報告している。",
+    "validationEn": "On spurious-correlation OOD benchmarks including CelebA, Waterbirds, UrbanCars, Spurious ImageNet and the newly introduced Animals MetaCoCo, the authors report average gains of 4.8% AUROC and 9.4% FPR@95 over the second-best method.",
+    "discussion": "アブストラクトには比較した既存手法の名称、使用したバックボーン、データセットごとの数値、計算コストは記載されていない。「学習不要」という分類は、後処理であり追加データを要しないという記述からの推定である。",
+    "discussionEn": "The abstract does not name the compared baselines or backbones, nor give per-dataset results or compute cost. The training-free characterization is an inference from the stated post-hoc, no-additional-data description.",
+    "abstractJa": "分布外（OOD）検知は、学習時には見られなかったデータ分布に機械学習モデルが直面する実世界応用において、信頼性と安全性を確保するために極めて重要である。進展はあったものの、既存手法はしばしばモデルを誤らせ頑健性を損なうスプリアス相関に対して脆弱である。これに対処するため、我々は未知のスプリアス相関がもたらす課題に明示的に取り組む、プロトタイプベースのOOD検知手法SPRODを提案する。本手法は事後的（post-hoc）な手法であり、クラスプロトタイプを精緻化してスプリアス特徴によるバイアスを軽減する。追加データやハイパーパラメータ調整を必要とせず、多様なバックボーンおよびOOD検知設定に広く適用可能である。我々は包括的なスプリアス相関OOD検知ベンチマークを実施し、既存手法と比較して、CelebA、Waterbirds、UrbanCars、Spurious Imagenet、そして新たに導入したAnimals MetaCoCoといった困難なOODデータセット全体で優れた性能を示している。平均して、SPRODは次点の手法に対しAUROCを4.8%、FPR@95を9.4%改善する。",
+    "nextReads": [
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Distributionally Robust Neural Networks for Group Shifts: On the Importance of Regularization for Worst-Case Generalization (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2506.23810v1": {
+    "titleJa": "MadCLIP：CLIPを用いた少数ショット医用異常検知",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MadCLIP",
+    "datasets": [],
+    "what": "事前学習済みCLIPモデルを医用データに適応させ、少数ショット設定で画像レベルの異常分類と画素レベルの異常セグメンテーションを行う手法MadCLIPを提案している。",
+    "whatEn": "Proposes MadCLIP, a few-shot medical anomaly detection approach that adapts the pretrained CLIP model for both image-level anomaly classification and pixel-level anomaly segmentation.",
+    "novel": "著者らは、正常・異常特徴を分ける二分岐設計、学習可能なテキストプロンプト、医用分野で初めて適用したとするSigLIP損失の組み合わせを新規性として挙げ、合成データやメモリバンクに依存しない点を先行研究との違いとして示している。",
+    "novelEn": "The authors highlight a dual-branch design with learnable adapters, learnable text prompts, and SigLIP loss applied for the first time in the medical field, and note independence from synthetic data and memory banks as a difference from prior work.",
+    "method": "CLIPの視覚エンコーダ内の学習可能なアダプタを用いた二分岐構造で正常と異常の特徴を別々に捉え、学習可能なテキストプロンプトで視覚特徴との意味的整合性を高める。画像と非対応のテキストプロンプトの多対一関係にはSigLIP損失を適用する。",
+    "methodEn": "A dual-branch design with learnable adapters in the CLIP vision encoder captures normal and abnormal features separately, learnable text prompts align visual features semantically, and SigLIP loss handles the many-to-one image and unpaired prompt relationship.",
+    "validation": "複数のモダリティで検証し、同一データセット内評価とデータセット間評価の双方で、画像レベル分類（AC）と画素レベルセグメンテーション（AS）において既存手法を上回ったと報告している。アブレーション研究により各構成要素の寄与も確認したとしている。",
+    "validationEn": "Validated on multiple modalities, the authors report better AC and AS performance than existing methods in both same-dataset and cross-dataset evaluations, along with an ablation study confirming each component's contribution.",
+    "discussion": "アブストラクトには具体的なデータセット名、モダリティの内訳、ショット数、比較手法の名称、数値指標は記載されていない。学習時に正常・異常サンプルをどのように用いたかの詳細もない。",
+    "discussionEn": "The abstract does not name datasets or modalities, specify the number of shots, list baselines, or report numerical metrics, and does not detail how normal and abnormal samples are used in training.",
+    "abstractJa": "医用データのために事前学習済みCLIPモデルを活用し、画像レベルの異常分類（AC）と画素レベルの異常セグメンテーション（AS）の双方に適応させる、新しい少数ショット異常検知手法を提示する。正常と異常の特徴を、CLIP視覚エンコーダ内の学習可能なアダプタを通じて別々に捉える二分岐設計を提案する。意味的整合性を高めるため、学習可能なテキストプロンプトを用いて視覚特徴を結びつける。さらに、画像と非対応テキストプロンプトとの多対一の関係を効果的に扱うためにSigLIP損失を適用し、医療分野におけるその適応を初めて示す。本手法は複数のモダリティで検証され、同一データセット内評価とデータセット間評価の双方において、ACおよびASで既存手法より優れた性能を示している。従来研究とは異なり、合成データやメモリバンクに依存せず、アブレーション研究により各構成要素の寄与が確認される。コードは https://github.com/mahshid1998/MadCLIP で公開されている。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "Sigmoid Loss for Language Image Pre-Training (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2506.23802v1": {
+    "titleJa": "逐次ランダム有限集合観測における適応的な管理外点パターン検知",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Power Discounting Posteriors (PD)",
+    "datasets": [],
+    "what": "逐次的なランダム有限集合（RFS）観測の点パターンを監視し、管理内（正常）データと管理外（異常）データを区別する適応的な異常検知フレームワークを提案している。",
+    "whatEn": "Proposes an adaptive anomaly detection framework for sequential random finite set (RFS) observations that learns normal point-pattern behavior online and distinguishes in-control from out-of-control data.",
+    "novel": "著者らは、データ生成過程の挙動をオンラインで学習し挙動の変化に動的に適応するRFSベースの枠組みと、系統的変化への適応と点パターンの異常検知を両立させる新しいRFSベースの事後分布クラス（Power Discounting Posteriors）およびその予測事後密度関数を新規性として主張している。",
+    "novelEn": "The authors claim an RFS-based framework that learns normal behavior online and adapts to behavioral shifts, built on a new class of RFS posteriors (Power Discounting Posteriors) with a predictive posterior density for point-pattern anomaly detection.",
+    "method": "新しいRFSベースの事後分布（Power Discounting Posteriors）を導入し、その予測事後密度関数によって点パターンデータの異常を判定する。名称が示すとおり、べき乗型の割引（discounting）によって系統的な変化への適応を可能にする構成とされている。",
+    "methodEn": "Introduces Power Discounting Posteriors, a new class of RFS-based posteriors with a predictive posterior density for anomaly detection on point-pattern data; the name suggests a power-type discounting that enables adaptation to systematic changes.",
+    "validation": "広範な定性的・定量的シミュレーション実験により提案手法の有効性を示したと報告している。アブストラクトには実データでの検証や具体的な評価指標の数値は記載されていない。",
+    "validationEn": "The authors report that extensive qualitative and quantitative simulation experiments demonstrate effectiveness; the abstract gives no real-data results or specific metric values.",
+    "discussion": "アブストラクトには比較対象となる既存手法、評価指標、実データでの検証、計算コストは記載されていない。検知可能な異常の種類や大きさに関する制約も明示されていない。",
+    "discussionEn": "The abstract does not identify baseline methods, evaluation metrics, real-data validation or computational cost, and does not explicitly state limitations on the types of anomalies detectable.",
+    "abstractJa": "本研究では、逐次的なランダム有限集合（RFS）観測の監視に特化した、新しい適応型異常検知フレームワークを提案する。本手法は、プロセスの期待される統計的挙動からの逸脱を検出することにより、管理内（In-Control）データ（正常）と管理外（Out-Of-Control）データ（異常）を効果的に区別する。本研究の主な貢献は、データ生成過程の正常な挙動をオンラインで学習するだけでなく、挙動の変化に動的に適応し、異常な点パターンを正確に識別する革新的なRFSベースの枠組みの開発である。これを実現するために、Power Discounting Posteriors（PD）と名付けたRFSベースの事後分布の新しいクラスを導入する。これはデータの系統的変化への適応を可能にするとともに、新しい予測事後密度関数を通じて点パターンデータの異常検知を可能にする。提案手法の有効性は、広範な定性的および定量的なシミュレーション実験によって示されている。",
+    "nextReads": [
+      {
+        "label": "Bayesian Online Changepoint Detection (2007)",
+        "id": null
+      },
+      {
+        "label": "Power Prior Distributions for Regression Models (2000)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2506.23769v1": {
+    "titleJa": "動的システムにおける乗法的故障の能動推定",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障推定",
+    "taskEn": "Fault Estimation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "線形時不変システムの入出力データから乗法的な故障信号を推定する問題を扱い、残差生成器と移動窓線形回帰を用いる実時間推定器と、推定精度を高める入力信号の最適設計を提案している。",
+    "whatEn": "Addresses estimation of multiplicative fault signals in linear time-invariant systems from input-output data, proposing a real-time estimator that combines a residual generator with moving-horizon regression, along with an optimal input design to improve estimation accuracy.",
+    "novel": "著者らは、ノイズ下で漸近的な性能保証を与える実時間の乗法的故障推定器と、その性能境界を動機とする最適入力設計問題の定式化、およびその効率的なアルゴリズムと最適性の境界を示した点を主張している。",
+    "novelEn": "The authors claim a real-time multiplicative-fault estimator with asymptotic performance guarantees under noise, and an optimal input design problem motivated by the performance bounds, for which they provide efficient algorithms and optimality bounds.",
+    "method": "故障検知用の残差生成器と多出力回帰子生成器の出力を移動窓線形回帰に入力し、パラメータ変化を推定する。性能境界に基づいて入力設計問題を定式化し、効率的なアルゴリズムを提示する。",
+    "methodEn": "Feeds residual-generator and multiple-output regressor outputs into a moving-horizon linear regression that estimates parameter changes, and formulates an input design problem derived from the performance bounds.",
+    "validation": "ノイズが存在する場合の漸近的な性能保証を提示し、数値例により提案手法の有効性と最適入力設計の重要性を示したと報告している。実システムを用いた検証はアブストラクトには記載されていない。",
+    "validationEn": "Asymptotic performance guarantees are provided under noise, and numerical examples are reported to show the approach's efficacy and the importance of optimal input design; the abstract mentions no physical-system experiments.",
+    "discussion": "アブストラクトには対象システムの次数、具体的な数値例、比較対象の既存手法は記載されていない。適用範囲は、記載された線形時不変システムという前提に限られる。",
+    "discussionEn": "The abstract does not give system orders, specific numerical examples or baseline comparisons. Applicability is limited to the stated linear time-invariant setting.",
+    "abstractJa": "本論文は、線形時不変システムにおいて、その入力および出力変数を処理することにより乗法的故障信号を推定する問題を扱うとともに、そのような推定の精度を最大化するための入力信号を設計する。提案する実時間故障推定器は、故障検知に用いる残差生成器と多出力回帰子生成器に基づき、パラメータ変化を推定する移動窓線形回帰に入力される。ノイズが存在する場合の漸近的な性能保証を与える。性能境界を動機として、最適入力設計問題を定式化し、それを解くための効率的なアルゴリズムと最適性の境界を提供する。数値例により、本手法の有効性と、正確な故障推定における最適入力設計の重要性が示される。",
+    "nextReads": [
+      {
+        "label": "Fault-Diagnosis Systems: An Introduction from Fault Detection to Fault Tolerance (2006)",
+        "id": null
+      },
+      {
+        "label": "System Identification: Theory for the User (1999)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      }
+    ]
+  },
+  "2506.23751v1": {
+    "titleJa": "生成コンテンツを用いて街路シーンの開語彙物体検出器に挑戦できるか",
+    "domain": "image",
+    "setting": null,
+    "task": "頑健性評価",
+    "taskEn": "Robustness Evaluation",
+    "proposedMethod": null,
+    "datasets": [
+      "LostAndFound",
+      "NuImages"
+    ],
+    "what": "Grounding DINOなどの開語彙物体検出器を対象に、安定拡散によるインペインティングで生成した珍しい物体を街路画像に挿入する2種類の自動化パイプラインを設計し、見落としや系統的な失敗傾向を評価している。",
+    "whatEn": "Designs two automated pipelines that use Stable Diffusion inpainting to insert unusual, semantically diverse objects into street scenes, in order to probe systematic failure modes of open-vocabulary object detectors such as Grounding DINO.",
+    "novel": "著者らは、WordNetとChatGPTから名詞をサンプリングして意味的に多様な異常物体を生成し、合成データによって開語彙検出器の限界を系統的に探る方法論を新規性として挙げている。",
+    "novelEn": "The authors present a systematic approach that samples nouns from WordNet and ChatGPT to generate semantically diverse unusual objects via inpainting, for probing the limits of open-vocabulary detectors.",
+    "method": "安定拡散によるインペインティングを用いて、LostAndFoundとNuImagesの実画像上に珍しい物体を描き込む。物体名はWordNetとChatGPTから多数の名詞をサンプリングして得る。",
+    "methodEn": "Stable Diffusion inpainting places unusual objects on real images from LostAndFound and NuImages, with object names sampled from WordNet and ChatGPT across two automated pipelines.",
+    "validation": "生成データ上で複数の開語彙物体検出器と古典的な物体検出器を評価・比較し、インペインティングにより開語彙検出器が物体を見落とす場合があることを示したと報告している。また、開語彙モデルは物体の意味よりも位置に強く依存することが見出されたとしている。",
+    "validationEn": "Multiple open-vocabulary detectors and a classical detector are evaluated on the generated data; the authors report that inpainting can cause open-vocabulary detectors to overlook objects and that these models depend strongly on object location rather than semantics.",
+    "discussion": "アブストラクトには評価した検出器の具体名、評価指標、生成画像の品質評価、生成シーンの現実性に関する検討は記載されていない。2つのデータセットと生成手法を超えた一般化可能性は、アブストラクトでは直接扱われていない。",
+    "discussionEn": "The abstract does not name the detectors evaluated, report metrics or generated-image quality checks, or discuss the realism of generated scenes. Generalizability beyond the two datasets and generation pipelines is not directly addressed.",
+    "abstractJa": "Grounding DINOのような開語彙物体検出器は、膨大で多様なデータで学習されており、困難なデータセットで顕著な性能を達成している。そのため、安全性が重要な応用でこれらを用いる際に、その限界がどこにあるかは不明確であり、大きな懸念となっている。実世界のデータは、モデルの汎化を厳密に評価するために必要な十分な制御を提供しない。対照的に、合成生成データは、モデルの能力と汎化の境界を系統的に探ることを可能にする。本研究では2つの研究課題に取り組む。1）生成された画像コンテンツで開語彙物体検出器に挑戦できるか。2）これらのモデルの系統的な失敗モードを見出せるか。これらの問いに答えるため、安定拡散を用いて意味内容の多様性が高い珍しい物体をインペイントする2つの自動化パイプラインを設計し、その際にWordNetとChatGPTから複数の名詞をサンプリングする。生成された合成データ上で、複数の開語彙物体検出器と古典的な物体検出器を評価・比較する。合成データは、困難な分布外（OOD）検知ベンチマークであるLostAndFoundと、NuImagesという2つの実世界データセットから得られている。我々の結果は、インペインティングが物体の見落としという点で開語彙物体検出器に挑戦し得ることを示している。さらに、開語彙モデルは物体の意味よりも物体の位置に強く依存することを見出した。これは開語彙モデルに挑戦するための系統的な手法を提供し、これらのモデルを効果的に改善するためにどのようにデータを取得すべきかについて有益な知見を与える。",
+    "nextReads": [
+      {
+        "label": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Lost and Found: Detecting Small Road Hazards for Self-Driving Vehicles (2016)",
+        "id": null
+      },
+      {
+        "label": "High-Resolution Image Synthesis with Latent Diffusion Models (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2507.00096v1": {
+    "titleJa": "代替資産のウェブ上での信頼性あるトークン化のためのAIガバナンス型エージェント基盤",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "自律エージェントとブロックチェーンを組み合わせ、エージェントの挙動を監視するAIガバナンス層で制御しながら代替資産をトークン化する、信頼性重視のアーキテクチャを提案している。不動産のケーススタディで、不正な掲載やマネーロンダリングのリスク低減を示すとしている。",
+    "whatEn": "Proposes an architecture in which autonomous agents orchestrate asset tokenization on blockchain under an AI governance layer that monitors agent behavior, illustrated by a real estate case study targeting fraudulent listings and money laundering.",
+    "novel": "著者らは、ブロックチェーン上でエージェントがトークン化を統括する仕組みと、適応的ポリシーおよび暗号経済的インセンティブを用いてエージェントの挙動を統制するAIガバナンス層を組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining agent-orchestrated tokenization on blockchain with an AI governance layer that enforces trust through adaptive policies and cryptoeconomic incentives.",
+    "method": "自律エージェントが資産の検証、評価、コンプライアンス確認、ライフサイクル管理を担い、AIガバナンス層がエージェントの挙動を監視して適応的ポリシーを適用する。リアルタイムのAI異常検知とオンチェーンでの強制執行を組み合わせる。",
+    "methodEn": "Autonomous agents handle asset verification, valuation, compliance checking and lifecycle management, while an AI governance layer monitors agent behavior, applies adaptive policies, and combines real-time AI anomaly detection with on-chain enforcement.",
+    "validation": "不動産資産のトークン化を事例とした検討により、透明性、安全性、コンプライアンスが向上し、データの真正性と不正への懸念に対処できると論じている。アブストラクトには定量的な評価結果は示されていない。",
+    "validationEn": "A real estate tokenization case study is used to argue that the approach improves transparency, security and compliance and addresses data authenticity and fraud concerns; the abstract reports no quantitative evaluation results.",
+    "discussion": "アブストラクトには実装の詳細、評価データ、定量的な性能指標、異常検知の具体的手法は記載されていない。主張は一つのケーススタディに基づくものであり、他の資産種別や規制環境への一般化はアブストラクトからは判断できない。",
+    "discussionEn": "The abstract omits implementation details, evaluation data, quantitative metrics and the specific anomaly detection method. Claims rest on one case study, and generalization to other asset types or regulatory settings cannot be judged from the abstract.",
+    "abstractJa": "代替資産のトークン化は、非伝統的な金融商品がウェブ上でどのように表現され取引されるかを変えつつある。しかし、ウェブベースのトークン化エコシステムにおける信頼性を確保することは、オフチェーン資産データの検証から規制コンプライアンスの徹底に至るまで、重大な課題を伴う。本論文は、知的エージェントとブロックチェーンを統合し、代替資産のウェブ上での信頼性あるトークン化を実現する、AIガバナンス型エージェントアーキテクチャを提案する。提案アーキテクチャでは、自律エージェントがトークン化プロセス（資産検証、評価、コンプライアンス確認、ライフサイクル管理）を統括し、AIによるガバナンス層がエージェントの挙動を監視して、適応的ポリシーと暗号経済的インセンティブを通じて信頼を強制する。我々は、この手法が資産トークン化における透明性、安全性、コンプライアンスを高め、データの真正性と不正に関する懸念に対処することを示す。不動産資産のトークン化に関するケーススタディでは、リアルタイムのAI異常検知とオンチェーンでの強制執行を通じて、不正な掲載やマネーロンダリングといったリスクをアーキテクチャがどのように軽減するかを示す。我々の評価と分析は、AIガバナンスをマルチエージェントシステムおよびブロックチェーンと組み合わせることで、トークン化された資産エコシステムへの信頼を大きく強化し得ることを示唆する。本研究は、ウェブ上での信頼できる資産トークン化のための新しい枠組みを提供し、安全でコンプライアンスに適合したトークン化プラットフォームを展開しようとする実務家に知見を与える。",
+    "nextReads": [
+      {
+        "label": "Blockchain Technology Overview (2018)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2507.02963v1": {
+    "titleJa": "VR-YOLO：視点ロバスト性を高めたYOLOによるPCB欠陥検出の改善",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "VR-YOLO",
+    "datasets": [],
+    "what": "YOLOv8を基にPCBの欠陥検出において視点変化に強い検出を目指す手法VR-YOLOを提案している。多様なシーンによるデータ拡張と、角度損失を組み込んだ注意機構による重要物体注目方式で、小さな対象の細粒度な学習を強化する。",
+    "whatEn": "Proposes VR-YOLO, based on YOLOv8, to improve viewpoint robustness of PCB defect detection through diversified scene data augmentation and an attention-based key object focus scheme with angular loss.",
+    "novel": "著者らは、多様なシーンでデータセットを拡張しサンプルを分割する多様化シーン拡張（DSE）手法と、角度損失と注意機構を導入する重要物体注目（KOF）方式を新規性として挙げている。",
+    "novelEn": "The authors present a diversified scene enhancement (DSE) method that expands the dataset with diverse scenarios and segmented samples, and a key object focus (KOF) scheme combining angular loss with an attention mechanism.",
+    "method": "PCBデータセットに多様なシナリオを加え、サンプルを分割して対象の多様性を高める。さらに角度損失と注意機構を導入し、小さな対象の特徴をより細かく学習させる。",
+    "methodEn": "The PCB dataset is expanded with diverse scenarios and sample segmentation to increase target diversity, and angular loss with an attention mechanism strengthens fine-grained learning of small-target features.",
+    "validation": "元のテスト画像で平均適合率（mAP）98.9%、水平・垂直のせん断係数±0.06と回転角±10度の視点変化を加えたテスト画像で94.7%を報告し、計算コストの追加がわずかなベースラインのYOLOモデルと比べて顕著な改善を示したとしている。",
+    "validationEn": "The authors report 98.9% mAP on original test images and 94.7% on test images with viewpoint shifts (shear coefficients of ±0.06 and rotation of ±10 degrees), with significant gains over the baseline YOLO model at negligible additional computational cost.",
+    "discussion": "アブストラクトには使用したPCBデータセットの規模や公開状況、ラベル付けの詳細、他の検出手法との比較は記載されていない。視点ロバスト性は、記載されたせん断係数と回転角の範囲内でのみ評価されている。",
+    "discussionEn": "The abstract does not describe the PCB dataset's size or availability, labeling details, or comparisons with other detectors. Viewpoint robustness is characterized only within the stated shear and rotation ranges.",
+    "abstractJa": "大規模な回路やシステムの集積は、電子部品の欠陥の自動検出の重要性を強調している。YOLO画像検出モデルはPCBの欠陥検出に用いられており、従来の産業生産におけるAI支援の典型的な事例となっている。しかし、従来の検出アルゴリズムは、対象画像の角度、向き、鮮明さに対して厳しい要件を課す。本論文では、YOLOv8モデルに基づき、VR-YOLOと名付けた改良型PCB欠陥検出アルゴリズムを提案する。本アルゴリズムは、モデルの汎化性能を向上させ、実際の応用シナリオにおける視点ロバスト性を高めることを目指す。まず、多様なシナリオを取り入れてPCB欠陥データセットを拡張し、サンプルを分割して対象の多様性を高める多様化シーン拡張（DSE）手法を提案する。次に、角度損失を考慮し、小さな対象の特徴の細粒度な学習を強化するための注意機構を導入する、新しい重要物体注目（KOF）方式を提示する。実験結果は、改良したPCB欠陥検出手法が、元のテスト画像で98.9%、水平・垂直のせん断係数が±0.06、回転角が±10度の視点変化を加えたテスト画像で94.7%の平均適合率（mAP）を達成し、計算コストの追加がわずかなベースラインのYOLOモデルと比べて顕著な改善を示すことを報告している。",
+    "nextReads": [
+      {
+        "label": "You Only Look Once: Unified, Real-Time Object Detection (2016)",
+        "id": null
+      },
+      {
+        "label": "Object Detection in 20 Years: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Feature Pyramid Networks for Object Detection (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2506.23648v1": {
+    "titleJa": "MReg：MoEベースの動画特徴抽出を用いた僧帽弁逆流診断のための回帰モデル",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "重症度評価",
+    "taskEn": "Severity Grading",
+    "proposedMethod": "MReg",
+    "datasets": [],
+    "what": "4腔断面のカラードプラ心エコー動画（A4C-CDV）から僧帽弁逆流（MR）を診断し重症度を評価する自動診断モデルMRegを提案している。MRの等級判定を回帰課題として定式化する。",
+    "whatEn": "Proposes MReg, an automated mitral regurgitation diagnosis model working on 4-chamber color Doppler echocardiography videos, formulating MR grading as a regression task.",
+    "novel": "著者らは、カテゴリ間の連続性と順序性を捉えるための回帰定式化、心エコー技師の診断過程を模した特徴選択・増幅機構、Mixture-of-Expertsの考え方に着想を得たカテゴリレベルの特徴要約モジュールを新規性として挙げている。",
+    "novelEn": "The authors claim novelty in formulating MR diagnosis as regression to capture ordinal relations, a feature selection and amplification mechanism imitating sonographer logic, and a Mixture-of-Experts-inspired category-level feature summary module.",
+    "method": "A4C-CDV動画から特徴を抽出し、心エコー技師の診断論理を模して特徴の選択と増幅を行う。MoEの発想に基づくモジュールでカテゴリごとの特徴を要約し、回帰によってMRの等級を推定する。",
+    "methodEn": "Extracts features from A4C-CDV videos, selects and amplifies them to imitate sonographer diagnostic logic, summarizes category-level features with an MoE-inspired module, and estimates MR grade via regression.",
+    "validation": "社内の1868症例のA4C-CDVデータセット（3段階の逆流ラベル）で学習・評価し、弱教師あり動画異常検知手法や教師あり分類手法と比較して、MR診断において優れた性能を示したと報告している。",
+    "validationEn": "Trained and evaluated on an in-house A4C-CDV dataset of 1,868 cases with three graded regurgitation labels, the authors report better MR diagnosis than weakly supervised video anomaly detection and supervised classification methods.",
+    "discussion": "アブストラクトには社内データの取得元や構成の詳細、個々の評価指標の数値、比較手法の名称は記載されていない。データが社内のものであるため、外部データでの汎化性はアブストラクトでは報告されていない。",
+    "discussionEn": "The abstract does not give dataset origin details, per-metric values or baseline names. Because the dataset is in-house, generalization to external data is not reported in the abstract.",
+    "abstractJa": "カラードプラ心エコー検査は、僧帽弁逆流（MR）の診断に欠かせない手法である。近年、利用者依存を減らし精度を向上させるため、MR診断のための知的手法が検討されている。しかし、これらの手法はしばしば臨床ワークフローに適合せず、精度や解釈性が十分でない可能性がある。本研究では、4腔断面心臓カラードプラ心エコー動画（A4C-CDV）上で構築された自動MR診断モデル（MReg）を提案する。本モデルは臨床の現実を考慮し、MRの検出と重症度評価のための包括的な特徴抽出戦略に従う。本研究の貢献は3つある。第一に、カテゴリ間の連続性と順序関係を捉えるため、MR診断を回帰課題として定式化する。第二に、心エコー技師の診断論理を模倣してMRの等級判定を正確に行うための特徴選択・増幅機構を設計する。第三に、Mixture-of-Expertsの考えに着想を得て、カテゴリレベルの特徴を抽出する特徴要約モジュールを導入し、より正確な等級判定のための表現能力を高める。MRegを、3段階の逆流ラベルを付した1868症例からなる社内A4C-CDVデータセットで学習・評価した。弱教師あり動画異常検知や教師あり分類の既存手法と比べて、MRegはMR診断において優れた性能を示したと報告している。コードは https://github.com/cskdstz/MReg で公開されている。",
+    "nextReads": [
+      {
+        "label": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (2017)",
+        "id": null
+      },
+      {
+        "label": "Scaling Vision with Sparse Mixture of Experts (2021)",
+        "id": null
+      },
+      {
+        "label": "Learning Temporal Regularity in Video Sequences (2016)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "2506.23577v2": {
+    "titleJa": "StackCLIP：ゼロショット産業異常検知におけるクラスタリング駆動の積み重ねプロンプト",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "StackCLIP",
+    "datasets": [],
+    "what": "CLIPを用い、意味的に類似したカテゴリ名を積み重ねた積み重ねプロンプトによって、学習していない対象カテゴリに対する産業異常のゼロショット検知とセグメンテーションを行う手法StackCLIPを提案している。",
+    "whatEn": "Proposes StackCLIP, which stacks semantically similar category names into prompts for CLIP so that industrial anomalies on unseen categories can be detected and segmented zero-shot.",
+    "novel": "著者らは、意味的に類似したカテゴリを積み重ねたプロンプト、クラスタごとの線形層を試験カテゴリに応じて適応的に統合する仕組み、および積み重ねプロンプトを用いてプロンプト学習を調整するモジュール（RPL）を組み合わせ、学習カテゴリへの過学習を抑えた汎化性能の向上を新規性として主張している。",
+    "novelEn": "The authors claim novelty in stacked category prompts grouped by semantic similarity, cluster-specific linear layers adaptively integrated per test category, and a regulating prompt learning module, aiming to reduce overfitting to training categories and improve generalization.",
+    "method": "意味的に類似するカテゴリを積み重ねた汎用プロンプトを作り、複数物体のテキスト特徴融合により類似物体間の異常を際立たせる（CSP）。クラスタごとの線形層を学習し、試験カテゴリの属性に応じて統合する（EFA）。さらに、積み重ねプロンプトの汎化能力を用いてプロンプト学習を調整する（RPL）。",
+    "methodEn": "Clustering-driven stacked prompts (CSP) build generic prompts from analogous categories with multi-object text feature fusion; Ensemble Feature Alignment (EFA) trains cluster-specific linear layers integrated per test category; Regulating Prompt Learning (RPL) refines prompt learning using the stacked prompts.",
+    "validation": "7種類の産業異常検知データセットで検証し、ゼロショットの異常検知とセグメンテーションの両方で最先端の性能を達成したと報告している。学習速度、安定性、収束性の向上と、分類タスクでの頑健な汎化も主張している。",
+    "validationEn": "Tested on seven industrial anomaly detection datasets, the authors report state-of-the-art zero-shot anomaly detection and segmentation, with claimed gains in training speed, stability and convergence and robust generalization across classification tasks.",
+    "discussion": "アブストラクトには7つのデータセットの名称、比較手法、数値指標、計算資源は記載されていない。異常の種類や対象カテゴリ数に対する感度も示されていない。",
+    "discussionEn": "The abstract does not name the seven datasets, the baselines, numeric metrics or compute resources, and does not indicate sensitivity to anomaly types or the number of categories.",
+    "abstractJa": "CLIPモデルにおけるテキストと画像特徴の整合性を高めることは、ゼロショット産業異常検知タスクにおける重要な課題である。近年の研究は、事前学習時に特定のカテゴリプロンプトを主に利用しており、学習したカテゴリへの過学習を招いて汎化を制限しうる。これに対処するため、我々は複数のカテゴリ名を積み重ねることでカテゴリ名を変換し、積み重ねプロンプトを作成する手法を提案する。この手法を基盤として、StackCLIPモデルを構築する。本手法は2つの主要な構成要素を導入する。クラスタリング駆動の積み重ねプロンプト（CSP）モジュールは、意味的に類似したカテゴリを積み重ねて汎用プロンプトを構成し、類似した物体間の異常を際立たせるために複数物体のテキスト特徴融合を利用する。アンサンブル特徴整合（EFA）モジュールは、各積み重ねクラスタ向けに知識特化型の線形層を学習し、テストカテゴリの属性に基づいて適応的に統合する。これらのモジュールは協調して、優れた学習速度、安定性、収束性を提供し、異常セグメンテーション性能を大きく向上させる。さらに、積み重ねプロンプトの枠組みは分類タスク全体にわたる頑健な汎化を提供する。性能をさらに改善するため、プロンプト学習を洗練させる調整プロンプト学習（RPL）モジュールを導入する。このモジュールは積み重ねプロンプトの汎化能力を活用して、異常検知の分類タスクにおける結果を高める。7種類の産業異常検知データセットでの広範な試験により、本手法がゼロショット異常検知とセグメンテーションの両タスクで最先端の性能を達成することを示す。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2506.23469v1": {
+    "titleJa": "グラフ異常検知の改善のための属性異常と構造異常の調停",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TripleAD",
+    "datasets": [],
+    "what": "属性異常、構造異常、混合異常を別々の推定チャネルで識別し、相互蒸留によって協調させる3チャネルのグラフ異常検知フレームワークTripleADを提案している。",
+    "whatEn": "Proposes TripleAD, a triple-channel graph anomaly detection framework that estimates attribute, structural and mixed anomalies in separate channels and couples them via mutual distillation.",
+    "novel": "著者らは、属性異常、構造異常、混合異常の推定を独立したチャネルに分けて、異なる種類の異常間の綱引き（tug-of-war）問題を緩和する点と、属性と構造の情報を統合する新しい指標である属性混合曲率を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in separating attribute, structural and mixed anomaly estimation into channels to mitigate the tug-of-war between anomaly types, and a new attribute-mixed curvature indicator that combines attribute and structural information.",
+    "method": "第1チャネルでは多スケールの属性推定により広範なノード相互作用を捉え、過平滑化を緩和する。第2チャネルではリンク強化構造推定により孤立ノードへ情報を流す。第3チャネルでは属性混合曲率で混合異常を識別し、3チャネル間を相互蒸留で結ぶ。",
+    "methodEn": "Channel one uses multiscale attribute estimation to capture wide node interactions and mitigate over-smoothing; channel two uses link-enhanced structure estimation for topologically isolated nodes; channel three uses attribute-mixed curvature for mixed anomalies; mutual distillation couples the channels.",
+    "validation": "強力なベースラインとの比較により、提案モデルの有効性を示したと報告している。アブストラクトには使用データセット、評価指標、具体的な数値は記載されていない。",
+    "validationEn": "The authors report effectiveness relative to strong baselines; the abstract names no datasets, metrics or numerical results.",
+    "discussion": "アブストラクトには比較したベースラインの名称、データセット、計算コストは記載されていない。教師なし設定であるという分類は、既存の教師なし手法との比較の枠組みからの推定である。",
+    "discussionEn": "The abstract does not name baselines or datasets, or describe compute cost. The unsupervised characterization is inferred from the framing against existing unsupervised approaches.",
+    "abstractJa": "グラフ異常検知は、逸脱を特定することで大きな損失を防ぎうる医療や経済などの領域で重要である。既存の教師なし手法は、属性異常と構造異常の両方を検知できる単一モデルの学習を目指すが、2種類の異なる異常の間で綱引き（tug-of-war）問題に直面し、性能が最適でなくなる。本研究では、相互蒸留に基づく3チャネルのグラフ異常検知フレームワークであるTripleADを提案する。これは、属性異常、構造異常、混合異常を識別するための3つの推定モジュールを含み、異なる種類の異常間の干渉を緩和する。第1チャネルでは、広範なノード間相互作用を捉え過平滑化の問題を改善する多スケール属性推定モジュールを設計する。構造異常をよりよく識別するため、第2チャネルではトポロジー的に孤立したノードへの情報の流れを促すリンク強化構造推定モジュールを導入する。第3チャネルは、属性と構造の双方の情報を含み混合異常を識別するための新しい指標である属性混合曲率によって駆動される。さらに、3チャネル間のコミュニケーションと協調を促すため、相互蒸留戦略を導入する。広範な実験により、強力なベースラインに対する提案モデルTripleADの有効性が示される。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Anomaly Detection: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "Semi-Supervised Classification with Graph Convolutional Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection on Attributed Networks via Contrastive Self-Supervised Learning (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2506.23446v2": {
+    "titleJa": "内部脅威検知のためのユーザー単位の系列モデリングとTransformerエンコーダ",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "内部脅威検知",
+    "taskEn": "Insider Threat Detection",
+    "proposedMethod": "UBS-Transformer",
+    "datasets": [
+      "CERT insider threat dataset"
+    ],
+    "what": "CERT内部脅威データセットをユーザー単位の時系列に変換し、Transformerエンコーダで正常なユーザー行動を学習して、その再構成誤差を異常スコアとして用いる手法（UBS-Transformer）を提案している。",
+    "whatEn": "Proposes UBS-Transformer, which converts the CERT insider threat dataset into per-user sequences, trains a Transformer encoder on benign activity, and uses reconstruction error as anomaly scores.",
+    "novel": "著者らは、利用者活動を系列に変換するユーザーベース系列化（UBS）手法と、Transformerの再構成誤差を異常スコアとして用い、One-Class SVM、LOF、Isolation Forestで評価するパイプラインを新規性として主張している。",
+    "novelEn": "The authors claim novelty in the User-Based Sequencing (UBS) methodology that turns activity records into sequences, and a Transformer pipeline that uses reconstruction error as anomaly scores evaluated with OCSVM, LOF and iForest.",
+    "method": "ユーザーごとのイベント列を生成し、良性のユーザー行動をTransformerエンコーダで学習する。その再構成誤差を異常スコアとし、One-Class SVM、LOF、Isolation Forestの3つの教師なし外れ値検出アルゴリズムで評価する。",
+    "methodEn": "Generates per-user event sequences, trains a Transformer encoder on benign activity, and evaluates reconstruction-error scores with three unsupervised outlier detectors: One-Class SVM, LOF and Isolation Forest.",
+    "validation": "CERTの複数リリースの組み合わせを含む4つの検証セットで評価し、正解率96.61%、再現率99.43%、F1値96.38%、AUROC 95.00%、偽陰性率0.0057、偽陽性率0.0571を報告している。表形式データや従来のオートエンコーダのベースラインを上回ったとしている。",
+    "validationEn": "Across four test sets, including combinations of multiple CERT releases, the authors report 96.61% accuracy, 99.43% recall, 96.38% F1, 95.00% AUROC, a false negative rate of 0.0057 and a false positive rate of 0.0571, and outperformance over tabular and conventional autoencoder baselines.",
+    "discussion": "アブストラクトには4つの検証セットの構成詳細、ベースラインの具体的な数値、計算コスト、他のデータセットでの検証は記載されていない。報告されている結果はすべてCERTデータに基づく。",
+    "discussionEn": "The abstract does not detail the four test sets, baseline numbers, compute cost or other datasets; all reported results are on CERT data.",
+    "abstractJa": "内部脅威の検知は、悪意ある行為者の認可された地位と異常行動の微妙さのために、独特の課題を伴う。既存の機械学習手法は、ユーザー活動を孤立したイベントとして扱うことが多く、ユーザー行動の系列的な依存関係を活用できていない。本研究では、CERT内部脅威データセットを深層系列モデリングに適した構造化された時系列へと変換する、ユーザーベース系列化（UBS）手法を提案する。良性のユーザー活動をモデル化するためにTransformerエンコーダのアーキテクチャを適用し、その再構成誤差を異常スコアとして利用する。これらのスコアは、3つの教師なし外れ値検出アルゴリズム、すなわちOne-Class SVM（OCSVM）、局所外れ値因子（LOF）、Isolation Forest（iForest）で評価される。CERTデータセットの複数リリースの組み合わせを含む、慎重に設計された4つのテストセットにわたり、我々のUBS-Transformerパイプラインは、96.61%の正解率、99.43%の再現率、96.38%のF1スコア、95.00%のAUROC、そして極めて低い偽陰性率（0.0057）と偽陽性率（0.0571）を含め、一貫して最先端の性能を達成している。比較分析により、本手法は表形式および従来のオートエンコーダのベースラインを大きく上回ることが示され、内部脅威領域における系列的なユーザーモデリングと高度な異常検知の有効性が裏付けられる。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "LOF: Identifying Density-Based Local Outliers (2000)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2506.23322v1": {
+    "titleJa": "GaussMaster：LLMベースのデータベース・コパイロットシステム",
+    "domain": "structured",
+    "setting": null,
+    "task": "データベース運用",
+    "taskEn": "Database Operations",
+    "proposedMethod": "GaussMaster",
+    "datasets": [],
+    "what": "LLMを用いてSQLチューニング、データベースの導入、診断を支援し、インスタンスが異常な挙動を示した際には数百の指標とログを分析して保守処理を自動的に統括するデータベース・コパイロットを提案している。",
+    "whatEn": "Presents GaussMaster, an LLM-based database copilot that assists with SQL tuning, deployment and diagnosis, and orchestrates maintenance automatically when instances behave abnormally by analyzing metrics and logs.",
+    "novel": "著者らは、単一の課題に限られていた既存の自律型データベース基盤に対し、異常時の保守全体を自動で統括する点、Tree-of-thoughtによる根本原因の特定、ツール呼び出しによる問題解決を新規性として挙げている。",
+    "novelEn": "The authors contrast GaussMaster with existing single-point autonomous database tools, claiming end-to-end automatic orchestration of maintenance with Tree-of-thought root-cause analysis and tool invocation.",
+    "method": "数百の指標とログを分析し、Tree-of-thoughtのアプローチで根本原因を特定して、適切なツールを呼び出して問題を解決する。LLMを中核とするコパイロットとして設計されている。",
+    "methodEn": "Analyzes hundreds of metrics and logs, identifies root causes with a Tree-of-thought approach, and invokes appropriate tools to resolve issues, built around an LLM copilot.",
+    "validation": "銀行業などの実環境で実装し、34件を超えるデータベース保守シナリオで人の介入をゼロにできたと報告している。ベンチマークに基づく定量評価はアブストラクトには記載されていない。",
+    "validationEn": "Implemented in real-world settings such as banking, the authors report zero human intervention across over 34 database maintenance scenarios; the abstract gives no benchmark-based quantitative evaluation.",
+    "discussion": "アブストラクトには、シナリオの数え方や内訳、誤操作を防ぐ安全機構、ベースラインとの比較は記載されていない。結果の再現性は、アブストラクトからは判断できない。",
+    "discussionEn": "The abstract does not describe how scenarios were counted or broken down, the safeguards against erroneous actions, or baseline comparisons, so reproducibility cannot be assessed from it.",
+    "abstractJa": "金融業界において、データは業務の生命線であり、DBAはSQLのチューニング、データベースの展開、診断、サービス修復に関して大きな責任を負う。近年、データベースベンダーと顧客は、DBAの重い作業負荷を軽減するため、自律型データベースプラットフォームにますます目を向けている。しかし、既存の自律型データベースプラットフォームは機能が限られており、主にNL2SQL、異常検知、SQLチューニングといった単一点の課題に対応している。包括的なデータベース保守には、依然として手作業による介入が必要である。GaussMasterは、LLMベースのデータベース・コパイロットシステムを導入することで、この状況を変革することを目指す。この革新的なソリューションは、開発者が効率的なSQLクエリを書くのを支援するだけでなく、データベースサービスに対する包括的な管理も提供するよう設計されている。データベースインスタンスが異常な挙動を示すとき、GaussMasterは保守プロセス全体を自動的に統括することができる。これは、数百の指標とログを分析し、根本原因を特定するためにTree-of-thoughtアプローチを用い、問題を解決するために適切なツールを呼び出すことで達成される。我々は、銀行業界などの実世界のシナリオにおいてGaussMasterを実装することに成功しており、34件を超えるデータベース保守シナリオで人間の介入をゼロにすることを達成した。本論文では、これらの課題における顕著な改善を提示する。コードは https://gitcode.com/opengauss/openGauss-GaussMaster で公開されている。",
+    "nextReads": [
+      {
+        "label": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "ReAct: Synergizing Reasoning and Acting in Language Models (2022)",
+        "id": null
+      },
+      {
+        "label": "Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2506.23282v1": {
+    "titleJa": "動画異常検知に有効な自己回帰型ノイズ除去スコアマッチング",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "尤度に基づく動画異常検知で見逃されやすい、正常分布近傍の局所モードにある「未知」の異常に対処するため、シーンと動きを考慮したスコア関数と、推論時の自己回帰型ノイズ除去スコアマッチングを提案している。",
+    "whatEn": "Targets 'unseen' anomalies in likelihood-based video anomaly detection that lie in local modes near the normal distribution, proposing a scene- and motion-aware score function and autoregressive denoising score matching at inference.",
+    "novel": "著者らは、動画異常検知におけるシーン、動き、外観の3つのギャップを特定し、それぞれに対応する要素を統合する点、および推論時に自己回帰的なノイズ注入でスコアの差を蓄積する新しい機構を新規性として挙げている。",
+    "novelEn": "The authors identify three gaps in video anomaly detection (scene, motion and appearance) and propose a combined framework with a novel autoregressive denoising score matching mechanism at inference.",
+    "method": "ノイズ条件付きスコアTransformerでデノイジングスコアマッチングを学習し、入力系列のシーン条件を埋め込み、キーフレーム間の差に基づく動き重みを与える。推論時には段階的に強くなるガウスノイズを自己回帰的に注入し、ノイズ除去データと元データの差を集積して異常指標を算出する。",
+    "methodEn": "Trains a noise-conditioned score transformer for denoising score matching, embeds scene conditions, assigns motion weights from key-frame differences, and at inference autoregressively injects increasing Gaussian noise, accumulating differences between denoised and original data into an anomaly indicator.",
+    "validation": "3つの代表的な動画異常検知ベンチマークでの実験により、最先端の性能を示したと報告している。具体的なデータセット名や数値はアブストラクトには記載されていない。",
+    "validationEn": "Experiments on three popular video anomaly detection benchmarks are reported to show state-of-the-art performance; the abstract names none of the benchmarks and gives no numbers.",
+    "discussion": "アブストラクトには使用したベンチマーク名、AUCなどの数値、計算コスト、推論時の処理時間は記載されていない。自己回帰的なノイズ注入の反復回数やハイパーパラメータに関する情報もない。",
+    "discussionEn": "The abstract does not name benchmarks or report metrics, compute cost or inference time, and gives no information on the number of autoregressive steps or hyperparameters.",
+    "abstractJa": "動画異常検知（VAD）は重要なコンピュータビジョンの問題である。生成モデルのモード被覆能力のおかげで、尤度に基づく枠組みは正規分布をモデル化し、分布外の異常を検知できることから、関心が高まっている。しかし、これらの尤度に基づく手法は、学習された分布の近傍にある局所モードに位置する異常を見逃す。これらの「未知」の異常を扱うため、我々はVADに特有の3つのギャップ（シーン、動き、外観に関するもの）を掘り下げる。まず、デノイジングスコアマッチングのためのノイズ条件付きスコア変換器を構築する。次に、入力系列のシーン条件を本モデルに埋め込み、入力系列のキーフレーム間の差に基づいて動き重みを割り当てることで、シーン依存かつ動き認識型のスコア関数を導入する。続いて、本質的な見逃しの問題に対処するため、推論のための新しい自己回帰型デノイジングスコアマッチング機構によって、影響を受けない視覚情報を統合する。増大するガウスノイズを、ノイズ除去されたデータへ自己回帰的に注入し、対応するスコア関数を推定することにより、ノイズ除去データと元データを比較して差分を得て、それをスコア関数と集約することで、外観の知覚を強化し、異常な文脈を蓄積する。3つのギャップすべてを考慮することで、より包括的な異常指標を算出できる。3つの代表的なVADベンチマークでの実験により、本手法の最先端の性能が示される。",
+    "nextReads": [
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": null
+      },
+      {
+        "label": "Generative Modeling by Estimating Gradients of the Data Distribution (2019)",
+        "id": null
+      },
+      {
+        "label": "Future Frame Prediction for Anomaly Detection - A New Baseline (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2506.22994v1": {
+    "titleJa": "カーネル外れ値検出",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "KOD",
+    "datasets": [],
+    "what": "高次元設定における外れ値検出の課題に対処するため、カーネル変換の後に射影追跡（projection pursuit）を適用する新しい異常検知手法KOD（カーネル外れ値検出）を提案している。",
+    "whatEn": "Proposes kernel outlier detection (KOD), a new anomaly detection method that applies a kernel transformation followed by projection pursuit to address outlier detection in high-dimensional settings.",
+    "novel": "著者らは、探索する方向の新しいアンサンブルと、異なる種類の方向から得た結果を組み合わせる新しい方法を新規性として挙げ、分布仮定やチューニングの難しいハイパーパラメータへの依存を減らす、柔軟で軽量な手法としている。",
+    "novelEn": "The authors claim novelty in a new ensemble of search directions and a new way of combining results from different direction types, providing a flexible, lightweight approach that reduces reliance on distributional assumptions and hard-to-tune hyperparameters.",
+    "method": "カーネル変換を行った後、射影追跡により外れ値を探索する。探索方向のアンサンブルと、異なる方向タイプの結果を統合する方法が中核である。",
+    "methodEn": "Applies a kernel transformation followed by projection pursuit, with an ensemble of search directions and a scheme for combining results across direction types.",
+    "validation": "構造が難しい3つの小規模データセットと4つの大規模ベンチマークデータセットでの経験的評価により、有効性を示したと報告している。",
+    "validationEn": "Empirical evaluations on three small datasets with challenging structures and four large benchmark datasets are reported to illustrate effectiveness.",
+    "discussion": "アブストラクトには使用したデータセットの名称、比較手法、評価指標、数値結果は記載されていない。高次元における計算量のスケーリングに関する定量的な主張もない。",
+    "discussionEn": "The abstract does not name the datasets, baselines, metrics or results, and gives no quantitative claim on computational scaling in high dimensions.",
+    "abstractJa": "カーネル外れ値検出（KOD）と呼ばれる新しい異常検知手法を提案する。これは高次元設定における外れ値検出の課題に対処するよう設計されている。目的は、分布仮定への依存や、調整が困難なハイパーパラメータへの依存といった既存手法の限界を克服することである。KODはカーネル変換から始まり、射影追跡（projection pursuit）のアプローチが続く。その新規性には、探索する新しい方向のアンサンブルと、異なる種類の方向から得られた結果を組み合わせる新しい方法が含まれる。これにより、外れ値検出のための柔軟で軽量なアプローチが提供される。3つの構造が難しい小規模データセットと4つの大規模ベンチマークデータセットでの経験的評価により、KODの有効性が示される。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Nonlinear Component Analysis as a Kernel Eigenvalue Problem (1998)",
+        "id": null
+      },
+      {
+        "label": "Projection Pursuit (1985)",
+        "id": null
+      }
+    ]
+  },
+  "2506.22984v1": {
+    "titleJa": "機械学習を用いたコネクテッド自動運転車のサイバーセキュリティ指向の異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "車両挙動をシミュレーションして位置・速度・加速度の時系列データを生成し、積層LSTMで時系列依存性を捉えるモデルとランダムフォレストを組み合わせて、異常な運転パターンを検出する手法を検討している。",
+    "whatEn": "Simulates connected autonomous vehicle behavior to generate position, speed and acceleration time series, and applies a stacked LSTM and a Random Forest to detect abnormal driving patterns.",
+    "novel": "アブストラクトでは新規性を明示する記述は限定的である。著者らは、シミュレーションで生成したデータに対して積層LSTMとランダムフォレストを併用する機械学習ベースの異常検知を示し、ランダムフォレストがアンサンブルに基づく予測によってモデルの解釈可能性と性能を高めると述べている。",
+    "novelEn": "The abstract states no distinct novelty claim beyond applying stacked LSTM and Random Forest models to simulated connected-vehicle data; the authors state that the Random Forest enhances interpretability and performance.",
+    "method": "積層LSTMで標準的な運転挙動を系列データから学習し、ランダムフォレストによるアンサンブル予測を組み合わせる。異常の閾値は95パーセンタイルで定める。",
+    "methodEn": "A stacked LSTM learns standard driving behavior from sequences, a Random Forest provides ensemble-based predictions, and a 95th-percentile threshold defines anomalies.",
+    "validation": "ランダムフォレストはR2が0.9830、MAEが5.746、95パーセンタイルの閾値が14.18、積層LSTMはR2が0.9998、MAEが82.425、閾値が265.63を報告し、軌道予測と自動運転シナリオにおける異常検出の有効性を示したとしている。",
+    "validationEn": "The authors report R² 0.9830, MAE 5.746 and a threshold of 14.18 for the Random Forest, and R² 0.9998, MAE 82.425 and a threshold of 265.63 for the stacked LSTM, arguing that they accurately predict trajectories and detect anomalies.",
+    "discussion": "アブストラクトには正解の異常ラベルに基づく評価（適合率や再現率など）は示されていない。MAEの値はモデル間で大きく異なるが、単位や尺度の説明はない。結果はシミュレーションデータに基づき、実車データでの検証は記載されていない。",
+    "discussionEn": "The abstract reports no ground-truth anomaly labels or detection metrics such as precision or recall, the MAE values are not contextualized by units or scale, and results come from simulated data without real-vehicle validation.",
+    "abstractJa": "コネクテッド自動運転車（CAV）における異常検知は、安全で信頼できる交通ネットワークを維持するために極めて重要である。CAVはセンサの故障、サイバー攻撃、予期しない環境の乱れの影響を受けやすいからである。本研究では、車両挙動をシミュレーションして、典型的な車両間相互作用と非典型的な相互作用を表すデータセットを生成する異常検知手法を検討する。このデータセットには、複数のコネクテッド自動運転車の位置、速度、加速度の時系列データが含まれる。異常な運転パターンを効果的に特定するために機械学習モデルを用いた。まず、時間的依存性と系列に基づく異常を捉えるために積層長短期記憶（LSTM）モデルを適用した。積層LSTMモデルは系列データを処理し、標準的な運転挙動を学習した。さらに、アンサンブルに基づく予測を提供することで異常検知を支援するためにランダムフォレストモデルを導入し、モデルの解釈可能性と性能を高めた。ランダムフォレストモデルは、R2が0.9830、MAEが5.746、95パーセンタイルの異常閾値が14.18を達成し、一方、積層LSTMモデルはR2が0.9998、MAEが82.425、95パーセンタイルの異常閾値が265.63を達成した。これらの結果は、車両の軌道を正確に予測し、自動運転シナリオにおける異常を検知する上で、モデルの有効性を示している。",
+    "nextReads": [
+      {
+        "label": "Long Short-Term Memory (1997)",
+        "id": null
+      },
+      {
+        "label": "Random Forests (2001)",
+        "id": null
+      },
+      {
+        "label": "VeReMi: A Dataset for Comparable Evaluation of Misbehavior Detection Mechanisms in VANETs (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2506.22949v1": {
+    "titleJa": "クラス不均衡下におけるDDoS攻撃の半教師あり検知に関する研究",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "DDoS攻撃検知",
+    "taskEn": "DDoS Attack Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "クラス不均衡かつ一部のみラベルの付いたデータという条件でのDDoS攻撃検知に、13種の最先端の半教師あり学習（SSL）アルゴリズムを適用・評価し、その実用的な有効性と限界を調べている。",
+    "whatEn": "Evaluates 13 state-of-the-art semi-supervised learning (SSL) algorithms for DDoS attack detection under class imbalance and partially labeled data, assessing practical efficacy and shortcomings.",
+    "novel": "アブストラクトには新しいアルゴリズムの提案は明示されていない。著者らが挙げる貢献は、13の既存SSLアルゴリズムを不均衡かつ部分ラベルのDDoS検知の文脈で評価し、極端な環境を含めて効果と限界を検討した点である。",
+    "novelEn": "The abstract does not claim a new algorithm; the stated contribution is evaluating 13 existing SSL algorithms for imbalanced, partially labeled DDoS detection, including extreme environments, to assess their efficacy and shortcomings.",
+    "method": "13の最先端SSLアルゴリズムを複数のシナリオでDDoS攻撃検知に適用し、その性能を比較・評価する。個々のアルゴリズムの手法の詳細はアブストラクトには記載されていない。",
+    "methodEn": "Thirteen state-of-the-art SSL algorithms are applied and evaluated for DDoS detection across several scenarios; the specifics of each algorithm are not described in the abstract.",
+    "validation": "複数のシナリオで各SSLアルゴリズムの実用的な有効性と短所を評価し、極端な環境での適用範囲も検討したと述べている。具体的な数値はアブストラクトには記載されていない。",
+    "validationEn": "The authors evaluate practical efficacy and shortcomings across several scenarios, including extreme environments; the abstract provides no numerical results.",
+    "discussion": "アブストラクトには使用したデータセット、ラベル付与率、クラス不均衡の度合い、評価指標、個別アルゴリズムの結果は記載されていない。",
+    "discussionEn": "The abstract does not identify the datasets, labeled-data fractions, imbalance ratios, metrics or per-algorithm results.",
+    "abstractJa": "サイバーセキュリティにおける最も困難な課題の一つは、分散型サービス拒否（DDoS）攻撃を排除することである。クラス不均衡と、実世界のデータセットにおける十分なラベル付きサンプルの不足という固有の問題があるため、人工知能を用いてこの作業を自動化することは複雑なプロセスである。本研究は、データが不均衡で一部のみラベル付けされている場合に、DDoS攻撃の検知を改善するための半教師あり学習（SSL）技術の利用を調査する。この過程で、13の最先端のSSLアルゴリズムを、複数のシナリオにおけるDDoS攻撃の検知について評価する。極端な環境でどの程度機能するかを含め、その実用的な有効性と欠点を評価する。結果は、クラス不均衡に頑健で、一部のみラベル付けされたデータを扱う侵入検知システム（IDS）の設計に関する洞察を提供するものとなる。",
+    "nextReads": [
+      {
+        "label": "FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence (2020)",
+        "id": null
+      },
+      {
+        "label": "Mean Teachers are Better Role Models (2017)",
+        "id": null
+      },
+      {
+        "label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)",
+        "id": null
+      }
+    ]
+  }
+}

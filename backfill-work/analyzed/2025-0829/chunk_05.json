@@ -1,0 +1,209 @@
+{
+  "2508.17789v1": {
+    "titleJa": "産業環境におけるメタ学習を用いた頑健な異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RAD",
+    "datasets": [
+      "MVTec-AD",
+      "KSDD2"
+    ],
+    "what": "学習データに誤ラベルが含まれる産業用異常検知の課題に対し、正規化フローとモデル非依存型メタ学習（MAML）を統合したRADフレームワークを提案している。MVTec-ADおよびKSDD2での評価が報告されている。",
+    "whatEn": "Proposes RAD, a robust anomaly detection framework that combines Normalizing Flows with Model-Agnostic Meta-Learning to handle mislabeled training samples in industrial settings, evaluated on MVTec-AD and KSDD2.",
+    "novel": "著者らは、メタ学習による多様なノイズ条件への迅速な適応と、不確実性の定量化に導かれた適応的L2正則化を組み合わせることで、誤ラベルを含む学習データに対して頑健な異常検知が可能になると主張している。",
+    "novelEn": "The authors claim that combining meta-learning for rapid adaptation to varying label-noise conditions with uncertainty-guided adaptive L2 regularization yields robust anomaly detection under noisy training labels.",
+    "method": "二段階最適化により正規化フローを学習し、事前学習済み特徴抽出器によるマルチスケール特徴と、正規化フローの尤度推定に基づく異常スコアリングを行う。不確実性の定量化により適応的なL2正則化を制御する。",
+    "methodEn": "A bi-level optimization strategy trains Normalizing Flows with meta-learning, uses multiscale features from pretrained extractors, and computes anomaly scores from flow likelihoods, with uncertainty quantification guiding adaptive L2 regularization.",
+    "validation": "MVTec-ADとKSDD2で評価し、クリーンな条件下でのI-AUROCはそれぞれ95.4%と94.6%と報告している。学習サンプルの50%が誤ラベルの場合でも、それぞれ86.8%以上および92.1%以上の検知性能を維持したと述べている。",
+    "validationEn": "Evaluated on MVTec-AD and KSDD2, reporting I-AUROC of 95.4% and 94.6% under clean conditions, and above 86.8% and 92.1% respectively when 50% of training samples are mislabeled.",
+    "discussion": "アブストラクトには、ノイズ条件の範囲外での挙動、計算コスト、対象外のデータセットへの一般化に関する記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations beyond the reported noise conditions and datasets.",
+    "abstractJa": "産業環境における品質管理と運用効率の確保には異常検知が不可欠であるが、学習データに誤ラベルのサンプルが含まれる場合、従来のアプローチは大きな困難に直面する。これは実世界のシナリオでは一般的に生じる事態である。本論文は、産業環境におけるラベルノイズという重要な課題に対処するため、正規化フロー（Normalizing Flows）とモデル非依存型メタ学習（Model-Agnostic Meta-Learning）を統合した頑健な異常検知フレームワーク「RAD」を提示する。本手法は二段階最適化戦略を採用しており、メタ学習により多様なノイズ条件への迅速な適応を可能にするとともに、不確実性の定量化によって適応的なL2正則化を導き、モデルの安定性を維持する。本フレームワークは、事前学習済み特徴抽出器によるマルチスケール特徴処理を組み込み、正規化フローの精緻な尤度推定能力を活用して頑健な異常スコアリングを行う。MVTec-ADおよびKSDD2データセットでの包括的な評価により、優れた性能が示された。クリーンな条件下ではそれぞれI-AUROCスコア95.4%および94.6%を達成し、学習サンプルの50%が誤ラベルであっても、それぞれ86.8%および92.1%を超える頑健な検知性能を維持した。これらの結果は、RADが雑音を含む学習条件に対して卓越した耐性を有し、多様な産業シナリオにおける微細な異常を検出できることを示している。完璧なデータ整備が困難な実世界の異常検知応用において、実用的な解決策となることが示唆されている。",
+    "nextReads": [
+      {"label": "Normalizing Flows for Probabilistic Modeling and Inference (2021)", "id": null},
+      {"label": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (2017)", "id": null},
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (2022)", "id": null}
+    ]
+  },
+  "2508.17726v1": {
+    "titleJa": "対照学習の統一フレームワークによる数ショット人間行動異常検知",
+    "domain": "video",
+    "setting": "few_shot",
+    "task": "行動異常検知",
+    "taskEn": "Human Action Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "HumanAct12"
+    ],
+    "what": "カテゴリごとに個別モデルを必要とせず、少数の正常例（サポートセット）との比較で人間行動の異常を検知する、数ショット対応の統一フレームワークを提案している。HumanAct12で評価が報告されている。",
+    "whatEn": "Proposes a unified few-shot framework for human action anomaly detection that uses contrastive learning and compares test samples against a small support set of normal examples, evaluated on HumanAct12.",
+    "novel": "著者らは、行動異常検知の対照学習を強化するために拡散ベースの基盤モデルを用いた生成的動作拡張戦略を導入する点が、自身らの知る限り初めての試みであると主張している。",
+    "novelEn": "The authors claim that their generative motion augmentation strategy, which uses a diffusion-based foundation model to enhance contrastive learning for action anomaly detection, is the first of its kind to their knowledge.",
+    "method": "カテゴリに依存しない表現空間を対照学習で構築し、テストサンプルと少数の正常サポートセットを比較して異常を判定する。カテゴリ間の汎化とカテゴリ内の頑健性を高めるため、拡散モデルで多様かつ現実的な学習サンプルを生成する。",
+    "methodEn": "Builds a category-agnostic representation space via contrastive learning and detects anomalies by comparing test samples with a small support set of normal examples, with diffusion-generated motion augmentations to improve generalization and robustness.",
+    "validation": "HumanAct12データセットで、既知カテゴリおよび未知カテゴリの双方の設定において最先端の有効性を示したと報告している。学習効率およびモデルのスケーラビリティに関する結果も含まれるとしている。",
+    "validationEn": "Experiments on HumanAct12 reportedly show state-of-the-art effectiveness under both seen and unseen category settings, along with training efficiency and scalability results for few-shot HAAD.",
+    "discussion": "アブストラクトには、他の行動データセットでの汎化、拡散モデルの計算コスト、具体的な数値比較の詳細についての記載はない。",
+    "discussionEn": "The abstract does not explicitly discuss generalization to other action datasets, the computational cost of the diffusion-based augmentation, or detailed numerical comparisons.",
+    "abstractJa": "人間行動異常検知（HAAD）は、学習時に正常な行動データのみを与えて異常な行動を識別することを目的とする。既存手法は通常、行動カテゴリごとに個別のモデルを学習する「カテゴリごとに一モデル」というパラダイムに従っており、各カテゴリごとに別々の学習と大量の正常サンプルを必要とする。これらの制約はスケーラビリティを妨げ、データが不足している場合や新規カテゴリが頻繁に出現する実世界のシナリオでの適用性を制限する。これらの限界に対処するため、本論文は数ショットのシナリオに対応する、HAADのための統一フレームワークを提案する。本手法は対照学習によりカテゴリに依存しない表現空間を構築し、与えられた少数の正常例（サポートセットと呼ばれる）とテストサンプルを比較することで異常検知を可能にする。カテゴリ間の汎化性能とカテゴリ内の頑健性を高めるため、拡散ベースの基盤モデルを活用して多様かつ現実的な学習サンプルを生成する、生成的動作拡張戦略を導入する。特に、著者らの知る限りでは、本研究は行動異常検知のための対照学習を強化する目的で、このような戦略を特別に設計して導入した初の研究である。HumanAct12データセットでの広範な実験により、既知カテゴリおよび未知カテゴリの双方の設定において、数ショットHAADにおける学習効率およびモデルのスケーラビリティに関して本手法の最先端の有効性が示された。",
+    "nextReads": [
+      {"label": "Human Action Anomaly Detection with Only Normal Data (2023)", "id": null},
+      {"label": "Few-shot Anomaly Detection with Contrastive Learning (2022)", "id": null},
+      {"label": "Human Motion Diffusion Model (2022)", "id": null}
+    ]
+  },
+  "2509.00053v1": {
+    "titleJa": "軌跡データマイニングにおける多モーダル大規模言語モデルの活用（Traj-MLLM）",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "軌跡データマイニング",
+    "taskEn": "Trajectory Data Mining",
+    "proposedMethod": "Traj-MLLM",
+    "datasets": [],
+    "what": "人間の移動軌跡を複数タスクで扱うために、軌跡を画像とテキストの交互系列に変換してMLLMで分析する汎用フレームワークTraj-MLLMを提案している。異常検知はその一つのタスクとして評価されている。",
+    "whatEn": "Proposes Traj-MLLM, a general framework that converts human trajectories into interleaved image-text sequences for analysis by MLLMs across several trajectory tasks, including anomaly detection.",
+    "novel": "著者らは、MLLMを用いた軌跡データマイニングのための初の汎用フレームワークであり、タスクに依存しない表現とプロンプト最適化による柔軟なタスク適応を実現する点を主張している。",
+    "novelEn": "The authors claim Traj-MLLM is the first general framework using MLLMs for trajectory data mining, with task-independent multimodal trajectory representations and prompt optimization for flexible task adaptation.",
+    "method": "多視点の文脈を統合して生の軌跡を時空間特性を保持した画像とテキストの交互系列に変換し、MLLMの推論能力を直接利用する。タスク適応のためにデータに依存しないプロンプトを最適化する。",
+    "methodEn": "Integrates multiview contexts to convert raw trajectories into interleaved image-text sequences preserving spatio-temporal characteristics, directly leveraging MLLM reasoning, and optimizes data-invariant prompts for task adaptation.",
+    "validation": "公開されている4つのデータセットで、旅行時間推定、移動予測、異常検知、交通手段識別の各タスクにおいて、最先端のベースラインをそれぞれ48.05%、15.52%、51.52%、1.83%上回ったと報告している。学習データもMLLMのファインチューニングも不要としている。",
+    "validationEn": "Across four public datasets, reportedly outperforms state-of-the-art baselines by 48.05%, 15.52%, 51.52%, and 1.83% on travel time estimation, mobility prediction, anomaly detection, and transportation mode identification, respectively, without training data or MLLM fine-tuning.",
+    "discussion": "アブストラクトには、利用した4つのデータセットの名称、使用したMLLMバックボーンの種類、ベースラインの具体的内容、そして異常検知タスクに限定した詳細な結果についての記載はない。",
+    "discussionEn": "The abstract does not name the four datasets, the specific MLLM backbone, the baselines, or task-specific details beyond the reported percentage improvements.",
+    "abstractJa": "異なる地理的地域やさまざまなタスクにわたって人間の移動軌跡を分析できる汎用モデルの構築は、多様な応用分野にとって新たかつ重要な課題となっている。しかし既存研究は汎化の問題を抱えており、特定の地域に限定した学習しかできないか、少数のタスクにしか適用できない。マルチモーダル大規模言語モデル（MLLM）の最近の進歩を踏まえ、我々はMLLMが現在の軌跡データマイニングを刷新し、この問題を解決できるかという問いを提起する。しかし、軌跡のモダリティギャップのため、タスクに依存しないマルチモーダル軌跡表現をどのように生成するか、そして異なるタスクにどのように柔軟に適応させるかが、基本的な課題として残っている。本論文では、MLLMを用いた軌跡データマイニングのための初の汎用フレームワークであるTraj-MLLMを提案する。Traj-MLLMは、多視点の文脈を統合することで、生の軌跡を主要な時空間特性を保持したまま画像とテキストが交互に並ぶ系列へと変換し、MLLMの推論能力を軌跡分析に直接活用する。さらに、タスク適応のためにデータに依存しないプロンプトを確定させるプロンプト最適化手法を提案する。公開されている4つのデータセットでの広範な実験により、Traj-MLLMは旅行時間推定、移動予測、異常検知、交通手段識別のタスクにおいて、それぞれ最先端のベースラインを48.05%、15.52%、51.52%、1.83%上回ることが示された。Traj-MLLMは、学習データを一切必要とせず、またMLLMのバックボーンを微調整することなく、これらの優れた性能を達成する。",
+    "nextReads": [
+      {"label": "Large Language Models for Mobility Analysis in Transportation Systems: A Survey (2024)", "id": null},
+      {"label": "Trajectory-User Linking with Large Language Models (2024)", "id": null},
+      {"label": "Visual Instruction Tuning (2023)", "id": null}
+    ]
+  },
+  "2508.17690v2": {
+    "titleJa": "テキストとトポロジーの融合：テキスト豊富ネットワークにおける分布外検知の再考",
+    "domain": "structured",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "TNT-OOD",
+    "datasets": [],
+    "what": "テキストが豊富なネットワークにおける分布外検知を、属性・構造・ラベル・ドメインの多様なシフトで評価するTextTopoOODフレームワークと、テキストとトポロジーを融合するTNT-OODを提案している。",
+    "whatEn": "Introduces the TextTopoOOD framework for evaluating OOD detection on text-rich networks across attribute, structural, label, and domain shifts, and proposes TNT-OOD to fuse text and topology for ID/OOD discrimination.",
+    "novel": "著者らは、テキストと構造の多様性を考慮した多面的なOOD評価設定を提示し、クロスアテンションとハイパーネットワークによりテキストとトポロジーの相互作用をモデル化する点を主張している。",
+    "novelEn": "The authors claim novelty in a multi-faceted OOD evaluation setting covering textual and structural diversity, and in TNT-OOD, which models text-topology interplay via cross-attention and a HyperNetwork.",
+    "method": "局所構造をノード単位のテキスト表現に融合するクロスアテンションモジュールと、ノードごとの変換パラメータを生成するハイパーネットワークを用い、IDノードのトポロジー特徴と意味特徴を整合させる。",
+    "methodEn": "Uses a cross-attention module to fuse local structure into node-level text representations and a HyperNetwork to generate node-specific transformation parameters, aligning topological and semantic features of ID nodes.",
+    "validation": "4つのOODシナリオにわたる11データセットでの実験により、テキストが豊富なネットワークにおけるOOD検知評価の難しさが示されたと報告している。",
+    "validationEn": "Experiments on 11 datasets across four OOD scenarios are reported to demonstrate the nuanced challenge of OOD detection evaluation in text-rich networks.",
+    "discussion": "アブストラクトには、提案手法の具体的な性能数値、11データセットの名称、ベースラインとの定量比較についての記載はない。",
+    "discussionEn": "The abstract does not provide specific performance numbers, names of the 11 datasets, or quantitative comparisons with baselines.",
+    "abstractJa": "テキストが豊富なネットワーク（テキスト特徴がトポロジー構造と絡み合うグラフ）では、分布外（OOD）検知は依然として困難である。既存手法は主にラベルシフトや単純なドメインに基づく分割に対処しており、テキストと構造の複雑な多様性を見落としている。例えばソーシャルネットワークでは、ユーザーは名前や自己紹介文といったテキスト特徴を持つノードとして表現され、エッジは友人関係を示す。このとき、ボットユーザーと通常ユーザーの言語パターンの違いからOODが生じることがある。このギャップに対処するため、本論文では多様なOODシナリオにわたる検知を評価するためのTextTopoOODフレームワークを提案する。このフレームワークは、(1) テキスト拡張と埋め込み摂動による属性レベルのシフト、(2) エッジの再配線と意味的結合による構造的シフト、(3) テーマに基づくラベルシフト、(4) ドメインに基づく分割、を扱う。さらに、テキストとトポロジーの複雑な相互作用をモデル化するTNT-OODを提案する。これは、1) 局所構造をノードレベルのテキスト表現に融合する新規のクロスアテンションモジュール、2) ノードごとの変換パラメータを生成するハイパーネットワーク、を用いる。これによりIDノードのトポロジー特徴と意味特徴が整合し、テキストおよび構造のシフトを横断したID/OODの区別が強化される。4つのOODシナリオにわたる11データセットでの実験により、テキストが豊富なネットワークにおけるOOD検知評価の難しさの多面性が示された。",
+    "nextReads": [
+      {"label": "Graph Out-of-Distribution Detection Goes Neighborhood Shaping (2024)", "id": null},
+      {"label": "Energy-based Out-of-distribution Detection for Graph Neural Networks (2023)", "id": null},
+      {"label": "Learning on Text-attributed Graphs with Large Language Models (2024)", "id": null}
+    ]
+  },
+  "2508.17667v1": {
+    "titleJa": "医用画像の分布外検知のための階層的視覚言語学習",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "視覚言語モデル（VLM）に基づき、複数スケールの視覚情報を統合して、既知の疾患に類似した未知疾患を医用画像で識別する分布外検知フレームワークを提案している。",
+    "whatEn": "Proposes a VLM-based out-of-distribution detection framework for medical images that integrates hierarchical visual information to identify unknown diseases resembling known ones.",
+    "novel": "著者らは、クロススケール視覚融合戦略と、クロススケールのハード擬似OODサンプル生成戦略を組み合わせることで、既知疾患に類似した未知疾患の識別を改善する点を主張している。",
+    "novelEn": "The authors claim novelty in a cross-scale visual fusion strategy and a cross-scale hard pseudo-OOD sample generation strategy for distinguishing unknown diseases that resemble known ones.",
+    "method": "複数スケールの視覚埋め込みを結合するクロススケール視覚融合を行い、医用画像の詳細な表現を豊かにする。さらにクロススケールのハード擬似OODサンプルを生成して検知性能を高める。",
+    "methodEn": "Couples visual embeddings from multiple scales through cross-scale visual fusion to enrich medical image representations, and generates cross-scale hard pseudo-OOD samples to strengthen detection.",
+    "validation": "3つの公開医用データセットでの実験評価により、既存手法と比較して優れた分布外検知性能を達成したと報告している。",
+    "validationEn": "Experimental evaluation on three public medical datasets reportedly shows superior OOD detection performance compared to existing methods.",
+    "discussion": "アブストラクトには、使用した3つの医用データセットの名称、具体的な評価指標の数値、および計算コストや臨床応用に関する限界についての記載はない。",
+    "discussionEn": "The abstract does not name the three medical datasets, report specific metric values, or discuss computational cost or clinical applicability limitations.",
+    "abstractJa": "信頼性の高い医療診断システムにおいて、分布外（OOD）検知を統合することは、サンプル中の未知の疾患を特定し、誤診のリスクを軽減することを目的とする。本研究では、既知の疾患に類似した挑戦的な未知疾患に対処するため、階層的な視覚情報を統合した視覚言語モデル（VLM）に基づく新たなOOD検知フレームワークを提案する。具体的には、複数のスケールからの視覚埋め込みを結合するクロススケール視覚融合戦略を提案する。これにより医用画像の詳細な表現が豊かになり、未知疾患の識別性能が向上する。さらに、OOD検知を最大限に高めるために、クロススケールのハード擬似OOD（pseudo-OOD）サンプル生成戦略を提案する。3つの公開医用データセットでの実験評価により、提案フレームワークは既存手法と比較して優れたOOD検知性能を達成することが裏付けられた。ソースコードは https://openi.pcl.ac.cn/OpenMedIA/HVL で公開されている。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": null},
+      {"label": "MOOD: Medical Out-of-Distribution Benchmark (2023)", "id": null},
+      {"label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (2022)", "id": null}
+    ]
+  },
+  "2508.17634v2": {
+    "titleJa": "大規模点群シーンにおける外れ値の探索：異常検知によるオープンセットセグメンテーション",
+    "domain": "image",
+    "setting": null,
+    "task": "オープンセットセグメンテーション",
+    "taskEn": "Open-set Segmentation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "屋外LiDAR点群において、学習データに含まれない外れ値物体を識別するため、再構成ベースのオープンセットセグメンテーション手法と、Mambaベースの点群アーキテクチャを提案している。",
+    "whatEn": "Proposes a reconstruction-based approach for open-set segmentation of outdoor LiDAR point clouds, along with a Mamba-based architecture for large-scale point clouds, to identify outlier objects absent from training data.",
+    "novel": "著者らは、物体の欠陥検出研究の知見を取り入れた再構成ベースのオープンセットセグメンテーション手法と、長距離依存関係と大規模データへの拡張性を持つMambaベースのアーキテクチャを組み合わせる点を主張している。",
+    "novelEn": "The authors claim novelty in combining insights from object defect-detection research with a reconstruction-based open-set segmentation approach and a Mamba-based architecture for long-range dependencies on large point clouds.",
+    "method": "再構成に基づく手法を用いて屋外シーンのオープンセットセグメンテーションを行い、Mambaアーキテクチャにより長距離依存関係を捉える。提案手法は既存のオープンセット手法にも適用可能であるとされる。",
+    "methodEn": "Applies a reconstruction-based approach for outdoor scene open-set segmentation, using a Mamba architecture to capture long-range dependencies, which the authors also apply to existing open-set methods.",
+    "validation": "著者らの手法と既存手法の双方に適用した場合に性能が向上し、Mambaベースのアーキテクチャが大規模点群においてボクセル畳み込みベースの手法と競合すると報告している。",
+    "validationEn": "Reports that the approach improves performance both on the authors' own open-set method and on existing methods, and that the Mamba-based architecture is competitive with voxel-convolution methods on large-scale point clouds.",
+    "discussion": "アブストラクトには、使用したデータセットの名称、具体的な性能数値、および計算コストや対象外の環境に関する限界についての記載はない。",
+    "discussionEn": "The abstract does not name the datasets used, provide numerical performance results, or discuss computational cost or limitations in other environments.",
+    "abstractJa": "屋外シーンにおけるLiDARスキャンは、広範囲にわたって正確な距離計測を取得し、大規模な点群を生成する。このデータの応用例には、ロボティクス、自動車、地上監視などがある。こうした応用の過程では、学習データ外の外れ値物体が必然的に出現する。本研究は、物体の欠陥検出研究から得た知見を活用した、オープンセットセグメンテーションの新たな手法を提案する。また、Mambaアーキテクチャが長距離依存関係の利用と大規模データへの拡張性において示す高い性能にも着目する。両者を組み合わせ、屋外シーンのオープンセットセグメンテーションのタスクに対して再構成ベースの手法を構築する。本手法は、著者ら自身のオープンセットセグメンテーション手法に適用した場合だけでなく、既存手法に適用した場合にも性能が向上することを示す。さらに、困難な大規模点群において既存のボクセル畳み込みベースの手法と競合する性能を持つMambaベースのアーキテクチャを提供する。",
+    "nextReads": [
+      {"label": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (2023)", "id": null},
+      {"label": "Open-set Semantic Segmentation for Point Clouds (2023)", "id": null},
+      {"label": "Reconstruction-based Anomaly Detection for Point Clouds (2022)", "id": null}
+    ]
+  },
+  "2509.00050v2": {
+    "titleJa": "深層学習によるロシア製衛星の活動異常検知：軍事行動の兆候分析への応用",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Anchor AE",
+    "datasets": [
+      "Two-line element (TLE) data"
+    ],
+    "what": "ウクライナ侵攻前後のロシア所有の居住宇宙物体の軌道要素（TLEデータ）を対象に、統計手法と深層学習（IF、AE、VAE、KAN、Anchor AE）を用いて異常な活動を分析し、軍事行動の兆候としての可能性を評価している。",
+    "whatEn": "Analyzes orbital activity of Russian-owned resident space objects around the 2022 invasion of Ukraine using statistical and deep learning anomaly detectors (IF, AE, VAE, KAN, and a novel Anchor AE) on public TLE data, to assess potential indications of military behavior.",
+    "novel": "著者らは、アンカー損失に基づく新規のオートエンコーダ（Anchor AE）を提案し、各宇宙物体ごとに個別モデルを学習し、各軌道要素ごとに異常を評価することで説明可能性を高める点を主張している。",
+    "novelEn": "The authors claim novelty in a novel anchor-loss based autoencoder (Anchor AE), per-object models, and per-orbital-element anomaly assessment that improves explainability of the results.",
+    "method": "5年分のデータに基づき各モデルで軌道上活動のベースラインを学習し、再構成誤差が閾値（シグマ）を超えた場合に異常と判定する。各宇宙物体に個別モデルを学習させ、6つの軌道要素ごとに異常を評価する。",
+    "methodEn": "Trains each model on a five-year baseline of on-orbit activity and flags anomalies when reconstruction error exceeds a sigma-based threshold, using an individual model per space object and assessing each of the six orbital elements separately.",
+    "validation": "2022年2月24日の侵攻前6か月間を主要な調査期間とし、侵攻後の戦闘期間のTLEデータも追加分析したと述べている。統計的に有意な異常と、個々の軌道要素に対する異常の詳細が得られたと報告している。",
+    "validationEn": "Primary analysis covers the six months before the 24 February 2022 invasion, with additional analysis of post-invasion TLE data. The authors report statistically significant anomalies and details at the level of individual orbital elements.",
+    "discussion": "アブストラクトは、統計的に有意な異常が軍事行動の兆候として妥当かどうかについての検証手段や、他の要因（運用上の理由など）を排除する方法については明記していない。",
+    "discussionEn": "The abstract does not explicitly state how anomalies were verified as indicators of military intent or how alternative, non-military explanations were ruled out.",
+    "abstractJa": "我々は、深層学習技術による異常検知を適用し、ウクライナ侵攻前のロシア所有の居住宇宙物体（RSO）の活動を分析し、将来の紛争における攻撃的な軍事行動の兆候・警戒指標（I&W）として利用できる発見がないかを評価する。異常な活動の分析を通じて、考えられる戦術・手順を理解し、公開されている二行軌道要素（TLE）データを用いて、ロシアのRSOの行動パターン（pattern of life/pattern of behavior, PoL/PoB）に統計的に有意な変化が存在するかを評価することができる。本研究は、異常な活動を評価するための統計的手法と深層学習手法の双方を検討する。評価対象の深層学習手法は、アイソレーションフォレスト（IF）、従来型オートエンコーダ（AE）、変分オートエンコーダ（VAE）、コルモゴロフ・アーノルド・ネットワーク（KAN）、および新規のアンカー損失ベースのオートエンコーダ（Anchor AE）である。各モデルは、5年間のデータサンプルに基づいて軌道上活動のベースラインを確立するために用いられる。主要な調査期間は、2022年2月24日の侵攻日までの6か月間に焦点を当てる。追加の分析として、侵攻日以降のTLEデータをサンプリングし、実際の戦闘期間中のRSO活動も検証する。オートエンコーダモデルは、再構成誤差が閾値（シグマ）を超えた場合に異常を識別する。各RSOの特性を捉えるため、観測された宇宙物体ごとに個別のモデルを学習した。本研究は、モデル結果の説明可能性と解釈可能性を重視しており、そのため各観測を単一の一体的な入力データとして分析するのではなく、6つの軌道要素それぞれについて異常な挙動を評価した。結果は、ロシアのRSO活動における統計的に有意な異常を示すだけでなく、個々の軌道要素に対する異常な発見の詳細も明らかにしている。",
+    "nextReads": [
+      {"label": "Kolmogorov-Arnold Networks (2024)", "id": null},
+      {"label": "Isolation Forest (2008)", "id": null},
+      {"label": "Satellite Anomaly Detection Using Two-Line Element Data (2021)", "id": null}
+    ]
+  },
+  "2508.17521v2": {
+    "titleJa": "ニューラル確率的遅延微分方程式による不規則な天文時系列のモデリング",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time-series Anomaly Detection",
+    "proposedMethod": "Neural SDDE",
+    "datasets": [],
+    "what": "LSSTのような大規模サーベイで得られる不規則にサンプリングされた天文時系列に対し、遅延を扱うNeural SDDEに基づく分類・異常検知の枠組みを提案している。",
+    "whatEn": "Proposes a framework based on Neural Stochastic Delay Differential Equations (Neural SDDEs) for classification and anomaly detection on irregularly sampled astronomical time series from large-scale surveys such as LSST.",
+    "novel": "著者らは、遅延を考慮したニューラルアーキテクチャ、SDDE用の数値ソルバー、ノイズや疎な系列から頑健に学習する仕組みを組み合わせることで、観測上の制約下の時系列解析に有効なツールになると主張している。",
+    "novelEn": "The authors claim that combining a delay-aware neural architecture, an SDDE numerical solver, and mechanisms for robust learning from noisy, sparse sequences makes Neural SDDEs a principled and practical tool for time-series analysis under observational constraints.",
+    "method": "遅延を考慮したニューラルアーキテクチャとSDDEの数値ソルバーを統合し、確率的モデリングにより遅延した時間的ダイナミクスを捉えるとともに、不規則な観測を扱う。",
+    "methodEn": "Integrates a delay-aware neural architecture with a numerical SDDE solver, combining stochastic modeling with neural networks to capture delayed temporal dynamics and handle irregular observations.",
+    "validation": "不規則にサンプリングされた天文データでの実験により、分類精度が高く、部分的なラベルしか得られない場合でも新規の天体物理学的事象を効果的に検出できたと報告している。",
+    "validationEn": "Experiments on irregularly sampled astronomical data reportedly show strong classification accuracy and effective detection of novel astrophysical events, even with partial labels.",
+    "discussion": "アブストラクトには、使用したデータセットの名称、具体的な精度や検出性能の数値、および部分的なラベルの割合や計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not name the datasets, report numerical accuracy or detection metrics, or specify the proportion of partial labels or the computational cost.",
+    "abstractJa": "LSSTのような大規模サーベイによる天文時系列は、不規則にサンプリングされ、欠損も多いことが多く、分類や異常検知において課題となる。本研究では、確率的モデリングとニューラルネットワークを組み合わせ、遅延した時間的ダイナミクスを捉え、不規則な観測を扱うニューラル確率的遅延微分方程式（Neural SDDE）に基づく新たな枠組みを提案する。本手法は、遅延を考慮したニューラルアーキテクチャ、SDDEの数値ソルバー、およびノイズや疎な系列から頑健に学習する仕組みを統合する。不規則にサンプリングされた天文データでの実験により、強い分類精度と、部分的なラベルしか得られない場合でも新規の天体物理学的事象を効果的に検出できることが示された。本研究は、観測上の制約下の時系列解析において、Neural SDDEが原理的かつ実用的なツールであることを浮き彫りにしている。",
+    "nextReads": [
+      {"label": "Neural Stochastic Differential Equations (2019)", "id": null},
+      {"label": "Neural Controlled Differential Equations for Irregular Time Series (2020)", "id": null},
+      {"label": "Anomaly Detection in Astronomical Time Series with Deep Learning (2021)", "id": null}
+    ]
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "2510.02300v4": {
+    "titleJa": "Equilibrium Matching：暗黙的エネルギーベースモデルによる生成モデリング",
+    "domain": "image",
+    "setting": null,
+    "task": "画像生成",
+    "taskEn": "Image Generation",
+    "proposedMethod": "Equilibrium Matching (EqM)",
+    "datasets": [
+      "ImageNet 256×256"
+    ],
+    "what": "時刻条件付きの拡散・フローモデルに代えて、暗黙のエネルギー地形の平衡勾配を学習する生成モデリング枠組みEqMを提案し、ImageNet 256×256でFID 1.90を報告している。生成以外にもOOD検知や画像合成などへの応用可能性を挙げている。",
+    "whatEn": "Proposes Equilibrium Matching (EqM), a generative modeling framework that learns the equilibrium gradient of an implicit energy landscape instead of time-conditional velocities, reporting FID 1.90 on ImageNet 256×256 and suggesting applicability to tasks such as OOD detection and image composition.",
+    "novel": "著者らは、非平衡・時刻条件付きのダイナミクスを捨てて平衡勾配を学習することで、フローモデルとエネルギーベースモデルを結び付け、最適化ベースの推論を可能にする点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in discarding non-equilibrium, time-conditional dynamics in favor of learning an equilibrium gradient, which bridges flow-based and energy-based models and enables optimization-driven inference.",
+    "method": "暗黙のエネルギー地形の平衡勾配を学習し、サンプリングは学習された地形上での勾配降下により行う。その際、ステップサイズ、適応的オプティマイザ、計算量を調整できる推論方式を採用する。",
+    "methodEn": "Learns the equilibrium gradient of an implicit energy landscape and generates samples by gradient descent on the learned landscape, with adjustable step sizes, adaptive optimizers, and adaptive compute at inference time.",
+    "validation": "テストした手法の中で最良のFID（ImageNet 256×256で1.90）を達成し、他の指標でも競争力を保ったと報告している。理論面では、標準的な仮定の下で実画像が学習された場の引き付け臨界点となることを示したとしている。",
+    "validationEn": "Reports the best FID among the tested methods (1.90 on ImageNet 256×256) with competitive results on other metrics, and states a theoretical result that, under standard assumptions, real images are attracting critical points of the learned field.",
+    "discussion": "アブストラクトには、FID以外の指標の具体的数値、比較対象手法の詳細、計算コストや学習条件は記載されていない。OOD検知や画像合成については可能性の言及にとどまり、定量的な評価結果は示されていない。",
+    "discussionEn": "The abstract does not report the numerical values of the other metrics, details of the compared methods, or compute and training conditions. OOD detection and image composition are mentioned only as possibilities, without quantitative results.",
+    "abstractJa": "我々はEquilibrium Matching（EqM）を提案する。これは平衡ダイナミクスの観点から構築された生成モデリングの枠組みである。EqMは従来の拡散モデルやフローベース生成モデルにおける非平衡かつ時刻条件付きのダイナミクスを捨て、暗黙のエネルギー地形の平衡勾配を学習する。このアプローチにより、推論時には学習された地形上での勾配降下によるサンプリングを採用でき、その際に調整可能なステップサイズ、適応的オプティマイザ、適応的計算量を用いることができる。実験的には、EqMはテストした手法の中で最良のFIDを達成し、ImageNet 256×256で1.90に到達した。他の指標でも競争力を保っている。理論的には、標準的な仮定の下で、実画像が学習された場の引き付け臨界点であること、またその場が保存的である場合にエネルギー解釈が成り立つことを示す。生成にとどまらず、EqMは部分的にノイズを加えられた画像の復元、OOD検知、画像合成などのタスクを自然に扱える柔軟な枠組みでもある。時刻条件付き速度場を統一された平衡地形で置き換えることにより、EqMはフローモデルとエネルギーベースモデルのより強い橋渡しと、最適化駆動型推論への簡潔な道筋を提供する。",
+    "nextReads": [
+      {
+        "label": "Flow Matching for Generative Modeling (2022)",
+        "id": "2210.02747"
+      },
+      {
+        "label": "Implicit Generation and Generalization in Energy-Based Models (2019)",
+        "id": null
+      },
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": "2006.11239"
+      }
+    ]
+  },
+  "2510.02236v1": {
+    "titleJa": "PUL-Inter-Slice Defender：分散型スライスモビリティ攻撃のための異常検知ソリューション",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PUL-Inter-Slice Defender",
+    "datasets": [
+      "5G testbed data (free5GC, UERANSIM)"
+    ],
+    "what": "5Gネットワークにおいて、ユーザ機器がネットワークスライス間を切り替える仕組みを悪用した分散型スライスモビリティ（DSM）攻撃を検知するため、Positive Unlabeled Learningと LSTM Autoencoder・K-Meansを組み合わせた異常検知ソリューションを提案している。",
+    "whatEn": "Proposes PUL-Inter-Slice Defender, an anomaly detection solution for Distributed Slice Mobility (DSM) attacks that exploit inter-slice switching in 5G networks, combining Positive Unlabeled Learning with LSTM Autoencoders and K-Means clustering.",
+    "novel": "著者らは、学習データに攻撃が混入している状況でも頑健に動作するPUL型の異常検知により、既存のInter-Slice Defenderや、OCSVMとRandom Forest・XGBoostを組み合わせた他のPULベース手法を上回ると主張している。",
+    "novelEn": "The authors claim that their PUL-based detector remains robust when training data contains attack contamination and outperforms the earlier Inter-Slice Defender and other PUL-based solutions.",
+    "method": "3GPPのキー性能指標と性能測定カウンタを特徴量とし、LSTM Autoencoderによる系列特徴の学習とK-Meansクラスタリングを組み合わせ、Positive Unlabeled Learningの枠組みで攻撃の亜種を検知する。",
+    "methodEn": "Uses 3GPP key performance indicators and performance measurement counters as features, combining LSTM Autoencoders and K-Means clustering within a Positive Unlabeled Learning framework to detect DSM attack variants.",
+    "validation": "free5GCとUERANSIMに基づく自前の5Gテストベッドで収集したデータにより、攻撃混入率10%から40%の学習データセットでF1スコア98.50%超を達成し、既存手法を一貫して上回ったと報告している。",
+    "validationEn": "Evaluated on data from the authors' own 5G testbed built on free5GC and UERANSIM, reporting F1-scores above 98.50% on training datasets with 10% to 40% attack contamination and consistent gains over the compared methods.",
+    "discussion": "アブストラクトには、評価に用いたデータ量やテストベッドの規模、実ネットワークでの検証、計算コストについての記載はない。攻撃混入率の範囲外での挙動も示されていない。",
+    "discussionEn": "The abstract does not describe the data volume or testbed scale, validation on operational networks, or computational cost. Behavior outside the 10% to 40% contamination range is not reported.",
+    "abstractJa": "ネットワークスライス（NS）は共有の物理インフラ上で動作する仮想ネットワークであり、それぞれが一貫したQoSを維持しつつ特定のアプリケーション要件を満たすように設計されている。第5世代（5G）ネットワークでは、ユーザ機器（UE）が複数のNSに接続し、それらの間をシームレスに切り替えて多様なサービスにアクセスできる。しかし、このような柔軟性、すなわちInter-Slice Switching（ISS）は、分散型スライスモビリティ（DSM）攻撃、すなわち分散型サービス拒否（DDoS）攻撃の一形態を悪用され得る脆弱性をもたらす。5GネットワークおよびそのNSをDSM攻撃から守るため、本研究ではPUL-Inter-Slice Defenderを提示する。これは、Positive Unlabeled Learning（PUL）を活用し、Long Short-Term Memory Autoencoderと K-Meansクラスタリングを組み合わせた異常検知ソリューションである。PUL-Inter-Slice Defenderは、第3世代パートナーシッププロジェクト（3GPP）のキー性能指標および性能測定カウンタを機械学習モデルの特徴量として用い、学習データに汚染（攻撃の混入）がある場合でも頑健性を維持しつつ、DSM攻撃の亜種を検知する。オープンソースのfree5GCとUERANSIM（UEおよび無線アクセスネットワーク（RAN）のシミュレータ）に基づく自前の5Gテストベッドで収集したデータで評価したところ、攻撃混入率10%から40%の学習データセットに対してF1スコア98.50%超を達成し、同様のInter-Slice Defenderや、One-Class Support Vector Machine（OCSVM）とRandom Forestまたは XGBoostを組み合わせた他のPULベース手法を一貫して上回った。",
+    "nextReads": [
+      {
+        "label": "Positive-Unlabeled Learning with Non-Negative Risk Estimator (2017)",
+        "id": null
+      },
+      {
+        "label": "Long Short-Term Memory (1997)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2510.02424v1": {
+    "titleJa": "CADL：サイバーセキュリティ防御のための行動分析を伴う適応型デセプションフレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "CADL",
+    "datasets": [
+      "CICIDS2017"
+    ],
+    "what": "CICIDS2017データセットで検知率99.88%・誤検知率0.13%を報告し、アンサンブル機械学習と行動プロファイリングを組み合わせてネットワーク侵入に応じた対応を適応させるデセプションフレームワークCADLを提案している。",
+    "whatEn": "Presents CADL, an adaptive deception framework that combines ensemble machine learning with behavioral profiling to respond to network intrusions, reporting a 99.88% detection rate and 0.13% false positive rate on CICIDS2017.",
+    "novel": "著者らは、セキュリティ構成要素がシグナルバスを通じてリアルタイムの情報を共有し集合的に意思決定する設計と、攻撃者の時間的パターンに基づく5段階のエスカレーション型デセプション戦略を新規性として示している。",
+    "novelEn": "The authors present as novel a coordinated signal bus through which security components share real-time intelligence for collective decision-making, together with five-level escalating deception strategies based on attacker temporal patterns.",
+    "method": "Random Forest、XGBoost、ニューラルネットワークによるアンサンブル学習と行動プロファイリングを組み合わせ、協調的なシグナルバス上で情報を共有しつつ、攻撃者プロファイルに応じて5段階のデセプション戦略を展開する。",
+    "methodEn": "Combines an ensemble of Random Forest, XGBoost, and neural networks with behavioral profiling, sharing information over a coordinated signal bus and deploying five-level deception strategies according to attacker profiles.",
+    "validation": "50,000件のCICIDS2017テストサンプルで評価し、従来の侵入検知システム（Snort 71.2%、Suricata 68.5%と報告された数値）を上回ったと述べている。行動分析による攻撃者プロファイルの分類精度は89%と報告している。",
+    "validationEn": "Evaluated on 50,000 CICIDS2017 test samples, reportedly outperforming traditional intrusion detection systems (Snort 71.2%, Suricata 68.5%, as reported in the abstract), with 89% accuracy for attacker profile classification.",
+    "discussion": "アブストラクトには、比較した指標の定義、他のデータセットでの評価、実運用環境での検証、攻撃者による回避への耐性についての記載はない。商用製品との比較は費用の言及にとどまる。",
+    "discussionEn": "The abstract does not define the compared metrics, report evaluation on other datasets or operational deployments, or address evasion by adaptive attackers. The comparison with commercial platforms is limited to cost statements.",
+    "abstractJa": "本論文はCADL（Cognitive-Adaptive Deception Layer）を提示する。これは適応型デセプション（囮・欺瞞）フレームワークであり、CICIDS2017データセットにおいて検知率99.88%、誤検知率0.13%を達成したと報告している。本フレームワークはアンサンブル機械学習（Random Forest、XGBoost、ニューラルネットワーク）と行動プロファイリングを組み合わせ、ネットワーク侵入を識別し、それに応じた対応を適応させる。協調的なシグナルバスアーキテクチャを通じ、セキュリティ構成要素はリアルタイムの情報を共有し、集合的な意思決定を可能にする。システムは攻撃者の時間的パターンに基づいて攻撃者をプロファイルし、5段階のエスカレーションレベルにわたって個別化されたデセプション戦略を展開する。50,000件のCICIDS2017テストサンプルによる評価では、CADLが従来の侵入検知システム（Snort：71.2%、Suricata：68.5%）を大きく上回り、本番運用に耐える誤検知率を維持したと示されている。行動分析は攻撃者プロファイルの分類で89%の精度を達成したという。著者らはオープンソースの実装と透明性の高い性能指標を提供しており、ホストあたり年間150〜400ドルかかる商用デセプションプラットフォームに対する利用しやすい代替案を提示している。",
+    "nextReads": [
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": "1603.02754"
+      },
+      {
+        "label": "Random Forests (2001)",
+        "id": null
+      },
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (CICIDS2017) (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2510.02174v3": {
+    "titleJa": "平坦性を考慮した確率的勾配ランジュバン動力学",
+    "domain": "general",
+    "setting": null,
+    "task": "確率的最適化",
+    "taskEn": "Stochastic Optimization",
+    "proposedMethod": "fSGLD",
+    "datasets": [],
+    "what": "損失地形の平坦性に着目し、平坦な谷へ学習を偏らせる一次の最適化手法fSGLDを提案している。ノイズスケールと逆温度の結合について非漸近的な理論保証を示し、画像分類や分布外検知などでの実験も報告している。",
+    "whatEn": "Proposes fSGLD, a first-order optimizer that biases learning toward flat basins of the loss landscape, with non-asymptotic theory on the coupling between noise scale and inverse temperature and experiments on classification, uncertainty quantification, and OOD detection.",
+    "novel": "著者らは、SGDやSGLDと同等の計算・メモリ効率を保ちつつ、平坦性に偏ったGibbs分布を対象とする理論的に規定された結合と過剰リスク保証を示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in keeping the computational and memory efficiency of SGD and SGLD while targeting a flatness-biased Gibbs distribution under a theoretically prescribed noise-temperature coupling with explicit excess risk guarantees.",
+    "method": "ノイズスケール σ と逆温度 β を理論的に規定された関係で結び付けたSGLD型の更新により、平坦性に偏ったGibbs分布を目標とする確率的最適化を行う。",
+    "methodEn": "Performs stochastic gradient Langevin-type updates in which the noise scale σ and inverse temperature β are coupled by a theoretically prescribed relation, targeting a flatness-biased Gibbs distribution.",
+    "validation": "標準的な最適化ベンチマーク、ベイズ画像分類、不確実性定量化、分布外検知で評価し、一貫して強い性能と信頼性の高い不確実性推定を報告している。規定されたβ-σ結合が、分離した選択肢と比べて有効だったとも述べている。",
+    "validationEn": "Evaluated on standard optimizer benchmarks, Bayesian image classification, uncertainty quantification, and OOD detection, reporting consistently strong performance and reliable uncertainty estimates, and showing that the prescribed β-σ coupling outperforms decoupled choices.",
+    "discussion": "アブストラクトには、具体的なベンチマーク名や数値、ハイパーパラメータの選び方、大規模モデルでの計算負荷についての記載はない。理論の仮定が成り立つ条件も明示されていない。",
+    "discussionEn": "The abstract does not name specific benchmarks or numerical results, explain hyperparameter selection, or report computational cost on large models. The conditions under which the theoretical assumptions hold are not stated.",
+    "abstractJa": "損失地形の平坦性は、深層学習アルゴリズムの振る舞いと汎化を理解する重要な観点として広く研究されてきた。この観点に動機づけられ、我々はFlatness-Aware Stochastic Gradient Langevin Dynamics（fSGLD）を提案する。これはSGDおよびSGLDの計算効率とメモリ効率を保ちつつ、学習のダイナミクスを平坦な谷へと偏らせる一次の最適化手法である。非漸近的な理論解析により、ノイズスケール σ と逆温度 β の理論的に規定された結合の下で、fSGLDが平坦性に偏ったGibbs分布を対象とすること、および明示的な過剰リスクの保証を示す。標準的な最適化ベンチマーク、ベイズ画像分類、不確実性定量化、分布外検知にわたってfSGLDを実証的に評価し、一貫して強い性能と信頼性の高い不確実性推定を示す。追加実験は、理論的に規定されたβ-σ結合の有効性を、分離された選択肢と比較して確認している。",
+    "nextReads": [
+      {
+        "label": "Bayesian Learning via Stochastic Gradient Langevin Dynamics (2011)",
+        "id": null
+      },
+      {
+        "label": "Sharpness-Aware Minimization for Efficiently Improving Generalization (2020)",
+        "id": "2010.01412"
+      },
+      {
+        "label": "Flat Minima (1997)",
+        "id": null
+      }
+    ]
+  },
+  "2510.02155v1": {
+    "titleJa": "細粒度プロンプティングによる動画異常検知への視覚言語モデルの活用",
+    "domain": "video",
+    "setting": "training_free",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "ASK-Hint",
+    "datasets": [
+      "UCF-Crime",
+      "XD-Violence"
+    ],
+    "what": "凍結された視覚言語モデルを動画異常検知に用いる際、行動中心の知識に基づいて細粒度の誘導質問を意味的グループごとに整理する構造化プロンプティング枠組みASK-Hintを提案している。",
+    "whatEn": "Proposes ASK-Hint, a structured prompting framework that organizes action-centric, fine-grained guiding questions into semantic groups to elicit interpretable anomaly reasoning from frozen vision-language models.",
+    "novel": "著者らは、抽象的な既存プロンプトに代えて、意味的グループ化と細粒度の誘導質問による構造化プロンプティングが、解釈可能な推論とともに検知精度を向上させると主張している。",
+    "novelEn": "The authors claim that replacing abstract prompts with semantically grouped, fine-grained guiding questions improves both accuracy and the interpretability of reasoning from frozen VLMs.",
+    "method": "凍結されたVLMに対し、暴力や財産犯罪、公共の安全などの意味的グループに分けたプロンプトを与え、判別的な視覚的手がかりとモデル予測を整合させる細粒度の誘導質問を用いて異常を推論させる。モデルの学習は行わない。",
+    "methodEn": "Prompts frozen VLMs with semantically grouped questions (e.g., violence, property crimes, public safety) that align predictions with discriminative visual cues, without training the model.",
+    "validation": "UCF-CrimeとXD-Violenceで、従来のベースラインを一貫して上回るAUCを報告しており、ファインチューニング手法と学習不要手法の双方と比べて最先端の性能だとしている。データセットおよびVLMバックボーンをまたぐ汎化も示したと述べている。",
+    "validationEn": "Reports consistent AUC improvements over prior baselines on UCF-Crime and XD-Violence, state-of-the-art results against both fine-tuned and training-free methods, and generalization across datasets and VLM backbones.",
+    "discussion": "アブストラクトには、具体的なAUC値、使用したVLMの名称、推論コスト、誤検知の傾向についての記載はない。解釈可能な推論の痕跡の質は述べられているが、その評価方法は示されていない。",
+    "discussionEn": "The abstract does not give specific AUC values, name the VLM backbones, or report inference cost or false-alarm patterns. The quality of the interpretable reasoning traces is described without an evaluation method.",
+    "abstractJa": "プロンプティングは、凍結された視覚言語モデル（VLM）を動画異常検知（VAD）に適応させる実用的な手段として登場した。しかし既存のプロンプトは概して抽象的すぎ、監視映像における複雑な異常を定義する細粒度の人と物の相互作用や動作の意味を見落としている。我々は、行動中心の知識を活用して凍結されたVLMからより正確で解釈可能な推論を引き出す構造化プロンプティングの枠組みASK-Hintを提案する。本手法は、プロンプトを意味的に一貫したグループ（例：暴力、財産犯罪、公共の安全）に整理し、判別的な視覚的手がかりとモデルの予測を整合させる細粒度の誘導質問を定式化する。UCF-CrimeおよびXD-Violenceでの広範な実験により、ASK-Hintは従来のベースラインに比べて一貫してAUCを改善し、ファインチューニング手法と学習不要手法の双方と比べて最先端の性能を達成したことが示される。精度だけでなく、本フレームワークは異常に向かう解釈可能な推論の痕跡を提供し、データセットおよびVLMバックボーンを横断する強い汎化性能を示す。これらの結果はプロンプトの粒度の重要な役割を浮き彫りにし、ASK-Hintを説明可能な動画異常検知のための新たな学習不要かつ汎化可能な解決策として位置づけるものである。",
+    "nextReads": [
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": "1801.04264"
+      },
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "Vad-R1: Towards Video Anomaly Reasoning via Perception-to-Cognition Chain-of-Thought (2025)",
+        "id": "2505.19877v1"
+      }
+    ]
+  },
+  "2510.02060v2": {
+    "titleJa": "ReTabAD：表形式異常検知における意味的文脈の復元のためのベンチマーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ReTabAD",
+    "datasets": [],
+    "what": "表形式データの異常検知で、特徴量の説明やドメイン知識などのテキストメタデータを復元したベンチマークReTabADを提案し、文脈を活用した研究を可能にすることを目指している。",
+    "whatEn": "Proposes ReTabAD, a benchmark that restores textual metadata such as feature descriptions and domain knowledge to enable context-aware research on tabular anomaly detection.",
+    "novel": "著者らは、生の数値データのみを提供してきた既存ベンチマークに対し、テキスト意味情報を備えた表形式データセット群と、ゼロショットLLMによる文脈活用の基準枠組みを提供した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in providing tabular datasets enriched with textual semantics, rather than raw data points alone, together with a zero-shot LLM baseline that exploits this context.",
+    "method": "20の表形式データセットに構造化されたテキストメタデータを付与し、古典的・深層学習・LLMベースの最先端AD手法を実装する。さらに、タスク固有の学習なしで意味的文脈を利用するゼロショットLLM枠組みを示す。",
+    "methodEn": "Enriches 20 tabular datasets with structured textual metadata, implements classical, deep learning, and LLM-based AD methods, and presents a zero-shot LLM framework that uses the semantic context without task-specific training.",
+    "validation": "実験と分析により、意味的文脈が検知性能を向上させ、ドメインを意識した推論を通じて解釈可能性を高めると報告している。アブストラクトには具体的な数値は示されていない。",
+    "validationEn": "Experiments and analysis are reported to show that semantic context improves detection performance and interpretability through domain-aware reasoning; the abstract gives no specific numerical results.",
+    "discussion": "アブストラクトには、個々のデータセット名や性能指標の数値、テキストメタデータの作成過程（人手か自動か）についての記載はない。ベンチマーク上の手法間比較の詳細も示されていない。",
+    "discussionEn": "The abstract does not name the individual datasets or report performance numbers, nor describe how the textual metadata was created (manually or automatically). Details of the method comparisons on the benchmark are not given.",
+    "abstractJa": "表形式データの異常検知（AD）では、テキストの意味情報が重要な信号を担うことが多い。異常の定義はドメイン固有の文脈と密接に結びついているためである。しかし既存のベンチマークは意味的文脈のない生のデータ点のみを提供し、専門家が実務で頼りにする特徴量の説明やドメイン知識といった豊富なテキストメタデータを見落としている。この制約は研究の柔軟性を制限し、モデルがドメイン知識を検知に十分活用することを妨げている。ReTabADは、テキストの意味情報を復元することでこのギャップに対処し、文脈を考慮した表形式AD研究を可能にする。本研究は、（1）構造化されたテキストメタデータで拡充された20の慎重に選定された表形式データセットと、古典的、深層学習、LLMベースのアプローチを含む最先端のAD手法の実装、および（2）タスク固有の学習なしで意味的文脈を活用するゼロショットLLMフレームワークを提供し、今後の研究のための強力なベースラインを確立する。さらに、本研究は実験と分析を通じて、ADにおけるテキストメタデータの役割と有用性についての知見を提供する。結果は、意味的文脈が検知性能を向上させ、ドメインを意識した推論を支えることで解釈可能性を高めることを示している。これらの知見により、ReTabADは文脈を考慮したADの体系的探究のためのベンチマークとして確立される。",
+    "nextReads": [
+      {
+        "label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2022)",
+        "id": "2207.01848"
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07329v4": {
+    "titleJa": "デジタルフェロモンに基づく管理状態・管理外状態の分類手法",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "工程監視",
+    "taskEn": "Process Monitoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "工業用ポテトチップ揚げの温度時系列を対象に、アリコロニーの振る舞いを模倣したデジタルフェロモン型のスコアリングで管理状態と管理外状態を分類し、保全を要する状態遷移を予測する手法を提案している。",
+    "whatEn": "Proposes a bio-inspired method that mimics ant colony behavior with digital pheromone scores to classify In Control and Out of Control states from temperature sequences in an industrial potato chip frying case, and to forecast transitions that require maintenance.",
+    "novel": "著者らは、生物学に着想を得たデジタルフェロモンによるスコアの更新と、直近の動態を反映する環境スコアの組み合わせにより、解釈可能で適応的な状態分類を実現する点を新規性として示している。",
+    "novelEn": "The authors present as novel the combination of biologically inspired pheromone-based score updates with an environmental score reflecting recent dynamics, yielding an adaptive and interpretable state classification framework.",
+    "method": "8点の温度読み値からなる系列を仮想アリとみなし、Base Score、Modified Base Score、Threat Score、過去1時間に基づくEnvironmental Scoreを合計したTotal Scoreを、リアルタイムの分類と遷移予測に用いる。",
+    "methodEn": "Treats each eight-point temperature sequence as a digital ant and sums the Modified Base Score, Threat Score, and Environmental Score (computed over the past hour) into a Total Score used for real-time classification and transition forecasting.",
+    "validation": "工業用ポテトチップ揚げのケーススタディに手法を適用したと述べている。アブストラクトでは分類精度などの定量的な評価結果は示されていない。",
+    "validationEn": "Applies the method to an industrial potato chip frying case study. The abstract does not report quantitative evaluation results such as classification accuracy.",
+    "discussion": "アブストラクトには、分類精度や誤報率などの定量的評価、閾値の設定根拠、他のデータへの一般化についての記載はない。単一のケーススタディに基づく記述である。",
+    "discussionEn": "The abstract provides no quantitative evaluation such as accuracy or false-alarm rate, no rationale for threshold settings, and no evidence of generalization beyond the single case study.",
+    "abstractJa": "複雑な生産ラインでは、システムが管理状態（In Control：InC）か管理外状態（Out of Control：OutC）かを厳格かつ迅速に判定するルールが不可欠である。本研究は、アリのコロニーの振る舞いを数理的に模倣する生物学着想型の手法を探究し、InC/OutC状態を分類するとともに、保全を必要とする差し迫った状態遷移を予測する。工業用ポテトチップ揚げのケーススタディを応用の文脈として提供する。各2分間の揚げサイクルにおいて、8つの温度読み値からなる系列を収集する。各系列はデジタルアリとして扱われ、仮想フェロモンを堆積させてBase Scoreを生成する。新しい系列（新しいアリ）は、このスコアを強化または弱化し、システムの変化する状態を反映するModified Base Scoreを導く。極端な温度、系列内の大きな変動、変化点の検出といった信号は、Threat Scoreに寄与し、Modified Base Scoreに加算される。フェロモンは強化されない限り自然に減衰するため、実際のアリの振る舞いを模倣して直近のシステム動態を反映するEnvironmental Scoreを組み込む。このスコアは過去1時間に収集されたModified Base Scoreから算出される。Modified Base Score、Threat Score、Environmental Scoreの和として得られるTotal Scoreは、リアルタイムのシステム分類と、InCからOutCへの遷移の予測のための主要な指標として用いられる。このアリコロニー最適化に着想を得た手法は、産業環境におけるプロセス監視と予知保全のための適応的で解釈可能な枠組みを提供する。",
+    "nextReads": [
+      {
+        "label": "Ant Colony Optimization (1997)",
+        "id": null
+      },
+      {
+        "label": "Statistical Method from the Viewpoint of Quality Control (1939)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection in Time Series: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2510.02014v3": {
+    "titleJa": "半教師ありグラフ異常検知のための正常性較正",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "GraphNC",
+    "datasets": [],
+    "what": "半教師ありグラフ異常検知において、教師モデルの正常性を異常スコアと節点表現の双方で較正し、偽陽性などの検知誤りを減らすフレームワークGraphNCを提案している。",
+    "whatEn": "Proposes GraphNC, a framework for semi-supervised graph anomaly detection that calibrates normality from a teacher model in both anomaly score and node representation spaces to reduce errors such as false positives.",
+    "novel": "著者らは、ラベル付き正常ノードに過学習する既存手法の限界に対し、ラベルなしデータも活用して教師モデルの正常性を較正する2つの構成要素（ScoreDAとNormReg）を組み合わせる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining two components, ScoreDA and NormReg, that use both labeled and unlabeled data to calibrate teacher-model normality, addressing overfitting to labeled normal nodes.",
+    "method": "事前学習済みの半教師ありGADモデルを教師とし、異常スコア分布の整合（ScoreDA）により異常スコアを分離させる。さらに、摂動に基づく一貫性損失によりラベル付きノードの表現をコンパクトにする（NormReg）。",
+    "methodEn": "Uses a pre-trained semi-supervised GAD model as teacher, aligns anomaly score distributions (ScoreDA) to separate scores, and applies a perturbation-guided consistency loss on labeled nodes to make normal representations more compact (NormReg).",
+    "validation": "アブストラクトには実験結果や比較手法との差異、使用データセットに関する具体的な記述は含まれていない。",
+    "validationEn": "The abstract does not include experimental results, comparisons with baselines, or specific datasets.",
+    "discussion": "アブストラクトには、具体的な実験結果、データセット、計算コスト、教師モデルの誤りが較正結果に与える影響の定量的分析は記載されていない。教師モデルの不正確なスコアへの対処は、設計上の意図として述べられているのみである。",
+    "discussionEn": "The abstract gives no concrete experimental results, datasets, computational cost, or quantitative analysis of how teacher-model errors affect calibration. Handling of inaccurate teacher scores is described only as a design intent.",
+    "abstractJa": "グラフ異常検知（GAD）は、広範な応用において不規則なパターンを明らかにする重要な能力により、関心が高まっている。半教師ありGADは、学習時に注釈付きの正常ノードの一部が利用可能であると仮定するもので、最も広く探究されている応用設定の一つである。しかし、既存の半教師ありGAD手法が学習する正常性は、ラベル付き正常ノードに限定され、与えられたパターンへの過学習に陥りやすい。これは、偽陽性など高い検知誤りにつながり得る。この制約を克服するため、我々はGraphNCを提案する。これは、ラベル付きデータとラベルなしデータの両方を活用し、教師モデル（事前学習済みの半教師ありGADモデル）からの正常性を、異常スコア空間と節点表現空間の双方で共同的に較正するグラフ正常性較正フレームワークである。GraphNCは、異常スコア分布の整合（ScoreDA）と摂動ベースの正常性正則化（NormReg）という2つの主要な構成要素を含む。ScoreDAは、本モデルの異常スコアを教師モデルが生み出すスコア分布と整合させることで最適化する。教師モデルは、大部分の正常ノードと一部の異常ノードについて正確なスコアを与えるため、スコアの整合により正常クラスと異常クラスの異常スコアが両端へと引き寄せられ、より分離可能な異常スコアが得られる。しかし、教師モデルには不正確なスコアも含まれる。これらの誤解を招くスコアを緩和するため、NormRegは表現空間におけるグラフ正常性を正則化するように設計されており、ラベル付きノードのみに対する摂動により導かれた一貫性損失を最小化することで、正常ノードの表現をよりコンパクトにする。",
+    "nextReads": [
+      {
+        "label": "Semi-Supervised Classification with Graph Convolutional Networks (2016)",
+        "id": "1609.02907"
+      },
+      {
+        "label": "Deep Semi-Supervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Graph-based Anomaly Detection: A Survey (2021)",
+        "id": null
+      }
+    ]
+  }
+}

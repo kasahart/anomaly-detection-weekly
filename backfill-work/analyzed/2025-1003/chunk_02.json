@@ -1,0 +1,279 @@
+{
+  "2510.02009v1": {
+    "titleJa": "ShapeGen3DCP：3Dコンクリート印刷における層形状予測のための深層学習フレームワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "形状予測",
+    "taskEn": "Shape Prediction",
+    "proposedMethod": "ShapeGen3DCP",
+    "datasets": [],
+    "what": "3Dコンクリート印刷において、材料の流動特性と工程パラメータから押し出されたフィラメントの断面形状を高速に予測する深層学習フレームワークShapeGen3DCPを提案している。異常検知を主題とする論文ではなく、欠陥検出は将来の応用として言及されるにとどまる。",
+    "whatEn": "Proposes ShapeGen3DCP, a deep learning framework that predicts the cross-sectional geometry of extruded filaments in 3D concrete printing from fluid material properties and process parameters. Anomaly or defect detection is mentioned only as a possible future application.",
+    "novel": "著者らは、無次元化したパラメータとフーリエ記述子による形状表現を組み合わせ、物理ベースのPFEMシミュレーションで合成した学習データにより、実験データが少ない状況でも形状を精度よく予測できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining dimensionless input parameters and a Fourier-descriptor shape representation, trained on synthetic data from a Particle Finite Element model so that accurate prediction is possible despite scarce experimental data.",
+    "method": "流動状態の材料特性（密度、降伏応力、塑性粘度）とノズル・印刷パラメータを入力とするニューラルネットワークにより、押し出された層の形状を予測する。形状はフーリエ記述子で少数の係数に圧縮して表現する。",
+    "methodEn": "A neural network takes fluid material properties (density, yield stress, plastic viscosity) and nozzle and printing parameters as inputs and predicts extruded layer shapes, which are compactly represented by Fourier descriptors.",
+    "validation": "数値計算および実験の多様なケースとの比較により、予測と実測の強い一致を示し、フレームワークの精度と信頼性を確認したと報告している。具体的な誤差の数値はアブストラクトには示されていない。",
+    "validationEn": "Reports strong agreement with diverse numerical and experimental cases, confirming accuracy and reliability; specific error values are not given in the abstract.",
+    "discussion": "アブストラクトには、具体的な誤差指標、対象とする材料や装置の範囲、実機での長期的な検証についての記載はない。欠陥検出やセンサーフィードバックとの結合は将来の展望として述べられており、本研究では評価されていない。",
+    "discussionEn": "The abstract gives no specific error metrics, scope of materials or equipment, or long-term validation on real printers. Defect detection and sensor-feedback coupling are described only as future directions and were not evaluated.",
+    "abstractJa": "本研究は、3Dコンクリート印刷（3DCP）におけるフィラメントの断面形状を高速かつ高精度に予測するための深層学習フレームワークShapeGen3DCPを提示する。本手法は、流動状態の材料特性（密度、降伏応力、塑性粘度）と工程パラメータ（ノズル直径、ノズル高さ、印刷速度および流動速度）を入力とするニューラルネットワークに基づき、押し出された層の形状を直接予測する。汎化性能を高めるため、入力の一部は基礎となる物理原理を捉える無次元パラメータに再定式化されている。予測された形状はフーリエ記述子によりコンパクトに表現され、滑らかで閉じた左右対称の輪郭を保証するとともに、予測課題を少数の係数に帰着させる。学習データセットは、実験データの不足を克服するため、確立された3DCPの粒子有限要素法（PFEM）モデルを用いて合成的に生成された。多様な数値計算および実験ケースとの検証により、強い一致が示され、フレームワークの精度と信頼性が確認された。これは、印刷条件の事前調整による試行錯誤の最小化あるいは排除から、より高度な設計のための工具経路最適化に至るまで、実践的な応用への道を開く。今後は、本フレームワークをシミュレーションやセンサーのフィードバックと結合することで、リアルタイムのプロセス最適化、欠陥検出、印刷パラメータの適応制御を促す閉ループのデジタルツインを実現できる可能性がある。",
+    "nextReads": [
+      {
+        "label": "Fourier Neural Operator for Parametric Partial Differential Equations (2020)",
+        "id": "2010.08895"
+      },
+      {
+        "label": "Physics-Informed Neural Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      }
+    ]
+  },
+  "2510.01970v1": {
+    "titleJa": "Moon：モダリティ変換に基づく効率的な多変量時系列異常検知",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "Moon",
+    "datasets": [],
+    "what": "多変量時系列を画像表現に変換して数値データと統合し、教師ありで異常を検知するフレームワークMoonを提案している。SHAPに基づく説明器により、異常に寄与する主要な変数も特定するとしている。",
+    "whatEn": "Proposes Moon, a supervised framework that converts multivariate time series into image representations, fuses them with numeric data, and detects anomalies, with a SHAP-based explainer that identifies the key variables contributing to each anomaly.",
+    "novel": "著者らは、多変量Markov Transition Field（MV-MTF）による時系列から画像への変換と、パラメータ共有を伴うMultimodal-CNNによる融合を組み合わせ、効率と精度を同時に高めた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining a multivariate Markov Transition Field (MV-MTF) conversion of time series into images with a parameter-shared Multimodal-CNN fusion of numeric and image data, improving both efficiency and accuracy.",
+    "method": "多変量Markov Transition Field（MV-MTF）で数値時系列を画像に変換し、数値データと画像データをパラメータ共有の特徴融合モデルで統合する。その後、SHAPベースの説明器で異常に寄与する変数を特定する。",
+    "methodEn": "Converts numeric multivariate time series into images with a multivariate Markov Transition Field, fuses numeric and image modalities with a parameter-shared Multimodal-CNN, and identifies contributing variables with a SHAP-based explainer.",
+    "validation": "6つの実世界の多変量時系列データセットで評価し、6つの最先端手法に対して効率で最大93%、精度で最大4%、解釈性能で最大10.8%の改善を報告している。",
+    "validationEn": "Evaluated on six real-world multivariate time series datasets, reporting gains over six state-of-the-art methods of up to 93% in efficiency, up to 4% in accuracy, and up to 10.8% in interpretation performance.",
+    "discussion": "アブストラクトには、使用した6データセットの名称や特性、比較手法の詳細、学習に必要なラベル量についての記載はない。教師あり設定であるため、ラベル付きデータが乏しい状況での挙動は十分に示されていない。",
+    "discussionEn": "The abstract does not name the six datasets, describe their characteristics or the compared methods, or state how many labels are required. Because the approach is supervised, its behavior with scarce labels is not established in the abstract.",
+    "abstractJa": "多変量時系列（MTS）の異常検知は、各時刻に複数の変数を含む中で異常なパターンを識別する。既存のMTS異常検知手法は、再構成ベース、予測ベース、分類器ベースの3つに分類される。しかし、これらの手法は次の課題に直面している。（1）再構成ベースや予測ベースといった教師なし学習手法は誤差閾値に依存するため、不正確さを招き得る。（2）半教師あり手法は主に正常データをモデル化し、異常ラベルを十分に活用しないことが多く、微妙な異常の検出を制限する。（3）分類器ベースのような教師あり学習手法は、局所的な関係を捉えられないことが多く、計算コストが高く、ラベル付きデータの不足に制約される。これらの限界に対処するため、我々は教師ありのモダリティ変換型多変量時系列異常検知フレームワークMoonを提案する。Moonは、異常検知の効率と精度を高めるとともに、詳細な異常分析レポートを提供する。まず、Moonは新規の多変量Markov Transition Field（MV-MTF）技術を導入し、数値時系列データを画像表現に変換して、変数と時刻をまたぐ関係を捉える。数値データは画像変換だけでは捉えきれない固有のパターンを保持するため、Moonはパラメータ共有を伴う特徴融合モデルを用いて数値データと画像データを統合するMultimodal-CNNを採用し、学習効率を高める。最後に、SHAPベースの異常説明器が異常の要因となる主要な変数を特定し、解釈可能性を向上させる。6つの実世界MTSデータセットでの広範な実験により、Moonは6つの最先端手法を、効率で最大93%、精度で最大4%、解釈性能で最大10.8%上回ることが示された。",
+    "nextReads": [
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": "1705.07874"
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": "2110.02642"
+      },
+      {
+        "label": "Imaging Time-Series to Improve Classification and Imputation (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2510.01934v1": {
+    "titleJa": "基盤視覚エンコーダは実は少数ショット異常検知器である",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "フューショット異常検知",
+    "taskEn": "Few-Shot Anomaly Detection",
+    "proposedMethod": "FoundAD",
+    "datasets": [],
+    "what": "少数の正常サンプルしか得られない産業検査の場面に対し、基盤視覚エンコーダの埋め込み差を利用して、カテゴリに依存しない多クラス異常検知を行う少数ショット検知器FoundADを提案している。",
+    "whatEn": "Proposes FoundAD, a few-shot anomaly detector for industrial inspection that exploits embedding differences from foundation visual encoders, learning a nonlinear projection onto the natural image manifold to support category-agnostic multi-class detection.",
+    "novel": "著者らは、画像内の異常量と学習された埋め込みの差が相関するという観察に基づき、基盤エンコーダの特徴を用いた少数ショット検知器を設計し、従来より少ないパラメータで競争力のある性能を得る点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in observing that the amount of anomaly in an image correlates with embedding differences from foundation encoders, and in designing a few-shot detector on this basis that uses substantially fewer parameters than prior methods.",
+    "method": "基盤視覚エンコーダの埋め込みに対し、自然画像多様体への非線形射影演算子を学習する。この演算子により、画像中の分布外領域を特徴づけて異常を識別する。",
+    "methodEn": "Learns a nonlinear projection operator onto the natural image manifold over foundation visual encoder embeddings, which characterizes and identifies out-of-distribution regions in an image as anomalies.",
+    "validation": "多クラス検知をサポートし、従来手法より大幅に少ないパラメータで競争力のある性能を達成したと報告している。複数の基盤エンコーダ（新しいDINOv3を含む）での評価により、アイデアの汎用性を示したとしている。",
+    "validationEn": "Reports support for multi-class detection and competitive performance with substantially fewer parameters than prior methods, and evaluation across multiple foundation encoders including DINOv3.",
+    "discussion": "アブストラクトには、具体的な検知精度、評価に用いた産業データセットの名称、比較した手法の詳細についての記載はない。カテゴリに依存しない設定での限界や失敗事例についても述べられていない。",
+    "discussionEn": "The abstract gives no specific detection scores, does not name the industrial datasets or compared methods, and does not describe limitations or failure cases in the category-agnostic setting.",
+    "abstractJa": "少数ショット異常検知は、産業の安全検査を簡素化し効率化する。しかし、サンプル数が限られるため、正常特徴と異常特徴を正確に区別することは難しく、カテゴリに依存しない条件下ではさらに困難である。基盤視覚エンコーダの大規模事前学習は多くの分野を前進させてきた。膨大なデータ量が正常画像の一般的な分布の学習に役立つためである。我々は、画像に含まれる異常の量が学習された埋め込みの差と直接相関することを観察し、これを利用してFoundADと呼ばれる少数ショット異常検知器を設計した。これは自然画像多様体への非線形射影演算子を学習することで実現する。この単純な演算子は、画像中の分布外領域を特徴づけて識別する有効な異常検知の道具として機能する。大規模な実験により、本手法は多クラス検知をサポートし、従来手法よりも大幅に少ないパラメータで競争力のある性能を達成することが示された。新しいDINOv3を含む複数の基盤エンコーダによる評価に裏付けられ、このアイデアは基盤特徴に対する視野を広げ、少数ショット異常検知の分野を前進させると我々は考える。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2021)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "DINOv2: Learning Robust Visual Features without Supervision (2023)",
+        "id": "2304.07193"
+      }
+    ]
+  },
+  "2510.01914v2": {
+    "titleJa": "YOLOモデルに基づく量産電子部品の自動欠陥検出",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "YOLOv7 with ConSinGAN",
+    "datasets": [],
+    "what": "デュアルインラインパッケージ（DIP）電子部品の表面欠陥とピン脚欠陥を、デジタルカメラ画像とYOLO系の深層学習モデルで自動検出するシステムを提案している。欠陥画像の不足はConSinGANによるデータ生成で補っている。",
+    "whatEn": "Proposes an automated defect detection system for dual in-line package (DIP) components that uses digital camera imaging and YOLO-family deep learning models to detect surface and pin-leg defects, with ConSinGAN used to generate training data where defective images are scarce.",
+    "novel": "著者らは、欠陥画像が不足する状況でConSinGANにより学習用データを生成し、YOLOv7と組み合わせることで、閾値ベースの手法や他のYOLOバージョンを上回る精度を得た点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using ConSinGAN to generate training data when defective images are scarce, combined with YOLOv7, which they report outperforms other YOLO versions and threshold-based approaches.",
+    "method": "DIPの表面欠陥とピン脚欠陥を対象に、ConSinGANで生成したデータセットを用いてYOLO（v3、v4、v7、v9）を学習・評価する。さらに、各欠陥を検出するためのセンサー構成とSCADAシステムを開発している。",
+    "methodEn": "Trains and evaluates YOLO models (v3, v4, v7, v9) on DIP surface and pin-leg defects, with and without a ConSinGAN-generated dataset, and describes a sensor architecture and an SCADA system for the inspection setup.",
+    "validation": "ConSinGANによる拡張を組み合わせたYOLOv7が、精度95.50%、検出時間285msを達成し、他のYOLOバージョンや閾値ベースの手法より優れていたと報告している。",
+    "validationEn": "Reports that YOLOv7 with ConSinGAN achieved 95.50% accuracy and 285 ms detection time, outperforming other YOLO versions and threshold-based approaches.",
+    "discussion": "アブストラクトには、欠陥画像の枚数、生成データと実データの比率、誤検知や見逃しの内訳、産業ライン上での運用条件についての記載はない。欠陥の種類を増やした場合の挙動も示されていない。",
+    "discussionEn": "The abstract does not report the number of defect images, the ratio of generated to real data, the breakdown of false positives and misses, or operating conditions on a production line. Behavior with more defect types is not shown.",
+    "abstractJa": "従来の工業部品の欠陥検出は時間と手間がかかり、品質検査担当者に大きな負担をかけ、製品品質の管理を難しくしている。本論文では、工業で広く使われるデュアルインラインパッケージ（DIP）を対象とし、デジタルカメラの光学系と深層学習（DL）ベースのモデルを用いた自動欠陥検出システムを提案する。DIPで最も一般的な2つの欠陥カテゴリ、すなわち（1）表面欠陥と（2）ピン脚欠陥を検討する。しかし、欠陥のある部品画像が不足していることが検出課題の障壁となる。この問題を解決するため、ConSinGANを用いて、学習とテストに適したサイズのデータセットを生成する。YOLOモデルの4つのバージョン（v3、v4、v7、v9）を、単独で、かつConSinGANによる拡張と組み合わせて検討する。ConSinGANを組み合わせた提案のYOLOv7は、精度95.50%、検出時間285msで他のYOLOバージョンより優れており、閾値ベースの手法よりも大幅に優れている。さらに、監視制御・データ収集（SCADA）システムを開発し、関連するセンサーのアーキテクチャを記述する。提案の自動欠陥検出は、多様な種類の欠陥や欠陥データが不足している場合にも容易に構築できる。",
+    "nextReads": [
+      {
+        "label": "YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information (2024)",
+        "id": "2402.13616"
+      },
+      {
+        "label": "YOLOv7: Trainable Bag-of-Freebies Sets New State-of-the-Art for Real-Time Object Detectors (2022)",
+        "id": "2207.02696"
+      },
+      {
+        "label": "SinGAN: Learning a Generative Model from a Single Natural Image (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2510.01683v1": {
+    "titleJa": "拡張感度リスクスコアリングによる胸部X線モデルの過信型失敗の発見",
+    "domain": "image",
+    "setting": null,
+    "task": "誤り検知",
+    "taskEn": "Error Detection",
+    "proposedMethod": "ASRS",
+    "datasets": [],
+    "what": "胸部X線写真の読影モデルについて、臨床的に妥当な回転を加えた際の埋め込みの変化量から誤りを起こしやすい症例を特定するラベル不要の手法ASRSを提案している。感度の高い症例では再現率が低いとしている。",
+    "whatEn": "Proposes ASRS, a label-free method that flags error-prone chest radiograph cases by measuring embedding shifts under clinically plausible rotations, reporting substantially lower recall in highly sensitive cases despite high AUROC and confidence.",
+    "novel": "著者らは、信頼度や分布外検知では捉えにくい分布内の微妙な誤りを、画像レベルの一貫性（回転に対する感度）で検出する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in detecting subtle within-distribution errors with an image-level consistency measure (sensitivity to rotation), which confidence-based and OOD-based approaches struggle to capture.",
+    "method": "胸部X線写真に±15°と±30°の回転を加え、RAD-DINOエンコーダの埋め込みの変化を測定して感度スコアを算出する。スコアの四分位によりサンプルを安定性の階層に分類する。",
+    "methodEn": "Applies rotations of plus or minus 15 and 30 degrees to chest radiographs, measures embedding shifts with the RAD-DINO encoder to compute sensitivity scores, and stratifies samples into stability quartiles.",
+    "validation": "感度の高い症例では、高いAUROCと信頼度にもかかわらず、再現率が-0.2から-0.3ほど低くなることを報告している。ラベルを用いずに選択的予測や臨床医によるレビューに活用できるとしている。",
+    "validationEn": "Reports that highly sensitive cases show recall lower by 0.2 to 0.3 despite high AUROC and confidence, and suggests the score can support label-free selective prediction and clinician review.",
+    "discussion": "アブストラクトには、使用したデータセット、患者の部分集団ごとの具体的な結果、回転角以外の変換の影響、臨床現場での運用評価についての記載はない。感度スコアと誤りの因果関係も示されていない。",
+    "discussionEn": "The abstract does not name the datasets, give subgroup-specific results, examine transformations other than rotation, or report clinical deployment evaluation. It does not establish a causal link between sensitivity and errors.",
+    "abstractJa": "深層学習モデルは胸部X線写真（CXR）の読影で高い性能を達成しているが、公平性と信頼性の懸念は残る。モデルは患者の部分集団ごとに精度にばらつきを示すことが多く、全体の指標には表れない隠れた失敗を招く。信頼度の較正や分布外（OOD）検知に基づく既存の誤り検出手法は、分布内の微妙な誤りに対しては苦戦しており、医用画像の分野では画像レベルや表現レベルの一貫性に基づく手法は十分に研究されていない。我々は、誤りを起こしやすいCXR症例を特定するための拡張感度リスクスコアリング（ASRS）フレームワークを提案する。ASRSは臨床的に妥当な回転（±15°/±30°）を適用し、RAD-DINOエンコーダによる埋め込みの変化を測定する。感度スコアにより、サンプルを安定性の四分位に層別化する。感度の高い症例は、高いAUROCと信頼度にもかかわらず、再現率が大幅に低く（-0.2から-0.3）なることが示されている。ASRSは、選択的予測と臨床医によるレビューのためのラベル不要の手段を提供し、医療AIの公平性と安全性を高める。",
+    "nextReads": [
+      {
+        "label": "On Calibration of Modern Neural Networks (2017)",
+        "id": "1706.04599"
+      },
+      {
+        "label": "RAD-DINO: Exploring Scalable Medical Image Encoders Beyond Text Supervision (2024)",
+        "id": null
+      },
+      {
+        "label": "SelectiveNet: A Deep Neural Network with an Integrated Reject Option (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2510.01658v1": {
+    "titleJa": "階層的な均一性・許容性潜在バランスによる時系列表現学習",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "時系列表現学習",
+    "taskEn": "Time Series Representation Learning",
+    "proposedMethod": "TimeHUT",
+    "datasets": [
+      "UCR",
+      "UAE",
+      "Yahoo",
+      "KPI"
+    ],
+    "what": "時系列の対照学習において、階層的な構造と温度スケジューラ、角度マージン損失を組み合わせ、埋め込みの均一性と許容性のバランスを取る表現学習手法TimeHUTを提案している。分類で大きく上回り、異常検知では競争力のある結果を報告している。",
+    "whatEn": "Proposes TimeHUT, a contrastive time series representation learning method that combines a hierarchical structure, a temperature scheduler, and an angular margin loss to balance uniformity and tolerance in the embedding space, with results reported for classification and anomaly detection.",
+    "novel": "著者らは、インスタンス単位と時間単位の階層的な対照損失、温度スケジューラ、階層的角度マージン損失を組み合わせ、均一性と許容性のバランスを取る点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining hierarchical instance-wise and temporal contrastive losses, a temperature scheduler, and a hierarchical angular margin loss to balance uniformity and tolerance in the embedding space.",
+    "method": "入力時系列からインスタンスごとの情報と時間的情報を階層的に学習し、温度スケジューラ付きの対照損失と階層的角度マージン損失で正例対と負例対の幾何学的な分離を強める自己教師あり表現学習を行う。",
+    "methodEn": "Learns instance-wise and temporal representations hierarchically in a self-supervised manner, using a temperature-scheduled contrastive loss and a hierarchical angular margin loss to create geometric margins between positive and negative pairs.",
+    "validation": "単変量・多変量の分類で128のUCRと30のUAEデータセットを用いて、先行手法を大きな差で上回ったと報告している。異常検知ではYahooとKPIのデータセットで競争力のある結果を得たとしている。",
+    "validationEn": "Reports clear gains over prior methods on univariate and multivariate classification using 128 UCR and 30 UAE datasets, and competitive results on anomaly detection using the Yahoo and KPI datasets.",
+    "discussion": "アブストラクトには、分類や異常検知の具体的な精度値、異常検知の評価指標、先行手法との差の大きさ、計算コストについての記載はない。異常検知は副次的な評価であり、主な対象は分類である点に注意が必要である。",
+    "discussionEn": "The abstract does not give specific accuracy values, anomaly detection metrics, the size of the gains over prior methods, or computational cost. Anomaly detection appears as a secondary evaluation, with classification as the main focus.",
+    "abstractJa": "我々は、対照的表現の階層的な均一性・許容性バランスによって時系列表現を学習する新規手法TimeHUTを提案する。本手法は、埋め込み空間における均一性と許容性の効果的なバランスを目指し、2つの異なる損失を用いて強い表現を学習する。まず、TimeHUTは階層的な構造を用いて、入力時系列からインスタンスごとの情報と時間的情報の両方を学習する。次に、バニラの対照損失に温度スケジューラを組み込み、埋め込みの均一性と許容性の特性を調整する。さらに、階層的な角度マージン損失がインスタンスごとの対照損失と時間的対照損失を強制し、時系列の正例対と負例対の間に幾何学的マージンを作る。このアプローチにより、正例対の一貫性と負例からの分離が改善され、時系列サンプル内の時間的依存関係の捕捉が強化される。我々は本手法を、単変量・多変量の分類のための128のUCRおよび30のUAEデータセット、ならびに異常検知のためのYahooおよびKPIデータセットを含む幅広いタスクで評価する。結果は、TimeHUTが分類で先行手法を相当な差で上回り、異常検知では競争力のある結果を得ることを示している。最後に、本手法の各構成要素とハイパーパラメータを評価するため、詳細な感度分析と除去実験を実施している。",
+    "nextReads": [
+      {
+        "label": "TS2Vec: Towards Universal Representation of Time Series (2022)",
+        "id": "2106.10466"
+      },
+      {
+        "label": "A Simple Framework for Contrastive Learning of Visual Representations (2020)",
+        "id": "2002.05709"
+      },
+      {
+        "label": "Time-Series Representation Learning via Temporal and Contextual Contrasting (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2510.01456v2": {
+    "titleJa": "SCOPED：拡散モデルのためのスコア曲率に基づく分布外近接性評価器",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "SCOPED",
+    "datasets": [],
+    "what": "拡散モデルのスコア関数のヤコビアンのトレースと二乗ノルムを組み合わせた検定統計量により、分布外の入力を高速に検知する手法SCOPEDを提案している。視覚とロボット制御の双方で有効性を示すとしている。",
+    "whatEn": "Proposes SCOPED, a fast OOD detection method for diffusion models that combines the Jacobian trace and squared norm of the score function into a single test statistic, with kernel density estimation over in-distribution scores, and reports effectiveness on vision and robotic control.",
+    "novel": "著者らは、先行手法より順伝播の回数を大幅に減らしつつ、固定閾値の代わりにカーネル密度推定により分布内密度を推定する教師なし検定を提供する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in reducing forward passes by an order of magnitude relative to prior methods and in replacing a fixed threshold with kernel density estimation of in-distribution scores for an unsupervised test.",
+    "method": "拡散モデルのスコア関数について、ヤコビアンのトレースとノルムの二乗を組み合わせた統計量を計算し、Hutchinsonのトレース推定量で効率化したJVPにより、単一の順伝播で評価する。分布内スコアの密度はカーネル密度推定で推定する。",
+    "methodEn": "Combines the Jacobian trace and squared norm of a diffusion model's score function into one statistic, computed with a single forward pass and one Jacobian-vector product made efficient by Hutchinson's trace estimator, and scored against a kernel density estimate of in-distribution scores.",
+    "validation": "4つの視覚ベンチマークで競争的または最先端の適合率・再現率スコアを達成したと報告している。ロボット制御タスクにも適用し、報酬関数や学習条件をまたぐ分布シフトを特定できたとしている。",
+    "validationEn": "Reports competitive or state-of-the-art precision-recall scores on four vision benchmarks and identification of distribution shifts across reward functions and training regimes in robotic control tasks.",
+    "discussion": "アブストラクトには、評価に用いた4つのベンチマークの名称、具体的な適合率・再現率の値、比較した拡散ベース手法の名称、ロボット制御タスクの詳細についての記載はない。「最先端に近い」という表現は、最も強い手法には及ばない可能性を示している。",
+    "discussionEn": "The abstract does not name the four vision benchmarks, give specific precision-recall values, identify the compared diffusion-based baselines, or detail the robotic control tasks. Describing accuracy as 'closely approaching' the strongest methods suggests it may not exceed them.",
+    "abstractJa": "分布外（OOD）検知は、視覚、ロボティクス、強化学習などにおいて機械学習システムを信頼性高く展開するために不可欠である。我々は、拡散モデルのためのOOD検知手法であるScore-Curvature Out-of-distribution Proximity Evaluator for Diffusion（SCOPED）を提案する。これは高速かつ汎用的な手法であり、先行手法と比べて学習済みモデルへの順伝播の回数を一桁減らし、大部分の拡散ベースの基準手法を上回りつつ、最も強いものの精度に近づく。SCOPEDは多様なデータセットで一度学習された単一の拡散モデルから計算され、モデルのスコア関数のヤコビアンのトレースと二乗ノルムを単一の検定統計量に組み合わせる。固定値に対する閾値処理の代わりに、SCOPEDスコアの分布内密度をカーネル密度推定で推定し、柔軟で教師なしの検定を可能にする。最も単純な場合、この検定は単一の順伝播と1回のヤコビアン・ベクトル積（JVP）のみを必要とし、Hutchinsonのトレース推定量によって効率化される。4つの視覚ベンチマークにおいて、SCOPEDは計算コストが低いにもかかわらず、競争的または最先端の適合率・再現率スコアを達成する。同じ手法は、状態空間と行動空間を共有するロボット制御タスクにも一般化し、報酬関数や学習の条件をまたぐ分布シフトを特定する。これらの結果は、SCOPEDを、視覚における知覚的アーティファクト、自己回帰モデルにおける外れ値検出、強化学習における探索、教師なし学習のためのデータセットのキュレーションなど、実世界の領域における高速かつ信頼性の高いOOD検知の実用的基盤として位置づけるものである。",
+    "nextReads": [
+      {
+        "label": "Score-Based Generative Modeling through Stochastic Differential Equations (2020)",
+        "id": "2011.13456"
+      },
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": "2006.11239"
+      },
+      {
+        "label": "Likelihood Regret: An Out-of-Distribution Detection Score for Variational Auto-encoder (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2510.01111v2": {
+    "titleJa": "TsLLM：一般的な時系列の理解と予測のための大規模言語モデルの拡張",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列理解・予測",
+    "taskEn": "Time Series Understanding and Forecasting",
+    "proposedMethod": "TsLLM",
+    "datasets": [],
+    "what": "パッチベースのエンコーダ・デコーダにより大規模言語モデルへ時系列の知覚を付加し、予測、質問応答、異常検知などを次トークン予測として統一的に学習したTsLLMを提案している。文脈と自然言語を要するタスクに強みがあるとしている。",
+    "whatEn": "Proposes TsLLM, a large language model augmented with a patch-based encoder-decoder for time series perception, trained on interleaved time series and text across forecasting, question answering, anomaly detection, classification, and report generation as next-token prediction.",
+    "novel": "著者らは、時系列と言語を交互に並べた250億トークン超のコーパスで、予測・質問応答・異常検知などを次トークン予測に統一して学習させ、言語理解と時間的推論を統合する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in training an LLM on over 25 billion tokens of interleaved time series and text, unifying forecasting, question answering, anomaly detection and other tasks as next-token prediction.",
+    "method": "パッチベースのエンコーダ・デコーダで時系列を言語モデルに入力可能な表現に変換し、時系列とテキストを交互に含むコーパスを用いて次トークン予測として学習する。",
+    "methodEn": "Uses a patch-based encoder-decoder to map time series into the LLM's input space and trains on interleaved time series and text corpora with next-token prediction across diverse tasks.",
+    "validation": "文脈情報を伴う予測や言語と時系列の統合を要するタスクで強い性能を示し、ゼロショットおよびフューショットの性能も良好だと報告している。従来のベンチマークで専門モデルを上回ることは目的としていないとしている。",
+    "validationEn": "Reports strong performance on tasks that integrate time series analysis with natural language, along with strong zero-shot and few-shot performance, while stating that it is not designed to surpass specialized models on traditional benchmarks.",
+    "discussion": "アブストラクトには、具体的な評価ベンチマーク、数値的な結果、異常検知タスクでの性能、学習に要する計算資源、ハルシネーションや数値誤りへの対策についての記載はない。従来の専門モデルには及ばない場合があることが自ら示されている。",
+    "discussionEn": "The abstract does not name evaluation benchmarks or numerical results, report anomaly detection performance, describe training compute, or address hallucination or numeric errors. It states that the model may not surpass specialized models on traditional benchmarks.",
+    "abstractJa": "時系列データは、医療、金融、電力システム、物流など多くの領域の意思決定の基礎である。しかし、このデータを正しく分析するには、非構造化の文脈情報を組み込み、ドメイン固有の質問に答え、自然言語による説明を生成することがしばしば必要であり、これらは従来の時系列モデルが持たない能力である。大規模言語モデル（LLM）は文脈推論と知識統合に優れるが、テキストベースの非効率な表現と、事前学習での数値データへの限定的な露出のため、数値時系列の扱いには苦戦する。我々は、パッチベースのエンコーダ・デコーダアーキテクチャにより、LLMに特化した時系列知覚を付加することでこの課題に対処する。我々はこのTime Series augmented LLM（TsLLM）を、時系列とテキストが交互に並ぶ250億を超えるトークンの大規模コーパスで学習する。このコーパスは、文脈情報を伴う予測、質問応答、異常検知、分類、報告書生成など多様なタスクにわたり、すべて次トークン予測として統一されている。この学習により、TsLLMは言語理解と新たに獲得した時間的推論能力の両方を活用できるようになる。従来のベンチマークで専門モデルを上回ることを目的とはしていないが、TsLLMは時系列分析と自然言語を統合することを要するタスクで強い性能を示し、これは既存のアプローチでは提供できない能力である。また、強いゼロショットおよびフューショットの性能を示し、追加の学習なしに新しいデータへ適応できることを示している。",
+    "nextReads": [
+      {
+        "label": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models (2023)",
+        "id": "2310.01728"
+      },
+      {
+        "label": "Large Language Models Are Zero-Shot Time Series Forecasters (2023)",
+        "id": "2310.07820"
+      },
+      {
+        "label": "Chronos: Learning the Language of Time Series (2024)",
+        "id": "2403.07815"
+      }
+    ]
+  }
+}

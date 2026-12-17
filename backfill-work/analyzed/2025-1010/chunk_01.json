@@ -1,0 +1,279 @@
+{
+  "2510.08333v1": {
+    "titleJa": "ADS-Bの侵入検知に向けた新たな機械学習アプローチ",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "xLSTM-based IDS",
+    "datasets": [],
+    "what": "航空交通管理で用いられる脆弱なADS-Bプロトコルに対する侵入検知（IDS）を改善するため、TransformerエンコーダとxLSTMの2種類の深層学習IDSを地上設置型ATMの文脈で比較評価している。",
+    "whatEn": "Evaluates two deep learning intrusion detection systems for the vulnerable ADS-B protocol in ground-based air traffic management, a Transformer encoder and an extended LSTM (xLSTM), and presents the xLSTM-based IDS as the first of its kind for ADS-B.",
+    "novel": "著者らは、ADS-B向けとして初めてxLSTMベースのIDSを提案した点を新規性として主張している。また、正常メッセージでの事前学習と改ざんメッセージを含むラベル付きデータでの微調整という転移学習戦略が、微妙な攻撃の識別で既存手法を上回ると報告している。",
+    "novelEn": "The authors claim novelty in proposing the first xLSTM-based IDS for ADS-B, together with a transfer learning strategy (pre-training on benign messages, fine-tuning on labeled tampered-message data) that they report outperforms existing methods on subtle attacks.",
+    "method": "正常なADS-Bメッセージで事前学習を行い、改ざんされたメッセージを含むラベル付きデータで微調整する転移学習戦略を用いて、TransformerエンコーダとxLSTMの2種類のモデルを構築する。",
+    "methodEn": "Builds Transformer-encoder and xLSTM-based IDS models using a transfer learning strategy: pre-training on benign ADS-B messages, then fine-tuning with labeled data containing tampered messages.",
+    "validation": "xLSTMベースIDSはF1スコア98.9%、Transformerベースモデルは94.3%と報告されている。未知の攻撃に対する試験で汎化能力を確認したとし、推論遅延（xLSTM 7.26秒、Transformer 2.1秒）はSSRの更新間隔（5〜12秒）と比較して分析されている。",
+    "validationEn": "The abstract reports an F1-score of 98.9% for the xLSTM-based IDS versus 94.3% for the Transformer-based model, generalization tests on unseen attacks, and inference latencies of 7.26 s (xLSTM) and 2.1 s (Transformer) compared against the 5-12 s SSR refresh interval.",
+    "discussion": "アブストラクトでは、xLSTMの7.26秒という遅延が時間的制約の厳しい運用では制限となりうると述べられている。Transformerは低遅延だが検知性能が低い。ラベル付きデータの量や、使用した攻撃の種類の詳細はアブストラクトには記載されていない。",
+    "discussionEn": "The abstract notes that the xLSTM latency (7.26 s) may be restrictive for time-critical operations, while the Transformer is faster but detects less well. The abstract does not specify the amount of labeled data or the attack types used.",
+    "abstractJa": "航空交通管理（ATM）において脆弱なAutomatic Dependent Surveillance-Broadcast（ADS-B）プロトコルへの依存が高まっており、そのセキュリティを確保することは極めて重要である。本研究では、ADS-Bに対するAIベースの侵入検知システム（IDS）を改善するための新たな機械学習モデルと学習戦略を検討する。地上設置型ATMシステムに焦点を当て、Transformerエンコーダを用いたものと拡張型Long Short-Term Memory（xLSTM）ネットワークを用いたものという2つの深層学習IDS実装を評価する。後者はADS-Bに対する初のxLSTMベースIDSである。正常なADS-Bメッセージでの事前学習と、改ざんされたメッセージの事例を含むラベル付きデータでの微調整からなる転移学習戦略を採用した。結果として、このアプローチは既存手法を上回り、状況認識を段階的に損なう微妙な攻撃の識別において特に優れていることが示された。xLSTMベースIDSはF1スコア98.9%を達成し、Transformerベースモデルの94.3%を上回った。未知の攻撃に対する試験によって、xLSTMモデルの汎化能力が検証された。推論遅延の分析によれば、xLSTMベースIDSが導入する7.26秒の遅延は、二次監視レーダ（SSR）の更新間隔（5〜12秒）の範囲内に収まるが、時間的制約の厳しい運用においては制限的となりうる。一方、TransformerベースIDSは2.1秒の遅延であるが、その代償として検知性能が低い。",
+    "nextReads": [
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      },
+      {
+        "label": "A Survey on Transfer Learning (2010)",
+        "id": null
+      },
+      {
+        "label": "xLSTM: Extended Long Short-Term Memory (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2510.08161v1": {
+    "titleJa": "対称慣性センサアレイにおける姿勢・方位推定",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "姿勢推定",
+    "taskEn": "Attitude Estimation",
+    "proposedMethod": "Symmetrical MIMU gyro-free formulation",
+    "datasets": [],
+    "what": "ジャイロを用いない複数IMUアレイ（GF構成）の不安定性と発散を抑えるため、IMUを対角対称に配置する新しい定式化を提案し、AHRSの誤差拡張カルマンフィルタに統合している。",
+    "whatEn": "Proposes a symmetrical multi-IMU (MIMU) formulation for gyro-free (GF) arrays, arranging IMUs in symmetric diagonal pairs, and integrates it into an AHRS error-state extended Kalman filter to address the instability and divergence of GF configurations.",
+    "novel": "著者らは、IMUを対角対称ペアに配置して線形加速度と回転加速度を分離する対称MIMU定式化を新規性として主張している。その理論的基礎、非線形最小二乗推定、統計的仮説検定の統合が、GF構成の安定性を改善すると述べている。",
+    "novelEn": "The authors claim novelty in a symmetrical MIMU formulation that decouples linear and rotational acceleration through diagonal symmetric IMU pairs, together with its theoretical derivation, a nonlinear least squares estimator, and statistical hypothesis testing integrated into the EKF.",
+    "method": "IMUを対角対称ペアに配置し、ジャイロなし（GF）方程式の対称MIMU定式化の理論を導出する。非線形最小二乗推定を構築し、統計的仮説検定をAHRSの誤差状態拡張カルマンフィルタに統合する。",
+    "methodEn": "Derives the theory of a symmetrical MIMU formulation for gyro-free equations with IMUs in symmetric diagonal pairs, develops a nonlinear least squares estimation process, and integrates statistical hypothesis testing into an AHRS error-state EKF.",
+    "validation": "空中および陸上プラットフォームで記録された合計85分の実ナビゲーションデータセットで検証したと述べられている。姿勢推定誤差の平均30%低減、回転検出精度の95%超の改善、標準的なGF実装と比べた安定性の大幅な向上を報告している。",
+    "validationEn": "Validated on real-world datasets with 85 minutes of navigation data from airborne and land platforms, reporting a 30% average reduction in attitude estimation error, rotation detection accuracy improvement exceeding 95%, and significantly improved stability over a standard GF implementation.",
+    "discussion": "アブストラクトは、GF構成の不安定性と発散率の増加が本研究の動機であることを示している。ただし、データセットの詳細やパラメータ設定、対象外のプラットフォームでの性能については記載がない。「95%超の改善」の意味する指標の定義もアブストラクトからは読み取れない。",
+    "discussionEn": "The abstract motivates the work by the inherent instability and divergence of GF configurations. It does not detail the datasets, parameter settings, or performance on other platforms, and the metric behind the \"exceeding 95% improvement\" claim is not defined in the abstract.",
+    "abstractJa": "姿勢・方位基準システム（AHRS）は、陸上、空中、海上のプラットフォームにおける自律ナビゲーションシステムにおいて中心的な役割を果たす。AHRSは慣性センサの計測値を用いてプラットフォームの姿勢を推定する。近年、航法精度と頑健性を向上させるため、複数の慣性計測装置（MIMU）アレイへの関心が高まっている。特に困難なMIMU実装の一つがジャイロなし（GF）構成であり、角速度は加速度計の計測値のみから導出される。GF構成には、外乱検出や角加速度計測における利点など多くの長所がある一方で、本質的な不安定性と発散率の増加という主要な欠点を持つ。これらの課題に対処するため、本論文ではIMUを対角対称ペアに配置し、線形加速度と回転加速度の成分を分離する新たな対称MIMU定式化を導入する。このために、GF方程式の対称MIMU定式化の理論的基礎を導出し、非線形最小二乗推定プロセスを開発し、統計的仮説検定をAHRSの誤差状態拡張カルマンフィルタに統合する。空中および陸上プラットフォームで記録された85分間の航法データを含む実世界データセットを用いてアプローチを検証した。結果は、姿勢推定誤差の平均30%の低減、95%を超える回転検出精度の改善、標準的なGF実装と比較した安定性の大幅な向上を示した。これらの結果により、ジャイロスコープが利用できない、信頼できない、またはエネルギー制約がある用途において、信頼性の高いGF航法が可能になる。一般的な例として、小型プラットフォーム、計算資源が制約されたプラットフォーム、長時間運用される海洋プラットフォームが挙げられる。",
+    "nextReads": [
+      {
+        "label": "Kalman Filtering: Theory and Practice Using MATLAB (2015)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Review (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2510.08052v2": {
+    "titleJa": "RASALoRE：脳MRIの弱教師あり異常検知のための領域認識型空間注意と位置ベースのランダム埋め込み",
+    "domain": "image",
+    "setting": "weakly_supervised",
+    "task": "異常検知",
+    "taskEn": "Weakly Supervised Anomaly Detection",
+    "proposedMethod": "RASALoRE",
+    "datasets": [
+      "BraTS20",
+      "BraTS21",
+      "BraTS23",
+      "MSD"
+    ],
+    "what": "ピクセル単位の異常アノテーションがなくスライス単位の弱いラベルしか利用できない脳MRIに対し、2段階の弱教師あり異常検知フレームワークRASALoREを提案している。",
+    "whatEn": "Proposes RASALoRE, a two-stage weakly supervised anomaly detection framework for brain MRI where only slice-level weak labels are available instead of pixel-level annotations.",
+    "novel": "著者らは、スライスレベルのラベルから擬似的な弱いマスクを生成する識別的デュアルプロンプトチューニング（DDPT）と、固定の位置ベースランダム埋め込みを用いる領域認識型空間注意機構を組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining Discriminative Dual Prompt Tuning (DDPT), which generates pseudo weak masks from slice-level labels, with a region-aware spatial attention mechanism based on fixed location-based random embeddings.",
+    "method": "第1段階では、DDPTによってスライスレベルのラベルから高品質な擬似弱マスクを生成し、粗い局在の手がかりとする。第2段階では、固定の位置ベースランダム埋め込みを用いる領域認識型空間注意機構を持つセグメンテーションネットワークで異常領域に焦点を当てる。",
+    "methodEn": "Stage one uses DDPT to generate high-quality pseudo weak masks from slice-level labels as coarse localization cues. Stage two trains a segmentation network with a region-aware spatial attention mechanism relying on fixed location-based random embeddings.",
+    "validation": "BraTS20、BraTS21、BraTS23、MSDでの広範な評価により、既存のWSAD手法を大きく上回る性能と計算量の大幅な削減を報告している。最先端（state-of-the-art）の異常検知性能を達成したとされる。",
+    "validationEn": "Extensive evaluations on BraTS20, BraTS21, BraTS23, and MSD are reported to show state-of-the-art detection performance, significant gains over existing WSAD methods, and reduced computational complexity with fewer than 8 million parameters.",
+    "discussion": "アブストラクトは、このアプローチが800万パラメータ未満で動作すると述べているが、具体的な数値指標や誤差の内訳は記載されていない。また、他のモダリティや他の病変への一般化についてはアブストラクトで言及されていない。",
+    "discussionEn": "The abstract claims fewer than 8 million parameters but does not give specific metric values or error breakdowns. Generalization to other modalities or lesion types is not addressed in the abstract.",
+    "abstractJa": "脳MRIスキャンにおける弱教師あり異常検知（WSAD）は、ピクセル単位の精密な異常アノテーションが利用できず、スライス単位などの弱いラベルしか存在しない場合に、脳異常を迅速かつ正確に検出するための重要な課題である。本研究では、RASALoREと名付けた、新規の2段階WSADフレームワークである「位置ベースランダム埋め込みを用いた領域認識型空間注意（Region Aware Spatial Attention with Location-based Random Embeddings）」を提案する。第1段階では、スライスレベルのラベルに基づいて高品質な擬似弱マスクを生成し、粗い局在の手がかりとなる識別的デュアルプロンプトチューニング（DDPT）機構を導入する。第2段階では、固定の位置ベースランダム埋め込みに依存する領域認識型空間注意機構を備えたセグメンテーションネットワークを提案する。この設計により、モデルは異常領域に効果的に焦点を当てることができる。本手法は最先端の異常検知性能を達成し、既存のWSAD手法を大きく上回るとともに、800万パラメータ未満しか用いていない。BraTS20、BraTS21、BraTS23、MSDデータセットでの広範な評価は、計算量の大幅な削減とともに性能の大きな向上を示している。コードは https://github.com/BheeshmSharma/RASALoRE-BMVC-2025/ で公開されている。",
+    "nextReads": [
+      {
+        "label": "The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS) (2015)",
+        "id": null
+      },
+      {
+        "label": "Learning Deep Features for Discriminative Localization (2016)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07927v3": {
+    "titleJa": "ASBench：異常検知のための画像異常合成ベンチマーク",
+    "domain": "image",
+    "setting": null,
+    "task": "異常合成",
+    "taskEn": "Anomaly Synthesis",
+    "proposedMethod": "ASBench",
+    "datasets": [],
+    "what": "異常合成手法を体系的に評価するための、初の包括的ベンチマークフレームワークASBenchを提案し、外観検査における異常合成の評価軸を整理している。",
+    "whatEn": "Proposes ASBench, presented as the first comprehensive benchmarking framework dedicated to evaluating anomaly synthesis methods for image-based anomaly detection in manufacturing.",
+    "novel": "著者らは、異常合成手法を専用に評価する初のベンチマークとして、汎化性能、合成データと実データの比率、合成画像の内在指標と検知性能の相関、ハイブリッド合成の戦略という4つの評価軸を導入した点を主張している。",
+    "novelEn": "The authors claim ASBench is the first benchmark dedicated to anomaly synthesis methods, introducing four evaluation dimensions: cross-dataset generalization, synthetic-to-real data ratio, correlation between intrinsic synthesis metrics and detection metrics, and strategies for hybrid synthesis.",
+    "method": "異常合成手法を、データセットとパイプラインを横断する汎化、合成データと実データの比率、合成画像の内在指標と異常検知性能指標の相関、ハイブリッド合成戦略という4つの次元で評価するベンチマーク枠組みを構築する。",
+    "methodEn": "Constructs a benchmark framework that evaluates anomaly synthesis methods along four dimensions: generalization across datasets and pipelines, synthetic-to-real ratio, correlation between intrinsic synthesis metrics and detection metrics, and hybrid synthesis strategies.",
+    "validation": "アブストラクトは、広範な実験によって現在の異常合成手法の限界を明らかにし、今後の研究方向に実用的な知見を提供したと述べている。具体的な数値や比較結果はアブストラクトには記載されていない。",
+    "validationEn": "The abstract states that extensive experiments reveal limitations of current anomaly synthesis methods and provide actionable insights, without giving specific numerical results.",
+    "discussion": "アブストラクトには、どの合成手法を評価したか、どのデータセットを使ったか、具体的な数値結果は明示されていない。「実用的な知見」の中身もアブストラクトからは判断できない。",
+    "discussionEn": "The abstract does not name the synthesis methods or datasets evaluated, nor give specific numerical results, so the concrete insights cannot be assessed from the abstract alone.",
+    "abstractJa": "異常検知は製造業の品質管理において中心的な役割を果たすが、その適用は異常サンプルの不足と高い手作業アノテーションコストによって制約されている。異常合成は有望な解決策であるが、既存研究の多くは異常合成を異常検知フレームワークの補助的な構成要素として扱っており、異常合成アルゴリズムを体系的に評価した研究は乏しい。また、異常合成に固有の重要な要因、例えば検知からの影響の分離、合成データの定量分析、さまざまな場面への適応性なども十分に検討されてこなかった。これらの限界に対処するため、異常合成手法の評価に特化した初の包括的ベンチマークフレームワークであるASBenchを提案する。本フレームワークは4つの重要な評価次元を導入する。すなわち、(i)異なるデータセットとパイプラインを横断する汎化性能、(ii)合成データと実データの比率、(iii)合成画像の内在指標と異常検知の性能指標との相関、(iv)ハイブリッド異常合成手法の戦略である。大規模な実験を通じて、ASBenchは現在の異常合成手法の限界を明らかにするだけでなく、異常合成における今後の研究方向に実用的な知見を提供する。",
+    "nextReads": [
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "DRAEM: Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Review (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07847v1": {
+    "titleJa": "メタ学習に基づく少数ショット・グラフレベル異常検知",
+    "domain": "structured",
+    "setting": "few_shot",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph-Level Anomaly Detection",
+    "proposedMethod": "MA-GAD",
+    "datasets": [],
+    "what": "ラベル付きデータが少ない状況で、グラフレベルの異常を検知するためのメタ学習フレームワークMA-GADを提案し、グラフ圧縮とバイアスネットワークを組み合わせている。",
+    "whatEn": "Proposes MA-GAD, a meta-learning framework for few-shot graph-level anomaly detection that combines graph compression to reduce noise with a bias network to separate anomalous and normal nodes.",
+    "novel": "著者らは、グラフ圧縮モジュールによってノイズ干渉を抑えつつ重要なノード情報を保持する点、類似ネットワークからメタ異常情報を抽出する初期化モデルを学習する点、バイアスネットワークで異常ノードと正常ノードの区別を強める点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a graph compression module that reduces noise while retaining essential node information, a meta-learned initialization that extracts meta-anomaly information from similar networks, and a bias network that sharpens the distinction between anomalous and normal nodes.",
+    "method": "グラフ圧縮モジュールでグラフサイズを縮小し、メタ学習により類似ネットワークからメタ異常情報を抽出して、少数サンプルで素早く適応できる初期化モデルを学習する。バイアスネットワークを用いて異常ノードと正常ノードの区別を強める。",
+    "methodEn": "A graph compression module reduces graph size, meta-learning extracts meta-anomaly information from similar networks to learn an initialization that adapts quickly with few samples, and a bias network enhances the distinction between anomalous and normal nodes.",
+    "validation": "4つの実世界の生化学データセットを用いた実験で、少数ショット条件下においてMA-GADが既存の最先端手法を上回ったと報告している。グラフ異常とサブグラフ異常の両タスクで有効性を検証したとされる。",
+    "validationEn": "Experiments on four real-world biochemical datasets are reported to show MA-GAD outperforms existing state-of-the-art methods under few-shot conditions, validated on both graph-level and subgraph-level anomaly detection tasks.",
+    "discussion": "アブストラクトは、既存のGNNベース手法がラベル付きデータに強く依存し、少数ショットではノイズ干渉に弱いと指摘している。一方で、データセットの名称、性能指標の数値、計算コストや限界についての記述はアブストラクトには見当たらない。",
+    "discussionEn": "The abstract points out that existing GNN-based methods depend heavily on labeled data and are sensitive to noise in few-shot settings. It does not name the datasets, report metric values, or discuss computational cost or limitations.",
+    "abstractJa": "グラフレベルの異常検知は、グラフデータセット内の異常なグラフまたはサブグラフを特定することを目的としており、不正検知、レビュー分類、生化学などの分野で重要な役割を果たす。グラフニューラルネットワーク（GNN）はこの領域で大きな進展を遂げてきたが、既存手法は大量のラベル付きデータに強く依存しており、実世界のシナリオではそのようなデータはしばしば利用できない。さらに、GNNに基づく少数ショット異常検知手法はノイズ干渉を受けやすく、埋め込みの品質低下やモデルの頑健性低下を招いている。これらの課題に対処するため、本研究ではメタ学習に基づくグラフレベル異常検知フレームワーク（MA-GAD）を提案する。このフレームワークはグラフ圧縮モジュールを組み込んでグラフサイズを縮小し、重要なノード情報を保持しながらノイズ干渉を軽減する。またメタ学習を活用して類似ネットワークからメタ異常情報を抽出し、限られたサンプルで新しいタスクに素早く適応できる初期化モデルの学習を可能にする。これにより対象グラフにおける異常検知性能が向上する。さらに、バイアスネットワークを用いて異常ノードと正常ノードの区別を強化する。4つの実世界の生化学データセットに基づく実験結果は、MA-GADが少数ショット条件下でグラフレベル異常検知において既存の最先端手法を上回ることを示している。グラフ異常とサブグラフ異常の検知タスクでの実験により、実世界データセットにおけるフレームワークの有効性が検証された。",
+    "nextReads": [
+      {
+        "label": "Graph Neural Networks: A Review of Methods and Applications (2020)",
+        "id": null
+      },
+      {
+        "label": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "Prototypical Networks for Few-shot Learning (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07692v1": {
+    "titleJa": "サーマル画像による誘導電動機の故障検出のためのハイブリッドCNN-BYOLアプローチ",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "BYOL-IMNet",
+    "datasets": [],
+    "what": "誘導電動機のサーマル画像を分類して故障を検出するため、BYOLとCNNを統合したハイブリッド手法を提案し、独自の軽量CNNであるBYOL-IMNetを導入している。",
+    "whatEn": "Presents a hybrid method that integrates BYOL with CNNs to classify thermal images of induction motors for fault detection, and introduces BYOL-IMNet, a lightweight custom CNN.",
+    "novel": "著者らは、BYOLと複数のCNNアーキテクチャを組み合わせて誘導電動機のサーマル画像から故障を分類する点、そして軽量で高性能な新しいCNNであるBYOL-IMNetを導入した点を主張している。",
+    "novelEn": "The authors claim novelty in combining BYOL with CNN architectures for thermal-image fault classification of induction motors, and in introducing BYOL-IMNet, a new lightweight high-performance CNN with four custom blocks.",
+    "method": "BYOLを用いて複数のCNNアーキテクチャ（ResNet-50、DenseNet系、EfficientNetB0、VGG16、MobileNetV2など）を事前学習し、4つの独自設計ブロックから成る軽量CNNのBYOL-IMNetで故障分類を行う。",
+    "methodEn": "Applies BYOL to several CNN backbones (including ResNet-50, DenseNet variants, EfficientNetB0, VGG16, MobileNetV2) and proposes BYOL-IMNet, a lightweight CNN with four custom-designed blocks, for fault classification of thermal images.",
+    "validation": "BYOL-IMNetは99.89%のテスト精度と1画像あたり5.7ミリ秒の推論時間を達成し、最先端モデルを上回ったと報告している。熱画像データセットには正常運転、過負荷、故障の各状態が含まれるとされる。",
+    "validationEn": "The abstract reports that BYOL-IMNet achieves 99.89% test accuracy with an inference time of 5.7 ms per image, outperforming state-of-the-art models on a thermal dataset covering normal, overload, and fault operating states.",
+    "discussion": "アブストラクトは、オンライン監視への適用可能性を示唆しているが、熱画像データセットの規模や取得条件、実環境での頑健性についての記載はない。また、故障の種類ごとの性能内訳も示されていない。",
+    "discussionEn": "The abstract suggests applicability to online monitoring but does not describe the dataset size, acquisition conditions, or robustness in real industrial environments, nor a per-fault-type breakdown.",
+    "abstractJa": "誘導電動機（IM）は産業や日常生活で不可欠であるが、過熱、無駄なエネルギー消費、運転停止につながるさまざまな故障を起こしやすい。モーターを保護し寿命を延ばすには、故障の早期検知が欠かせない。本論文では、BYOLとCNNを統合し、誘導電動機の熱画像を分類して故障を検出するハイブリッド手法を提示する。本研究で用いた熱画像データセットには、正常運転、過負荷、故障などモーターのさまざまな運転状態が含まれる。BYOL手法では、ResNet-50、DenseNet-121、DenseNet-169、EfficientNetB0、VGG16、MobileNetV2といった一般的なアーキテクチャを含む複数の深層学習（DL）モデルを用いた。さらに、熱画像における故障分類のために設計された、4つの独自設計ブロックからなる高性能かつ軽量なCNNモデル「BYOL-IMNet」を導入した。実験結果は、提案するBYOL-IMNetが99.89%のテスト精度と1画像あたり5.7ミリ秒の推論時間を達成し、最先端モデルを上回ることを示している。本研究は、CNN-BYOLハイブリッド手法が誘導電動機の故障検出精度を高めるうえで有望な性能を示すことを明らかにし、産業現場でのオンライン監視に頑健な方法論を提供するものである。",
+    "nextReads": [
+      {
+        "label": "Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Residual Learning for Image Recognition (2016)",
+        "id": null
+      },
+      {
+        "label": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07606v1": {
+    "titleJa": "レール構造健全性監視のためのTransformerによる間接的手法：注意機構に基づく過渡的欠陥の検出と局在化",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Attention-Focused Transformer",
+    "datasets": [],
+    "what": "車載センサを用いた鉄道レールの間接的構造健全性監視（iSHM）において、2〜10cm程度の過渡的異常を検知するため、注意重みの偏差から異常スコアを導く教師なしTransformerを提案している。",
+    "whatEn": "Proposes an unsupervised Attention-Focused Transformer for indirect structural health monitoring of rail, deriving anomaly scores mainly from deviations in learned attention weights to detect small transient defects from onboard sensors.",
+    "novel": "著者らは、再構成で学習しつつ異常スコアを主に学習済みの注意重みの偏差から導く点、そして速度変動、多チャネル入力、現実的なノイズを段階的に複雑化する合成データベンチマークを導入した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in deriving anomaly scores primarily from deviations in learned self-attention weights while training via reconstruction, and in an incremental synthetic benchmark that progressively adds speed variation, multi-channel inputs, and realistic noise.",
+    "method": "自己注意機構を持つTransformerを再構成によって学習し、異常スコアは主に学習された注意重みの偏差から導出する。速度変動、多チャネル入力、現実的なノイズを段階的に加える合成ベンチマークで複数の教師なしモデルを評価する。",
+    "methodEn": "Trains a self-attention Transformer via reconstruction and derives anomaly scores mainly from deviations in learned attention weights. Several unsupervised models are evaluated on an incremental synthetic benchmark with speed variation, multi-channel inputs, and realistic noise.",
+    "validation": "合成データのベンチマークにより、Transformerベースのモデルが全体として他手法を上回るが、すべてのモデルが高周波の局所的ノイズに弱いことを示したと報告している。提案モデルは最先端手法と同等の精度を示し、推論速度は優れているとされる。",
+    "validationEn": "Benchmarking on the synthetic suite reportedly shows transformer-based models generally outperform others, but all tested models are vulnerable to high-frequency localized noise. The proposed model is reported to reach accuracy comparable to the state of the art with better inference speed.",
+    "discussion": "アブストラクトは、高周波の局所的ノイズへの脆弱性が実用化の重大なボトルネックであると指摘している。実レールデータでの検証や、具体的な精度・速度の数値はアブストラクトには記載されていない。",
+    "discussionEn": "The abstract identifies vulnerability to high-frequency localized noise as a critical bottleneck for practical deployment. Validation on real rail data and specific accuracy or speed figures are not reported in the abstract.",
+    "abstractJa": "センサを搭載した車両を用いた破損レールの検出のための間接的構造健全性監視（iSHM）は、鉄道軌道の評価に対して費用対効果の高いパラダイムを提供する。しかし、2〜10cm程度の小さく過渡的な異常を確実に検出することは、複雑な車両動力学、信号ノイズ、ラベル付きデータの不足（教師あり手法を制限する）によって依然として大きな課題である。本研究では、教師なし深層学習を通じてこれらの問題に取り組む。速度変動、多チャネル入力、iSHMで遭遇する現実的なノイズパターンといった段階的に複雑化する課題に対するモデルの頑健性を体系的に評価するため、増分的な合成データベンチマークを導入する。このベンチマークを用いて、いくつかの既存の教師なしモデルと、提案するAttention-Focused Transformerを評価する。提案モデルは自己注意機構を採用し、再構成によって学習させつつ、異常スコアを主に学習された注意重みの偏差から導き出すことで、有効性と計算効率の両立を目指している。ベンチマーク結果は、Transformerベースのモデルが概ね他のモデルを上回る一方で、テストしたすべてのモデルが高周波の局所的ノイズに対して著しく脆弱であることを示している。この脆弱性は実用化における重大なボトルネックとして特定された。特筆すべきは、提案モデルが最先端手法に匹敵する精度を達成しつつ、より高速な推論速度を示したことである。これは今後のiSHMモデルにおけるノイズ頑健性の強化の必要性を強調し、より効率的な注意機構に基づく本アプローチが、実用的な車載異常検知システムを開発するための有望な基盤であることを示している。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Review (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2510.07569v2": {
+    "titleJa": "教師なし表形式タスクのための自動機械学習：LOTUS",
+    "domain": "structured",
+    "setting": null,
+    "task": "モデル選択",
+    "taskEn": "Model Selection",
+    "proposedMethod": "LOTUS",
+    "datasets": [],
+    "what": "ラベルのない表形式データセット間の類似性を最適輸送距離で測り、外れ値検出とクラスタリングの機械学習パイプラインを推薦するモデル選択手法LOTUSを提案している。",
+    "whatEn": "Proposes LOTUS, which uses optimal transport distances to measure similarity between unlabeled tabular datasets and recommends a single machine learning pipeline for outlier detection and clustering.",
+    "novel": "著者らは、ラベルのない表形式データ間の類似性を最適輸送距離で捉え、同じ統一的な手法で外れ値検出とクラスタリングという複数の教師なしタスクのパイプラインを推薦する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using optimal transport distances to find similarity between unlabeled tabular datasets and recommending pipelines for multiple unsupervised tasks (outlier detection and clustering) with one unified method.",
+    "method": "データ分布の類似性を最適輸送距離で評価し、過去に類似データセットで良好だったパイプラインを新しいデータセットに適用して推薦する。外れ値検出とクラスタリングの2つの下流タスクに対応する。",
+    "methodEn": "Measures distribution similarity between datasets with optimal transport distances and recommends pipelines that previously performed well on similar datasets. Two downstream unsupervised tasks are covered: outlier detection and clustering.",
+    "validation": "強力なベースラインとの比較実験により、LOTUSの有効性を示したと報告している。教師なしMLタスクのモデル選択に向けた有望な第一歩であるとされる。",
+    "validationEn": "Experiments against strong baselines are reported to demonstrate the effectiveness of LOTUS, which the authors describe as a promising first step toward model selection for multiple unsupervised ML tasks.",
+    "discussion": "アブストラクトは「有望な第一歩」と位置付けており、ベースラインの具体名や性能差、対象データセットの範囲は示されていない。推薦対象外のタスクや、データ分布が大きく異なる場合の挙動は記載されていない。",
+    "discussionEn": "The abstract frames LOTUS as a promising first step but does not name the baselines, report performance gaps, or specify the dataset coverage. Behavior for tasks beyond the two covered or for very different data distributions is not described.",
+    "abstractJa": "本研究では、外れ値検出やクラスタリングなど複数の教師なし機械学習（ML）タスクのモデル選択を行うためのシンプルかつ効果的な手法であるLOTUS（Learning to Learn with Optimal Transport for Unsupervised Scenarios）を提示する。我々の直感は、ある機械学習パイプラインが、以前に類似のデータ分布を持つデータセットでうまく機能していたならば、新しいデータセットでも良好に機能するだろうというものである。ラベルのない表形式データセット間の類似性を見出すために最適輸送距離を用い、2つの下流の教師なしタスク（外れ値検出とクラスタリング）について、単一の統一的な手法でMLパイプラインを推薦する。強力なベースラインとの比較実験によりアプローチの有効性を示し、LOTUSが複数の教師なしMLタスクに対するモデル選択に向けた非常に有望な第一歩であることを示す。",
+    "nextReads": [
+      {
+        "label": "Automated Machine Learning: Methods, Systems, Challenges (2019)",
+        "id": null
+      },
+      {
+        "label": "Computational Optimal Transport: With Applications to Data Science (2019)",
+        "id": null
+      },
+      {
+        "label": "OpenML: Networked Science in Machine Learning (2014)",
+        "id": null
+      }
+    ]
+  }
+}

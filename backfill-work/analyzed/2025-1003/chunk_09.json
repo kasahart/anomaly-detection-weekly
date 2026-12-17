@@ -1,0 +1,283 @@
+{
+  "2509.22544v3": {
+    "titleJa": "HyCoVAD：複雑な動画異常検知のためのSSLとLLMのハイブリッドモデル",
+    "domain": "video",
+    "setting": "self_supervised",
+    "task": "動画異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "HyCoVAD",
+    "datasets": [
+      "ComplexVAD"
+    ],
+    "what": "複数の主体間の関係や時間的依存によって定義される複雑な動画異常の検知に向けて、多タスク自己教師あり学習（SSL）による時間解析器とLLMによる検証器を組み合わせたハイブリッドモデルHyCoVADを提案している。",
+    "whatEn": "Proposes HyCoVAD, a hybrid SSL-LLM model that pairs a multi-task self-supervised temporal analyzer with an LLM validator, targeting complex video anomalies defined by interactions among multiple entities.",
+    "novel": "著者らは、低次の時空間パターンに強いSSLと、意味的文脈の推論に強いLLMを組み合わせ、LLMを全フレームではなく選別されたフレームにのみ適用することで、計算量を抑えつつ複雑な異常を検知できると主張している。あわせて、相互作用異常の分類体系、適応的閾値設定の手順、コードを公開する点も挙げている。",
+    "novelEn": "The authors claim that combining an SSL temporal analyzer with an LLM validator applied only to selected frames captures semantic interaction anomalies while reducing LLM computation; they also release an interaction anomaly taxonomy and an adaptive thresholding protocol.",
+    "method": "nnFormerを基盤とするTransformerベースの多タスクSSL時間解析器が代理タスクで学習され、動画フレームから異常が疑われるものを選別する。選別されたフレームはLLMに渡され、構造化されたルールベース推論によって異常の存在を検証し、意味的文脈を付与する。",
+    "methodEn": "A multi-task SSL analyzer built on an nnFormer (Transformer) backbone, trained with proxy tasks, flags suspected anomalous frames; the flagged frames are passed to an LLM that applies structured, rule-based reasoning to validate anomalies.",
+    "validation": "ComplexVADデータセットでの実験において、フレームレベルAUCで72.5%を達成し、既存ベースラインを12.5%上回ったと報告している。あわせて、LLMの計算量を削減できたと述べている。",
+    "validationEn": "On the ComplexVAD dataset, the authors report a frame-level AUC of 72.5%, 12.5% above existing baselines, while reducing LLM computation.",
+    "discussion": "アブストラクトには、LLM検証器に用いたモデル名、nnFormerの学習設定の詳細、フレーム選別の閾値、LLM計算量の削減幅の定量値は記載されていない。また、ComplexVAD以外のデータセットでの評価は言及されていない。",
+    "discussionEn": "The abstract does not name the LLM used, quantify the LLM computation reduction, or describe frame-selection thresholds, and reports no evaluation on datasets other than ComplexVAD.",
+    "abstractJa": "ビデオ異常検知（VAD）は知的監視にとって重要であるが、単独の行動ではなく、複数の主体間の複雑な関係や時間的依存によって定義される複雑な異常を識別することが大きな課題である。自己教師あり学習（SSL）手法は低レベルの時空間パターンを効果的にモデル化するが、そうした相互作用の意味を捉えることにはしばしば苦戦する。一方、大規模言語モデル（LLM）は強力な文脈推論能力を備えるが、フレーム単位の解析には計算コストがかかり、細粒度の空間的局在化に欠ける。本研究では、多タスクSSL時間解析器とLLM検証器を組み合わせたハイブリッドSSL-LLMモデルであるHyCoVAD（Hybrid Complex Video Anomaly Detection）を提案する。SSLモジュールはnnFormerバックボーン（画像セグメンテーション向けのTransformerベースモデル）上に構築され、複数の代理タスクで学習されて、動画フレームから異常が疑われるものを識別することを学習する。選別されたフレームはLLMに渡され、構造化されたルールベース推論を適用して異常の存在を検証することで、意味的文脈により解析を強化する。困難なComplexVADデータセットでの実験では、HyCoVADがフレームレベルAUC 72.5%を達成し、既存ベースラインを12.5%上回りつつLLMの計算量を削減することが示されている。複雑なVADシナリオにおける将来の研究を促進するため、相互作用異常の分類体系、適応的閾値設定プロトコル、およびコードを公開する。",
+    "nextReads": [
+      {
+        "label": "nnFormer: Interleaved Transformer for Volumetric Segmentation (2021)",
+        "id": null
+      },
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Learning Temporal Regularity in Video Sequences (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2509.22380v1": {
+    "titleJa": "最適輸送による多次元不確実性定量化",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "不確実性定量化",
+    "taskEn": "Uncertainty Quantification",
+    "proposedMethod": "VecUQ-OT",
+    "datasets": [],
+    "what": "単一のスカラー値では予測信頼度を十分に表せないという問題に対し、相補的な複数の不確実性指標をベクトルに束ね、最適輸送に基づくMonge-Kantorovich順位で予測の不確実性を順序付けするVecUQ-OTを提案している。",
+    "whatEn": "Proposes VecUQ-OT, which stacks complementary uncertainty measures into vectors and ranks them via optimal-transport-based Monge-Kantorovich ranks, addressing the limitation of single scalar uncertainty values.",
+    "novel": "著者らは、不確実性を多次元ベクトルとして扱い、分布内データのスコアベクトル上で学習したエントロピー正則化最適輸送の写像により順序付けを行う点を新規性として主張している。この写像は再学習なしに分布外を含む未見の入力へ適用できるとしている。",
+    "novelEn": "The authors claim novelty in treating uncertainty as a multidimensional vector ordered by an entropy-regularized optimal transport map learned only on in-distribution scores, which applies to unseen and out-of-distribution inputs without retraining.",
+    "method": "相補的な不確実性指標をスコアのベクトルに積み重ね、分布内データのスコアベクトル上で学習された輸送写像によりMonge-Kantorovich順位を付与する。順位が高い予測ほど不確実性が高いと判定し、偶然的成分と認識的成分を含む非加法的な不確実性融合に対応する。",
+    "methodEn": "Stacks complementary UQ measures into score vectors and assigns Monge-Kantorovich ranks using an entropy-regularized optimal transport map learned on in-distribution data; higher-ranked predictions are deemed more uncertain, and the framework supports non-additive fusion of aleatoric and epistemic components.",
+    "validation": "合成データ、画像、テキストのデータで評価し、選択的予測、誤分類検知、分布外検知、選択的生成といった下流タスクに対して頑健な順序付けが得られたと報告している。個々の指標が失敗する場合でも高い効率性を示したと述べている。",
+    "validationEn": "Evaluated on synthetic, image, and text data, the authors report robust orderings for selective prediction, misclassification detection, out-of-distribution detection, and selective generation, with high efficiency even when individual measures fail.",
+    "discussion": "アブストラクトには、具体的な評価指標の数値、比較対象の手法名、用いた不確実性指標の種類、計算コストは記載されていない。分布外入力への適用性は主張されているが、その定量的な性能差は示されていない。",
+    "discussionEn": "The abstract does not report specific metrics, named baselines, the concrete uncertainty measures used, or computational cost; applicability to out-of-distribution inputs is claimed without quantitative detail.",
+    "abstractJa": "ほとんどの不確実性定量化（UQ）手法は、モデルの信頼性の尺度として単一のスカラー値を提供する。しかし、異なる不確実性指標は予測の確信度について相補的な情報を与えうる。同じ種類の不確実性を対象とする指標（例：アンサンブルベースと密度ベースの認識的不確実性尺度）であっても、異なる失敗モードを捉えている可能性がある。本研究では、相補的なUQ指標をベクトルに積み重ねることで、UQを多次元的に捉える。そのようなベクトルには、最適輸送に基づく順序付け手法によって生成されるMonge-Kantorovich順位を付与する。ある予測は、その順位が高い場合に他の予測より不確実であると判定される。得られたVecUQ-OTアルゴリズムはエントロピー正則化最適輸送を用いる。輸送写像は分布内データからのスコアベクトル上で学習され、設計上、再学習なしに分布外のケースを含む未見の入力にも適用される。本フレームワークは、偶然的成分と認識的成分を含む柔軟な非加法的不確実性融合を支援する。これにより、選択的予測、誤分類検知、分布外検知、選択的生成といった下流タスクに対して頑健な順序付けが得られる。合成データ、画像、テキストのデータ全体にわたり、VecUQ-OTは個々の指標が失敗する場合でも高い効率性を示す。本手法のコードは https://github.com/stat-ml/multidimensional_uncertainty で公開されている。",
+    "nextReads": [
+      {
+        "label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2017)",
+        "id": null
+      },
+      {
+        "label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2016)",
+        "id": null
+      },
+      {
+        "label": "Selective Classification for Deep Neural Networks (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2509.22279v3": {
+    "titleJa": "時系列解析のためのタスク認識型Mixture-of-Experts（PatchMoE）",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列解析",
+    "taskEn": "Time Series Analysis",
+    "proposedMethod": "PatchMoE",
+    "datasets": [],
+    "what": "時系列解析において、タスク非依存のルーターとチャネル相関をモデル化する能力の不足により既存のMixture-of-Expertsが多様なタスクに適応しにくいという問題に対し、タスクごとに異なる階層表現を用いてルーティングするPatchMoEを提案している。",
+    "whatEn": "Proposes PatchMoE, a task-aware Mixture-of-Experts framework for time series that routes tokens using hierarchical representations and models both temporal and channel correlations, addressing the task-agnostic router of prior MoE designs.",
+    "novel": "著者らは、予測と分類などタスクによって階層表現が異なるという観察に基づき、階層情報をルーティングに用いるRecurrent Noisy Gatingを導入した点を主張している。さらに、時間次元とチャネル次元の両方で時系列トークンをルーティングする点と、時間・チャネル負荷分散損失を設計した点も挙げている。",
+    "novelEn": "The authors claim novelty in a Recurrent Noisy Gating that uses hierarchical representations for routing, routing over both temporal and channel dimensions of time-series tokens, and a Temporal and Channel Load Balancing Loss.",
+    "method": "時系列トークンに対し、階層表現を利用するRecurrent Noisy Gatingによりエキスパートへのルーティングを行う。ルーティングは時間次元とチャネル次元の両方で実行され、時間・チャネル負荷分散損失により時間的・チャネル的相関のモデル化を促す。",
+    "methodEn": "Routes time-series tokens across temporal and channel dimensions using a Recurrent Noisy Gating that exploits hierarchical representations, with a Temporal and Channel Load Balancing Loss encouraging balanced expert use while modeling temporal and channel correlations.",
+    "validation": "5つの下流タスクに関する包括的な実験によりPatchMoEの最先端性能を示したと報告している。アブストラクトは個々のタスク名や数値的な比較結果は示していない。",
+    "validationEn": "Comprehensive experiments on five downstream tasks are reported to demonstrate state-of-the-art performance; the abstract does not name the individual tasks or give numerical comparisons.",
+    "discussion": "アブストラクトでは、5つの下流タスクの具体名、ベースラインとの数値的な差、計算コストは示されていない。「最先端」という評価は著者の主張であり、アブストラクトだけでは独立に確認できない。",
+    "discussionEn": "The abstract does not name the five downstream tasks, give numerical margins over baselines, or report computational cost; the state-of-the-art claim is the authors' own and cannot be independently confirmed from the abstract.",
+    "abstractJa": "時系列解析は、天気予報、金融の不正検知、IoTシステムにおける欠損データの補完、行動認識のための分類など、様々な実世界の応用で広く用いられている。Mixture-of-Experts（MoE）は、NLPにおいて有効性を示してきた強力なアーキテクチャであるが、タスク非依存のルーターと、チャネル相関をモデル化する能力の欠如により、時系列分析における多様なタスクへの適応には依然として不十分である。本研究では、異なるタスクのための知識活用を緻密に支援するため、新規で汎用的なMoEベースの時系列フレームワークPatchMoEを提案し、タスクを意識した（タスク認識型の）ものとする。階層表現が予測と分類のようにタスクによって異なることが多いという観察に基づき、階層情報をルーティングに利用するRecurrent Noisy Gatingを提案し、タスク固有の能力を獲得する。ルーティング戦略は時間次元とチャネル次元の両方において時系列トークンに対して実行され、時間およびチャネルの相関を複雑にモデル化するよう、慎重に設計された時間・チャネル負荷分散損失によって促される。5つの下流タスクに関する包括的な実験により、PatchMoEの最先端性能が示される。",
+    "nextReads": [
+      {
+        "label": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (2017)",
+        "id": null
+      },
+      {
+        "label": "iTransformer: Inverted Transformers Are Effective for Time Series Forecasting (2024)",
+        "id": null
+      },
+      {
+        "label": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2509.22267v5": {
+    "titleJa": "軸受故障診断のための機械学習モデル評価をより現実的にする検討",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [
+      "CWRU",
+      "PU",
+      "UORED-VAFCLS",
+      "HUST bearing"
+    ],
+    "what": "振動ベースの軸受故障診断において、セグメント単位や条件単位のデータ分割によるデータリークが性能指標を過大に見せる問題を指摘し、軸受単位での分割によるリークのない評価手法と、多ラベル分類への再定式化を提案している。",
+    "whatEn": "Examines data leakage in vibration-based bearing fault diagnosis, showing that segment-wise and condition-wise splits inflate metrics, and proposes a leakage-free bearing-wise partitioning protocol with a multi-label reformulation.",
+    "novel": "著者らは、一般的なデータ分割戦略が偽の相関を生み性能を過大評価させることを示し、訓練とテストで物理的な軸受を重複させない評価手法を主張している。加えて、同時に発生する故障種別を検出できる多ラベル化、ROC曲線に基づく有病率非依存の指標の利用、訓練に用いる軸受の個体数が汎化に決定的であるという知見を挙げている。",
+    "novelEn": "The authors argue that segment-wise and condition-wise splits inflate performance through spurious correlations, and propose a bearing-wise leakage-free protocol, a multi-label reformulation for co-occurring faults with prevalence-independent ROC-based metrics, and the finding that the number of unique training bearings is decisive for generalization.",
+    "method": "振動信号に基づく故障分類を、軸受単位のデータ分割（訓練とテストで物理的な軸受が重複しない）により評価する。分類タスクは多ラベル問題として再定式化され、ROC曲線に基づく指標で評価が行われる。",
+    "methodEn": "Evaluates vibration-based fault classifiers with bearing-wise partitioning so that training and test sets share no physical bearings, reformulates classification as multi-label, and uses ROC-curve-based metrics.",
+    "validation": "CWRU、PU、UORED-VAFCLS、HUST bearingという4つの広く用いられるデータセットで評価し、リークを避けた評価プロトコルの重要性と、訓練に用いるユニークな軸受の数が頑健な性能の決定的要因であることを報告している。",
+    "validationEn": "Evaluated on four widely adopted public datasets (CWRU, PU, UORED-VAFCLS, HUST bearing), the authors report that leakage-aware protocols are essential and that the number of unique training bearings is a decisive factor for robust performance.",
+    "discussion": "アブストラクトでは、用いたモデル構造、データセットごとの数値結果、従来の分割法で生じる性能の過大評価の幅は記載されていない。評価は公開データセットに関するものとされ、実運用設備での検証は言及されていない。",
+    "discussionEn": "The abstract omits model architectures, per-dataset numerical results, and the magnitude of inflation under conventional splits; it describes public datasets only and does not mention validation on operational equipment.",
+    "abstractJa": "回転機械の安全性と運用効率を維持するためには、軸受の故障を信頼性高く検知することが不可欠である。近年、特に深層学習を含む機械学習（ML）が制御された環境では高い性能を示している一方、多くの研究は方法論上の欠陥、とりわけデータリークのために実世界の応用に一般化できない。本論文は、振動に基づく軸受故障診断におけるデータリークの問題と、それがモデル評価に与える影響を検討する。セグメント単位や条件単位のデータ分割といった一般的なデータセット分割戦略が、偽の相関を導入して性能指標を押し上げることを示す。これに対処するため、訓練とテストに用いられる物理的部品の重複がないことを保証する、軸受単位のデータ分割を中心とした厳密でリークのない評価手法を提案する。さらに、分類タスクを多ラベル問題として再定式化し、同時発生する故障種別の検出と、ROC曲線に基づく有病率非依存の指標の利用を可能にする。リークの防止に加えて、データセットの多様性が汎化に与える影響も検討し、訓練に用いるユニークな軸受の数が頑健な性能を得るための決定的な要因であることを示す。本手法を、Case Western Reserve University（CWRU）、Paderborn University（PU）、University of Ottawa（UORED-VAFCLS）、Hanoi University of Science and Technology（HUST bearing）という4つの広く採用されているデータセットで評価する。本研究は、リークを意識した評価プロトコルの重要性を強調し、データ分割、モデル選択、検証に関する実践的指針を提供することで、産業的な故障診断応用のためのより信頼性の高いMLシステムの開発を促進する。",
+    "nextReads": [
+      {
+        "label": "Leakage and the Reproducibility Crisis in Machine-Learning-Based Science (2023)",
+        "id": null
+      },
+      {
+        "label": "Multi-label Classification: An Overview (2007)",
+        "id": null
+      },
+      {
+        "label": "Deep learning (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2509.22232v1": {
+    "titleJa": "公平性を意識した強化学習（FAReL）：透明でバランスの取れた逐次意思決定のためのフレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "公平性を考慮した意思決定",
+    "taskEn": "Fairness-Aware Decision-Making",
+    "proposedMethod": "FAReL",
+    "datasets": [],
+    "what": "逐次意思決定問題で性能と公平性のトレードオフを事前に指定しにくいという問題に対し、複数のトレードオフを探索できる公平性を意識した強化学習フレームワークFAReLを提案している。個人と集団を明示的に符号化する拡張マルコフ決定過程（fMDP）を用いる。",
+    "whatEn": "Proposes FAReL, a fairness-aware reinforcement learning framework that explores multiple performance-fairness trade-offs, using an extended Markov decision process (fMDP) that explicitly encodes individuals and groups.",
+    "novel": "著者らは、望ましい性能と公平性のトレードオフを事前に指定するのは難しいとの立場から、複数のトレードオフを探索して方策の選択を支援する枠組みを提案した点、個人と集団を明示的に符号化する拡張MDPを導入した点、時間を通じて公平性指標を計算する形式化を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a framework that explores multiple performance-fairness trade-offs to guide policy selection, an extended MDP (fMDP) explicitly encoding individuals and groups, and formalized fairness notions computed over time in sequential decisions.",
+    "method": "個人と集団を符号化する拡張マルコフ決定過程（fMDP）を定義し、逐次意思決定問題における公平性の概念を形式化する。その上で、時間を通じた公平性指標を計算する公平性フレームワークを構成し、強化学習により方策を学習する。",
+    "methodEn": "Defines an extended Markov decision process (fMDP) encoding individuals and groups, formalizes fairness notions for sequential decision problems, and builds a framework that computes fairness measures over time alongside reinforcement learning of policies.",
+    "validation": "採用（優秀なチームの編成と応募者の平等な扱い）と不正検知（不正取引の検出と顧客負担の公平な分配）という、異なる公平性要件を持つ2つのシナリオで評価したと報告している。性能報酬のわずかな損失を伴うだけで、より公平な方策を学習できたとし、集団の公平性と個人の公平性は必ずしも互いを含意しないと観察したと述べている。",
+    "validationEn": "Evaluated in two scenarios with distinct fairness requirements (job hiring and fraud detection), the authors report learning fairer policies with only minor reward loss, and observe that group and individual fairness notions do not necessarily imply one another.",
+    "discussion": "アブストラクトでは、用いた強化学習アルゴリズムの種類、報酬の具体的な数値、他の公平性手法との比較は示されていない。「わずかな性能損失」の定量的な大きさも記載されていない。異なる問題設定への適用指針に言及されているが、その具体的内容はアブストラクトだけでは判断できない。",
+    "discussionEn": "The abstract does not name the reinforcement learning algorithm, quantify the reward loss, or compare against other fairness methods; the guidelines for other problem settings are mentioned but not detailed.",
+    "abstractJa": "実世界の逐次意思決定問題における公平性は、公平性を意識した手法によって担保することができる。そのため、望ましい公平性の概念と性能との間で適切かつ透明なトレードオフを行えるアルゴリズムが必要となる。望ましい性能と公平性のトレードオフは事前に指定することが難しいため、複数のトレードオフを探索できるフレームワークを提案する。強化学習アルゴリズムが得られる性能と公平性のトレードオフについて示す知見は、利害関係者が最も適切な方策を選択する際の指針となりうる。公平性を捉えるために、個人と集団を明示的に符号化する拡張マルコフ決定過程（fMDP）を提案する。このfMDPに基づき、逐次意思決定問題の文脈における公平性の概念を形式化し、時間を通じて公平性の尺度を計算する公平性フレームワークを構築する。異なる公平性要件を持つ2つのシナリオ、すなわち、公平に扱われる応募者の中から強いチームを編成しなければならない採用、および不正取引を検出しつつ顧客への負担を公平に分配しなければならない不正検知において本フレームワークを評価する。本フレームワークは、性能報酬のわずかな損失を伴うのみで、複数のシナリオにわたってより公平な方策を学習することを示す。さらに、集団の公平性と個人の公平性の概念は必ずしも互いを含意しないことを観察しており、両方の公平性が求められる設定において本フレームワークが有益であることを強調している。最後に、本フレームワークを異なる問題設定に適用する方法についての指針を提供する。",
+    "nextReads": [
+      {
+        "label": "Fairness Through Awareness (2012)",
+        "id": null
+      },
+      {
+        "label": "Equality of Opportunity in Supervised Learning (2016)",
+        "id": null
+      },
+      {
+        "label": "Constrained Policy Optimization (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2509.22757v1": {
+    "titleJa": "量子耐性暗号標準のレッドチーミング：AIと量子セキュリティを統合した侵入テストフレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "レッドチーミング",
+    "taskEn": "Red Teaming",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "BB84量子鍵配送とNIST承認の量子耐性アルゴリズムを対象に、AI駆動のレッドチーミング、自動化された侵入テスト、リアルタイムの異常検知を統合し、量子ネットワークのセキュリティリスクを評価・緩和するためのフレームワークを提案している。",
+    "whatEn": "Presents a structured approach to red-teaming BB84 quantum key distribution and NIST-approved quantum-resistant algorithms, integrating AI-driven red teaming, automated penetration testing, and real-time anomaly detection to assess and mitigate risks in quantum networks.",
+    "novel": "著者らは、AIによる敵対的攻撃のシミュレーション、自動化された悪用シミュレーション、プロトコルのファジング、敵対的機械学習を統合し、AI強化型の暗号処理における新たな攻撃面を明らかにする包括的な方法論を主張している。",
+    "novelEn": "The authors claim a comprehensive methodology integrating AI-simulated adversarial attacks, automated exploit simulation, protocol fuzzing, and adversarial machine learning to surface novel attack surfaces in AI-enhanced cryptographic processes.",
+    "method": "AI駆動のレッドチーミング、自動化された侵入テスト、リアルタイムの異常検知を組み合わせ、AIで敵対的攻撃をシミュレートして暗号実装の弱点を探り、反復的なフィードバックによりセキュリティ機構を改善する。自動化された悪用シミュレーションとプロトコルファジングを用いる。",
+    "methodEn": "Combines AI-driven red teaming, automated penetration testing, and real-time anomaly detection; simulates adversarial attacks, probes implementation weaknesses using automated exploit simulation and protocol fuzzing, and refines security mechanisms through iterative feedback.",
+    "validation": "アブストラクトでは定量的な実験結果や評価指標は具体的に示されておらず、AIが敵対的攻撃をシミュレートし、弱点を探り、セキュリティ機構を洗練させるために効果的に用いられうることを示したと述べるにとどまる。",
+    "validationEn": "The abstract states that the findings show AI can be used to simulate attacks and refine security mechanisms, but reports no specific quantitative experiments, datasets, or results.",
+    "discussion": "アブストラクトには、実験設定、評価指標、対象とする量子ネットワークの規模、検出性能が記載されていない。「包括的な方法論」「拡張性がある」といった主張は、アブストラクトの範囲では実証内容を確認できない。",
+    "discussionEn": "The abstract gives no experimental setup, metrics, network scale, or detection performance, so claims of comprehensiveness and scalability cannot be verified from the abstract alone.",
+    "abstractJa": "本研究は、BB84量子鍵配送方式と、米国国立標準技術研究所（NIST）が承認した量子耐性アルゴリズムに焦点を当て、量子暗号プロトコルの脆弱性を評価するための構造化されたアプローチを提示する。AI駆動のレッドチーミング、自動化された侵入テスト、およびリアルタイムの異常検知を統合することで、本研究は量子ネットワークにおけるセキュリティリスクを評価・緩和するためのフレームワークを開発する。得られた知見は、AIが敵対的攻撃をシミュレートし、暗号実装の弱点を探り、反復的なフィードバックを通じてセキュリティ機構を洗練させるために効果的に用いられうることを示している。自動化された悪用シミュレーションとプロトコルファジングの利用は、潜在的な脆弱性を特定するための拡張性のある手段を提供する。一方、敵対的機械学習の技術は、AI強化型暗号処理における新たな攻撃面を浮き彫りにする。本研究は、量子セキュリティを強化するための包括的な方法論を提供し、進化しつつある量子の情勢にAI駆動のサイバーセキュリティ実践を統合するための基盤を提供する。",
+    "nextReads": [
+      {
+        "label": "Quantum cryptography: Public key distribution and coin tossing (1984)",
+        "id": null
+      },
+      {
+        "label": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (1997)",
+        "id": null
+      },
+      {
+        "label": "Intriguing properties of neural networks (2014)",
+        "id": null
+      }
+    ]
+  },
+  "2509.21943v2": {
+    "titleJa": "足底圧における外れ値検出：統計的パラメトリックマッピングと説明可能な機械学習の人間中心的比較",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "足底圧マッピングデータの品質管理のため、統計的パラメトリックマッピング（SPM）と、SHAPで説明されるCNNという2つの外れ値検出アプローチを比較し、精度と専門家による説明の評価を行っている。",
+    "whatEn": "Compares a statistical parametric mapping (SPM) approach with a SHAP-explained CNN for detecting outliers in plantar pressure datasets, evaluating both accuracy and expert perception of the explanations.",
+    "novel": "著者らは、透明な品質管理パイプラインを確立するため、SPMと説明可能な機械学習が自動化された外れ値検出において相補的な可能性を持つことを示した点を主張している。また、ドメインの専門家による意味的差異調査を用いて説明の質を評価した点も挙げている。",
+    "novelEn": "The authors position SPM and explainable ML as complementary for automated outlier detection in plantar pressure data, and assess explanation quality via a semantic differential survey with domain experts.",
+    "method": "多施設のデータを専門家の合意でアノテーションし、合成異常を加えたうえで、非パラメトリックで位置合わせに依存するSPMアプローチと、SHAPで説明されるCNNを比較する。性能はネストされた交差検証により評価する。",
+    "methodEn": "Multi-center data annotated by expert consensus and augmented with synthetic anomalies are used to compare a non-parametric, registration-dependent SPM approach with a CNN explained via SHAP, assessed with nested cross-validation.",
+    "validation": "798の有効サンプルと2000の外れ値からなるデータで評価し、CNNはSPMより高い精度を示したと報告している。一方でSPMは臨床的に意味のある変動を誤分類し、真の外れ値を見逃したとされる。専門家はSPMとSHAPの説明をいずれも明確で有用かつ信頼できると評価し、SPMの方が複雑さは低いと判断した。",
+    "validationEn": "Evaluated on 798 valid samples and 2000 outliers, the CNN reportedly achieved high accuracy and outperformed SPM, which misclassified clinically meaningful variations and missed true outliers; experts rated both SPM and SHAP explanations as clear, useful, and trustworthy, with SPM judged less complex.",
+    "discussion": "アブストラクトでは、合成異常の生成方法、CNNの構造、精度の数値が記載されていない。また、合成異常による評価が実際の外れ値の分布をどこまで代表するかは議論されていない。",
+    "discussionEn": "The abstract does not detail how synthetic anomalies were generated, the CNN architecture, or numerical accuracy values, and does not discuss how well synthetic outliers represent real-world outliers.",
+    "abstractJa": "足底圧マッピングは臨床診断やスポーツ科学において不可欠であるが、大規模で異質なデータセットには、技術的エラーや手続き上の不整合に起因する外れ値が含まれることが多い。統計的パラメトリックマッピング（SPM）は解釈可能な解析を提供するが、位置合わせに敏感であり、頑健な外れ値検出能力は不明確なままである。本研究は、足底圧データセットのための透明な品質管理パイプラインを確立するため、SPMによるアプローチと説明可能な機械学習（ML）によるアプローチを比較する。多施設からのデータは専門家の合意によりアノテーションされ、合成異常を加えられた結果、798の有効サンプルと2000の外れ値が得られた。我々は、（i）非パラメトリックで位置合わせに依存するSPMアプローチと、（ii）SHapley Additive exPlanations（SHAP）で説明される畳み込みニューラルネットワーク（CNN）を評価した。性能はネストされた交差検証により評価し、説明の質はドメインの専門家を対象とした意味的差異調査により評価した。MLモデルは高い精度に達し、SPMを上回った。一方、SPMは臨床的に意味のある変動を誤分類し、真の外れ値を見逃した。専門家はSPMとSHAPの説明のいずれも明確で、有用で、信頼できると認識したが、SPMの方が複雑さは低いと評価された。これらの知見は、足底圧データにおける自動化された外れ値検出のためのアプローチとして、SPMと説明可能MLが相補的な可能性を持つことを強調する。また、複雑なモデル出力を解釈可能な知見へと変換し意思決定に効果的に資する上で、説明可能性が重要であることを裏付けている。",
+    "nextReads": [
+      {
+        "label": "Why Should I Trust You? Explaining the Predictions of Any Classifier (2016)",
+        "id": null
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": null
+      },
+      {
+        "label": "Very Deep Convolutional Networks for Large-Scale Image Recognition (2014)",
+        "id": null
+      }
+    ]
+  },
+  "2509.21934v1": {
+    "titleJa": "ウェーブレットと3D再帰表現上の視覚言語モデルによる建物エネルギーデータからの実用的知見の抽出",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列解析",
+    "taskEn": "Time Series Analysis",
+    "proposedMethod": null,
+    "datasets": [
+      "University of Sharjah energy dataset"
+    ],
+    "what": "建物エネルギーの非線形かつ多重スケールな時系列を、連続ウェーブレット変換（CWT）と再帰プロット（RP）による3次元表現に変換し、視覚言語モデル（VLLM）を微調整して、状態監視、異常検出、効率化の推奨を行う枠組みを提案している。",
+    "whatEn": "Proposes fine-tuning vision-language models on 3D graphical encodings of building energy time series (continuous wavelet transforms and recurrence plots) to monitor building states, detect anomalies, and generate energy-efficiency recommendations.",
+    "novel": "著者らは、時系列を視覚的な3次元表現に変換してVLLMに解釈させることで、時系列解析と可視化を橋渡しし、拡張性と解釈可能性を備えたエネルギー分析の枠組みを提供する点を主張している。",
+    "novelEn": "The authors claim to bridge time-series analysis and visualization by converting energy time series into 3D graphical encodings that fine-tuned VLLMs interpret, offering a scalable and interpretable analytics framework.",
+    "method": "1次元の建物エネルギー時系列を、CWTとRPを用いて3次元表現に変換し、これを入力としてVLLMを微調整する。CWTは時間的ダイナミクスを捉え周波数の異常を局在化させ、RPは時間的な再帰構造を可視化する。",
+    "methodEn": "Converts 1D building energy series into 3D representations via continuous wavelet transforms and recurrence plots, then fine-tunes vision-language LLMs (Idefics-7B is used for the reported losses) on these encodings.",
+    "validation": "University of Sharjahの建物エネルギーデータセットで評価し、Idefics-7Bの検証損失はCWTで0.0952、RPで0.1064であり、生の時系列を直接微調整した場合（0.1176）より良い結果だったと報告している。実データにおいて、建物の状態監視、反復的な異常の特定、最適化推奨の生成に成功したとも述べている。",
+    "validationEn": "On the University of Sharjah building-energy dataset, the authors report validation losses for Idefics-7B of 0.0952 with CWT and 0.1064 with RP, versus 0.1176 for fine-tuning on raw time series for anomaly detection, and state that the models monitored building states, identified recurring anomalies, and generated optimization recommendations.",
+    "discussion": "アブストラクトでは検証損失のみが示され、異常検知の精度や再現率などの分類指標、データの期間や建物数、推奨内容の評価方法は記載されていない。検証損失の低さが実際の異常検知性能や推奨の有用性に直結するかは示されていない。",
+    "discussionEn": "The abstract reports only validation losses, without anomaly-detection metrics such as precision or recall, the duration or number of buildings, or how recommendations were evaluated; lower loss is not shown to translate directly into detection or recommendation utility.",
+    "abstractJa": "複雑な建物の時系列データから実用的な知見や推奨事項を得ることは、エネルギーデータの非線形性と多重スケールという特性のため、依然として困難である。これに対処するため、我々はデータの3次元グラフィカル表現上で視覚言語大規模モデル（VLLM）を微調整する枠組みを提案する。本手法は、連続ウェーブレット変換（CWT）と再帰プロット（RP）を用いて1次元の時系列を3次元表現に変換する。これは時間的ダイナミクスを捉え、周波数の異常を局在化させる。これらの3次元符号化により、VLLMはエネルギー消費パターンを視覚的に解釈し、異常を検知し、エネルギー効率化のための推奨を提供できる。実世界の建物エネルギーデータセットにおいて本枠組みを実証し、微調整されたVLLMが建物の状態を監視し、反復的な異常を特定し、最適化推奨を生成することに成功したことを示す。定量的には、Idefics-7B VLLMは、University of Sharjahのエネルギーデータセットにおいて、CWTでは検証損失0.0952、RPでは0.1064を達成し、異常検知のために生の時系列データを直接微調整した場合（0.1176）を上回った。本研究は、時系列解析と可視化を橋渡しし、拡張性と解釈可能性を備えたエネルギー分析のための枠組みを提供するものである。",
+    "nextReads": [
+      {
+        "label": "Visual Instruction Tuning (2023)",
+        "id": null
+      },
+      {
+        "label": "Recurrence Plots for the Analysis of Complex Systems (2007)",
+        "id": null
+      },
+      {
+        "label": "Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting (2019)",
+        "id": null
+      }
+    ]
+  }
+}

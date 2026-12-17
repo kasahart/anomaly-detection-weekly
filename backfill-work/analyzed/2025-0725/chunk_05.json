@@ -1,0 +1,278 @@
+{
+  "2507.15335v2": {
+    "titleJa": "ExDD：拡散合成による表面欠陥検出のための明示的二重分布学習",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "ExDD",
+    "datasets": [
+      "KSDD2"
+    ],
+    "what": "一クラス異常検知の枠組みが均一な外れ値分布を仮定し、実製造環境でのデータ不足に苦しむという制約に対し、正常と異常パターンの双方の統計特性を並列メモリバンクで捉えて二重分布を明示的にモデル化する表面欠陥検出フレームワークExDDを提案している。",
+    "whatEn": "Proposes ExDD (Explicit Dual Distribution), a surface defect detection framework that explicitly models normal and anomalous feature distributions with parallel memory banks, aiming to overcome the uniform-outlier assumption and data scarcity of one-class anomaly detection in industrial settings.",
+    "novel": "著者らは、一クラス異常検知が前提とする均一な外れ値分布の仮定を克服するため、正常性と異常パターンの双方を明示的に扱う二重分布モデリングを主張している。また、産業文脈を保つ領域固有のテキスト条件付け付き潜在拡散モデルによる分布内の合成欠陥生成と、補完的な距離指標を融合する近傍認識型比率スコアリングを組み合わせている点も挙げている。",
+    "novelEn": "The authors claim that explicitly modeling dual feature distributions with parallel memory banks addresses the uniform-outlier assumption of one-class methods, and that domain-conditioned latent diffusion synthesis of in-distribution defects and neighborhood-aware ratio scoring further distinguish the framework.",
+    "method": "正常と異常の特徴分布をそれぞれ並列メモリバンクで保持し、領域固有のテキスト条件付けを施した潜在拡散モデルで分布内の合成欠陥を生成してデータ不足を補う。異常度は、正常からの逸脱と既知の欠陥パターンとの類似性を同時に強める近傍認識型比率スコアリングにより、補完的な距離指標を融合して算出する。",
+    "methodEn": "Maintains parallel memory banks for normal and anomalous feature distributions, supplements scarce data with in-distribution synthetic defects from text-conditioned latent diffusion models, and computes anomaly scores with a neighborhood-aware ratio that fuses complementary distance metrics.",
+    "validation": "KSDD2での実験において、I-AUROC 94.2%、P-AUROC 97.7%という性能を示し、合成サンプル100件での拡張が最適であったと報告している。",
+    "validationEn": "Experiments on KSDD2 report 94.2% I-AUROC and 97.7% P-AUROC, with the optimal augmentation reported at 100 synthetic samples.",
+    "discussion": "アブストラクトには、比較対象のベースライン手法の名称、他のデータセットでの結果、合成欠陥の品質評価や生成にかかる計算コストの記載はない。単一のデータセットでの報告であるため、他の製品や撮像条件への適用範囲には留意が必要と考えられる（アブストラクトからの推測）。",
+    "discussionEn": "The abstract does not name the baseline methods, report results on other datasets, or describe the quality or computational cost of the synthetic defect generation. Because results are reported on a single dataset, the range of applicable products and imaging conditions warrants caution (inference from the abstract).",
+    "abstractJa": "産業用欠陥検出システムは、均一な外れ値分布を仮定し、実製造環境でのデータ不足に苦しむ一クラス異常検知の枠組みに限定されると、重大な制約に直面する。本論文では、正常と異常の二重の特徴分布を明示的にモデル化することで、これらの制約を超えるフレームワークExDD（Explicit Dual Distribution）を提案する。本手法は、正常性と異常パターンの双方の統計的特性を捉える並列メモリバンクを活用し、均一な外れ値仮定という根本的な欠陥に対処する。データ不足を克服するため、産業文脈を保持する分布内の合成欠陥を生成する、領域固有のテキスト条件付けを施した潜在拡散モデルを用いる。近傍認識型比率スコアリング機構は、補完的な距離指標を巧みに融合し、正常からの逸脱と既知の欠陥パターンへの類似性の双方を示す領域の信号を増幅する。KSDD2での実験的検証では、優れた性能（I-AUROC 94.2%、P-AUROC 97.7%）が示され、最適な拡張は合成サンプル100件で得られた。https://github.com/aqeeelmirza/ExDD-Defect-Detection",
+    "nextReads": [
+      {
+        "label": "Student-Teacher Feature Pyramid Matching for Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2507.15239v1": {
+    "titleJa": "アーク故障診断のための説明可能AIに基づくソフト評価指標",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "AIベースのアーク故障診断モデルは分類精度が高い一方、実際にアーク故障を捉えているかの信頼性に疑問があるとし、説明可能AIと実際のアーク故障実験を用いてモデル出力を説明するソフト評価指標を提案している。併せて、競争力のある精度とソフト特徴抽出スコアの両立を狙う軽量な平衡ニューラルネットワークも提案している。",
+    "whatEn": "Proposes a soft evaluation indicator that explains the outputs of AI-based arc fault diagnosis models, defined by a correct explanation of arc faults and built on Explainable AI and real arc fault experiments, together with a lightweight balanced neural network intended to keep accuracy competitive.",
+    "novel": "著者らは、正しいアーク故障の説明を定義し、説明可能AIと実験データを組み合わせてモデルの出力を評価する「ソフト評価指標」を主張している。また、精度とソフト特徴抽出スコアの両立を狙った軽量な平衡ニューラルネットワークを提案している点も挙げている。",
+    "novelEn": "The authors claim novelty in a soft evaluation indicator that checks whether arc fault diagnosis models rely on a correct explanation of arc faults, combined with a lightweight balanced network designed to keep accuracy competitive.",
+    "method": "正しいアーク故障の説明を定義し、説明可能AIの手法と実際のアーク故障実験を組み合わせて、モデルの出力を説明するソフト評価指標を構成する。並行して、軽量な平衡ニューラルネットワークを用い、競争力のある精度とソフト特徴抽出スコアを両立させる。",
+    "methodEn": "Defines a correct explanation of arc faults and builds a soft evaluation indicator that combines Explainable AI with real arc fault experiments to explain model outputs; a lightweight balanced neural network is proposed in parallel.",
+    "validation": "異なるサンプル時間およびノイズレベルを持つ2つのアーク故障データセットで、複数の従来型機械学習手法と深層学習手法を用い、ソフト評価指標の有効性を検証したと報告している。",
+    "validationEn": "Several traditional machine learning and deep learning methods were tested on two arc fault datasets with different sampling times and noise levels to examine the effectiveness of the soft evaluation indicator.",
+    "discussion": "アブストラクトには、ソフト評価指標の定量的な結果、使用したデータセットの名称、ネットワーク構造の詳細、および実機や実環境での検証に関する記載はない。",
+    "discussionEn": "The abstract does not report quantitative results for the soft evaluation indicator, name the datasets, specify the network architecture, or describe validation in deployed environments.",
+    "abstractJa": "新しいAIベースのアーク故障診断モデルは、分類精度の面で優れた性能を示している。しかし、本質的な問題として、これらのモデルが実際にアーク故障を見つけられるかどうかは信頼できるのかという疑問がある。この観点から、本研究はアーク故障の正しい説明を定義し、説明可能AIと実際のアーク故障実験を活用することで、アーク故障診断モデルの出力を説明するソフト評価指標を提案する。同時に、競争力のある精度とソフト特徴抽出スコアを保証するため、軽量な平衡ニューラルネットワークを提案する。本実験では、異なるサンプル時間およびノイズレベルを持つ2つのアーク故障データセットにわたり、いくつかの従来型機械学習手法と深層学習手法を用いて、ソフト評価指標の有効性を検証する。このアプローチにより、アーク故障診断モデルは理解しやすく信頼できるものとなり、実務者は情報に基づいた信頼性の高い判断を下すことができる。",
+    "nextReads": [
+      {
+        "label": "Explainable Artificial Intelligence (XAI): Concepts, Taxonomies, Opportunities and Challenges toward Responsible AI (2019)",
+        "id": null
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": null
+      },
+      {
+        "label": "Why Should I Trust You?: Explaining the Predictions of Any Classifier (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2507.15066v5": {
+    "titleJa": "Time-RA：LLMフィードバックによる異常診断のための時系列推論に向けて",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "異常診断",
+    "taskEn": "Anomaly Diagnosis",
+    "proposedMethod": "Time-RA",
+    "datasets": [
+      "RATs40K"
+    ],
+    "what": "時系列異常検知（TSAD）を二値分類から、細粒度の分類と説明的推論を伴う生成的タスクへ再定式化するTime-RAを提案し、生の時系列、テキストの文脈、可視化プロットと構造化された推論アノテーションを統合した約4万サンプルの多モーダルベンチマークRATs40Kを導入している。",
+    "whatEn": "Proposes Time-RA, which reformulates time series anomaly detection from binary classification into a generative, reasoning-intensive task, and introduces RATs40K, a multimodal benchmark of about 40,000 samples across 10 domains that combines raw time series, textual context, visual plots, and structured reasoning annotations.",
+    "novel": "著者らは、従来の識別的な時系列異常検知を、細粒度の分類と説明的推論を伴う生成的パラダイムへ転換した点を主張している。また、10分野・約4万サンプルからなる実世界の大規模多モーダルベンチマークRATs40Kを提供した点も新規性として挙げている。",
+    "novelEn": "The authors claim novelty in reformulating TSAD as a generative, reasoning-intensive task and in providing RATs40K, which they describe as a real-world large-scale multimodal benchmark of this kind.",
+    "method": "生の時系列、テキストの文脈、および可視化された時系列プロットを組み合わせ、構造化された推論アノテーションを付与したデータで、モデルを教師ありファインチューニングする。視覚表現を加えることで、診断精度と推論の一貫性が高まると報告している。",
+    "methodEn": "Applies supervised fine-tuning to models on RATs40K, which pairs raw time series, textual context, and visual plots with structured reasoning annotations; visual representations are reported to further improve diagnostic accuracy and reasoning consistency.",
+    "validation": "RATs40Kを用いた大規模なベンチマーク評価により、教師ありファインチューニングと視覚表現が診断精度と推論の一貫性を高める一方、複雑なシナリオでは性能にばらつきがあることを報告している。ファインチューニングされたモデルは未見の実世界データセットでも従来のベースラインを上回り、転移性を示したとしている。",
+    "validationEn": "Extensive benchmarking on RATs40K reports that supervised fine-tuning and visual representations improve diagnostic accuracy and reasoning consistency, though performance varies across complex scenarios; fine-tuned models are reported to transfer to unseen real-world datasets, outperforming traditional baselines.",
+    "discussion": "アブストラクトは、複雑なシナリオにおいて性能にばらつきがあることを示している。使用するベースモデルの名称、ベースラインの数値、具体的な精度の定量値は記載されておらず、ファインチューニングの計算コストや推論の妥当性をどう評価したかも明記されていない。",
+    "discussionEn": "The abstract notes that performance varies across complex scenarios. It does not give the backbone models, baseline numbers, or specific accuracy values, and it does not describe the fine-tuning cost or how reasoning quality was judged.",
+    "abstractJa": "時系列異常検知（TSAD）は従来、二値分類に重点が置かれてきたため、透明性の高い意思決定に必要な細粒度の分類や説明的推論が不足しがちである。これらの制約に対処するため、本論文は識別的なパラダイムから生成的で推論集約的なパラダイムへとTSADを再定式化する新しいタスクである、Time-series Reasoning for Anomaly（Time-RA）を提案する。これを実現するため、構造化された推論アノテーションを伴う、生の時系列、テキストの文脈、視覚的プロットを統合した、10分野にわたる約4万サンプルからなる、実世界の初の大規模多モーダルベンチマークRATs40Kを導入する。大規模なベンチマーク評価により、教師ありファインチューニングと視覚表現は診断精度と推論の一貫性を高める一方で、複雑なシナリオにおいては性能にばらつきがあることが示された。特に、ファインチューニングされたモデルは、未見の実世界データセットにおいて従来のベースラインを上回る、強力な「プラグアンドプレイ」的な転移性を示す。本研究は、解釈可能で多モーダルな時系列分析の基盤を確立するものである。コード（https://github.com/yyysjz1997/Time-RA）およびRATs40Kデータセット（https://huggingface.co/datasets/Time-RA/RATs40K）は、今後の研究を促進するため完全にオープンソースとして公開されている。",
+    "nextReads": [
+      {
+        "label": "Time-MMD: A New Multi-Domain Multimodal Dataset for Time Series Analysis (2024)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models for Time Series: A Survey (2024)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2507.14960v1": {
+    "titleJa": "ビットコイン指値注文板における外れ値検出のための統計モデルと機械学習モデルの比較分析",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "暗号資産の指値注文板（LOB）において、市場操作につながり得る取引行動をリアルタイムに識別するため、頑健な統計手法と機械学習手法を比較した研究である。統一テスト環境AITA-OBS上で13モデルを評価している。",
+    "whatEn": "Compares robust statistical methods and machine learning techniques for real-time outlier identification in cryptocurrency limit order books, evaluating thirteen models in a unified testing environment called AITA Order Book Signal (AITA-OBS) to find approaches suited to detecting potentially manipulative trading.",
+    "novel": "著者らは、暗号資産LOBにおける外れ値検出モデルを統一環境で体系的に比較し、モデルの複雑性、取引頻度、パフォーマンスの間のトレードオフを示す厳密なベンチマークを提供した点を主張している。",
+    "novelEn": "The authors claim novelty in a unified benchmark of thirteen outlier detection models for cryptocurrency limit order books, with analysis of trade-offs between model complexity, trade frequency, and performance.",
+    "method": "統計的手法と機械学習手法を、統一的なテスト環境AITA-OBS上で13モデル比較する。大手取引所の26,204件のレコードに対してバックテストを行い、取引の成果を評価する。",
+    "methodEn": "Evaluates thirteen statistical and machine learning outlier detection models within a unified testing environment (AITA-OBS), using backtesting on 26,204 records from a major exchange to assess trading performance.",
+    "validation": "大手取引所の26,204件のレコードに対するバックテストにより、最上位のモデルであるEmpirical Covariance（EC）が6.70%の利益を達成し、標準的なBuy-and-Holdベンチマークを大きく上回ったと報告している。",
+    "validationEn": "Backtesting on 26,204 records from a major exchange reports that the top-performing model, Empirical Covariance (EC), achieved a 6.70% gain, well above a standard Buy-and-Hold benchmark.",
+    "discussion": "アブストラクトには、バックテストの期間、取引コストや市場への影響の扱い、利益の統計的有意性についての記載はない。結果は単一の取引所のデータに基づいている点にも留意が必要である（アブストラクトからの推測）。",
+    "discussionEn": "The abstract does not describe the backtest period, transaction costs or market impact, or the statistical significance of the reported gain. The results rest on data from one exchange (inference from the abstract).",
+    "abstractJa": "暗号資産の指値注文板（LOB）における外れ値の検出は、特に変動が激しく規制が未整備な環境において、市場の動向を理解する上で極めて重要である。本研究は、暗号資産LOBにおけるリアルタイムの異常同定のための、頑健な統計的手法と先進的な機械学習技術の包括的な比較分析を行う。AITA Order Book Signal（AITA-OBS）と名付けた統一テスト環境において、潜在的に市場操作的な取引行動を検出するのに最も適したアプローチを特定するため、13の多様なモデルの有効性を評価する。大手取引所の26,204件のレコードに対するバックテストによる実証評価では、最上位のモデルであるEmpirical Covariance（EC）が6.70%の利益を達成し、標準的なBuy-and-Holdベンチマークを大きく上回ることが示された。これらの知見は、外れ値に基づく戦略の有効性を裏付けるとともに、モデルの複雑性、取引頻度、パフォーマンスの間のトレードオフに関する洞察を提供する。本研究は、暗号資産市場の微細構造に関する研究の蓄積に寄与し、異常検知モデルの厳密なベンチマークを提供するとともに、アルゴリズム取引およびリスク管理を強化する可能性を強調する。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection: A Survey (2009)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep Limit Order Book Forecasting (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2507.14739v1": {
+    "titleJa": "CANDoSA：自動車CANバスにおけるDoS攻撃のためのハードウェア性能カウンタに基づく侵入検知システム",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "CANDoSA",
+    "datasets": [],
+    "what": "認証機能を本質的に欠くCANプロトコルに対するサイバー攻撃を検知するため、ハードウェア性能カウンタ（HPC）の応答から攻撃を示す異常を捉えるCAN向けの侵入検知システムを提案している。",
+    "whatEn": "Proposes an intrusion detection system for the CAN bus that uses hardware performance counters (HPCs) to detect anomalies indicative of cyber attacks, since CAN lacks inherent security features.",
+    "novel": "著者らは、CANフレームのペイロードを処理するタスクが生成するHPC応答を侵入の指標として用いる、ハードウェア性能カウンタに基づく自動車CANの侵入検知手法を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using hardware performance counters, observed while CAN frame payloads are processed as tasks, as an intrusion indicator for automotive CAN.",
+    "method": "RISC-VベースのCAN受信機をgem5シミュレータ上で模擬し、AES-128で暗号化されたCANフレームペイロードをFreeRTOSタスクとして処理させる。そこから得られるHPC応答について、データ抽出と相関解析により主要な特徴量を選別し、分類効率を高める。",
+    "methodEn": "Simulates a RISC-V-based CAN receiver in the gem5 simulator, processing AES-128-encrypted CAN frame payloads as FreeRTOS tasks; key HPC features are selected through data extraction and correlation analysis to improve classification efficiency.",
+    "validation": "結果は、本手法がCANのセキュリティを大幅に向上させ、自動車サイバーセキュリティの新たな課題に対処し得ることを示したと述べている。ただし、評価の詳細（検知精度、攻撃の種類、データセット等）は記載されていない。",
+    "validationEn": "The abstract states that results indicate the approach could significantly improve CAN security and address emerging automotive cybersecurity challenges, but gives no detail on evaluation metrics, attack types, or datasets.",
+    "discussion": "アブストラクトには、検知精度や偽陽性率の数値、想定する攻撃シナリオの範囲の記載はない。また、検証はシミュレーション環境で行われており、実車両のハードウェアでの検証については言及されていない。",
+    "discussionEn": "The abstract gives no detection accuracy or false-positive figures and does not specify the range of attack scenarios. The setup is simulated, and validation on real vehicle hardware is not mentioned.",
+    "abstractJa": "コントローラエリアネットワーク（CAN）プロトコルは、自動車の組み込みシステムに不可欠であるが、本質的なセキュリティ機能を欠くため、特に自動運転車の普及に伴いサイバー脅威に対して脆弱である。従来のセキュリティ対策は、ペイロードの暗号化やメッセージ認証など、限定的な保護しか提供しない。本論文は、CAN環境向けに設計され、ハードウェア性能カウンタ（HPC）を利用してサイバー攻撃を示す異常を検知する、新しい侵入検知システム（IDS）を提案する。RISC-VベースのCAN受信機をgem5シミュレータでシミュレートし、AES-128暗号化を施したCANフレームペイロードをFreeRTOSタスクとして処理させ、それぞれ異なるHPC応答を引き起こす。主要なHPC特徴量は、データ抽出と相関解析により最適化され、分類効率を高める。結果は、このアプローチが自動車サイバーセキュリティにおいてCANセキュリティを大幅に向上させ、新たな課題に対処し得ることを示している。",
+    "nextReads": [
+      {
+        "label": "gem5: A Multiple-ISA Full System Simulator with Detailed Memory Model (2011)",
+        "id": null
+      },
+      {
+        "label": "Survey of Intrusion Detection Systems for In-Vehicle Networks (2021)",
+        "id": null
+      },
+      {
+        "label": "Hardware Performance Counters for Security Monitoring of Embedded Systems (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2507.14706v2": {
+    "titleJa": "不正は希少性だけではない：現実的な合成オーバーサンプリングのための因果プロトタイプ注意アプローチ",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "CPAC",
+    "datasets": [],
+    "what": "クレジットカード取引の不正検知における極端なクラス不均衡に対し、GANやVAEによる少数クラスの合成サンプル生成に頼るだけでなく、プロトタイプ注意機構で潜在空間のクラス分離を改善する解釈可能な分類器CPACを提案し、VAE-GANのエンコーダと組み合わせている。",
+    "whatEn": "Proposes the Causal Prototype Attention Classifier (CPAC), an interpretable prototype-attention architecture coupled with a VAE-GAN encoder, aiming to improve latent class separation for credit card fraud detection beyond post-hoc synthetic oversampling of minority-class samples.",
+    "novel": "著者らは、合成サンプルを後から追加するのではなく、クラスを意識したプロトタイプ注意により潜在空間を直接形成する、分類器主導の潜在表現学習を主張している。SMOTEや最新の生成モデルとの比較も行い、CPACを用いた場合の潜在空間の分離とF1スコアの改善を報告している。",
+    "novelEn": "The authors claim novelty in classifier-guided latent shaping with CPAC, which moves beyond post-hoc sample augmentation to improve latent cluster separation for fraud detection.",
+    "method": "プロトタイプに基づく注意機構を用いるCPACを、変分オートエンコーダと敵対的生成ネットワークを組み合わせたVAE-GANのエンコーダに接続し、クラスを意識した潜在クラスタリングを促進する。CPACを用いた潜在分類器の有無の両方のモデルを、SMOTEや生成モデルによるオーバーサンプラーと比較する。",
+    "methodEn": "Couples the CPAC prototype-attention classifier with the encoder of a VAE-GAN to promote class-aware latent clustering; models with and without CPAC-based latent classifiers are compared against SMOTE and state-of-the-art generative oversamplers.",
+    "validation": "CPACを用いたモデルは、F1スコア93.74%、再現率92.85%を達成し、潜在クラスタの分離も改善したと報告している。さらに、アブレーション研究と可視化により、分類器主導の表現学習の利点と限界を検討している。",
+    "validationEn": "The CPAC-augmented models report an F1-score of 93.74% and recall of 92.85%, along with improved latent cluster separation; ablation studies and visualizations are said to examine the benefits and limitations of classifier-driven representation learning.",
+    "discussion": "アブストラクトには、使用したデータセットの名称や規模、ベースラインの具体的な数値、分類器主導の表現学習の具体的な限界の記載はない。限界についてはアブレーション研究で検討されたとのみ述べられている。",
+    "discussionEn": "The abstract does not name the dataset or give its size, specific baseline figures, or the concrete limitations of classifier-driven representation learning, which it says are examined in ablation studies.",
+    "abstractJa": "現実世界のデータにおける極端なクラス不均衡と、不正と正常な活動を分ける、しばしば微妙なパターンのために、クレジットカードの不正取引の検出は依然として大きな課題である。既存研究は一般に、GAN、VAE（変分オートエンコーダ）、またはハイブリッド生成モデルなどの手法を用いて少数クラスの合成サンプルを生成することでこれに対処しようとしている。しかしながら、これらの手法は、特に少数クラスのデータのみに適用された場合、過信した分類器や潜在クラスタの分離不良をもたらす傾向があり、最終的に現実世界での検出性能を制限している。本研究では、プロトタイプに基づく注意機構を通じてクラスを意識したクラスタリングと潜在空間構造の改善を促進する、解釈可能なアーキテクチャであるCausal Prototype Attention Classifier（CPAC）を提案する。さらに、事後的なサンプル拡張を超えて潜在クラスタの分離を改善するため、変分オートエンコーダ-敵対的生成ネットワーク（VAE-GAN）のエンコーダとこれを組み合わせる。CPACを用いたモデルを、SMOTEなどの従来のオーバーサンプラーや、CPACベースの潜在分類器の有無にかかわらず最新の生成モデルと比較した。結果は、CPACによる分類器誘導の潜在形状化が優れた性能を示すことを示しており、F1スコア93.74%、再現率92.85%を達成するとともに、潜在クラスタ分離の改善をもたらす。さらなるアブレーション研究と可視化により、不正検知のための分類器主導の表現学習の利点と限界について、より深い洞察が得られる。本研究のコードベースは以下のリンクで公開されている：https://github.com/claudiunderthehood/VAEGAN-CPAC.git。",
+    "nextReads": [
+      {
+        "label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)",
+        "id": null
+      },
+      {
+        "label": "Auto-Encoding Variational Bayes (2013)",
+        "id": "1312.6114"
+      },
+      {
+        "label": "Generative Adversarial Nets (2014)",
+        "id": "1406.2661"
+      }
+    ]
+  },
+  "2507.14677v1": {
+    "titleJa": "グラフ異常検知におけるグラフ対照学習の再検討：構造的不均衡の観点から",
+    "domain": "structured",
+    "setting": null,
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "AD-GCL",
+    "datasets": [],
+    "what": "べき乗則の次数分布をもつ実ネットワークにおいて、既存のグラフ対照学習（GCL）ベースの異常検知は次数の低い末端ノードの異常を捉えにくいという構造的不均衡の問題に対し、隣接ノードの剪定と異常を導く近傍補完を組み合わせるAD-GCLを提案している。",
+    "whatEn": "Proposes AD-GCL, a graph contrastive learning framework for anomaly detection that addresses structural imbalance in power-law networks, aiming to detect low-degree tail anomalies as well as head anomalies through neighbor pruning, tail-to-head alignment, and anomaly-guided neighbor completion.",
+    "novel": "著者らは、グラフ異常検知の構造的不均衡に対する頑健性を検討した研究はほとんどないと指摘し、ヘッドノードのノイズ辺の除去、末端ノードの近傍補完、元グラフと拡張グラフの一貫性損失を組み合わせたAD-GCLにより、ヘッド異常と末端異常の双方を検出できることを主張している。",
+    "novelEn": "The authors note that the robustness of graph anomaly detection to structural imbalance has received little scrutiny, and claim that AD-GCL, combining neighbor pruning, anomaly-guided neighbor completion, and view-consistency losses, detects both head and tail anomalies.",
+    "method": "ヘッドノードのノイズ辺を剪定し、ヘッドノードを偽造された末端ノードに整合させることで真の末端ノードの検出を促進する。さらに、異常を導く近傍補完により末端ノードの受容野を拡大し、元グラフと拡張グラフの間で視点内・視点間の一貫性損失を導入して表現を強化する。",
+    "methodEn": "Prunes noisy edges of head nodes, aligns head nodes with forged tail nodes to help detect genuine tail nodes, enlarges tail nodes' receptive fields through anomaly-guided neighbor completion, and adds intra- and inter-view consistency losses between original and augmented graphs.",
+    "validation": "複数のデータセットにおいて、全体、ヘッドノード、末端ノードのそれぞれについて性能を評価し、ヘッド異常と末端異常の双方の検出においてAD-GCLが包括的な優位性を示したと報告している。",
+    "validationEn": "Performance is evaluated on multiple datasets for all nodes, head nodes, and tail nodes separately; the authors report that AD-GCL shows comprehensive advantages in detecting both head and tail anomalies.",
+    "discussion": "アブストラクトには、使用したデータセットの名称、比較対象の手法、具体的な評価指標の数値、ハイパーパラメータや計算コストの記載はない。",
+    "discussionEn": "The abstract does not name the datasets or baselines, report metric values, or describe hyperparameters or computational cost.",
+    "abstractJa": "対照学習（GCL）の優位性により、より強力なリスク警告システムのための異常検知タスクへの応用が進んでいる。しかし残念ながら、既存のGCLベースのモデルは、全体的な検出性能を過度に重視する一方で、べき乗則の次数分布に従う多くの実世界ネットワークにとって問題となる構造的不均衡に対する頑健性を軽視する傾向がある。特に、GCLベースの手法は末端異常（次数の低い異常ノード）を捉えられない可能性がある。これは現在の異常検知アルゴリズムの安全性と頑健性に関する懸念を生じさせ、様々な現実的な高リスクシナリオにおける適用可能性を妨げている。我々の知る限り、構造的不均衡に対するグラフ異常検知の頑健性に関する研究は、ほとんど精査されていない。上記の課題に対処するため、本論文はAD-GCLと名付けた新しいGCLベースのフレームワークを提示する。このフレームワークは、ヘッドノードのノイズエッジを除去し、偽造された末端ノードへの整合によって真の末端ノードの検出を促進する近傍剪定戦略を考案する。さらにAD-GCLは、潜在的な近傍を積極的に探索し、異常を導く近傍補完を通じて末端ノードの受容野を拡大する。加えて、表現を強化するため、元のグラフと拡張グラフの視点内・視点間の一貫性損失を導入する。全体、ヘッド、末端ノードについて複数のデータセットで評価を行い、ヘッド異常と末端異常の双方を検出する上でのAD-GCLの包括的な優位性を検証する。",
+    "nextReads": [
+      {
+        "label": "Graph Contrastive Learning with Augmentations (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Graph Contrastive Representation Learning (2020)",
+        "id": null
+      },
+      {
+        "label": "Semi-Supervised Classification with Graph Convolutional Networks (2016)",
+        "id": "1609.02907"
+      }
+    ]
+  },
+  "2507.14625v2": {
+    "titleJa": "VTarbel：検知器強化型垂直連合学習に対する、最小限の知識による標的ラベル攻撃",
+    "domain": "general",
+    "setting": null,
+    "task": "標的型ラベル攻撃",
+    "taskEn": "Targeted Label Attack",
+    "proposedMethod": "VTarbel",
+    "datasets": [],
+    "what": "垂直連合学習（VFL）において、受動的な当事者が推論時に入力を摂動させて敵対者の選んだラベルへの誤分類を誘導し、かつ異常検知器を回避する二段階の標的ラベル攻撃VTarbelを提案している。",
+    "whatEn": "Introduces VTarbel, a two-stage minimal-knowledge attack on detector-enhanced vertical federated learning (VFL) that perturbs a passive party's inputs to force targeted misclassification while evading anomaly detectors.",
+    "novel": "著者らは、VFLに対する既存の標的ラベル攻撃が、VFLモデルの出力へのアクセスといった非現実的な仮定に依存し、実システムに配備される異常検知器を無視している点を指摘している。そのうえで、最小限の知識で検知器を回避するよう明示的に設計された攻撃フレームワークを主張している。",
+    "novelEn": "The authors note that existing targeted label attacks on VFL rely on unrealistic assumptions such as access to model outputs and ignore deployed anomaly detectors; they claim VTarbel is explicitly designed to evade detector-enhanced VFL with minimal knowledge.",
+    "method": "準備段階では、最大平均差異（MMD）で選んだ少数の高表現力サンプルをVFLプロトコルに提出して予測ラベルを収集し、それを疑似ラベルとして、ローカル特徴量上で推定検知器と代理モデルを学習する。攻撃段階では、これらのモデルが残りのサンプルに対する勾配ベースの摂動を導き、標的誤分類を誘発しつつ検知を回避する敵対的事例を生成する。",
+    "methodEn": "In a preparation stage, the attacker selects a minimal set of high-expressiveness samples via maximum mean discrepancy, queries the VFL protocol for predicted labels, and trains an estimated detector and surrogate model on local features; in the attack stage, these guide gradient-based perturbations of the remaining samples.",
+    "validation": "4種類のモデルアーキテクチャ、7つのマルチモーダルデータセット、2つの異常検知器を用いて評価し、すべての設定で4つの最新ベースラインを上回り、検知を回避し、3種類の代表的なプライバシー保護防御に対しても有効性を保ったと報告している。",
+    "validationEn": "Evaluated across four model architectures, seven multimodal datasets, and two anomaly detectors, VTarbel is reported to outperform four state-of-the-art baselines, evade detection in all settings, and remain effective against three privacy-preserving defenses.",
+    "discussion": "アブストラクトは、堅牢で攻撃を意識した防御策の必要性を指摘しているが、具体的な防御手法は示していない。攻撃者が必要とする「最小限」の知識の範囲、検知器の種類の詳細、攻撃の計算コストは記載されていない。",
+    "discussionEn": "The abstract calls for robust attack-aware defenses but does not propose one. It does not detail the exact knowledge the attacker needs beyond minimal, the specific detector types, or the computational cost of the attack.",
+    "abstractJa": "垂直連合学習（VFL）は、生データを共有することなく、互いに素な特徴を持つ複数の当事者が協調してモデルを学習することを可能にする。VFLのプライバシー脆弱性は広く研究されてきた一方、その安全性への脅威、特に標的ラベル攻撃については十分に検討されていない。このような攻撃では、受動的な当事者が推論時に入力を摂動させ、敵対者が選んだラベルへの誤分類を強制する。既存の手法は、VFLモデルの出力へのアクセスなどの非現実的な仮定に依存し、現実のシステムに配備された異常検知器を無視している。このギャップを埋めるため、我々は検知器強化型VFL推論を回避するように明示的に設計された、二段階の最小知識攻撃フレームワークVTarbelを導入する。準備段階では、攻撃者は最大平均差異を用いて最小限の高表現力サンプル集合を選び、それらをVFLプロトコルに提出して予測ラベルを収集し、これらの疑似ラベルを用いてローカル特徴量上で推定検知器と代理モデルを学習する。攻撃段階では、これらのモデルが残りのサンプルに対する勾配ベースの摂動を導き、標的誤分類を誘発しつつ検知を回避する敵対的事例を生成する。我々はVTarbelを実装し、4種類のモデルアーキテクチャ、7つのマルチモーダルデータセット、2つの異常検知器に対して評価した。すべての設定において、VTarbelは4つの最新のベースラインを上回り、検知を回避し、3つの代表的なプライバシー保護防御に対しても有効性を保持する。これらの結果は、現在のVFL配備における重大な安全上の死角を明らかにし、堅牢で攻撃を意識した防御策の緊急の必要性を強調している。",
+    "nextReads": [
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2016)",
+        "id": "1602.05629"
+      },
+      {
+        "label": "Practical Secure Aggregation for Privacy-Preserving Machine Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "Vertical Federated Learning: Concepts, Advances and Challenges (2022)",
+        "id": null
+      }
+    ]
+  }
+}
