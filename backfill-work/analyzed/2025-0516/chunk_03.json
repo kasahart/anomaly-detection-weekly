@@ -1,0 +1,286 @@
+{
+  "2505.09264v1": {
+    "titleJa": "わずか1枚の正常画像プロンプトで多クラス異常を検知する学習",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "マルチクラス異常検知",
+    "taskEn": "Multi-Class Anomaly Detection",
+    "proposedMethod": "OneNIP",
+    "datasets": [
+      "MVTec",
+      "BTAD",
+      "VisA"
+    ],
+    "what": "単一モデルで多クラス異常を検知する統一型再構成ネットワークが正常・異常とも過剰再構成したり低解像度潜在空間でセグメンテーション精度を落としたりする課題に対し、1枚の正常画像プロンプトのみを用いて正常特徴の再構成と異常特徴の復元を行い、さらに教師ありリファイナで高精度な異常セグメンテーションを実現する手法OneNIPを提案する研究である。",
+    "whatEn": "This paper proposes OneNIP (One Normal Image Prompt) for unified multi-class anomaly detection, reconstructing normal features and restoring anomalous ones using just one normal image prompt alongside a supervised pixel-level error refiner.",
+    "novel": "著者らは、従来の自己注意再構成型統一ADモデルと異なり、わずか1枚の正常画像プロンプトだけで異常領域の復元・再構成を可能にした点と、実正常画像および合成異常画像を用いて再構成誤差を回帰する教師ありリファイナによる画素レベル異常セグメンテーションの大幅改善を新規性として主張している。",
+    "novelEn": "The authors claim novelty in enabling unified multi-class reconstruction and anomaly restoration from a single normal image prompt (OneNIP) and introducing a supervised error-regression refiner trained on real normal and synthetic anomaly images.",
+    "method": "わずか1枚の正常画像プロンプトを用いてターゲット画像の正常特徴を再構成し異常特徴を正常状態へ復元するとともに、実正常画像と合成異常画像を用いて再構成誤差を回帰する教師ありリファイナ（supervised refiner）により高精細な画素レベル異常セグメンテーションを実行する（OneNIP）。",
+    "methodEn": "OneNIP uses a single normal image prompt to guide normal feature reconstruction and anomaly restoration, followed by a supervised refiner that regresses reconstruction errors using real normal and synthesized anomalous images for high-resolution segmentation.",
+    "validation": "MVTec、BTAD、およびVisAの3つの産業異常検知ベンチマークで評価し、既存の統一型・従来型異常検知手法を上回る性能を達成したと報告している。",
+    "validationEn": "Evaluated on MVTec, BTAD, and VisA, OneNIP is reported to outperform previous unified multi-class and single-class anomaly detection methods.",
+    "discussion": "1枚の正常画像プロンプト選定による性能変動や合成異常生成法の詳細、および具体的なAUROC・PRO・F1数値はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Sensitivity to the choice of single normal prompt image, anomaly synthesis details for the refiner, and quantitative AUROC/PRO metrics are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "自己注意Transformerを用いた教師なし再構成ネットワークは、単一モデルによるマルチクラス（統一）異常検知において最先端の性能を達成している。しかし、これらの自己注意再構成モデルは主にターゲット特徴上で動作するため、文脈との高い整合性により正常特徴と異常特徴の双方が完璧に再構成されてしまい、異常の検知失敗につながる可能性がある。さらに、これらのモデルは低空間解像度の潜在空間で再構成を行うため、不正確な異常セグメンテーションを生成することが多い。統一異常検知の汎化性を高めつつ再構成モデルが高い効率性を享受できるようにするため、我々はわずか1枚の正常画像プロンプト（One Normal Image Prompt: OneNIP）のみで正常特徴を再構成し異常特徴を復元する簡潔かつ効果的な手法を提案する。先行研究とは対照的に、OneNIPは初めてわずか1枚の正常画像プロンプトだけで異常を再構成または復元することを可能にし、統一異常検知性能を効果的に押し上げる。さらに、実正常画像と合成異常画像の双方を用いて再構成誤差を回帰する教師ありリファイナ（supervised refiner）を提案し、これによりピクセルレベルの異常セグメンテーションが大幅に改善される。OneNIPはMVTec、BTAD、およびVisAの3つの産業異常検知ベンチマークにおいて従来手法を上回っている。コードおよび事前学習済みモデルは https://github.com/gaobb/OneNIP で公開されている。",
+    "nextReads": [
+      {
+        "label": "UniAD: A Unified Model for Multi-class Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "MetaUAS: Universal Anomaly Segmentation with One-Prompt Meta-Learning (2025)",
+        "id": "2505.09265v1"
+      },
+      {
+        "label": "AdaptCLIP: Adapting CLIP for Universal Visual Anomaly Detection (2025)",
+        "id": "2505.09926v2"
+      }
+    ]
+  },
+  "2505.09263v1": {
+    "titleJa": "異常分類およびセグメンテーションのためのフューショット異常駆動型生成",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "フューショット異常生成・検査",
+    "taskEn": "Few-Shot Anomaly Generation",
+    "proposedMethod": "AnoGen",
+    "datasets": [
+      "MVTec"
+    ],
+    "what": "ノイズや外部データによる異常合成では実異常との意味的ギャップが大きい課題に対し、ごく少数の実異常サンプルから異常分布を埋め込みとして学習して拡散モデルを誘導し、指定物体・バウンディングボックス上に現実的で多様な異常を生成して弱教師あり学習で検知・セグメンテーションを強化する手法AnoGenを提案する研究である。",
+    "whatEn": "This paper proposes Few-Shot Anomaly-Driven Generation (AnoGen), which learns an embedding of real anomaly distributions from just a few anomalous samples, guides diffusion synthesis within bounding boxes, and trains enhanced weakly-supervised detectors built on DRAEM and DesTSeg.",
+    "novel": "著者らは、ごく少数の実異常から異常分布を埋め込みへ注入して拡散モデルをバウンディングボックス条件で制御し実在感のある多様な異常を生成する点と、その生成異常を活用した弱教師あり異常検知により異常分類とセグメンテーション双方を同時改善した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in three-stage few-shot anomaly-driven diffusion generation—injecting anomaly distribution knowledge into a conditioning embedding guided by bounding boxes—and pairing it with a weakly-supervised detection stage.",
+    "method": "第1段階で少数の実異常から異常分布を学習して埋め込みへ注入し、第2段階でその埋め込みとバウンディングボックス条件で拡散モデルを誘導して特定の物体・テクスチャ上に多様な異常を生成する。第3段階で生成異常を用いた弱教師あり異常検知法によりDRAEMやDesTSegを強化する（AnoGen）。",
+    "methodEn": "In three stages, AnoGen embeds the distribution of a few real anomalies, guides a diffusion model with the embedding and bounding boxes to synthesize realistic defects, and trains a weakly-supervised detector atop DRAEM and DesTSeg.",
+    "validation": "MVTecデータセットで評価し、生成された異常が分類とセグメンテーション双方を同時に改善し、セグメンテーションのAU-PR指標においてDRAEMを5.8%、DesTSeg（アブストラクト内表記DseTSeg）を1.5%向上させたと報告している。",
+    "validationEn": "Evaluated on MVTec, AnoGen is reported to improve both classification and segmentation, boosting segmentation AU-PR by 5.8% for DRAEM and 1.5% for DesTSeg.",
+    "discussion": "少数実異常の具体的枚数（ショット数）やバウンディングボックス指定の手間、および未知の完全新規欠陥カテゴリに対する生成汎化限界についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Exact few-shot counts, bounding-box annotation assumptions, and generalization to completely unseen defect morphologies are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "産業検査における異常サンプルの不足のため、異常検知は実用的かつ困難なタスクである。既存の異常検知手法の中には、ノイズや外部データを用いて異常を合成することでこの問題に対処するものがある。しかし、合成異常と実世界の異常の間には常に大きな意味的ギャップが存在し、異常検知における低い性能につながっている。この問題を解決するため、我々はごく少数の実異常のみを用いて拡散モデルを誘導し、現実的で多様な異常を生成することで異常検知モデルの訓練に資するフューショットAnomaly-driven Generation（AnoGen）手法を提案する。具体的には、我々の研究は3つの段階に分かれる。第1段階では、与えられた少数の実異常に基づいて異常分布を学習し、学習した知識を埋め込み表現に注入する。第2段階では、この埋め込みと与えられたバウンディングボックスを用いて拡散モデルを誘導し、特定の物体（またはテクスチャ）上に現実的で多様な異常を生成する。最終段階では、生成された異常を用いてより強力なモデルを訓練するための弱教師あり異常検知手法を提案する。我々の手法はDRAEMおよびDesTSegを基盤モデルとして構築され、広く使われている産業異常検知データセットMVTec上で実験を実施する。実験は、生成された異常が異常分類およびセグメンテーション双方のタスクにおけるモデル性能を同時に効果的に向上させることを実証しており、例えばDRAEMおよびDseTSegはセグメンテーションタスクのAU-PR指標においてそれぞれ5.8%および1.5%の改善を達成した。コードおよび生成された異常データは https://github.com/gaobb/AnoGen で公開されている。",
+    "nextReads": [
+      {
+        "label": "SeaS: Few-shot Industrial Anomaly Image Generation with Separation and Sharing Fine-tuning (2024)",
+        "id": "2410.14987v3"
+      },
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2505.09129v1": {
+    "titleJa": "WSCIF：監視キーフレームにおける戦術的異常検知のための弱教師あり色知能フレームワーク",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "監視映像キーフレーム異常検知",
+    "taskEn": "Surveillance Keyframe AD",
+    "proposedMethod": "WSCIF",
+    "datasets": [],
+    "what": "ラベルや訓練用映像データへアクセスできない機微かつリソース制約のある戦術監視ミッション向けに、教師なしKMeansクラスタリングとRGBチャネルヒストグラムモデリングを融合してキーフレーム内の構造異常および色彩急変信号を検知する軽量枠組みWSCIFを提案する研究である。",
+    "whatEn": "This paper proposes WSCIF, a lightweight color-feature anomaly detection framework for sensitive, resource-constrained surveillance keyframes that fuses unsupervised KMeans clustering and RGB channel histogram modeling to detect structural and color-mutation anomalies.",
+    "novel": "著者らは、深層モデルの展開や学習データ取得が不可能な戦場・戦術映像インテリジェンス環境において、色彩特徴を低意味戦場信号キャリアとして位置づけ、教師なしKMeansとRGBヒストグラムモデリングの複合で高エネルギー光源や反射干渉・標的出現を軽量検知できる点を貢献としている。",
+    "novelEn": "The authors frame their contribution as leveraging color features as low-semantic tactical signals via unsupervised KMeans clustering and RGB histogram modeling when labeled training data and heavy deep models are infeasible.",
+    "method": "監視映像のキーフレームに対して教師なしKMeansクラスタリングとRGBチャネルヒストグラムモデリングを融合適用し、高エネルギー光源や標的出現、反射干渉などの構造的異常および色変異信号を軽量に複合検知する（WSCIF）。",
+    "methodEn": "WSCIF combines unsupervised KMeans clustering with RGB channel histogram modeling on surveillance keyframes to jointly detect structural anomalies and abrupt color-mutation signals.",
+    "validation": "アフリカ諸国で撮影された作戦監視映像を研究サンプルとして検証し、元データへのアクセスがない条件下で高エネルギー光源、標的出現、反射干渉に関連する複数の高異常フレームを特定したと報告している。",
+    "validationEn": "Tested on an operational surveillance video from an African country without raw training-data access, WSCIF successfully flagged anomalous frames involving high-energy light sources, target appearances, and reflective interference.",
+    "discussion": "論文タイトルに「弱教師あり（Weakly-Supervised）」とある一方、アブストラクト本文ではラベルなし環境での教師なしKMeansおよびRGBヒストグラム融合として記述されている点に留意が必要で、また定量的評価指標（AUC等）は記載されていない。",
+    "discussionEn": "While titled 'Weakly-Supervised', the abstract describes unlabeled operation fusing unsupervised KMeans clustering and RGB histogram modeling without original training data; quantitative benchmark metrics (e.g., AUC) are omitted.",
+    "abstractJa": "ラベルがなくデータ活用が不可能な映像インテリジェンス環境における高リスクセキュリティタスクへの従来型深層学習モデルの展開は、重大な課題に直面している。本論文では、リソース制約がありデータ機微性の高い条件下で潜在的脅威イベントを迅速に特定・解釈することを目指し、機微度の高い戦術ミッションにおける監視映像クリップ向けの色特徴に基づく軽量異常検知フレームワークを提案する。本手法は教師なしKMeansクラスタリングとRGBチャネルヒストグラムモデリングを融合し、キーフレームにおける構造的異常および色変異信号の複合検知を実現する。実験ではアフリカのある国で発生した作戦監視映像を研究サンプルとして取り上げ、元データにアクセスできない条件下で高エネルギー光源、標的の存在、および反射干渉に関連する複数の高度に異常なフレームの特定に成功した。結果は、本手法が強力な展開可能性と戦術的解釈価値を備え、戦術的暗殺警告、不審物スクリーニング、および環境激変監視に効果的に利用できることを示している。本研究は低意味的な戦場信号キャリアとしての色特徴の重要性を強調しており、その戦場知能知覚能力は今後グラフニューラルネットワークおよび時間モデリングと組み合わせることでさらに拡張される予定である。",
+    "nextReads": [
+      {
+        "label": "Video Anomaly Detection with Structured Keywords (2025)",
+        "id": "2503.10653v1"
+      },
+      {
+        "label": "Low-Latency Video Anonymization for Crowd Anomaly Detection: Privacy Versus Performance (2024)",
+        "id": "2410.18717v2"
+      },
+      {
+        "label": "Color Histogram and Clustering Approaches for Video Keyframe Anomaly Detection (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2505.08882v1": {
+    "titleJa": "交通安全向上のためのリアルタイム通知システムを備えた知能型路面異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "路面異常検出",
+    "taskEn": "Road Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "交通事故の要因となる路面のポットホールや亀裂（亀甲状・横断・縦断亀裂）を低減するため、カメラ付きRaspberry Piと深層学習モデルを用いて路面異常の検出・サイズ分類・リアルタイム計数を行い、クラウド経由で自治体や近隣車両へ即時警報を送信するシステムを開発した研究である。",
+    "whatEn": "This study develops a real-time road anomaly detection and notification system using a Raspberry Pi, camera module, deep learning model, and cloud service to detect, size-classify, and count potholes and cracks while alerting authorities and nearby vehicles.",
+    "novel": "著者らは、カメラ搭載エッジ端末（Raspberry Pi）上の深層学習による路面損傷（ポットホールや各種亀裂）のリアルタイム検出・サイズ分類・計数機能と、クラウド通知および重大異常時の周辺車両への即時警報配信を一体化したシステム実装を貢献としている。",
+    "novelEn": "The authors frame their contribution as integrating real-time edge deep-learning detection, sizing, and counting of potholes and multiple crack types with cloud reporting and V2V/nearby-vehicle hazard broadcasting.",
+    "method": "Raspberry Pi、カメラモジュール、深層学習モデル、ノートPC、およびクラウドサービスを用いてシステムを実装・エミュレートし、カメラ映像からポットホールおよび各種亀裂（ワニ皮状・横断・縦断）をリアルタイムに検出・サイズ分類・計数してクラウド通知と周辺車両への警報放送を行う。",
+    "methodEn": "Emulated using a Raspberry Pi, camera module, deep learning detector, laptop, and cloud backend, the system detects and size-classifies potholes and cracks in real time, counting anomalies and broadcasting severe hazard alerts.",
+    "validation": "Raspberry Piとカメラモジュール等を用いたシステムエミュレーションの構築を報告しているが、アブストラクト内には使用した深層学習モデル名、学習データセット、検出精度や遅延などの定量数値は記載されていない。",
+    "validationEn": "While describing a hardware/cloud emulation setup, the abstract does not report specific deep learning model architectures, datasets, detection accuracy, or end-to-end latency numbers.",
+    "discussion": "夜間・雨天・路面濡れなどの悪天候下でのカメラ検出性能や通信遅延、および学習データの構築方法はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Detection performance under night or wet-weather conditions, communication latencies, and training dataset details are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "本研究は交通安全性、とりわけ道路上の安全性を向上させることを目的としている。ポットホールや亀裂などの路面損傷異常は、事故の重大かつ反復的な原因として浮上している。この問題に取り組み道路安全を向上させるため、ポットホールや亀裂（例：ワニ皮状亀裂、横断亀裂、縦断亀裂）を検知し、そのサイズを分類し、当局による適切な措置のためにこのデータをクラウドへ送信する包括的システムが開発された。本システムはまた、道路上で重大な異常が検知された場合に近隣の車両へ警告を発する警告信号もブロードキャストする。さらに、本システムはリアルタイムで路面異常を計数することができる。これはRaspberry Pi、カメラモジュール、深層学習モデル、ノートPC、およびクラウドサービスを利用してエミュレートされている。この革新的なソリューションを展開することは、ポットホールや亀裂の存在について関係当局と運転者に通知して行動を促すことで道路安全を先制的に高め、それによってこの蔓延する道路上の危険から生じる潜在的事故を緩和し、地域社会全体のより安全な道路環境につながることを目指している。",
+    "nextReads": [
+      {
+        "label": "Road Damage Detection and Classification Using Deep Neural Networks (2018)",
+        "id": null
+      },
+      {
+        "label": "Edge AI for Real-Time Pothole and Road Crack Detection: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "STEAD: Spatio-Temporal Efficient Anomaly Detection for Time and Compute Sensitive Applications (2025)",
+        "id": "2503.07942v1"
+      }
+    ]
+  },
+  "2505.08639v1": {
+    "titleJa": "共形手法と変分ベイズ適応フィルタリングによる頑健な屋内測位",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "共形外れ値検出・屋内測位",
+    "taskEn": "Conformal Outlier Detection",
+    "proposedMethod": "COD",
+    "datasets": [],
+    "what": "非ガウス雑音や観測外れ値がカルマンフィルタの精度を損なう屋内測位において、変分ベイズ（VB）パラメータ学習による時変不確実性適応、Huber M推定による軽微な外れ値抑制、および動的閾値と誤警報率保証を与える共形外れ値検出（COD）を階層統合した枠組みを提案する研究である。",
+    "whatEn": "This paper proposes a hierarchical indoor localization framework uniting Variational Bayesian (VB) noise adaptation, Huber M-estimation robust filtering, and sliding-window Conformal Outlier Detection (COD) with user-controlled false-alarm guarantees.",
+    "novel": "著者らは、VB推論・Huberフィルタリング・動的較正閾値付きCODを階層統合した点に加え、Huberベースカルマンフィルタ共分散行列の半正定値性とスライディングウィンドウ共形予測のカバレッジ保証を理論的に証明した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in hierarchically combining VB inference, Huber robust filtering, and Conformal Outlier Detection (COD), backed by theoretical proofs of covariance positive semidefiniteness and sliding-window conformal coverage.",
+    "method": "第1に変分ベイズ（VB）推論で状態と雑音パラメータを同時推定して時変不確実性に適応し、第2にHuberベース頑健フィルタで軽度な外れ値を抑え、第3にスライディングウィンドウ共形外れ値検出（COD）で動的較正閾値を設定してユーザー制御可能な誤警報率保証の下で外れ値を除去する。",
+    "methodEn": "VB inference jointly adapts state and noise parameters, Huber M-estimation dampens mild outliers while preserving Gaussian efficiency, and sliding-window Conformal Outlier Detection (COD) dynamically calibrates thresholds with controlled false-alarm bounds.",
+    "validation": "地磁気フィンガープリントデータセットでの実験により、フィンガープリント照合精度が81.25%から93.75%へ向上し、測位誤差が0.62〜6.87mから0.03〜0.35mへ低減するとともに、非ガウス雑音・外れ値条件下での一貫した頑健性を示したと報告している。",
+    "validationEn": "Experiments on geomagnetic fingerprint datasets improve matching accuracy from 81.25% to 93.75% and cut positioning error from 0.62–6.87 m to 0.03–0.35 m under non-Gaussian noise and outliers.",
+    "discussion": "地磁気以外のUWB・Wi-Fi測位データへの実験適用結果や極端なバースト外れ値率に対する較正ウィンドウ長の選定感度についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Evaluations on non-geomagnetic modalities (e.g., UWB or Wi-Fi) and sensitivity of sliding-window calibration length under dense burst outliers are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "屋内測位はIoT応用にとって不可欠であるが、非ガウス雑音、環境干渉、および観測外れ値といった課題が従来手法の頑健性を阻害している。カルマンフィルタとその変種を含む既存アプローチは、ガウス仮定や静的閾値に依存することが多く、動的環境における適応性を制限している。本論文では、これらの制限に対処するため、変分ベイズ（VB）パラメータ学習、Huber M推定、および共形外れ値検出（Conformal Outlier Detection: COD）を統合した階層的頑健フレームワークを提案する。第1に、VB推論が状態と雑音パラメータを同時推定し、時変の不確実性へ適応する。第2に、Huberベース頑健フィルタリングがガウス効率性を保ちつつ軽微な外れ値を抑制する。第3に、CODが動的に較正された閾値を介して外れ値検出の統計的保証を提供し、ユーザー制御可能な誤警報率を保証する。理論的には、Huberベースカルマンフィルタリング共分散の半正定値性およびスライディングウィンドウ共形予測のカバレッジを証明する。地磁気フィンガープリントデータセットでの実験は大幅な改善を実証しており、フィンガープリント照合精度は81.25%から93.75%へと向上し、測位誤差は0.62〜6.87 mから0.03〜0.35 mへと減少した。比較研究はさらに本フレームワークの頑健性を検証しており、非ガウス雑音および外れ値条件下での一貫した性能向上を示している。",
+    "nextReads": [
+      {
+        "label": "Adaptive Robot Localization with Ultra-wideband Novelty Detection (2025)",
+        "id": "2505.05903v1"
+      },
+      {
+        "label": "Conformal Anomaly Detection for Time Series (2021)",
+        "id": null
+      },
+      {
+        "label": "Variational Bayesian Adaptive Kalman Filter (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2505.08610v2": {
+    "titleJa": "neuralGAM：一般化加法ニューラルネットワークを当てはめるためのRパッケージ",
+    "domain": "general",
+    "setting": null,
+    "task": "解釈可能ニューラルモデル",
+    "taskEn": "Interpretable Neural Modeling",
+    "proposedMethod": "neuralGAM",
+    "datasets": [],
+    "what": "異常検知、コンピュータ支援疾患検出、自然言語処理等で広く使われるニューラルネットワークのブラックボックス性を解消するため、一般化加法モデル（GAM）に基づき各特徴量の出力への寄与を独立したニューラルネットワークで推定して高精度と解釈可能性を両立するRパッケージneuralGAMを紹介する論文である。",
+    "whatEn": "This paper introduces neuralGAM, an R package implementing Generalized Additive Neural Networks that fits an independent neural network per feature to estimate individual feature contributions across tasks like anomaly detection, disease detection, and NLP.",
+    "novel": "著者らは、ネットワークアーキテクチャに制約を課さずに一般化加法モデル（GAM）の枠組みで各特徴量の寄与を個別のニューラルネットワークとして柔軟に学習・可視化できるRパッケージneuralGAMを開発・提供した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as providing a flexible, architecture-agnostic R package (neuralGAM) that learns Generalized Additive Neural Networks to expose exact per-feature contributions.",
+    "method": "一般化加法モデル（GAM）に基づくニューラルネットワークトポロジを採用し、各入力特徴量が出力変数へ与える寄与を個別のニューラルネットワークで推定することで、予測精度と解釈可能性を兼ね備えた深層学習モデルを学習するRパッケージとして実装している（neuralGAM）。",
+    "methodEn": "Implemented as an R package, neuralGAM models each feature's contribution to the output via an independent neural network within a Generalized Additive Model structure without restricting network architecture.",
+    "validation": "合成データ例および実データ例の双方を用いてneuralGAMパッケージの使用法を例示しているが、アブストラクト内には特定の異常検知ベンチマークや定量的な比較数値は報告されていない。",
+    "validationEn": "Usage is illustrated on synthetic and real data examples, though specific anomaly-detection benchmarks and quantitative performance comparisons are not reported in the abstract.",
+    "discussion": "純粋な加法モデル構造に基づくため高次の特徴間交互作用を明示的にモデル化しない点や、高次元特徴データに対するスケーリング特性はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Handling of higher-order feature interactions under an additive topology and scaling to high-dimensional feature spaces are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "今日、ニューラルネットワークは異常検知、コンピュータ支援疾患検出、あるいは自然言語処理といった様々なタスクにおいて最も効果的な手法の1つとみなされている。しかし、これらのネットワークはどのように意思決定を行っているかの理解を困難にする「ブラックボックス」問題に悩まされている。この問題を解決するため、neuralGAMと呼ばれるRパッケージを導入する。このパッケージは一般化加法モデル（GAM）に基づくニューラルネットワークトポロジを実装しており、出力変数に対する各特徴量の寄与を推定するために独立したニューラルネットワークを当てはめることができ、高精度かつ解釈可能な深層学習モデルをもたらす。neuralGAMパッケージはニューラルネットワークアーキテクチャにいかなる制約も課さない一般化加法ニューラルネットワークを訓練するための柔軟なフレームワークを提供する。我々は合成データ例および実データ例の双方においてneuralGAMパッケージの使用法を例証する。",
+    "nextReads": [
+      {
+        "label": "Neural Additive Models: Interpretable Machine Learning with Neural Nets (NAM) (2021)",
+        "id": null
+      },
+      {
+        "label": "Generalized Additive Models (1990)",
+        "id": null
+      },
+      {
+        "label": "Cybersecurity threat detection based on a UEBA framework using Deep Autoencoders (2025)",
+        "id": "2505.11542v2"
+      }
+    ]
+  },
+  "2505.08604v1": {
+    "titleJa": "マルチエグジットクラス活性化マップと特徴マスキングを用いた医用画像における教師なし分布外検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "医用画像分布外検知",
+    "taskEn": "Medical OOD Detection",
+    "proposedMethod": "MECAM",
+    "datasets": [
+      "ISIC19",
+      "PathMNIST",
+      "RSNA Pneumonia",
+      "HeadCT",
+      "iSUN"
+    ],
+    "what": "分布内（ID）画像ではクラス活性化マップ（CAM）が予測関連領域に集中する一方OOD画像では焦点が定まらない性質に着目し、複数深度のマルチエグジットCAMの反転マスクで入力画像を遮蔽した際の特徴変化量の差からOODを判定する教師なし手法MECAMを提案する研究である。",
+    "whatEn": "This paper proposes MECAM, an unsupervised medical OOD detection framework using Multi-Exit Class Activation Maps and inverted-CAM input masking, leveraging the observation that ID feature representations shift far more under inverted-CAM masking than OOD inputs.",
+    "novel": "著者らは、反転CAMで画像をマスクした際にID特徴が大きく変化する一方OOD特徴は変化が乏しいという着想と、複数深度・解像度のCAMを組み合わせるマルチエグジットネットワークを統合して大域・局所特徴を捉える教師なし医用OOD検知枠組みMECAMを新規性として主張している。",
+    "novelEn": "The authors claim novelty in differentiating ID from OOD inputs via representation shifts under inverted-CAM image masking across multi-exit CAMs of varying depths and resolutions.",
+    "method": "異なる解像度・深度からクラス活性化マップ（CAM）を出力するマルチエグジットネットワークを用いて大域的および局所的特徴表現を捉え、生成したCAMを反転したマスクで入力画像をマスキングした前後での特徴表現の変化量の違いを基準としてOODサンプルを識別する（MECAM）。",
+    "methodEn": "MECAM extracts multi-exit CAMs across network depths and resolutions to capture global and local relevance, masks inputs with inverted CAMs, and detects OOD samples from their weaker feature-representation change compared to ID inputs.",
+    "validation": "ISIC19およびPathMNISTをIDデータセットとし、RSNA Pneumonia、COVID-19、HeadCTの3つの医用OODデータセットと自然画像OODデータセットiSUNに対して検証し、最先端OOD検知手法と比較して有効性を実証したと報告している。",
+    "validationEn": "Evaluated on ISIC19 and PathMNIST ID datasets against RSNA Pneumonia, COVID-19, HeadCT, and iSUN OOD sets, MECAM is reported to outperform state-of-the-art OOD baselines.",
+    "discussion": "マルチエグジットCAMの生成およびマスク済み画像に対する再推論に伴う計算コスト増大や具体的なAUROC・FPR95数値についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Extra inference overhead from computing multi-exit CAMs and re-evaluating masked images, along with exact numerical AUROC/FPR95 results, are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "分布外（OOD）検知は、医用画像応用における深層学習モデルの信頼性を確保するために不可欠である。本研究は、分布内（ID）データのクラス活性化マップ（CAM）がモデルの予測に高度に関連する領域を強調する傾向があるのに対し、OODデータにはそのような集中した活性化が欠けていることが多いという観察を動機としている。反転したCAMで入力画像をマスキングすることで、IDデータの特徴表現はOODデータの特徴表現と比較してより実質的な変化を受け、識別のための頑健な基準を提供する。本論文では、マルチエグジットCAMおよび特徴マスキングを活用する新規の教師なしOOD検知フレームワーク、Multi-Exit Class Activation Map（MECAM）を導入する。異なる解像度と深度からのCAMを組み合わせるマルチエグジットネットワークを利用することで、提案手法は大域的および局所的特徴表現の双方を捕捉し、それによってOOD検知の頑健性を高める。我々はISIC19およびPathMNISTを含む複数のIDデータセット上でMECAMを評価し、RSNA Pneumonia、COVID-19、およびHeadCTの3つの医用OODデータセットと1つの自然画像OODデータセットiSUNに対してその性能を検証した。最先端OOD検知手法との包括的比較により提案アプローチの有効性が検証されている。我々の知見は、医用画像における教師なしOOD検知を進展させる上でのマルチエグジットネットワークと特徴マスキングの可能性を強調しており、臨床実務におけるより信頼性が高く解釈可能なモデルへの道を開いている。",
+    "nextReads": [
+      {
+        "label": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization (2017)",
+        "id": null
+      },
+      {
+        "label": "Delving into Out-of-Distribution Detection with Medical Vision-Language Models (2025)",
+        "id": "2503.01020v1"
+      },
+      {
+        "label": "Revisiting Medical Image Retrieval via Knowledge Consolidation (2025)",
+        "id": "2503.09370v1"
+      }
+    ]
+  },
+  "2505.08489v1": {
+    "titleJa": "新規性検知シナリオにおける分離フォレスト",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "新規性検知",
+    "taskEn": "Novelty Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "正常データのみでの学習後に未知パターンを検知する新規性検知タスクにおいて、従来ストリーミング異常検知向けに提案されたHalf-Space Tree（HST）に構造的改変を加える理論的提案を行い、期待深さ（EXD）解析と組み合わせ論的推論によりIsolation Forestより新規性点が浅い葉で強く分離されることを示した研究である。",
+    "whatEn": "This paper adapts the streaming Half-Space Tree (HST) algorithm for unsupervised novelty detection and provides probabilistic expected depth (EXD) and combinatorial analyses showing stronger isolation of novelty points compared to original Isolation Forest.",
+    "novel": "著者らは、解釈性とスケーラビリティに課題のあるOne-Class SVMやLOFに代えて、ストリーミング向けHalf-Space Tree（HST）を新規性検知向けに構造改変する理論的枠組みを構築し、期待深さ（EXD）計算と組み合わせ論的解析によって従来Isolation Forestを上回る新規性点の分離能力を証明した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as theoretically modifying streaming Half-Space Trees for novelty detection and proving via expected depth (EXD) and combinatorial reasoning superior isolation of novelty instances over Isolation Forest.",
+    "method": "正常インスタンスの訪問頻度が低く新規性・異常点が浅い上位の葉に現れやすいという性質に基づき、Half-Space Tree（HST）の構造を新規性検知向けに改変して期待深さ（EXD）の確率解析およびオリジナルIsolation Forestとの期待深さ比較を行う。",
+    "methodEn": "Grounded in the property that novelties fall into shallower, rarely visited tree leaves, the study modifies Half-Space Tree (HST) structures for novelty detection and analyzes expected depth (EXD) against Isolation Forest.",
+    "validation": "確率解析、期待深さ（EXD）計算、および組み合わせ論的推論により改変HSTが元のIsolation Forestより新規性点を大幅に分離できることを理論的に示したものの、実データまたは合成データでの実験ベンチマークは今後の課題とされている。",
+    "validationEn": "Validation relies on probabilistic EXD calculations and combinatorial reasoning showing greater isolation for novelty points than Isolation Forest, setting the stage for future empirical experimentation.",
+    "discussion": "本論文は理論的基盤の構築と解析にとどまり、実世界・合成データセット上での実験的検証（AUC・計算時間等）がまだ行われていない点がアブストラクト末尾から読み取れる。",
+    "discussionEn": "The abstract indicates that the paper establishes theoretical foundations and expected-depth analysis, leaving empirical benchmarking on datasets for subsequent application and experimentation.",
+    "abstractJa": "データマイニングは複雑なデータセットから有意義な構造を抽出するための多様なツールボックスを提供しており、特にストリーミングデータやリアルタイムデータの文脈において異常検知が重要なサブフィールドとして浮上している。異常検知の中で、新規性検知（novelty detection）は正常データのみでの訓練後にこれまで見たことのないパターンを特定することに焦点を当てている。One-Class SVMやLocal Outlier Factor（LOF）などの古典的アルゴリズムが広く適用されてきたが、それらは解釈可能性とスケーラビリティを欠くことが多い。本研究では、元々ストリーミング異常検知のために提案されたHalf-Space Tree（HST）アルゴリズムを探求し、それを新規性検知タスクに特化して適応させる新規の理論的修正を提案する。我々のアプローチは、異常すなわち新規性が、通常インスタンスによって訪問される頻度が低い木のより上位の葉に現れる傾向があるというアイデアに基づいている。確率的解析、期待深さ（EXD）計算、および組み合わせ論的推論を用いて、このアプローチの有効性を解析的に実証する。修正版HSTと元のIsolation Forestの間の期待深さの比較分析は、我々のアプローチにおいて新規性点が著しく強く分離されることを浮き彫りにしている。これは、適切な構造的適応を備えたHSTが解釈可能かつ効率的な新規性検知器として機能し得るという仮説を支持している。本論文は、この適応のための理論的基盤および裏付けとなる解析に貢献し、さらなる応用と実験に向けた舞台を整えるものである。",
+    "nextReads": [
+      {
+        "label": "Fast Anomaly Detection for Streaming Data (Half-Space Trees) (2011)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Online Isolation Forest (2025)",
+        "id": "2505.09593v1"
+      }
+    ]
+  }
+}

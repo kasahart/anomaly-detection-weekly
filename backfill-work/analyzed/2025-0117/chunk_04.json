@@ -1,0 +1,276 @@
+{
+  "2501.06999v1": {
+    "titleJa": "階層的体積保存写像を介したカスケード拡散モデルの尤度学習",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection & Density Estimation",
+    "proposedMethod": "Hierarchical Volume-preserving Maps",
+    "datasets": [],
+    "what": "高解像度の知覚的生成に優れる一方、中間スケールの余剰変数を周辺化できず尤度評価が困難だったカスケード型マルチスケール拡散モデルに対し、階層的体積保存写像で再パラメータ化して厳密な同時尤度学習と分布外（OOD）検知等を実現する手法を提案している。",
+    "whatEn": "Enables tractable exact likelihood training of cascaded multi-scale diffusion models via hierarchical volume-preserving maps (Laplacian pyramids and wavelet transforms), improving density estimation, compression, and OOD detection.",
+    "novel": "著者らは、ラプラシアンピラミッドやウェーブレット変換などの階層的体積保存写像が誘導する潜在空間上で拡散過程をモデル化することで、スケール間の同時尤度を直接表現でき、さらにEarth Mover's Distance（EMD）下でのスコアマッチングとの深い関連を見出した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in reparameterizing cascaded diffusion models with hierarchical volume-preserving maps—specifically Laplacian pyramids and wavelet transforms—yielding tractable joint scale likelihoods and theoretical ties to EMD score matching.",
+    "method": "空間構造を持つデータを潜在空間の局所歪みなく階層分解する階層的体積保存写像（ラプラシアンピラミッドおよびウェーブレット変換）で誘導された潜在空間上に拡散過程を構築し、各スケールにわたる同時尤度関数を直接学習・評価する。",
+    "methodEn": "Models the diffusion process on latent spaces induced by hierarchical volume-preserving maps (Laplacian pyramids and wavelet transforms) that decompose spatially structured data without local latent distortion, allowing direct joint-scale likelihood evaluation.",
+    "validation": "密度推定、可逆圧縮、および分布外（OOD）検知を含む複数の尤度モデリングベンチマークで検証し、最先端（SOTA）性能を大幅に改善したと報告している（具体的なデータセット名や数値スコアはアブストラクトに記載なし）。",
+    "validationEn": "Reports significant state-of-the-art improvements across likelihood-modeling benchmarks including density estimation, lossless compression, and OOD detection (specific dataset names and numerical scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用ベンチマーク名、定量数値、および階層的体積保存写像を用いた場合のサンプリング・尤度評価の計算コストについての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark names, quantitative numbers, or computational overhead of multi-scale likelihood evaluation.",
+    "abstractJa": "カスケードモデルは、高解像度で知覚的に印象的なサンプルを生成する顕著な能力を持つマルチスケール生成モデルである。本研究では、確率的マルチスケールモデルにおける根本的困難、すなわち尤度関数の扱いにくさ（intractability）を克服できれば、カスケードモデルが優れた尤度モデルにもなり得ることを示す。主として、カスケードモデルでは各中間スケールが尤度評価のために扱いやすく周辺化できない余剰変数を導入してしまう。この問題は、我々が階層的体積保存写像（hierarchical volume-preserving maps）と呼ぶ変換群によって誘導される潜在空間上で拡散過程をモデリングすることで解消する。これは空間的に構造化されたデータを潜在空間に局所的な歪みを生じさせることなく階層的に分解するものである。マルチスケールモデリングの文献でよく知られた2つの写像、すなわちラプラシアンピラミッドとウェーブレット変換がこれに該当することを示す。このような再パラメータ化によって尤度関数を各スケールにわたる同時尤度として直接表現できるだけでなく、密度推定、可逆圧縮、および分布外（OOD）検知を含む一連の尤度モデリングベンチマークにおいて、ラプラシアンピラミッドとウェーブレット変換が最先端（SOTA）性能を大幅に改善することを示す。経験的利得の理論的根拠を調査する中で、知覚的類似性の代理指標としてよく知られるEarth Mover's Distance（EMD）の下でのスコアマッチングとの深い関係性を明らかにした。コードは論文内のURLで公開されている。",
+    "nextReads": [
+      {
+        "label": "Score-Based Generative Modeling through Stochastic Differential Equations (2020)",
+        "id": "2011.13456"
+      },
+      {
+        "label": "Cascaded Diffusion Models for High Fidelity Image Generation (2021)",
+        "id": "2106.15282"
+      },
+      {
+        "label": "Do Deep Generative Models Know What They Don't Know? (2018)",
+        "id": "1810.09136"
+      }
+    ]
+  },
+  "2501.06997v2": {
+    "titleJa": "TFLAG：時間的プロベナンスグラフ上の逸脱認識型学習による実用的なAPT検知に向けて",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "APT侵入検知",
+    "taskEn": "APT Intrusion Detection",
+    "proposedMethod": "TFLAG",
+    "datasets": [],
+    "what": "巧妙かつ長期潜伏する高度持続的脅威（APT）を検知するため、時間的プロベナンスグラフの連続的・微細な構造時間変化を捉える動的グラフモデルと、真正の攻撃と偽陽性逸脱を峻別する逸脱ネットワークを自己教師ありで統合したTFLAGを提案している。",
+    "whatEn": "Introduces TFLAG, a self-supervised APT detection framework integrating a temporal graph model to capture subtle continuous structural changes in provenance graphs with a deviation network to separate covert attacks from benign false-positive perturbations.",
+    "novel": "著者らは、従来のプロベナンスグラフ手法が見落としていた連続的かつ微細な時間構造変化に着目し、時間的グラフモデルによる動的構造抽出と逸脱ネットワーク（deviation networks）による異常境界識別を初めて自己教師あり枠組みで統合した点を新規性として主張している。",
+    "novelEn": "The authors claim TFLAG is the first framework to integrate temporal graph structural dynamics extraction with deviation networks in a self-supervised manner to distinguish subtle APT attack perturbations from benign false positives.",
+    "method": "自己教師あり統合フレームワークとして、時間的グラフモデルによりプロベナンスグラフ内の過去の正常挙動から連続的時間変化下の近傍相互作用データを抽出すると同時に、逸脱ネットワークを用いて属性情報と時間情報の双方から真正の攻撃活動と予期せぬ微細摂動による偽陽性逸脱を識別する。",
+    "methodEn": "Uses a temporal graph model in a self-supervised setup to extract neighbor interactions under continuous temporal evolution from historical benign provenance graphs, while deviation networks separate real attack events from subtle benign perturbation false positives.",
+    "validation": "実験結果により、属性情報と時間情報の双方を活用することで、事前知識（ラベル付きデータサンプル等）なしにAPT攻撃挙動に関連する時間ウィンドウを高精度に特定でき、攻撃イベントとシステムの偽陽性イベントの識別で現行最先端手法を上回ったと報告している。",
+    "validationEn": "Reports that without labeled attack samples, TFLAG accurately pinpoints APT attack time windows and outperforms state-of-the-art methods in separating attack events from benign false positives (dataset names and numerical scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、評価したプロベナンスデータセット名（DARPA TC等）、定量的な精度・誤報率スコア、および大規模グラフでのリアルタイム処理性能の詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify limitations, provenance benchmark names, numerical detection/false-positive scores, or runtime scalability on enterprise-scale graphs.",
+    "abstractJa": "高度持続的脅威（APT）はますます複雑化・隠密化しており、既存の侵入検知システム（IDS）がこれらの攻撃を特定・緩和する上で手強い課題となっている。近年の研究ではプロベナンスグラフから詳細情報を抽出するためにグラフ学習技術が組み込まれ、より細粒度な攻撃検知が可能になっている。それにもかかわらず、既存研究は進行中のAPT攻撃における秘密裏の摂動異常に対応し得るプロベナンスグラフ構造の連続的かつ微細な時間変化を概ね見落としてきた。そこで我々は、プロベナンスグラフにおける隠密な攻撃活動をピンポイントで特定するため、時間的グラフモデルの構造動的抽出能力と逸脱ネットワーク（deviation networks）の異常識別能力を初めて統合した高度な異常検知フレームワークTFLAGを導入する。この自己教師あり統合フレームワークは、グラフモデルを活用してプロベナンスグラフ内の過去の正常挙動から連続的時間変化下の近傍相互作用データを抽出しつつ、同時に逸脱ネットワークを利用して真正の攻撃活動と予期せぬ微細な摂動に起因する偽陽性逸脱とを正確に区別する。実験結果は、属性情報と時間情報の双方を活用する包括的設計により、事前知識（ラベル付きデータサンプルなど）なしにAPT攻撃挙動に関連する時間ウィンドウを正確に特定でき、攻撃イベントとシステムの偽陽性イベントの区別において現行の最先端手法を上回る精度を示すことを明らかにしている。",
+    "nextReads": [
+      {
+        "label": "Kairos: Practical Intrusion Detection and Investigation using Whole-system Provenance (2023)",
+        "id": "2308.05034"
+      },
+      {
+        "label": "Deep Anomaly Detection with Deviation Networks (DevNet) (2019)",
+        "id": "1911.08623"
+      },
+      {
+        "label": "Temporal Graph Networks for Deep Learning on Dynamic Graphs (2020)",
+        "id": "2006.10637"
+      }
+    ]
+  },
+  "2501.06919v1": {
+    "titleJa": "Shake-VLA：双腕ロボット操作および液体混合のための視覚・言語・行動モデルベースシステム",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知・ロボット制御",
+    "taskEn": "Robotic Manipulation & Anomaly Detection",
+    "proposedMethod": "Shake-VLA",
+    "datasets": [],
+    "what": "自動カクテル調合の双腕ロボット操作を実現するため、視覚・音声認識・言語モデル・力覚トルクセンサ・RAGに加え、材料の在庫不備やレシピ要件との不一致を検知する異常検知機構を備えたVLAベースシステムShake-VLAを提案している。",
+    "whatEn": "Presents Shake-VLA, a Vision-Language-Action robotic cocktail-mixing system integrating vision, speech-to-text, LLM instruction generation, force-torque sensing, RAG, and an anomaly detection mechanism for ingredient discrepancies.",
+    "novel": "著者らは、視覚による瓶・ラベル認識、音声指示解釈、力覚トルクセンサによる精密計量、RAGによるレシピ適応、および材料利用可能性やレシピ要件との不整合を捉える異常検知機構を一体の双腕ロボットシステムに統合した点を提示している。",
+    "novelEn": "The authors present an integrated bimanual robotic system combining vision, speech-to-text, force-torque liquid measurement, RAG recipe adaptation, and an anomaly detection module flagging ingredient-recipe discrepancies.",
+    "method": "材料ボトルとラベルを認識する視覚モジュール、ユーザ指示を解釈する音声認識モジュール、タスク別ロボット指示を生成する言語モデル、液体注出量を計測する力覚トルク（FT）センサ、RAGモジュール、および検出された材料とレシピ要件の不一致を捉える異常検知機構を統合している。",
+    "methodEn": "Integrates bottle/label vision, speech-to-text, LLM action generation, force-torque liquid sensing, RAG recipe retrieval, and an anomaly detection module checking detected ingredients against recipe requirements.",
+    "validation": "実験評価では、雑音環境下での音声認識が93%、雑然環境下での視覚検出が91%、異常モジュールが検出材料とレシピ要件の不一致を95%の精度で特定し、レシピ生成から行動生成までのカクテル調合全体で100%の成功率を達成したと報告している。",
+    "validationEn": "Experimental evaluation reports 93% noisy speech-to-text success, 91% cluttered vision detection success, 95% accuracy by the anomaly module in identifying ingredient-recipe discrepancies, and 100% overall cocktail preparation success.",
+    "discussion": "アブストラクトには具体的な制約事項、異常検知機構の具体的アルゴリズムや学習設定、およびテスト試行回数の詳細は記載されていない。ロボット統合システム論文であり、異常検知はその一部モジュールとして位置づけられている。",
+    "discussionEn": "The abstract does not specify limitations, trial counts, or the internal algorithm/training setup of the anomaly detection module, which serves as one component of the overall VLA robotic system.",
+    "abstractJa": "本論文では、自動カクテル調製における双腕ロボット操作を可能にするために設計された視覚・言語・行動（VLA）モデルベースシステムであるShake-VLAを導入する。本システムは、材料ボトルの検出およびラベル読み取りのための視覚モジュール、ユーザコマンドを解釈するための音声テキスト変換モジュール、およびタスク固有のロボット指示を生成するための言語モデルを統合している。混合プロセスにおける材料比率の正確性を確保するため、注がれた液体の量を精密に計測する力覚・トルク（FT）センサが採用されている。システムアーキテクチャには、レシピの参照および適応のための検索拡張生成（RAG）モジュール、材料の入手可能性問題に対処するための異常検知機構、ならびに器用な操作のための双腕ロボットアームが含まれる。実験評価では各システム構成要素全体で高い成功率が実証され、雑音環境での音声テキスト変換モジュールは93%の成功率、雑然とした環境での物体・ラベル検出において視覚モジュールは91%の成功率を達成し、異常モジュールは検出された材料とレシピ要件との不一致の95%を成功裏に特定し、システムはレシピ策定から行動生成までのカクテル調製全体で100%の成功率を達成した。",
+    "nextReads": [
+      {
+        "label": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control (2023)",
+        "id": "2307.15818"
+      },
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": "2005.11401"
+      },
+      {
+        "label": "Anomaly Detection in Robotic Manipulation Systems (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2501.06918v1": {
+    "titleJa": "運転者年齢が主要な運転指標に与える影響：動的車両データからの知見",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "運転行動異常分析",
+    "taskEn": "Driving Behavior Anomaly Analysis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "高齢運転者の増加と事故致死率の高さに対処するため、実走行運転データ（NDD）の累積分布関数（CDF）を用いて高齢者・若年者の速度制限遵守や停止交差点での減速ベンチマークを構築し、ADASにおける異常運転検知の基盤を示した研究である。",
+    "whatEn": "Uses Naturalistic Driving Data (NDD) and Cumulative Distribution Functions (CDFs) to benchmark interstate speed-limit adherence and stop-intersection deceleration across senior and young drivers, supporting anomaly-detecting ADAS interventions.",
+    "novel": "著者らは、加齢が実世界の運転シナリオにどう表れるかに関する研究不足を補うため、実走行データ（NDD）から累積分布関数（CDF）ベンチマークと異常検知・精度評価を組み立て、年齢層に応じたADASの個別化介入につなげる点を主張している。",
+    "novelEn": "The authors address the gap in translating aging effects into real-world driving by establishing NDD-based CDF benchmarks and anomaly analyses for age-tailored ADAS interventions.",
+    "method": "実走行運転データ（Naturalistic Driving Data: NDD）を用いて高速道路での制限速度遵守および一時停止交差点での減速指標を解析し、高齢者群と若年者群の累積分布関数（CDF）を構築して異常検知・ベンチマーク比較・精度評価を行う。",
+    "methodEn": "Analyzes interstate speed-limit adherence and stop-intersection deceleration from Naturalistic Driving Data (NDD) using Cumulative Distribution Functions (CDFs), anomaly detection, and benchmark comparisons across age groups.",
+    "validation": "異常検知・ベンチマーク比較・精度評価を含む分析の結果、主に時速75マイル区間における制限速度遵守に関して高齢者と若年者の運転パターンに有意な差異が見出されたと報告している（具体的定量値や被験者数は記載なし）。",
+    "validationEn": "Reports significant differences between senior and young driver patterns primarily in 75 mph interstate speed-limit adherence (sample sizes and numerical statistics are omitted in the abstract).",
+    "discussion": "著者ら自身が、他の運転挙動について指標を精緻化・検証するためにはさらなるデータが必要であると明記している。また本研究は観察的行動分析が中心であり、異常検知アルゴリズムの詳細構成は記載されていない。",
+    "discussionEn": "The authors explicitly note the need for additional data to refine and validate metrics for other driving behaviors; the study centers on behavioral benchmarking rather than a specific detector architecture.",
+    "abstractJa": "2030年までに65歳以上の高齢者人口は50%以上増加すると見込まれており、路上の高齢運転者数が大幅に増えることになる。70歳以上の運転者は40代および50代と比較して衝突事故による死亡率が高く、この層に対してより効果的な安全介入策を開発することの重要性が浮き彫りになっている。加齢が運転行動に与える影響は研究されてきたものの、それらの行動が実世界の運転シナリオにどのように反映されるかについての研究は限られている。本研究は、実走行運転データ（Naturalistic Driving Data: NDD）を活用して運転パフォーマンス指標――具体的には加齢に伴う低下の影響を受け得る高速道路での制限速度遵守および一時停止交差点での減速――を分析することで、このニーズに応える。NDDを用いて、高齢運転者と若年運転者の間における主要な運転行動のベンチマークを確立するため累積分布関数（CDF）を作成した。異常検知、ベンチマーク比較、および精度評価を含む我々の分析により、主に時速75マイル（75mph）での制限速度遵守に関して運転パターンに有意な差異があることが明らかになった。我々のアプローチは、制限速度運転パターンの年齢別遵守状況に基づく個別化された介入を提供することで先進運転支援システム（ADAS）を強化する有望な可能性を示している一方で、他の運転行動の指標を精緻化・検証するためには追加のデータが必要であることも認識している。多様な運転パフォーマンス指標に対する精密なベンチマークを確立することにより、ADASは運転能力低下やその他の安全上の懸念を示唆し得る急減速などの異常を効果的に特定できるようになる。本研究は、詳細な運転行動分析を通じて安全介入を改善することを目的とした今後の研究の強固な基盤を築くものである。",
+    "nextReads": [
+      {
+        "label": "Naturalistic Driving Data Analysis for Driver Behavior and Safety (2021)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Driving Behavior Using Vehicle Telemetry (2022)",
+        "id": null
+      },
+      {
+        "label": "SHRP 2 Naturalistic Driving Study Overview (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2501.06879v1": {
+    "titleJa": "GAN強化型YOLOv11に基づくプリント基板回路デバイスの欠陥検出ネットワーク",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "PCB Defect Detection",
+    "proposedMethod": "GAN-Enhanced YOLOv11",
+    "datasets": [],
+    "what": "プリント基板（PCB）における穴欠損・マウスバイト・断線・短絡・バリ・虚溶接の6種の表面欠陥を検出するため、GANによる合成欠陥画像拡張を組み合わせた改良型YOLOv11欠陥検出ネットワークを提案している。",
+    "whatEn": "Proposes an improved YOLOv11 surface defect detection model enhanced with GAN-based synthetic defect image augmentation to identify six common PCB defects (missing hole, rat bite, open circuit, short circuit, burr, virtual welding).",
+    "novel": "著者らは、出現頻度の低いバリなどの複雑欠陥や微小欠陥に対する汎化性不足を補うため、GANによる多様で写実的な合成欠陥画像のデータ拡張と改良型YOLOv11検出アーキテクチャを組み合わせた点を主張している。",
+    "novelEn": "The authors highlight pairing GAN-generated synthetic defect images—particularly for infrequent and complex defects like burrs—with an improved YOLOv11 detector for PCB inspection.",
+    "method": "GANを用いて多様かつ写実的な合成PCB欠陥画像を生成して学習データセットを拡張し、その拡張データ上で改良型YOLOv11モデルを訓練して6種類のPCB表面欠陥を検出する。",
+    "methodEn": "Uses a GAN to synthesize realistic PCB defect images for data augmentation and trains an improved YOLOv11 architecture to detect six PCB defect categories.",
+    "validation": "PCB欠陥データセット上で評価し、特に複雑な環境や小さな目標欠陥において正解率・再現率・頑健性の大幅な向上を示したと報告しているが、具体的なデータセット名やmAPなどの数値はアブストラクトに記載されていない。",
+    "validationEn": "Evaluated on a PCB defect dataset, reporting significant improvements in accuracy, recall, and robustness on complex backgrounds and small targets (dataset name and numerical mAP scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用PCBデータセットの具体名（PKU-Market-PCB等）や画像枚数、YOLOv11への具体的改良箇所、およびGAN生成画像の品質評価・定量指標についての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, the exact PCB dataset name, specific architectural modifications to YOLOv11, or quantitative precision/recall metrics.",
+    "abstractJa": "本研究は、敵対的生成ネットワーク（GAN）で強化された改良型YOLOv11モデルを用いた、プリント基板（PCB）の表面欠陥検出のための先進的手法を提案する。本アプローチは、穴欠損（missing hole）、ネズミ咬み（rat bite）、断線（open circuit）、短絡（short circuit）、バリ（burr）、および虚溶接（virtual welding）という6つの一般的な欠陥タイプの識別に焦点を当てている。GANを採用して合成欠陥画像を生成することにより、データセットは多様で写実的なパターンで拡張され、特にバリのように複雑で発生頻度の低い欠陥に対するモデルの汎化能力が向上する。強化されたYOLOv11モデルはPCB欠陥データセット上で評価され、特に複雑な環境や小さな対象における欠陥を扱う場合に、正解率、再現率、および頑健性の大幅な向上を実証した。本研究は、効率的な欠陥検出が高品質なPCB製造の確保における重要なステップとなる電子設計自動化（EDA）のより広い分野に貢献するものである。高度な深層学習技術を統合することにより、本アプローチは欠陥検出の自動化と精度を高め、目視検査への依存を減らし、設計から製造へのワークフローを加速させる。これらの知見は、EDAプロセスにおけるGANベースのデータ拡張と最適化された検出アーキテクチャの組み込みの重要性を強調し、産業応用におけるPCB欠陥検出の信頼性と効率を向上させるための貴重な洞察を提供する。",
+    "nextReads": [
+      {
+        "label": "A Deep-Learning-Based PCB Defect Detection Method (PKU-Market-PCB) (2019)",
+        "id": null
+      },
+      {
+        "label": "YOLOv11 / Ultralytics Real-Time Object Detection Advances (2024)",
+        "id": null
+      },
+      {
+        "label": "Data Augmentation Using GANs for Industrial Surface Defect Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2501.06756v2": {
+    "titleJa": "サイバーフィジカル電力システムにおける生成AIによる頑健なセンサ配置：グラフ拡散アプローチ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "センサ配置最適化・異常検知",
+    "taskEn": "Sensor Placement for Anomaly Detection",
+    "proposedMethod": "EFGD (Experience Feedback Graph Diffusion)",
+    "datasets": [],
+    "what": "サイバーフィジカル電力システム（CPPS）において物理層の異常検知最適化とサイバー層の通信レジリエンス強化を同時達成するため、対数正規シャドウイング経路損失モデル・Fiedler値・3種の異常検知器を組み込んだグラフ上で最適センサ配置を生成するEFGDアルゴリズムを提案している。",
+    "whatEn": "Proposes the Experience Feedback Graph Diffusion (EFGD) algorithm for sensor placement in Cyber-Physical Power Systems (CPPS), jointly optimizing physical-layer anomaly detection and cyber-layer communication resilience over an interdependent graph.",
+    "novel": "著者らは、物理層展開とサイバー層通信接続の同時設計が乏しかった従来研究に対し、NP困難な最適化問題をグラフ拡散生成モデルで解きつつ、クロスエントロピー勾配と経験フィードバック機構を組み込んで収束速度と報酬を高めたEFGDを提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in jointly optimizing physical anomaly detection and cyber resilience via Experience Feedback Graph Diffusion (EFGD), integrating cross-entropy gradients and experience feedback to accelerate convergence.",
+    "method": "CPPSを物理層・サイバー層の相互依存グラフとしてモデル化し、対数正規シャドウイング経路損失（LNSPL）モデル、線路故障耐性のためのFiedler値、および3つの異常検知器を組み込んだ上で、クロスエントロピー勾配と経験フィードバック機構を備えるグラフ拡散アルゴリズムEFGDで最適なセンサ配置方策を生成する。",
+    "methodEn": "Models the CPPS as an interdependent graph incorporating the LNSPL channel model, Fiedler resilience metric, and three anomaly detectors, then solves the NP-hard sensor placement problem via Experience Feedback Graph Diffusion (EFGD).",
+    "validation": "広範なシミュレーションにより、EFGDは既存グラフ拡散手法と比較してモデルの収束を18.9%高速化し、平均報酬においてDenoising Diffusion Policy Optimization（DDPO）比22.90%、Graph Diffusion Policy Optimization（GDPO）比19.57%の改善を達成したと報告している。",
+    "validationEn": "Extensive simulations report that EFGD improves convergence by 18.9% over existing graph diffusion methods and increases average reward by 22.90% over DDPO and 19.57% over GDPO.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した電力系統テストシステム（IEEEバス系統等）や3つの異常検知器の名称、および異常検知自体の精度向上幅の定量値は記載されていない。",
+    "discussionEn": "The abstract does not specify limitations, the power-grid test case, the identities of the three anomaly detectors, or standalone anomaly-detection accuracy metrics.",
+    "abstractJa": "物理電力システムおよびネットワーク技術の進歩に伴い、統合型サイバーフィジカル電力システム（CPPS）はシステムの監視および制御の効率性と信頼性を大幅に向上させてきた。しかしこの統合は、一貫性のあるCPPSの設計において複雑な課題ももたらしており、特に物理層の展開とサイバー層の通信接続を同時に扱う研究はほとんどない。本論文は、物理層における異常検知を最適化しサイバー層における通信レジリエンスを高める頑健なセンサ配置フレームワークを提案することで、これらの課題に取り組む。我々はCPPSをグラフを介して相互依存ネットワークとしてモデル化し、両層を同時に考慮できるようにする。次に、信頼性の高いデータ伝送を確保するために対数正規シャドウイング経路損失（LNSPL）モデルを採用する。さらに、システムの安全性を強化するため、線路故障に対するグラフのレジリエンスを測るFiedler値と3つの異常検知器を活用する。しかし、この最適化問題はNP困難である。そこで我々は、拡散過程を用いて最適なセンサ配置方策を生成するExperience Feedback Graph Diffusion（EFGD）アルゴリズムを導入する。このアルゴリズムは収束を早め、より高い報酬の方策を生成するためにクロスエントロピー勾配および経験フィードバック機構を組み込んでいる。広範なシミュレーションにより、EFGDアルゴリズムは既存のグラフ拡散手法と比較してモデルの収束を18.9%向上させ、Denoising Diffusion Policy Optimization（DDPO）と比較して平均報酬を22.90%、Graph Diffusion Policy Optimization（GDPO）と比較して19.57%改善し、それによってCPPS運用の頑健性と信頼性を大幅に強化することが実証された。",
+    "nextReads": [
+      {
+        "label": "Training Diffusion Models with Reinforcement Learning (DDPO) (2023)",
+        "id": "2305.13301"
+      },
+      {
+        "label": "Anomaly Detection in Smart Grids and Cyber-Physical Power Systems: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Optimal PMU and Sensor Placement in Power Grids (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2501.10431v2": {
+    "titleJa": "頑健な主成分分析のための量子アニーリング",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "頑健主成分分析・故障検知",
+    "taskEn": "Robust PCA & Fault Detection",
+    "proposedMethod": "QAPCA",
+    "datasets": [],
+    "what": "外れ値や誤差に過敏なL2ノルムPCAに代わり、外れ値に頑健なL1ノルム主成分を量子アニーリングハードウェア上の二値最適化として解く手法QAPCAを提案し、故障検知シナリオ等で検証している。",
+    "whatEn": "Proposes QAPCA, a method solving outlier-resistant L1-norm Principal Component Analysis via binary optimization on quantum annealing hardware, validated on synthetic Gaussian data, fault detection, and breast cancer diagnostics.",
+    "novel": "著者らは、外れ値に頑健なL1ノルムPCAの二値最適化定式化を従来の古典ソルバ（L1-BF）ではなく量子アニーリングハードウェアにマッピングしたQAPCAを提案し、アニーリング問題の収束条件と計算量高速化の可能性を示した点を主張している。",
+    "novelEn": "The authors claim novelty in solving L1-norm PCA's binary optimization via quantum annealing hardware (QAPCA), establishing convergence conditions and analyzing potential speedups over classical L1-BF.",
+    "method": "外れ値に対する頑健性を備えるL1ノルム主成分探索を二値最適化問題として定式化し、量子アニーリングハードウェアを用いて主成分を求めるQAPCAを実行する（アニーリング収束条件の解析を含む）。",
+    "methodEn": "Formulates L1-norm principal component extraction as a binary optimization problem solved on quantum annealing hardware (QAPCA) under derived annealing convergence conditions.",
+    "validation": "計算量解析および合成ガウスデータ・故障検知シナリオ・乳がん診断データを用いた実験により、量子アニーリング利用時の潜在的高速化を示すとともに、QAPCAの再構成誤差が古典手法L1-BFと同等であることを確認したと報告している。",
+    "validationEn": "Through complexity analysis and experiments on synthetic Gaussian data, a fault detection scenario, and breast cancer diagnostic data, reports potential speedups and reconstruction error comparable to classical L1-BF.",
+    "discussion": "アブストラクトには具体的な制約事項、量子アニーリング実機の量子ビット数や埋め込み制約による問題規模の上限、および故障検知データの具体名や検出精度スコアについての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, qubit-count/embedding constraints on problem dimensionality, or specific fault-detection dataset names and detection accuracy numbers.",
+    "abstractJa": "主成分分析（PCA）は、次元削減、特徴抽出、ノイズ除去、および可視化に広く用いられている。最も一般的に用いられる主成分分析手法はL2ノルムの最適化に基づいているが、L2ノルムは誤差および外れ値の寄与を誇張することが知られている。L1ノルム上で最適化を行う場合、生成される成分はデータ中の外れ値に対する頑健性または耐性を示すことが知られている。L1ノルム成分は二値最適化問題によって解くことができる。従来、複数成分の二値最適化を同時に解くためにL1-BFが用いられてきた。本論文では、頑健なL1ノルム上で最適化を行うべく、量子アニーリングハードウェアを用いて主成分を見出す新たな手法QAPCAを提案する。アニーリング問題の収束に必要な条件について議論する。計算量解析および実験結果を通じて、量子アニーリングを用いた場合の潜在的な高速化を実証する。古典的な主成分分析技術に対する性能を示すため、合成ガウスデータ、故障検知シナリオ、および乳がん診断データにおける実験を研究した。QAPCAを用いた場合の再構成誤差は、L1-BFを用いた場合と同等であることが分かった。",
+    "nextReads": [
+      {
+        "label": "Bit-Flipping Based L1-Norm Principal Component Analysis (L1-BF) (2017)",
+        "id": null
+      },
+      {
+        "label": "Quantum Annealing for Machine Learning: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Robust Principal Component Analysis? (2009)",
+        "id": "0912.3599"
+      }
+    ]
+  },
+  "2501.06591v1": {
+    "titleJa": "小売セキュリティのための姿勢ベース異常検知の探究：実世界万引きデータセットとベンチマーク",
+    "domain": "video",
+    "setting": null,
+    "task": "万引き異常検知",
+    "taskEn": "Pose-Based Shoplifting Anomaly Detection",
+    "proposedMethod": "PoseLift",
+    "datasets": [
+      "PoseLift"
+    ],
+    "what": "小売店の万引き検知を通常の買い物行動からの逸脱を捉える異常検知問題として定式化し、実店舗との協力で構築した匿名化・プライバシー保護型の実世界骨格姿勢データセットPoseLiftおよびベースラインベンチマークを公開している。",
+    "whatEn": "Frames retail shoplifting detection as pose-based anomaly detection and introduces PoseLift, a privacy-preserving real-world human pose dataset built with a retail store alongside comprehensive model benchmarks.",
+    "novel": "著者らは、実世界シナリオの万引き行動を捉えた初期の公開データセットの一つとして、個人特定情報を匿名化しつつ行動情報を保持することでデータ不足・プライバシー懸念・モデルバイアスを同時に緩和する骨格姿勢データセットPoseLiftを構築・公開した点を貢献としている。",
+    "novelEn": "The authors contribute PoseLift, one of the first public real-world shoplifting datasets, preserving behavioral pose dynamics while anonymizing identities to mitigate privacy concerns, data scarcity, and visual biases.",
+    "method": "小売店舗との協力で実世界の万引きおよび通常買い物シーンから人物姿勢データを抽出・匿名化したデータセットPoseLiftを構築し、最先端の姿勢ベース異常検知モデル群を包括的な評価指標でベンチマーク評価している。",
+    "methodEn": "Collects anonymized real-world human pose sequences from a collaborating retail store to construct PoseLift, and benchmarks state-of-the-art pose-based anomaly detection models across multiple metrics.",
+    "validation": "PoseLift上で最先端の姿勢ベース異常検知モデルを評価した結果、姿勢ベースアプローチは従来手法に内在するプライバシーおよびバイアス懸念に効果的に対処しつつ高い検知精度を達成できることを実証したと報告している（具体的AUC数値は記載なし）。",
+    "validationEn": "Benchmarks state-of-the-art pose-based anomaly detectors on PoseLift, demonstrating high detection accuracy alongside privacy and bias mitigation (specific AUC numbers are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、データセットの総クリップ数・フレーム数・万引き件数、および定量スコア数値や姿勢推定器エラーの影響についての記載はない。",
+    "discussionEn": "The abstract does not state dataset size statistics, numerical benchmark scores, or sensitivity to upstream human pose estimation errors.",
+    "abstractJa": "万引きは小売業者にとって重大な課題であり、年間数十億ドルの損失をもたらしている。従来のセキュリティ対策は不十分であることが多く、万引き行動をリアルタイムで検知できるインテリジェントな解決策の必要性が浮き彫りになっている。本論文は、万引き検知を典型的な買い物パターンからの逸脱の特定に焦点を当てた異常検知問題として枠組み化する。データ不足、プライバシー懸念、およびモデルバイアスといった課題に対処するため、万引き検知向けに特別に設計されたプライバシー保護型データセットPoseLiftを導入する。PoseLiftは小売店舗との協力のもとで構築され、実世界シナリオからの匿名化された人物姿勢データを含んでいる。PoseLiftは個人を匿名化しながら本質的な行動情報を保持することで、プライバシーと有用性のバランスをとっている。我々はこのデータセット上で最先端の姿勢ベース異常検知モデルをベンチマークし、包括的な指標セットを用いて性能を評価した。その結果、姿勢ベースのアプローチは従来手法に内在するプライバシーおよびバイアス懸念に効果的に対処しながら、高い検知精度を達成することが実証された。実世界の万引き行動を捉えた初期のデータセットの一つとして、PoseLiftはコンピュータビジョンを倫理的に発展させるための貴重なツールを研究者に提供し、イノベーションと協調を促進するために公開される予定である。データセットは https://github.com/TeCSAR-UNCC/PoseLift で利用可能である。",
+    "nextReads": [
+      {
+        "label": "Learning Regularity in Skeleton Trajectories for Anomaly Detection in Videos (2019)",
+        "id": "1903.03295"
+      },
+      {
+        "label": "GEPC: Graph Embedded Pose Clustering for Anomaly Detection (2020)",
+        "id": "2003.04824"
+      },
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (UCF-Crime) (2018)",
+        "id": "1801.04264"
+      }
+    ]
+  }
+}

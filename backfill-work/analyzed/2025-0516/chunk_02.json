@@ -1,0 +1,274 @@
+{
+  "2505.09926v2": {
+    "titleJa": "AdaptCLIP：汎用視覚異常検知のためのCLIP適応",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "汎用視覚異常検知",
+    "taskEn": "Universal Visual Anomaly Detection",
+    "proposedMethod": "AdaptCLIP",
+    "datasets": [],
+    "what": "未知領域の画像を微調整なしで識別する汎用視覚異常検知に向けて、CLIPを基盤サービスとして扱いつつ視覚・テキスト・プロンプト-クエリ比較用の3つの簡素なアダプタのみを追加し、交互学習と文脈・整列残差特徴の併用によりゼロ／フューショット汎化を実現する手法AdaptCLIPを提案する研究である。",
+    "whatEn": "This paper proposes AdaptCLIP for universal visual anomaly detection, adding three lightweight adapters (visual, textual, prompt-query) to CLIP with alternating visual-text learning and contextual plus aligned residual comparison for target-training-free zero-/few-shot generalization.",
+    "novel": "著者らは、(1)視覚表現とテキスト表現は同時ではなく交互に学習すべきであるという知見と、(2)クエリと正常画像プロンプトの比較学習に残差特徴だけでなく文脈的特徴と整列残差特徴の双方を組み込むべきであるという2つの洞察に基づく3アダプタ設計AdaptCLIPを新規性として主張している。",
+    "novelEn": "The authors claim novelty in two insights: learning adaptive visual and textual representations alternately rather than jointly, and fusing both contextual and aligned residual features in query-normal comparison via three simple adapters.",
+    "method": "事前学習済みCLIPの入出力端に視覚アダプタ、テキストアダプタ、およびプロンプト-クエリアダプタの3つの単純なアダプタのみを付加し、視覚・テキスト表現を交互に学習するとともにクエリ画像と正常画像プロンプトの文脈特徴および整列残差特徴を比較する（AdaptCLIP）。",
+    "methodEn": "AdaptCLIP attaches visual, textual, and prompt-query adapters to CLIP, alternating visual and textual adaptation and comparing query images against normal image prompts using both contextual and aligned residual features.",
+    "validation": "産業および医療領域にわたる12の異常検知ベンチマークで評価し、既存の競合手法を大幅に上回る最先端性能を、ベースデータセット訓練後のターゲット領域における訓練不要（ゼロ／フューショット）設定で達成したと報告している。",
+    "validationEn": "Evaluated across 12 industrial and medical anomaly detection benchmarks, AdaptCLIP is reported to achieve state-of-the-art performance without target-domain fine-tuning.",
+    "discussion": "12のベンチマークの具体名、ゼロショットとフューショット各条件での個別定量数値、およびベースデータセットの種類がテスト先ドメインと大きく異なる場合の感度についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific benchmark names, separate zero-shot vs. few-shot metrics, and sensitivity when the base training dataset differs strongly from target domains are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "汎用視覚異常検知は、追加のファインチューニングなしに新規または未知の視覚ドメインから異常を特定することを目的としており、オープンシナリオにおいて極めて重要である。近年の研究は、CLIPのような事前学習済み視覚言語モデルが、ゼロ枚またはごく少数の正常画像のみで強い汎化を示すことを実証している。しかし、既存手法はプロンプトテンプレートの設計、複雑なトークン相互作用、あるいは追加のファインチューニングを要する点に苦戦しており、柔軟性が制限されている。本研究では、2つの主要な洞察に基づく簡潔かつ効果的な手法AdaptCLIPを提示する。第1に、適応的な視覚表現とテキスト表現は共同ではなく交互に学習されるべきである。第2に、クエリ画像と正常画像プロンプト間の比較学習は、残差特徴のみに依存するのではなく、文脈特徴と整列残差特徴の双方を組み込むべきである。AdaptCLIPはCLIPモデルを基盤サービスとして扱い、その入力端または出力端に視覚アダプタ、テキストアダプタ、およびプロンプト-クエリアダプタというわずか3つの単純なアダプタを追加するのみである。AdaptCLIPはドメイン横断的なゼロ／フューショット汎化をサポートし、一度ベースデータセット上で訓練されるとターゲットドメイン上では訓練不要（training-free）方式で動作する。AdaptCLIPは産業および医療分野の12の異常検知ベンチマークで最先端性能を達成し、既存の競合手法を大幅に上回っている。AdaptCLIPのコードおよびモデルは https://github.com/gaobb/AdaptCLIP で公開予定である。",
+    "nextReads": [
+      {
+        "label": "AA-CLIP: Enhancing Zero-shot Anomaly Detection via Anomaly-Aware CLIP (2025)",
+        "id": "2503.06661v1"
+      },
+      {
+        "label": "Bayesian Prompt Flow Learning for Zero-Shot Anomaly Detection (2025)",
+        "id": "2503.10080v3"
+      },
+      {
+        "label": "MetaUAS: Universal Anomaly Segmentation with One-Prompt Meta-Learning (2025)",
+        "id": "2505.09265v1"
+      }
+    ]
+  },
+  "2505.09892v1": {
+    "titleJa": "ドメイン不変特徴学習によるEthereumミキシングサービス上のアカウント関連付け",
+    "domain": "structured",
+    "setting": "few_shot",
+    "task": "ブロックチェーン不正追跡",
+    "taskEn": "Blockchain Mixing Tracing",
+    "proposedMethod": "StealthLink",
+    "datasets": [],
+    "what": "Tornado Cash等のEthereumミキシングサービスにおける匿名取引の追跡に向けて、ラベル不足とノイズを克服するため、ブロックチェーン異常検知領域の知識を敵対的乖離最小化により転移し混合サブグラフを符号化するフレームワークStealthLinkを提案する研究である。",
+    "whatEn": "This paper proposes StealthLink, a blockchain forensics framework that transfers knowledge from blockchain anomaly detection to Ethereum mixing account correlation using a MixFusion subgraph encoder and adversarial discrepancy minimization, achieving 96.98% F1 in 10-shot settings.",
+    "novel": "著者らは、研究蓄積の厚いブロックチェーン異常検知からデータが乏しいミキシング取引追跡へと知識を転移する初の体系的クロスドメイン・クロスタスク枠組みを構築し、局所パターンを捉えるMixFusionと敵対的乖離最小化を統合した点を新規性として主張している。",
+    "novelEn": "The authors claim to establish the first systematic cross-domain knowledge-transfer framework for blockchain forensics, combining MixFusion mixing-subgraph encoding with adversarial discrepancy minimization.",
+    "method": "MixFusionモジュールでミキシングサブグラフを構築・符号化して局所取引パターンを捉えつつ、敵対的乖離最小化（adversarial discrepancy minimization）を用いた知識転移機構によってブロックチェーン異常検知領域との間で識別的特徴を整列させる（StealthLink）。",
+    "methodEn": "StealthLink encodes local mixing subgraphs via MixFusion and aligns discriminative features between blockchain anomaly detection and mixing transaction tracing through adversarial discrepancy minimization.",
+    "validation": "実世界のミキシング取引データセットでの広範な実験において、10ショット学習シナリオで96.98%のF1スコアという最先端性能を達成し、クラス不均衡条件下でも従来の教師あり手法を上回る汎化能力を示したと報告している。",
+    "validationEn": "On real-world mixing transaction datasets, StealthLink is reported to achieve state-of-the-art performance with 96.98% F1-score in 10-shot scenarios and stronger generalization under imbalance than conventional supervised methods.",
+    "discussion": "評価に使用した具体的なEthereumミキシングデータセットの期間・取引件数や、極めて高度な難読化・複数チェーン横断のミキシングに対する追跡限界についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Dataset volume, time spans, and resilience against cross-chain or multi-hop obfuscation strategies are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "Tornado CashのようなEthereumミキシングサービスによって促進される取引の追跡不可能性は、ブロックチェーンのセキュリティおよび金融規制に重大な課題を突きつけている。ミキシングアカウントを関連付ける既存手法は、ラベル付きデータの不足とノイジーなアノテーションへの脆弱性に悩まされており、実用上の適用可能性が制限されている。本論文では、クロスタスクのドメイン不変特徴学習を通じてこれらの制限に対処する新規フレームワークStealthLinkを提案する。我々の主要な革新は、十分に研究されているブロックチェーン異常検知の領域から、データが乏しいミキシング取引追跡タスクへと知識を転移する点にある。具体的には、局所的な取引パターンを捕捉するためにミキシングサブグラフを構築・符号化するMixFusionモジュールを設計するとともに、敵対的乖離最小化（adversarial discrepancy minimization）を通じてドメイン間で識別的特徴を整列させる知識転移機構を導入する。この二重アプローチにより、ラベル希少性や分布シフトの下での頑健な特徴学習が可能となる。実世界のミキシング取引データセットにおける広範な実験は、StealthLinkが10ショット学習シナリオで96.98%のF1スコアという最先端性能を達成することを実証している。特筆すべきことに、我々のフレームワークは従来の教師あり手法と比較して不均衡データ条件において優れた汎化能力を示す。本研究はブロックチェーンフォレンジクスにおけるクロスドメイン知識転移のための初の体系的アプローチを確立し、分散型エコシステムにおけるプライバシー強化型金融犯罪と戦うための実用的な解決策を提供する。",
+    "nextReads": [
+      {
+        "label": "Perseus: Tracing the Masterminds Behind Cryptocurrency Pump-and-Dump Schemes (2025)",
+        "id": "2503.01686v1"
+      },
+      {
+        "label": "Adversarial Discriminative Domain Adaptation (2017)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning Approaches for Anti-Money Laundering on Mobile Transactions (2025)",
+        "id": "2503.10058v1"
+      }
+    ]
+  },
+  "2505.09789v2": {
+    "titleJa": "電力系統波形データ解析における波形計測の陰関数ニューラル表現",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "電力波形解析・故障監視",
+    "taskEn": "Power Waveform Analysis",
+    "proposedMethod": "INR",
+    "datasets": [],
+    "what": "初期故障検知やインバータ電源監視などの電力系統波形解析に向けて、正弦波活性化関数を用いて電圧・電流の周期波形や三相・同期波形をコンパクトかつ高精度に連続関数近似する陰関数ニューラル表現（INR）モデルを提案し、振動監視へ応用した研究である。",
+    "whatEn": "This paper models power system voltage and current waveforms—including three-phase and synchro-waveforms—using Implicit Neural Representations (INRs) with sinusoidal activations, achieving <1–2% MSE and 4–6x compression for applications like incipient fault detection and oscillation monitoring.",
+    "novel": "著者らは、フェーザ解析から波形解析への転換期に合わせ、正弦波活性化関数で電力波形の周期性を捉えるINRおよび相関波形（三相・同期波形）向け拡張モデルを構築し、高圧縮（4〜6倍）かつ高精度な表現と振動モード監視への適用を示した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as tailoring sinusoidal-activation INRs to periodic power waveforms and correlated three-phase/synchro-waveforms, achieving 4–6x compression with <1–2% MSE and applying them to oscillation monitoring.",
+    "method": "電圧・電流波形の周期的性質を捉える正弦波活性化関数を備えた連続関数近似器である陰関数ニューラル表現（INR）、および三相波形・同期波形など相関波形を扱う拡張INRを構築し、実電力波形データの圧縮表現や単一・二重モード振動の監視に適用する。",
+    "methodEn": "Implicit Neural Representations (INRs) with sinusoidal activations approximate periodic single-phase and correlated three-phase/synchro-waveforms continuously, supporting compressed representation and single/dual-mode oscillation monitoring.",
+    "validation": "実世界ケーススタディにより、誤差MSE 1〜2%未満の高精度と4〜6倍のモデル圧縮率を達成し、単一モード振動および二重モード変調振動の監視における有効性を実証したと報告している。",
+    "validationEn": "Real-world case studies are reported to achieve <1–2% MSE and 4–6x compression while validating applicability to single-mode and dual-mode modulated oscillation monitoring.",
+    "discussion": "波形ごとの個別フィッティングに要する訓練時間とリアルタイム初期故障検知時の推論遅延、および非定常な突発的過渡故障波形の再現性についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Per-waveform INR fitting latency for real-time incipient fault detection and fidelity on sharp non-periodic transient impulses are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "現在、初期故障検知やインバータベース電源の監視などいくつかの電力システム監視応用において、従来のフェーザ解析からより情報量の多い波形解析へと移行するパラダイムシフトが起きている。本論文は、陰関数ニューラル表現（INRs）を用いて電圧および電流の波形計測をモデル化する新規アプローチを開発することにより、この移行に貢献する。INRは近年ビジョンや信号処理で用いられている連続関数近似器である。提案するINRモデルは、電圧および電流波形の周期的性質を捉える正弦波活性化関数を使用するなど、電力システムにおける波形解析の要件を満たすよう特別に設計されている。また、三相波形や同期波形（synchro-waveforms）など、相関する波形を効率的に表現できる拡張モデルも提案する。実世界のケーススタディは、提案したINRモデルの精度（MSE 1〜2%未満）およびモデルサイズ（4〜6倍の圧縮）の観点での有効性を実証している。さらに、単一モード振動および二重モード変調振動を対象とした、振動監視におけるINRモデルの応用についても調査する。",
+    "nextReads": [
+      {
+        "label": "Implicit Neural Representations with Periodic Activation Functions (SIREN) (2020)",
+        "id": null
+      },
+      {
+        "label": "Identification of High Impedance Faults Utilizing Recurrence Plots (2025)",
+        "id": "2503.02995v1"
+      },
+      {
+        "label": "Unmasking Stealthy Attacks on Nonlinear DAE Models of Power Grids (2025)",
+        "id": "2502.21146v1"
+      }
+    ]
+  },
+  "2505.09760v1": {
+    "titleJa": "より安全なロボティクスと人間の感覚運動レパートリーモデリングのためのニューラル連想スキルメモリ",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "ロボット故障検知・安全制御",
+    "taskEn": "Robotics Fault Detection & Control",
+    "proposedMethod": "Neural ASMs",
+    "datasets": [],
+    "what": "ロボットが複数の定型動作スキルを単一ネットワークで記憶・表現しつつ異常を検知できるよう、時間予測のための自己教師あり予測符号化と生物学的に妥当な局所学習則によりスキル記憶・実行・リアクティブ制御・故障検知を単一のエネルギーベース構造へ統合したNeural ASMsを提案する研究である。",
+    "whatEn": "This paper introduces Neural Associative Skill Memories (Neural ASMs), an energy-based architecture using self-supervised predictive coding with local learning rules to unify multi-skill execution, reactive control, and implicit fault detection in robotics.",
+    "novel": "著者らは、ハードコードされた個別スキルライブラリや明示的スキル選択機構を要する従来の連想スキルメモリ（ASMs）と異なり、自己教師あり予測符号化と局所学習則を用いた単一ネットワーク上で文脈推論により暗黙的にスキルを認識・表現しつつ学習済み挙動横断の故障検知を可能にした点を貢献としている。",
+    "novelEn": "The authors frame their contribution as replacing hard-coded per-skill libraries with a single energy-based predictive-coding network trained via local learning rules that performs implicit contextual skill inference and fault detection.",
+    "method": "時間予測のための自己教師あり予測符号化（predictive coding）と生物学的に妥当な局所学習則を用い、明示的なスキル選択機構なしで文脈推論により複数スキルを暗黙的に認識・発現させつつ正常動作状態からの逸脱を検知する単一のエネルギーベースモデルを構築する（Neural ASMs）。",
+    "methodEn": "Neural ASMs employ self-supervised temporal predictive coding with biologically plausible local learning rules in a single energy-based network, linking sensory feedback to movement primitives for implicit skill expression and fault detection.",
+    "validation": "誤差逆伝播（BPTT）で訓練された再帰型ニューラルネットワークと比較してスキルメモリ発現において同等の定性的性能を局所学習則のみで達成し、スキル発現時の生物学的に妥当な速度-精度トレードオフを予測したことを報告している。",
+    "validationEn": "Compared to RNNs trained with BPTT, Neural ASMs achieve comparable qualitative skill expression using purely local rules and reproduce a biologically plausible speed-accuracy trade-off.",
+    "discussion": "故障検知性能に関する具体的なロボット実機・シミュレーション上の定量指標（AUC、F1、検知遅延等）はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Quantitative fault-detection benchmarks (such as detection accuracy, false alarm rates, or physical robot test results) are omitted from the abstract, which does not explicitly state limitations.",
+    "abstractJa": "現代のロボットは人間と共有される課題に直面しており、機械は複数の感覚運動スキルを学習し、それらを適応的に表現できなければならない。複数の定型的な動作を行うことがどのような感覚であるかという人間のような記憶をロボットに備えさせることで、ロボットは正常な動作状態をより認識できるようになり、自己防衛的でより安全なロボットの開発に役立つ。連想スキルメモリ（ASMs）は運動プリミティブを感覚フィードバックと結び付けることでこれに対処することを目指しているが、既存の実装は個別スキルのハードコードされたライブラリに依存している。未解決の重要問題は、単一のニューラルネットワークがいかにして故障検知および文脈認識型実行を可能にしながらスキルのレパートリーを学習できるかである。本稿では、生物学的に妥当な学習則を用い、時間予測のための自己教師あり予測符号化（predictive coding）を利用してスキル学習と発現を統合するフレームワーク、Neural Associative Skill Memories（ASMs）を導入する。明示的なスキル選択を必要とする従来のASMsとは異なり、Neural ASMsは文脈推論を通じてスキルを暗黙的に認識・発現し、明示的なスキル選択機構なしに学習済み挙動全体にわたる故障検知を可能にする。時間的誤差逆伝播法（BPTT）によって訓練された再帰型ニューラルネットワークと比較して、我々のモデルは局所学習則を用いつつスキルメモリ発現において同等の定性的性能を達成し、スキルメモリ発現中の生物学的に妥当な速度-精度トレードオフを予測する。本研究は、予測符号化原理が適応的ロボット制御および人間の運動準備をどのようにモデル化できるかを実証することでニューロロボティクス分野を進展させる。故障検知、リアクティブ制御、スキル記憶および発現を単一のエネルギーベースアーキテクチャへ統合することにより、Neural ASMsはより安全なロボティクスに貢献し、生物学的感覚運動学習を研究するための計算論的視点を提供する。",
+    "nextReads": [
+      {
+        "label": "Can We Detect Failures Without Failure Data? Uncertainty-Aware Runtime Failure Detection for Imitation Learning Policies (2025)",
+        "id": "2503.08558v3"
+      },
+      {
+        "label": "World Models for Anomaly Detection during Model-Based Reinforcement Learning Inference (2025)",
+        "id": "2503.02552v1"
+      },
+      {
+        "label": "Predictive Coding Networks: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2505.09593v1": {
+    "titleJa": "オンライン分離フォレスト",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "オンライン異常検知",
+    "taskEn": "Online Anomaly Detection",
+    "proposedMethod": "Online-iForest",
+    "datasets": [],
+    "what": "データへの反復アクセスや周期的再訓練を強いる従来手法がストリーミング環境に不向きな課題に対し、時間とともに進化するデータ生成過程をシームレスに追跡し高速に異常を検知するオンライン型分離フォレストOnline-iForestを提案する研究である。",
+    "whatEn": "This paper proposes Online-iForest, an online streaming adaptation of Isolation Forest that seamlessly tracks evolving data-generating processes without periodic retraining, matching offline SOTA accuracy while outperforming all competitors in efficiency.",
+    "novel": "著者らは、オフライン反復アクセスや周期的再訓練を不要とし、進化し続けるストリームデータ生成過程を単一パスでシームレスに追跡してサイバーセキュリティ・不正・故障検知に即応できるオンライン分離フォレストOnline-iForestを新規性として主張している。",
+    "novelEn": "The authors claim novelty in designing Online-iForest specifically for streaming conditions to continuously adapt to evolving distributions without periodic retraining, achieving top computational efficiency.",
+    "method": "時間とともに変化するストリームデータの生成過程を周期的再訓練なしで逐次追跡・更新するよう分離フォレスト（Isolation Forest）構造をオンライン化し、高速な異常スコア計算を実現する（Online-iForest）。",
+    "methodEn": "Online-iForest adapts Isolation Forest structures online to continuously track evolving streaming data distributions without periodic batch retraining.",
+    "validation": "実世界データセットでの実験検証において、他のオンライン手法と同等の精度を示しつつ周期的再訓練を行う最先端オフライン異常検知手法に肉薄し、効率性の面ではすべての競合手法を一貫して上回ったと報告している。",
+    "validationEn": "Experimental validation on real-world datasets shows Online-iForest matching online rivals, closely rivaling periodically retrained offline SOTA detectors, and consistently outperforming all competitors in efficiency.",
+    "discussion": "使用された実世界ベンチマークデータセットの具体名やAUC・スループットの定量数値、および急激なコンセプトドリフト発生時の忘却速度制御についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific dataset names, quantitative AUC/throughput metrics, and tuning of adaptation speed under abrupt concept drift are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "異常検知の文献にはオフライン手法が豊富に存在するが、それらはメモリ内のデータへの反復アクセスを必要とし、ストリーミング文脈に適用する際には非現実的な仮定を課す。既存のオンライン異常検知手法も一般にこれらの制約に対処できておらず、オンライン文脈に適応するために周期的な再訓練に頼っている。我々は、時間とともに進化するデータ生成過程をシームレスに追跡する、ストリーミング条件向けに明示的に設計された新規手法であるOnline-iForestを提案する。実世界データセットでの実験的検証は、Online-iForestがオンライン代替手法と同等であり、周期的再訓練を行う最先端オフライン異常検知技術に肉薄することを実証した。注目すべきことに、Online-iForestは効率性の点で一貫してすべての競合手法を上回っており、サイバーセキュリティ、不正、および故障検知のように異常の迅速な特定が最優先される応用において有望な解決策となっている。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Fast Anomaly Detection for Streaming Data (Half-Space Trees) (2011)",
+        "id": null
+      },
+      {
+        "label": "PIF: Anomaly detection via preference embedding (2025)",
+        "id": "2505.10441v1"
+      }
+    ]
+  },
+  "2505.09384v1": {
+    "titleJa": "CANTXSec：ECU起動を監視するCANバス向けの決定論的侵入検知・防御システム",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "CANバス侵入検知・防御",
+    "taskEn": "CAN Bus Intrusion Detection & Prevention",
+    "proposedMethod": "CANTXSec",
+    "datasets": [],
+    "what": "ECUソフトウェアの改変や認証遅延、ML分類器の誤検知が普及を阻んでいた車載CANバスセキュリティにおいて、攻撃者のバスアクセス水準（フレーム注入攻撃FIAと単一ビット攻撃SBA）を分類しつつ物理的なECU起動監視によって決定論的に検知・防御するシステムCANTXSecを提案する研究である。",
+    "whatEn": "This paper proposes CANTXSec, a deterministic intrusion detection and prevention system for CAN buses based on physical ECU activations, classifying Frame Injection Attacks (FIAs) and Single-Bit Attacks (SBAs) and achieving 100% detection and 100% FIA prevention on a physical testbed.",
+    "novel": "著者らは、バス上のトラフィックに対するML学習やプロトコル改変（認証追加）に頼らず、物理的なECUの送信起動監視に基づく初の決定論的侵入検知・防御システムCANTXSecと、アクセス水準別の攻撃分類（FIAとSBA）を提示した点を新規性として主張している。",
+    "novelEn": "The authors claim CANTXSec is the first deterministic CAN IDS/IPS grounded in physical ECU activations rather than ML traffic classification or protocol authentication, alongside an access-level attack taxonomy (FIAs vs. SBAs).",
+    "method": "物理的な電子制御ユニット（ECU）の起動状態を監視し、フレームレベルアクセスを用いるフレーム注入攻撃（FIA）とビットレベルアクセスを用いる単一ビット攻撃（SBA）の双方を決定論的に検知するとともに、FIAに対するリアルタイム防御を行う（CANTXSec）。",
+    "methodEn": "CANTXSec monitors physical ECU activations on the CAN bus to deterministically detect both Frame Injection Attacks (FIAs) and Single-Bit Attacks (SBAs) and actively prevent FIAs without modifying ECU software or adding authentication delays.",
+    "validation": "物理テストベッド上での評価により、FIAとSBAの両クラスで100%の検知精度を達成し、同時にFIAの100%防御に成功したと報告し、ユーザーのリスク評価に基づく実装・導入分析も提示している。",
+    "validationEn": "Evaluated on a physical testbed, CANTXSec is reported to achieve 100% detection accuracy for both FIAs and SBAs while preventing 100% of FIAs.",
+    "discussion": "物理的なECU起動監視のためのハードウェア配線・センサー接続要件（既存車両への後付けコスト）や、SBA（単一ビット攻撃）の検知後の完全防御可否についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Hardware wiring/tapping requirements for monitoring physical ECU activations and active prevention rates for SBAs (as opposed to FIAs) are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "様々な既知のセキュリティ問題を抱えたレガシープロトコルであるにもかかわらず、Controller Area Network（CAN）は依然として車両、船舶、および産業制御システム内の通信におけるデファクトスタンダードとなっている。多くの研究が、バストラフィックやその特性上で機械学習分類器を訓練することにより攻撃を識別する侵入検知システム（IDS）を設計してきた。一方で、検知後に取るべき行動はあまり研究されておらず、防御機構には通常プロトコル修正（例：認証の追加）が含まれる。効果的なソリューションは実用環境で大規模に実装されるには至っていない。その理由は、散発的な偽陽性に対処する労力、認証によって導入される不可避の遅延、および電子制御ユニット（ECU）ソフトウェアの変更を容易に許さないクローズドソースの自動車環境に関連している。本論文では、物理的なECU起動に基づく初の決定論的侵入検知・防御システムであるCANTXSecを提案する。これはバスへのアクセス水準の観点からの攻撃者の必要性に基づく新たな攻撃分類を採用し、Frame Injection Attacks（FIA）（すなわちフレームレベルアクセスを用いる攻撃）とSingle-Bit Attacks（SBA）（すなわちビットレベルアクセスを用いる攻撃）を区別する。CANTXSecはCANバスにおける古典的な攻撃を検知・防御すると同時に、文献であまり研究されてこなかった高度な攻撃も検知する。物理テストベッド上で提案ソリューションの有効性を実証し、両クラスの攻撃で100%の検知精度を達成しつつFIAの100%を防御した。さらに、開発者がCANTXSecを採用しやすくするため実装の詳細を議論し、各ユーザーのリスク評価に基づく分析を提供する。",
+    "nextReads": [
+      {
+        "label": "A Survey of Learning-Based Intrusion Detection Systems for In-Vehicle Network (2025)",
+        "id": "2505.11551v1"
+      },
+      {
+        "label": "Voltage-Based Intrusion Detection for Controller Area Networks (2016)",
+        "id": null
+      },
+      {
+        "label": "CAN Bus Intrusion Detection Systems: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2505.11542v2": {
+    "titleJa": "深層オートエンコーダを用いたUEBAフレームワークに基づくサイバーセキュリティ脅威検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "UEBA脅威検知",
+    "taskEn": "UEBA Threat Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "企業ネットワーク等での情報漏洩や乗っ取りを防ぐUser and Entity Behaviour Analytics（UEBA）において、Doc2Vecと深層オートエンコーダを組み合わせ数値・テキスト双方の特徴から正常行動プロファイルを学習し、異常の発生原因まで再構成して説明可能に検知する初のUEBA枠組みを提案する研究である。",
+    "whatEn": "This study presents an explainable UEBA anomaly detection framework combining Doc2Vec and Deep Autoencoders to process both numerical and textual behavioral features, reconstructing likely anomaly origins alongside a theoretical proof on fully connected network definitions.",
+    "novel": "著者らは、数値特徴とテキスト特徴の双方を扱うために深層オートエンコーダとDoc2Vecを統合した初の説明可能UEBA異常検知フレームワークの実装に加え、全結合ニューラルネットワークに関する2つの広く使われる定義の等価性を示す新たな理論証明を提示した点を貢献としている。",
+    "novelEn": "The authors claim novelty in the first explainable UEBA framework uniting Deep Autoencoders with Doc2Vec for mixed numerical-textual features, plus a theoretical equivalence proof for two standard fully-connected network definitions.",
+    "method": "Doc2Vecでテキスト特徴を数値表現へ変換して数値特徴と統合した上で、深層オートエンコーダによりユーザー・エンティティの正常行動プロファイルを学習し、再構成誤差から異常イベントを検知するとともに異常の潜在的原因を特徴単位で再構成・説明する。",
+    "methodEn": "Doc2Vec embeds textual behavior logs alongside numerical features into a Deep Autoencoder modeling normal behavioral profiles, flagging anomalies and reconstructing per-feature contributions to trace anomaly origins.",
+    "validation": "実際の攻撃データから生成された実異常および合成異常の双方を用いた実験により、正確な異常識別と異常発生源の再構成を可能にする説明可能結果を出力し、企業環境へシームレスに統合できることを確認したと報告している。",
+    "validationEn": "Experiments on real and attack-derived synthetic anomalies demonstrate accurate detection and explainable reconstruction of anomaly origins, suitable for enterprise security integration.",
+    "discussion": "使用された具体的な企業・公開UEBAデータセット名（CERT等）や定量的なROC-AUC・F1数値・偽陽性率、および全結合ネットワーク等価性証明のUEBA性能への直接的寄与はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific UEBA dataset names, quantitative detection/false-alarm figures, and empirical impact of the theoretical network equivalence proof are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "User and Entity Behaviour Analytics（UEBA）は、異常なイベントを検知するために正常な行動プロファイルを構築しようとするデータ分析の広範な分野である。異常検知に用いられる技術の中でも、深層オートエンコーダはUEBAタスクにおいて最も有望な深層学習モデルの1つであり、個人データの漏洩、システムの乗っ取り、または機微なビジネス情報へのアクセスにつながり得るセキュリティインシデントの説明可能な検知を可能にする。本研究では、数値特徴とテキスト特徴の双方を処理するために深層オートエンコーダをDoc2Vecと組み合わせて活用する、説明可能なUEBAベース異常検知フレームワークの初の実装を導入する。さらに、ニューラルネットワークの理論的基礎に基づき、全結合ニューラルネットワークに関する広く使われている2つの定義の等価性を実証する新規の証明を提供する。実験結果は、実攻撃データから生成された現実の異常および合成異常を効果的に検知する提案フレームワークの能力を実証しており、モデルが異常の正確な特定だけでなく、異常の可能な発生源の再構成を可能にする説明可能な結果も提供することを示している。我々の知見は、提案されたUEBAフレームワークが企業環境にシームレスに統合でき、説明可能な脅威検知のために既存のセキュリティシステムを補完できることを示唆している。",
+    "nextReads": [
+      {
+        "label": "TabSec: A Collaborative Framework for Novel Insider Threat Detection (2024)",
+        "id": "2411.01779v1"
+      },
+      {
+        "label": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "User and Entity Behavior Analytics for Insider Threat Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2505.09265v1": {
+    "titleJa": "MetaUAS：1プロンプト・メタ学習による汎用異常セグメンテーション",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "汎用異常セグメンテーション",
+    "taskEn": "Universal Anomaly Segmentation",
+    "proposedMethod": "MetaUAS",
+    "datasets": [],
+    "what": "視覚言語モデルや言語プロンプト、特殊な異常検知用訓練データに依存せず、異常セグメンテーションを「変化セグメンテーション」として統一的に捉え、既存一般画像データセット由来の合成変化ペアでメタ学習して1枚の正常画像プロンプトのみで任意の新規異常をセグメンテーションできる純視覚モデルMetaUASを提案する研究である。",
+    "whatEn": "This paper proposes MetaUAS, a pure-vision one-prompt meta-learning framework that reframes visual anomaly segmentation as change segmentation trained on large-scale synthetic image pairs, generalizing with only one normal image prompt and no VLM or target training.",
+    "novel": "著者らは、異常検知専用データセットや事前学習済み視覚言語モデル（VLM）を使わず、物体・局所領域変化を含む大規模合成画像ペアによる変化セグメンテーションとして定式化し、幾何学的変動を吸収するソフト特徴整列モジュールを備えた純視覚モデルで1正常画像プロンプトのみによる汎用異常セグメンテーションを初めて達成した点を主張している。",
+    "novelEn": "The authors claim MetaUAS is the first pure-vision universal anomaly segmentation framework independent of VLMs and specialized AD datasets, unifying anomaly segmentation with change segmentation via a soft feature alignment module.",
+    "method": "既存の一般画像データセットから物体レベル・局所領域の変化を含む大規模合成画像ペアを生成して変化セグメンテーションとしてメタ学習を行い、さらにプロンプト画像とクエリ画像間の幾何学的変動に対処するソフト特徴整列モジュールを組み込んで、推論時は1枚の正常画像プロンプトのみで訓練不要に異常をセグメンテーションする（MetaUAS）。",
+    "methodEn": "MetaUAS meta-learns on large-scale synthetic image pairs with local and object-level changes using a soft feature alignment module bridging paired-image change perception and single-image segmentation, enabling anomaly segmentation with a single normal prompt image.",
+    "validation": "実世界の未知異常セグメンテーションにおいて、従来のゼロショット、フューショット、さらにはフルショット異常セグメンテーション手法までも大幅に上回る性能を達成したと報告している（具体的データセット名や数値は記載なし）。",
+    "validationEn": "MetaUAS is reported to significantly outperform previous zero-shot, few-shot, and even full-shot anomaly segmentation methods on unseen real-world anomalies, though specific benchmark names and numerical scores are omitted.",
+    "discussion": "評価された具体的な産業・医用ベンチマーク名（MVTec ADやVisA等）や定量指標（AUROC・PRO）、および1枚の正常画像プロンプトと撮影角度・照明が大きく異なるクエリ画像に対する整列限界はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific benchmark names, numerical segmentation scores, and alignment sensitivity under severe viewpoint or lighting shifts relative to the single prompt image are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "ゼロショットおよびフューショットの視覚異常セグメンテーションは、手動で設計されたテキストプロンプトを用いて未知の異常を検知する強力な視覚言語モデルに依存している。しかし、視覚表現は本質的に言語から独立している。本論文では、汎用視覚異常セグメンテーションのために広く用いられている視覚言語モデルの代替として、純粋な視覚基盤モデルの可能性を探求する。我々は、異常セグメンテーションを変化セグメンテーション（change segmentation）へと統合する新たなパラダイムを提示する。このパラダイムにより、対象異常データセットから独立した既存画像データセットに由来する、物体レベルおよび局所領域の変化を備えた大規模合成画像ペアを活用することが可能になる。我々は、この合成データセット上で訓練され、その後実世界におけるあらゆる新規または未知の視覚異常をセグメンテーションするよう良好に汎化する、汎用異常セグメンテーションのための1プロンプト・メタ学習フレームワーク（MetaUAS）を提案する。プロンプト画像とクエリ画像の間の幾何学的変動に対処するため、ペア画像の変化知覚と単一画像のセマンティックセグメンテーションを橋渡しするソフト特徴整列（soft feature alignment）モジュールを提案する。これは、特別な異常検知データセットおよび事前学習済み視覚言語モデルに依存することなく純粋な視覚モデルを用いて汎用異常セグメンテーションを達成する最初の研究である。我々の手法はわずか1枚の正常画像プロンプトのみで効果的かつ効率的にあらゆる異常をセグメンテーションでき、言語からのガイダンスなしに訓練不要（training-free）である。我々のMetaUASは従来のゼロショット、フューショット、さらにはフルショットの異常セグメンテーション手法までも大幅に上回っている。コードおよび事前学習済みモデルは https://github.com/gaobb/MetaUAS で公開されている。",
+    "nextReads": [
+      {
+        "label": "AdaptCLIP: Adapting CLIP for Universal Visual Anomaly Detection (2025)",
+        "id": "2505.09926v2"
+      },
+      {
+        "label": "Learning to Detect Multi-class Anomalies with Just One Normal Image Prompt (2025)",
+        "id": "2505.09264v1"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      }
+    ]
+  }
+}

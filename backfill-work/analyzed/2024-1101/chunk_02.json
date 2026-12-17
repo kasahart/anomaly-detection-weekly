@@ -1,0 +1,278 @@
+{
+  "2411.00850v4": {
+    "titleJa": "GWQ：大規模言語モデルのための勾配認識型重み量子化",
+    "domain": "general",
+    "setting": null,
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "GWQ",
+    "datasets": [],
+    "what": "大規模言語モデル（LLM）の低ビット量子化において、勾配を用いて重みの外れ値を局在化し、上位1%の外れ値をFP16精度で保持することで量子化劣化を抑える手法GWQを提案する研究である。",
+    "whatEn": "This paper proposes Gradient-Aware Weight Quantization (GWQ), which uses gradients to localize weight outliers in Large Language Models and preserves the top 1% outliers in FP16 while quantizing remaining weights to low bits.",
+    "novel": "著者らは、低ビット重み量子化において勾配情報を外れ値検出に活用し、最小限のキャリブレーションデータのみで有効な量子化を実現する初のアプローチである点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in presenting the first low-bit weight quantization approach that leverages gradients for outlier localization while requiring only a single calibration set.",
+    "method": "最小限のキャリブレーションデータから勾配を計算して重みの外れ値（上位1%）を特定・保持（FP16）し、残りの非外れ値重みを低ビット形式で格納する。",
+    "methodEn": "Using a minimal calibration set, GWQ computes gradients to identify and retain the top 1% outlier weights at FP16 precision while storing non-outlier weights in low-bit format.",
+    "validation": "言語モデリング、グラウンディング検出、マルチタスク言語理解、視覚言語QAの各タスクで他量子化手法を上回る性能を示し、1.2倍の推論高速化と推論メモリ削減を達成したと報告している。",
+    "validationEn": "Evaluations across language modeling, grounding detection, multitask language understanding, and vision-language QA are reported to outperform other quantization methods with a 1.2x inference speedup and reduced memory usage.",
+    "discussion": "対象モデルサイズや量子化ビット幅、比較対象手法の具体的な名称はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific model families, bit-widths, and baseline names are not detailed in the abstract, and the abstract does not explicitly state limitations.",
+    "abstractJa": "大規模言語モデル（LLM）は複雑な言語タスクの解決において印象的な性能を示す。しかし、その膨大なパラメータ数は展開において重大な課題をもたらす。そのため、LLMを低ビットに圧縮することで、リソース制約のあるデバイスへの展開が可能となる。この問題に対処するため、我々は低ビット重み量子化において勾配を活用して外れ値を局在化する初の量子化アプローチであり、外れ値検出に最小限のキャリブレーションデータしか必要としない勾配認識型重み量子化（GWQ）を提案する。GWQは上位1%の外れ値を優先的にFP16精度で保持し、残りの非外れ値重みを低ビットで格納する。我々は言語モデリング、グラウンディング検出、大規模マルチタスク言語理解、視覚言語質問応答を含む異なるタスクでGWQを広く評価する。結果は、GWQで量子化されたモデルが他の量子化手法よりも優れた性能を示すことを表している。量子化プロセス中、GWQは効果的な量子化を実現するために1つのキャリブレーションセットのみを必要とする。また、GWQは元のモデルと比較して1.2倍の推論高速化を達成し、推論メモリを効果的に削減する。",
+    "nextReads": [
+      {
+        "label": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration (2023)",
+        "id": null
+      },
+      {
+        "label": "SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression (2023)",
+        "id": null
+      },
+      {
+        "label": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2410.22735v1": {
+    "titleJa": "MIXAD：記憶誘導型の説明可能な時系列異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MIXAD",
+    "datasets": [],
+    "what": "多変量時系列データにおける検知性能と解釈可能性の両立を目指し、記憶ネットワークと時空間処理ユニットを用いた説明可能な異常検知モデルMIXADを提案する研究である。",
+    "whatEn": "This paper introduces MIXAD (Memory-Induced Explainable Time Series Anomaly Detection), a model combining a memory network and spatiotemporal processing units for interpretable multivariate time series anomaly detection.",
+    "novel": "著者らは、センサー間の動的変化と位相構造を捉える機構に加え、異常発生時の記憶活性化パターンの大きな変化を捉える新しい異常スコア算出手法を導入した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining memory-augmented spatiotemporal modeling with a new anomaly scoring method that detects significant shifts in memory activation patterns during anomalies.",
+    "method": "時空間処理ユニットと記憶ネットワークを組み合わせ、センサー関係の複雑なダイナミクスとトポロジー構造を学習し、異常時の記憶活性化パターンの変化を異常スコアとして評価する。",
+    "methodEn": "MIXAD pairs spatiotemporal processing units with a memory network to capture sensor dynamics and topology, then scores anomalies by measuring shifts in memory activation patterns.",
+    "validation": "既存最先端ベースラインと比較して妥当な検知性能を維持しつつ、解釈可能性指標において34.30%および34.51%の性能向上を示したと報告している（データセット名はアブストラクトに記載なし）。",
+    "validationEn": "The authors report decent detection performance alongside 34.30% and 34.51% improvements over state-of-the-art baselines on interpretability metrics, though dataset names are omitted from the abstract.",
+    "discussion": "使用された時系列データセットや学習データのラベル有無の詳細はアブストラクトからは不明であり、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific datasets, training label assumptions, and baseline names are not provided, and the abstract does not explicitly state limitations.",
+    "abstractJa": "現代の産業応用において、多変量時系列データの異常を正確に検知し診断することは不可欠である。そのような必要性にもかかわらず、多くの最先端手法はモデルの解釈可能性よりも検知性能を優先しがちである。このギャップに対処するため、我々は説明可能な異常検知のために設計されたモデルであるMIXAD（Memory-Induced Explainable Time Series Anomaly Detection）を導入する。MIXADは記憶ネットワークと時空間処理ユニットを併用し、センサー間の関係に内在する複雑なダイナミクスとトポロジー構造を理解する。さらに、異常時に記憶の活性化パターンの顕著な変化を検知する新たな異常スコアリング手法も導入する。我々のアプローチは、良好な検知性能を保証するだけでなく、解釈可能性指標において最先端ベースラインを34.30%および34.51%上回る。",
+    "nextReads": [
+      {
+        "label": "Memory-augmented Deep Autoencoder for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (2021)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2410.22623v2": {
+    "titleJa": "PV-VTT：ミッション特化型異常検知と自然言語解釈のためのプライバシー重視データセット",
+    "domain": "video",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PV-VTT",
+    "datasets": [
+      "PV-VTT"
+    ],
+    "what": "重大犯罪の前兆となるプライバシー侵害行為の検知と解釈を目的とし、生映像を公開せず映像特徴ベクトルとテキスト注釈のみを提供するデータセットPV-VTTおよびGNNベースの映像説明モデルを提案する研究である。",
+    "whatEn": "This paper introduces PV-VTT, a privacy-centric multimodal dataset providing video feature vectors and text annotations for privacy violation detection, alongside a GNN-based video description model for LLMs.",
+    "novel": "著者らは、生映像を秘匿しつつ事前犯罪的行動（プライバシー侵害）を扱うマルチモーダルデータセットを構築した点と、単一フレームとGNN生成プロンプトを用いてLLMのトークン消費を抑えつつ高品質な映像説明を得る手法を新規性として主張している。",
+    "novelEn": "The authors claim novelty in releasing a privacy-preserving feature-only dataset targeting precursor privacy violations and a GNN-based prompt generator that reduces LLM input tokens using a single video frame and text.",
+    "method": "Graph Neural Network（GNN）に基づく映像記述モデルが単一映像フレームと関連テキストからLLM向けプロンプトを生成し、文脈依存で曖昧なプライバシー侵害の自然言語解釈を行う。",
+    "methodEn": "A GNN-based video description model generates prompts combining a single video frame and relevant text for an LLM to produce cost-effective video descriptions.",
+    "validation": "広範な実験により、映像記述タスクにおける提案手法の有効性・解釈可能性と、PV-VTTデータセットの柔軟性を検証したと報告している。",
+    "validationEn": "Extensive experiments are reported to validate the effectiveness and interpretability of the proposed method on video description tasks and the flexibility of the PV-VTT dataset.",
+    "discussion": "生映像ではなく特徴ベクトルのみを提供する設計上、新しい特徴抽出器を直接映像に適用できない制約が推察されるが、アブストラクトには具体的な制約事項の記載はない。",
+    "discussionEn": "Providing only feature vectors rather than raw video can be inferred to limit experimenting with alternative raw-pixel feature extractors, though the abstract does not explicitly state limitations.",
+    "abstractJa": "映像による犯罪検知はコンピュータビジョンおよび人工知能の重要な応用分野である。しかし、既存のデータセットは主に映像クリップ全体を解析して重大犯罪を検知することに焦点を当てており、これらの犯罪を未然に防ぎうる前兆的活動（すなわちプライバシー侵害）を軽視しがちである。この限界に対処するため、我々はプライバシー侵害を特定することを目的とした独自のマルチモーダルデータセットであるPV-VTT（Privacy Violation Video To Text）を提示する。PV-VTTはシナリオにおける映像とテキストの両方に対して詳細なアノテーションを提供する。映像内の個人のプライバシーを保護するため、生映像データの公開を一切避け、映像特徴ベクトルのみを提供する。このプライバシー重視のアプローチにより、研究者は参加者の機密性を保護しながらデータセットを利用できる。プライバシー侵害がしばしば曖昧で文脈依存であることを認識し、我々はGraph Neural Network（GNN）に基づく映像記述モデルを提案する。本モデルは大規模言語モデル（LLM）向けに画像を用いたGNNベースのプロンプトを生成し、費用対効果が高く高品質な映像記述を提供する。単一の映像フレームと関連テキストを活用することで、本手法は記述品質を維持しつつ必要な入力トークン数を削減し、LLM APIの使用量を最適化する。広範な実験により、映像記述タスクにおける本アプローチの有効性と解釈可能性、およびPV-VTTデータセットの柔軟性が検証されている。",
+    "nextReads": [
+      {
+        "label": "Real-World Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Holmes-VAD: Towards Unbiased and Explainable Video Anomaly Detection via Multi-modal LLM (2024)",
+        "id": null
+      },
+      {
+        "label": "VADor: Video Anomaly Detection with Multi-modal Large Language Models (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2410.22594v2": {
+    "titleJa": "産業システム故障の早期警報のためのガウス微分変化点検出",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "変化点検出",
+    "taskEn": "Change-Point Detection",
+    "proposedMethod": "GDCPD",
+    "datasets": [],
+    "what": "産業システムの予知保全と早期警報のため、高次元特徴空間での変化点検出（GDCPD）、重み付きマハラノビス距離（WMD）による監視、LSTMによる残存寿命（RUL）予測を統合した3段階フレームワークを提案する研究である。",
+    "whatEn": "This paper proposes a three-step framework for early warning of industrial system failures integrating Gaussian Derivative Change-Point Detection (GDCPD), Weighted Mahalanobis Distance (WMD) monitoring, and LSTM-based Remaining Useful Life (RUL) estimation.",
+    "novel": "著者らは、ガウス微分過程を用いた多変量変化点検出（GDCPD）と、オフライン／オンラインのWMD監視およびLSTMによるRUL予測を統合した早期警報手法を提案する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating multivariate Gaussian derivative change-point detection (GDCPD) with offline/online WMD monitoring and LSTM-based RUL estimation for early failure warning.",
+    "method": "第1段階でGDCPDにより重要特徴上の変化位置を特定し、第2段階でWMDを用いてオフラインのしきい値設定とオンラインのリアルタイム警報発報を行い、第3段階でLSTMによりRULを推定する。",
+    "methodEn": "First, GDCPD identifies change locations on critical system features; second, WMD establishes offline thresholds and triggers online alarms; third, an LSTM estimates the system's RUL.",
+    "validation": "実世界のシステムを対象とした実験研究により、システム故障が発生する十分前に故障を正確に予測できる有効性を示したと報告している。",
+    "validationEn": "An experimental study on a real-world system is reported to demonstrate accurate forecasting of system failures well before their occurrence.",
+    "discussion": "対象とした実世界システムの具体的な詳細やデータ規模、比較ベースラインはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Details of the real-world system, data scale, and baseline comparisons are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "将来のシステム故障に対する早期警報は、予知保全を実施しシステムの稼働率を向上させるために不可欠である。本論文では、差し迫ったシステム故障を予測するためにシステムの健全性を評価する3段階のフレームワークを導入する。まず、高次元特徴空間における変化を検出するためにガウス微分変化点検出（GDCPD）アルゴリズムを提案する。GDCPDは、最終的にシステム故障につながる重要システム特徴上の変化位置を特定するために、ガウス微分過程を実装して多変量変化点検出（CPD）を行う。これらの変化の有意性を評価するため、オフラインおよびオンラインの両解析において重み付きマハラノビス距離（WMD）を適用する。オフライン設定ではWMDにより有意なシステム変動を判定するしきい値を確立し、オンライン設定ではリアルタイム監視を容易にして将来のシステム故障の可能性に対する警報を発する。GDCPDと監視スキームから得られた知見を活用し、次に長短期記憶（LSTM）ネットワークを用いてシステムの残存寿命（RUL）を推定する。実世界のシステムに関する実験研究は、故障が発生する十分前にシステム故障を正確に予測する上で提案手法が有効であることを示している。CPDをリアルタイム監視およびRUL予測と統合することで、本手法はシステムの健全性監視と早期警報能力を大きく前進させる。",
+    "nextReads": [
+      {
+        "label": "A Survey of Methods for Time Series Change Point Detection (2017)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Remaining Useful Life Prediction (2020)",
+        "id": null
+      },
+      {
+        "label": "Multivariate Statistical Process Monitoring and Fault Diagnosis (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2410.22558v1": {
+    "titleJa": "先進製造プロセス監視のためのインプロセスセンサーデータの教師なしマルチモーダル融合",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "状態監視・異常検知",
+    "taskEn": "Process Monitoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ラベル付きデータが不足するスマート製造環境において、視覚画像、音信号、レーザー位置・出力などの5種類のインプロセスセンサーデータを対照学習により教師なしで融合する手法を提案する研究である。",
+    "whatEn": "This paper proposes an unsupervised CLIP-inspired contrastive learning approach to fuse five manufacturing in-process sensor modalities (visual imagery, audio, laser x/y positions, and laser power) into a shared low-dimensional space.",
+    "novel": "著者らは、CLIPに着想を得た対照学習を用いて、ラベルなしのまま異種5モダリティの製造センサーデータを低次元表現空間へ統合圧縮し、異常検知や品質保証等の下流タスクに活用できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in adapting CLIP-style contrastive learning without labels to align five distinct manufacturing sensor modalities into compact representations for downstream process control, anomaly detection, and quality assurance.",
+    "method": "視覚画像、音信号、レーザーのx・y座標、レーザー出力の各モダリティに対応するエンコーダを構築し、ラベルを用いない対照学習でモダリティ間の相関を学習して低次元表現空間に圧縮する。",
+    "methodEn": "Separate encoders are trained for visual imagery, audio signals, laser coordinates, and laser power using label-free contrastive learning to align cross-modal representations.",
+    "validation": "実験を通じて製造プロセス監視能力を向上させる可能性を示したと報告しているが、具体的なデータセット名や定量評価値はアブストラクトに記載されていない。",
+    "validationEn": "Experiments are reported to demonstrate the approach's potential for enhancing manufacturing process monitoring, though specific datasets and quantitative metrics are not stated in the abstract.",
+    "discussion": "モダリティ間の時間同期ずれやセンサー欠損時の挙動に関する検証はアブストラクトに記述がなく、具体的な制約事項の記載はない。",
+    "discussionEn": "Handling of sensor synchronization mismatches or missing modalities is not discussed, and the abstract does not explicitly state limitations.",
+    "abstractJa": "製造プロセスの効果的な監視は、製品の品質と運用効率を維持するために極めて重要である。現代の製造環境では、様々な視点や解像度の視覚画像、ハイパースペクトルデータ、およびアクチュエータ位置、加速度計の読み取り値、温度測定値などの機械健全性監視情報を含む膨大な量のマルチモーダルデータが生成される。しかし、特にラベル付きデータセットが利用できない場合、この複雑で高次元のデータを解釈することは大きな課題を提示する。本論文は、Contrastive Language-Image Pre-training（CLIP）モデルに着想を得た、製造プロセスにおけるマルチモーダルセンサーデータ融合への新たなアプローチを提示する。我々はラベル付きデータを必要とせずに異なるデータモダリティを相関させるために対照学習技術を活用し、視覚画像、音信号、レーザー位置（xおよびy座標）、レーザー出力という5つの異なるモダリティのためのエンコーダを開発する。これらの高次元データセットを低次元表現空間に圧縮することにより、本アプローチはプロセス制御、異常検知、品質保証などの下流タスクを容易にする。実験を通じて本アプローチの有効性を評価し、先進製造システムにおけるプロセス監視能力を向上させる可能性を実証する。本研究は、多様な製造環境およびセンサー構成に適応可能なマルチモーダルデータ融合のための柔軟でスケーラブルなフレームワークを提供することで、スマート製造に貢献する。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": null
+      },
+      {
+        "label": "ImageBind: One Embedding Space To Bind Them All (2023)",
+        "id": null
+      },
+      {
+        "label": "Multimodal Sensor Fusion for Smart Manufacturing Process Monitoring (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2410.22256v1": {
+    "titleJa": "時系列異常検知のためのハイパーグラフに基づくマルチスケール時空間グラフ畳み込みネットワーク",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "STGCN_Hyper",
+    "datasets": [],
+    "what": "高次元かつ複雑な多変量時系列データにおいて、変数間の高次・マルチホップ相関とマルチスケール時間依存性を捉えて教師なし異常検知を行うモデルSTGCN_Hyperを提案する研究である。",
+    "whatEn": "This paper proposes STGCN_Hyper, a hypergraph-based spatiotemporal graph convolutional network combined with multi-scale dilated TCN and PCA/GMM scoring for unsupervised multivariate time series anomaly detection.",
+    "novel": "著者らは、ハイパーグラフに基づく動的グラフ構造学習により多変数間の高次・マルチホップ関係を明示的に捕捉し、マルチスケールTCN拡張畳み込みおよびPCA・GMMベースの異常検知器と統合した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in explicitly capturing high-order multi-hop inter-variable correlations via hypergraph dynamic structure learning combined with multi-scale dilated TCN and a PCA/GMM-based unsupervised detector.",
+    "method": "ハイパーグラフ動的構造学習で1ホップおよびマルチホップのノード情報を伝播・集約し、マルチスケールTCN拡張畳み込みで時間軸の多尺度依存性を抽出した上で、PCAとGMMに基づく異常スコアで教師なし検知を行う。",
+    "methodEn": "A hypergraph dynamic structure learning module guides spatiotemporal graph convolutions across one-hop and multi-hop relationships, paired with multi-scale dilated TCNs and a PCA/GMM unsupervised anomaly scorer.",
+    "validation": "複数の時系列データセットでの実験において、適合率、再現率、F1スコアの観点で既存の多くのベースラインモデルを上回る性能を示したと報告している。",
+    "validationEn": "Experiments on multiple time series datasets are reported to show superior precision, recall, and F1-score compared to most existing baseline models.",
+    "discussion": "使用された具体的なデータセット名やハイパーグラフ構築に伴う計算負荷の評価はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific dataset names and computational overhead of hypergraph construction are not reported, and the abstract does not explicitly state limitations.",
+    "abstractJa": "多変量時系列異常検知技術は、航空宇宙、水処理、クラウドサービスプロバイダなど多くの分野で重要な役割を果たしている。優れた異常検知モデルは作業効率を大幅に向上させ、重大な経済的損失を回避することができる。しかし、技術の発展に伴い、データの規模と複雑さが増大し、関連する異常データのラベルが不足しているため、高次元かつ複雑なデータセットにおいて効果的で正確な異常検知を実行することはますます困難になっている。本論文では、ハイパーグラフに基づく動的グラフ構造学習モジュールを通じて複数の変数間の高次かつマルチホップの相関を明示的に捕捉する、ハイパーグラフベースの時空間グラフ畳み込みニューラルネットワークモデルSTGCN_Hyperを提案する。これに基づき、さらにハイパーグラフベースの時空間グラフ畳み込みネットワークを用いて学習されたハイパーグラフ構造を活用し、畳み込みネットワーク内で1ホップおよびマルチホップの関連ノード情報を効果的に伝播・集約することで、豊かな空間情報を獲得する。さらに、マルチスケールTCN拡張畳み込みモジュールを通じて、STGCN_hyperモデルは時間次元における異なるスケールの特徴の依存関係も捕捉できる。また、PCAおよびGMMに基づく教師なし異常検知器もSTGCN_hyperモデルに統合されている。この検知器の異常スコアを通じて、モデルは教師なしの方法で異常を検知することができる。複数の時系列データセットにおける実験結果は、本モデルがデータ内のマルチスケール時系列特徴および特徴間の依存関係を柔軟に学習でき、異常検知タスクにおける適合率、再現率、F1スコアの点で既存のほとんどのベースラインモデルを上回ることを示している。コードは https://git.ecdf.ed.ac.uk/msc-23-24/s2044819 で公開されている。",
+    "nextReads": [
+      {
+        "label": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (2021)",
+        "id": null
+      },
+      {
+        "label": "Hypergraph Neural Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "MTAD-GAT: Multivariate Time-series Anomaly Detection via Graph Attention Network (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2410.22056v1": {
+    "titleJa": "モデル学習を必要としない教師なし異音検知およびキャプション生成のための検索拡張アプローチ",
+    "domain": "acoustic",
+    "setting": "training_free",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "事前学習済みCLAPモデルの埋め込み空間上で検索拡張アプローチを用いることで、モデルの追加学習なしに教師なし異音検知（UASD）と検知理由のキャプション生成を整合的に行う手法を提案する研究である。",
+    "whatEn": "This paper proposes a training-free retrieval-augmented method in a pre-trained CLAP embedding space to perform unsupervised anomalous sound detection (UASD) and generate detection-consistent captions explaining the anomalies.",
+    "novel": "著者らは、UASDモデルと別個に学習される従来の差分キャプション手法とは異なり、事前学習済みCLAP空間での差分キャプション生成により検知結果とキャプションを整合させつつ、一切のモデル学習や大量の差分キャプションラベルを不要とした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in performing difference captioning directly inside a pre-trained CLAP embedding space via retrieval augmentation, ensuring consistency between UASD decisions and captions without model training or difference-caption labels.",
+    "method": "事前学習済みのCLAP（Contrastive Language-Audio Pre-training）モデルが出力する埋め込み空間を利用し、検索拡張アプローチによって正常音と異常音の差異に基づく異音検知と理由のキャプション生成を学習なしで実行する。",
+    "methodEn": "Using the embedding space of a pre-trained CLAP model, a retrieval-augmented mechanism computes anomalous sound detection scores and retrieves/generates difference captions without additional training.",
+    "validation": "主観評価および出力キャプションのサンプル単位の分析に基づく実験により、提案手法の有効性を示したと報告している。",
+    "validationEn": "Experiments based on subjective evaluation and sample-wise analysis of generated captions are reported to demonstrate the method's effectiveness.",
+    "discussion": "事前学習済みCLAPの表現能力や検索候補テキストの網羅性に依存する点が推察されるが、アブストラクトには具体的な制約事項の記載はない。",
+    "discussionEn": "Performance can be inferred to depend on pre-trained CLAP representations and the retrieval corpus, though the abstract does not explicitly state limitations.",
+    "abstractJa": "本論文は、教師なし異音検知（UASD）および検知理由のキャプション生成のための手法を提案する。与えられた正常音と異常音のペアの差異をキャプション化する手法は存在するものの、それはUASDモデルとは別に学習・使用されることが前提となっている。そのため、得られるキャプションはUASDモデルが捉えた差異と無関係になり得る。さらに、モデル学習のために異常音と正常音の差異を表す多くのキャプションラベルを必要とする。提案手法は、異音のキャプション生成に対して検索拡張アプローチを採用する。事前学習済みCLAP（contrastive language-audio pre-training）モデルによって出力される埋め込み空間での差分キャプション生成により、異音検知結果とキャプションが整合し、学習を必要としない。主観評価および出力キャプションのサンプル単位の分析に基づく実験は、提案手法の有効性を実証している。",
+    "nextReads": [
+      {
+        "label": "CLAP: Learning Audio Concepts from Natural Language Supervision (2023)",
+        "id": null
+      },
+      {
+        "label": "Audio Difference Captioning Utilizing Similarity-Discrepancy Disentanglement (2023)",
+        "id": null
+      },
+      {
+        "label": "Zero-Shot Anomalous Sound Detection with Pre-trained Audio-Language Models (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2410.22033v1": {
+    "titleJa": "異音検知における音色差異の捕捉",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MIMII DG"
+    ],
+    "what": "学習時に異常音データを必要とせず、心理音響学に基づく事前定義済み音色属性と音響埋め込み空間のk近傍法を組み合わせることで、機械の異音検知と異常理由の音色変化の説明を同時に行う枠組みを提案する研究である。",
+    "whatEn": "This paper proposes a framework that jointly performs anomalous sound detection and explains anomaly causes via predefined psycho-acoustical timbre attributes using k-nearest neighbors in an audio embedding space, without requiring anomalous sounds for training.",
+    "novel": "著者らは、自由記述テキスト生成のために異常音での学習を要する従来法に対し、心理音響研究の音色モデルによる客観指標を用いて学習なしに音色属性の変化を推定し、正常データのばらつきに頑健なk近傍法ベースでASDと音色差異推定を統合した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in replacing anomaly-trained free-form captioning with training-free psycho-acoustical timbre attribute metrics and integrating timbre difference estimation with k-NN-based ASD in an audio embedding space.",
+    "method": "音響埋め込み空間上のk近傍法により異音検知と参照正常音の選定を同時に行い、心理音響学的音色モデルから算出される事前定義済み音色属性の客観指標を比較してどの音色がどう変化したかを推定する。",
+    "methodEn": "Using k-nearest neighbors in an audio embedding space to jointly detect anomalies and account for normal data variations, the framework computes predefined objective timbre metrics to estimate how timbre attributes shifted from normal sounds.",
+    "validation": "MIMII DGデータセットを用いた評価実験により、提案手法の有効性を示したと報告している。",
+    "validationEn": "Evaluations on the MIMII DG dataset are reported to demonstrate the effectiveness of the proposed method.",
+    "discussion": "事前定義された音色属性で捉えきれない時間的・突発的異常への適用性については言及がなく、アブストラクトには具体的な制約事項の記載はない。",
+    "discussionEn": "Applicability to non-timbral temporal anomalies is not discussed, and the abstract does not explicitly state limitations.",
+    "abstractJa": "本論文は、異音検知（ASD）の文脈において機械の異常音を説明するフレームワークを提案する。ASDは広く研究されているが、異常音が正常音とどのように異なるかを特定することも機械の状態監視にとって有益である。しかし、既存の音響差分キャプション生成手法は学習に異常音を必要とするため、そのような音が利用できない典型的な機械状態監視の現場では非現実的である。この課題を解決するため、我々は学習に異常音を必要とせずに異常な差異を説明する新たな戦略を提案する。具体的には、自由形式のテキストキャプションを用いる代わりに、事前定義された音色属性の差異を説明するフレームワークを導入する。音色属性の客観指標は心理音響学研究を通じて開発された音色モデルを用いて算出できるため、機械学習モデルを学習することなく、どの音色属性が正常音からどのように変化したかを推定することが可能になる。さらに、正常な学習データの変動にかかわらず音色差異を正確に判定するため、音響埋め込み空間におけるk近傍法に基づき異音検知と音色差異推定を共同で行う手法を開発した。MIMII DGデータセットを用いた評価により、提案手法の有効性が実証された。",
+    "nextReads": [
+      {
+        "label": "MIMII DG: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection for Domain Generalization Task (2022)",
+        "id": null
+      },
+      {
+        "label": "Retrieval-Augmented Approach for Unsupervised Anomalous Sound Detection and Captioning without Model Training (2024)",
+        "id": "2410.22056v1"
+      },
+      {
+        "label": "Audio Commons Timbral Models for Objective Sound Description (2019)",
+        "id": null
+      }
+    ]
+  }
+}

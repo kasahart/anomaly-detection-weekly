@@ -1,0 +1,274 @@
+{
+  "2403.13324v1": {
+    "titleJa": "大規模言語モデルが生成したピアクラスを用いた分布外検知",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "ODPC",
+    "datasets": [],
+    "what": "分布内（ID）クラスに外観が酷似した分布外（OOD）画像の誤分類を防ぐため、大規模言語モデル（LLM）を用いてID意味論に近いOODピア（類似）クラスを生成し補助モダリティとして活用するOOD検知手法ODPCを提案する。",
+    "whatEn": "Proposes ODPC, an out-of-distribution (OOD) detection method that prompts a Large Language Model to generate semantically similar OOD peer classes as an auxiliary modality alongside a contrastive loss.",
+    "novel": "著者らは、単一モダリティ情報では困難だった「犬と狼」のような類似OODの識別に対し、LLMによる特定プロンプトでOODピアクラスを生成し、それに基づく対照損失でID表現のコンパクトさとクラス境界の明確性を高めた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in prompting an LLM to synthesize semantic OOD peer classes as an auxiliary modality and designing a peer-class contrastive loss to sharpen in-distribution boundaries.",
+    "method": "LLMに対する専用プロンプトを用いて分布内クラスの意味的近傍にあるOODピアクラスを生成し、そのOODピアクラスに基づく対照損失を設計して分布内クラスのコンパクトな表現学習とクラス間境界の明確化を行う。",
+    "methodEn": "Prompts an LLM to generate OOD peer classes semantically adjacent to ID categories, then applies an OOD-peer-class contrastive loss to compact ID representations and clarify class boundaries.",
+    "validation": "5つのベンチマークデータセットにおける広範な実験により、提案手法ODPCが最先端の結果を達成したと報告されている。",
+    "validationEn": "Extensive experiments on five benchmark datasets are reported to show that ODPC achieves state-of-the-art OOD detection results.",
+    "discussion": "アブストラクトには使用した5つのベンチマークデータセット名や定量数値、およびLLMが生成するピアクラスの品質・網羅性に依存する制約事項の記載はない。",
+    "discussionEn": "The abstract does not name the five benchmark datasets, provide quantitative AUROC/FPR numbers, or state limitations regarding LLM prompt coverage.",
+    "abstractJa": "分布外（OOD）検知は、実世界アプリケーションに展開される機械学習モデルの信頼性と安全性を確保するための重要なタスクである。単一モダリティの情報に依存する従来のOOD検知手法は、OOD事例の豊かな多様性を捉えることにしばしば苦戦する。OOD検知における主な困難は、入力画像が分布内（ID）データセットの特定のクラス（例：犬に対する狼）と多数の類似点を持つ場合に生じ、モデルがそれを誤分類してしまうことにある。それにもかかわらず、意味領域（semantic domain）においてはこれらのクラスを区別することが容易である場合がある。この目的のため、本論文ではODPCと呼ばれる新しい手法を提案する。この手法では、検知を促進するための補助モダリティとして、大規模言語モデルによってID意味論のOODピアクラス（peer classes）を生成するための特定のプロンプトが設計される。さらに、OODピアクラスに基づく対照損失（contrastive loss）を考案し、IDクラスのコンパクトな表現を学習して異なるクラス間の境界の明確さを向上させる。5つのベンチマークデータセットにおける広範な実験により、提案手法が最先端の結果をもたらすことが示された。",
+    "nextReads": [
+      {
+        "label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (2022)",
+        "id": "2211.13445"
+      },
+      {
+        "label": "NegLabel: Negative-Label-Guided Out-of-Distribution Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "Zero-Shot Out-of-Distribution Detection Based on the Pre-trained Model CLIP (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2403.13861v1": {
+    "titleJa": "フォトダイオードデータを用いたLPBFにおける過熱異常の機械学習ベース層別検知",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MVE",
+    "datasets": [],
+    "what": "レーザー粉末床溶融結合（LPBF）積層造形において、溶融池の高周波フォトダイオードセンサーデータから層ごとの過熱異常を検知する機械学習フレームワーク（多数決アンサンブルMVE）を提案する。",
+    "whatEn": "Proposes a machine learning framework with cost-sensitive learning and a majority voting ensemble (MVE) for layer-wise overheating anomaly detection in LPBF additive manufacturing using photodiode sensor data.",
+    "novel": "著者らは、生のフォトダイオード信号からMSMM・MSQ・MSDの3種類の統計特徴群を抽出・比較し、正常層と過熱異常層のクラス不均衡にコスト考慮型学習を適用して多数決アンサンブルで統合した点を貢献としている。",
+    "novelEn": "The authors evaluate three photodiode summary feature sets (MSMM, MSQ, MSD) paired with cost-sensitive classifiers and a majority voting ensemble to address severe layer-level class imbalance.",
+    "method": "フォトダイオード計測値からMSMM（平均・標準偏差・中央値・最大値）、MSQ（四分位数）、MSD（十分位数）の3種の特徴セットを抽出し、クラス不均衡に対処するコスト考慮型学習で複数のML分類器を学習した上で多数決アンサンブル（MVE）により統合する。",
+    "methodEn": "Extracts MSMM, MSQ, and MSD statistical feature sets from raw photodiode streams, trains cost-sensitive ML classifiers to address anomaly/nominal imbalance, and aggregates predictions via a majority voting ensemble (MVE).",
+    "validation": "意図的な過熱異常層を含むLPBF試験片の公開ベンチマークデータセットを用いたケーススタディで、MSD特徴が全分類器で最良となり、MVE分類器が平均F1スコア0.8654を達成して同一ベンチマークの既存手法を9.66%上回ったと報告されている。",
+    "validationEn": "On an open LPBF photodiode benchmark dataset, MSD features perform best across classifiers and the MVE classifier reaches a mean F1-score of 0.8654, outperforming existing literature on the same benchmark by 9.66%.",
+    "discussion": "アブストラクトには使用した公開ベンチマークの具体名や異なる造形条件・材料への転移性に関する制約事項の記載はない。",
+    "discussionEn": "The abstract does not name the open LPBF benchmark dataset or discuss generalization constraints across different materials or laser process parameters.",
+    "abstractJa": "過熱異常検知は、レーザー粉末床溶融結合（LPBF）積層造形（AM）によって製造される部品の品質と信頼性にとって不可欠である。本研究では、フォトダイオードセンサーデータを用いた過熱異常の検知に焦点を当てる。フォトダイオードセンサーは溶融池から高周波データを収集でき、プロセスのダイナミクスと熱履歴を反映する。そこで、提案手法はフォトダイオードセンサーデータを層別の過熱異常検知に活用するための機械学習（ML）フレームワークを提供する。その際、生のフォトダイオードデータからMSMM（平均、標準偏差、中央値、最大値）、MSQ（平均、標準偏差、四分位数）、およびMSD（平均、標準偏差、十分位数）の3つの特徴セットを抽出する。これら3つのデータセットを用いて複数のML分類器を学習する。ベンチマークデータセットにおける「異常」層（過熱の影響を受けた層）と「正常（nominal）」層の間のクラス不均衡を扱うため、コスト考慮型学習（cost-sensitive learning）を使用する。検知精度を高めるため、提案MLフレームワークには多数決アンサンブル（MVE）アプローチの活用を組み込んでいる。提案手法は、一部の層に意図的な過熱異常を有するLPBF試験片のフォトダイオード測定値からなる公開ベンチマークデータセットを用いたケーススタディによって実証される。ケーススタディの結果は、すべての分類器においてMSD特徴が最良の性能をもたらし、MVE分類器（平均F1スコア0.8654）が個々のML分類器を上回ることを示している。さらに、我々の機械学習手法は層別の過熱異常検知において優れた結果（平均F1スコアで9.66%の改善）を達成し、同一のベンチマークデータセットを用いた文献中の既存手法を上回った。",
+    "nextReads": [
+      {
+        "label": "In-situ Process Monitoring and Anomaly Detection in Laser Powder Bed Fusion: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Machine Learning for Additive Manufacturing: A Review (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for In-Situ Melt Pool Monitoring in Metal Additive Manufacturing (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2403.12871v1": {
+    "titleJa": "転移学習による山火事危険度予測の最適化",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "異常領域検知・山火事危険度予測",
+    "taskEn": "Burnt Area Detection & Wildfire Risk Prediction",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "地理空間データから山火事の焼失領域を特定し、気象パターン（カナダ火災気象指数FWI）と連動して山火事リスクレベル（0〜5）を動的に算出するために、転移学習で最適化したCNN手法を提案する。",
+    "whatEn": "Applies transfer-learned Convolutional Neural Networks to geospatial imagery alongside the Canadian Fire Weather Index (FWI) to detect burnt areas and compute dynamic wildfire danger levels (0–5).",
+    "novel": "著者らは、転移学習によるCNNハイパーパラメータのファインチューニングとカナダ火災気象指数（FWI）による水分条件評価を統合し、リアルタイムの山火事危険度算出・焼失域検出を実現した点を貢献としている。",
+    "novelEn": "The authors integrate CNN hyperparameter fine-tuning via transfer learning with the Canadian Fire Weather Index to assess moisture conditions and dynamically rate wildfire risk on a 0–5 scale.",
+    "method": "転移学習によりCNNのハイパーパラメータを微調整して地理空間画像データから焼失領域を識別するとともに、気象パターンと結び付けたカナダ火災気象指数（FWI）を統合して0〜5の山火事危険度レベルを算出する。",
+    "methodEn": "Fine-tunes CNN hyperparameters via transfer learning to identify burnt areas in geospatial data and combines the output with the Canadian Fire Weather Index to compute dynamic 0–5 risk scores.",
+    "validation": "転移学習を統合したCNNモデルは、焼失領域の識別において95%の精度を達成したと報告されている。",
+    "validationEn": "The transfer-learned CNN model is reported to achieve 95% accuracy in identifying burnt areas.",
+    "discussion": "アブストラクトには使用した地理空間データセット名や地域・データ件数、および危険度0〜5の予測評価や制約事項に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the geospatial dataset, report sample counts, provide validation metrics for the 0–5 risk scale, or discuss limitations.",
+    "abstractJa": "畳み込みニューラルネットワーク（CNN）はさまざまな計算機科学分野で重要な役割を果たし、物体検出、分類、異常検知における進歩を可能にしてきた。本論文は、特に山火事の影響を受けた領域を特定するために地理空間データを解析する上でのCNNの応用を探求する。転移学習技術を活用してCNNのハイパーパラメータをファインチューニングし、水分条件を評価するためにカナダ火災気象指数（FWI）を統合した。本研究は、気象パターンと動的に連動した0から5の尺度で山火事リスクレベルを計算する方法論を確立する。特筆すべきことに、転移学習の統合を通じてCNNモデルは焼失領域の識別において95%という優れた精度を達成した。本研究はCNNの内部動作と、山火事の予測および軽減における実用的・リアルタイムな有用性に光を当てるものである。転移学習とCNNを組み合わせることで、本研究は焼失領域を評価する頑健なアプローチに貢献し、大火災に対するタイムリーな介入と予防措置を促進する。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Wildfire Risk Prediction and Burnt Area Mapping (2022)",
+        "id": null
+      },
+      {
+        "label": "Remote Sensing of Burned Areas Using Deep Learning: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "Satellite Image Classification for Wildfire Detection Using Transfer Learning (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2403.12864v2": {
+    "titleJa": "宇宙機異常検知のための深層学習アーキテクチャの比較",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "安全性・信頼性が極めて重要な宇宙機運用において、宇宙機テレメトリデータに対するCNN、RNN、LSTM、およびTransformerベースの深層学習アーキテクチャの異常検知性能と運用要件を比較評価する。",
+    "whatEn": "Compares CNN, RNN, LSTM, and Transformer deep learning architectures for spacecraft telemetry anomaly detection across accuracy, computational efficiency, and real-time deployment.",
+    "novel": "著者らは、複数の宇宙機ミッションに由来する多様な運用シナリオ・異常タイプを含むデータセット上で、4系統の深層学習アーキテクチャを検知特性（局所・時間・長期文脈）と計算負荷・実時間処理性の観点から体系比較した点を貢献としている。",
+    "novelEn": "The authors systematically evaluate four deep learning families on multi-mission spacecraft telemetry across anomaly duration/subtlety, computational demand, and real-time deployment readiness.",
+    "method": "複数の宇宙機ミッションから収集したデータセット上でCNN、RNN、LSTM、Transformerアーキテクチャを学習・検証し、空間パターン・時間的異常・長期文脈の捕捉能力と計算効率・デプロイ容易性・リアルタイム処理能力を比較する。",
+    "methodEn": "Trains and validates CNN, RNN, LSTM, and Transformer models on multi-mission spacecraft telemetry, comparing detection traits against computational cost and real-time deployability.",
+    "validation": "初期結果では、CNNは空間パターンに優れ、RNN/LSTMは時系列テレメトリの時間的異常に強くかつ精度と計算負荷の均衡が取れている一方、Transformerは微細で長時間に及ぶ異常で有望だが大きな計算資源を要することが示されたと報告されている。",
+    "validationEn": "Initial results indicate RNNs/LSTMs balance accuracy and compute for temporal telemetry anomalies, CNNs capture spatial patterns, and Transformers excel at subtle long-duration anomalies at higher compute cost.",
+    "discussion": "アブストラクトには使用ミッション・データセットの名称、各モデルの学習設定（正常のみかラベル付きか）、定量比較数値、および宇宙機搭載ハードウェア上のメモリ制約に関する具体的数値の記載はない。",
+    "discussionEn": "The abstract does not specify mission/dataset names, training supervision setup, quantitative metrics, or exact spacecraft onboard resource limits.",
+    "abstractJa": "宇宙機の運用は極めて重要であり、非の打ちどころのない信頼性と安全性が求められる。宇宙機の最適な性能を確保するには、放置すればユニットやミッションの故障につながり得る異常の早期検知と緩和が必要である。深層学習の登場に伴い、宇宙運用における異常検知にこれら高度なアルゴリズムを活用することへの関心が急増している。本研究は、宇宙機データにおける異常検知についてさまざまな深層学習アーキテクチャの有効性を比較することを目的とする。調査対象の深層学習モデルには、畳み込みニューラルネットワーク（CNN）、回帰型ニューラルネットワーク（RNN）、長短期記憶（LSTM）ネットワーク、およびTransformerベースのアーキテクチャが含まれる。これらの各モデルは、多様な運用シナリオと異常タイプを網羅する複数の宇宙機ミッションから得られた包括的なデータセットを用いて学習・検証された。初期結果から、CNNは空間パターンの識別に優れ一部の種類の宇宙機データに有効である一方、LSTMとRNNは時系列の宇宙機テレメトリに見られる時間的異常を捉える顕著な熟達度を示すことが分かった。局所的文脈と大域的文脈の双方に焦点を当てられるTransformerベースのアーキテクチャは、特に異常が微細で長期間に及ぶシナリオにおいて有望な結果を示した。さらに、計算効率、展開の容易さ、リアルタイム処理能力などの考慮事項も評価された。CNNとLSTMが精度と計算要求のバランスを示したのに対し、Transformerアーキテクチャは高精度であるものの相当な計算資源を必要とする。結論として、宇宙機異常検知のための深層学習アーキテクチャの選択は、データの性質、異常の種類、および運用上の制約に大きく依存する。",
+    "nextReads": [
+      {
+        "label": "Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding (2018)",
+        "id": "1802.04431"
+      },
+      {
+        "label": "Multivariate Time-Series Anomaly Detection via Graph Attention Network (2020)",
+        "id": "2009.02040"
+      },
+      {
+        "label": "TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data (2022)",
+        "id": "2201.07284"
+      }
+    ]
+  },
+  "2403.15463v1": {
+    "titleJa": "変化し続ける世界における異常の解明：継続学習におけるピクセルレベル異常検知ベンチマーク",
+    "domain": "image",
+    "setting": null,
+    "task": "異常領域セグメンテーション・継続学習",
+    "taskEn": "Continual Pixel-Level Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "入力データ分布が時間とともに変化する現実世界を想定し、新旧双方のデータで性能を維持することを目指す継続学習（Continual Learning）設定におけるピクセルレベル画像異常検知のベンチマークと手法群の比較分析を提示する。",
+    "whatEn": "Investigates pixel-level image anomaly detection under Continual Learning (distribution shift over time) by adapting state-of-the-art methods and providing a real-world benchmark analysis.",
+    "novel": "著者らは、従来の静的設定を前提としていたピクセルレベル画像異常検知に対して、新データが順次到着する継続学習設定へと複数の最先端手法を適応・比較し、どのアプローチ群が適しているかを体系的に分析した点を貢献としている。",
+    "novelEn": "The authors contribute a systematic benchmark and comparative analysis adapting multiple classic pixel-level anomaly detection families to the Continual Learning setting.",
+    "method": "古典的設定で異常検知を解く複数の最先端手法を実装し、時間経過とともに新データが追加される継続学習設定へ適応させて、過去データと新規データの双方に対するピクセル単位の検知性能を比較検証する。",
+    "methodEn": "Implements several state-of-the-art classic pixel-level anomaly detection approaches and adapts them to continual learning streams to evaluate retention on old data and plasticity on new data.",
+    "validation": "ピクセル単位の異常を含む実世界画像データセットを用いてベンチマークを構築し、継続学習設定により適した異常検知手法およびアプローチ群の特徴を包括的に分析したと報告されている。",
+    "validationEn": "Validated on a real-world pixel-level image anomaly dataset, providing a comparative analysis identifying which anomaly detection families adapt best to continual learning.",
+    "discussion": "アブストラクトには具体的な実世界データセット名や適応対象とした手法名・定量スコア、およびメモリリプレイ制約などの詳細記載はない。",
+    "discussionEn": "The abstract does not specify the real-world dataset name, the exact adapted baseline names, quantitative scores, or memory-replay constraints.",
+    "abstractJa": "異常検知は多くの実世界アプリケーション、特に画像を扱う場合において重要な問題である。しかし、入力データ分布の経時的変化という問題にはほとんど注意が払われておらず、これが性能の大幅な低下を引き起こす可能性がある。本研究では、時間とともに新しいデータが到着し、新しいデータと古いデータの双方で良好な性能を発揮することを目標とする継続学習（Continual Learning）設定におけるピクセルレベル異常検知の問題を調査する。古典的な設定で異常検知問題を解くいくつかの最先端技術を実装し、継続学習設定で動作するよう適応させた。アプローチを検証するために、ピクセル単位の異常を含む実世界の画像データセットを使用して信頼性の高いベンチマークを提供し、この分野におけるさらなる発展の基盤とする。さらに、どの異常検知手法およびどのアプローチ群が継続学習設定により適しているかを議論する包括的な分析を提供する。",
+    "nextReads": [
+      {
+        "label": "Continual Learning for Anomaly Detection: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "One-for-All: Continual Anomaly Detection via Continual Prompting (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2403.12672v1": {
+    "titleJa": "ガウス・ベルヌーイ制限ボルツマンマシンに基づく異常検知におけるスコアの解釈可能性向上",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常スコア解釈・異常検知",
+    "taskEn": "Interpretable Anomaly Scoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "正常データのみで学習するガウス・ベルヌーイ制限ボルツマンマシン（GBRBM）に基づく異常検知において、周辺GBRBMのエネルギー関数からなる異常スコアの解釈可能性を高め、正常データのみに基づくしきい値設定指針を確立する。",
+    "whatEn": "Improves the interpretability of energy-based anomaly scores in Gaussian-Bernoulli Restricted Boltzmann Machines (GBRBMs) via a cumulative-distribution measure and establishes a normal-data-only thresholding guideline.",
+    "novel": "著者らは、解釈困難なエネルギー関数スコアに対し累積分布に基づく解釈可能な指標と正常点のみでのしきい値設定指針を提案した点、およびその指標計算に不可欠ながら計算困難な最小スコア値を焼きなまし法で推定する手法を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in proposing a cumulative-distribution-based interpretable anomaly measure with a normal-only thresholding guideline, plus a simulated annealing method to estimate the intractable minimum energy score.",
+    "method": "周辺GBRBMのエネルギー関数スコアの累積分布に基づく新しい解釈可能指標を定義し、正常データのみから適切なしきい値を定める指針を導く。最小スコア値の評価が計算上困難であるため、最適化手法である焼きなまし法（simulated annealing）を用いて最小スコアを評価する。",
+    "methodEn": "Defines an interpretable score measure from the cumulative distribution of the marginal GBRBM energy function for normal-only thresholding, using simulated annealing to approximate the computationally intractable minimum energy score.",
+    "validation": "数値実験により、正常データ点のみを用いてしきい値を設定する際の提案指針の妥当性、および焼きなまし法による最小スコア評価手法の有効性が検証されたと報告されている。",
+    "validationEn": "Numerical experiments validate both the normal-data-only thresholding guideline and the simulated-annealing minimum-score estimation method.",
+    "discussion": "アブストラクトには検証に用いたデータセットの詳細や定量的検知精度（AUC等）、焼きなまし法の計算時間・収束精度に関する制約の記載はない。",
+    "discussionEn": "The abstract does not detail benchmark datasets, quantitative detection metrics, or runtime/convergence constraints of simulated annealing.",
+    "abstractJa": "ガウス・ベルヌーイ制限ボルツマンマシン（GBRBM）は、正常データ点のみを用いて学習する半教師あり異常検知にしばしば用いられる。GBRBMベースの異常検知では、周辺GBRBMのエネルギー関数と同一であるスコアに基づいて正常データと異常データが分類される。しかし、このスコアは解釈できないため、分類しきい値を適切な値に設定することが困難である。本研究では、累積分布に基づいてスコアの解釈可能性を向上させる尺度を提案し、その解釈可能な尺度を用いてしきい値を設定するための指針を確立する。数値実験の結果は、正常データ点のみを用いてしきい値を設定する際にこの指針が妥当であることを示している。さらに、その尺度の特定には最小スコア値の計算上実行不可能な評価が伴うため、最適化問題に広く用いられている焼きなまし法（simulated annealing）に基づく最小スコアの評価手法も提案する。提案した評価手法もまた数値実験を用いて検証された。",
+    "nextReads": [
+      {
+        "label": "Training Restricted Boltzmann Machines: An Introduction (2014)",
+        "id": null
+      },
+      {
+        "label": "Energy-Based Out-of-Distribution Detection (2020)",
+        "id": "2010.03759"
+      },
+      {
+        "label": "Anomaly Detection Using Gaussian-Bernoulli Restricted Boltzmann Machines (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2403.13036v2": {
+    "titleJa": "量子ゲート突然変異戦略を備えた修正ゴリラ部隊最適化を用いる適応型CNNに基づくウォームギアボックスの知的故障診断",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "AGTO-CNN",
+    "datasets": [],
+    "what": "産業用高速伝動装置であるウォームギアボックスの故障診断において、振動・音響信号のウェーブレット変換画像に対し、修正ゴリラ部隊最適化（AGTO）でハイパーパラメータを自動最適化した適応型CNN（AGTO-CNN）を提案する。",
+    "whatEn": "Proposes AGTO-CNN, an adaptive CNN whose hyperparameters are automatically tuned via Amended Gorilla Troop Optimization (AGTO), for worm gearbox fault diagnosis from wavelet-transformed vibration and acoustic signals.",
+    "novel": "著者らは、手作業のハイパーパラメータ調整の煩雑さと誤診断リスクを解消するため、量子ゲート突然変異戦略を組み込んだ修正ゴリラ部隊最適化（AGTO）によりCNNのハイパーパラメータ探索空間を自動最適化する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in proposing Amended Gorilla Troop Optimization (with a quantum gate mutation strategy) to automatically optimize CNN hyperparameters for gearbox vibration/acoustic diagnostics.",
+    "method": "振動および音響信号をMorletウェーブレット関数で2次元画像へ変換し、CNNの初期モデルを構築した上で各ハイパーパラメータの探索空間をAGTOアルゴリズムで最適化してAGTO-CNNにより欠陥を分類する。",
+    "methodEn": "Transforms vibration and acoustic signals into 2D images via the Morlet wavelet, defines CNN hyperparameter search spaces, and optimizes them with AGTO to train the AGTO-CNN fault classifier.",
+    "validation": "AGTO単体を23の古典的ベンチマーク関数とWilcoxon検定で評価して優位性を示すとともに、AGTO-CNNの混同行列および他モデルとの比較から最高の診断精度・安定性・堅牢性を得たと報告されている。",
+    "validationEn": "AGTO outperforms baselines across 23 benchmark functions (Wilcoxon test), and AGTO-CNN is reported to achieve the highest diagnostic accuracy, stability, and robustness in confusion-matrix comparisons.",
+    "discussion": "アブストラクトにはギアボックスの具体的な故障クラス数・サンプル数、比較対象モデル名や定量精度数値、および最適化の計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not state the number of fault classes, sample counts, compared baseline names, exact accuracy scores, or optimization runtime overhead.",
+    "abstractJa": "ウォームギアボックスはさまざまな産業で重要な役割を果たす高速伝動システムである。したがって、ウォームギアボックスのための堅牢な故障診断スキームを開発することが必要となる。センサー技術の進歩により、学術界および産業界の研究者は故障診断の目的で深層学習モデルを好んで用いるようになっている。深層学習モデルのハイパーパラメータ（HP）の最適な選択は安定した性能において重要な役割を果たす。既存手法は主にこれらパラメータの手動チューニングに焦点を当ててきたが、それは煩雑な作業であり時として不正確な結果につながる。そのため、HPを自動的に最適化するより高度な手法を探求することが重要である。本研究では、ウォームギアボックスの欠陥を特定する特徴抽出のために畳み込みニューラルネットワーク（CNN）を適応型にする新しい最適化手法、すなわち修正ゴリラ部隊最適化（AGTO）を提案する。最初に、振動信号および音響信号をMorletウェーブレット関数によって2次元画像に変換する。次に、ハイパーパラメータを設定してCNNの初期モデルを構築する。さらに、各HPの探索空間を特定し、開発したAGTOアルゴリズムによって最適化する。AGTO-CNNによって分類精度を評価し、混同行列によってさらに検証した。開発したモデルの性能は他のモデルとも比較された。AGTOアルゴリズムは23の古典的ベンチマーク関数およびWilcoxon検定で検証され、開発した最適化アルゴリズムの有効性と優位性が実証された。得られた結果から、AGTO-CNNは最高の診断精度を持ち、ウォームギアボックスの診断において安定かつ堅牢であることが示唆された。",
+    "nextReads": [
+      {
+        "label": "Artificial Gorilla Troops Optimizer: A New Nature-Inspired Metaheuristic Algorithm for Global Optimization Problems (2021)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning-Based Gearbox Fault Diagnosis Using Wavelet Transform (2020)",
+        "id": null
+      },
+      {
+        "label": "Automated Hyperparameter Optimization for Deep Learning Fault Diagnosis (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2403.12586v1": {
+    "titleJa": "軸受故障診断のための新しい健全性指標に基づく適応的特徴モード分解",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "非定常かつ低SN比な軸受振動信号から欠陥を識別するため、新しい健全性指標SIMIで特徴モード分解（FMD）を適応化し、単一値ニュートロソフィック交差エントロピー（SVNCE）で故障を判別する手法を提案する。",
+    "whatEn": "Proposes an adaptive Feature Mode Decomposition (FMD) method guided by a new Sparsity Impact Measure Index (SIMI) and Single-Valued Neutrosophic Cross-Entropy (SVNCE) matching for bearing fault diagnosis.",
+    "novel": "著者らは、スパース性と衝撃性を同時に担保する新しい健全性指標SIMIを設計して人工ハチドリ最適化（AHA）でFMDパラメータを最適化した点、およびモードエネルギー区間を単一値ニュートロソフィック集合（SVNS）へ変換しSVNCE最小化で欠陥識別する点を主張している。",
+    "novelEn": "The authors claim novelty in designing the SIMI health indicator to optimize FMD parameters via Artificial Hummingbird Algorithm (AHA) and classifying bearing defects using minimum Single-Valued Neutrosophic Cross-Entropy (SVNCE).",
+    "method": "スパース性と衝撃特性を同時に評価するSIMIに基づき人工ハチドリ最適化（AHA）で特徴モード分解（FMD）のパラメータを最適化して生信号を複数モードへ分解する。各健康状態のモードエネルギー固有値からエネルギー区間範囲を定めてSVNSに変換し、未知テストサンプルと既知学習サンプル間のSVNCEが最小となる条件で故障種別を判別する。",
+    "methodEn": "Optimizes FMD parameters via AHA using the SIMI health indicator to decompose raw vibration signals into modes, transforms mode-energy intervals into Single-Valued Neutrosophic Sets (SVNSs), and matches test samples to training fault classes by minimizing SVNCE.",
+    "validation": "提案手法は軸受の多様な欠陥の識別に優れていることが確認されたと述べられているが、アブストラクト内に具体的なデータセット名や定量精度数値は示されていない。",
+    "validationEn": "The abstract states that the proposed methodology is found more adept at identifying diverse bearing defects, though specific datasets and numerical accuracy metrics are not reported.",
+    "discussion": "アブストラクトには検証データセット名、比較対象手法、定量的診断精度、およびパラメータ最適化の計算負荷などの制約事項の記載はない。",
+    "discussionEn": "The abstract does not state dataset names, compared baselines, quantitative metrics, or computational overhead constraints of AHA-based decomposition optimization.",
+    "abstractJa": "軸受の振動解析は、その非定常な性質および低い信号対雑音比（SN比）のために非常に重要である。したがって、この問題に対処するため、単一値ニュートロソフィック交差エントロピー（SVNCE）の抽出に基づく軸受欠陥検知の新しいスキームを提案する。最初に、スパース性と衝撃特性の双方を同時に確保する新たに開発した健全性指標（HI）すなわちスパース性衝撃測定指数（SIMI）に基づいてパラメータを最適化することにより、人工ハチドリ最適化（AHA）を用いて特徴モード分解（FMD）を適応型にする。生信号は最適パラメータ値の下で適応型FMDにより異なるモードへと分解される。異なる健全状態に対してこれらモードのエネルギーが計算される。エネルギー固有値に基づいてエネルギー区間範囲が決定され、未知の欠陥条件に対して単一値ニュートロソフィック集合（SVNS）へと変換される。最小引数原理は、テストサンプル（未知の軸受状態から取得）のSVNSと学習サンプル（既知の軸受状態から取得）のSVNSとの間で最小のSVNCE値を用いることで、軸受における異なる欠陥を識別する。提案方法論は軸受のさまざまな欠陥を識別する上でより優れていることが見出された。",
+    "nextReads": [
+      {
+        "label": "Feature Mode Decomposition: New Decomposition Theory for Rotating Machinery Fault Diagnosis (2023)",
+        "id": null
+      },
+      {
+        "label": "Artificial Hummingbird Algorithm: A New Bio-Inspired Optimizer for Solving Engineering Optimization Problems (2022)",
+        "id": null
+      },
+      {
+        "label": "Neutrosophic Cross-Entropy for Fault Diagnosis of Rotating Machinery (2021)",
+        "id": null
+      }
+    ]
+  }
+}

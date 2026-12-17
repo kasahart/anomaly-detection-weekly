@@ -1,0 +1,102 @@
+{
+  "2402.15374v4": {
+    "titleJa": "不確実性と負の物体性のアンサンブルによる外れ値検出",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "安全性が重視される教師あり視覚認識において、予測の不確実性と負クラス（外れ値クラス）への類似度である負の物体性（negative objectness）の混同を解きほぐす外れ値検出手法を提案している。",
+    "whatEn": "This paper proposes an outlier detection approach for supervised visual recognition that disentangles predictive uncertainty from negative objectness via an ensemble score.",
+    "novel": "著者らは、K個の正解クラスに1つの外れ値クラスを加えたK+1ロジット予測を再考し、分布内不確実性と外れ値クラスの事後確率（負の物体性）を組み合わせた異常スコアと、貼り付け負例でK+2番目クラスを学習する密予測構造を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining in-distribution uncertainty with the posterior of an explicit outlier class ('negative objectness') and embedding a K+2-class mask-level dense prediction architecture trained with pasted negative instances.",
+    "method": "K個の既知クラスと外れ値クラスを直接予測して分布内不確実性と負の物体性の事後確率をアンサンブルした異常スコアを定義し、さらにマスクレベルのK+2クラス密予測アーキテクチャで貼り付け負例から負の物体性を学習させる。",
+    "methodEn": "The method ensembles in-distribution uncertainty with the posterior of an explicit outlier class ('negative objectness'), implemented within a K+2-class mask-level dense prediction model trained with pasted negative instances.",
+    "validation": "画像全体およびピクセルレベルの外れ値検出の標準ベンチマークにおいて、実際の負例データを用いた学習の有無にかかわらず現行の最先端手法を上回る性能を示したと報告している。",
+    "validationEn": "The models are reported to outperform current state-of-the-art methods on standard image-wide and pixel-level outlier detection benchmarks both with and without training on real negative data.",
+    "discussion": "アブストラクトには評価に用いた具体的な標準ベンチマーク名（RoadAnomalyやFishyscapes等）や定量スコア値、貼り付け負例の生成元に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the specific image-wide and pixel-level benchmarks, quantitative metric values, or source datasets for pasted negative instances.",
+    "abstractJa": "外れ値検出は、安全性が重視される教師あり視覚認識の応用において不可欠な能力である。既存手法の多くは、標準的なクローズドセットモデルに対して負の学習データ上で低信頼度な予測を出力するよう促すことで最良の結果を得ている。しかし、そのアプローチは予測の不確実性と負クラスの認識とを混同してしまう。そこで我々は、K個の正解クラスと1つの外れ値クラスに対応するK+1個のロジットを直接予測する設定を再考する。この設定により、分布内の不確実性と我々が負の物体性（negative objectness）と呼ぶ外れ値クラスの事後確率とのアンサンブルとして、新たな異常スコアを定式化できる。これにより、外れ値は (i) 高い予測不確実性、または (ii) 負データとの類似性によって独立に検出可能となる。我々はこの手法を、K+2クラスにわたるマスクレベル認識を備えた密予測（dense prediction）アーキテクチャへと組み込んだ。学習手順では、貼り付けられた負例インスタンスにおいて新しいK+2番目のクラスが負の物体性を学習するよう促す。提案モデルは、実際の負データを用いた学習の有無にかかわらず、画像全体およびピクセルレベルの外れ値検出の標準ベンチマークにおいて現行の最先端手法を上回った。",
+    "nextReads": [
+      {"label": "Deep Anomaly Detection with Outlier Exposure (2019)", "id": null},
+      {"label": "Dense Hybrid: Hybrid Anomaly Detection for Dense Open-Set Recognition (2022)", "id": null},
+      {"label": "Mask2Anomaly: Mask Transformer for Universal Open-Set Segmentation (2023)", "id": null}
+    ]
+  },
+  "2402.15335v1": {
+    "titleJa": "低ランク表現と深層展開の融合：ハイパースペクトル異常検知のための汎用的かつ解釈可能なネットワーク",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "LRR-Net^+",
+    "datasets": ["AIR-HAD"],
+    "what": "ハイパースペクトル異常検知（HAD）における既存データセットの単純さと従来低ランク表現（LRR）モデルの手動パラメータ依存を解消するため、新規ベンチマークAIR-HADと深層展開型ネットワークLRR-Net^+を提案している。",
+    "whatEn": "This paper introduces AIR-HAD, a complex hyperspectral anomaly detection benchmark, alongside LRR-Net^+, a generalized and interpretable deep-unfolded low-rank representation network.",
+    "novel": "著者らは、辞書学習可能な低ランク表現モデルのADMM最適化過程を深層ネットワークへ展開（deep unfolding）して物理モデルと深層学習を統合し、手動パラメータ調整を不要としつつ背景と標的の分離性と解釈性を高めた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in deeply unfolding a dictionary-learnable LRR model solved via ADMM into a neural network, turning hand-tuned parameters into learnable ones for interpretable and generalized background-target separation.",
+    "method": "辞書学習可能なLRRモデルにおける交互方向乗数法（ADMM）の解法プロセスを深層ネットワークとして展開（LRR-Net^+）し、背景構造と対象物特性をスペクトル的に分離しながら最適化パラメータを自動学習する。",
+    "methodEn": "LRR-Net^+ unfolds the ADMM optimization of a dictionary-learnable low-rank representation model into neural layers, decoupling spectral background and target properties while learning optimization parameters automatically.",
+    "validation": "新たに構築したAIR-HADデータセットでの広範な実験により、競合最先端手法と比較して検知性能と汎化能力の双方でLRR-Net^+の優位性を示し、コードとAIR-HADを公開予定と報告している。",
+    "validationEn": "Extensive experiments on the new AIR-HAD benchmark report superior detection performance and generalization for LRR-Net^+ over top-performing rivals, with code and datasets to be released openly.",
+    "discussion": "アブストラクトにはAIR-HADの具体的な画像枚数・波長帯域・撮影シーンや、既存HADベンチマークでの比較数値の詳細は記載されていない。",
+    "discussionEn": "The abstract does not detail AIR-HAD's scene count, spectral bands, or quantitative metrics on legacy HAD datasets.",
+    "abstractJa": "現在のハイパースペクトル異常検知（HAD）ベンチマークデータセットは、低解像度、単純な背景、そして検知データの小規模さという課題を抱えている。これらの要因は、背景特徴とターゲット特徴の分離における頑健性や手動パラメータ選択への依存という点において、よく知られた低ランク表現（LRR）モデルの性能をも制限している。この目的のため、我々は複雑なシナリオにおけるHADアルゴリズムの頑健性を向上させる新たなHADベンチマークデータセット群（略称AIR-HAD）を構築する。これに応じて、辞書学習可能なLLRモデルを深層展開（deep unfolding）することで、より汎用的な方法で背景構造と物体特性をスペクトル的に分離し、重要な干渉ターゲットによって導入されるバイアスを同時に除去できる、汎用的で解釈可能なHADネットワークであるLRR-Net^+を提案する。さらにLRR-Net^+は、交互方向乗数法（ADMM）最適化器の解法プロセスを深層ネットワークと統合することで探索プロセスを導き、パラメータ最適化に一定の解釈性を付与する。加えて、物理モデルとDL技術の統合により手動でのパラメータ調整が不要となる。手動調整されていたパラメータは深層ニューラルネットワークの学習可能パラメータへとシームレスに変換され、より効率的で自動化された最適化プロセスを促進する。AIR-HADデータセット上で実施した広範な実験は、トップクラスの競合手法と比較して検知性能および汎化能力の観点で我々のLRR-Net^+の優位性を示している。さらに、本論文におけるコンパイル可能なコードおよびAIR-HADベンチマークデータセットは https://sites.google.com/view/danfeng-hong にて無償でオープンに公開される予定である。",
+    "nextReads": [
+      {"label": "LRR-Net: An Interpretable Deep Unfolding Network for Hyperspectral Anomaly Detection (2023)", "id": null},
+      {"label": "Low-Rank and Sparse Representation for Hyperspectral Anomaly Detection (2016)", "id": null},
+      {"label": "Deep Unfolding: Model-Based Inspiration of Novel Deep Architectures (2021)", "id": null}
+    ]
+  },
+  "2402.15143v1": {
+    "titleJa": "PUAD：頑健な異常検知のための驚くほどシンプルな手法",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PUAD",
+    "datasets": ["MVTec LOCO AD"],
+    "what": "視覚的異常検知において、物体の個数間違いなど空間位置の特定だけでは捉えにくい「論理的異常」と「構造的異常」の両方に高精度かつ高速に対応する手法PUADを提案している。",
+    "whatEn": "This paper proposes PUAD (Picturable and Unpicturable Anomaly Detection), a simple approach combining spatial feature-map representations with feature-space out-of-distribution detection to detect both structural and logical anomalies.",
+    "novel": "著者らは、異常箇所の位置特定に依存する既存手法では論理的異常を十分に表現できないと指摘し、空間情報を集約した特徴空間上でのシンプルな分布外検知（OOD検知）を統合することで論理的・構造的双方の異常に有効であることを示した点を主張している。",
+    "novelEn": "The authors argue that location-based anomaly maps fail on logical anomalies like wrong object counts, and demonstrate that adding a simple feature-space OOD detector over aggregated spatial information achieves strong performance.",
+    "method": "空間特徴マップの情報を集約した特徴空間上でシンプルな分布外検知（OOD検知）手法を組み込み、構造的異常と論理的異常（PicturableとUnpicturable）を統一的に検出する。",
+    "methodEn": "PUAD pairs reconstruction-based representations with a simple out-of-distribution detection method applied in an aggregated spatial feature space to capture both structural and logical anomalies.",
+    "validation": "MVTec LOCO ADデータセットにおいて、そのシンプルさにもかかわらず最先端の性能を達成したと報告している。",
+    "validationEn": "On the MVTec LOCO AD dataset, PUAD is reported to achieve state-of-the-art performance despite its simplicity.",
+    "discussion": "アブストラクトには使用した具体的な特徴抽出器やOODスコア計算式、構造的異常と論理的異常それぞれのAUROC数値、および推論速度の記載はない。",
+    "discussionEn": "The abstract does not specify the backbone feature extractor, exact OOD scoring function, separate structural/logical AUROC figures, or runtime measurements.",
+    "abstractJa": "正確かつ高速な異常検知モデルを開発することは、リアルタイムのコンピュータビジョン応用において重要なタスクである。本質的に性質が異なる構造的異常（structural anomalies）または論理的異常（logical anomalies）のいずれかを検知する単一モデルの開発に向けて、これまで多くの研究がなされてきた。既存アプローチの大多数は、異常位置を特定することによって異常を表現できると暗黙的に仮定している。しかし我々は、物体の個数の誤りといった論理的異常は空間特徴マップでは十分に表現できず、代替のアプローチが必要であると主張する。さらに、空間特徴マップの空間情報を集約した特徴空間上で分布外検知（OOD検知）アプローチを用いることで論理的異常を検知できる可能性に着目した。その実証として、最先端の再構成ベースアプローチに対して特徴空間上でのシンプルな分布外検知手法を組み込んだ手法を提案する。提案のシンプルさにもかかわらず、我々の手法PUAD（Picturable and Unpicturable Anomaly Detection）はMVTec LOCO ADデータセットにおいて最先端の性能を達成した。",
+    "nextReads": [
+      {"label": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization (MVTec LOCO AD) (2022)", "id": null},
+      {"label": "EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies (2023)", "id": null},
+      {"label": "ComAD: Component Segmentation for Logical Anomaly Detection (2023)", "id": null}
+    ]
+  },
+  "2402.14983v1": {
+    "titleJa": "連合学習を通じたプライバシー強化型協調情報共有 — 保険業界の事例",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不正検知・保険請求予測",
+    "taskEn": "Claims Modeling & Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "プライバシー懸念や希少事象により生じる保険業界のデータ量・多様性不足に対処するため、生データを企業間で共有せずOpenFLによる連合学習（FL）を用いて単一の保険請求損失予測モデルを協調学習し、不正検知等への応用可能性を示している。",
+    "whatEn": "This report demonstrates privacy-enhancing Federated Learning via OpenFL across multiple insurance datasets to improve claims loss modeling and discusses expansion to fraud detection without sharing raw data.",
+    "novel": "著者らは、機密計算（confidential computing）とモデル更新からの情報漏洩対策アルゴリズムを備えたOpenFL上で、複数保険会社のローカルデータから生データを社外に出さず損失予測性能を向上させ、不正検知や災害モデリングへの展開基盤を示した点を貢献としている。",
+    "novelEn": "The authors demonstrate improved claims loss forecasting across multiple insurers via OpenFL with confidential computing and update-leakage protections, establishing a collaborative template extensible to fraud detection.",
+    "method": "OpenFLフレームワークを用いた連合学習の各ラウンドで、各協力企業がローカルの非公開データからモデル改善量を計算して集約・グローバルモデルを更新し、機密計算と情報漏洩保護技術によりデータプライバシーを維持する。",
+    "methodEn": "Using OpenFL with confidential computing and leakage protections, each collaborating insurer computes local model updates on private claims data and aggregates them into a global model.",
+    "validation": "複数保険データセットでの実験により、各社単独で学習したモデルと比較して保険請求損失の予測有効性が向上することを確認したと報告している。",
+    "validationEn": "Empirical results across insurance datasets report improved claims loss forecasting effectiveness compared to models trained individually at each collaborator.",
+    "discussion": "不正検知は将来の拡張適用領域として言及されているが、アブストラクト内の実証実験は保険請求損失予測に関するものであり、不正検知タスクでの直接的な検証結果は示されていない（推測）。",
+    "discussionEn": "Fraud detection is discussed as an extension area, while the reported empirical evaluation focuses on claims loss modeling rather than a dedicated fraud detection benchmark (inferred).",
+    "abstractJa": "本報告は、ある企業から別の企業へデータセット自体を共有する必要なしに、複数の保険業界データセットにわたって単一のモデルを学習する上で連合学習（FL）の価値を活用することの利点（保険請求損失モデリングの改善という観点から）を実証するものである。FLの適用は、プライバシー懸念、請求事象の希少性、情報量の多い料率算定要因の欠如などに起因する、データ量とデータ多様性の限界という最も差し迫った2つの懸念に対処する。FLの各ラウンドにおいて、協力者はローカルの非公開データを用いてモデルの改善量を計算し、これらの知見を統合してグローバルモデルを更新する。このような知見の集約により、各協力者が個別に学習したモデルと比較して、請求損失の予測における有効性を高めることが可能となる。決定的に重要な点として、このアプローチは各データ所有者の計算基盤から生データを外部に出すことなく機械学習の協調を実現する。さらに、我々の実験で用いられるオープンソースフレームワークOpenFLは、機密計算（confidential computing）を用いて実行できるだけでなく、共有されるモデル更新を介した情報漏洩に対する追加のアルゴリズム的保護を備えて設計されている。このようにしてFLは、従来の機械学習ソリューションにおけるデータの機密性とプライバシーがもたらす課題に対処するプライバシー強化型協調学習技術として実装される。本論文におけるFLの適用は、機械学習の協調において同様にデータプライバシーを組み込む必要がある不正検知や巨大災害モデリングなどの他の領域にも拡張可能である。我々のフレームワークと実証結果は、保険会社、規制当局、学術研究者、およびInsurTech専門家の間における今後の協調の基盤を提供するものである。",
+    "nextReads": [
+      {"label": "OpenFL: An Open-Source Framework for Federated Learning (2022)", "id": null},
+      {"label": "Federated Learning for Financial Fraud Detection: A Survey (2022)", "id": null},
+      {"label": "Advances and Open Problems in Federated Learning (2021)", "id": null}
+    ]
+  }
+}

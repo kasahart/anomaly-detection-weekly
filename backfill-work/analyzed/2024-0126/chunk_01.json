@@ -1,0 +1,283 @@
+{
+  "2401.14155v1": {
+    "titleJa": "グラフ異常検知における構造的分布シフトの緩和",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "GDN",
+    "datasets": [],
+    "what": "学習データとテストデータの間で異常ノードの異質性（heterophily）や同質性（homophily）の分布が変化する構造的分布シフト（SDS）に対応するため、特徴視点から対処するグラフ異常検知フレームワークGDNを提案している。",
+    "whatEn": "This paper proposes Graph Decomposition Network (GDN) to address Structural Distribution Shift (SDS) in graph anomaly detection, where heterophily and homophily patterns of anomalies change between training and testing.",
+    "novel": "著者らは、異常ノードと正常ノードで構造的分布シフトの度合いが異なるという観察に基づき、正常ノードの同質性集約の利点を保ちつつ異常特徴を分離・制約して異質近傍の影響を抑え不変にする点を新規性として主張している。",
+    "novelEn": "Based on the observation that SDS affects anomalies and normal nodes differently, the authors claim novelty in teasing out anomaly features and constraining them against heterophilous neighbors to remain invariant while preserving homophily benefits for normal nodes.",
+    "method": "特徴空間の観点から異常ノードに関連する特徴を分離して制約を課し、異質近傍による影響を緩和して構造変化に対して不変な表現を学習するGraph Decomposition Network（GDN）を構築する。",
+    "methodEn": "From a feature perspective, GDN decomposes and constrains anomaly-related features to resist high heterophily and maintain invariance under SDS while still leveraging homophilous aggregation for normal nodes.",
+    "validation": "2つのベンチマークデータセットにおける広範な実験で顕著な性能向上が確認され、特に学習環境とテスト環境で異常の構造分布が大きく異なるSDS環境下で高い効果を示したと報告されており、コードも公開されている。",
+    "validationEn": "Extensive experiments on two benchmark datasets are reported to show remarkable gains, particularly under strong SDS between training and test environments, with code open-sourced.",
+    "discussion": "アブストラクトには具体的な制約事項や2つのベンチマークデータセット名の記載はないが、推論として異常特徴の分離が二値分類ラベルによる教師あり信号に依存する点が考えられる。",
+    "discussionEn": "The abstract does not explicitly state limitations or name the two benchmark datasets; by inference, separating anomaly features relies on binary supervision labels.",
+    "abstractJa": "グラフ異常検知（GAD）は、異常ノードと正常ノードの間で構造分布が異なるため困難な二値分類問題である。すなわち、異常ノードは少数派であり、正常ノードと比較して高い異質性（heterophily）と低い同質性（homophily）を示す。さらに、時間的要因や人間の専門家のアノテーション嗜好の違いにより、学習データとテストデータの間で異質性と同質性が変化することがあり、本論文ではこれを構造的分布シフト（SDS）と呼ぶ。主流の手法はグラフニューラルネットワーク（GNN）に基づいており、同質近傍を集約することで正常ノードの分類に恩恵を受ける一方、異常に対するSDS問題を無視しており汎化性能の低下に苦しんでいる。本研究は特徴量の視点からこの問題を解決する。我々は、SDSの度合いが異常ノードと正常ノードの間で異なることを観察した。したがってこの問題に対処する鍵は、正常ノードの学習には同質性から恩恵を受けつつ、異常に対しては高い異質性に抵抗することにある。我々は異常特徴を取り出し、そこに制約を課すことで異質近傍の影響を緩和し、それらを不変にする。提案フレームワークをGraph Decomposition Network（GDN）と名付ける。2つのベンチマークデータセット上で広範な実験を実施し、提案フレームワークがGADにおいて、特に異常が学習環境とテスト環境で大きく異なる構造分布を持つSDS環境において、顕著な性能向上を達成することを実証した。コードは https://github.com/blacksingular/wsdm_GDN で公開されている。",
+    "nextReads": [
+      {
+        "label": "ADA-GAD: Anomaly-Denoised Autoencoders for Graph Anomaly Detection (2023)",
+        "id": "2312.14535v1"
+      },
+      {
+        "label": "BWGNN: Rethinking Graph Neural Networks for Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Invariant Anomaly Detection under Distribution Shifts: A Causal Perspective (2023)",
+        "id": "2312.14329v1"
+      }
+    ]
+  },
+  "2401.13872v1": {
+    "titleJa": "多変量時系列異常検知のためのエッジ条件付きノード更新グラフニューラルネットワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ECNU-GNN",
+    "datasets": [
+      "SWaT",
+      "WADI",
+      "PSM"
+    ],
+    "what": "サイバーフィジカルシステムのセンサ間関係を明示的に表現するグラフベース時系列異常検知において、接続エッジに応じて送信元ノード表現を動的に変換するECNU-GNNを提案している。",
+    "whatEn": "This paper introduces Edge Conditional Node-update Graph Neural Network (ECNU-GNN) for multivariate time series anomaly detection, dynamically transforming source node representations based on connected edges.",
+    "novel": "著者らは、ターゲットノードが異なっても全接続エッジで一律のソースノード表現を用いてしまい、グラフアテンションが表現多様性を制約していた従来課題を指摘し、エッジ条件付きノード更新モジュールによって対象ノードに適した表現変換を行う点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in overcoming uniform source-node updates and graph-attention diversity constraints via an edge-conditional node update module that dynamically transforms source representations per connected edge.",
+    "method": "エッジ条件付きノード更新モジュール（edge conditional node update module）を備え、接続されたエッジの情報に基づいてソースノード表現を動的に変換してからターゲットノードの表現を更新するグラフニューラルネットワークを構築する。",
+    "methodEn": "ECNU-GNN incorporates an edge-conditional node update module that dynamically transforms source node representations conditioned on edge relationships before updating each target node.",
+    "validation": "3つの実世界データセット（SWaT、WADI、PSM）で検証し、最良のF1ベースラインモデルと比較してそれぞれ5.4%、12.4%、6.0%高い性能を達成したと報告されている。",
+    "validationEn": "Evaluated on SWaT, WADI, and PSM, ECNU-GNN is reported to outperform the best F1 baselines by 5.4%, 12.4%, and 6.0%, respectively.",
+    "discussion": "アブストラクトには具体的な制約事項や学習時のラベル前提の記載はないが、推論としてセンサ数増加に伴うエッジ条件付き変換の計算量増加への配慮が必要となる。",
+    "discussionEn": "The abstract does not explicitly state limitations or training-label assumptions; by inference, edge-conditioned transformations may scale quadratically with sensor count in dense graphs.",
+    "abstractJa": "サイバーフィジカルシステムの急速な発展に伴い、センサ数の増加がシステム状態の手動監視を著しく複雑にしている。その結果、センサ間の関係を明示的に表現できることから、グラフベースの時系列異常検知手法が注目を集めている。しかし、これらの手法は異なるターゲットノード表現を更新する際にも、すべての接続先ターゲットノードに対して一律のソースノード表現を適用することが多い。さらに、未知のグラフ構造を推論するために一般的に用いられるグラフアテンション機構は、ソースノード表現の多様性を制約する可能性がある。本論文では、Edge Conditional Node-update Graph Neural Network（ECNU-GNN）を導入する。エッジ条件付きノード更新モジュールを備えた本モデルは、ターゲットノードを適切に表現するために接続されたエッジに基づいてソースノード表現を動的に変換する。SWaT、WADI、およびPSMという3つの実世界データセットで性能を検証した。本モデルは最良のF1ベースラインモデルと比較してそれぞれ5.4%、12.4%、および6.0%高い性能を実証している。",
+    "nextReads": [
+      {
+        "label": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (2021)",
+        "id": null
+      },
+      {
+        "label": "Graph Spatiotemporal Process for Multivariate Time Series Anomaly Detection with Missing Values (2024)",
+        "id": "2401.05800v1"
+      },
+      {
+        "label": "MTAD: Tools and Benchmarks for Multivariate Time Series Anomaly Detection (2024)",
+        "id": "2401.06175v1"
+      }
+    ]
+  },
+  "2401.13551v2": {
+    "titleJa": "教師なし映像異常検知のための適応的閾値処理を備えた1クラスモデルと弱教師ありモデルの交互学習",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "人手による正常・異常ラベルを一切必要としない教師なし映像異常検知（UVAD）を実現するため、重み付き1クラス分類（wOCC）と弱教師あり学習（WS）を交互に学習させる統合フレームワークを提案している。",
+    "whatEn": "This paper proposes an unsupervised video anomaly detection (UVAD) framework that interleaves weighted One-Class Classification (wOCC) and Weakly-Supervised (WS) models to mutually generate pseudo-labels without human annotations.",
+    "novel": "著者らは、ハードラベルによる学習不安定性をソフトラベル要求のwOCCで抑える点、反復交互学習の中で粗い閾値を最適閾値へ漸進的に洗練する適応的閾値戦略を導入した点、および最新のOCCやWSモデルを自由に組み込める汎用性を新規性として主張している。",
+    "novelEn": "The authors claim novelty in extending OCC to soft-labeled wOCC to stabilize pseudo-label fluctuations, introducing progressive adaptive thresholding, and enabling plug-in integration of modern OCC and WS detectors.",
+    "method": "1）ハードな0/1ラベルではなく一貫性の高いソフトラベルを用いる重み付きOCC（wOCC）へ拡張し、2）wOCCとWSモデルが互いに疑似ラベルを自動生成する交互学習モジュールを反復実行し、3）反復ごとに粗い閾値を漸進的に洗練する適応的閾値処理を組み合わせる。",
+    "methodEn": "The framework extends OCC to soft-labeled weighted OCC (wOCC), alternates wOCC and WS training so each generates pseudo-labels for the other, and refines separation thresholds progressively across iterations.",
+    "validation": "実験により提案UVADフレームワークの有効性が実証されたと報告されているが、アブストラクトには使用ベンチマークデータセット名や定量的数値の記載はない。",
+    "validationEn": "Experiments are reported to demonstrate the effectiveness of the UVAD framework, though specific benchmark names and numerical scores are not listed in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、推論として初期段階の疑似ラベル品質が極端に偏った場合や交互学習の反復計算コストに関する挙動はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; sensitivity to severe initial pseudo-label noise and iterative training cost are not detailed.",
+    "abstractJa": "映像異常検知（VAD）は1クラス分類（OCC）および弱教師あり学習（WS）の設定の下で広く研究されてきたが、いずれも人手による労力のかかる正常／異常ラベルのアノテーションを必要とする。本論文では、OCCとWSを統一学習フレームワークへと組み合わせることにより、いかなるラベルにも依存しない教師なしVAD（UVAD）を研究する。具体的には、OCCを重み付きOCC（wOCC）へと拡張し、wOCC-WS交互学習モジュールを提案する。そこでは2つのモデルが互いのために疑似ラベルを自動的に生成する。この組み合わせを有効にする上で2つの課題に直面した：（1）疑似ラベルの不可避なランダム性により、学習プロセス中にモデルの性能が時折変動する。（2）疑似ラベルを分割するための閾値が必要であり、学習がユーザ介入の正確さに依存してしまう。第1の問題に対しては、ハードな0/1ラベルで学習されるOCCは急激な変化を起こしやすいため、異なる学習サイクルを通じて高い一貫性を示すソフトラベルを必要とするwOCCを使用することを提案する。第2の問題に対しては、交互学習モジュールを複数回反復し、その中で粗い閾値を比較的最適な閾値へと漸進的に洗練することでユーザ介入の影響を低減する適応的閾値戦略を提案する。OCC手法とWS手法を用いてUVAD手法を構成する利点は、最新のOCCモデルやWSモデルを我々のフレームワークに組み込める点にある。実験は提案するUVADフレームワークの有効性を実証している。",
+    "nextReads": [
+      {
+        "label": "Self-Trained Deep Ordinal Regression for End-to-End Video Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Real-World Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Video Anomaly Detection and Explanation via Large Language Models (2024)",
+        "id": "2401.05702v1"
+      }
+    ]
+  },
+  "2401.13346v2": {
+    "titleJa": "過去・現在・未来：UMBRELLA IoTテストベッドにおけるAIユースケースの包括的探求",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "UMBRELLA",
+    "datasets": [],
+    "what": "200以上のマルチセンサノード、協調ロボット、エッジAI機器を備える大規模オープンアクセスIoTテストベッドUMBRELLAにおける、街灯監視の異常検知やコンテナ向け侵入検知など実装済み・将来のAIユースケースを概説している。",
+    "whatEn": "This paper surveys implemented and prospective AI applications in the large-scale UMBRELLA IoT testbed—including streetlight issue detection, building air-quality digital twins, federated learning, and container intrusion detection.",
+    "novel": "著者らは、実世界の大規模IoTテストベッド上で稼働する4つのAI応用（自動街灯異常監視・保全通知、低コスト空気質デジタルツイン、大規模連合学習、コンテナ化アプリの悪意活動検知）と将来のスマートシティ・MLOps基盤への展望を体系的に提示している。",
+    "novelEn": "The authors present four deployed real-world IoT AI applications on UMBRELLA alongside a roadmap for semantic communications, multi-robot crowdsensing, and automated MLOps.",
+    "method": "UMBRELLAテストベッド上に実装された4つの事例（自動街灯異常・保全アラート、建物デジタルツインによる空気質センシング、通信負荷削減の連合学習、コンテナ環境の侵入検知）と、それらを自動運用するための専用MLOps基盤の必要性を整理・解説する。",
+    "methodEn": "The paper details four deployed UMBRELLA AI pipelines—automated streetlight maintenance alerting, air-quality digital twins, federated learning, and container intrusion detection—and outlines MLOps requirements.",
+    "validation": "テストベッド上で実装済みの4つの応用例を詳細に紹介しているが、アブストラクトには各異常検知・侵入検知タスクの定量的ベンチマーク数値は記載されていない。",
+    "validationEn": "While detailing four implemented applications on the UMBRELLA testbed, the abstract does not report quantitative accuracy or latency metrics.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、各ユースケースを安定運用・信頼確立するためには専用のMLOpsプラットフォームが不可欠である点が著者らにより指摘されている。",
+    "discussionEn": "The authors highlight the necessity of a tailored MLOps platform to automate model pipelines and establish trust across the UMBRELLA testbed.",
+    "abstractJa": "UMBRELLAは、200以上のマルチセンサ・マルチ無線ノード、20台の協調ロボット、およびエッジインテリジェンス対応デバイスを組み込んだ、大規模なオープンアクセスInternet of Things（IoT）エコシステムである。本論文は、実世界IoTシステムにおけるUMBRELLAの実装済みおよび将来展望としての人工知能（AI）機能のガイドを提供する。既存の4つのUMBRELLAアプリケーションが詳細に提示される：1）異常を検知して保守アラートを発報する自動街灯監視、2）低コストで強化された空気質センシングを提供する建物環境のデジタルツイン、3）通信オーバーヘッドを削減する大規模連合学習フレームワーク、および4）悪意ある活動を特定するコンテナ化アプリケーション向けの侵入検知である。加えて、セマンティック通信とマルチエージェント計画によって強化される将来のスマートシティおよびマルチロボット・クラウドセンシング応用に対するUMBRELLAの可能性が概説される。最後に、上記のユースケースを実現するため、UMBRELLAのモデルパイプラインを自動化し信頼を確立する専用MLOpsプラットフォームの必要性について論じる。",
+    "nextReads": [
+      {
+        "label": "Image-based Deep Learning for Smart Digital Twins: a Review (2024)",
+        "id": "2401.02523v1"
+      },
+      {
+        "label": "Effective Intrusion Detection in Heterogeneous Internet-of-Things Networks via Ensemble Knowledge Distillation-based Federated Learning (2024)",
+        "id": "2401.11968v1"
+      },
+      {
+        "label": "IoTWarden: A Deep Reinforcement Learning Based Real-time Defense System to Mitigate Trigger-action IoT Attacks (2024)",
+        "id": "2401.08141v1"
+      }
+    ]
+  },
+  "2401.13210v1": {
+    "titleJa": "グラフ異常検知のためのマルチタスク能動学習",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "MITIGATE",
+    "datasets": [],
+    "what": "ラベル付けコストが極めて高いグラフ異常検知において、ノード分類など他タスクの豊富な間接的教師信号と能動学習を活用するマルチタスク能動グラフ異常検知フレームワークMITIGATEを提案している。",
+    "whatEn": "This paper proposes MITIGATE, a multitask active graph anomaly detection framework that leverages abundant auxiliary task signals (such as node classification) and confidence-based active querying to overcome label scarcity.",
+    "novel": "著者らは、1）ノード分類との結合により既知異常なしでもOODノードを検知する能力を獲得する点、2）タスク間の確信度差でノードの情報量を定量化する点、3）ノード固有特徴と現在ラベル状態双方を考慮したマスク集約距離により代表性ノードを選定する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in coupling node classification to detect OOD nodes without prior known anomalies, quantifying informativeness via cross-task confidence discrepancies, and using masked aggregation distance for representative node selection.",
+    "method": "ノード分類タスクを結合したマルチタスク学習により未知異常をOODノードとして捉え、タスク間の予測確信度差で情報量を評価しつつ、ノード固有特徴と現在のラベル付与状態を考慮したマスク付き集約機構で既知パターンから離れた代表ノードを能動選択する。",
+    "methodEn": "MITIGATE couples node classification with anomaly detection, measures informativeness from cross-task confidence differences, and selects distant representative nodes via a masked feature-and-label distance aggregation mechanism.",
+    "validation": "4つのデータセットでの実証実験により既存の最先端異常検知手法を大きく上回ることが示され、コードもGitHubで公開されている。",
+    "validationEn": "Empirical studies across four datasets are reported to significantly outperform state-of-the-art anomaly detection methods, with code publicly released.",
+    "discussion": "アブストラクトには具体的な制約事項や4つの個別データセット名の記載はないが、推論として補助タスク（ノード分類など）のラベルが利用可能であることを前提としている点が挙げられる。",
+    "discussionEn": "The abstract does not explicitly state limitations or dataset names; by inference, the framework assumes auxiliary supervision signals (such as node classification labels) are available.",
+    "abstractJa": "ウェブ時代において、グラフ機械学習は遍在するグラフ構造データ上で広く利用されている。ウェブセキュリティを強化しグラフベースアプリケーションの頑健性を高める中核的要素として、グラフ異常検知の重要性は絶えず高まっている。グラフニューラルネットワーク（GNN）は教師ありおよび半教師ありグラフ異常検知において有効性を実証してきたが、その性能は十分な正解ラベルの入手可能性に左右される。複雑なグラフ構造から異常を特定する作業は多大な労力を要するため、実世界アプリケーションでは大きな課題となっている。それにもかかわらず、他のタスク（例えばノード分類）からの間接的な教師信号は比較的豊富に存在する。本論文では、MITIGATEと名付けた新しいマルチタスク能動グラフ異常検知（MultItask acTIve Graph Anomaly deTEction）フレームワークを提案する。第一に、ノード分類タスクを結合することにより、MITIGATEは既知の異常なしに分布外ノードを検知する能力を獲得する。第二に、MITIGATEはタスク間の確信度差によってノードの情報量を定量化し、予測が相反するサンプルが後続の学習に向けて過度には難しくない有益な情報を提供できるようにする。最後に、既知パターンから離れた代表的なノードを選択する可能性を高めるため、MITIGATEはノードの固有特徴と現在のラベル付き状態の双方を考慮した距離測定のためのマスク付き集約機構を採用する。4つのデータセットにおける実証研究により、MITIGATEが異常検知の最先端手法を大幅に上回ることが実証された。コードは https://github.com/AhaChang/MITIGATE で公開されている。",
+    "nextReads": [
+      {
+        "label": "Alleviating Structural Distribution Shift in Graph Anomaly Detection (2024)",
+        "id": "2401.14155v1"
+      },
+      {
+        "label": "GOODAT: Towards Test-time Graph Out-of-Distribution Detection (2024)",
+        "id": "2401.06176v1"
+      },
+      {
+        "label": "Active Learning on Graphs: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2401.12665v2": {
+    "titleJa": "ClipSAM：ゼロショット異常領域セグメンテーションのためのCLIPとSAMの協調",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": "ClipSAM",
+    "datasets": [
+      "MVTec-AD",
+      "VisA"
+    ],
+    "what": "視覚言語基盤モデルCLIPの局所位置特定精度の粗さとセグメンテーション基盤モデルSAMの冗長マスク出力の双方を補完し合う、ゼロショット異常領域セグメンテーション（ZSAS）のための協調フレームワークClipSAMを提案している。",
+    "whatEn": "This paper proposes ClipSAM, a collaborative CLIP-and-SAM framework for Zero-Shot Anomaly Segmentation (ZSAS) where CLIP supplies coarse semantic localization as prompts for SAM to refine segmentation masks.",
+    "novel": "著者らは、言語特徴とCLIPの多尺度視覚特徴を相互作用させて異常位置を推論するUMCIモジュールと、位置情報を多階層プロンプトとしてSAMへ渡し階層的マスクを統合するMMRモジュールにより、CLIPとSAMを相補的に協調させた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in unifying CLIP and SAM via a Unified Multi-scale Cross-modal Interaction (UMCI) module for coarse localization and a Multi-level Mask Refinement (MMR) module that prompts SAM hierarchically.",
+    "method": "まずUnified Multi-scale Cross-modal Interaction（UMCI）モジュールで言語とCLIPのマルチスケール視覚特徴を相互作用させて異常位置と粗いセグメンテーションを推論し、次にMulti-level Mask Refinement（MMR）モジュールがその位置情報を多階層プロンプトとしてSAMに入力し、得られた階層マスクを統合・精緻化する。",
+    "methodEn": "ClipSAM uses UMCI to interact text with multi-scale CLIP visual features for anomaly localization, then feeds those positional cues as multi-level prompts into SAM through MMR to merge hierarchical masks.",
+    "validation": "広範な実験により有効性が検証され、MVTec-ADおよびVisAデータセットで最適なセグメンテーション性能を達成したと報告されている。",
+    "validationEn": "Extensive experiments are reported to validate ClipSAM, achieving optimal segmentation performance on MVTec-AD and VisA.",
+    "discussion": "アブストラクトには具体的な制約事項や定量的数値の記載はないが、推論としてCLIPとSAMという2つの大規模基盤モデルを直列連携させるための推論時間・GPUメモリコストが実用上の検討点となり得る。",
+    "discussionEn": "The abstract does not explicitly state limitations or quantitative metrics; by inference, running both CLIP and SAM sequentially entails higher inference compute and memory cost.",
+    "abstractJa": "近年、CLIPやSAMなどの基盤モデルは、ゼロショット異常領域セグメンテーション（ZSAS）タスクにおいて有望な性能を示している。しかし、CLIPベースあるいはSAMベースのいずれのZSAS手法も、依然として無視できない重大な欠点に直面している：1）CLIPは異なる入力間の大域的な特徴整列に主に焦点を当てているため、局所的な異常部位のセグメンテーションが不正確になる；2）SAMは適切なプロンプト制約がないと多数の冗長なマスクを生成する傾向があり、複雑な後処理を必要とする。本研究では、ZSASのためのCLIPとSAMの協調フレームワークであるClipSAMを革新的に提案する。ClipSAMの背後にある洞察は、CLIPの意味理解能力を異常箇所の局在化と粗いセグメンテーションに用い、それをさらにSAMのプロンプト制約として利用して異常領域セグメンテーション結果を精緻化することにある。詳細には、異常位置を推論するためにCLIPの複数のスケールで言語と視覚特徴を相互作用させる重要なUnified Multi-scale Cross-modal Interaction（UMCI）モジュールを導入する。次に、位置情報をSAMの多階層プロンプトとして利用し、階層レベルのマスクを取得して統合する新しいMulti-level Mask Refinement（MMR）モジュールを設計する。広範な実験により本アプローチの有効性が検証され、MVTec-ADおよびVisAデータセットにおいて最適なセグメンテーション性能を達成した。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "Segment Anything (2023)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-Agnostic Prompt Learning for Zero-Shot Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2401.12542v1": {
+    "titleJa": "マルチパーティ秘匿集合積：ネットワークトラフィックにおける安全かつ効率的な異常検知のためのJaccard類似度付き回路ベースプロトコル",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ネットワークトラフィック解析でプライバシーを保護しながら異常パターンを効率よく検知するため、Jaccard類似度計算モジュールを組み込んだ新しい回路ベースのマルチパーティ秘匿集合積（PSI）プロトコルを提案している。",
+    "whatEn": "This paper presents a circuit-based multi-party private set intersection (PSI) protocol extended with private Jaccard similarity computation for privacy-preserving network traffic anomaly detection.",
+    "novel": "著者らは、2パーティのSort-Compare-Shuffle（SCS）プロトコルをマルチパーティへ拡張した回路ベースPSIにより集合外の情報を漏らさず積集合を計算でき、さらにカスタムプロトコルと異なり複雑なJaccard類似度計算を容易に組み込める点を主張している。",
+    "novelEn": "The authors claim novelty in extending the two-party Sort-Compare-Shuffle protocol to multi-party circuit-based PSI and integrating private Jaccard similarity computation for network anomaly detection.",
+    "method": "2パーティSort-Compare-Shuffle（SCS）プロトコルをmパーティへと拡張した回路ベースPSIプロトコルを構築し、その上に秘匿集合間のJaccard類似度指標を算出するモジュールを統合してネットワークフローの異常パターンを検出する。",
+    "methodEn": "Extending the two-party Sort-Compare-Shuffle (SCS) protocol to m parties, the circuit-based protocol computes set intersections and Jaccard similarity over private sets to identify abnormal network traffic patterns.",
+    "validation": "実装による性能検証では、それぞれ集合サイズ2^12を持つ7パーティ間でプロトコル全体がわずか19秒で完了したことが報告されている。",
+    "validationEn": "Implementation benchmarks report completion in 19 seconds across 7 parties each holding a set of size 2^12.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、ネットワークトラフィックの実データ上での異常検知精度（再現率・誤検知率）に関する評価数値はアブストラクトには含まれていない。",
+    "discussionEn": "The abstract does not explicitly state limitations; empirical detection accuracy metrics on real network traffic datasets are not reported in the abstract.",
+    "abstractJa": "我々は、積集合以外の要素に関する追加情報を一切漏洩することなく、m個のパーティがそれぞれのデータセットの積集合を計算できる新しい回路ベースのマルチパーティ秘匿集合積（PSI）プロトコルを提示する。2パーティのSort-Compare-Shuffle（SCS）プロトコルに基づき、これをマルチパーティ設定へとシームレスに拡張する。実装を通じてその実用性を実証したところ、本プロトコルは許容可能な性能を示した。具体的には、各パーティが2^{12}の集合サイズを持つ7パーティの場合、本プロトコルはわずか19秒で完了する。さらに、我々のような回路ベースプロトコルには、より複雑な計算を実行する上でカスタムプロトコルを用いる場合に対する利点がある。異常検知のためのネットワークトラフィック分析という応用領域で利用可能な、秘匿集合のJaccard類似度指標を計算するモジュールを組み込むことでこの利点を実証する。この拡張は、集合積計算を超えた本プロトコルの汎用性を示し、ネットワークフロー内の異常パターンを効率的に識別しつつプライバシーを保護する上での有効性を実証している。",
+    "nextReads": [
+      {
+        "label": "Efficient Circuit-Based PSI via Cuckoo Hashing (2018)",
+        "id": null
+      },
+      {
+        "label": "Multi-Party Private Set Intersection: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Privacy-Preserving Intrusion Detection in Software-defined VANET using Federated Learning with BERT (2024)",
+        "id": "2401.07343v2"
+      }
+    ]
+  },
+  "2401.12203v1": {
+    "titleJa": "天体X線源の分類のための教師なし機械学習",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Chandra Source Catalog"
+    ],
+    "what": "光学・赤外対応天体や十分なラベル付き学習データが乏しいX線天文学において、Chandra Source CatalogのX線源を教師なし機械学習により確率的に分類し、突発天体や極端スペクトル源などの異常検知にも活用できる手法を提案している。",
+    "whatEn": "This paper develops an unsupervised machine learning methodology to assign probabilistic classes to X-ray sources in the Chandra Source Catalog without optical or infrared counterparts, supporting population studies and anomaly detection.",
+    "novel": "著者らは、光学・赤外カタログの補助情報なしに少数のラベル付き天体のみで確率的分類カタログ（8,756天体・14,507検出）を構築し、既存天体物理学モデル（統一AGNモデル等）との整合性によって確率分類器に解釈性を与えた点を示している。",
+    "novelEn": "The authors present a probabilistic classification catalog for 8,756 sources (14,507 detections) without optical/infrared auxiliary data, validating interpretability against astrophysical hypotheses such as the unified AGN model.",
+    "method": "光学および赤外カタログからの補助情報を用いず、限られたラベル数のもとで教師なし機械学習アプローチを適用し、Chandra Source Catalog内のX線検出に対して確率的なクラス分類を行う。",
+    "methodEn": "Using an unsupervised ML methodology without optical/infrared auxiliary catalogs, the method computes probabilistic class assignments for X-ray detections in the Chandra Source Catalog.",
+    "validation": "若い星状天体（YSO）からの放射の同定や小規模・大規模コンパクト降着天体の高い信頼度での区別に成功し、コード・テーブル・Webプレイグラウンドを公開したと報告されている。",
+    "validationEn": "The method is reported to successfully identify young stellar object emissions and distinguish small- and large-scale compact accretors, with code, catalogs, and a Streamlit playground publicly available.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、異常検知タスク（突発天体や極端スペクトル源の同定）単体での定量的な再現率・適合率の数値はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; standalone quantitative anomaly detection metrics for extreme or transient sources are not reported in the abstract.",
+    "abstractJa": "X線検出の自動分類は、編集された天体源カタログから天体物理学的情報を抽出する上で不可欠なステップである。分類は、個々の天体の研究、種族研究のための統計、ならびに異常検知、すなわち突発天体やスペクトル的に極端な天体源を含む未開拓の新しい現象の特定に有用である。このタスクの重要性にもかかわらず、X線天文学における分類は光学対応天体や代表的な学習セットの欠如により依然として困難である。我々は、光学および赤外カタログからの補助情報なしに、限られた数のラベル付き天体源でChandra Source Catalogの天体源に確率的クラスを付与する教師なし機械学習アプローチを採用した代替方法論を開発する。計14,507件の検出を含む8,756個の天体源に対する確率的クラスのカタログを提供し、若い星状天体からの放射の特定、ならびに小規模および大規模コンパクト降着天体の高い信頼水準での区別における本手法の成功を実証する。分類された天体間の特徴分布と統一AGNモデルのような確立された天体物理学的仮説との整合性を調査し、これが確率的分類器に解釈性を与える。コードとテーブルはGitHubを通じて公開されている。また、読者が最終的な分類結果を探索できるウェブプレイグラウンドを https://umlcaxs-playground.streamlit.app にて提供する。",
+    "nextReads": [
+      {
+        "label": "The weird and the wonderful in our Solar System: Searching for serendipity in the Legacy Survey of Space and Time (2024)",
+        "id": "2401.08763v1"
+      },
+      {
+        "label": "A Machine Learning Approach to Classification of X-ray Sources in the Chandra Source Catalog (2022)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Astronomical Surveys: A Review (2022)",
+        "id": null
+      }
+    ]
+  }
+}

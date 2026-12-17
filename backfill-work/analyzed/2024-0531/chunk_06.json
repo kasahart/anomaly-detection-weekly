@@ -1,0 +1,280 @@
+{
+  "2405.16164v3": {
+    "titleJa": "電力網時系列計測における異常検知と変化点検出の組み合わせによる負荷推定精度の向上",
+    "domain": "timeseries",
+    "setting": "semi_supervised",
+    "task": "異常・変化点検出",
+    "taskEn": "Anomaly & Change Point Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "電力網の負荷推定を改善するため、二分分割法（binary segmentation）による変化点検出と統計的工程管理（SPC）による異常検知を逐次アンサンブルして切替イベントや異常を自動フィルタリングする手法を提案する論文である。",
+    "whatEn": "This paper proposes sequentially ensembling binary segmentation for change point detection and statistical process control for anomaly detection to automatically filter anomalies and switch events in power grid load estimation.",
+    "novel": "著者らは、教師なし手法と教師あり最適化を組み合わせることで解釈可能性と未知データへの頑健な汎化を両立し、二分分割による変化点検出とSPC異常検知を新規の逐次形式で統合して電力負荷推定を改善した点を新規性としている。",
+    "novelEn": "The authors claim novelty in sequentially combining binary-segmentation change point detection with statistical process control anomaly detection, tuned via supervised optimization while preserving interpretability.",
+    "method": "教師なし検知手法に教師あり最適化を組み合わせ、変化点検出には二分分割法（binary segmentation）、異常検知には統計的工程管理（SPC）を採用して両者を逐次的にアンサンブルし、電力網時系列から異常や切替事象を自動除去して負荷推定を行う。",
+    "methodEn": "Supervised optimization tunes an unsupervised sequential ensemble of binary segmentation (change point detection) and statistical process control (anomaly detection) to filter power-grid switch events and anomalies before load estimation.",
+    "validation": "60計測を含むテストセットで評価し、推定値の約90%が誤差10%以内に収まり、最小・最大負荷推定の双方で重大な失敗が各1件のみにとどまったと報告されている。",
+    "validationEn": "Across 60 test-set measurements, roughly 90% of automatic load estimates fall within a 10% error margin, with only a single significant failure in minimum and maximum load estimates.",
+    "discussion": "テストセット規模が60計測と小規模であり、データセットの公開状況や複雑な複数同時切替イベント時の限界についてはアブストラクトに記載されていない（推測含む）。",
+    "discussionEn": "The test set consists of 60 measurements, and the abstract does not state dataset availability or limitations under concurrent switching events (inferred).",
+    "abstractJa": "本論文では、電力網システムにおける負荷推定を改善するために異常および切替イベントを自動フィルタリングする新規方法論を提示する。教師なし手法と教師あり最適化を組み合わせることで、提案アプローチは未知データに対するロバストで汎化可能な性能を確保しつつ解釈可能性を優先する。実験を通じて、変化点検出のための二分分割法（binary segmentation）と異常検知のための統計的工程管理（SPC）の組み合わせ、特に新規の逐次的な方式でのアンサンブルが最も有効な戦略として浮かび上がった。結果は、フィルタリングを適用しない場合の明らかな損失を示している。自動負荷推定もかなり正確であり、推定値の約90%が10%の誤差範囲内に収まり、テストセット内の60計測全体で最小負荷推定および最大負荷推定の双方における重大な失敗はわずか1件のみであった。提案手法の解釈可能性は重要インフラ計画に特に適しており、それによって意思決定プロセスを強化する。",
+    "nextReads": [
+      {
+        "label": "Selective Review of Offline Change Point Detection Methods (Truong et al.) (2020)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Smart Grid Time Series Data: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Statistical Process Control for Power System Monitoring (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2405.16146v1": {
+    "titleJa": "Dual-Adapter：フューショット分布外検知のための訓練不要な二重適応",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "Dual-Adapter",
+    "datasets": [],
+    "what": "少数の分布内（ID）ラベル付きサンプルのみを用いるフューショットOOD検知において、過学習を防ぐためCLIP上で訓練不要のまま正・負チャネルに基づく正アダプタと負アダプタを構築し、テキスト・視覚の両視点から識別するDual-Adapterを提案する論文である。",
+    "whatEn": "This paper proposes Dual-Adapter, a training-free dual adaptation method for few-shot OOD detection that builds positive and negative adapters from significant versus less-relevant CLIP channels across textual and visual views.",
+    "novel": "著者らは、フューショット環境でのプロンプト学習が過学習しやすくテキストプロンプトだけでは不十分な点に対し、最も顕著なチャネルを正特徴、残余チャネルを負特徴として訓練不要の正・負二重アダプタを構築した点を新規性としている。",
+    "novelEn": "The authors claim novelty in avoiding few-shot overfitting via a training-free dual-adapter design splitting channels into positive and negative features across both textual and visual modalities.",
+    "method": "最も重要なチャネルを正特徴、残りの関連性が低いチャネルを負特徴として抽出した上で、訓練データの見落とされがちな特徴や干渉特徴を有効活用するため正アダプタと負アダプタの双方を訓練不要で構築し、視覚・テキスト両面からCLIPのID/OOD識別力を高める。",
+    "methodEn": "Dual-Adapter designates salient channels as positive features and less-relevant channels as negative features, constructing training-free positive and negative adapters over CLIP's visual and textual branches.",
+    "validation": "4つのベンチマークデータセットにおける広範な実験結果で、Dual-Adapterの優位性が実証されたと報告されている。",
+    "validationEn": "Extensive experimental results across four benchmark datasets demonstrate the superiority of Dual-Adapter.",
+    "discussion": "アブストラクトには4つのベンチマークデータセット名、ショット数別のAUROC/FPR95数値、および正・負チャネル分割閾値の選択に関する記載はない。",
+    "discussionEn": "The abstract does not name the four benchmark datasets, report exact AUROC/FPR95 figures across shot counts, or discuss channel-splitting sensitivity.",
+    "abstractJa": "我々は、わずかなラベル付き分布内（ID）サンプルのみを用いて推論時に未知カテゴリのOODサンプルを検知することを目指す、フューショット分布外（OOD）検知の問題を研究する。既存手法は主にOOD検知用のタスク認識型プロンプトの訓練に焦点を当てている。しかし、フューショットデータ上での訓練は深刻な過学習を引き起こす可能性があり、テキストプロンプトのみでは効果的な検知に十分でない場合がある。これらの問題に取り組むため、テキストと視覚の双方の視点からOODサンプルを検知する事前知識ベースの訓練不要な二重適応手法（Dual-Adapter）を提案する。具体的には、Dual-Adapterはまず最も顕著なチャネルを正特徴として抽出し、残りの関連性の低いチャネルを負特徴として指定する。次に、二重の視点から正アダプタと負アダプタの双方を構築し、訓練データセット内でこれまで見落とされていた特徴や干渉していた特徴をより良く活用する。このようにして、Dual-Adapterは訓練不要であるというCLIPの利点を継承しつつ、IDサンプルとOODサンプルの識別においても卓越した性能を発揮する。4つのベンチマークデータセットにおける広範な実験結果により、Dual-Adapterの優位性が実証された。",
+    "nextReads": [
+      {
+        "label": "Tip-Adapter: Training-Free Adaption of CLIP for Few-Shot Classification (2022)",
+        "id": null
+      },
+      {
+        "label": "LoCoOp: Few-Shot Out-of-Distribution Detection via Prompt Learning (2023)",
+        "id": null
+      },
+      {
+        "label": "NegLabel: Negative Label Guided OOD Detection (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2405.16114v1": {
+    "titleJa": "軸受の故障診断のためのクロス自己注意特徴融合を伴うマルチスケール四元数CNNおよびBiGRU",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "MQCNN / CSAFF / BiGRU",
+    "datasets": [
+      "CWRU",
+      "MFPT",
+      "Ottawa"
+    ],
+    "what": "ノイズ耐性と重要特徴の重み付け不足を改善するため、マルチスケール四元数CNN（MQCNN）、クロス自己注意特徴融合（CSAFF）、双方向GRU（BiGRU）を統合した軸受故障診断モデルを提案する論文である。",
+    "whatEn": "This paper proposes a bearing fault diagnosis model integrating a multi-scale quaternion CNN (MQCNN), cross self-attention feature fusion (CSAFF), and a BiGRU with softmax classification.",
+    "novel": "著者らは、マルチスケール構造へ初めて四元数畳み込みを適用して多スケール潜在特徴を抽出するMQCNNと、特徴間の識別的相互作用を高めるクロス自己注意機構を導入したCSAFFの2つのモジュール設計を新規性としている。",
+    "novelEn": "The authors claim novelty in applying quaternion convolution to a multi-scale architecture (MQCNN) for the first time and designing cross self-attention feature fusion (CSAFF) before BiGRU temporal modeling.",
+    "method": "MQCNNで元信号からマルチスケールの豊かな潜在特徴を抽出し、CSAFFのクロス自己注意機構で異なるスケール特徴間の識別的相互作用を強化・融合した上で、BiGRUで時間的依存関係を捉えSoftmax層で故障分類を行う。",
+    "methodEn": "MQCNN extracts multi-scale latent signal features using quaternion convolutions, CSAFF fuses them via cross self-attention, and a BiGRU with a softmax layer models temporal dependencies for fault classification.",
+    "validation": "CWRU、MFPT、Ottawaの3つの公開軸受データセットで平均正解率がそれぞれ最大99.99%、100%、99.21%を達成し、実地試験とアブレーション実験でも有効性と耐ノイズ性を確認したと報告され、コードも公開されている。",
+    "validationEn": "On CWRU, MFPT, and Ottawa datasets, the model achieves average accuracies of up to 99.99%, 100%, and 99.21% respectively, validated by practical tests and ablations; code is on GitHub.",
+    "discussion": "アブストラクトにはクロスドメイン・未知故障クラスへの転移評価や四元数演算に伴う計算コスト・パラメータ数の詳細は記載されていない。",
+    "discussionEn": "The abstract does not report cross-domain transfer results, unknown-fault open-set evaluation, or computational complexity/parameter counts of quaternion convolutions.",
+    "abstractJa": "近年、深層学習は軸受の故障診断（FD）において大きな進歩をもたらしている。多くの技術がより高い精度の達成を目指している。しかし、それらはノイズに対して敏感であり頑健性を欠くため、不十分なドメイン適応能力と耐ノイズ性につながっている。研究間の比較から、すべての特徴に等しい注意を払うことではそれらの重要度を区別できないことが明らかとなっている。本研究では、マルチスケール四元数畳み込みニューラルネットワーク（MQCNN）、双方向ゲート付き回帰型ユニット（BiGRU）、およびクロス自己注意特徴融合（CSAFF）を統合した新規FDモデルを提案する。我々はMQCNNおよびCSAFFの2つのモジュールにおいて革新的な設計を開発した。第一に、MQCNNは元信号から複数のスケールにわたる豊かな潜在特徴を抽出することを目指して、初めてマルチスケールアーキテクチャへ四元数畳み込みを適用した。次に、抽出されたマルチスケール情報は特徴融合のためにCSAFFに入力され、CSAFFは特徴内の識別的な相互作用表現を強化するため革新的にクロス自己注意機構を組み込んでいる。最後に、BiGRUが時間的依存関係を捉え、故障分類のためにSoftmax層が採用されて正確なFDを達成する。提案アプローチの有効性を評価するため、3つの公開データセット（CWRU、MFPT、およびOttawa）上で実験を行い、他の優れた手法と比較した。結果は最先端性能を裏付けており、平均正解率はCWRU、MFPT、およびOttawaデータセットでそれぞれ最大99.99%、100%、99.21%を達成できる。さらに、提案アプローチの有効性と頑健性を検証するために実用テストおよびアブレーション実験を実施した。コードは https://github.com/mubai011/MQCCAF で公開されている。",
+    "nextReads": [
+      {
+        "label": "Quaternion Convolutional Neural Networks (QCNN) (2019)",
+        "id": null
+      },
+      {
+        "label": "Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study (2015)",
+        "id": null
+      },
+      {
+        "label": "Attention-Based Multi-Scale Deep Learning for Bearing Fault Diagnosis (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.17493v1": {
+    "titleJa": "オンライン選択による負の転移の克服：故障診断のための遠隔ドメイン適応",
+    "domain": "general",
+    "setting": null,
+    "task": "ドメイン適応・故障診断",
+    "taskEn": "Domain Adaptation & Fault Diagnosis",
+    "proposedMethod": "OSAA",
+    "datasets": [],
+    "what": "ラベル付きソースドメインと大きく乖離したラベルなしターゲットドメイン間で負の転移が生じる「遠隔ドメイン適応」の故障診断問題に対し、オンライン勾配マスキングと中間ドメイン構築・クラス条件付き適応を組み合わせたOSAAを提案する論文である。",
+    "whatEn": "This paper addresses 'distant domain adaptation' in fault diagnosis—where severe source-target shifts cause negative transfer—by proposing Online Selective Adversarial Alignment (OSAA) with gradient masking, an intermediate domain, and class-conditional alignment.",
+    "novel": "著者らは、運転条件間の類似性を仮定する従来のUDAでは負の転移に陥る「遠隔ドメイン適応問題」を新たに命名・定式化し、オンライン勾配マスキングによるソースサンプル選択、中間ドメイン構築、クラス条件付き敵対的適応を統合したOSAAを新規性としている。",
+    "novelEn": "The authors claim novelty in coining the 'distant domain adaptation problem' for severe fault-diagnosis domain shifts and proposing OSAA with online gradient masking, intermediate domain bridging, and class-conditional adversarial alignment.",
+    "method": "オンライン勾配マスキングによりターゲットサンプルに類似するソースサンプルのみを動的に選別して遠隔ソースを除外し、ソースとターゲットの橋渡しとなる中間ドメインを構築した上で、ラベル分布の偏りも考慮したクラス条件付き敵対的適応を実行する。",
+    "methodEn": "OSAA uses online gradient masking to filter out distant source samples, constructs a transitional intermediate domain, and applies class-conditional adversarial adaptation to align invariant representations under label-distribution shifts.",
+    "validation": "2つの実世界データセットでの詳細実験とアブレーション研究により、深刻なドメインシフト環境において既存最先端手法を上回る性能を検証したと報告されている。",
+    "validationEn": "Detailed experiments and ablation studies on two real-world datasets validate OSAA's superiority over state-of-the-art UDA methods under severe domain shifts.",
+    "discussion": "アブストラクトには使用した2つの実世界データセット名（機械種別・信号モダリティ）や具体的な正解率数値、およびソース全サンプルが遠隔な場合の制約に関する記載はない。",
+    "discussionEn": "The abstract does not specify the two real-world datasets (or machinery/sensor types), exact classification accuracy numbers, or limitations when overlap with target samples is minimal.",
+    "abstractJa": "教師なしドメイン適応（UDA）は故障診断において目覚ましい成功を収めており、多様な産業応用に大きな利益をもたらしている。ほとんどのUDA手法がソースドメインとターゲットドメインが著しく類似したクロス運転条件シナリオに焦点を当てているのに対し、実世界の応用ではしばしば深刻なドメインシフトに直面する。我々は、ラベル付きソースドメインから著しく乖離したラベルなしターゲットドメインへ適応する課題を記述するために「遠隔ドメイン適応問題（distant domain adaptation problem）」という用語を提唱する。この問題は、ソースドメインからの無関係な知識がターゲットドメインの性能に悪影響を及ぼす負の転移（negative transfer）のリスクを伴う。残念ながら、従来のUDA手法はこの負の転移を緩和する上でしばしば機能せず、準最適な性能にとどまる。この課題に応えるため、新規のOnline Selective Adversarial Alignment（OSAA）アプローチを提案する。OSAAの中核は、オンライン勾配マスキングアプローチを通じて遠隔のソースサンプルを動的に特定して除外し、主にターゲットサンプルと密接に類似したソースサンプルに焦点を当てる能力にある。さらに、ソースドメインとターゲットドメインの橋渡しに伴う固有の複雑さを認識し、適応プロセスを容易にする移行ドメインとして機能する中間ドメインを構築する。最後に、ドメイン間の潜在的なラベル分布の相違を考慮しつつドメイン不変表現を学習するため、ラベル分布の不一致に対処するクラス条件付き敵対的適応を開発する。2つの実世界データセットにおける詳細な実験およびアブレーション研究を通じて最先端手法に対するOSAA手法の優れた性能を検証し、深刻なドメインシフトを伴う実用的シナリオにおける高い有用性を強調した。",
+    "nextReads": [
+      {
+        "label": "Domain-Adversarial Training of Neural Networks (DANN) (2016)",
+        "id": null
+      },
+      {
+        "label": "Partial Adversarial Domain Adaptation for Machinery Fault Diagnosis (2020)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Domain Adaptation for Intelligent Fault Diagnosis: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.16096v1": {
+    "titleJa": "MINet：帯鋼表面欠陥のリアルタイム顕著物体検出のためのマルチスケール対話型ネットワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "表面欠陥検出",
+    "taskEn": "Surface Defect Detection",
+    "proposedMethod": "MINet",
+    "datasets": [
+      "SD-Saliency-900"
+    ],
+    "what": "帯鋼表面欠陥の顕著物体検出におけるパラメータ数と推論速度の課題を解決するため、Depthwise・Pointwise畳み込みでスケール別特徴を抽出・対話融合する軽量ネットワークMINetを提案する論文である。",
+    "whatEn": "This paper proposes MINet, an ultra-lightweight Multi-scale Interactive Network (0.28M parameters) using depthwise and pointwise convolutions for real-time salient object detection of strip steel surface defects.",
+    "novel": "著者らは、Depthwise畳み込みとPointwise畳み込みをそれぞれ独立抽出・対話融合に用いるマルチスケール対話（MI）モジュールを考案し、わずか0.28Mパラメータで最先端に匹敵する精度と超高速推論を両立した点を新規性としている。",
+    "novelEn": "The authors claim novelty in devising the Multi-scale Interactive (MI) module with depthwise and pointwise convolutions to achieve SOTA-comparable strip-steel defect detection at 721 FPS on GPU with just 0.28M parameters.",
+    "method": "Depthwise畳み込み（DWConv）で異なるスケールの特徴を独立に抽出し、Pointwise畳み込み（PWConv）でそれらを対話的に融合するマルチスケール対話（MI）モジュールを核として軽量ネットワークMINetを構築する。",
+    "methodEn": "MINet builds around a Multi-scale Interactive (MI) module that extracts multi-scale features independently via depthwise convolutions and fuses them interactively via pointwise convolutions.",
+    "validation": "3種の帯鋼表面欠陥（介在物・パッチ・引っかき傷）を含むSD-Saliency-900データセット上で、わずか0.28Mパラメータながら最先端手法と同等の精度を保ち、368×368画像でGPU 721 FPS・CPU 6.3 FPSを達成したと報告され、コードも公開されている。",
+    "validationEn": "On SD-Saliency-900 (inclusion, patches, scratches), MINet matches SOTA accuracy with only 0.28M parameters while running 368x368 images at 721 FPS (GPU) and 6.3 FPS (CPU); code is on GitHub.",
+    "discussion": "アブストラクトには他の表面欠陥データセット（NEU-Seg等）での汎化評価や具体的なMAE/F-measure等の精度数値、および学習設定に関する記載はない。",
+    "discussionEn": "The abstract does not report exact numerical accuracy metrics (e.g., MAE, F-measure), training-label requirements, or evaluations beyond SD-Saliency-900.",
+    "abstractJa": "自動表面欠陥検出は産業生産における基礎的なタスクであり、既存の顕著性に基づく研究は困難なシーンを克服し有望な検出結果を示している。しかし、最先端の取り組みは大きなパラメータサイズ、重い計算コスト、遅い推論速度に悩まされることが多く、実用化を大きく制限している。この目的のため、我々はDepthwise畳み込み（DWConv）とPointwise畳み込み（PWConv）を用いてそれぞれ異なるスケールの特徴を独立に抽出し対話的に融合するマルチスケール対話（MI）モジュールを考案した。特にMIモジュールは、より少ないパラメータで欠陥領域に対する満足のいく表現を提供できる。このモジュールを基盤として、帯鋼表面欠陥のリアルタイム顕著物体検出を実行するための軽量マルチスケール対話型ネットワーク（MINet）を提案する。3種類の帯鋼表面欠陥画像（介在物、パッチ、引っかき傷）を含むSD-Saliency-900データセットにおける包括的実験結果により、提案するMINetはわずか0.28Mパラメータでありながら最先端手法に匹敵する検出精度を示し、368×368画像に対してGPU速度721 FPS、CPU速度6.3 FPSで動作することが実証された。コードは https://github.com/Kunye-Shen/MINet で公開されている。",
+    "nextReads": [
+      {
+        "label": "EDRNet: Encoder-Decoder Residual Network for Salient Object Detection of Strip Steel Surface Defects (2020)",
+        "id": null
+      },
+      {
+        "label": "DACNet: Dual-Attention Guided Context Network for Strip Steel Surface Defect Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2405.16091v2": {
+    "titleJa": "対比ロジットスコアを用いた視覚言語プロンプト学習におけるNear OOD検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "Near OOD検知",
+    "taskEn": "Near OOD Detection",
+    "proposedMethod": "CLS (Contrastive Logit Score)",
+    "datasets": [],
+    "what": "CLIP等の視覚言語プロンプト学習モデルにおいて、モデル構造変更や再訓練を行わずに困難なNear OOD検知性能を大幅に引き上げる後付けスコアリング関数Contrastive Logit Score（CLS）を提案する論文である。",
+    "whatEn": "This paper introduces Contrastive Logit Score (CLS), a post-hoc, plug-and-play scoring function that improves near-OOD detection in pre-trained vision-language prompt learning models without architectural changes or retraining.",
+    "novel": "著者らは、これまで十分に探求されていなかった視覚言語プロンプト学習モデルに対するNear OOD検知に着目し、再訓練や構造改変不要で差し込める新規スコア関数CLSによりAUROCを最大11.67%改善した点を新規性としている。",
+    "novelEn": "The authors claim novelty in targeting underexplored near-OOD detection for vision-language prompt learning via a retraining-free, plug-and-play Contrastive Logit Score (CLS).",
+    "method": "事前学習・プロンプト学習済みの視覚言語モデルに対し、モデル構造を改変したり再訓練したりすることなく適用できる後付け（post-hoc）・プラグアンドプレイ型スコアリング関数Contrastive Logit Score（CLS）を導入する。",
+    "methodEn": "CLS serves as a post-hoc, plug-and-play scoring function applied on top of pre-trained vision-language prompt-learning models without modifying model architectures or retraining.",
+    "validation": "広範な評価で本手法の有効性・効率性・汎化性が確認され、Near OOD検知においてAUROCを最小限の計算負荷で最大11.67%向上させたと報告され、コードもGitHubで公開されている。",
+    "validationEn": "Extensive evaluations verify effectiveness, efficiency, and generalizability, showing up to an 11.67% AUROC improvement on near-OOD detection with minimal computational overhead; code is on GitHub.",
+    "discussion": "アブストラクトには評価に用いたベンチマークデータセット名、ベースとしたプロンプト学習法（CoOp等）の具体名、およびCLSの具体的な数式・制約事項の記載はない。",
+    "discussionEn": "The abstract does not list specific benchmark datasets, underlying prompt-learning baselines, or explicit limitations of the Contrastive Logit Score.",
+    "abstractJa": "プロンプト学習は、CLIPなどの視覚言語モデルをファインチューニングするための効率的かつ効果的な手法として台頭している。多くの研究がフューショット分類タスクにおけるこれらモデルの汎化能力を探求し、いくつかの研究がFar OODに対処しているものの、Near OOD検知に対処する潜在能力は未だ十分に探求されていない。既存手法は一からの訓練を要するか、ファインチューニングを必要とするか、あるいは視覚言語プロンプト学習向けに設計されていないかのいずれかである。この問題に対処するため、我々は新規の後付け・プラグアンドプレイ型スコアリング関数であるContrastive Logit Score（CLS）を導入する。CLSは、モデルアーキテクチャを改変したり再訓練を必要としたりすることなく、事前学習済み視覚言語プロンプト学習手法のNear OOD検知性能を大幅に向上させる。提案手法は最小限の計算オーバーヘッドでNear OOD検知のAUROCにおいて最大11.67%の改善を達成した。広範な評価により、提案アプローチの有効性、効率性、および汎化性が検証された。コードは https://github.com/davidmcjung/near-OOD-prompt-learning で公開されている。",
+    "nextReads": [
+      {
+        "label": "CoOp: Learning to Prompt for Vision-Language Models (2022)",
+        "id": null
+      },
+      {
+        "label": "LoCoOp: Few-Shot Out-of-Distribution Detection via Prompt Learning (2023)",
+        "id": null
+      },
+      {
+        "label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (MCM) (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.17488v1": {
+    "titleJa": "異常検知およびアラートフィルタリングのためのパターンベース時系列リスクスコアリング——予知保全の事例研究",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知・アラート選別",
+    "taskEn": "Anomaly Detection & Alert Filtering",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "大規模産業システムの予知保全において、計算負荷の高いRNNやアテンションを使わずに多変量系列パターンの類似度に基づく高速な異常検知・アラートフィルタリングと警報再現率目的関数による最適化手法を提案する論文である。",
+    "whatEn": "This paper proposes a fast sequential pattern-similarity approach for time-series anomaly detection and alert filtering in industrial predictive maintenance, optimized via an alert recall objective function.",
+    "novel": "著者らは、スナップショット監視では時間的進化を捉えられない一方RNNやアテンションは高コスト・訓練困難である点に対し、系列パターン類似度に基づく軽量リスクスコアリングとアラート再現率目的関数による最適化を提案した点を新規性としている。",
+    "novelEn": "The authors claim novelty in replacing heavy RNN/attention models with fast sequential pattern-similarity risk scoring and optimizing the framework directly for an alert recall objective.",
+    "method": "測定信号の粗い統計量や単発スナップショットではなく多変量系列パターンの時間的関係性に着目し、系列パターン類似度に基づいて異常リスクスコア算出および誤報アラートフィルタリングを行い、アラート再現率目的関数に基づき効率的に最適化する。",
+    "methodEn": "The method scores anomaly risk and filters alerts based on multivariate sequential pattern similarities rather than static snapshots, efficiently optimizing parameters under an alert recall objective.",
+    "validation": "大規模な実世界産業システムでの複数用途の異常検知に加えて公開データセットでも最先端ベースラインと比較評価し、汎用性と頑健性を示したと報告されている。",
+    "validationEn": "Empirical analysis demonstrates anomaly detection and alert filtering on a large-scale real-world industrial system as well as robustness against a state-of-the-art baseline on a public dataset.",
+    "discussion": "アブストラクトには使用した公開データセットや実世界産業システムの具体名、具体的な定量比較数値、学習ラベルの有無に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the public dataset, specify quantitative precision/recall improvements, or clarify label requirements for alert-recall optimization.",
+    "abstractJa": "故障検知は複雑システムの管理における主要な課題である。大規模産業システムにおける予知保全に向けたSparkCognition社の取り組みの文脈において、この問題はしばしば異常検知、すなわち正常から逸脱するデータ中の挙動パターンを特定することとして定式化される。正常挙動のパターンは、測定信号の粗い統計量だけでは捉えられない。むしろ、多変量系列パターンそのものが正常挙動対異常挙動を示唆し得る。このため、時間とともに発展する時間的関係を考慮せずにデータのスナップショットに依存する正常挙動モデリングは不十分となる。しかし、回帰型ニューラルネットワーク（RNN）やアテンション機構といった時間的依存関係を扱う一般的な戦略は、多くの場合計算コストが高く訓練が困難である。本論文では、系列パターンの類似度に基づく異常検知およびアラートフィルタリングへの高速かつ効率的なアプローチを提案する。実証解析セクションでは、大規模な実世界産業システムにおける異常検知に関わる多様な目的に本アプローチをいかに活用できるかを示す。続いて、最先端ベースラインと比較した一般的な適用可能性と頑健性を確立するため、公開データセット上で提案アプローチを検証する。また、アラート再現率（alert recall）目的関数に基づいて本フレームワークを効率的に最適化する手法も実証する。",
+    "nextReads": [
+      {
+        "label": "Matrix Profile I: All Pairs Similarity Joins for Time Series (2016)",
+        "id": null
+      },
+      {
+        "label": "Industrial Alert Fatigue and Anomaly Filtering in Predictive Maintenance (2022)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Multivariate Time Series: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2405.15903v1": {
+    "titleJa": "UnitNorm：時系列におけるTransformerのための正規化の再考",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列正規化・異常検知",
+    "taskEn": "Time-Series Normalization & AD",
+    "proposedMethod": "UnitNorm",
+    "datasets": [],
+    "what": "時系列Transformerでバッチ正規化やレイヤー正規化が引き起こすトークンシフト・アテンションシフト・スパースアテンションを回避するため、入力ベクトルをノルムでスケーリングしてアテンションパターンを調整するUnitNormを提案する論文である。",
+    "whatEn": "This paper proposes UnitNorm, a normalization technique for time-series Transformers that scales input vectors by their norms and modulates attention patterns to avoid token shift, attention shift, and sparse attention across forecasting, classification, and anomaly detection.",
+    "novel": "著者らは、従来のバッチ/レイヤー正規化が時系列Transformerで生じるトークンシフトやアテンション劣化を引き起こす点に着目し、ベクトルノルムスケーリングとアテンション調整を組み合わせたUnitNormを提案した点を新規性としている。",
+    "novelEn": "The authors claim novelty in addressing token shift, attention shift, and sparse attention in time-series Transformers by scaling input vectors by their norms and modulating attention patterns.",
+    "method": "既存のバッチ正規化やレイヤー正規化に代わり、入力ベクトルをそのノルムでスケーリングするとともにアテンションパターンを変調するUnitNormを導入し、予測・分類・異常検知タスクにわたるTransformerモデルの安定性と性能を高める。",
+    "methodEn": "UnitNorm normalizes input vectors by their vector norms and modulates attention patterns inside time-series Transformers to prevent attention distortion.",
+    "validation": "6つの最先端モデルと10のデータセットを用いた評価により、予測・分類・異常検知にわたって有効性を確認し、予測MSE最大1.46減・分類正解率4.89%増などを達成したと報告され、コードも公開されている。",
+    "validationEn": "Evaluated across 6 SOTA models and 10 datasets covering forecasting, classification, and anomaly detection, UnitNorm improves MSE by up to 1.46 and classification accuracy by 4.89%; code is released.",
+    "discussion": "アブストラクトには異常検知タスク単体での定量スコアや評価データセット名、および振幅情報が異常判定に重要なケースでの影響に関する記載はない。",
+    "discussionEn": "The abstract does not isolate quantitative anomaly detection metrics or discuss potential sensitivity when raw signal amplitude is informative for anomalies.",
+    "abstractJa": "正規化技術は時系列解析タスクにおけるTransformerモデルの性能と安定性を高める上で極めて重要であるが、バッチ正規化やレイヤー正規化といった従来手法はトークンシフト、アテンションシフト、スパースアテンションなどの問題をしばしば引き起こす。我々は、入力ベクトルをそのノルムでスケーリングしアテンションパターンを変調することで、これらの課題を効果的に回避する新規アプローチUnitNormを提案する。既存の正規化フレームワークに基づき、予測、分類、および異常検知を含む多様な時系列解析タスクにわたり、6つの最先端モデルと10のデータセットを用いた厳密な評価を通じてUnitNormの有効性を実証した。とりわけUnitNormは、ロバストなアテンション機構と文脈理解を要するシナリオで優れた性能を示し、予測におけるMSEの最大1.46減少、分類における正解率の4.89%増加といった顕著な改善によって裏付けられた。本研究は時系列Transformerにおける正規化戦略の再評価を促すだけでなく、モデル性能と安定性を向上させる新たな方向性を示すものである。ソースコードは https://anonymous.4open.science/r/UnitNorm-5B84 で公開されている。",
+    "nextReads": [
+      {
+        "label": "RevIN: Reversible Instance Normalization for Accurate Time-Series Forecasting against Distribution Shift (2022)",
+        "id": null
+      },
+      {
+        "label": "Non-stationary Transformers: Exploring the Stationarity in Time Series Forecasting (2022)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      }
+    ]
+  }
+}

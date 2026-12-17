@@ -1,0 +1,248 @@
+{
+  "2406.16308v1": {
+    "titleJa": "LLMを用いた表形式データの異常検知",
+    "domain": "structured",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ODDS"
+    ],
+    "what": "事前学習済み大規模言語モデル（LLM）が追加の分布フィッティングなしでバッチレベルのゼロショット表形式異常検知器として機能することを示し、さらに合成データによるファインチューニング戦略を提案する研究。",
+    "whatEn": "This paper demonstrates that pre-trained LLMs act as zero-shot batch-level anomaly detectors for tabular data without distribution-specific fitting, and proposes synthetic batch-level fine-tuning to align weaker LLMs.",
+    "novel": "著者らは、事前学習済みLLMがデータバッチ内の低密度領域の隠れた外れ値をゼロショットで発見できることを示した点、および合成バッチ異常検知データセットを用いたエンドツーエンドのファインチューニングによるLLMの整合手法を新規性として主張している。",
+    "novelEn": "The authors claim novelty in showing that pre-trained LLMs perform zero-shot batch-level tabular anomaly detection and introducing synthetic data-generation processes for end-to-end fine-tuning to mitigate factual errors and align LLMs to anomaly detection.",
+    "method": "追加のモデルフィッティングを行わずにデータバッチを入力してゼロショットで低密度領域の外れ値を検出するほか、異常検知への適合性が低いLLMに対しては合成バッチ異常検知データセットを生成してエンドツーエンドでファインチューニングを行う。",
+    "methodEn": "Pre-trained LLMs evaluate batches of tabular rows in a zero-shot manner to identify low-density outliers; for less-aligned LLMs, simple data-generating processes simulate synthetic batch-level anomaly datasets for end-to-end fine-tuning.",
+    "validation": "大規模異常検知ベンチマークODDSでの実験により、GPT-4が最先端のトランスダクティブ学習ベース異常検知手法と同等の性能を示し、合成データによるファインチューニング戦略の有効性も確認されたと報告している。",
+    "validationEn": "Experiments on the ODDS benchmark are reported to show that GPT-4 performs on par with state-of-the-art transductive anomaly detection methods and confirm the efficacy of synthetic fine-tuning for aligning LLMs.",
+    "discussion": "アブストラクトには、具体的な評価指標（AUROCやF1等）の数値、コンテキスト長制限によるバッチサイズや高次元表形式データへのスケーラビリティ制約、および推論コストに関する記述がない。",
+    "discussionEn": "The abstract does not report numerical metrics, address context-window limits on batch size and feature dimensionality, or discuss API and compute costs compared to classical tabular detectors.",
+    "abstractJa": "大規模言語モデル（LLM）は、長文脈理解と数学的推論においてその可能性を示してきた。本論文では、LLMを用いて表形式の異常を検知する問題を研究し、事前学習済みLLMがゼロショットのバッチレベル異常検知器であることを示す。すなわち、分布に特化した追加のモデルフィッティングなしに、データのバッチ内に潜む外れ値を発見することができ、低密度データ領域を識別する能力を実証している。異常検知との整合性が十分でなく事実誤認を頻繁に出力するLLMに対しては、シンプルかつ効果的なデータ生成プロセスを適用して合成のバッチレベル異常検知データセットをシミュレートし、実異常を検知するLLMの潜在能力を引き出すエンドツーエンドのファインチューニング戦略を提案する。大規模異常検知ベンチマーク（ODDS）での実験は、i）GPT-4が最先端のトランスダクティブ学習ベースの異常検知手法と同等の性能を有すること、およびii）LLMをこのタスクに整合させる上での我々の合成データセットとファインチューニング戦略の有効性を示している。",
+    "nextReads": [
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": null
+      },
+      {
+        "label": "TabLLM: Few-shot Classification of Tabular Data with Large Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "Deep Isolation Forest for Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2406.16077v1": {
+    "titleJa": "不規則な熱画像系列からの集光型太陽熱発電プラントにおける異常運転検知",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "集光型太陽熱発電（CSP）プラントの太陽光レシーバーから1〜5分おきに不規則間隔で撮影される熱画像系列に対し、将来の熱画像を予測することで日内周期性や低温・高温異常を捉える予測型異常検知手法を提案する研究。",
+    "whatEn": "This paper addresses anomaly detection in irregular sequences of thermal images from a concentrated solar power (CSP) plant receiver using a deep sequence forecasting model conditioned on past images and timestamps.",
+    "novel": "著者らは、不規則サンプリング間隔、画像間の時間的依存性、強い日次季節性による非定常性、さらに運転開始・終了時の正常画像に酷似した低温異常と高温異常の混在に対処するため、過去系列とタイムスタンプから将来熱画像を予測する異常検知アプローチを新規性として主張している。",
+    "novelEn": "The authors claim novelty in developing a timestamp-aware deep sequence forecasting AD method for irregular thermal image streams that handles strong diurnal non-stationarity and distinguishes low-temperature anomalies resembling start/end-of-day normal frames.",
+    "method": "既存の画像ベース異常検知手法を評価した上で、過去の熱画像系列およびタイムスタンプから将来の熱画像を予測する深層系列モデルによる予測型異常検知手法を導入し、高次元熱画像から時間的特徴を抽出して温度異常を識別する。",
+    "methodEn": "After evaluating image-based AD baselines, a deep sequence model forecasts future thermal images from past image sequences and irregular timestamps, capturing temporal dependencies and diurnal patterns to detect both low- and high-temperature anomalies.",
+    "validation": "運用中のCSPプラントから1年間にわたり収集した熱画像系列で複数の最先端ベースラインを上回る有効性を示し、さらに5か月間の未知データへの実運用展開に成功して保全上の重要な知見を得たと報告している。",
+    "validationEn": "Evaluations on one year of operational CSP thermal imagery are reported to outperform multiple SOTA baselines across metrics, followed by successful deployment on five months of unseen plant data.",
+    "discussion": "アブストラクトには使用した深層系列モデルの具体的アーキテクチャ、異常スコアの算出方法、学習時の正常データ選別手順、および具体的な定量評価値が記載されていない。",
+    "discussionEn": "The abstract does not specify the exact deep sequence architecture, anomaly scoring formula, training data filtering for normal operations, or concrete quantitative metric values.",
+    "abstractJa": "集光型太陽熱発電（CSP）プラントは、中央タワー頂部の太陽光レシーバーに太陽光を集光するミラー配列によって蓄熱媒体を加熱することでエネルギーを蓄える。高温で動作するこれらのレシーバーは、凍結、変形、腐食などのリスクに直面しており、運用障害、ダウンタイム、または高額な設備損傷につながる。我々は、稼働中のCSPプラントから1年間にわたり収集された熱画像の系列における異常検知（AD）の問題を研究する。これらの画像は、太陽光レシーバーに取り付けられた赤外線カメラによって、日中1分から5分の不規則な間隔で撮影されている。我々の目標は、ADのために高次元熱画像から有用な表現を抽出する手法を開発することである。この手法は、不規則性、画像間の時間的依存関係、および強い日次季節パターンによる非定常性といったデータの時間的特徴を扱える必要がある。運転サイクルの開始時および終了時の正常画像に酷似した低温異常と高温異常が併存することは、さらなる課題をもたらす。我々はまず、異常検知に有効な画像表現を導出することが示されている最先端の深層画像ベースAD手法を評価する。次に、深層系列モデルを介して過去の系列とタイムスタンプから将来の熱画像を予測する予測型AD手法を導入する。この手法は特定の時間的データ特徴を効果的に捉え、検知が困難な温度ベースの異常を区別する。実験により、複数の評価指標にわたって複数のSOTAベースラインと比較した本アプローチの有効性が実証された。また、5か月間の未知データへのソリューション展開にも成功し、CSPプラントの保全にとって重要な知見を提供している。コードは https://tinyurl.com/ForecastAD で公開されている。",
+    "nextReads": [
+      {
+        "label": "ConvLSTM: Convolutional LSTM Network for Precipitation Nowcasting (2015)",
+        "id": null
+      },
+      {
+        "label": "Future Frame Prediction for Anomaly Detection -- A New Baseline (2018)",
+        "id": null
+      },
+      {
+        "label": "Latent ODEs for Irregularly-Sampled Time Series (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2406.16045v1": {
+    "titleJa": "Combine and Conquer：データシフトと分布外検知に関するメタ解析",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "モデルの自己確信度や潜在空間特徴に基づく多様な分布外（OOD）検知スコアを分位点正規化によりp値へ写像し、メタ解析手法で統合してロバストな判定境界を構築する汎用フレームワークを提案する研究。",
+    "whatEn": "This paper proposes a universal framework to combine heterogeneous OOD detection scores by mapping them to p-values via quantile normalization and aggregating them through meta-analysis tools as a multivariate hypothesis test.",
+    "novel": "著者らは、尺度の異なるOODスコアの単純結合が不適切である課題に対し、分位点正規化でp値化して多変量仮説検定の枠組みで統合し、さらに既知分布パラメータへの写像によって確率的に解釈可能な判定基準を与えた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in framing OOD score fusion as a multivariate hypothesis test via quantile normalization to p-values andestablished meta-analysis aggregation, providing consolidated decision boundaries and a probabilistically interpretable criterion.",
+    "method": "深層モデルの自己確信度や潜在空間の異常特徴など多種多様なOOD検知スコアを分位点正規化によりp値へ変換し、確立されたメタ解析ツールで統合することで決定境界を集約するとともに、最終統計量を既知分布へ写像して解釈可能な確率基準を提供する。",
+    "methodEn": "Heterogeneous OOD scores derived from model confidence and latent features are mapped into p-values via quantile normalization, combined using meta-analysis tests, and mapped onto a distribution with known parameters for probabilistic interpretability.",
+    "validation": "異なる種類のデータシフトを含む多様なOOD検知シナリオでの実験により、全体的な頑健性と検知性能を大幅に向上させたと報告しているが、具体的なベンチマーク名や数値スコアは記載されていない。",
+    "validationEn": "Empirical evaluations across diverse shift types and OOD detection scenarios are reported to significantly improve overall robustness and performance, though specific benchmark names and numerical results are omitted from the abstract.",
+    "discussion": "アブストラクトには統合する具体的なOODスコア群、使用データセット、p値較正に要する正常キャリブレーションデータの要件、および各単体スコアや他統合手法との定量比較数値の記載がない。",
+    "discussionEn": "The abstract does not specify which OOD detectors or datasets were evaluated, calibration set size requirements for quantile normalization, or exact numerical comparisons.",
+    "abstractJa": "本論文は、分布外（OOD）検知スコアをシームレスに統合するための汎用的なアプローチを提案する。これらのスコアには、深層学習モデルの自己確信度や潜在空間における特徴の異常な振る舞いを活用する幅広い技術が含まれる。当然のことながら、このように多様なスコア群を単純な統計量を用いて統合することは不十分であることがわかる。この課題に対処するため、我々はこれらのスコアをp値へと写像する分位点正規化を提案し、問題を多変量仮説検定へと効果的に定式化する。次に、確立されたメタ解析ツールを用いてこれらの検定を統合することで、統合された決定境界を備えたより効果的な検知器を実現する。さらに、最終的な統計量を既知のパラメータを持つ分布へ写像することで、確率的に解釈可能な基準を作成する。実証的調査を通じて、データに異なる程度の影響を与えるさまざまな種類のシフトを探求する。我々の結果は、提案アプローチが多様なOOD検知シナリオ全体で全体的な頑健性と性能を大幅に向上させることを実証している。特筆すべきことに、我々のフレームワークは検知スコアの今後の発展に対しても容易に拡張可能であり、この文脈で決定境界を統合する最初の手法である。本研究に関連するコードおよびアーティファクトは公開されている（https://github.com/edadaltocg/detectors）。",
+    "nextReads": [
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "A Unified Framework for Out-of-Distribution Detection via Hypothesis Testing (2023)",
+        "id": null
+      },
+      {
+        "label": "Statistical Methods for Meta-Analysis (1985)",
+        "id": null
+      }
+    ]
+  },
+  "2406.15638v1": {
+    "titleJa": "グラフニューラルネットワークとTransformerを用いた5G RANにおける異常の根本原因分析",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "異常検知・原因分析",
+    "taskEn": "Anomaly Detection & RCA",
+    "proposedMethod": "Simba",
+    "datasets": [
+      "Simu5G"
+    ],
+    "what": "5G無線アクセスネットワーク（RAN）の時空間特性を捉えた異常検知と根本原因分析（RCA）のため、Simu5Gによる正常・障害データの生成とGNN＋TransformerモデルSimbaを提案する研究。",
+    "whatEn": "This paper generates normal and failure scenario datasets using Simu5G and proposes Simba, a GNN and Transformer architecture for anomaly detection and root cause analysis (RCA) in 5G Radio Access Networks.",
+    "novel": "著者らは、5G向けのラベル付き障害データ不足および既存LTE向け手法が時空間特性を十分捉えられない課題に対し、較正済みSimu5Gシミュレータによるオープンソースデータ生成と、空間依存性を学ぶGNNおよび時間依存性を学ぶTransformerを統合したSimbaを新規性として主張している。",
+    "novelEn": "The authors claim novelty in curating open-source normal and failure 5G RAN data from a calibrated Simu5G simulator and designing Simba, combining GNNs for spatial relationships with a Transformer for temporal dependencies in anomaly detection and RCA.",
+    "method": "較正済みのSimu5Gシミュレータを用いて正常シナリオおよび障害シナリオのオープンソースデータを生成し、空間的関係を捉えるグラフニューラルネットワーク（GNN）と時間的依存性を学習するTransformerを組み合わせたSimbaプロトタイプにより異常検知と根本原因分析を行う。",
+    "methodEn": "Using normal and failure data generated via a calibrated Simu5G simulator, Simba employs Graph Neural Networks to capture spatial topology and a Transformer to model temporal dependencies for anomaly detection and root cause analysis.",
+    "validation": "複数の障害シナリオにわたってSimbaプロトタイプを評価し、既存ソリューションと比較して優れた結果を得たと報告しているが、具体的な障害種別数や定量評価値はアブストラクトに記載されていない。",
+    "validationEn": "Prototype evaluation across multiple failure scenarios is reported to outperform existing solutions, though specific failure types and numerical metrics are omitted in the abstract.",
+    "discussion": "検証データがシミュレータ（Simu5G）由来であるため、実商用5G RAN環境でのノイズや構成差異に対するドメインギャップが課題になり得ると推測され、また具体的な定量指標もアブストラクトからは不明である。",
+    "discussionEn": "Because validation relies on Simu5G simulated data, sim-to-real transfer to operational 5G RAN deployments is inferred to require further investigation, and exact quantitative scores are not reported in the abstract.",
+    "abstractJa": "5G技術の登場は、拡張現実や自動運転車などの刺激的な新応用を可能にし、電気通信ネットワークの発展における重要な節目となっている。しかし、5Gが支援を意図するアプリケーションは高いネットワーク性能と低遅延に大きく依存するため、これらの進歩は管理の複雑さの増大と障害への対処における特別な懸念をもたらす。したがって、学習ベースのシステムが自動的に異常を検知し根本原因分析（RCA）を実行できるようにする自動自己修復ソリューションが、この要件に対処する上で有効となっている。しかし、このようなインテリジェントシステムの実装には固有の課題が存在する。第1に、障害シナリオに対するラベル付きデータが一般的でないため、異常検知およびRCAに適したデータが不足していることである。第2に、現在のインテリジェントソリューションはLTEネットワーク向けに調整されており、データ内に存在する時空間特性を完全には捉えていないことである。これを考慮し、我々は較正済みのシミュレータSimu5Gを活用して正常シナリオおよび障害シナリオのオープンソースデータを生成する。このデータを用いて、5G無線アクセスネットワーク（RAN）における異常検知と根本原因分析のための最先端アプローチ「Simba」を提案する。空間的関係を捉えるためにグラフニューラルネットワーク（GNN）を活用し、データの時間的依存性を学習するためにTransformerモデルを使用する。我々はSimbaのプロトタイプを実装し、複数の障害にわたって評価する。その結果を既存ソリューションと比較し、Simbaの優位性を確認した。",
+    "nextReads": [
+      {
+        "label": "Simu5G--An OMNeT++ Library for End-to-End Performance Evaluation of 5G Networks (2020)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Networks for Anomaly Detection in Wireless Networks (2023)",
+        "id": null
+      },
+      {
+        "label": "Root Cause Analysis for Microservices and Cloud Systems: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2406.15283v2": {
+    "titleJa": "FT-AED：高速道路交通における異常事象の早期検知のためのベンチマークデータセット",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "FT-AED",
+    "datasets": [
+      "FT-AED"
+    ],
+    "what": "高速道路上の事故などの異常事象を早期検知するため、4車線・18マイル区間のレーダー検出センサから収集した370万点超の時空間トラフィックデータセットFT-AEDを構築し、深層異常検知モデル群をベンチマークした研究。",
+    "whatEn": "This paper introduces FT-AED, a large-scale lane-level freeway traffic dataset with over 3.7M radar sensor measurements and crash labels, and benchmarks deep unsupervised anomaly detection models for early anomalous event detection.",
+    "novel": "著者らは、異常検知向けに設計され事故報告と手動アノテーションを付与した初の大規模車線単位高速道路交通データセットFT-AEDの公開と、空間関係を考慮した教師なしグラフニューラルネットワークオートエンコーダの有効性および通報遅延の大幅短縮を示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in releasing the first large-scale lane-level freeway traffic anomaly benchmark (FT-AED) with official crash reports and manual labels, and demonstrating that unsupervised GNN autoencoders reduce reporting delays while capturing spatial dependencies.",
+    "method": "テネシー州ナッシュビルへ向かう州間高速道路24号線の18マイル・4車線区間で1か月間の平日レーダーセンサデータ（370万計測値以上）を収集し、公式事故報告と手動ラベルを付与した上で、空間関係を活用する教師なしグラフニューラルネットワークオートエンコーダを含む複数の深層異常検知モデルを評価する。",
+    "methodEn": "Collecting one month of weekday radar measurements across 4 lanes over an 18-mile stretch of I-24 (3.7M+ measurements) with official crash reports and manual anomaly labels, the authors benchmark deep anomaly detectors including unsupervised graph neural network autoencoders.",
+    "validation": "実験により、空間関係の無視が性能低下を招くこと、および提案手法群が事故の75%を検知しつつ通報遅延を平均10分以上短縮できたと報告している。",
+    "validationEn": "Benchmarking results are reported to show that ignoring spatial relationships degrades performance and that evaluated unsupervised GNN autoencoder methods detect 75% of crashes while reducing reporting delays by over 10 minutes on average.",
+    "discussion": "アブストラクトには非事故異常の検出率や誤報率（False Alarm Rate）、比較した全モデルの詳細リスト、および他地域の道路網や悪天候・夜間等の条件下での汎化性に関する記載がない。",
+    "discussionEn": "The abstract does not report false alarm rates, metrics on non-crash anomalies, the full list of benchmarked architectures, or generalization to other highway geometries and weather conditions.",
+    "abstractJa": "事故などの高速道路上の異常事象を早期かつ正確に検知することは、緊急対応と現場復旧を改善できる。しかし、事象の特定および報告における既存の遅延や誤りが、この問題の解決を困難にしている。現在の一般的な大規模高速道路交通データセットは異常検知向けに設計されておらず、これらの課題を無視している。本論文では、異常検知のための初の大規模な車線単位高速道路交通データセットを導入する。我々のデータセットは、テネシー州ナッシュビルへ向かう州間高速道路24号線の18マイル区間にわたる4車線で収集された1か月分の平日レーダー検出センサデータから成り、370万件以上のセンサ計測値を含んでいる。また、ナッシュビル交通管理センターから公式の事故報告を収集し、データセット内のその他すべての潜在的異常を手動でラベリングした。今後の機械学習および交通研究における本データセットの活用可能性を示すため、多数の深層学習異常検知モデルを本データセット上でベンチマークした。その結果、教師なしグラフニューラルネットワークオートエンコーダがこの問題に対する有望な解決策であり、空間的関係を無視すると性能が低下することが分かった。我々の手法により、事故の75%を検知しつつ報告遅延を平均10分以上短縮できることを実証した。データセットおよび開始に必要なすべての前処理コードは、今後の研究を促進するために https://vu.edu/ft-aed/ で公開されている。",
+    "nextReads": [
+      {
+        "label": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (2021)",
+        "id": null
+      },
+      {
+        "label": "I-24 MOTION: An Instrument for Freeway Traffic Science (2023)",
+        "id": null
+      },
+      {
+        "label": "Traffic Anomaly Detection via Spatio-Temporal Graph Convolutional Networks (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2406.14866v1": {
+    "titleJa": "臨床グレードの病理組織診断のためのAIベース異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "病理診断におけるロングテール分布（少数疾患が多数を占める現実）に対処するため、頻度の高い一般的疾患のデータのみで学習し、希少がんを含むあらゆる稀な異常病変を検知する深層異常検知アプローチを提案・臨床検証した研究。",
+    "whatEn": "This study develops and clinically validates a deep anomaly detection approach for histopathology that trains solely on common biopsy findings to detect a wide spectrum of rare ('anomalous') pathologies, including rare cancers.",
+    "novel": "著者らは、症例の約90%を占める上位10種の一般的所見のみで学習し、学習に含まれない56種の希少疾患を含む診断のロングテール領域を、スキャナや病院を跨いで高い汎化性で検知できる初の臨床有効性実証を新規性として主張している。",
+    "novelEn": "The authors claim novelty in establishing the first clinically effective histopathological anomaly detection system trained exclusively on common findings (~90% of cases) that generalizes across scanners and hospitals to flag 56 rare pathologies in the diagnostic tail.",
+    "method": "5,423症例・1,700万枚の消化管生検組織画像データセットを用い、頻度上位の一般的疾患のみを正常（既知）分布として深層異常検知モデルを学習させ、特定の疾患学習なしに希少病変を異常として検出する。",
+    "methodEn": "Using 17 million histological images from 5,423 gastrointestinal biopsy cases, a deep anomaly detection model is trained solely on the ten most common findings without any rare-disease supervision to flag infrequent pathological alterations.",
+    "validation": "胃および大腸生検データセットにおいて、最良モデルが希少病変の検知でそれぞれAUROC 95.0%（胃）および91.0%（大腸）を達成し、異なるスキャナや病院間でも汎化したと報告している。",
+    "validationEn": "Evaluated on large real-world gastrointestinal biopsy datasets (17M images, 5,423 cases), the best model is reported to achieve 95.0% AUROC (stomach) and 91.0% AUROC (colon) for rare pathologies and generalize across scanners and hospitals.",
+    "discussion": "アブストラクトには使用した具体的な深層異常検知アーキテクチャ・異常スコアの詳細、正常組織（非疾患）の扱い、および臨床ワークフローにおける偽陽性率やトリアージ負荷の定量値が明記されていない。",
+    "discussionEn": "The abstract does not specify the underlying deep anomaly detection model architecture, anomaly scoring details, or false-positive rates in routine clinical triage workflows.",
+    "abstractJa": "これまでの研究で画像データから疾患を診断するAIの可能性が実証されているものの、臨床実装は依然として遅れている。その一因は、AIモデルが一般的な疾患でのみ入手可能な多数の例を用いた学習を必要とすることにある。しかし臨床の現実では、一般的な疾患は少数であり、大多数の疾患は低頻度（ロングテール分布）である。現行のAIモデルはこれらの疾患を見落としたり誤分類したりする。我々は、一般的な疾患の学習データのみを必要としながら、低頻度のあらゆる疾患も検知できる深層異常検知アプローチを提案する。この問題の典型例である消化管生検の大規模な実世界データセットを2つ収集した。このデータでは、上位10種の最も一般的な所見が症例の約90%を占める一方、残りの10%には多くのがんを含む56種類の疾患が含まれていた。5,423症例からの1,700万枚の組織画像を学習と評価に使用した。これら疾患に対する特別な学習を一切行うことなく、最良性能を示したモデルは広範な低頻度（「異常」）病変を95.0%（胃）および91.0%（大腸）のAUROCで信頼性高く検知し、スキャナや病院を跨いで汎化した。設計上、提案する異常検知は、稀な原発性または転移性がんを含む消化管生検の診断テールにあるあらゆる病理学的変化を検知できると期待される。本研究は、異常症例にフラグを立て、症例の優先順位付けを促進し、見逃し診断を減らし、AIモデルの全般的な安全性を高めることで、日常診断およびその先のAI導入と自動化を推進する、病理組織学におけるAIベース異常検知の初の有効な臨床応用を確立するものである。",
+    "nextReads": [
+      {
+        "label": "Multiple Instance Learning for Whole Slide Image Classification (2019)",
+        "id": null
+      },
+      {
+        "label": "Out-of-Distribution Detection in Medical Imaging: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Foundation Models for Computational Pathology (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2406.15523v2": {
+    "titleJa": "教師なしグラフレベル異常検知と分布外検知の統合：ベンチマーク",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "UB-GOLD",
+    "datasets": [
+      "UB-GOLD"
+    ],
+    "what": "従来別個に研究されてきた教師なしグラフレベル異常検知（GLAD）と教師なしグラフレベル分布外検知（GLOD）を一般化グラフレベルOOD検知として統合評価する包括的ベンチマークUB-GOLDを提案する研究。",
+    "whatEn": "This paper presents UB-GOLD, a unified benchmark that bridges unsupervised graph-level anomaly detection (GLAD) and graph-level OOD detection (GLOD) across 35 datasets, 4 practical scenarios, and 18 representative methods.",
+    "novel": "著者らは、評価設定の相違により分断されていたGLADとGLODを一般化グラフレベルOOD検知の概念で統合し、35データセット・4シナリオ・18手法を対象に有効性・OOD感度スペクトル・頑健性・効率性を多次元解析したベンチマークUB-GOLDの構築を新規性として主張している。",
+    "novelEn": "The authors claim novelty in unifying GLAD and GLOD under generalized graph-level OOD detection and delivering UB-GOLD, a reproducible open-source benchmark comparing 18 methods across 35 datasets and four scenarios along effectiveness, sensitivity, robustness, and efficiency axes.",
+    "method": "教師なしGLADとGLODを統合する評価フレームワークUB-GOLDを構築し、4つの実践的異常・OOD検知シナリオにまたがる35のデータセットを用いて18の代表的GLAD/GLOD手法を多次元的に比較・検証する。",
+    "methodEn": "UB-GOLD standardizes evaluation protocols across 35 datasets and four anomaly/OOD scenarios, systematically benchmarking 18 representative unsupervised GLAD and GLOD methods on effectiveness, OOD sensitivity spectrum, robustness, and efficiency.",
+    "validation": "18手法の多次元評価を通じて既存手法の強みと限界を明らかにし、再現可能なオープンソースコードベースを公開したと報告している。",
+    "validationEn": "Multi-dimensional evaluation of 18 GLAD/GLOD methods across 35 datasets is reported to expose method strengths, OOD sensitivity spectra, robustness, and efficiency trade-offs, with an open-source codebase released.",
+    "discussion": "アブストラクトには、18手法・35データセットの具体名や最良手法の定量ランキング結果、および大規模グラフに対するスケーラビリティの具体的知見は記載されていない。",
+    "discussionEn": "The abstract does not list the specific 18 methods or 35 datasets, report quantitative rankings, or summarize concrete empirical winners across the four scenarios.",
+    "abstractJa": "安全で信頼性の高いグラフ機械学習システムを構築するため、教師なしグラフレベル異常検知（GLAD）および教師なしグラフレベル分布外（OOD）検知（GLOD）は近年大きな注目を集めている。これら2つの研究系統は実質的に同じ目的を共有しているものの、評価設定が異なるためにコミュニティ内で独立に研究されており、一方の手法を他方へ適用・評価することを妨げるギャップを生じさせている。このギャップを埋めるため、本研究では、一般化グラフレベルOOD検知という概念のもとでGLADとGLODを統合する包括的評価フレームワークである「UB-GOLD（Unified Benchmark for unsupervised Graph-level OOD and anomaly Detection）」を提示する。本ベンチマークは、4つの実践的な異常およびOOD検知シナリオにまたがる35のデータセットを網羅し、18の代表的なGLAD/GLOD手法の比較を可能にする。既存手法の有効性、OOD感度スペクトル、頑健性、および効率性を探求するための多次元解析を実施し、それらの強みと限界を明らかにする。さらに、再現可能な研究を促進するためにUB-GOLDのオープンソースコードベース（https://github.com/UB-GOLD/UB-GOLD）を提供し、得られた知見に基づく今後の研究の潜在的な方向性を概説する。",
+    "nextReads": [
+      {
+        "label": "OCGTL: Raising the Bar in Graph-level Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "GOOD-D: On Unsupervised Graph Out-of-Distribution Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "GLocalKD: Deep Graph-Level Anomaly Detection by Global and Local Knowledge Distillation (2022)",
+        "id": null
+      }
+    ]
+  }
+}

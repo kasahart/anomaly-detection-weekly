@@ -1,0 +1,282 @@
+{
+  "2506.17349v1": {
+    "titleJa": "AndroIDS：連合学習を用いたAndroidベース侵入検知システム",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "AndroIDS",
+    "datasets": [],
+    "what": "スマートホームやUAV等のAndroid搭載モバイルIoT環境におけるサイバー攻撃検知に向け、ユーザプライバシーを保ちつつシステムコールトレースを連合学習（FL）で協調解析する侵入検知フレームワークAndroIDSを提案した研究。",
+    "whatEn": "This paper proposes AndroIDS, a federated learning intrusion detection framework analyzing Android system call traces across distributed mobile IoT nodes without sharing raw user data.",
+    "novel": "著者らは、集中型手法と異なりシステムコールトレースを個人特化かつプライバシー保護されたデータ源として用い、非IID環境でも性能低下を抑えて集中型深層学習とのトレードオフを検証した汎用システムコールデータセット上の連合IDSを貢献としている。",
+    "novelEn": "The authors propose using system call traces inside a privacy-preserving federated IDS, demonstrating robustness under non-IID data heterogeneity on a newly generated generalized Android system call dataset.",
+    "method": "Androidシステムの現実的な挙動を反映した汎用システムコールトレースデータセットを構築し、生データをノード間で共有せずに連合学習（FL）によって異常・侵入検知モデルを分散協調訓練する。",
+    "methodEn": "AndroIDS trains federated intrusion detection models across distributed nodes using local Android system call traces without transmitting raw trace data.",
+    "validation": "IIDおよびNon-IID条件下の双方で広範な評価を行い、IIDで精度96.46%・F1スコア89%、Non-IIDで精度92.87%・F1スコア86%を達成し、集中型深層学習との詳細比較によりトレードオフも検証したと報告している。",
+    "validationEn": "Extensive evaluations report 96.46% accuracy (89% F1) under IID and 92.87% accuracy (86% F1) under non-IID distributions, alongside comparisons against centralized deep learning.",
+    "discussion": "アブストラクトには使用した学習モデル構造（CNN・LSTM等）、教師あり／教師なしラベル条件の詳細、参加クライアント数、および通信負荷や悪意あるクライアントへの耐性に関する記載はない。",
+    "discussionEn": "The abstract does not specify the underlying model architecture, training label assumptions, client count, or communication overhead and poisoning resilience.",
+    "abstractJa": "AndroidベースのモバイルIoTシステムの指数関数的な成長により、特にスマートホーム、UAV、その他の接続されたモバイル環境において、デバイスのサイバー攻撃に対する脆弱性が大幅に増加している。本論文は、パーソナライズされたプライバシー保護型データソースとしてシステムコールトレースを活用する連合学習ベースの侵入検知フレームワーク、AndroIDSを提示する。従来の集中型アプローチとは異なり、提案手法は生データを共有することなく協調的な異常検知を可能にし、分散ノード全体でユーザのプライバシーを保護する。現実的なAndroidシステムの挙動を反映する汎用的なシステムコールデータセットが生成され、実験の基盤として用いられた。広範な評価によりIIDおよびNon-IID双方の条件下におけるFLモデルの有効性が実証され、それぞれ96.46%および92.87%の精度、89%および86%のF1スコアを達成した。これらの結果はデータの異質性に対するモデルのロバスト性を強調しており、Non-IIDケースでの性能低下はわずかにとどまっている。さらに、集中型深層学習との詳細な比較により、検知性能と展開可能性におけるトレードオフが明らかにされている。全体として、これらの結果は実世界のモバイルIoTシナリオにおける安全でスケーラブルな侵入検知に対する提案アプローチの実用的な適用可能性を裏付けている。",
+    "nextReads": [
+      {
+        "label": "Machine Learning-based Android Intrusion Detection System (2024)",
+        "id": "2412.03894v1"
+      },
+      {
+        "label": "Federated Intrusion Detection System Based on Unsupervised Machine Learning (2025)",
+        "id": "2503.22065v1"
+      },
+      {
+        "label": "System Call-Based Anomaly Detection for Mobile Devices: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2506.16416v1": {
+    "titleJa": "未知の分布シフト下におけるリスク違反の継続的監視について",
+    "domain": "general",
+    "setting": null,
+    "task": "分布シフト監視",
+    "taskEn": "Risk Monitoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "未知かつ動的な分布シフトに晒される実展開機械学習システムに対し、「ベッティングによる検定（testing by betting）」パラダイムを用いて誤警報率を制御しつつ有界リスク違反をリアルタイム検知する逐次仮説検定フレームワークを提案した研究。",
+    "whatEn": "This paper proposes a real-time sequential hypothesis testing framework based on 'testing by betting' to monitor bounded risk violations under unknown distribution shifts with controlled false-alarm rates, demonstrated on outlier detection and set prediction.",
+    "novel": "著者らは、固定仮定に頼り展開後の信頼性監視機構を欠く従来のリスク制御枠組みに対し、シフトの性質に関する仮定を最小限に抑えながら誤警報率を保証しつつ進化するデータストリーム上でリスク違反を継続監視できる点を新規性としている。",
+    "novelEn": "The authors claim novelty in applying testing-by-betting sequential hypothesis tests to continuously monitor risk violations under minimal assumptions on unknown distribution shifts while controlling the false alarm rate.",
+    "method": "進化するデータストリームに対して「testing by betting」パラダイムに基づく逐次仮説検定手順を構築し、モデルの意思決定機構に関連する有界リスクの違反を、誤警報率を制御しつつ最小限のシフト仮定の下でリアルタイムに検出する。",
+    "methodEn": "Using the testing-by-betting paradigm, a sequential hypothesis test continuously tracks bounded decision risks over streaming test inputs under minimal shift assumptions while maintaining false-alarm guarantees.",
+    "validation": "多様な分布シフト下における外れ値検出および集合予測（set prediction）の有界リスク監視を通じて、提案手法の有効性を例証したと報告している。",
+    "validationEn": "Experiments illustrate the framework's effectiveness by monitoring bounded risk violations in outlier detection and set prediction under diverse distribution shifts.",
+    "discussion": "アブストラクトには実験に使用した具体的データセット名やリスク指標、検出遅延・誤警報率の定量数値、および急激なシフト対緩やかなドリフトにおける検出力感度の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the evaluation datasets, specify exact risk metrics, or report quantitative detection-delay and false-alarm numbers across shift types.",
+    "abstractJa": "実世界に展開された機械学習システムは、動的でしばしば予測不可能な分布シフトの下で動作しなければならない。これは、事前に確立されたシステムのリスクに関する統計的安全性保証の妥当性に課題を突きつける。一般的なリスク制御フレームワークは固定的な仮定に依存しており、展開の信頼性を継続的に監視する機構を欠いている。本研究では、進化するデータストリームにおけるリスク違反のリアルタイム監視のための汎用フレームワークを提案する。「ベッティングによる検定（testing by betting）」パラダイムを活用し、誤警報率の制御を保証しながら、モデルの意思決定機構に関連する有界リスク（bounded risks）の違反を検知する逐次仮説検定手順を提案する。本手法は遭遇するシフトの性質に関する最小限の仮定の下で動作するため、幅広い適用可能性を備えている。様々なシフト下における外れ値検出および集合予測（set prediction）のリスクを監視することにより、本アプローチの有効性を例証する。",
+    "nextReads": [
+      {
+        "label": "Testing by Betting: A Unified Framework for Sequential Hypothesis Testing (2021)",
+        "id": null
+      },
+      {
+        "label": "Conformal Risk Control (2024)",
+        "id": null
+      },
+      {
+        "label": "CRC-SGAD: Conformal Risk Control for Supervised Graph Anomaly Detection (2025)",
+        "id": "2504.02248v1"
+      }
+    ]
+  },
+  "2506.16380v1": {
+    "titleJa": "センサーデータを用いた牛の行動分類および発情（ヒート）検知",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Behavior & Estrus Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "精密畜産監視に向け、加速度・ジャイロセンサー搭載の低コストBluetooth首輪で実牛の行動データをクラウド収集し、SVM・RF・CNNによる行動分類とLSTM＋異常検知による発情（エストラス）検知を組み合わせたシステムを提案した研究。",
+    "whatEn": "This paper presents a low-cost Bluetooth accelerometer/gyroscope neck-collar system for cattle monitoring, combining SVM/RF/CNN behavior classification with an LSTM anomaly-detection pipeline for estrus detection.",
+    "novel": "著者らは、同期CCTV映像で採食・反芻・横臥等を注釈した実牛データセット上で行動分類とLSTMベースの発情異常検知を統合し、リソース制約のある畜産環境でも展開可能な低コスト・高精度ソリューションを実装した点を特徴としている。",
+    "novelEn": "The authors build a synchronized CCTV-annotated real-cow inertial dataset and integrate multi-model behavior classification with LSTM-based estrus anomaly detection in an affordable collar architecture.",
+    "method": "加速度・ジャイロセンサーを搭載した低コストBluetooth首輪からクラウドへ収集し同期CCTV映像でアノテーションした時系列データに対し、行動分類にSVM・ランダムフォレスト・CNNを評価した上で、行動パターンと異常検知を用いた発情検知向けにLSTMモデルを実装する。",
+    "methodEn": "Bluetooth collar accelerometer/gyroscope streams annotated via synchronized CCTV are classified by SVM, Random Forest, and CNN models, while an LSTM detects estrus via behavioral patterns and anomaly detection.",
+    "validation": "限られたテストセットにおいて、行動分類で93%超の精度、発情検知で96%の精度を達成したと報告している。",
+    "validationEn": "On a limited test set, the system achieves over 93% accuracy for cattle behavior classification and 96% accuracy for estrus detection.",
+    "discussion": "著者ら自身が「限られたテストセット（limited test set）」での評価である点を明記しており、飼育頭数・観測期間・F1スコア・誤報率や個体差に対する汎化検証の詳細はアブストラクトに記載されていない。",
+    "discussionEn": "The authors explicitly note validation was performed on a limited test set, and the abstract omits herd size, monitoring duration, F1/false-alarm scores, and cross-animal generalization.",
+    "abstractJa": "本論文は、センサーデータと機械学習を用いて牛の行動を監視し発情（ヒート）期間を検知する新規システムを提示する。我々は、実際の牛からリアルタイムの行動データを取得しクラウドへ同期するために、加速度センサーおよびジャイロスコープセンサーを搭載した低コストのBluetoothベース首輪を設計・展開した。採食、反芻、横臥などの行動をアノテーションするため、同期されたCCTV映像を用いてラベル付きデータセットを作成した。行動分類のためにサポートベクターマシン（SVM）、ランダムフォレスト（RF）、畳み込みニューラルネットワーク（CNN）といった複数の機械学習モデルを評価した。さらに、行動パターンと異常検知を用いた発情検知のためにLong Short-Term Memory（LSTM）モデルを実装した。本システムは、限られたテストセットにおいて93%以上の行動分類精度と96%の発情検知精度を達成した。このアプローチは、特にリソース制約のある環境における精密畜産モニタリングのためのスケーラブルでアクセスしやすいソリューションを提供するものである。",
+    "nextReads": [
+      {
+        "label": "Automated Cattle Behavior Classification and Estrus Detection Using Wearable Sensors (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Animal Activity Recognition and Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Sifting through the haystack -- efficiently finding rare animal behaviors in large-scale datasets (2024)",
+        "id": "2412.03452v2"
+      }
+    ]
+  },
+  "2506.16314v1": {
+    "titleJa": "異常の解釈可能性を助けるシグネチャ",
+    "domain": "general",
+    "setting": null,
+    "task": "説明可能異常検知",
+    "taskEn": "Anomaly Interpretability",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "天文学等の自動異常検知において、モデルが特定イベントを異常と判定した理由を人間が後から一から手作業で解析しなければならないブラックボックス問題を緩和するため、判断に寄与した特徴量を強調する「異常シグネチャ（anomaly signature）」の概念を提案した研究。",
+    "whatEn": "This paper introduces the concept of an 'anomaly signature' to improve interpretability in automated anomaly detection—especially in astronomy—by highlighting which input features drove the anomaly score or decision.",
+    "novel": "著者らは、異常検知スコアや判定出力の根拠がブラックボックスとなり天文学者が事後解析を強いられる課題に対し、判断へ寄与した特徴量を明示的に強調する「異常シグネチャ」という解釈支援概念を提唱している。",
+    "novelEn": "The authors propose the anomaly signature concept to pinpoint decision-contributing features and reduce manual post-hoc investigation effort by astronomers.",
+    "method": "自動異常検知モデルが生成する異常スコアまたは判定に対して、どの特徴量がその異常判定に寄与したかを強調・提示する「異常シグネチャ（anomaly signature）」を構築する。",
+    "methodEn": "An anomaly signature highlights the specific input features responsible for tagging an event as anomalous in an automated detector.",
+    "validation": "アブストラクトは極めて簡潔な概念紹介にとどまっており、具体的なアルゴリズム定式化、使用データセット、および定量的な評価実験結果は記載されていない。",
+    "validationEn": "The abstract introduces the concept concisely without detailing specific mathematical formulations, evaluation datasets, or quantitative experiments.",
+    "discussion": "アブストラクトには異常シグネチャの具体的算出法、既存XAI手法（SHAP・LIME等）との比較・関係性、および天文データ上での実証結果の記載はない。",
+    "discussionEn": "The abstract omits mathematical definitions, comparisons with established attribution methods like SHAP or LIME, and empirical evaluations on astronomical datasets.",
+    "abstractJa": "機械学習は、それが判定であれスコアであれ、その出力を理解する上ではブラックボックスと見なされることが多い。自動異常検知もこの規則の例外ではなく、天文学者はある事象がなぜ異常としてタグ付けされたのかを理解するために、データを独立して解析することを余儀なくされることが極めて多い。我々はここに、どの特徴量が判断に寄与したかを強調することで異常の解釈可能性を支援することを目的とした、異常シグネチャ（anomaly signature）のアイデアを導入する。",
+    "nextReads": [
+      {
+        "label": "Explainable Anomaly Detection: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (SHAP) (2017)",
+        "id": null
+      },
+      {
+        "label": "Representation Learning for Time-Domain High-Energy Astrophysics: Discovery of XRT 200515 (2024)",
+        "id": "2412.11150v2"
+      }
+    ]
+  },
+  "2506.16225v2": {
+    "titleJa": "AeroGPT：航空エンジン軸受故障診断のための大規模音響モデルの活用",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "AeroGPT",
+    "datasets": [
+      "DIRG",
+      "HIT"
+    ],
+    "what": "航空エンジン軸受の故障診断において、ロジット出力の事後処理が不要で対話的・解釈可能な診断を実現するため、汎用大規模音響モデルの知識をVibration Signal Alignment（VSA）とGenerative Fault Classification（GFC）で振動領域へ転移するAeroGPTを提案した研究。",
+    "whatEn": "This paper proposes AeroGPT, transferring a large-scale general audio model to aero-engine bearing fault diagnosis via Vibration Signal Alignment (VSA) and Generative Fault Classification (GFC) on the DIRG and HIT datasets.",
+    "novel": "著者らは、これまで十分に活用されていなかった大規模音響モデルを航空軸受診断へ導入し、一般音響知識を振動パターンへ適応させるVSAと、後処理なしに解釈可能な故障ラベルを直接生成するGFCを組み合わせた点を新規性としている。",
+    "novelEn": "The authors claim novelty in adapting a large-scale audio model to aero-engine vibration patterns using Vibration Signal Alignment (VSA) and Generative Fault Classification (GFC) to directly output interpretable fault labels.",
+    "method": "大規模音響モデルを基盤とし、一般的な音響知識をドメイン固有の振動パターンへ適応させるVibration Signal Alignment（VSA）と、事後処理なしで解釈可能な故障ラベルを直接生成して対話的診断を支援するGenerative Fault Classification（GFC）を組み込む。",
+    "methodEn": "AeroGPT couples a large-scale audio foundation model with Vibration Signal Alignment (VSA) to adapt audio representations to bearing vibrations and Generative Fault Classification (GFC) to output interpretable fault labels directly.",
+    "validation": "2つの航空エンジン軸受データセット（DIRGおよびHIT）での検証により、DIRGで98.94%、HITで100%の精度を達成して代表的な深層学習手法を上回り、定性分析から対話的診断と実展開の可能性も示したと報告している。",
+    "validationEn": "Evaluated on two aero-engine bearing datasets, AeroGPT achieves 98.94% accuracy on DIRG and 100% accuracy on HIT, outperforming representative deep learning baselines.",
+    "discussion": "アブストラクトには使用した具体的な大規模音響基盤モデル名、HIT・DIRG以外の実機騒音環境や未知運転条件でのクロスドメイン評価、およびエッジ／車載環境でのモデルサイズ・推論レイテンシの詳細は記載されていない。",
+    "discussionEn": "The abstract does not identify the specific base audio model, test cross-condition generalization under unseen operating speeds/noise, or report parameter size and inference latency.",
+    "abstractJa": "航空宇宙産業における重要コンポーネントである航空エンジンは、運用の安全性を確保し破滅的な故障を防ぐために継続的かつ正確な故障診断を必要とする。この文脈では深層学習技術が広く研究されてきたが、通常はロジットや確信度スコアを出力するにとどまり、実用的な洞察を得るための後処理が必要となる。さらに、このタスクにおける大規模音響モデルの可能性はほとんど未開拓のままである。これらの限界に対処するため、本論文では一般音響ドメインの知識を航空エンジン軸受の故障診断へと転移する新規フレームワークAeroGPTを提案する。AeroGPTは大規模音響モデルを活用し、一般音響知識をドメイン固有の振動パターンへ適応させるVibration Signal Alignment（VSA）と、解釈可能な故障ラベルを直接生成するGenerative Fault Classification（GFC）を組み込んでいる。このアプローチはラベルの後処理の必要性を排除し、対話的で解釈可能かつ実用的な故障診断を支援することで産業適用性を高める。2つの航空エンジン軸受データセットにおける包括的実験検証を通じて、AeroGPTはDIRGデータセットで98.94%の精度、HIT軸受データセットで100%の精度を達成し、代表的な深層学習アプローチを上回った。定性分析およびさらなる議論からも対話的診断と実世界展開における可能性が示されており、航空宇宙応用における故障診断を前進させる大規模音響モデルの有望性を強調している。",
+    "nextReads": [
+      {
+        "label": "FD-LLM: Large Language Model for Fault Diagnosis of Machines (2024)",
+        "id": "2412.01218v1"
+      },
+      {
+        "label": "MaintAGT: Sim2Real-Guided Multimodal Large Model for Intelligent Maintenance with Chain-of-Thought Reasoning (2024)",
+        "id": "2412.00481v1"
+      },
+      {
+        "label": "AudioGPT: Understanding and Generating Speech, Music, Sound, and Talking Head (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2506.16095v1": {
+    "titleJa": "風力発電効率向上のための知的運用保守および予測モデル最適化",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全調査",
+    "taskEn": "Predictive Maintenance Study",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "風力発電の運用保守（O&M）における予知保全モデルの現場有効性と課題を把握するため、経験豊富な風力発電所エンジニア・保守管理者5名への構造化インタビューと主題分析（thematic analysis）を実施した質的研究。",
+    "whatEn": "This qualitative study conducts structured interviews and thematic analysis with five wind farm engineers and maintenance managers to examine strengths and real-world challenges of predictive maintenance models and O&M systems.",
+    "novel": "著者らは、風力タービン運用の実務者5名への構造化インタビューを通じて、予知保全モデルが重大故障による停止時間削減には有効である一方、小さな漸進的劣化の検知、偽陽性、センサー誤作動、旧型タービンとの統合に実務障壁があることを明らかにした点を貢献としている。",
+    "novelEn": "The authors identify practical operational gaps from five wind-farm practitioners—highlighting struggles with gradual failures, false positives, sensor malfunctions, and legacy turbine integration despite SCADA/digital twin adoption.",
+    "method": "タービン運用に豊富な経験を持つ5名の風力発電所エンジニアおよび保守管理者に対して構造化インタビューを実施し、主題分析（thematic analysis）を用いて予知保全モデルとSCADA・デジタルツイン・状態監視技術の有効性と課題を分析する。",
+    "methodEn": "Structured interviews with five experienced wind farm engineers and maintenance managers are analyzed via thematic analysis to evaluate predictive maintenance, SCADA, digital twins, and condition monitoring.",
+    "validation": "質的インタビュー調査であるため定量的なモデルベンチマーク実験は実施されておらず、現場専門家の知見に基づくテーマ整理を報告している。",
+    "validationEn": "As a qualitative interview study, no quantitative ML benchmarks are run; instead, thematic insights from five domain practitioners are synthesized.",
+    "discussion": "サンプル数が5名のインタビューに基づく質的知見である点に加え、具体的な予知保全アルゴリズムの実装や定量的精度比較は含まれていない。",
+    "discussionEn": "Findings are derived from a small qualitative cohort of five interviewees without quantitative evaluation of specific predictive maintenance models.",
+    "abstractJa": "本研究は、風力発電効率を向上させる上での予知保全モデルおよび知的運用保守（O&M）システムの最適化の有効性を探求する。質的研究を通じて、それぞれタービン運用における豊富な経験を持つ5名の風力発電所エンジニアおよび保守管理者に対して構造化インタビューを実施した。主題分析（thematic analysis）を用いた結果、予知保全モデルは主要な故障を特定することでダウンタイムを効果的に削減するものの、より小さく漸進的な故障の検知には苦戦することが多い点が明らかになった。特定された主要課題には、偽陽性（false positives）、センサーの誤作動、および新モデルと旧型タービンシステムの統合における困難さが含まれる。デジタルツイン、SCADAシステム、および状態監視などの先端技術はタービン保守実務を大きく向上させてきた。しかし、これらの技術は特にAIの精緻化およびリアルタイムデータ統合において依然として改善を必要としている。これらの知見は、風力タービン性能を完全に最適化し再生可能エネルギーのより広範な普及を支えるための継続的な開発の必要性を強調している。",
+    "nextReads": [
+      {
+        "label": "Condition Monitoring with Machine Learning: A Data-Driven Framework for Quantifying Wind Turbine Energy Loss (2025)",
+        "id": "2506.13012v1"
+      },
+      {
+        "label": "Predictive Maintenance for Wind Turbines Using SCADA Data: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Thermal and RGB Images Work Better Together in Wind Turbine Damage Detection (2024)",
+        "id": "2412.04114v1"
+      }
+    ]
+  },
+  "2506.16056v1": {
+    "titleJa": "CRIA：汎化可能なEEG表現のためのクロスビュー相互作用とインスタンス適応型事前学習フレームワーク",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "EEG Representation & Anomaly Detection",
+    "proposedMethod": "CRIA",
+    "datasets": [
+      "Temple University EEG corpus",
+      "CHB-MIT"
+    ],
+    "what": "脳波（EEG）データの時間・スペクトル・空間の複数ビューを統合しデータセット間のチャネル数や系列長の違いを越えて汎化する表現を獲得するため、クロスアテンション融合・情報ボトルネック型アテンション行列マスキング・視点マスキング事前学習を組み合わせたCRIAを提案した研究。",
+    "whatEn": "This paper proposes CRIA, a self-supervised EEG pre-training framework using variable-length/channel coding, cross-attention fusion across temporal/spectral/spatial views, and information-bottleneck plus viewpoint masking, evaluated on TUH EEG and CHB-MIT.",
+    "novel": "著者らは、単一ビューの意味論に頼りがちな従来EEG事前学習に対し、可変長・可変チャネル符号化による異種データセット統合、時間・スペクトル・空間ビューのクロスアテンション融合、および情報ボトルネック原理に基づくアテンション行列マスキングと視点マスキング事前学習を新規性としている。",
+    "novelEn": "The authors claim novelty in combining variable-length/variable-channel EEG encoding with cross-attention across temporal, spectral, and spatial views, information-bottleneck attention-matrix masking, and viewpoint masking pre-training.",
+    "method": "データセット間で異なる系列長・チャネル数を統一扱う可変長・可変チャネル符号化を用い、EEG信号の時間・スペクトル・空間の3ビューをクロスアテンション機構で融合する。さらに情報ボトルネック原理に基づくアテンション行列マスキング戦略と新規の視点マスキング事前学習スキームを組み合わせる。",
+    "methodEn": "CRIA encodes variable-length and variable-channel EEG signals, fuses temporal, spectral, and spatial features via cross-attention, and pre-trains with information-bottleneck attention-matrix masking and viewpoint masking.",
+    "validation": "Temple University EEGコーパスおよびCHB-MITデータセットにおける同一事前学習条件での比較実験により、既存手法を上回り、多クラスイベント分類でバランス精度57.02%、異常検知でバランス精度80.03%を達成したと報告している。",
+    "validationEn": "On the Temple University EEG corpus and CHB-MIT under matched pre-training conditions, CRIA outperforms existing baselines, reaching 57.02% balanced accuracy on multi-class event classification and 80.03% on anomaly detection.",
+    "discussion": "アブストラクトにはAUROC・F1スコアなどバランス精度以外の異常検知指標、各ビューやマスキング戦略単独のアブレーション効果、および大規模基盤モデルに対する計算・メモリコストの詳細は記載されていない。",
+    "discussionEn": "The abstract does not report AUROC/F1 anomaly scores beyond balanced accuracy, isolate module gains via ablations, or discuss pre-training compute requirements.",
+    "abstractJa": "脳波（EEG）データから深層特徴量を抽出し複数のビューからの情報を効果的に統合することの困難さは、汎化可能なEEG表現学習のための事前学習フレームワークを開発する上で大きな課題を提示している。しかし、既存の事前学習手法のほとんどは単一ビューの文脈的意味のみに依存しており、異なる視点間の複雑で相乗的な相互作用を捉えることができず、学習される表現の表現力と汎化性を制限している。これらの問題に対処するため、本論文では異なるデータセット間でEEGデータの統一表現を実現するために可変長および可変チャネル符号化を利用する適応型フレームワークCRIAを提案する。本研究では、EEG信号の時間的、スペクトル的、および空間的ビュー間の相互作用から生じる統合表現としてクロスビュー情報を定義する。本モデルはクロスアテンション機構を採用して時間・スペクトル・空間特徴を効果的に融合し、さらに情報ボトルネック原理に基づくアテンション行列マスキング戦略と新規の視点マスキング（viewpoint masking）事前学習スキームを組み合わせている。Temple University EEGコーパスおよびCHB-MITデータセットにおける実験結果は、同一の事前学習条件下でCRIAが既存手法を上回ることを示しており、多クラスイベント分類で57.02%、異常検知で80.03%のバランス精度（balanced accuracy）を達成し、その強力な汎化能力を強調している。",
+    "nextReads": [
+      {
+        "label": "BIOT: Biosignal Transformer for Cross-data Learning in the Wild (2023)",
+        "id": null
+      },
+      {
+        "label": "LaBraM: Large Brain Model for Learning Generic Representations with Tremendous EEG Data in BCI (2024)",
+        "id": null
+      },
+      {
+        "label": "Self-Supervised Learning for EEG Anomaly Detection: A Review (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2506.16050v1": {
+    "titleJa": "複雑な産業環境における異常検知のためのノイズ融合ベース蒸留学習",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "HetNet",
+    "datasets": [
+      "MSC-AD"
+    ],
+    "what": "視点・姿勢・照明が変動する複雑で非構造化な産業製造環境でのワーク表面欠陥検出に向け、協調蒸留型異種教師ネットワーク（HetNet）、適応的局所-大域特徴融合、および局所多変量ガウスノイズ生成モジュールを統合した手法を提案した研究。",
+    "whatEn": "This paper proposes HetNet, an unsupervised anomaly detection and localization framework using collaborative heterogeneous teacher distillation, adaptive local-global feature fusion, and local multivariate Gaussian noise generation for unstructured industrial environments.",
+    "novel": "著者らは、制御された撮像環境を前提としがちな従来手法と異なり、視点・姿勢・照明の変化や摂動パターンが存在する現場向けに、異種教師ネットによる協調蒸留（HetNet）、適応的局所-大域融合、および局所的混乱変化を模す多変量ガウスノイズ生成を組み合わせた点を新規性としている。",
+    "novelEn": "The authors claim novelty in combining collaborative distillation from a heterogeneous teacher network (HetNet), adaptive local-global feature fusion, and local multivariate Gaussian noise generation to resist industrial pose, view, and lighting perturbations.",
+    "method": "協調蒸留異種教師ネットワーク（HetNet）、適応的局所-大域特徴融合モジュール、および局所的混乱変化に関する限られた情報から正常パターンの複雑な特徴分布をモデル化するための局所多変量ガウスノイズ生成モジュールを統合して異常検知・局在化を行う。",
+    "methodEn": "HetNet combines a collaborative heterogeneous teacher distillation backbone with an adaptive local-global feature fusion module and a local multivariate Gaussian noise generator to model complex normal distributions under environmental perturbations.",
+    "validation": "主要ベンチマークおよび産業条件下のMSC-ADで全評価指標にわたる約10%の改善を達成し他データセットでもSOTAを示したほか、実世界生産ラインでのテストでもロバストかつリアルタイムの異常検知への統合を確認したと報告している。",
+    "validationEn": "Extensive evaluations report ~10% gains across all metrics on MSC-AD under industrial conditions, SOTA results on other benchmarks, and real-time integration on actual production lines.",
+    "discussion": "アブストラクトにはMSC-AD以外のベンチマーク名、AUROC・PRO・FPS等の具体的な絶対数値、および実生産ラインテストにおける照明・姿勢変動幅の詳細条件は記載されていない。",
+    "discussionEn": "The abstract does not name the additional benchmark datasets, report absolute AUROC/PRO/FPS scores, or detail environmental variation bounds in the production-line deployment.",
+    "abstractJa": "自動化された工業製造における異常検知および異常箇所の局在化は、生産効率と製品品質を大幅に向上させることができる。既存の手法は、事前定義された、あるいは制御された撮像環境において表面欠陥を検知することが可能である。しかし、視点、姿勢、照明が変化する複雑で非構造化な産業環境においてワークの欠陥を正確に検知することは依然として困難である。我々は、摂動パターンを含む入力を処理するために特別に設計された新規の異常検知・局在化手法を提案する。本アプローチは、協調蒸留異種教師ネットワーク（HetNet）、適応的局所-大域特徴融合モジュール、および局所多変量ガウスノイズ生成モジュールに基づく新たなフレームワークを導入する。HetNetは、局所的な破壊的変化に関する限られた情報を用いて正常パターンの複雑な特徴分布をモデル化することを学習できる。主要ベンチマークで広範な実験を実施した。HetNetは産業条件下のMSC-ADにおいてすべての評価指標でおよそ10%の改善を示す優れた性能を発揮するとともに、他のデータセットでも最先端の結果を達成し、環境変動に対するレジリエンスと多様なシナリオで産業用異常検知システムの信頼性を高める能力を実証した。実世界環境でのテストは、HetNetが生産ラインへ効果的に統合されロバストかつリアルタイムな異常検知を達成できることをさらに裏付けている。コード、画像、動画はプロジェクトサイト https://zihuatanejoyu.github.io/HetNet/ で公開されている。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": null
+      },
+      {
+        "label": "HomographyAD: Deep Anomaly Detection Using Self Homography Learning (2025)",
+        "id": "2506.08784v1"
+      },
+      {
+        "label": "Filter or Compensate: Towards Invariant Representation from Distribution Shift for Anomaly Detection (2024)",
+        "id": "2412.10115v1"
+      }
+    ]
+  }
+}

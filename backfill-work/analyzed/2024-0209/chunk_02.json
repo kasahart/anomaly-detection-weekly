@@ -1,0 +1,274 @@
+{
+  "2402.03724v2": {
+    "titleJa": "変分オートエンコーダによる異常検知のための統計的検定",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "VAE-AD Test",
+    "datasets": [],
+    "what": "医療診断などの高リスク意思決定において変分オートエンコーダ（VAE）を用いた異常検知結果の信頼性を定量化するため、統計的仮説検定の枠組みでp値を算出するVAE-AD Testを提案している。",
+    "whatEn": "This paper proposes the VAE-AD Test, a statistical hypothesis testing method that quantifies the reliability of anomaly regions detected by a Variational Autoencoder (VAE) using finite-sample valid p-values.",
+    "novel": "著者らは、選択的推論（selective inference）と呼ばれる新しい統計的推論枠組みに基づいてVAE-AD Testを構築することで、VAEが検知した異常領域の信頼性を有限標本で理論保証されたp値として定量化し、誤検出確率を所望水準以下に制御可能にした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in grounding VAE anomaly detection reliability in selective inference, providing finite-sample theoretically valid p-values for detected anomaly regions to control false-detection probability.",
+    "method": "選択的推論の枠組みを用いてVAEによって検知された異常領域に対する統計的検定（VAE-AD Test）を構築し、各検知領域にp値を付与することで、指定閾値以下で異常を宣言した際の第一種過誤（誤検出確率）を制御する。",
+    "methodEn": "Built on selective inference, the VAE-AD Test computes p-values for anomaly regions flagged by a VAE, allowing practitioners to bound the false-detection rate at a desired significance level.",
+    "validation": "人工データを用いた数値実験および脳画像解析への応用を実施し、提案するVAE-AD Testの妥当性と有効性を検証したと報告している。",
+    "validationEn": "Numerical experiments on synthetic data and applications to brain image analysis demonstrate the finite-sample validity and effectiveness of the proposed VAE-AD Test.",
+    "discussion": "アブストラクトには使用した脳画像データセットの具体名や定量的な検出力・計算コスト、および選択的推論の条件（VAE構造の制約等）の詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify the brain imaging dataset name, numerical statistical power or runtime measurements, or architectural restrictions imposed by the selective inference formulation.",
+    "abstractJa": "本研究では、変分オートエンコーダ（VAE）を用いた異常検知（AD）の信頼性評価を考察する。過去10年間にわたり、VAEベースのADは手法開発から応用研究まで様々な観点から活発に研究されてきた。しかし、ADの結果が医療診断などの高リスクな意思決定に用いられる際には、検知された異常の信頼性を保証する必要がある。本研究では、統計的検定の枠組みの中でVAEベースADの統計的信頼性を定量化する手法としてVAE-AD Testを提案する。VAE-AD Testを用いることで、VAEによって検知された異常領域の信頼性をp値の形で定量化することができる。これは、p値がある閾値を下回った場合に異常と宣言することで、誤検出の確率を所望の水準に制御できることを意味する。VAE-AD Testは選択的推論（selective inference）と呼ばれる新しい統計的推論枠組みに基づいて構築されているため、その妥当性は有限標本において理論的に保証されている。提案するVAE-AD Testの妥当性と有効性を実証するため、人工データでの数値実験および脳画像解析への応用を実施した。",
+    "nextReads": [
+      {
+        "label": "Post-Selection Inference for Anomaly Detection and Segmentation (2022)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Anomaly Detection with Variational Autoencoders in Medical Imaging (2021)",
+        "id": null
+      },
+      {
+        "label": "Selective Inference for Deep Learning-Based Visual Saliency and Segmentation (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2402.03502v1": {
+    "titleJa": "ラベルなしデータはいかにして分布外検知を証明可能に助けるか？",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "SAL (Separate And Learn)",
+    "datasets": [],
+    "what": "ラベルなしの野生データ（in-the-wild data）が分布外検知（OOD検知）をどのように改善するかを理論的に解明し、候補外れ値の分離とOOD分類器学習を組み合わせたフレームワークSAL（Separate And Learn）を提案している。",
+    "whatEn": "This paper formally investigates how unlabeled in-the-wild data helps out-of-distribution (OOD) detection, introducing SAL (Separate And Learn), a framework with rigorous error bounds and strong benchmark performance.",
+    "novel": "著者らは、IDとOODの混在により扱いが難しかったラベルなしデータに対し、分離可能性（separability）と学習可能性（learnability）の観点から厳密な誤差上界を導出し、SALの2段階機構（候補外れ値分離と分類器学習）を理論的に正当化した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in providing rigorous error bounds from separability and learnability perspectives to theoretically justify how unlabeled mixed data helps OOD detection via the two-stage SAL framework.",
+    "method": "第1段階でラベルなしデータから候補外れ値を小さな誤り率で分離し、第2段階で分離された候補外れ値とラベル付き分布内（ID）データを用いてOOD分類器を学習する（OODラベルは不使用）。",
+    "methodEn": "SAL first separates candidate outliers from unlabeled in-the-wild data and then trains an OOD classifier using those candidate outliers alongside labeled in-distribution (ID) data without requiring clean OOD labels.",
+    "validation": "一般的なOODベンチマークにおいてSALが最先端性能を達成し、理論的洞察を裏付けたとともにコードを公開していると報告している。",
+    "validationEn": "Experiments on standard OOD benchmarks report state-of-the-art performance, empirically corroborating the theoretical generalization guarantees.",
+    "discussion": "アブストラクトには使用したベンチマークデータセットの具体名や、理論誤差上界が依拠する分離可能性仮定が満たされない場合の制約についての記載はない。",
+    "discussionEn": "The abstract does not name the specific OOD benchmarks used or analyze practical failure cases when the theoretical separability assumptions on wild data are violated.",
+    "abstractJa": "ラベルなしデータを用いて機械学習モデルを正則化することは、分布外（OOD）データの検知における安全性と信頼性を向上させる上で有望性を示してきた。分布内（ID）データとOODデータの双方の不均一性により、ラベルなしの野生（in-the-wild）データの力を引き出すことは自明ではない。このクリーンなOODサンプル集合の欠如は、最適なOOD分類器を学習する上で大きな課題をもたらす。現在、ラベルなしデータがOOD検知をどのように助けるかを形式的に理解する研究が不足している。本論文は、強い理論的保証と実証的有効性の双方を提供する新たな学習フレームワークSAL（Separate And Learn）を導入することでこのギャップを埋める。本フレームワークは、ラベルなしデータから候補外れ値を分離し、続いて候補外れ値とラベル付きIDデータを用いてOOD分類器を学習する。理論面では、分離可能性（separability）と学習可能性（learnability）の観点から厳密な誤差境界を導出し、アルゴリズムの2つのコンポーネントを形式的に正当化した。我々の理論は、SALが小さな誤り率で候補外れ値を分離でき、それが学習されたOOD分類器の汎化保証につながることを示している。実証面では、SALは一般的なベンチマークで最先端の性能を達成し、我々の理論的洞察を裏付けている。コードは https://github.com/deeplearning-wisc/sal で公開されている。",
+    "nextReads": [
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2019)",
+        "id": null
+      },
+      {
+        "label": "Out-of-Distribution Detection in the Wild via Energy-Based Regularization (WOODS) (2022)",
+        "id": null
+      },
+      {
+        "label": "How Does Unlabeled Data Help Out-of-Distribution Detection: Theoretical Perspectives (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2402.03292v4": {
+    "titleJa": "クラス条件付きインペインティングを通じた分布外物体の検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "物体検出器の過剰な確信度による誤判定を防ぐため、Stable Diffusion等の既製テキスト・画像生成モデルを用いたクラス条件付きインペインティングとの不整合から分布外（OOD）物体を検知する枠組みを提案している。",
+    "whatEn": "This paper proposes detecting out-of-distribution (OOD) objects in object detectors by removing detected objects and performing class-conditioned inpainting with an off-the-shelf Stable Diffusion model to measure reconstruction inconsistency.",
+    "novel": "著者らは、識別型物体検出器とは異なる目的関数で学習された既製のテキスト・画像生成モデルを補助モデルとして活用し、予測された分布内クラスで条件付けたインペインティング結果と元画像の乖離をOOD指標とする発想を新規性として主張している。",
+    "novelEn": "The authors claim novelty in pairing discriminative object detectors with an off-the-shelf text-to-image generative model via class-conditioned inpainting, using reconstruction divergence as a zero-training OOD indicator.",
+    "method": "物体検出器が出力したバウンディングボックスと予測IDクラスラベルに対し、画像から当該物体を除去した上で既製生成モデル（Stable Diffusion等）により予測IDクラス条件付きインペインティングを行い、元画像との再構成誤差の大きさからOOD物体を判定する。",
+    "methodEn": "Given a detected bounding box and its predicted in-distribution class label, the object region is masked out and inpainted by an off-the-shelf diffusion model conditioned on that predicted class; large deviations from the original box indicate an OOD object.",
+    "validation": "広範な実験において、既存のゼロショットおよび非ゼロショットOOD検知手法を一貫して上回る性能を示したと報告している。",
+    "validationEn": "Extensive experiments are reported to consistently surpass existing zero-shot and non-zero-shot OOD object detection methods.",
+    "discussion": "アブストラクトには使用した物体検出データセット名や定量数値、および拡散モデルによるインペインティングの推論レイテンシ（実時間性への制約）に関する記載はない。",
+    "discussionEn": "The abstract does not report dataset names, numerical metrics, or inference latency constraints imposed by diffusion-based inpainting per bounding box.",
+    "abstractJa": "近年の物体検出器は、学習時に見た物体を識別する上で印象的な精度を達成している。しかし、実世界への展開では未知かつ予期せぬ物体（分布外（OOD）物体と呼ばれる）がしばしば登場し、モデルの信頼性に対する重大な課題を突きつける。現代の物体検出器は通常、過剰な確信度（overconfident）を持つため、OOD検知にそれらの予測のみを用いることは信頼性に欠ける。これに対処するため、我々は補完的解決策として補助モデルを活用することを提案する。具体的には、識別型物体検出器とは異なる目的関数で学習されたStable Diffusionなどの既製（off-the-shelf）のテキストから画像への生成モデルを利用する。我々は、この根本的な違いがモデル間の不整合を測定することでOOD物体の検知を可能にするという仮説を立てている。具体的には、検出された物体バウンディングボックスおよび予測された分布内クラスラベルが与えられたとき、その物体を除去した画像に対してクラス条件付きインペインティングを実行する。もしその物体がOODであれば、インペインティングされた画像は元の画像から大きく逸脱する可能性が高く、再構成誤差がOOD状態の頑健な指標となる。広範な実験により、本アプローチが既存のゼロショットおよび非ゼロショットOOD検知手法を一貫して上回ることが実証され、動的環境における物体検出システムを強化する頑健なフレームワークが確立された。",
+    "nextReads": [
+      {
+        "label": "VOS: Learning What You Don't Know by Virtual Outlier Synthesis (2022)",
+        "id": null
+      },
+      {
+        "label": "High-Resolution Image Synthesis with Latent Diffusion Models (2022)",
+        "id": null
+      },
+      {
+        "label": "Out-of-Distribution Detection for Object Detection: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2402.03270v1": {
+    "titleJa": "MQTT-IoTプロトコルに対する攻撃検知のための多クラス分類手順",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "MQTTプロトコルを用いるIoTシステムへのネットワーク攻撃を検知する侵入検知システム（IDS）向けに、攻撃フレームデータセットを用いたアンサンブル手法およびリカレント深層学習モデルによる多クラス攻撃分類手順を検討している。",
+    "whatEn": "This paper develops multiclass attack classification models using ensemble methods and recurrent neural networks to feed an Intrusion Detection System (IDS) for MQTT-based IoT networks.",
+    "novel": "著者らは、常時インターネット接続された多様なIoTネットワーク環境において、MQTTプロトコルを標的とする攻撃フレームのデータセットに対してアンサンブル手法とリカレントニューラルネットワーク（RNN）の双方を比較構築し、IDS向け多クラス分類手順を提示した点を述べている。",
+    "novelEn": "The authors evaluate both ensemble classifiers and recurrent neural networks on an MQTT attack-frame dataset to establish multiclass attack classification models for IoT intrusion detection.",
+    "method": "MQTTプロトコルを使用するIoTシステムの攻撃下フレームを含むデータセットを用いて、アンサンブル学習手法と深層学習モデル（具体的にはリカレントネットワーク）の2種類の多クラス分類モデルを構築・適用する。",
+    "methodEn": "Using a dataset of MQTT protocol frames captured under attack conditions, the study trains and evaluates ensemble classifiers and recurrent deep learning networks for multiclass attack classification.",
+    "validation": "アブストラクトには「非常に満足のいく結果」が得られたと記述されているが、使用データセットの具体名、攻撃クラス数、適合率・再現率・F1等の定量数値は記載されていない。",
+    "validationEn": "The abstract reports 'very satisfactory results' for both ensemble and recurrent models, without specifying dataset names, number of attack classes, or quantitative accuracy/F1 scores.",
+    "discussion": "アブストラクトには定量的な比較結果や、未知（ゼロデイ）攻撃に対する汎化限界、実IoTエッジ環境での計算リソース制約に関する記載はない。",
+    "discussionEn": "The abstract omits quantitative evaluation metrics, dataset specifications, zero-day attack generalization limits, and inference overhead on IoT gateways.",
+    "abstractJa": "モノのインターネット（IoT）を構成する多数のセンサーおよびアクチュエータにより、これらのシステムは多様な技術やプロトコルの使用を余儀なくされている。これは、IoTネットワークが従来のネットワークよりも不均一であることを意味する。その結果、インターネットに常時接続されているという特徴を持つこれらのシステムおよびデバイスを保護するためのサイバーセキュリティにおける新たな課題が生じている。侵入検知システム（IDS）は、ネットワークレベルにおける様々な異常や攻撃からIoTシステムを保護するために使用される。侵入検知システム（IDS）は機械学習技術によって改善できる。我々の研究は、MQTTプロトコルを使用するIoTシステムの攻撃下フレームを含むデータセットを用いて、IDSに供給可能な分類モデルを構築することに焦点を当てている。我々は攻撃を分類するために、アンサンブル手法および深層学習モデル、より具体的にはリカレントネットワークという2種類の手法に取り組み、非常に満足のいく結果を得た。",
+    "nextReads": [
+      {
+        "label": "MQTTset, a New Dataset for Machine Learning Techniques on MQTT (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Intrusion Detection in IoT Networks Using MQTT (2022)",
+        "id": null
+      },
+      {
+        "label": "Machine Learning-Based IDS for IoT Protocols: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2402.02980v1": {
+    "titleJa": "ロボットマニピュレータの故障診断および耐故障制御スキームに関するレビュー：AI・機械学習・デジタルツインにおける近年の進展",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ロボットマニピュレータ向けの故障診断および耐故障制御（FTC）スキームについて、従来のモデルベース・信号ベース手法から近年のAI・機械学習（ML）・デジタルツイン技術（DTT）を統合したパラダイムシフトまでを歴史的経緯を含めて包括的にレビューしている。",
+    "whatEn": "This comprehensive review traces the evolution of fault diagnosis and fault-tolerant control (FTC) schemes for robotic manipulators, examining modern breakthroughs driven by AI, machine learning, and digital twin technologies.",
+    "novel": "著者らは、モデルベースおよび信号ベース手法からセンサーの役割を経てAI・ML・デジタルツイン技術へと至る歴史的文脈と、これら先端技術の相互作用がロボットマニピュレータの耐故障制御をいかに変革しているかを批判的に統合・整理した点を貢献としている。",
+    "novelEn": "The authors contribute an integrative historical-to-modern synthesis tracing model-based, signal-based, and sensor-centric schemes to contemporary AI, ML, and digital twin-enabled fault tolerance.",
+    "method": "モデルベース、信号ベース、センサー駆動型からAI・ML・デジタルツイン技術の統合に至る各FTCおよび故障診断アプローチの変遷と相互関係を体系的に分析・比較している。",
+    "methodEn": "The review categorizes and critically evaluates model-based, signal-based, sensor-driven, and AI/ML/digital-twin-integrated fault diagnosis and fault-tolerant control methodologies.",
+    "validation": "レビュー論文であるため新規実験ベンチマークはなく、既存文献の方法論・応用事例・技術的影響を体系的に考察している。",
+    "validationEn": "As a review article, it does not present new experimental benchmarks, instead synthesizing existing methodologies, applications, and technological impacts.",
+    "discussion": "アブストラクトには調査対象論文の選定基準・件数、および実ロボットプラットフォームにおけるベンチマーク比較数値の記載はない。",
+    "discussionEn": "The abstract does not state literature screening criteria, paper counts, or quantitative benchmark comparisons on physical manipulators.",
+    "abstractJa": "本包括的レビュー論文は、ロボットマニピュレータ向けに調整された耐故障制御（FTC）スキームの複雑な領域を深く掘り下げる。我々の探究はFTCの歴史的発展をたどりながら時間経過に伴う進化を跡付け、人工知能（AI）、機械学習（ML）、およびデジタルツイン技術（DTT）といった最先端技術の相乗的統合によって推進された近年のブレイクスルーを丹念に検証する。本論文は、これら現代の潮流がロボットマニピュレータ制御および耐故障性の状況に与える変革的影響に特に重点を置いている。歴史的文脈を掘り下げることで、FTCスキームの進化に関する包括的理解を提供することを目指す。この歩みは、モデルベースおよび信号ベースのスキームからセンサーの役割への移行を網羅し、AI、ML、およびDTTによって可能となった現代のパラダイムシフトを探求するための舞台を整える。論述は、これら先進技術間の複雑な相互作用と、ロボットマニピュレータ領域における耐故障性強化への応用を解き明かしながら展開される。本レビューはこれらの進歩の影響を批判的に評価し、近年登場した新たな方法論、技術、および応用に光を当てる。本論文の包括的目標は、AI、ML、およびDTTの進展というより広い枠組みの中に我々の探究を位置づけつつ、ロボットマニピュレータの文脈における故障診断および耐故障制御の現状に関する包括的視座を提示することにある。歴史的基盤と現代的革新の双方を綿密に検証することにより、本レビューは既存の知識体系に大きく貢献し、ロボットマニピュレータ制御の動的な状況を進む研究者、実務者、および愛好家に対して貴重な知見を提供する。",
+    "nextReads": [
+      {
+        "label": "Fault Diagnosis and Fault-Tolerant Control for Robot Manipulators: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Digital Twin-Driven Fault Diagnosis for Industrial Robots (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Fault Diagnosis of Robotic Actuators and Manipulators (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2402.02963v1": {
+    "titleJa": "建物外皮点検のためのカラーから熱画像へのAIを通じた1クラス異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "建物のサーモグラフィ点検において、カラー画像から熱分布を予測するAIモデルを用い、予測値と実測熱画像の不一致が大きい領域を異常と判定するラベルフリーな1クラス異常検知手法を提案している。",
+    "whatEn": "This paper presents a label-free one-class anomaly detection method for building envelope thermographic inspection that predicts thermal distributions from color images and flags regions with large prediction-versus-actual mismatches.",
+    "novel": "著者らは、人手のアノテーションを不要とし、学習に用いる対象サンプルの選択によって何を正常・異常とするかを制御できるカラー画像から熱分布予測へのAIベース1クラス異常検知の枠組みと、異なる外気温下でのデータ学習による熱橋（thermal bridges）検出の実証を提示している。",
+    "novelEn": "The authors present a label-free color-to-thermal prediction paradigm acting as a one-class classifier where the choice of training samples defines normality, demonstrating thermal bridge detection across outdoor temperature conditions.",
+    "method": "正常として扱いたい条件のカラー画像と熱画像のペアを用いてカラーから熱分布を予測するモデルを学習し、検査時には予測熱分布と実際の熱画像との不一致が大きい領域を異常として1クラス分類的に検出する。",
+    "methodEn": "Trained on color-thermal pairs representing desired normal conditions, an AI model predicts expected thermal distributions from color images and identifies anomalies where actual thermal measurements strongly diverge.",
+    "validation": "異なる外気温で収集したデータを用いてモデルを学習させる実験により、建物外皮における熱橋の検出が可能であることを実証したと報告している。",
+    "validationEn": "Demonstrated by training on data collected at different outdoor temperatures, the method successfully detects thermal bridges in building envelopes.",
+    "discussion": "アブストラクトには使用したデータセット規模、定量的検出精度（再現率やIoU等）、および日射・影・放射率の違いによる誤検出への制約についての記載はない。",
+    "discussionEn": "The abstract does not report dataset size, quantitative accuracy metrics, or sensitivity limitations under changing solar irradiance, shadows, or surface emissivity.",
+    "abstractJa": "我々は、建物外皮のサーモグラフィ点検中に異常を検知するためのラベルフリー手法を提示する。本手法は、カラー画像から熱分布をAI駆動で予測することに基づいている。実質的に、本手法は予測された熱分布と実際の熱分布との間に高い不一致を示す熱画像領域の1クラス分類器として機能する。このアルゴリズムは、学習に用いるターゲットサンプルを選択することによって、特定の特徴を正常または異常として識別するように学習できる。我々は異なる外気温で収集したデータを用いてアルゴリズムを学習させることでこの原理を実証し、熱橋（thermal bridges）の検出につながった。本手法は、定期的な建物点検において人間の専門家を支援するために実装することも、広域の検査を自動化するために移動プラットフォームと組み合わせることも可能である。",
+    "nextReads": [
+      {
+        "label": "Automated Thermal Bridge Detection in Building Envelopes Using Deep Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "RGB-to-Thermal Image Translation Using Conditional GANs (2021)",
+        "id": null
+      },
+      {
+        "label": "Thermographic Building Inspection with UAVs and Computer Vision (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2402.02949v3": {
+    "titleJa": "分布外検知のためのカーネルPCA",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "深層ニューラルネットワーク（DNN）の特徴空間に線形PCAを適用する際の分離不十分性を克服するため、非線形カーネルと明示的特徴写像を用いたカーネル主成分分析（KPCA）に基づく分布外検知（OOD検知）手法を提案している。",
+    "whatEn": "This paper leverages Kernel PCA (KPCA) with task-specific non-linear kernels and explicit feature mappings to overcome the linear-subspace limitations of standard PCA for out-of-distribution (OOD) detection.",
+    "novel": "著者らは、DNN特徴におけるIDとOODの分離には非線形写像が必要であることを指摘し、両者の分離性を高める適切な非線形カーネルの探索と、大規模データでも高速にKPCA再構成誤差を計算できる明示的特徴写像の導入を新規性として主張している。",
+    "novelEn": "The authors claim novelty in identifying suitable non-linear kernels that improve ID-vs-OOD separability over linear PCA and adopting explicit feature mappings so KPCA reconstruction errors scale efficiently to large test sets.",
+    "method": "分布内データと分布外データの主成分部分空間における分離性を高める非線形カーネルを選定した上で、そのカーネルから誘導される明示的特徴写像を用いて新規テストサンプルのKPCA再構成誤差を効率的に算出する。",
+    "methodEn": "Using task-specific non-linear kernels designed for ID/OOD separability, explicit feature mappings approximate the kernel space so KPCA reconstruction errors can be computed efficiently for new samples.",
+    "validation": "複数のOODデータセットおよびネットワーク構造における理論的・実証的検証により、効率性と有効性の双方で最先端の検知性能を示したと報告している。",
+    "validationEn": "Theoretical and empirical evaluations across multiple OOD datasets and network architectures report state-of-the-art detection performance and high computational efficiency.",
+    "discussion": "アブストラクトには使用した具体的なOODデータセット・ネットワーク名、特徴写像の次元数による近似誤差トレードオフ、およびカーネル設計・学習時データの利用条件に関する詳細記載はない。",
+    "discussionEn": "The abstract does not specify dataset or architecture names, training-data assumptions for kernel selection, or approximation-cost trade-offs in explicit feature mappings.",
+    "abstractJa": "分布外（OoD）検知は、深層ニューラルネットワーク（DNN）の信頼性にとって不可欠である。既存研究では、分布内（InD）データからOoDデータを検知する際に、DNNの特徴量へ主成分分析（PCA）をそのまま適用することの不十分さが示されている。PCAの失敗は、OoDとInDに存在するネットワーク特徴が単に線形部分空間内で処理するだけでは十分に分離されないことを示唆しており、これは適切な非線形写像を通じて解消できる。本研究では、OoD検知のためにカーネル主成分分析（KPCA）の枠組みを活用し、主成分によって張られる部分空間においてInDデータとOoDデータの間の分離性を高める適切な非線形カーネルを探索する。さらに、大規模データに対して新規テストサンプルのKPCA再構成誤差を効率的に得られるよう、専用のタスク固有カーネルから誘導される明示的特徴写像を採用する。複数のOoDデータセットおよびネットワーク構造における広範な理論的・実証的結果は、最先端の検知性能を伴う我々のKPCA検知器の効率性と有効性における優位性を検証している。",
+    "nextReads": [
+      {
+        "label": "Kernel Principal Component Analysis (1998)",
+        "id": null
+      },
+      {
+        "label": "Random Features for Large-Scale Kernel Machines (2007)",
+        "id": null
+      },
+      {
+        "label": "PCA-Based Out-of-Distribution Detection in Deep Neural Networks (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2402.02866v3": {
+    "titleJa": "異常検知のための量子正規化流",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "任意の分布から事前定義された分布（正規分布等）への全単射写像を学習する正規化流（Normalizing Flow）を量子アーキテクチャ向けに定式化し、異常検知タスクへの適用法と最適化手法を提案している。",
+    "whatEn": "This paper introduces Normalizing Flows tailored for quantum architectures, describing how to model, optimize, and apply quantum normalizing flows to unsupervised anomaly detection.",
+    "novel": "著者らは、量子アーキテクチャ向けの正規化流の定式化とモデル化・最適化手法を新たに提示し、既存の古典的および量子着想の異常検知手法と競合する性能を示した点を新規性として挙げている。",
+    "novelEn": "The authors claim novelty in formulating and optimizing Normalizing Flows specifically for quantum computing architectures and benchmarking them on anomaly detection.",
+    "method": "量子回路アーキテクチャ上で任意のデータ分布から正規分布等の既定分布への可逆（全単射）変換を行う量子正規化流をモデル化・最適化し、変換後の確率密度に基づいて異常を検知する。",
+    "methodEn": "The method models and optimizes a bijective Normalizing Flow on quantum architectures mapping data distributions to a predefined base distribution for anomaly scoring.",
+    "validation": "例示データセットを用いた実験において、Isolation Forest（IF）、Local Outlier Factor（LOF）、1クラスSVMといった古典的異常検知手法と競合する性能を示したと報告している。",
+    "validationEn": "Experiments on example datasets compare the quantum normalizing flows against Isolation Forest, Local Outlier Factor (LOF), and one-class SVM, reporting competitive performance.",
+    "discussion": "アブストラクトには使用した例示データセットの具体名や、量子ビット数・回路深度・ハードウェアノイズに対するスケーラビリティの制約についての記載はない。",
+    "discussionEn": "The abstract does not name the evaluation datasets or discuss qubit count, circuit depth, or NISQ hardware noise limitations.",
+    "abstractJa": "正規化流（Normalizing Flow）は、任意の分布から事前に定義された（例えば正規）分布への全単射写像を計算する。このような流は、一度そのような写像が学習されれば、異常検知などの異なるタスクに取り組むために利用できる。本研究では、量子アーキテクチャ向けの正規化流を導入し、そのような流をどのようにモデル化し最適化するかについて記述するとともに、例示データセット上で本手法を評価する。提案モデルは、古典的手法、特にすでに量子着想アルゴリズムが利用可能な手法と比較して、異常検知において競合力のある性能を示している。実験では、我々の性能をIsolation Forest（IF）、Local Outlier Factor（LOF）、または1クラスSVMと比較している。",
+    "nextReads": [
+      {
+        "label": "Variational Inference with Normalizing Flows (2015)",
+        "id": null
+      },
+      {
+        "label": "Quantum Generative Models for Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Differentiable Quantum Generative Modeling and Normalizing Flows (2023)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "2404.12368v3": {
+    "titleJa": "勾配正則化に基づく分布外検知",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ImageNet"
+    ],
+    "what": "補助データセットをOODデータの代替として用いる分布外（OOD）検知の学習において、損失関数の勾配情報を用いた正則化とエネルギーベースのサンプリングを組み合わせ、局所近傍での一貫したOODスコア学習を実現する手法を提案する研究である。",
+    "whatEn": "This paper proposes a gradient-regularized out-of-distribution (OOD) detection method that exploits loss-function gradients and energy-based sampling when training with an auxiliary surrogate OOD dataset.",
+    "novel": "著者らは、補助データセットを用いる従来の最先端OOD手法がその局所情報を十分に活用できていない点を指摘し、勾配情報による局所近傍での挙動制御、大規模補助データから有益なOODサンプルを選ぶエネルギーベースサンプリング、および保証付き頑健性とLipschitz解析に基づく理論的裏付けを主張している。",
+    "novelEn": "The authors claim novelty in leveraging loss gradients to enforce consistent OOD scores in local neighborhoods around auxiliary samples, proposing energy-based sampling for large auxiliary sets, and grounding the approach in certified robustness and Lipschitz analysis.",
+    "method": "学習時に損失関数の勾配に含まれる情報を活用して各サンプルの局所近傍でも同様のOODスコアを示すよう正則化し、さらに大規模な補助データセットからより情報量の高いOODサンプルを露出させる新たなエネルギーベースのサンプリング手法を適用する。",
+    "methodEn": "During training with an auxiliary OOD surrogate dataset, the method regularizes loss-function gradients to encourage smooth local OOD behavior around samples and uses an energy-based sampling strategy to select informative OOD examples.",
+    "validation": "複数のOODベンチマークでの広範な実験において、ImageNet実験で既存最先端手法のFPR95を4%改善したと報告し、コードも公開している。",
+    "validationEn": "Extensive experiments across OOD benchmarks reportedly improve state-of-the-art FPR95 by 4% on ImageNet, accompanied by theoretical Lipschitz analysis and open-source code.",
+    "discussion": "アブストラクトには補助データセット依存の限界や、勾配計算（高次微分の有無など）に伴う学習時計算コスト、また具体的な比較手法名についての詳細な記載はない。",
+    "discussionEn": "The abstract does not specify limitations such as reliance on auxiliary OOD datasets, training overhead from gradient regularization, or exact baseline names.",
+    "abstractJa": "実生活の応用においてニューラルネットワークが直面する課題の1つは、データが元の学習分布からのものでない場合にこれらのモデルが行う過信した誤りである。この問題に対処することは分布外（OOD）検知として知られている。多くの最先端OOD手法は、より高い性能を達成するために学習時にOODデータの代替として補助データセットを採用している。しかし、これらの手法は補助データセットに埋め込まれた局所情報を十分に活用できていない。本研究では、学習中に損失関数の勾配に埋め込まれた情報を活用し、ネットワークが各サンプルに対して望ましいOODスコアを学習するだけでなく、各サンプル周辺の局所近傍においても類似の挙動を示すことを可能にするアイデアを提案する。また、学習段階でより情報量の多いOODサンプルにネットワークがさらされるようにするための、新たなエネルギーベースのサンプリング手法も開発する。これは補助データセットが大規模である場合に特に重要である。複数のOODベンチマークにおける広範な実験を通じて本手法の有効性を実証し、ImageNet実験において既存の最先端手法のFPR95を4%改善した。さらに、本研究の理論的基盤を示すために、保証付き頑健性（certified robustness）およびLipschitz解析の観点からの理論的解析も提供する。コードは https://github.com/o4lc/Greg-OOD で公開されている。",
+    "nextReads": [
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2019)",
+        "id": "1812.04606"
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": "2010.03759"
+      },
+      {
+        "label": "Input Gradient Regularization in Neural Networks (1992)",
+        "id": null
+      }
+    ]
+  },
+  "2404.12246v1": {
+    "titleJa": "テクスチャにおける異常のブラインド局在化とクラスタリング",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常クラスタリング",
+    "taskEn": "Anomaly Clustering",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "正常画像と異常画像がラベルや区別なしに混在するブラインド設定において、定常的なテクスチャ画像内の微小で複雑な異常領域を高精度に局在化し、異常の種類ごとに完全教師なしでクラスタリングする手法を提案する研究である。",
+    "whatEn": "This paper proposes a fully unsupervised method for blind anomaly localization and clustering in stationary texture images from unlabeled mixtures of normal and anomalous samples.",
+    "novel": "著者らは、異常検知・局在化に比べて未開拓であった完全教師なしの「異常クラスタリング」に対し、ブラインド異常局在化によって注目領域を限定した上で対照学習を適用して異常タイプ間の分離性を高めるスキームを主張している。",
+    "novelEn": "Targeting the understudied task of fully unsupervised anomaly clustering under blind mixed inputs, the authors propose combining blind anomaly localization to isolate regions of interest with contrastive learning to separate anomaly types and reduce intra-class variance.",
+    "method": "ラベルなし・区別なしの正常・異常テクスチャ画像群に対してまず高精度なブラインド異常局在化を行って異常領域へ焦点を絞り込み、続いて対照学習を用いて異なる異常タイプの分離性を高めつつクラス内変動を低減し、異常の種類をクラスタリングする。",
+    "methodEn": "First, blind anomaly localization isolates small anomalous regions of interest within textures; next, contrastive learning operates on these localized regions to increase inter-type separability and reduce intra-class variance for clustering.",
+    "validation": "実験結果から先行研究と比較して大幅に優れた結果を得て新たな最先端（SOTA）を達成したと報告しているが、具体的なデータセット名や評価指標の数値はアブストラクトに記載されていない。",
+    "validationEn": "Experiments reportedly outperform prior work significantly and establish a new state of the art, though specific dataset names and numerical scores are omitted from the abstract.",
+    "discussion": "対象が主として定常的な画像（テクスチャ）に限定されている点が記述されており、非定常な複雑構造を持つ物体画像への適用性や具体的な評価数値・制約事項はアブストラクトからは不明である。",
+    "discussionEn": "The method targets largely stationary images (textures); applicability to non-stationary structured objects, exact metrics, and dataset details are not provided in the abstract.",
+    "abstractJa": "画像における異常検知および局在化は、コンピュータビジョンにおいて成長しつつある分野である。この領域において、あまり研究されていないように見える問題の1つが異常クラスタリング（anomaly clustering）、すなわち完全な教師なし方式で異なる種類の異常を識別しグループ化することである。本研究では、ブラインド設定において概ね定常的な画像（テクスチャ）内の異常をクラスタリングする新たな手法を提案する。すなわち、入力は区別やラベルのない正常画像および異常画像から構成される。このタスクを困難にしている要因は、異常領域が小さく外観上のわずかな変化しか示さないことが多く、テクスチャ本来の分散に容易に埋もれてしまう点である。さらに、各異常タイプは複雑な外観分布を持つ場合がある。我々は、ブラインド異常局在化と対照学習の組み合わせを用いてこのタスクを解決する新たなスキームを導入する。異常領域を高い忠実度で特定することにより、それらの関心領域に焦点を限定することができ、続いて対照学習を採用して異なる異常タイプ間の分離性を高め、クラス内変動を低減する。実験により、提案ソリューションは先行研究と比較して大幅に優れた結果をもたらし、新たな最先端を達成することが示された。プロジェクトページ：https://reality.tf.fau.de/pub/ardelean2024blind.html",
+    "nextReads": [
+      {
+        "label": "Unsupervised Anomaly Clustering (2023)",
+        "id": null
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "Describable Textures Dataset (2014)",
+        "id": "1311.3618"
+      }
+    ]
+  },
+  "2404.12134v1": {
+    "titleJa": "伸縮のある時系列データの異常検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "WETSAND",
+    "datasets": [],
+    "what": "生産ラインの産業用ロボットなど反復挙動を示すシステムにおいて、各サイクルの所要時間変動やデータ欠損による不規則サンプリングが存在する時系列データから異常サイクルを検知する3段階手法WETSANDを提案する研究である。",
+    "whatEn": "This paper proposes WETSAND, a three-stage Dynamic Time Warping (DTW)-based anomaly detection method for repetitive time series with varying cycle durations and irregular sampling gaps.",
+    "novel": "著者らは、時間的歪みや欠損を伴う長大な反復時系列に対して、サイクル分割・GPUベース重心（barycenter）アルゴリズムによる人間が理解しやすいプロトタイプ計算・DTWベースの異常スコアリングを統合したWETSANDの拡張性と少量データ適用性を主張している。",
+    "novelEn": "The authors claim novelty in WETSAND's three-stage DTW pipeline—segmenting distorted cycles, computing prototypes via a GPU-based barycenter algorithm for very large series, and scoring abnormal cycles—achieving scalability with minimal data.",
+    "method": "第1段階で時間的歪みを考慮して長大な時系列から反復サイクルを検出し個別サイクルへ分割、第2段階で大規模時系列向けGPUベース重心アルゴリズムを用いてサイクルのプロトタイプを計算し、第3段階でDynamic Time Warping（DTW）とその変種に基づき各サイクルの異常スコアを算出する。",
+    "methodEn": "Stage 1 segments lengthy time series into repetitive cycles under temporal distortions; Stage 2 computes cycle prototypes using a GPU-accelerated barycenter algorithm; Stage 3 uses DTW variants against the prototype to compute per-cycle anomaly scores.",
+    "validation": "実験により、WETSANDは大規模信号へのスケーラビリティ、人間にとって理解しやすいプロトタイプの算出、極めて少ないデータでの動作を示し、オートエンコーダなどの一部の汎用異常検知手法を上回ったと報告している。",
+    "validationEn": "Experiments reportedly show that WETSAND scales to large signals, produces interpretable prototypes, operates with very little data, and outperforms general-purpose approaches such as autoencoders.",
+    "discussion": "アブストラクトには具体的な産業ロボットデータセット名や定量評価指標の数値は記載されておらず、非反復的・非周期的な時系列タスクへの適用可否も対象外となっている（推論）。",
+    "discussionEn": "The abstract does not name specific datasets or report numerical accuracy metrics, and the formulation targets repetitive cyclical behaviors rather than non-repetitive series (inferred).",
+    "abstractJa": "本稿では、生産ライン上で稼働する産業用ロボットのような反復挙動を持つシステムに焦点を当て、時系列の外れ値検出問題に取り組む。顕著な課題は、複数回実行されるタスクが各反復で異なる持続時間を示し得ること、およびデータ欠損によりセンサーから報告される時系列が不規則にサンプリングされることから生じる。本稿で提示する異常検知アプローチは3つの段階から構成される。第1段階では、時間的な歪みの可能性を考慮しつつ、長大な時系列から反復サイクルを識別し、1タスクサイクルに対応する個別の時系列へと分割する。第2段階では、非常に大きな時系列向けに特別に調整されたGPUベースの重心（barycenter）アルゴリズムを用いて、サイクルのプロトタイプを計算する。第3段階では、そのプロトタイプを用いて各サイクルの異常スコアを計算することで異常サイクルを検知する。WarpEd Time Series ANomaly Detection（WETSAND）と名付けられた全体のアプローチは、時系列の歪みのある性質に適していることからDynamic Time Warping（DTW）アルゴリズムとその変種を活用している。実験により、WETSANDは大規模な信号にスケールし、人間にとって理解しやすいプロトタイプを計算し、極めて少ないデータで動作し、オートエンコーダなどの一部の汎用異常検知アプローチを上回ることが示された。",
+    "nextReads": [
+      {
+        "label": "DTW Barycenter Averaging (2011)",
+        "id": null
+      },
+      {
+        "label": "Soft-DTW: a Differentiable Loss Function for Time-Series (2017)",
+        "id": "1703.01541"
+      },
+      {
+        "label": "Time Series Anomaly Detection in Industrial Robotics (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2404.11599v1": {
+    "titleJa": "変分ベイジアン最終層",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "VBLL",
+    "datasets": [],
+    "what": "サンプリング不要・単一パスで効率的に不確実性推定を行える決定論的変分定式化に基づくベイジアン最終層モデルVariational Bayesian Last Layer（VBLL）を提案し、回帰・分類および分布外（OOD）検知を改善する研究である。",
+    "whatEn": "This paper introduces Variational Bayesian Last Layers (VBLL), a deterministic variational formulation for Bayesian last-layer neural networks that provides sampling-free, single-pass uncertainty estimation and improves OOD detection.",
+    "novel": "著者らは、最終層幅の2乗の計算量のみ（ほぼ計算コストゼロ）で標準アーキテクチャへ追加できるサンプリング不要の決定論的変分ベイズ最終層と、さらに特徴学習を組み合わせた低分散な縮約変分推論法を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in a deterministic, sampling-free variational last-layer formulation with quadratic complexity in last-layer width—making it nearly free to add to standard networks—and in combining it with variational feature learning.",
+    "method": "ニューラルネットワークの最終層に対して決定論的な変分ベイズ推論（VBLL）を適用し、単一フォワードパスで予測平均・不確実性を計算可能にした上で、変分ベイズ特徴学習との統合も検討する。",
+    "methodEn": "VBLL applies a deterministic variational inference objective to the last layer of neural networks for single-pass uncertainty estimation, and is further paired with variational Bayesian feature learning for lower-variance collapsed inference.",
+    "validation": "回帰および分類の双方にわたる実験調査により、VBLLが既存ベースラインに対して予測精度、較正（calibration）、および分布外（OOD）検知を改善することを示したと報告している。",
+    "validationEn": "Experimental investigations across both regression and classification reportedly show that VBLL improves predictive accuracy, calibration, and out-of-distribution detection over baselines.",
+    "discussion": "アブストラクトには評価に用いた具体的なベンチマークデータセット名、比較ベースライン名、定量的数値、および最終層幅が大きい場合の2次計算コスト制約についての記載はない。",
+    "discussionEn": "The abstract does not list specific datasets, baseline names, numeric OOD metrics, or explicit constraints beyond quadratic scaling in last-layer width.",
+    "abstractJa": "我々は、ベイジアン最終層ニューラルネットワークを学習するための決定論的変分定式化を導入する。これにより、不確実性推定を効果的に改善する、サンプリング不要かつ単一パスのモデルと損失関数が得られる。我々の変分ベイジアン最終層（Variational Bayesian Last Layer：VBLL）は、最終層の幅の2乗のみの計算複雑性で学習および評価が可能であり、したがって標準的なアーキテクチャへ（ほぼ）計算コストなしで追加できる。我々はVBLLを実験的に検証し、回帰と分類の双方にわたってベースラインよりも予測精度、較正（calibration）、および分布外（OOD）検知を改善することを示す。最後に、VBLL層を変分ベイズ特徴学習と組み合わせることを検証し、ベイジアンニューラルネットワークのためのより低分散な縮約変分推論手法（collapsed variational inference method）を導出する。",
+    "nextReads": [
+      {
+        "label": "Spectral-normalized Neural Gaussian Process (2020)",
+        "id": "2006.10108"
+      },
+      {
+        "label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2017)",
+        "id": "1612.01474"
+      },
+      {
+        "label": "Subnetwork Inference for Deep Neural Networks (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2404.11597v2": {
+    "titleJa": "正確な故障検知および診断のための説明可能な人工知能（XAI）技術：レビュー",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "製造業のセンサー統合と自動化が進む中で、深層学習ベースの故障検知・診断モデルがブラックボックス化する課題に対し、意思決定の透明性と信頼性を高める説明可能なAI（XAI）ツール・技術を概観したレビュー論文である。",
+    "whatEn": "This review explores eXplainable AI (XAI) tools and techniques for fault detection and diagnosis in sensor-integrated manufacturing, addressing the opacity of black-box deep learning models.",
+    "novel": "著者らは、人間が関与する安全重要シナリオにおいて予測精度と説明可能性のバランスを取り信頼性を向上させるため、故障検知・診断文脈における多様なXAI手法の役割・現状の限界・将来課題を整理した点を貢献としている。",
+    "novelEn": "The authors review diverse XAI methodologies specifically for industrial fault detection and diagnosis, examining transparency in human-in-the-loop critical scenarios, current limitations, and directions for balancing explainability with accuracy.",
+    "method": "製造業の故障検知・診断におけるブラックボックスMLモデルの課題を軸に、多様なXAI手法の分類と適用役割、現行の制約、および精度と説明可能性の両立に向けた将来研究の方向性を文献レビューとして整理している。",
+    "methodEn": "It surveys XAI methodologies applied to industrial fault detection and diagnosis, analyzing transparency mechanisms, current limitations, and research directions for balancing performance and trustworthiness.",
+    "validation": "レビュー論文であるため独自の実験評価やベンチマーク数値は報告されておらず、既存XAI技術の特徴・課題・将来展望の整理が中心となっている。",
+    "validationEn": "As a review paper, it synthesizes existing XAI techniques, limitations, and future directions rather than reporting new experimental benchmarks.",
+    "discussion": "アブストラクトには、取り上げられた個別のXAI手法名や産業データセット、および具体的な制約事項の列挙は含まれていない。",
+    "discussionEn": "The abstract outlines the review's scope without listing specific XAI algorithms, industrial datasets, or detailed technical limitations.",
+    "abstractJa": "製造業がセンサー統合と自動化によって進展するにつれ、機械学習における深層学習モデルの不透明な性質は故障検知および診断における重大な課題となっている。そして人工知能（AI）が提供し得る予測的知見にもかかわらず、高度な機械学習エンジンは依然としてブラックボックスのままであることが多い。本稿では、この文脈における説明可能なAI（eXplainable AI：XAI）のツールおよび技術をレビューする。特に人間が関与する重要なシナリオにおいて、AIの意思決定を透明化する上での役割に焦点を当てて様々なXAI方法論を探究する。また、重要な産業用途向けのAIアプリケーションの文脈で信頼性を向上させつつ、説明可能性とモデル性能のバランスをとることを目指す現在の限界と潜在的な将来研究についても議論する。",
+    "nextReads": [
+      {
+        "label": "Explainable Artificial Intelligence for Fault Diagnosis: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": "1705.07874"
+      },
+      {
+        "label": "Explainable Anomaly Detection: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2404.11429v1": {
+    "titleJa": "CarcassFormer：家禽枝肉の欠陥の同時局在化・セグメンテーション・分類のためのエンドツーエンドTransformerベース・フレームワーク",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "CarcassFormer",
+    "datasets": [],
+    "what": "食品産業における家禽枝肉の品質検査を自動化するため、欠陥の位置特定・領域セグメンテーション・分類を単一のTransformerベースモデルで同時に実行するエンドツーエンド枠組みCarcassFormerを提案する研究である。",
+    "whatEn": "This study introduces CarcassFormer, an end-to-end Transformer-based framework that simultaneously localizes, segments, and classifies poultry carcass defects in automated food quality inspection.",
+    "novel": "著者らは、熟練検査員に頼らず生産・輸送中の福祉問題や加工設備の不具合に起因する多様な欠陥を解析でき、羽毛などの微細ディテールを捉えつつ検出・セグメンテーション・分類を同時実行するエンドツーエンドTransformerフレームワークと7,321枚の新規データセットを構築した点を主張している。",
+    "novelEn": "The authors present CarcassFormer as an end-to-end Transformer unifying detection, segmentation, and classification of welfare- and equipment-induced poultry defects while capturing fine details like feathers, benchmarked on a newly acquired 7,321-image dataset.",
+    "method": "視覚表現を抽出するTransformerベースアーキテクチャを核に、画像内の単一・複数の枝肉および欠陥の局在化・セグメンテーション・分類をエンドツーエンドで同時実行する。",
+    "methodEn": "Built on a Transformer architecture, CarcassFormer extracts visual representations to jointly perform object detection, instance segmentation, and defect classification across single- and multi-carcass images.",
+    "validation": "単一・複数枝肉を含む7,321枚の画像データセットを用いた定量実験で、AP、AP@50、AP@75などの指標において既存の最先端手法を一貫して上回り、定性的にも羽毛などの細部や高精度な領域抽出を示したと報告している（モデル・コードは公開）。",
+    "validationEn": "Quantitative experiments on the 7,321-image dataset reportedly show CarcassFormer consistently outperforming SOTA methods across AP, AP@50, and AP@75, with pretrained models and code released.",
+    "discussion": "アブストラクトには具体的なAP数値や比較ベースライン手法名、処理速度（FPS）、およびデータセット自体の公開範囲や照明・工場環境差に関する制約事項は記載されていない。",
+    "discussionEn": "The abstract omits exact AP values, baseline method names, inference speed (FPS), and explicit constraints regarding dataset availability or cross-plant generalization.",
+    "abstractJa": "食品産業において、加工中の家禽枝肉の品質評価は極めて重要な工程である。本研究は、熟練労働者や検査員の関与を必要とせずに枝肉品質の評価を自動化するための効果的なアプローチを提案する。提案システムは機械学習（ML）およびコンピュータビジョン（CV）技術に基づいており、自動化された欠陥検出および枝肉品質評価を可能にする。この目的のため、CarcassFormerと呼ばれるエンドツーエンドのフレームワークを導入する。これは、家禽枝肉の欠陥を同時に検出、セグメンテーション、および分類しながら視覚表現を効果的に抽出するよう設計されたTransformerベースのアーキテクチャ上に構築されている。我々の提案フレームワークは、生産や輸送時の福祉上の問題に起因する不完全性だけでなく、加工工場のスタッナー、湯漬け機、脱羽機、およびその他の設備の不具合による欠陥も分析できる。本フレームワークをベンチマークするため、画像あたり単一および複数の枝肉の双方を含む7,321枚の画像データセットを新たに取得した。本研究では、分類、検出、およびセグメンテーションのすべてのタスクについて、CarcassFormerシステムの性能を他の最先端（SOTA）アプローチと比較する。広範な定量実験を通じて、我々のフレームワークは既存手法を一貫して上回り、AP、AP@50、AP@75などの様々な評価指標にわたって顕著な改善を示した。さらに、定性的な結果は、羽毛を含む微細なディテールを捉え、高い精度で枝肉を正確に局在化・セグメンテーションするCarcassFormerの強みを際立たせている。さらなる研究と協力を促進するため、CarcassFormerの事前学習済みモデルおよびソースコードは研究目的で https://github.com/UARK-AICV/CarcassFormer にて公開されている。",
+    "nextReads": [
+      {
+        "label": "End-to-End Object Detection with Transformers (2020)",
+        "id": "2005.12872"
+      },
+      {
+        "label": "Masked-attention Mask Transformer for Universal Image Segmentation (2022)",
+        "id": "2112.01527"
+      },
+      {
+        "label": "Automated Poultry Defect Detection Using Computer Vision (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2404.11350v3": {
+    "titleJa": "正則化・信頼度最小化・選択的推論によるベイジアン学習の較正",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "SCBNN-OCM",
+    "datasets": [],
+    "what": "分布内（ID）入力に対する予測信頼度の正確な較正（calibration）と分布外（OOD）入力の検知を両立するため、変分推論ベースのベイジアン学習に較正正則化・OOD信頼度最小化・選択的較正を段階的に統合したSCBNN-OCMを提案する研究である。",
+    "whatEn": "This paper extends variational-inference Bayesian learning into Selective CBNN-OCM (SCBNN-OCM) by integrating calibration regularization, out-of-distribution (OOD) confidence minimization, and selective calibration.",
+    "novel": "著者らは、計算制約やモデル誤特定により実用的なベイジアンアンサンブルが必ずしも較正を改善できない課題に対し、較正正則化（CBNN）とOOD信頼度最小化（OCM）を相乗的に機能させる選択的較正（SCBNN-OCM）を統合した点を主張している。",
+    "novelEn": "Addressing why practical Bayesian ensembles often fail to improve calibration, the authors claim novelty in synergistically combining calibration-regularized VI (CBNN), OOD confidence minimization (OCM), and selective calibration (SCBNN-OCM).",
+    "method": "変分推論（VI）に基づくベイジアン学習に対し、まずID較正を改善する較正正則化（CBNN）を導入し、次にOOD検知向けの信頼度最小化（OCM）を組み込んでCBNN-OCMを構成した上で、さらに十分な較正性能が見込めない入力を棄却する選択的較正を統合してSCBNN-OCMを構築する。",
+    "methodEn": "Starting from variational-inference Bayesian learning, the scheme sequentially adds calibration regularization (CBNN), OOD confidence minimization (OCM), and selective inference that rejects inputs predicted to have insufficient calibration.",
+    "validation": "頻度論的学習手法およびベイジアン学習手法と比較した数値実験により、SCBNN-OCMが既存最先端アプローチと比較して最良のIDおよびOOD性能を達成したことが報告されている。",
+    "validationEn": "Numerical results comparing frequentist and Bayesian methods reportedly show SCBNN-OCM achieves the best ID and OOD performance relative to state-of-the-art approaches.",
+    "discussion": "アブストラクトで明示されている通り、SCBNN-OCMが最良のID・OOD性能を達成する代償として、十分な数の入力を棄却（reject）する必要があるというトレードオフが存在する。なお、具体的データセット名や棄却率の数値は記載がない。",
+    "discussionEn": "As explicitly noted in the abstract, SCBNN-OCM attains superior ID and OOD performance at the cost of rejecting a sufficiently large number of inputs; specific datasets and rejection rates are not listed.",
+    "abstractJa": "工学などの分野における人工知能（AI）モデルの応用は、AIの判断の信頼性を定量化することが困難であるという既知の問題によって制限されている。適切に較正（calibrate）されたAIモデルは、分布内（ID）入力に対する自身の精度を正しく報告しつつ、分布外（OOD）入力の検知も可能にしなければならない。較正を改善する従来型アプローチはベイジアンアンサンブルの適用である。しかし、計算上の制約やモデルの誤特定（misspecification）により、実用的なアンサンブル戦略は必ずしも較正を向上させない。本稿では、ID性能向上のための較正正則化、OOD検知のための信頼度最小化、および較正正則化と信頼度最小化の相乗的な利用を保証する選択的較正（selective calibration）を統合した、変分推論（VI）ベースのベイジアン学習の拡張を提案する。このスキームは、まず較正正則化付きベイジアン学習（CBNN）を導入し、次に分布外信頼度最小化（OCM）を組み込んでCBNN-OCMを得て、最後に選択的較正も統合して選択的CBNN-OCM（SCBNN-OCM）を生成することで段階的に構築される。選択的較正は、較正性能が不十分であると予想される入力を棄却する。数値結果は、頻度論的学習手法およびベイジアン学習手法の双方によって達成されるID精度、ID較正、およびOOD較正の間のトレードオフを示している。主な結論として、SCBNN-OCMは、十分に多くの入力を棄却することと引き換えに、既存の最先端アプローチと比較して最良のIDおよびOOD性能を達成することが確認された。",
+    "nextReads": [
+      {
+        "label": "On Calibration of Modern Neural Networks (2017)",
+        "id": "1706.04599"
+      },
+      {
+        "label": "Weight Uncertainty in Neural Networks (2015)",
+        "id": "1505.05424"
+      },
+      {
+        "label": "Selective Classification for Deep Neural Networks (2017)",
+        "id": "1705.08500"
+      }
+    ]
+  },
+  "2404.11326v5": {
+    "titleJa": "SCL：リモートセンシング変化検知のための単一時点マルチモーダル対照学習によるドメイン汎化に向けて",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "変化検知",
+    "taskEn": "Change Detection",
+    "proposedMethod": "SCL",
+    "datasets": [],
+    "what": "リモートセンシングの変化検知・異常検知において、対象データセットでの学習やペアのラベル付きデータなしにドメイン汎化を実現するため、視覚言語事前学習モデルに基づく単一時点マルチモーダル対照学習基盤モデルSCLを提案する研究である。",
+    "whatEn": "This paper proposes SCL, a Single-temporal multimodal Contrastive Learning foundation model based on vision-language pre-training for remote sensing change detection without training on the target dataset or requiring paired labeled data.",
+    "novel": "著者らは、ドメイン固有設計と大量のペア教師データ依存によりデータセット間汎化が乏しかった従来手法に対し、動的テキスト・視覚コンテキスト最適化（DTCO）と制御可能生成による単一時点学習戦略（SAIN）を組み合わせて対象データセット無学習での高い変化検知汎化性を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in overcoming paired-label dependency and poor cross-dataset generalization via a Dynamic Text-vision Context Optimization (DTCO) prompt-learning module and a controllable generation Single-temporal training strategy (SAIN).",
+    "method": "視覚言語事前学習モデルを基盤として単一時点マルチモーダル対照学習（SCL）を構築し、テキストと視覚の文脈学習を高めるDynamic Text-vision Context Optimization（DTCO）モジュールと、ペアのラベルなしで既存の単一時点画像から制御可能生成を通じて学習するSAIN戦略を導入して対象データセット無学習で変化検知を行う。",
+    "methodEn": "Built on a vision-language pre-trained model, SCL introduces DTCO for prompt-based text-vision context learning and the SAIN strategy using controllable generation on single-temporal images to train without paired labels, generalizing to unseen target datasets.",
+    "validation": "様々な実世界変化検知データセットでの広範な実験において、評価設定下で既存の最先端手法を上回る優れた性能と汎化性を実証したと報告しており、コードも公開されている。",
+    "validationEn": "Extensive experiments on various real-world change detection datasets reportedly show SCL outperforms state-of-the-art methods under the evaluated settings, with code publicly released.",
+    "discussion": "アブストラクトには評価に用いた具体的なリモートセンシングデータセット名や定量数値、および生成画像の品質や大規模変化・季節変化による誤検知に関する制約事項の記載はない。",
+    "discussionEn": "The abstract does not list specific remote sensing dataset names, numerical metrics, or explicit limitations such as sensitivity to seasonal illumination shifts or synthetic generation fidelity.",
+    "abstractJa": "近年、CNNおよびTransformerに基づく変化検知および異常検知モデルは、ペアデータに基づく様々なデータセットで顕著な成功を収めている。しかし、そのような手法のほとんどはドメイン固有の設計によりデータセット間の汎化性能が限られており、通常は大量のペアのラベル付きデータに依存している。本稿では、視覚言語事前学習モデルに基づき、対象データセット上での学習を行わずに変化検知を実現する単一時点マルチモーダル対照学習（Single-temporal multimodal Contrastive Learning：SCL）基盤モデルを導入する。モデルのテキスト情報と視覚情報のコンテキスト学習能力をさらに高めるため、プロンプト学習用のDynamic Text-vision Context Optimization（DTCO）モジュールを提案する。同時に、既存手法のデータ依存性の問題に対処するため、制御可能な生成および単一時点学習戦略（SAIN）を導入する。これにより、ペアのラベルを必要とせずに大量の既存の単一時点画像を用いてモデルを学習させることが可能になる。様々な実世界の変化検知データセットにおける広範な実験により、評価設定の下で最先端手法を上回るSCLの優れた性能と汎化性が実証された。コードは https://github.com/Kane-Du/scl-cd.git で公開されている。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "ChangeCLIP: Remote Sensing Change Detection with Vision-Language Models (2023)",
+        "id": null
+      },
+      {
+        "label": "A Transformer-Based Siamese Network for Remote Sensing Change Detection (2022)",
+        "id": "2103.00208"
+      }
+    ]
+  }
+}

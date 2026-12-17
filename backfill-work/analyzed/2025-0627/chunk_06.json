@@ -1,0 +1,278 @@
+{
+  "2506.18220v1": {
+    "titleJa": "NVIDIA Jetson Nano上の網膜眼底画像異常検知のための異種アーキテクチャ間知識蒸留（KD）",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "網膜画像異常分類・蒸留",
+    "taskEn": "Retinal Fundus Classification & Distillation",
+    "proposedMethod": "Cross-Architecture KD (I-JEPA ViT -> CNN via PCA/GL Projectors)",
+    "datasets": [],
+    "what": "医療資源の乏しい地域でエッジ展開できる網膜疾患トリアージを目指し、I-JEPA自己教師あり事前学習済みViT教師モデル（4クラス分類）からPCA・GLプロジェクタとマルチビュー頑健学習で軽量CNN生徒モデルへ蒸留し、Jetson Nano展開を見据えた手法を提案している。",
+    "whatEn": "Develops a cross-architecture knowledge distillation framework compressing an I-JEPA-pretrained ViT teacher (4-class retinal fundus classification) into a lightweight CNN student for edge devices like NVIDIA Jetson Nano using PCA and GL projectors.",
+    "novel": "著者らは、大容量のI-JEPA事前学習済みViT教師モデルからエッジ向けCNN生徒モデルへの異種アーキテクチャ間知識蒸留（KD）において、Partitioned Cross-Attention（PCA）プロジェクタ、Group-Wise Linear（GL）プロジェクタ、およびマルチビュー頑健学習法を統合し、パラメータを97.4%削減しつつ教師診断性能の約93%を保持した点を主張している。",
+    "novelEn": "The authors claim novelty in distilling an I-JEPA-pretrained ViT teacher into a CNN student via Partitioned Cross-Attention (PCA) and Group-Wise Linear (GL) projectors with multi-view robust training, retaining ~93% of teacher diagnostic performance with 97.4% fewer parameters.",
+    "method": "I-JEPA自己教師あり学習で事前学習した大容量ViT教師モデルを正常・糖尿病網膜症・緑内障・白内障の4クラス分類に学習した上で、Partitioned Cross-Attention（PCA）プロジェクタ、Group-Wise Linear（GL）プロジェクタ、およびマルチビュー頑健学習手法から成る枠組みでNVIDIA Jetson Nano等のエッジ向けCNN生徒モデルへ知識蒸留している。",
+    "methodEn": "Trains an I-JEPA-pretrained ViT teacher on 4-class fundus diagnosis (Normal, Diabetic Retinopathy, Glaucoma, Cataract) and distills it into an edge-ready CNN student using PCA and GL projectors plus multi-view robust training.",
+    "validation": "教師モデルは生徒モデルより97.4%多くのパラメータを持つ一方、生徒モデルは89%の分類精度を達成して教師モデルの診断性能の約93%を保持し、ViTの精度を保った圧縮に成功したと報告している（具体的眼底データセット名・Jetson Nano実測FPSは記載なし）。",
+    "validationEn": "Reports that with 97.4% fewer parameters than the ViT teacher, the CNN student achieves 89% classification accuracy, retaining roughly 93% of the teacher's diagnostic performance (specific fundus dataset names and Jetson Nano latency figures are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した眼底画像データセット名、生徒・教師双方の正確なパラメータ数やJetson Nano実機での推論レイテンシ・消費電力実測値、および4クラス外の未知網膜疾患検知の可否についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, fundus dataset names, measured Jetson Nano latency/power benchmarks, or handling of unseen ocular anomalies outside the four classes.",
+    "abstractJa": "網膜疾患の早期かつ正確な特定は視力低下を食い止める上で極めて重要であるが、低資源環境では信頼できる診断機器へのアクセスがしばしば限られている。本プロジェクトは、異種アーキテクチャ間知識蒸留（cross-architecture knowledge distilling）を用いて軽量でエッジデバイスへ展開可能な疾患分類器を開発することで、この課題の解決を提案する。まず、I-JEPA自己教師あり学習で事前学習された大容量のVision Transformer（ViT）教師モデルを訓練し、眼底画像を正常（Normal）、糖尿病網膜症（Diabetic Retinopathy）、緑内障（Glaucoma）、および白内障（Cataract）の4クラスに分類する。NVIDIA Jetson Nanoなどの資源制限条件での展開に向けてモノのインターネット（IoT）の視点を保ちながら、CNNベースの生徒モデルへと圧縮した。これは、Partitioned Cross-Attention（PCA）プロジェクタ、Group-Wise Linear（GL）プロジェクタ、およびマルチビュー頑健学習法を含む新規フレームワークを用いて達成された。教師モデルは生徒モデルよりも97.4%多くのパラメータを有しているが、生徒モデルは89%の分類精度を達成し、教師モデルの診断性能の約93%を保持している。臨床分類挙動の保持は、精度を維持しつつViTを圧縮するという本手法の当初の目的を裏付けている。本研究は、資源が乏しい地域における網膜疾患のためのスケーラブルなAI駆動トリアージ・ソリューションの一例となる。",
+    "nextReads": [
+      {
+        "label": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (I-JEPA) (2023)",
+        "id": "2301.08243"
+      },
+      {
+        "label": "Clinician-Friendly Foundation Models for Ophthalmic Image Diagnostics (GlobeReady) (2025)",
+        "id": "2504.15928"
+      },
+      {
+        "label": "Knowledge Distillation and Enhanced Subdomain Adaptation Using GCN (2025)",
+        "id": "2501.07173"
+      }
+    ]
+  },
+  "2506.18114v1": {
+    "titleJa": "IoTにおける早期侵入検知のための動的・時間的位置符号化",
+    "domain": "structured",
+    "setting": null,
+    "task": "早期IoT侵入検知",
+    "taskEn": "Early IoT Intrusion Detection",
+    "proposedMethod": "EIDS (Dynamic Temporal Positional Encodings)",
+    "datasets": [
+      "CICIoT2023"
+    ],
+    "what": "ネットワークトラフィックの時間的特性を見落としがちな従来IDSを改善するため、ネットワークフローのタイムスタンプを活用して系列構造と悪意あるタイミング不規則性の双方を捉える動的・時間的位置符号化を備えたTransformerベース早期侵入検知システム（EIDS）を提案している。",
+    "whatEn": "Proposes EIDS, a Transformer-based Early Intrusion Detection System for IoT incorporating dynamic temporal positional encodings over network flow timestamps and data augmentation, outperforming baselines in accuracy and earliness on CICIoT2023.",
+    "novel": "著者らは、固定的な系列順序のみを扱う従来IDSに対してネットワークフローのタイムスタンプに基づく動的・時間的位置符号化（dynamic temporal positional encodings）をTransformerに組み込み、データ拡張パイプラインと併せて脅威の早期検知（earliness）・高精度・IoTデバイス上での低遅延省メモリ推論を両立した点を主張している。",
+    "novelEn": "The authors claim novelty in integrating dynamic temporal positional encodings derived from flow timestamps into a Transformer EIDS alongside a data augmentation pipeline, boosting both detection earliness and edge deployability.",
+    "method": "ネットワークフローのタイムスタンプを活用する動的・時間的位置符号化をTransformerベースの早期侵入検知システム（EIDS）に組み込むことでフロー系列構造とタイミング異常の双方を捕捉し、さらにモデル頑健性を高めるデータ拡張パイプラインを導入している。",
+    "methodEn": "Integrates dynamic temporal positional encodings computed from network flow timestamps into a Transformer EIDS architecture, paired with a data augmentation pipeline for IoT robustness.",
+    "validation": "CICIoT2023データセットでの評価により精度および早期検知性（earliness）の双方で既存モデルを上回り、さらに資源制約のあるIoTデバイス上での低遅延推論と最小限メモリフットプリントによるリアルタイム実行可能性を実証したと報告している（具体的数値は記載なし）。",
+    "validationEn": "Evaluated on CICIoT2023, outperforming existing models in accuracy and earliness while demonstrating low-latency, minimal-memory inference on constrained IoT hardware (exact numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用したIoT実機の機種名、学習データのラベル使用前提、および定量的な精度・F1・早期検知時間・レイテンシ数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, target IoT hardware specs, training label setup, or quantitative accuracy, earliness, and latency measurements.",
+    "abstractJa": "モノのインターネット（IoT）の急速な拡大は重大なセキュリティ課題をもたらしており、効率的で適応的な侵入検知システム（IDS）を必要としている。従来のIDSモデルはネットワークトラフィックの時間的特性を見落とすことが多く、早期の脅威検知における有効性を制限していた。我々は、計算効率を維持しながら検知精度を高めるために動的・時間的位置符号化（dynamic temporal positional encodings）を組み込んだ、Transformerベースの早期侵入検知システム（EIDS）を提案する。ネットワークフローのタイムスタンプを活用することにより、本アプローチは系列構造と悪意ある挙動を示唆するタイミングの不規則性の双方を捉える。さらに、モデルの頑健性を向上させるためのデータ拡張パイプラインを導入する。CICIoT2023データセット上で評価した結果、本手法は精度および早期性（earliness）の双方において既存モデルを上回った。さらに、資源制約のあるIoTデバイス上で低遅延推論および最小限のメモリフットプリントを達成し、リアルタイムでの実現可能性を実証している。",
+    "nextReads": [
+      {
+        "label": "CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment (2023)",
+        "id": null
+      },
+      {
+        "label": "FLARE: Feature-based Lightweight Aggregation for Robust Evaluation of IoT Intrusion Detection (2025)",
+        "id": "2504.15375"
+      },
+      {
+        "label": "Research on CNN-BiLSTM Network Traffic Anomaly Detection Model Based on MindSpore (2025)",
+        "id": "2504.21008"
+      }
+    ]
+  },
+  "2506.18046v2": {
+    "titleJa": "TAB：時系列異常検知手法の統一ベンチマーク評価",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知ベンチマーク",
+    "taskEn": "Time Series Anomaly Detection Benchmark",
+    "proposedMethod": "TAB",
+    "datasets": [
+      "TAB"
+    ],
+    "what": "データセット・実験設定・評価プロトコルの不備を解消して公平かつ再現可能な比較を可能にするため、29の公開多変量データセットと1,635本の1変量時系列を包含し、非学習・ML・DL・LLM・時系列事前学習モデルを自動評価する統一ベンチマークTABを提案している。",
+    "whatEn": "Introduces TAB, a unified time series anomaly detection benchmark spanning 29 public multivariate datasets and 1,635 univariate time series with an automated evaluation pipeline covering non-learning, ML, DL, LLM-based, and pretrained TSAD methods.",
+    "novel": "著者らは、既存の時系列異常検知（TSAD）評価プロトコルの欠陥を是正するため、（1）多様な領域の29多変量データセット＋1,635単変量時系列の収録、（2）非学習・従来ML・深層学習・LLMベース・時系列事前学習手法の網羅、（3）公平・容易な統一自動評価パイプラインを一体化したTABを公開した点を貢献としている。",
+    "novelEn": "The authors contribute TAB unifying 29 multivariate datasets and 1,635 univariate series across five TSAD method families (including LLM and pretrained models) under a standardized automated evaluation pipeline.",
+    "method": "多様な領域から29の公開多変量データセットおよび1,635本の単変量時系列を統合した上で、非学習手法、古典機械学習、深層学習、LLMベース手法、および時系列事前学習モデルを含む幅広いTSAD手法群を統一・自動化された評価パイプライン上で実行・比較している。",
+    "methodEn": "Standardizes 29 public multivariate datasets and 1,635 univariate series into an automated evaluation pipeline benchmarking non-learning, classical ML, deep learning, LLM-based, and pretrained TSAD methods.",
+    "validation": "TABを用いて既存の多様なTSAD手法を評価・報告し、手法群の性能特性に関する深い洞察を提供するとともに全データセットおよびコードをGitHubで公開したと述べている（具体的勝者モデルやスコア数値はアブストラクトに記載なし）。",
+    "validationEn": "Reports comprehensive evaluations of existing TSAD methods on TAB and releases all datasets and code publicly (specific top-performing models and numerical scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、評価に採用した異常検知指標（Range-AUC、VUS、PA-F1等）の選定詳細、および各種手法間の具体的性能順位や知見の要約は記載されていない。",
+    "discussionEn": "The abstract does not specify limitations, exact TSAD evaluation metrics chosen (e.g., VUS-PR vs. F1), or specific method rankings observed on TAB.",
+    "abstractJa": "時系列異常検知（TSAD）は金融、交通、医療など多くの領域で重要な役割を果たしている。現実世界の計測が進むにつれより多くの時系列データが利用可能になり、TSADへの需要も高まっている。多くのTSAD手法がすでに存在するものの、新しくより優れた手法が依然として望まれている。しかし、効果的な進歩は、新しい手法を評価し既存手法と比較するための信頼できる手段が利用可能であるかどうかにかかっている。我々は、データセット、実験設定、およびプロトコルに関連する現行評価手順の欠陥に対処する。具体的には、TABと呼ばれる新たな時系列異常検知ベンチマークを提案する。第一に、TABは多様なデータセット上でのより包括的な評価を促進するため、異なる領域からの29の公開多変量データセットおよび1,635本の1変量時系列を包含している。第二に、TABは非学習手法、機械学習、深層学習、LLMベース手法、および時系列事前学習手法を含む多様なTSAD手法をカバーしている。第三に、TABはTSAD手法の公平かつ容易な評価を可能にする統一的・自動化された評価パイプラインを備えている。最後に、TABを採用して既存のTSAD手法を評価してその結果を報告し、これによりこれら手法の性能に関するより深い洞察を提供する。さらに、すべてのデータセットおよびコードは https://github.com/decisionintelligence/TAB で公開されている。",
+    "nextReads": [
+      {
+        "label": "mTSBench: Benchmarking Multivariate Time Series Anomaly Detection and Model Selection at Scale (2025)",
+        "id": "2506.21550"
+      },
+      {
+        "label": "Time Series Foundational Models: Their Role in Anomaly Detection and Prediction (2024)",
+        "id": "2412.19286"
+      },
+      {
+        "label": "TSB-AD / Unraveling Time-Series Anomaly Detection Benchmarks (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2506.19871v1": {
+    "titleJa": "敵対的生成ネットワークに基づく医療保険請求不正検知への攻撃手法",
+    "domain": "structured",
+    "setting": null,
+    "task": "保険不正検知への敵対的攻撃",
+    "taskEn": "Adversarial Attack on Insurance Fraud Detection",
+    "proposedMethod": "Black-Box GAN Claim Attack",
+    "datasets": [],
+    "what": "標準化された防御機構を欠く医療保険請求不正検知AIシステムの脆弱性を検証するため、学習データや内部モデル知識なしに実保険記録・請求を微修正して正当な請求と誤分類させるGANベースのブラックボックス敵対的攻撃手法を提案している。",
+    "whatEn": "Proposes a black-box GAN-based adversarial attack against medical insurance claim fraud detection systems, subtly modifying real insurance claims without training-data or model-internal knowledge to achieve a 99% attack success rate (ASR).",
+    "novel": "著者らは、高い不正検知精度を持つ既存の保険不正検知モデルであっても標準化された敵対的防御を欠いている点に着目し、学習データやモデル内部情報に一切アクセスしないブラックボックス環境下でのGANベース改変により99%という高い攻撃成功率（ASR）で検知回避が可能であることを実証した点を主張している。",
+    "novelEn": "The authors show that without access to training data or internal model details, subtle GAN-crafted claim perturbations achieve a 99% attack success rate against AI insurance fraud detectors.",
+    "method": "敵対的生成ネットワーク（GAN）を用いて実際の保険記録および請求データに微細な修正を加えることで、元の不正検知システムの学習データや内部パラメータを知らないまま、不正請求を正当な請求と誤分類させる敵対的サンプルを生成している。",
+    "methodEn": "Uses a Generative Adversarial Network (GAN) to subtly perturb real medical insurance records and claims in a black-box setting so fraud detectors classify fraudulent claims as legitimate.",
+    "validation": "実験の結果、学習データや内部モデル詳細の知識を持たない攻撃者が、不正な請求を正当と誤分類させるサンプルを99%の攻撃成功率（ASR）で生成できることを示したと報告している（使用データセット名や標的検知モデル名は記載なし）。",
+    "validationEn": "Reports a 99% attack success rate (ASR) in causing fraudulent claims to be misclassified as legitimate without training-data or internal model access (dataset names and target detector architectures are omitted in the abstract).",
+    "discussion": "本論文は保険不正検知器の脆弱性を示す敵対的攻撃研究であり、具体的な防衛手法の実装評価、使用した医療保険データセットの詳細、および現実的な業務制約（整合性チェックや制約付き表形式特徴の不変条件）下での攻撃成立性についてはアブストラクトに記載されていない。",
+    "discussionEn": "This is an adversarial attack study rather than a detector defense; dataset specifications, target fraud models, and domain validity constraints on modified tabular insurance fields are omitted in the abstract.",
+    "abstractJa": "保険不正検知は現代の保険サービスにおける極めて重要な進歩であり、管理を強化し不正を防ぐための知的かつデジタル化された監視を提供している。これは保険システムの安全性と効率性を確保する上で不可欠である。AIおよび機械学習アルゴリズムは不正請求の検知において強い性能を実証しているものの、標準化された防御機構が存在しないため、現行システムは新興の敵対的脅威に対して脆弱なままとなっている。本論文では、不正検知システムに対して敵対的攻撃を実行するGANベースのアプローチを提案する。我々の結果は、学習データや内部モデルの詳細に関する知識を持たない攻撃者であっても、99%の攻撃成功率（ASR）で正当（legitimate）として分類される不正事例を生成できることを示している。実際の保険記録および請求を巧妙に修正することにより、敵対者は不正リスクを大幅に増大させ、侵害された検知システムを迂回する可能性がある。これらの知見は、異なる保険システムの安定性と信頼性を確保するため、敵対的操作に対する保険不正検知モデルの頑健性を高める緊急の必要性を強調している。",
+    "nextReads": [
+      {
+        "label": "Unveiling the Threat of Fraud Gangs to Graph Neural Networks (MonTi) (2024)",
+        "id": "2412.18370"
+      },
+      {
+        "label": "Toward Realistic Adversarial Attacks in IDS: A Novel Feasibility Metric (TFS) (2025)",
+        "id": "2504.08480"
+      },
+      {
+        "label": "Adversarial Attacks on Tabular Machine Learning Models: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2506.17824v1": {
+    "titleJa": "産業制御システムにおける異常検知のための量子ハイブリッドサポートベクターマシン",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "量子異常検知・ICSセキュリティ",
+    "taskEn": "Quantum-Hybrid SVM for ICS Anomaly Detection",
+    "proposedMethod": "Quantum-Hybrid SVM (QSVM)",
+    "datasets": [],
+    "what": "重要インフラの産業制御システム（ICS）におけるサイバーフィジカル異常検知のため、3つの代表的CPSデータセット上で量子ハイブリッドサポートベクターマシン（QSVM）のパラメータ化と実機IBMQハードウェアに基づくノイズ影響・カーネルターゲット整合性を調査している。",
+    "whatEn": "Investigates parameterized Quantum-Hybrid Support Vector Machines (QSVMs) across three CPS datasets for Industrial Control System (ICS) anomaly detection, reporting 13.3% higher F1, 91.023% kernel-target alignment gain, and 0.98% max kernel error under IBMQ noise.",
+    "novel": "著者らは、3つの代表的CPSデータセットにおいてQSVMが古典的カーネル手法より13.3%高いF1スコアと91.023%のカーネル・ターゲット整合性（kernel-target alignment）向上を達成し、実IBMQハードウェアに基づくノイズシミュレーションでもカーネル誤差最大0.98%・分類指標低下平均1.57%にとどまり「量子優位性」の可能性を示した点を主張している。",
+    "novelEn": "The authors report 13.3% higher F1 and 91.023% improved kernel-target alignment over classical kernels across three CPS benchmarks, while showing IBMQ hardware noise introduces only 0.98% max kernel error and 1.57% average metric drop.",
+    "method": "3つの代表的なサイバーフィジカルシステム（CPS）データセットを用いて量子ハイブリッドサポートベクターマシン（QSVM）のパラメータ化を行い、古典カーネル法とのF1スコアおよびカーネル・ターゲット整合性（kernel-target alignment）比較、ならびに実際のIBMQハードウェア特性に基づくノイズシミュレーション評価を実施している。",
+    "methodEn": "Parameterizes Quantum-Hybrid SVMs (QSVMs) on three CPS datasets, evaluating F1-score, kernel-target alignment against classical kernels, and robustness under realistic IBMQ hardware noise simulations.",
+    "validation": "実験の結果、QSVMは従来の古典カーネル手法と比較してF1スコアで13.3%上回り、カーネル・ターゲット整合性でも91.023%の向上を示した。またIBMQ実機ベースのノイズシミュレーションではQSVMカーネル誤差が最大0.98%、分類指標の平均低下も1.57%にとどまったと報告している。",
+    "validationEn": "Outperforms classical kernel methods by 13.3% in F1-score with a 91.023% improvement in kernel-target alignment; IBMQ-based noise simulations show only 0.98% maximum kernel error and 1.57% average metric degradation.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用した3つのCPSデータセット名（SWaT・WADI等）や次元圧縮手法、QSVMが1クラスSVMか2クラス教師ありSVMかの学習設定、および量子ビット数と実機実行時間スケーリングについての詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify limitations, the three CPS dataset names, feature reduction/qubit counts, whether QSVM operates as one-class or supervised binary SVM, or quantum circuit execution latency.",
+    "abstractJa": "産業制御システム（ICS）によって取得される機微データは、多くの重要インフラの安全性と完全性において大きな役割を果たしている。機械学習を用いた異常または悪意あるデータの検知、すなわち異常検知（AD）は、サイバーフィジカルセキュリティの不可欠な構成要素の一つである。量子カーネルベースの機械学習手法は、量子計算の高度に表現力豊かで効率的な特徴空間を活用することにより複雑な異常挙動を特定する上で有望性を示している。本研究は、サイバーフィジカルシステム（CPS）の3つの人気データセットを用いた量子ハイブリッドサポートベクターマシン（QSVM）のパラメータ化に焦点を当てる。結果は、QSVMが従来の古典的カーネル手法を上回り、13.3%高いF1スコアを達成することを実証している。さらに本研究は、実際のIBMQハードウェアに基づくシミュレーションを用いてノイズを調査し、QSVMカーネルにおける最大誤差がわずか0.98%であることを明らかにした。この誤差による分類指標の低下は平均で1.57%にとどまる。さらに本研究は、QSVMが古典的手法と比較してカーネル・ターゲット整合性（kernel-target alignment）において91.023%の向上を示すことを見出し、重要インフラ向け異常検知における潜在的な「量子優位性」を示唆している。この取り組みは、QSVMがICSの異常検知において実質的な利点を提供し、最終的に重要インフラの安全性と完全性を高め得ることを示している。",
+    "nextReads": [
+      {
+        "label": "An Efficient Quantum One-Class Support Vector Machine for Anomaly Detection (2024)",
+        "id": "2407.20753"
+      },
+      {
+        "label": "Quantum Autoencoder for Multivariate Time Series Anomaly Detection (2025)",
+        "id": "2504.17548"
+      },
+      {
+        "label": "Quorum: Zero-Training Unsupervised Anomaly Detection using Quantum Autoencoders (2025)",
+        "id": "2504.13113"
+      }
+    ]
+  },
+  "2506.19870v1": {
+    "titleJa": "不正検知およびエネルギー市場安定性のためのAIを活用しブロックチェーンを用いた安全なエネルギー取引",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "エネルギー取引不正検知",
+    "taskEn": "P2P Energy Transaction Fraud Detection",
+    "proposedMethod": "Blockchain + AI Fraud Detection Architecture",
+    "datasets": [],
+    "what": "米国の分散型ピアツーピア（P2P）エネルギー取引市場の安全性と不正防止のため、ブロックチェーン層とAI分類層（取引不正特定）を連携させた2層システムアーキテクチャおよびLO3 EnergyやGrid+ Labsを模した120万件超の匿名化P2P取引データセットを構築している。",
+    "whatEn": "Proposes a two-layer blockchain and AI fraud-detection architecture for US peer-to-peer (P2P) energy trading markets, built around a 1.2M+ anonymized transaction dataset emulating microgrids such as LO3 Energy and Grid+ Labs.",
+    "novel": "著者らは、LO3 EnergyやGrid+ Labsの実証モデルに倣ったスマートメータ値・取引量・単価・地理・決済状態・行動統計（取引頻度や発電変動等）を含む120万件超のP2Pエネルギー取引データセットを整備し、ブロックチェーン層による取引保全とAI分類層によるエネルギー取引不正検知を統合した点を提示している。",
+    "novelEn": "The authors integrate blockchain transaction security with AI fraud classification over a 1.2M+ record P2P energy trading dataset featuring smart-meter readings, pricing, geolocation, and behavioral metrics.",
+    "method": "取引識別子・タイムスタンプ・電力量・単価・スマートメータ値・地理領域・決済状態および行動統計指標（取引頻度・発電変動性・過去価格パターン）を備える120万件超のP2Pエネルギー取引データを対象に、取引保護を担うブロックチェーン層と分散型市場でのエネルギー取引不正を識別する分類高性能AI層を統合している。",
+    "methodEn": "Couples a blockchain transaction layer with supervised ML classification models trained on 1.2M+ P2P energy transaction records (meter readings, timestamps, pricing, and behavioral rate/variability features) to detect trading fraud.",
+    "validation": "LO3 EnergyやGrid+ Labs等の米国マイクログリッドを模倣した模擬P2Pエネルギー交換ネットワークからの120万件超の匿名化取引記録を構築してAI分類モデルを適用したと述べているが、使用した具体的MLモデル名や精度・F1・AUCなどの定量数値はアブストラクトに記載されていない。",
+    "validationEn": "Describes evaluating classification-oriented ML models over 1.2M+ simulated P2P energy trading records, though specific model names and quantitative accuracy/F1/AUC metrics are omitted in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項、採用した具体的機械学習アルゴリズム名、定量的不正検知スコア、シミュレーション上の不正注入ルール、およびデータセットの公開可否についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific ML classifiers chosen, numerical fraud-detection metrics, synthetic fraud generation rules, or dataset availability.",
+    "abstractJa": "ピアツーピア（P2P）取引と分散型電力網への移行は米国のエネルギー市場を再編してきた。それにもかかわらず、このような発展は主としてエネルギー取引の安全性と真正性に関する新たな課題をもたらしている。本研究は、分散型米国エネルギー市場のための安全で知的かつ効率的なエネルギー取引システムを開発・構築することを目的とした。本研究は、分散型エネルギー市場における長年の課題――とりわけセキュリティ、不正行動検知、および市場信頼性の課題――を解決するためにブロックチェーンと人工知能（AI）の技術的威力を新たな形で連携させるものである。本研究のデータセットは、LO3 EnergyおよびGrid+ Labsによってテストされたものを含む実世界のブロックチェーンベース米国マイクログリッドを模倣した模擬ピアツーピア（P2P）エネルギー交換ネットワークからの120万件を超える匿名化エネルギー取引記録で構成されている。各記録には、取引識別子、タイムスタンプ、エネルギー量（kWh）、取引種別（買/売）、単価、プロシューマ/コンシューマ識別子（プライバシー保護のためハッシュ化）、スマートメータ読取値、地理的位置領域、および決済確認状態の詳細フィールドが含まれる。またデータセットには、取引率、エネルギー生産の変動性、および過去の価格パターンというシステム算出行動指標も含まれる。提案システムアーキテクチャは、2つの層――すなわちブロックチェーン層と人工知能（AI）層――の統合を含み、それぞれがエネルギー取引の安全性確保と市場インテリジェンス向上において固有かつ相補的な役割を果たす。本研究で用いられた機械学習モデルは、分類タスク、具体的には分散型市場におけるエネルギー取引不正の特定において確立された高い性能を考慮して特別に選定された。",
+    "nextReads": [
+      {
+        "label": "Temporal-Aware Graph Attention Network for Cryptocurrency Transaction Fraud Detection (2025)",
+        "id": "2506.21382"
+      },
+      {
+        "label": "Blockchain Meets Adaptive Honeypots: A Trust-Aware Approach to Next-Gen IoT Security (2025)",
+        "id": "2504.16226"
+      },
+      {
+        "label": "Fraud Detection in Decentralized Energy Markets Using Machine Learning (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2506.17740v1": {
+    "titleJa": "学習ベース多条件故障診断における稼働条件の役割の再考",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "多条件故障診断",
+    "taskEn": "Multi-Condition Gearbox Fault Diagnosis",
+    "proposedMethod": "Two-Stage Domain-Generalized Diagnostic Framework",
+    "datasets": [],
+    "what": "稼働条件（速度・負荷）の変動が故障特徴自体に強い影響を与える場合、従来のエンドツーエンドドメイン汎化法が逆に条件固有情報を学習して汎化性を損なう問題を実機ギアボックス実験で調査し、ドメイン汎化エンコーダと再学習戦略を組み合わせた2段階診断フレームワークを提案している。",
+    "whatEn": "Investigates how operating conditions affect fault features under variable-speed and variable-load scenarios on a real-world gearbox, finding end-to-end domain generalization can overfit condition cues, and proposes a two-stage framework pairing a domain-generalized encoder with retraining.",
+    "novel": "著者らは、これまでほとんど調べられていなかった「稼働条件が故障情報に及ぼす影響の度合い」に焦点を当て、エンドツーエンドドメイン汎化法が条件固有情報を学習してソースドメインに過学習し得る現象を実測ギアボックス上で解析した上で、ドメイン汎化エンコーダと再学習戦略による2段階診断フレームワークを提案した点を主張している。",
+    "novelEn": "The authors examine the neglected impact of operating conditions on fault signatures, showing end-to-end domain generalization can encode condition-specific cues, and propose a two-stage domain-generalized encoder plus retraining strategy.",
+    "method": "可変速度・可変負荷シナリオで既存のエンドツーエンドドメイン汎化手法の挙動を精査した上で、ドメイン汎化エンコーダ（domain-generalized encoder）に再学習戦略（retraining strategy）を組み合わせた2段階診断フレームワークを構築し、条件不変な故障特徴抽出とソースドメイン過学習の抑制を両立させている。",
+    "methodEn": "Combines a domain-generalized encoder with a second-stage retraining strategy in a two-stage framework to extract condition-invariant fault features while mitigating source-domain overfitting.",
+    "validation": "実世界のギアボックスデータセットを用いた複数の可変速度・可変負荷実験により、提案2段階診断フレームワークの有効性を検証したと報告しているが、具体的データセット名・故障種別・精度数値は記載されていない。",
+    "validationEn": "Validated across multiple variable-speed and variable-load experiments on a real-world gearbox dataset, demonstrating improved multi-condition fault diagnosis (specific dataset details and numerical accuracy scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した実機ギアボックスデータセット名・条件数、第2段階再学習時に必要となるデータやラベルの条件、および具体的な診断精度改善幅についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, gearbox dataset details, label/data assumptions during the retraining stage, or quantitative accuracy improvements.",
+    "abstractJa": "多条件故障診断は産業システムにおいて一般的であり、従来の診断アプローチに大きな課題を突きつけている。異なる稼働条件にわたるデータ分布の不一致は、ある条件下で学習されたモデルを他の条件へ適用する際にモデル性能を低下させる。近年の深層学習の進展に伴い、多条件故障診断に対処するためのパラダイムとして転移学習が故障診断分野に導入されている。これらの手法の中で、ドメイン汎化アプローチは条件不変（condition-invariant）な故障特徴を抽出することで複雑なシナリオに対処できる。多くの研究が特定の多条件シナリオにおける故障診断を検討しているものの、稼働条件が故障情報にどの程度影響するか――これは極めて重要である――はほとんど研究されてこなかった。稼働条件が故障特徴に大きな影響を与える場合、ドメイン汎化手法を直接適用するとモデルが条件固有の情報を学習してしまい、それによって全体的な汎化能力が低下する可能性がある。本論文は、実世界のギアボックスを用いた複数の実験により、変動条件下――具体的には可変速度および可変負荷シナリオ――における既存のエンドツーエンド・ドメイン汎化手法の性能を調査する。さらに、稼働条件の影響が大きいシナリオ下で故障診断性能を向上させることを目的とした2段階診断フレームワークを提案する。再学習戦略（retraining strategy）を備えたドメイン汎化エンコーダを組み込むことで、本フレームワークはソースドメインへの潜在的な過学習を緩和しつつ条件不変の故障特徴を抽出することができる。提案アプローチの有効性を検証するため、実世界のギアボックスデータセット上で複数の実験を実施している。",
+    "nextReads": [
+      {
+        "label": "Correcting Domain Shifts in Electric Motor Vibration Data for Unseen Operating Conditions (2025)",
+        "id": "2504.10661"
+      },
+      {
+        "label": "Multi-output Classification Framework and Frequency Layer Normalization for Compound Fault Diagnosis (2025)",
+        "id": "2504.11513"
+      },
+      {
+        "label": "Domain Generalization in Machinery Fault Diagnosis: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2506.17633v2": {
+    "titleJa": "フューショット分布外検知のための適応的マルチプロンプト対照ネットワーク",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "フューショット分布外検知",
+    "taskEn": "Few-Shot Out-of-Distribution Detection",
+    "proposedMethod": "AMCN (Adaptive Multi-prompt Contrastive Network)",
+    "datasets": [],
+    "what": "ラベル付き分布内（ID）画像サンプルがごく少数しか得られないフューショット分布外（OOD）検知において、クラス間の多様性の違いを捉えるため、CLIP上で適応的ID/OODテキストプロンプト群、クラス別境界閾値、およびプロンプト誘導ID-OOD分離モジュールを備えたAMCNを提案している。",
+    "whatEn": "Proposes AMCN (Adaptive Multi-prompt Contrastive Network) for few-shot OOD detection with scarce labeled ID images, leveraging CLIP with adaptive ID/OOD textual prompts, class-wise boundary thresholds, and a prompt-guided ID-OOD separation module.",
+    "novel": "著者らは、従来のフューショットOOD検知がクラスごとの分布多様性を無視していた点に対し、（1）学習可能IDプロンプト・ラベル固定OODプロンプト・ラベル適応OODプロンプトの生成、（2）クラス別閾値による適応的クラス境界設定、および（3）ID・OODプロンプト間のマージンを制御するプロンプト誘導ID-OOD分離モジュールを統合した点を主張している。",
+    "novelEn": "The authors address neglected inter- and intra-class diversity in few-shot OOD detection via three prompt variants (learnable ID, label-fixed OOD, label-adaptive OOD), class-wise adaptive thresholds, and a prompt-guided margin separation module.",
+    "method": "OODサンプル不在とID画像サンプル不足を補うためCLIPを活用し、（1）学習可能IDプロンプト・ラベル固定OODプロンプト・ラベル適応OODプロンプトの適応的プロンプト群を生成し、（2）クラス別閾値で各クラスの適応的境界を設定し、（3）プロンプト誘導型ID-OOD分離モジュールによりIDとOODプロンプト間のマージンを制御してクラス間・クラス内分布を学習する。",
+    "methodEn": "Uses CLIP to learn inter- and intra-class distributions from few labeled ID images by generating learnable ID, label-fixed OOD, and label-adaptive OOD prompts, applying class-wise boundary thresholds, and optimizing prompt-guided ID-OOD margin separation.",
+    "validation": "実験結果により、AMCNが他の最先端フューショットOOD検知手法を上回る性能を示したと報告しているが、使用したベンチマークデータセット名・ショット数・AUROC/FPR95の定量数値はアブストラクトに記載されていない。",
+    "validationEn": "Experimental results reportedly show AMCN outperforms state-of-the-art few-shot OOD detection baselines (specific dataset names, shot counts, and AUROC/FPR95 values are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用したベンチマークデータセット名（ImageNet・CIFAR等）やショット数（1/2/4/8-shot等）、および定量的FPR95・AUROC数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, evaluated benchmark dataset names, exact few-shot counts, or numerical AUROC/FPR95 metrics.",
+    "abstractJa": "分布外（OOD）検知は、分布内（ID）データセットで学習されたモデルが利用不可能な出力を生成するのを防ぐために外れ値サンプルを識別しようとするものである。ほとんどのOOD検知手法は学習用に多数の独立同分布（IID）サンプルを必要とし、実世界での応用を著しく制限している。この目的のため、我々は「ごく少数のラベル付きIDサンプルのみが利用可能である」という困難な設定――フューショットOOD検知――を標的とする。したがって、フューショットOOD検知は従来のOOD検知設定よりもはるかに困難である。これまでのフューショットOOD検知研究は、異なるクラス間の明確な多様性を無視してきた。本論文では、クラス間およびクラス内分布を学習することによってID-OOD分離境界を適応させる新たなネットワーク、Adaptive Multi-prompt Contrastive Network（AMCN）を提案する。OODサンプルの不在およびID画像サンプルの希少性を補うため、テキストと画像を結びつけるCLIPを活用し、学習可能なIDおよびOODテキストプロンプトを構築する。具体的には、まず適応的プロンプト（学習可能IDプロンプト、ラベル固定OODプロンプト、およびラベル適応OODプロンプト）を生成する。次に、クラス別閾値を導入することで各クラスに対する適応的クラス境界を生成する。最後に、IDプロンプトとOODプロンプト間のマージンを制御するプロンプト誘導型ID-OOD分離モジュールを提案する。実験結果は、AMCNが他の最先端研究を上回ることを示している。",
+    "nextReads": [
+      {
+        "label": "CLIPN: Positive-Negative Prompts for Zero-Shot OOD Detection (2023)",
+        "id": "2308.12213"
+      },
+      {
+        "label": "LoCoOp: Few-Shot Out-of-Distribution Detection via Prompt Learning (2023)",
+        "id": "2306.01293"
+      },
+      {
+        "label": "GenCLIP: Generalizing CLIP Prompts for Zero-shot Anomaly Detection (2025)",
+        "id": "2504.14919"
+      }
+    ]
+  }
+}

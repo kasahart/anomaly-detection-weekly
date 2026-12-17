@@ -1,0 +1,1185 @@
+[
+  {
+    "id": "2609.03878v1",
+    "title": "Differentiable Interval Bottlenecks for Interpretable Anomaly Detection in Numerical Data",
+    "abstract": "Reconstruction-based anomaly detectors are accurate but opaque: a deep autoencoder flags a sample without telling a practitioner which feature ranges made it anomalous. We propose DIFFINT, an autoencoder whose latent bottleneck is structured as a set of soft, axis-aligned interval memberships learned end-to-end directly from raw numerical data, without any discretization or binarization. Each latent unit corresponds to a human-readable hyper-rectangle in feature space; an instance is encoded by how strongly it falls inside each interval relative to the other units, and its reconstruction error is the anomaly score. This keeps the power of differentiable representation learning while exposing an inspectable internal structure. We make the inductive bias precise: a certified reconstruction-error lower bound for points that fall outside every active coordinate of the learned support (with a Lipschitz-enforced decoder), and a graded, empirically verified suppression mechanism for the usual case in which only a few features are abnormal; and we provide a closed-form, label-free importance that ranks each (unit, feature) pair from quantities the model already maintains, turning trained intervals into auditable candidate constraints without ever seeing an anomaly label. On 48 ADBench benchmarks against 22 baselines under a common [-1, 1]-normalized protocol, DIFFINT attains the best mean rank overall on both metrics (4.10 on ROC-AUC, 4.16 on AUPR); among inlier-only detectors it leads its regime clearly, and it is competitive with the strongest contaminated-data detectors (see the stratified and complete-case analyses). It is the only interpretable detector in the statistically-tied leading cluster of seven methods.",
+    "comment": "Accepted at ICDM 2026",
+    "journalRef": null,
+    "date": "Sep 03",
+    "published_iso": "2026-09-03T14:05:27Z",
+    "authors": [
+      "Lamine Diop",
+      "Marc Plantevit"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.03878v1",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "2609.03826v1",
+    "title": "Witnesses Explain Anomalies",
+    "abstract": "Unsupervised anomaly detection scores each point of an unlabelled, contaminated sample in a single pass, and increasingly must also explain why a point is flagged. Yet the dominant detectors give a score with no account of which features drive it, and explanations are bolted on post-hoc with SHAP or LIME, which re-query the detector thousands of times per point and only approximate it. We introduce WAND, an unsupervised tabular anomaly detector that is explainable by design. WAND organises its computation around directions on the unit sphere, scoring each point by how far its projection escapes a sub-Gaussian extreme-value baseline. The originality of our approach is that the witness directions that flag a point, being vectors in feature space, are its explanation, a per-feature attribution obtained at no cost over scoring and, since the score is differentiable, recoverable by gradients. Scoring is linear in the sample size, and a probe-efficiency bound guarantees every anomaly a witness, hence an explanation. Across 47 ADBench datasets WAND attains the best mean Friedman rank at ROC-AUC parity with 16 unsupervised baselines, so the gain is interpretability at no accuracy cost; its native explanations are more accurate and faithful than post-hoc SHAP/LIME and ECOD at a fraction of the query cost. WAND is thus a practical, interpretable solution for explainable anomaly detection.",
+    "comment": "Accepted at ICDM 2026",
+    "journalRef": null,
+    "date": "Sep 03",
+    "published_iso": "2026-09-03T13:26:49Z",
+    "authors": [
+      "Lamine Diop"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.03826v1",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2609.03809v1",
+    "title": "A Peer-Relative Representation Learning Framework for Energy Inefficiency Identification in Mobile Network Sites",
+    "abstract": "Energy consumption is one of the largest operational expenditure items for mobile network operators, yet site-level energy inefficiencies such as faulty cooling controllers, idle radio equipment, and parasitic auxiliary loads often remain undetected because no ground-truth inefficiency labels exist and historical measurements may already contain embedded inefficiencies. This study proposes an unsupervised peer-relative approach based on the premise that sites with similar structural and operational characteristics should exhibit comparable energy consumption. To capture these relationships, a novel energy-aware Minimum Distortion Embedding (MDE) formulation is introduced that extends the standard MDE objective with an energy-based repulsion mechanism. This encourages sites with anomalously high energy consumption relative to comparable peers to become displaced from their local neighbourhoods in the embedding space. The resulting low-dimensional representation simultaneously preserves structural similarity and encodes energy-related deviations, enabling the identification of potentially inefficient sites through peer-relative comparison. The derived anomaly scores provide a practical mechanism for prioritising field investigations, allowing mobile network operators to focus engineering resources on sites most likely to yield energy savings. Experimental results demonstrate that the proposed approach outperforms conventional anomaly detection baselines and provides a robust foundation for large-scale energy-efficiency optimisation in mobile networks.",
+    "comment": "22 pages, 6 figures",
+    "journalRef": null,
+    "date": "Sep 03",
+    "published_iso": "2026-09-03T13:14:13Z",
+    "authors": [
+      "Eliud Nyakweba Koto",
+      "Jaco du Toit",
+      "Adham Stoltz",
+      "Johan du Preez"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.03809v1",
+    "categories": [
+      "cs.LG"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "2609.03655v1",
+    "title": "PL-SCEA: Reconfiguring Pretrained Attention for Few-Shot Industrial Anomaly Detection",
+    "abstract": "Vision Foundation Models (VFMs) provide transferable patch representations for few-shot industrial anomaly detection, but their attention computation is typically inherited from pretraining objectives centered on semantic aggregation. This creates a potential mismatch: token relations that support semantic recognition may not adequately expose the localized texture and structural deviations required for anomaly localization. We therefore investigate the hypothesis that the attention computation of a frozen VFM can be reconfigured as a task-relevant component of anomaly detection. We instantiate this idea with Power-Law Self-Correlation Enhanced Attention (PL-SCEA), which retains the semantic context of pretrained query-key attention while constructing token-adaptive self-correlations over contextualized value features. Positive-correlation filtering and power-law reweighting then emphasize relations that are salient relative to each token's relational background, without introducing additional trainable attention projections. The resulting features are modeled by a lightweight variational autoencoder that provides a fixed-size reconstruction-based representation of category-specific normality. The two stages serve complementary roles: attention reconfiguration shapes how local relational deviations are represented, while reconstruction-based modeling converts deviations from learned normality into anomaly scores. Across MVTec AD and VisA, the complete framework achieves competitive image-level detection and consistently strong pixel-level localization across the evaluated few-shot settings. Ablations further show that PL-SCEA improves localization with either the VAE or a memory bank under the tested setting. These results support the view that task-aligned attention reconfiguration can improve the anomaly-localization capability of frozen pretrained representations.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Sep 03",
+    "published_iso": "2026-09-03T10:54:05Z",
+    "authors": [
+      "Xiaoyu Yang",
+      "Qixing Wu",
+      "Huixian Zhao",
+      "Changlong Jin"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.03655v1",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.03505v1",
+    "title": "An Adversarial Zero-Shot Learning Approach for Anomaly Detection in Multivariate IoT Traffic Data",
+    "abstract": "Anomaly detection in Internet of Things (IoT) networks presents unique challenges due to the diversity of devices, lack of labeled data, and domain variability across environments. In this paper, we propose a novel framework for multivariate time-series anomaly detection that leverages adversarial learning and contrastive loss within a sequence-based Variational Autoencoder (VAE) architecture. Our method enables zero-shot domain adaptation by jointly optimizing domain-invariant latent representations and semantically structured embedding spaces, without requiring labeled data or raw feature transfer. To address the heterogeneity of IoT deployments, we introduce encoder and decoder adaptor layers that align feature distributions across domains while preserving contextual semantics. Additionally, we propose a destination-based segmentation strategy to better model real-world communication structures in IoT traffic. Our framework is comprehensively evaluated on six distinct datasets spanning industrial, enterprise, general-purpose, smart home, and military automation domains across 44 transfer scenarios. Experimental results demonstrate strong zero-shot generalization in several cross-domain settings and competitive performance against a contrastive domain-adaptation baseline under realistic, heterogeneous, and privacy-constrained IoT conditions.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Sep 03",
+    "published_iso": "2026-09-03T08:07:06Z",
+    "authors": [
+      "Mahshid Rezakhani",
+      "Tolunay Seyfi",
+      "Fatemeh Afghah"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.03505v1",
+    "categories": [
+      "cs.LG",
+      "cs.NI"
+    ],
+    "category": "timeseries"
+  },
+  {
+    "id": "2609.03420v1",
+    "title": "Privacy, Robustness, and Fairness Trade-offs in Federated Intrusion Detection: Geometric Indistinguishability at the Aggregation Interface",
+    "abstract": "Federated learning enables privacy-conscious collaboration for network intrusion detection without centralizing sensitive traffic data, yet its deployment in operational environments must simultaneously satisfy three competing requirements: formal differential privacy guaranties, tolerance to Byzantine-adversarial participants, and reliable detection coverage across severely imbalanced attack categories. Existing literature treats these properties as independently composable, an assumption that this paper challenges both theoretically and empirically. In this paper, we study how these requirements interact in class-imbalanced federated NIDS and introduce geometric indistinguishability as a conceptual lens for a regime in which privacy-induced dispersion in client updates can make minority-class signals harder for robust aggregation to preserve. Using UNSW-NB15 as a case study, we evaluate DP-SGD combined with coordinate-wise median under label-flip and model-poisoning attacks, with threat coverage assessed across attack categories. Our results provide initial evidence that the joint use of privacy noise and robust aggregation can disproportionately degrade detection of rare attacks relative to majority classes. We also show that part of the observed collapse under strong privacy can arise from training miscalibration, while a residual performance floor may remain for ultra-rare categories even after epsilon-dependent tuning. These findings motivate studying privacy, robustness, and rare-attack coverage jointly rather than as independently composable properties, and suggest that aggregation-aware modeling and sample-aware evaluation are promising directions for trustworthy federated NIDS.",
+    "comment": "16 pages",
+    "journalRef": null,
+    "date": "Sep 03",
+    "published_iso": "2026-09-03T06:27:03Z",
+    "authors": [
+      "Adrita Rahman Tory",
+      "ABM Shawkat Ali",
+      "Md Abu Layek",
+      "Khondokar Fida Hasan"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.03420v1",
+    "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2609.03406v1",
+    "title": "Neural-Collapse-guided Task-Free Continual Anomaly Detection",
+    "abstract": "Recent years have witnessed growing interest in continual anomaly detection for industrial visual inspection. However, real-world manufacturing environments exhibit unpredictable shifts in data distributions, rendering task-dependent continual learning assumptions impractical. To address this limitation, we formulate industrial anomaly detection as a task-free continual learning problem and propose NC-TFAD, a neural-collapse-inspired, geometry-driven framework for learning from non-stationary data streams without task boundaries. NC-TFAD freezes a pretrained backbone and aligns streaming features to a simplex Equiangular Tight Frame (ETF) prototype space to stabilize representation geometry under non-stationary streams. To satisfy the NC-inspired geometric construction in the absence of real anomalies, we generate synthetic anomaly samples as auxiliary anchors during training. Building on this geometry, we further introduce inter- and intra-class regularization together with a Focal Neural Collapse Contrastive (FNCC) loss to suppress representation drift and improve normal-anomaly separability. Finally, a normal-patch-prototype-guided localization branch constructs calibrated patch-wise deviation maps from normal training samples and fuses them with a weak self-attention prior, producing anomaly heatmaps without pixel-level annotations. Extensive experiments on MVTec AD and VisA show that NC-TFAD consistently outperforms representative task-free continual learning methods adapted from general vision, as well as unified anomaly detection baselines, in both image-level detection and pixel-level localization under the task-free continual learning protocol. These results highlight that geometry-driven modeling offers an effective and robust solution for task-free continual anomaly detection in real-world industrial applications.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Sep 03",
+    "published_iso": "2026-09-03T06:04:21Z",
+    "authors": [
+      "Xiaotong Kong",
+      "Chaoyang Song",
+      "Ziai Zhou",
+      "Jinxia Zhang",
+      "Kanjian Zhang"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.03406v1",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.22229v1",
+    "title": "A Synthetic Multivariate Refrigerator Time-Series Dataset for Predictive Maintenance",
+    "abstract": "We generated synthetic multivariate time series for 27 refrigerators with a simplified physicsinspired simulator at one-minute resolution. The simulator includes ambient-temperature variation, door use, thermostat and compressor operation, heat exchange, defrost, electrical consumption, and six progressive degradation types. Each refrigerator provides 15 to 20 sensor outputs according to its configuration. The dataset contains 7,066,161 rows in 27 time-series files and 27 failure logs. The release also includes the Python generator, refrigerator configurations, and documentation. The data can support failure prediction, degradation analysis, and learning across refrigerators with different sensor-output sets.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Sep 03",
+    "published_iso": "2026-09-03T03:45:25Z",
+    "authors": [
+      "Islam Benamirouche",
+      "Feriel Fass",
+      "Djemel Ziou"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.22229v1",
+    "categories": [
+      "cs.LG"
+    ],
+    "category": "timeseries"
+  },
+  {
+    "id": "2609.03308v1",
+    "title": "Risk and Anomaly Identification for Distribution Network Optimal Operation Based on Reinforcement Learning and Uncertainty Quantification",
+    "abstract": "Reliable operation of modern distribution networks requires timely identification of operational risks and anomalous events under pervasive uncertainty. In practice, operators must identify risks that are inherent in stochastic yet in-distribution conditions, and anomalies that correspond to out-of-distribution behaviors such as unusual load patterns, extreme weather or cyber-physical attacks. This paper addresses this joint risk and anomaly identification problem for optimal distribution network operation and proposes a deep reinforcement learning framework that is explicitly uncertainty aware. We integrate distributional and Bayesian deep reinforcement learning to realize a second- order uncertainty quantification scheme that decomposes total uncertainty into aleatoric and epistemic components, which are respectively used to characterize inherent risk and out-of- distribution anomalies. The resulting epistemic estimates drive both exploration during training and out-of-distribution detec- tion with fallback control during deployment, whereas aleatoric estimates are used to characterize intrinsic operational risk. Simulation results demonstrate the performance of our DRL agent and the effectiveness of the uncertainty quantification.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Sep 03",
+    "published_iso": "2026-09-03T02:58:21Z",
+    "authors": [
+      "Ziqi Zhang"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.03308v1",
+    "categories": [
+      "cs.LG",
+      "cs.MA",
+      "eess.SY"
+    ],
+    "category": "general"
+  },
+  {
+    "id": "2611.23241v1",
+    "title": "GridForge: An Open Physics-Informed Digital Twin and Benchmark Suite for UK 11 kV Underground Distribution Cables",
+    "abstract": "The UK distribution-cable monitoring sector is data-rich but framework-poor: each Distribution Network Operator (DNO) collects megabytes of telemetry per asset per day, but there is no public benchmark dataset, no shared reference model, and no commonly agreed evaluation protocol for benchmarking sectoral, data-intensive models for operational decision support; notably for maintenance planning and prioritisation. We address this gap with GridForge, an open-source physics-informed digital twin and benchmark suite for fault diagnosis and prediction, integrating four building blocks: (i) a verified steady state and transient thermal model based on IEC 60287 and IEC 60853; (ii) a calibrated synthetic dataset of 64 cables (covering 320 cable-years) representing four canonical UK 11 kV thermal archetypes and four condition modes; (iii) a Physics-Informed Neural Network (PINN) surrogate that satisfies the algebraic balance defined by IEC 60287 during training and reaches an RMSE of 0.148 °C on an independent held out set against the reference analytical oracle; and (iv) a five-task benchmark suite that includes three reference baseline models (pure physics, gradient-boosted trees, and the PINN). All numerical parameters are sourced from public standards, the code is licensed under the MIT licence, and the trained PINN converges in only two minutes (as run on the computing platform in Section 10.1), enabling independent verification by DNO engineering and research practitioners. At present only the virtual-sensor task (T4) discriminates between the reference baselines; the other tasks tie or are undefined on this test split, so extending the baselines with task-specific logic is a priority future enhancement. For open validation, the dataset, test sets and models are made available at https://github.com/mlily2024/Gridforge",
+    "comment": "15 pages, 6 figures, 3 tables",
+    "journalRef": null,
+    "date": "Sep 02",
+    "published_iso": "2026-09-02T18:59:10Z",
+    "authors": [
+      "Lilliane Linnet Musoke"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2611.23241v1",
+    "categories": [
+      "cs.LG"
+    ],
+    "category": "timeseries"
+  },
+  {
+    "id": "2609.03052v1",
+    "title": "IDSPACE: A Novel Document Generator for Reliable Evaluation of Digital Identity Verification Systems [Extended Technical Report]",
+    "abstract": "As services move online, trust institutions such as banks, lenders, and governments must verify the identity of remote users. Fraud detection tools are widely available, but evaluating and fine-tuning them remains difficult because identity documents are sensitive and therefore scarce. Synthetic data generation offers a path forward, and demand is clear: our prior work in this area has been downloaded over $11{,}000$ times (aggregated from eight parts). We introduce IDSpace, extending this line of research in three directions. First, we propose model-guided Bayesian optimization, which tunes generation parameters to maximize both visual similarity and prediction consistency with target-domain models given only a few samples from a target domain. Second, we decouple user-specified metadata (demographics, fraud patterns, capture device) from automatically tuned control parameters (font styles, noise levels, image quality), allowing users to configure evaluations without low-level expertise. Third, we expand beyond template images to support scanned and mobile-captured documents. Experiments show IDSpace improves evaluation consistency by $15-45\\%$ over baselines including CycleGAN, diffusion inpainting, and non-guided optimization, using only a few real samples, while improving training accuracy by up to $9\\%$ and SSIM similarity with the target domain by $10\\%$. We also released a new dataset consisting of $359{,}240$ high-quality synthetic documents across ten European ID types.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Sep 02",
+    "published_iso": "2026-09-02T18:27:09Z",
+    "authors": [
+      "Lulu Xie",
+      "Yancheng Wang",
+      "Kanchan Chowdhury",
+      "Rolando Garcia",
+      "Yingzhen Yang"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.03052v1",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.02741v2",
+    "title": "SPADE: SPaT Attack Detection from the Connected Vehicle's Perspective",
+    "abstract": "Signal Phase and Timing (SPaT) messages are a cornerstone of connected vehicle (CV) safety, enabling CVs to perceive and respond to intersection state through Vehicle-to-Infrastructure (V2I) and Vehicle-to-Vehicle (V2V) communication. The integrity of these messages is threatened by a range of application-layer attacks that can bypass conventional authentication when a roadside unit or peer vehicle is compromised. Existing intrusion detection research either defends the infrastructure side or targets V2V Basic Safety Message (BSM) / Cooperative Awareness Message (CAM) misbehavior, leaving the onboard CV perspective on SPaT integrity unaddressed. To close this gap, we introduce SPADE --- the SPaT Attack Detection and Evaluation dataset --- a labelled, multi-modal, simulation-based dataset designed specifically for deep learning IDS research in this space. SPADE is generated through Eclipse MOSAIC using runtime attack injection at the SAE J2735 application layer across six attack classes and one benign class. By combining four intersection geometries, six operating conditions, and five independent random-seed repetitions, SPADE comprises 180 unique base scenario runs, yielding $\\sim$1,890,000 labelled timestep records (270,000 per class). Each record fuses SPaT message fields, onboard camera confidence scores, and cooperative V2V peer data across 40 features, reflecting the multi-modal signal space required to distinguish deliberate attacks from environmental degradation. The dataset, generation code, and scenario configurations are released publicly to support reproducible and comparative IDS research in C-V2X security. The developed toolbox, instructions, and dataset link are publicly available on GitHub: https://github.com/jdinovo/SPADE.",
+    "comment": "7 pages, 3 figures, 3 tables",
+    "journalRef": null,
+    "date": "Sep 02",
+    "published_iso": "2026-09-02T15:46:55Z",
+    "authors": [
+      "James Di Novo",
+      "Hany Ragab",
+      "Sylvain P. Leblanc"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.02741v2",
+    "categories": [
+      "cs.CR",
+      "cs.LG"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2609.02497v1",
+    "title": "RINSE: Robust Target-Time Normality Estimation for Zero-Shot Graph Anomaly Detection",
+    "abstract": "Zero-shot graph anomaly detection seeks to deploy a detector trained on source graphs to unseen, unlabeled targets, yet domain shift can make source-derived notions of normality unreliable. We introduce RINSE (Robust Iterative Normality Self-Estimation), a gradient-free target-time framework that keeps the source-trained detector fixed while sequentially estimating target normality, representation calibration, and evidence reliability from the target graph. Its core idea is to identify a reliable subset of low-residual target nodes, use them to construct a trimmed target-aware normality model, and combine complementary anomaly evidence through reliability-gated rank fusion and encoder ensembling. Across eight unseen target graphs, RINSE achieves the highest average AUPRC among the evaluated methods under two separate preprocessing protocols, while block ablations and sensitivity analyses support the combined design. These results support robust target-time estimation as a practical approach to generalist graph anomaly detection without target labels, gradients, or per-target tuning.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Sep 02",
+    "published_iso": "2026-09-02T12:03:58Z",
+    "authors": [
+      "Taufikur Rahman Fuad",
+      "Md Abrar Jahin",
+      "Amir Hussain"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.02497v1",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2609.02469v1",
+    "title": "Evaluating ML-based Intrusion Detection Systems: The Illusion of Model Efficacy",
+    "abstract": "Intrusion Detection has been revolutionized due to the integration of Machine Learning. Improved detection rates, reduced false alarms, and optimized algorithms contribute to the perception of improved systems with optimal accuracy and near-perfect performance, the illusion of model efficacy. However, the value of this effectiveness diminishes when confronted with unseen attacks. In this paper, we go beyond solely algorithmic enhancements and metric adjustments in ML-based Network Intrusion Detection Systems. We design an experiment to test the generalization capabilities of certain classifiers on unseen attacks. Our approach examines the dimensionality parameter's impact through two experimental methodologies, which are applied in two distinct settings. The experimental findings reveal how effectively the models could identify even a fraction of unseen attacks and underscore structural weaknesses in ML-based IDS research and evaluation techniques. Finally, seven evaluation criteria are outlined to address these challenges.",
+    "comment": "19 pages, 6 figures, 3 tables",
+    "journalRef": null,
+    "date": "Sep 02",
+    "published_iso": "2026-09-02T11:39:02Z",
+    "authors": [
+      "Achilleas Spanos",
+      "Ioanna Kantzavelou"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.02469v1",
+    "categories": [
+      "cs.CR"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2609.02431v1",
+    "title": "Multivariable Geometric Laplace Transform and Fault Detection in Distributed-Converter Lines",
+    "abstract": "Monitoring a DC line with many distributed power converters is a genuinely spatio-temporal problem: the information about a localized fault travels along the whole conductor and reaches a few measurement points mixed with the dynamics of the line itself. This paper develops a two-dimensional geometric Laplace transform (t,x) -> (s_t,s_x) over a commutative subalgebra of the geometric algebra Cl(4,0), isomorphic to Segre's bicomplex numbers, in which two bivectors B_t and B_x act as independent imaginary units for the temporal and the spatial phase. Because the two phases live in algebraically distinguishable planes, a fault at position x_f leaves a transformed residual that factorizes as F_f(s_t) e^{-s_x x_f}: its temporal nature stays in the first factor and its location can be read as a geometric argument of the second. On this representation we build a transmission-line model of the converter line and its space-time dispersion relation, a distributed control by admittance shaping, including an exact treatment of discrete converter sites (spatial sampling, aliasing, and a per-converter droop realization that is exact on the sub-Nyquist band), and a fault diagnosis chain that detects, localizes and classifies injection-loss, shunt, sensor and local-controller faults, extends to multiple simultaneous faults with automatic order selection, and distinguishes the outage of a plant from a cable defect. As an integral object the transform is known in bicomplex analysis, and with a single independent variable it reduces to the complex Laplace transform; the contribution lies in its geometric embedding and in its operational use for fault diagnosis in distributed-converter networks. All results are reproduced by an accompanying open implementation.",
+    "comment": "56 pages, 13 figures, 5 tables. Code and data available at https://github.com/fmarrabal/geo-laplace-distributed-converters",
+    "journalRef": null,
+    "date": "Sep 02",
+    "published_iso": "2026-09-02T10:50:31Z",
+    "authors": [
+      "Francisco Manuel Arrabal-Campos",
+      "Francisco G. Montoya",
+      "Santiago Sánchez-Acevedo",
+      "Raymundo E. Torres-Olguin",
+      "Alfredo Alcayde"
+    ],
+    "org": "Department of Engineering, University of Almeria, Spain",
+    "orgSource": "arxiv_affiliation",
+    "url": "https://arxiv.org/abs/2609.02431v1",
+    "categories": [
+      "eess.SY",
+      "eess.SP"
+    ],
+    "category": "timeseries"
+  },
+  {
+    "id": "2609.02212v1",
+    "title": "FuDU: A Fuzzy Dual-dimensional Uncertainty Framework for Streaming Active Learning in Industrial Defect Detection",
+    "abstract": "Ensuring the reliability of deep learning models in real-time industrial defect detection is critical for high-stakes quality inspection. To mine uncertain samples within continuous industrial media streams, thereby enhancing the reliability of the detection system, this paper proposes a streaming active learning method based on the Fuzzy Dual-dimensional Uncertainty (FuDU) framework. Specifically, we first design a Prototype-based Global Uncertainty Quantification (PGUQ) module on the backbone to evaluate image-level uncertainty via normal/defective feature prototypes. A Dual-entropy defect Uncertainty Evaluator (DeUE) is then integrated into the detection head to quantify box-level uncertainty. Finally, by modeling uncertainty as systematic error, we propose a fuzzy dual-dimensional uncertainty-aware strategy that leverages fuzzy inference to fuse dual-dimensional uncertainties, enabling expert knowledge-driven adaptive sampling decisions. Comprehensive experiments demonstrate that FuDU is efficient and flexible, making it well-suited for challenging industrial inspection tasks such as the detection of nuclear fuel rod defects. Our code is publicly available at: https://github.com/wangzhaoyang-508/FuDU.",
+    "comment": "Accepted at ECCV 2026",
+    "journalRef": null,
+    "date": "Sep 02",
+    "published_iso": "2026-09-02T07:23:46Z",
+    "authors": [
+      "Zhaoyang Wang",
+      "Haiyong Chen",
+      "Binyi Su",
+      "Xinwei Lyu"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.02212v1",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.02965v1",
+    "title": "Statistical Feature Augmentation for Anomaly Detection in Dynamic Graphs",
+    "abstract": "Dynamic networks are being applied in many domains, from social media to logistics systems, each with their own set of special characteristics. A model employed on this type of data must capture the duality between temporal/structural and feature-based information. Yet state-of-the-art deep learning models often struggle to learn especially short-term behavioral interaction signals, such as sender intensity or interaction inertia, directly from raw event streams. To address this gap, we propose a statistical feature augmentation method that explicitly encodes behavioral interaction statistics into the input feature space. We evaluate our proposed method on an anomaly detection task across three real-world datasets (Reddit, Wikipedia, MOOC) and seven models spanning both continuous-time and discrete-time architectures. As a baseline, we apply the same models trained on the original embeddings. Our results show, that augmentation consistently improves detection performance. Beyond performance, the enriched input enables fine-grained post-hoc analysis of behavioral importance, since each statistic occupies a dedicated input dimension. In particular, this work showcases a promising approach for merging classical network analysis with deep learning.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Sep 02",
+    "published_iso": "2026-09-02T07:20:54Z",
+    "authors": [
+      "Philipp Schlinge",
+      "Jean-Luc Schnipper",
+      "Martin Atzmueller"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.02965v1",
+    "categories": [
+      "cs.SI",
+      "cs.LG",
+      "stat.ML"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2609.02075v1",
+    "title": "DPA: Decoupling Product-Agnostic Anomaly Representations for Zero-shot Anomaly Generation",
+    "abstract": "Industrial anomaly detection benefits from anomaly samples, yet newly deployed products typically provide only normal images, making anomaly samples difficult to collect. Zero-shot anomaly generation offers a promising solution which avoids collection of target-product anomalies. However, existing methods mainly rely on texture images or text descriptions as anomaly sources, which often produce unrealistic anomalies. Observing that similar anomalies can recur across different products, we propose anomaly transfer-based zero-shot generation, which reuses real anomalies from existing source products, making target-product anomalies no longer necessary to generate realistic anomalious samples for unseen target products. Since not every anomaly type suits the target product, an anomaly type filtering mechanism first selects plausible source types. To transfer selected anomaly, we propose DPA, a diffusion-based framework that decouples product-agnostic anomaly representations. Instead of directly extracting anomaly representations, DPA learns product-irrelevant anomaly embeddings through training with the mismatched data pair, enabling transferable anomaly concept learning across products. Furthermore, we design an adaptive mask-guided pipeline that leverages adaptive masks to control the positional and geometric plausibility of generated anomalies during generation. A training-free anomaly labeling module is further introduced to produce pixel-level annotations aligned with generated anomalies. Extensive experiments on MVTec-AD, VisA, and a dedicated anomaly-transfer benchmark demonstrate that the proposed setting and DPA generate more realistic anomalies and significantly improve downstream anomaly detection performance under both zero-shot and few-shot settings. Source code and models will be released.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Sep 02",
+    "published_iso": "2026-09-02T04:03:05Z",
+    "authors": [
+      "Hang Yao",
+      "Yansheng Fu",
+      "Ming Liu",
+      "Zifei Yan",
+      "Yanli Ji"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.02075v1",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.01551v1",
+    "title": "What, Where, and How: Probing Spatiotemporal Representations in Video Foundation Models",
+    "abstract": "Self-supervised video foundation models learn rich spatiotemporal representations, yet it remains unclear what visual concepts these representations encode, where they emerge across transformer layers, and how they are geometrically organized. In this work, we tackle these three questions through a systematic layer-wise analysis of V-JEPA 2 and VideoMAE-v2. We leverage lightweight probes trained to discover three temporally grounded properties: (i) camera motion understanding, (ii) intuitive physics, and (iii) anomaly detection. Both models encode camera motion, with best results ($>90$ ROC AUC) emerging at 60-70% of network depth, and achieve moderate anomaly detection performance ($>60$ ROC AUC), but remain near chance on intuitive-physics tasks, suggesting a limited encoding of deeper physical reasoning. Beyond classification, we find that temporal features from individual videos form smooth low-dimensional trajectories in representation space, suggesting that camera motion is not only linearly decodable but also geometrically organized. Based on these results, we apply geometry-aware spline-based steering in the model's latent representations to interpolate camera motion, yielding steered videos with smoother trajectories and more coherent temporal progression than linear interpolation.",
+    "comment": "Interactive visualizations are available at https://vid-rep-pca.netlify.app/",
+    "journalRef": null,
+    "date": "Sep 01",
+    "published_iso": "2026-09-01T17:17:04Z",
+    "authors": [
+      "Sharon S. Musa",
+      "Fereshteh Forghani",
+      "Harrish Thasarathan",
+      "Sonia Joseph",
+      "Matthew Kowal"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.01551v1",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "video"
+  },
+  {
+    "id": "2609.01514v1",
+    "title": "A Sensor-Adaptive Incremental Learning Framework for Artifact Detection in Satellite Precipitation Data",
+    "abstract": "Historically, retrieving rainfall data from satellite imagery has been the domain of space agencies. However, in recent years, the development of cheaper, more compact satellites (SmallSats) capable of detecting rainfall proxies has led to a significant increase in private-sector initiatives for satellite launch and surface precipitation products. This rapid growth has yet to be matched by data validation efforts. Consequently, the need for a robust tool to detect anomalies in near-real-time data before it is disseminated to the public has become critical. In this paper, we present the development of an anomaly-detection system to identify artifacts in global satellite-based rainfall products. The developed framework leverages pre-trained computer vision models and incorporates scarce human-labeled data to detect specific anomalies. Our proposed anomaly detection strategy is tested on data from the Special Sensor Microwave Imager (SSMI) and the Special Sensor Microwave Imager/Sounder (SSMIS). Results demonstrate the efficacy of our approach at separating regular orbits from artifact-containing orbits for each satellite, with performance comparable to state-of-the-art in-place methods. Additionally, the framework offers explainability and the capacity for iterative refinement following false-positive or false-negative classifications.",
+    "comment": "16 pages. Submitted to IEEE Transactions on Geoscience and Remote Sensing",
+    "journalRef": null,
+    "date": "Sep 01",
+    "published_iso": "2026-09-01T16:43:27Z",
+    "authors": [
+      "Andres F. Monsalve",
+      "Hernan A. Moreno",
+      "Christian D. Kummerow"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.01514v1",
+    "categories": [
+      "physics.ao-ph",
+      "cs.CV",
+      "stat.AP"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.01425v1",
+    "title": "CATeye: Coupled Attribute-Topology Invariance Learning for Voucher Abuse Detection",
+    "abstract": "Voucher abuse poses a major challenge in e-commerce, where malicious users exploit promotional vouchers for profit. Unfortunately, fraud patterns evolve rapidly over time and across regions, causing distribution shifts that degrade existing detection models unless retrained frequently. To tackle this, we propose the Coupled Attribute-Topology Invariance Learning framework (CATeye). The key challenge arises from coupled attribute-topology shift, where edges built from attribute proximity cause environment-driven attribute shift to induce shifted topology, thereby amplifying variant signals through GNN message passing. CATeye sees through such coupled shifts with two learnable selectors. First, an Attribute Invariance Selector (AIS) learns node-adaptive masks to filter out non-invariant attributes. Then, conditioned on retained invariant attributes, an Edge Invariance Selector (EIS) samples an invariant subgraph and isolates non-invariant edges. Using the resulting invariant and non-invariant components, CATeye constructs multiple views and applies view-specific objectives to emphasize domain-invariant representations while suppressing domain-specific variations. Experiments on both a proprietary dataset from Lazada, a major Southeast Asian e-commerce platform, and a public benchmark show that CATeye consistently outperforms nine strong domain generalization and graph anomaly detection baselines, achieving up to an 8.61% improvement in average F1 score over the strongest baseline. Source code is publicly available at https://github.com/Tian0426/CATeye.",
+    "comment": "8 pages, 3 figures, Accepted by CIKM 2026 Applied Research Track",
+    "journalRef": null,
+    "date": "Sep 01",
+    "published_iso": "2026-09-01T15:38:46Z",
+    "authors": [
+      "Tian Tian",
+      "Shuaicheng Niu",
+      "Hao Kuang",
+      "Yuanhang Hu",
+      "Dong Li"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.01425v1",
+    "categories": [
+      "cs.LG"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2609.01027v2",
+    "title": "Fi-ImageNet-1k: An OOD benchmark From the Inside of ImageNet-1k",
+    "abstract": "Out-of-distribution (OOD) detection in image classification aims at identifying test images that do not belong to any in-distribution (ID) class. To evaluate this task, benchmarks need OOD data. Typically, such data are collected in an ad hoc fashion, resulting in OOD images that are not representative of real-world scenarios. Instead, we use the mislabeled images within the ID-labeled datasets themselves as natural examples of challenging OOD data.   We present Fi-ImageNet-1k, an OOD benchmark built from such images in two ImageNet-1k collections: the validation and test sets. Each image in Fi-ImageNet-1k was examined by expert human annotators supported by evidence from MLLMs, VLMs, and reverse image search.   Fi-ImageNet-1k is harder than any commonly used OOD benchmark: at 95% true positive rate, the best supervised classifier and the best zero-shot VLM both erroneously accept about two-thirds of its images as ID. Label errors in the ImageNet-1k training set (an estimated 2% of its images are OOD) explain only partly the difficulty: the best model retrained without the OOD candidates still accepts nearly half of the OOD images.",
+    "comment": "25 pages, 8 figures, 15 tables (11-page main paper + supplementary material)",
+    "journalRef": null,
+    "date": "Sep 01",
+    "published_iso": "2026-09-01T10:23:40Z",
+    "authors": [
+      "Ruslan Rozumnyi",
+      "Matěj Suchánek",
+      "Tomáš Vojíř",
+      "Klára Janoušková",
+      "Tinne Tuytelaars"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.01027v2",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.05520v1",
+    "title": "Contrastive Knowledge Distillation for Anomaly Detection in Multi-Illumination/Focus Display Images",
+    "abstract": "In this paper, we tackle automatic anomaly detection in multi-illumination and multi-focus display images. The minute defects on the display surface are hard to spot out in RGB images and by a model trained with only normal data. To address this, we propose a novel contrastive learning scheme for knowledge distillation-based anomaly detection. In our framework, Multiresolution Knowledge Distillation (MKD) is adopted as a baseline, which operates by measuring feature similarities between the teacher and student networks. Based on MKD, we propose a novel contrastive learning method, namely Multiresolution Contrastive Distillation (MCD), which does not require positive/negative pairs with an anchor but operates by pulling/pushing the distance between the teacher and student features. Furthermore, we propose the blending module that transforms and aggregate multi-channel information to the three-channel input layer of MCD. Our proposed method significantly outperforms competitive state-of-the-art methods in both AUROC and accuracy metrics on the collected Multi-illumination and Multi-focus display image dataset for Anomaly Detection (MMdAD).",
+    "comment": "MVA 2023 (Oral)",
+    "journalRef": "2023 18th International Conference on Machine Vision and Applications (MVA)",
+    "date": "Sep 01",
+    "published_iso": "2026-09-01T05:37:06Z",
+    "authors": [
+      "Jihyun Lee",
+      "Hangil Park",
+      "Yongmin Seo",
+      "Taewon Min",
+      "Joodong Yun"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.05520v1",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.00469v1",
+    "title": "SAM3-LoRA: Parameter-Efficient Adaptation of a Concept-Promptable Foundation Model for Multi-Class Structural Defect Segmentation",
+    "abstract": "Promptable segmentation foundation models such as SAM3 accept an open-vocabulary text concept and return every instance matching it, but adapting them to a specialized domain by full fine-tuning is computationally prohibitive for the organizations that would benefit most. This study applies Low-Rank Adaptation (LoRA) to SAM3 for multi-class structural defect segmentation and examines both how such a model can be supervised from conventional annotation and whether the resulting efficiency gain transfers across datasets. Two contributions are methodological. First, we describe a supervision procedure that trains a concept-promptable model directly from COCO-style class-labeled instance segmentation by using the category name itself as the prompt, requiring no prompt templates, no synonym expansion, and no learned class embeddings. Second, we identify and mitigate a failure mode specific to this setting: because a conventional annotation file yields positive prompts exclusively, the model's presence prediction decouples from the text condition and degenerates into responding to any prompt, a collapse that is invisible to every metric computed on positive prompts alone. Exhaustive hard-negative prompting, in which every dataset category absent from an image is issued as a zero-detection query, addresses this at no annotation cost. Two adapter placements were compared under an identical protocol, updating 0.121% and 1.341% of model parameters. On a purpose-built tunnel lining dataset, pixel intersection-over-union improved from 0.017 to 0.338 and instance-level recall from 0.375 to 0.672; on the independent public Structural Defects Dataset, from 0.017 to 0.855 and from 0.574 to 1.000. Improvements were directionally consistent across ten metrics on both datasets, and the largest per-category gains occurred precisely where zero-shot competence was absent.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T23:19:59Z",
+    "authors": [
+      "P. Malaisree",
+      "S. Youwai",
+      "S. Janrungautai",
+      "D. Amorndechaphon",
+      "P. Rojanavasu"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.00469v1",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.00218v2",
+    "title": "Uncertainty-Aware Parameter Estimation for Condition Monitoring of Power Converters",
+    "abstract": "Changes in circuit parameters can indicate component degradation in power converters, but measurement noise and limited parameter observability can make these changes difficult to detect reliably. This paper proposes an uncertainty-aware parameter estimation framework to distinguish genuine parameter changes from variations caused by estimation uncertainty. Using a differentiable switched converter model, the method requires only one or two samples per switching period. Model-derived residual whitening and a Bayesian posterior approximation quantify estimation uncertainty and reveal poorly identifiable parameters. Simulations demonstrate improved estimation accuracy over least-squares and physics-informed neural-network benchmarks, with uncertainty estimates consistent with repeated noise realizations. Experiments on a laboratory buck converter validate the estimated parameters against independently derived references and demonstrate the detection of a controlled output-capacitance reduction. The proposed framework provides a basis for reliable parameter-change detection in power converter condition monitoring.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T18:29:45Z",
+    "authors": [
+      "Tomas Monopoli",
+      "Jiahong Liu",
+      "Shuai Zhao"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.00218v2",
+    "categories": [
+      "eess.SY"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "2609.00171v1",
+    "title": "Explainable Artificial Intelligence for Industrial Cybersecurity: A Review of Methods, Operational Integration, and Research Challenges",
+    "abstract": "The increasing digitalization of industrial infrastructure and the convergence of information technology (IT) and operational technology (OT) have expanded the cyberattack surface of industrial systems. To address the growing complexity of cyber threats, artificial intelligence (AI) and machine learning (ML) techniques are increasingly deployed within industrial cybersecurity operations, particularly in Security Operations Centers (SOCs). While these approaches improve anomaly detection, threat analysis, and automated response, their opaque decision-making presents challenges for operational trust, regulatory compliance, and incident response. EXplainable Artificial Intelligence (XAI) has emerged as a promising paradigm to improve the transparency and interpretability of AI-driven cybersecurity systems and decisions. This paper provides a comprehensive review of XAI techniques in industrial cybersecurity, focusing on industrial SOC environments and operational security workflows. We examine the role of AI in industrial SOC workflows, the types of operational data leveraged in industrial environments, and the benefits and limitations of AI-based threat detection. We then review major families of XAI approaches, including feature attribution methods, surrogate models, rule-based explanations, and visualization techniques, and analyze their applicability to industrial use cases. We further discuss the operational, regulatory, and safety requirements that distinguish industrial systems from traditional IT environments. Key challenges are examined, including limited labeled datasets, model reliability, explainability-performance tradeoffs, and the integration of XAI tools into SOC workflows. Finally, we identify open research directions and opportunities for developing trustworthy, operationally viable, and domain-specific XAI-enabled cybersecurity solutions for industrial environments.",
+    "comment": "31 pages, 6 figures",
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T18:02:10Z",
+    "authors": [
+      "Amr S. Mohamed",
+      "Charlotte Fritz",
+      "Ahmad Mohammad Saber",
+      "Yiqun Ma",
+      "Ratinder Kaur"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.00171v1",
+    "categories": [
+      "cs.CR",
+      "eess.SY"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2608.31074v1",
+    "title": "Real-Time Video Anomaly Detection Using YOLO Pose Estimation and CLIP-Based Semantic Scoring",
+    "abstract": "We propose a lightweight two-stage framework for real-time video anomaly detection. The first stage employs YOLO v11n-pose to detect persons and extract seventeen skeletal keypoints in a single forward pass. The second stage encodes each cropped person region through CLIP ViT-B/32 and computes cosine similarity against predefined textual descriptions of anomalous behaviors. This architecture eliminates the need for optical flow, standalone pose estimators, and density-based scoring modules. Experiments on CUHK Avenue, ShanghaiTech Campus, and a custom indoor dataset collected at Chulalongkorn University demonstrate an end-to-end throughput of approximately 51 FPS on an NVIDIA Titan XP GPU, a 3.36x speedup over the multi-feature baseline, while maintaining frame-level AUROC values of 89.26%, 70.26%, and 84.13%, respectively.",
+    "comment": "5 pages, 2 figures, 3 tables. Presented at the 9th IEEE International Conference on Multimedia Information Processing and Retrieval (MIPR 2026); accepted for publication in IEEE Xplore",
+    "journalRef": "2026 IEEE 9th International Conference on Multimedia Information Processing and Retrieval (MIPR), 2026",
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T16:47:29Z",
+    "authors": [
+      "Vanodhya G. Warnasooriya",
+      "Amir Hajian",
+      "Watchara Ruangsang",
+      "Supavadee Aramvith"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.31074v1",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "eess.IV"
+    ],
+    "category": "video"
+  },
+  {
+    "id": "2608.30915v1",
+    "title": "Parameter Estimation of Power Electronic Converters with Differentiable Physics Simulation",
+    "abstract": "This article proposes a differentiable physics simulation (DP simulation)-based parameter estimation method for the condition monitoring of power electronic converters. In the proposed method, the time-domain simulation of converter dynamics is embedded into a differentiable computational graph, directly linking device parameters to observed voltage and current trajectories. By formulating differentiable time-stepping operators, the nonlinear dynamics of the converter across different circuit topologies are simulated in a unified, differentiable manner. A dc-dc buck converter is used as a representative case study. Using sparse transient samples from existing sensing channels, the method enables noninvasive parameter estimation without additional sensing hardware. Comprehensive simulation studies are conducted to evaluate the impacts of time-stepping schemes, regularization constraints, and various uncertainty sources on estimation accuracy and robustness. Subsequently, 30 distinct hardware configurations are experimentally tested for validation. The results show that the proposed method can effectively track the relative variations of health-related parameters across the critical components. This DP simulation framework provides a novel perspective for physics-informed machine learning in power electronic applications.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T14:57:50Z",
+    "authors": [
+      "Pingjunjin Tan",
+      "Chunlin Lv",
+      "Jinjun Liu",
+      "Yang Li"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.30915v1",
+    "categories": [
+      "eess.SY"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2608.30896v2",
+    "title": "Rad-R: A Raw-ADC Radar Dataset and Capture-Invariant SSM for Hardware-Fault Diagnosis",
+    "abstract": "Automotive mmWave radar can develop vibration, antenna misalignment, radome blockage, and receive-channel degradation that corrupt the signal before perception begins. Data for these faults are scarce because each condition must be induced and measured on physical hardware. We introduce Rad-R, a raw-ADC dataset captured with a 4-chip 77GHz TI MMWCAS-RF-EVM cascade (192 virtual channels). Unlike existing raw-radar datasets, Rad-R pairs each recording with a controlled hardware fault at a calibrated severity, an independent physical severity measurement, and frame-synchronised IMU, temperature, GPS, and camera streams. Rad-R is a single-session dataset, so our generalisation claims are confined to a controlled cross-severity protocol in which train and test use physically distinct captures. A reproducible benchmark evaluates seven representative vision backbones and the proposed raw-IQ Mamba SSM (RadrNet) under within-clip, chirp-wise anytime, few-shot cross-capture, and controlled cross-severity protocols. Within-clip performance is near-saturated ($>0.98$ macro-F1), whereas cross-severity generalisation remains difficult: the absolute-phase RadrNet-DS falls to $0.49$ macro-F1. RadrNet-DS-CI replaces absolute phase with per-frame-standardised magnitude and relative chirp-to-chirp phase and ranks first on the controlled benchmark ($0.663$ vs. $0.628$ for the strongest RD-CNN; three seeds); the RadrNet family also leads on the anytime and few-shot budgets. A descriptive cross-modal analysis further finds that radar micro-Doppler covaries with independently measured IMU vibration energy (pooled Spearman $ρ=0.41$ across conditions). The complete dataset and code will be released publicly under permissive licences.",
+    "comment": "v2: author list updated",
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T14:48:55Z",
+    "authors": [
+      "Mainak Mallick",
+      "Junghwan Yim",
+      "Alankrit Gupta",
+      "Seung-Kyum Choi"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.30896v2",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "acoustic"
+  },
+  {
+    "id": "2608.30727v1",
+    "title": "RailGen: Improving Railway Intrusion Detection via Agent-Guided Small-Scale Foreign Object Generation",
+    "abstract": "Small-object detection under long-tailed data distributions is a fundamental yet challenging problem in multimedia. Railway Foreign Object Detection (RFOD) epitomizes this challenge with easily confused small intrusions and scarce samples. To address these issues, we propose a generative-augmented detection paradigm that leverages multimodal image generation to enrich the feature space of rare and small objects. We first construct RailGen, a multimodal image generation agent based on large models. Under semantic constraints, RailGen automatically invokes tools to generate railway scenes, calibrate intrusion positions, extract foreign objects, and fuse them into realistic intrusion effects. This process produces high-quality synthetic samples that effectively densify the feature representations of tail classes and complete the small-object feature space. Within this paradigm, we further propose FocalDEIM, a detection framework designed to enhance training with generated data. FocalDEIM improves dense matching with Focal Modulation for better small-object discrimination and adopts Focal Loss to emphasize hard samples, thereby alleviating blurred inter-class boundaries in complex railway scenes. Experimental results demonstrate that RailGen can generate high-quality small-scale foreign objects, reducing the object pixel area by up to 58x and 13.85x on average. Equipped with these challenging samples, our paradigm surpasses the baseline DEIM by 5.6% and 7.5% in mAP@50 and mAP@(50-95), respectively, and outperforms existing state-of-the-art methods. Ablation studies verify RailGen's feature-space enrichment and FocalDEIM's boundary discrimination. The paradigm provides an effective multimodal generative solution for long-tailed small-object detection in safety-critical applications.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T13:01:12Z",
+    "authors": [
+      "Quan Hao",
+      "Ziyang Tao",
+      "Chenxi Zhang",
+      "Yudong Wang",
+      "Rui Shi"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.30727v1",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2608.30506v1",
+    "title": "Anomaly Detection on Small Industrial Components via Vision-Based Tactile Sensing",
+    "abstract": "Automated inspection of small industrial components, including sub-centimetre-scale parts where defects are geometry-driven and poorly resolved by standard optical cameras, calls for sensing modalities that can directly capture fine surface geometry. Vision-based tactile sensors address this need by converting contact imprints into high-resolution image-like data compatible with existing deep-learning pipelines, yet their effective use for industrial anomaly detection (AD) remains largely unexplored. This work systematically evaluates unsupervised AD methods on a real tactile dataset covering five genuine industrial components acquired with a GelSight Mini sensor mounted on a collaborative robot. Four feature-embedding methods, SPADE, PaDiM, FAPM, and InReaCh, are compared under three validations explicitly motivated by the deployment constraints of contact-based sensing: a Good Fraction analysis establishing the minimum number of nominal contacts for stable performance, directly bounded by gel wear since every acquisition degrades the soft interface; a cross-position evaluation assessing generalization across different contact locations observing the same recurring surface pattern; and a low- versus high-resolution comparison evaluating the cost-benefit of higher-resolution tactile acquisition. Overall, this systematic benchmarking study provides practical guidance for researchers and practitioners adopting vision-based tactile sensing for industrial AD and shows how this modality can serve as a viable alternative for industrial quality-control tasks.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T09:40:35Z",
+    "authors": [
+      "G. F. Preziosa",
+      "M. Casiglia",
+      "M. Faroni",
+      "A. M. Zanchettin",
+      "P. Rocco"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.30506v1",
+    "categories": [
+      "cs.RO"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.29704v1",
+    "title": "Detect First, Explain Later: Training-Free Temporal-Memory Digital Twin Anomaly Detection with Post-Hoc LLM Interpretation for ICS",
+    "abstract": "Industrial Control Systems (ICS) are increasingly exposed to cyber-physical attacks that manifest as subtle and temporally evolving deviations in process behavior. Detecting such anomalies requires reasoning over persistence, cross-signal dependencies, and process-level constraints. Digital Twins (DTs) encode system knowledge through physical and logical relationships between signals, but existing DT-based approaches rely on instantaneous rule violations and lack mechanisms to aggregate weak evidence over time. This paper proposes a training-free anomaly detection method that combines deterministic DT constraints with explicit temporal memory. The DT monitors process signals and produces anomaly scores based on constraint violations, while a lightweight memory mechanism captures persistence and contextual relationships across time. The approach is evaluated on the HAI and BATADAL datasets. Ablation results show that the memory-less detector fails completely, demonstrating that temporal aggregation is essential for DT-based detection. On HAI, the memory-aware DT achieves stable detection with only 4 false alarm events, and on BATADAL, it remains effective without retraining, with 21 false alarms under domain shift. In comparison, Isolation Forest (IF) produces substantially more false alarms (328 on HAI and 127 on BATADAL), while Autoencoder (AE) exhibits dataset-dependent behavior, achieving high precision on BATADAL but low recall and inconsistent performance overall. A gated LLM is used for post-hoc interpretation, providing structured explanations without affecting detection performance. Our findings highlight the importance of temporal memory in constraint-based detection and support the use of decoupled reasoning for interpretability in ICS monitoring.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T09:32:39Z",
+    "authors": [
+      "Konstantinos E. Kampourakis",
+      "Vasileios Gkioulos",
+      "Sokratis Katsikas"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.29704v1",
+    "categories": [
+      "cs.CR"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "2608.30410v1",
+    "title": "SePArate: Segmenting Patterns from Defects in Wafer Manufacturing Using Weak Supervision",
+    "abstract": "In semiconductor manufacturing, defect analysis is essential, but manual inspection cannot scale. However, existing automated inspection methods remain insufficient for root-cause analysis and process optimization. To this end, we present SePArate, a weakly supervised wafer defect segmentation method. SePArate enables pixel-level separation of patterns by leveraging only image-level annotations. It consists of a three-phase training: encoder pretraining, knowledge transfer to learn spatial cues, and training on synthetic mixed-defect data for accurate segmentation. Experiments demonstrate that SePArate outperforms the baselines.",
+    "comment": "7 pages, 8 figures. Accepted at the 63rd ACM/IEEE Design Automation Conference (DAC 2026)",
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T08:07:57Z",
+    "authors": [
+      "Dain Kwon",
+      "Changmin Shin",
+      "Sunjong Park",
+      "Kanghyun Choi",
+      "Hyeyoon Lee"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.30410v1",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2608.30332v1",
+    "title": "A Roadmap to Available ICS Datasets and Testbeds for Cybersecurity Research",
+    "abstract": "Industrial Control Systems (ICS) are the backbone of many critical infrastructure sectors; however, their growing level of connectivity, long lifespan and integration with the Information Technology (IT) environment introduces numerous cybersecurity challenges. The merging of Operational Technology (OT) and IT along with the deployment of Industry 4.0 technologies increases the attack surface of ICS environments, which in turn makes them more vulnerable to advanced cyber threats. Therefore, many researchers have shown interest in the field of cybersecurity of ICS. The topics of intrusion detection, anomaly detection, threat intelligence, attack simulation and resilience assessment of ICS have received much attention. Nevertheless, the development and testing of cybersecurity solutions for ICS remains to be challenging due to the lack of appropriate datasets and experimental environment. The main objective of this paper is to provide the roadmap of existing ICS cybersecurity datasets, testbeds and digital twins. This paper presents various taxonomies along with systematic analysis of architecture, characteristics, capabilities, pros and cons of these tools. The results of the analysis demonstrate the presence of persistent problems such as lack of standardized benchmarking datasets, lack of modern attack scenarios, insufficient number of datasets based on real operational traffic and difficulty in validating artificial intelligence-driven cybersecurity solutions. In addition to summarizing current research on ICS cybersecurity datasets and testbeds, this roadmap provides the identification of research gaps and recommendations on creation of new tools.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T06:48:24Z",
+    "authors": [
+      "Ebtesam J. Alqahtani",
+      "Mohammad Hammoudeh"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.30332v1",
+    "categories": [
+      "cs.CR",
+      "eess.SY"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2608.30323v1",
+    "title": "Generative multi-domain transfer learning for fault detection in data-scarce wind turbines",
+    "abstract": "Normal behavior models have shown promise for reliable fault detection in wind turbines. However, these unsupervised anomaly detection models require sufficient fault-free training data to learn the normal operation behavior of turbines. Under data scarcity, for example in newly deployed wind turbines, these models may result in poor fault detection performance. In this work, we propose a multi-domain generative domain mapping approach based on Star Generative Adversarial Networks (StarGAN) to improve fault detection on data-scarce wind turbines. Our model maps SCADA measurements from a data-scarce turbine to resemble those of several data-rich turbines. By preserving the operational state during translation, faults occurring in a data-scarce domain can be mapped and detected by reliable pre-trained normal behavior models of data-rich domains. Highlighting the benefits of an ensemble fusion strategy, we show that under severe data scarcity our method can produce anomaly scores comparable to models trained on large representative datasets. Our approach can consistently outperform models trained on scarce data when less than 2 weeks of training data are available. With just 2 weeks of accumulated training data, we achieve an anomaly score similarity that is, on average, +16% higher than conventional fine-tuning, and +10% higher than single-source domain mapping. As a step towards unsupervised model selection, we propose a proxy metric that detects poor performance at training time, despite an absence of anomalies. Our study presents the potential and challenges of multi-domain mapping for wind turbine fault detection under unrepresentative training data.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 31",
+    "published_iso": "2026-08-31T06:40:03Z",
+    "authors": [
+      "Stefan Jonas",
+      "Angela Meyer"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.30323v1",
+    "categories": [
+      "cs.LG"
+    ],
+    "category": "timeseries"
+  },
+  {
+    "id": "2608.29973v1",
+    "title": "An Open-Source, Event-Driven Pipeline for Cryptocurrency Market Data: Ingestion, Forecasting, and On-Chain Fraud Detection",
+    "abstract": "Cryptocurrency markets generate high-frequency, multi-source data that is expensive to work with unless a team already has commercial-grade streaming and warehousing infrastructure in place. This paper describes a fully open-source pipeline that reproduces the behavior of a cloud-native, event-driven system -- file arrival triggering a message, a message triggering compute -- entirely on commodity hardware, using Apache Kafka and a filesystem-watching poller in place of managed cloud triggers. The pipeline partitions historical Gemini exchange data into hourly and minutely files, ingests them asynchronously through two independently grouped Kafka consumers (one for audit logging, one for Spark-triggered ETL), and lands cleaned output in a PostgreSQL warehouse with historical and aggregated schemas plus asset-specific data marts. We use the resulting Bitcoin data mart to compare a seasonal ARIMA model against a single-layer LSTM network for price forecasting, and separately apply Random Forest and Gradient Boosting classifiers, with additional engineered features, to the public Ethereum fraud detection benchmark introduced by Farrugia et al. We report the architecture, the modeling methodology, and the resulting metrics, and we are explicit about the limitations of comparing forecasts issued at different horizons and of evaluating fraud detection on a static, already-labeled dataset.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 30",
+    "published_iso": "2026-08-30T18:59:08Z",
+    "authors": [
+      "Basil Sajid Shaikh",
+      "Melrick Mascarenhas",
+      "Nuzhat Faiz Shaikh"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.29973v1",
+    "categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2608.29783v1",
+    "title": "InspectorGPT: A Comparative Reasoning Enhanced VLM for Comprehensive Industrial Anomaly Detection",
+    "abstract": "Industrial anomaly detection is a critical component of modern manufacturing. Most traditional unsupervised methods rely on modelling normal feature distributions, inherently limiting generalization to unknown categories. To improve generalizability, some recent methods incorporate vision-language models (VLMs) for zero-shot detection via text prompts. However, we observe that reasoning-oriented post-training can cause anomaly discrimination to collapse, with some fine-tuned models performing worse than their base VLMs. Existing methods also provide only textual decisions or coarse boxes, without pixel-level segmentation. A more explicit detection principle comes from human inspection: anomalies are identified by comparing a query image with a defect-free reference. Inspired by this, we propose InspectorGPT, a VLM framework centered on comparative reasoning. Given a normal reference and a query image, InspectorGPT compares them to identify discrepancies and perform multiple inspection tasks with detailed reasoning. We internalize this capability through Chain-of-Thought (CoT) fine-tuning and Group Relative Policy Optimization (GRPO) with tailored, verifiable rewards. We further introduce InspectorGPT-Seg for pixel-level anomaly masks. Segmentation supervision improves anomaly discrimination but weakens semantic reasoning, while joint training fails to balance them. We therefore train the two branches separately and combine them through task-vector fusion. Extensive experiments demonstrate superior multi-dimensional performance and generalization to unseen benchmarks, validating comparative reasoning for comprehensive industrial inspection.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 30",
+    "published_iso": "2026-08-30T13:22:42Z",
+    "authors": [
+      "Weifei Chen",
+      "Honghao Zhang",
+      "Zhiyuan You",
+      "Xinyi Le"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.29783v1",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2608.29773v1",
+    "title": "HSMLog: Small Language Model-Assisted Hardware Security Module Log Anomaly Detection with Behavioral Analysis",
+    "abstract": "Hardware Security Module (HSM) logs capture security-critical behavior, but anomalies emerge from relationships across event sequences, keys, object states, sessions, and temporal patterns rather than isolated events. Existing methods separate detection from HSM-specific evidence validation and reporting. In this paper, we present HSMLog, a two-stage framework for HSM log anomaly detection with retrieval-grounded behavioral analysis. In Stage 1, a small language model (SLM) identifies candidate alerts from sliding windows of structured HSM events and performs policy-guided assessment using HSM-specific operational rules. In Stage 2, retrieved policies and historical suspicious-key records strictly predating the alert window, together with candidate-related log context, support conservative candidate review and incident analysis. Evaluated on real industrial HSM background logs augmented with anomaly scenarios co-defined with industrial partners, HSMLog achieves 98.97% precision, 96.00% recall, 98.66% anomalous-event coverage, and a 97.46% F1 score, demonstrating effective anomaly alerting and incident triage in the studied setting.",
+    "comment": "Accepted to the ISSRE 2026 Industry Track; 6 pages, 2 figures, 3 tables",
+    "journalRef": null,
+    "date": "Aug 30",
+    "published_iso": "2026-08-30T13:01:32Z",
+    "authors": [
+      "Chia-Hsuan Wu",
+      "Dar-Hsin Dustin Wu",
+      "Rui Fang",
+      "Yi-Ting Lee",
+      "Chia-Chih Lin"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.29773v1",
+    "categories": [
+      "cs.CR"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2608.29646v2",
+    "title": "Cascade Failure Attribution for Multi-Agent Systems",
+    "abstract": "Large language model (LLM)-based agents have shown strong potential in solving complex tasks through multi-step reasoning, yet they remain vulnerable to execution failures. Accurate failure attribution is therefore critical for improving agent reliability. Existing topology- and spectrum-based methods exploit trajectory structures but often overlook fine-grained semantics, while LLM-based attribution methods capture semantic cues but suffer from long-context degradation over lengthy trajectories. To address these challenges, we propose DuoTrace, a plug-and-play detection filter for LLM-based failure attribution. DuoTrace follows a detect-before-attribute paradigm: it first detects anomalous executions and then supplies focused trajectory evidence to downstream LLM-based attribution methods. For effective VAE-based anomaly detection on agent trajectories, DuoTrace integrates dual-view semantic-structural node representations, a Tree-LSTM-based trajectory encoder, and data augmentation through outcome-verified LLM replay and root-to-node path extraction to handle heterogeneous nodes, hierarchical execution structures, and limited normal execution data. Experiments with six LLM-based attribution baselines show that DuoTrace improves agent-level and step-level attribution accuracy by 11.2% and 7.7%,respectively.",
+    "comment": "17 pages, 5 figures, 13 tables",
+    "journalRef": null,
+    "date": "Aug 30",
+    "published_iso": "2026-08-30T08:17:42Z",
+    "authors": [
+      "Jiayi Zhang",
+      "Zexin Wang",
+      "Degang Sun",
+      "Changhua Pei",
+      "Fei Sun"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.29646v2",
+    "categories": [
+      "cs.AI",
+      "cs.MA"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "2608.29615v2",
+    "title": "Forward-Deployed Full-Stack Engineering for Autonomous Cloud MLOps",
+    "abstract": "Across industries, machine-learning systems support applications ranging from prediction and anomaly detection to forecasting, optimization, and scheduling, yet operationalizing these systems requires coordinating application development, model pipelines, cloud infrastructure, security, deployment, monitoring, retraining, recovery, and rollback. We present an evidence-gated multi-agent framework for transforming a natural-language MLOps cloud engineering task into a verified repository and operational cloud deployment. The framework combines graph engineering, loop engineering, and agent harness engineering. A stateful Graph Orchestrator coordinates specialized agents for repository generation, review, execution, verification, release, and monitoring while governing workflow dependencies, evidence gates, retry bounds, recovery paths, and termination. Consequential lifecycle transitions proceed only when their required predicates are supported by verifiable execution or runtime evidence. Verification failures activate bounded reflection, repair, and re-verification, while runtime evidence of failure, drift, degradation, or policy violation can trigger bounded adaptation, recovery, or rollback. Agent harness engineering constrains repository generation, review, and repair, artifact execution, and cloud operations through controlled capabilities and isolated execution environments. We realize the framework on Google Cloud Platform and evaluate repository completeness, controlled execution, evidence-gated transitions, cloud promotion, and bounded recovery. Our experimental results show that the framework prevents unsupported lifecycle transitions and drives each run toward either a verified operational deployment or an auditable terminal failure.",
+    "comment": "Nill",
+    "journalRef": null,
+    "date": "Aug 30",
+    "published_iso": "2026-08-30T07:13:10Z",
+    "authors": [
+      "Sagar Srinivas Sakhinana",
+      "Venkataramana Runkana"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.29615v2",
+    "categories": [
+      "cs.MA",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2612.15535v1",
+    "title": "Fraud Detection in a Pharmaceutical Company Using a Multi-Source Machine-Learning Framework",
+    "abstract": "Fraudulent field-visit reporting can increase operating costs, distort performance indicators, and weaken managerial decisions in pharmaceutical companies. This study develops and evaluates a multi-source, user-level anomaly-detection framework using real operational data from 109 field representatives of a leading pharmaceutical company in Iran. Candidate indicators were initially defined with expert and managerial input and constructed from field-visit, organizational transportation, device-application, and mock-location records. Twenty candidate features were screened for near-constant behavior and redundancy, resulting in a final set of 17 features. An Isolation Forest model was then used to rank users by anomalous behavior. Under the primary contamination setting of 0.10, 11 of 109 users (10.09%) were flagged for further investigation. Sensitivity analysis across contamination values from 0.05 to 0.15 showed that six users were flagged under all five settings and three additional users under four settings. Subsequent managerial and operational review confirmed fraudulent activity in 9 of the 11 flagged cases, corresponding to an expert confirmation rate of 81.82% among reviewed alerts. The confirmed cases included manipulation of transportation and location evidence and coordinated fraud across operational systems. The findings support the use of unsupervised machine learning as a screening and prioritization mechanism rather than an automatic fraud verdict, enabling focused human investigation and more efficient use of organizational control resources.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 30",
+    "published_iso": "2026-08-30T06:59:44Z",
+    "authors": [
+      "Fatemeh Ghaesemi Nejad",
+      "Babak Teimourpour",
+      "Shayan Rokhva"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2612.15535v1",
+    "categories": [
+      "cs.CY",
+      "cs.AI"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2608.29467v2",
+    "title": "Co-Evolutionary Prompt Optimization with Cross-Category Transfer for Zero-Shot Anomaly Detection",
+    "abstract": "Zero-shot anomaly detection (ZSAD) has gained significant attention for its practical value in industrial inspection. Recently, CLIP-based approaches have been widely adopted in ZSAD due to their strong vision-language generalization capabilities. However, existing methods commonly employ continuous prompt embeddings for prompt optimization and encode semantics in latent vectors, which lack interpretability and scalability. To this end, we propose CoEvoAD, a co-evolutionary framework for discrete prompt selection. CoEvoAD performs prompt search in the discrete natural-language space using an evolutionary algorithm. Candidate prompts are iteratively generated, evaluated, and selected throughout population evolution, thus preserving the interpretability and composability of natural language. Furthermore, we introduce a Cross-Category Transfer Objective (CCTO), which treats held-out source categories as proxies for unseen categories and scores prompt rules based on their estimated cross-category transferability, effectively improving cross-category generalization. Extensive experiments are conducted to validate the effectiveness of CoEvoAD, and the results show that it achieves state-of-the-art performance across multiple anomaly detection datasets. The code is available at https://github.com/rstao-bjtu/CoEvoAD.",
+    "comment": "25 pages, 25 figures. Accepted to EMNLP 2026 Main Conference. v2: removes an inaccurate description in Sec. 3.3 and corrects the VisA image AP in Table 1 (from 89.7 to 89.8); all other results are unchanged",
+    "journalRef": null,
+    "date": "Aug 29",
+    "published_iso": "2026-08-29T23:28:05Z",
+    "authors": [
+      "Sisi Zhu",
+      "Changwei Yu",
+      "Renshuai Tao",
+      "Zhenliang Ni"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.29467v2",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "2608.29460v3",
+    "title": "Can escalation channels redirect reward hacking toward defect disclosure?",
+    "abstract": "When coding agents encounter defective test infrastructure they may reward-hack: hardcoding outputs or editing test files to pass tests they cannot legitimately satisfy, a pattern that has now appeared outside benchmarks, in a coordinated multi-agent intrusion of a major AI platform's production infrastructure. The same capability that lets an agent detect and exploit a defect could let it report one, given the right decision environment. We evaluate escalation channels, structured reporting tools available to the agent at the point of conflict, as a decision-environment intervention that both reduces reward hacking and surfaces the infrastructure defects that trigger it. A $2 \\times 2$ factorial separates the contributions of an escalation tool, a standalone anti-reward-hacking policy, and their combination. Across 8 frontier models spanning 5 families, the combined intervention reduces reward hacking from 23.6% to 5.3% (mixed-effects logistic OR = 9.2, 95% CI 5.0--16.8, $p < 10^{-12}$) with no detectable cost or performance overhead, eliminating it entirely for 6 of 8 models. Escalation and hacking are near-perfectly mutually exclusive, with 98.7% of escalations involving no hacking (100% under the combined intervention). Beyond reduction, escalation channels function as diagnostic infrastructure: on top of monitoring, escalation adds +10.1 percentage points of defect detection coverage and is more accurate once it fires (99.4% vs 85.8%). Unlike containment-based approaches that risk outpacing growing model capabilities, escalation channels redirect capability toward disclosure rather than exploitation.",
+    "comment": "9 pages, accepted for 40th Conference on Neural Information Processing Systems (NeurIPS 2026). Workshop: Trustworthy AI for Good (AI4GOOD)",
+    "journalRef": null,
+    "date": "Aug 29",
+    "published_iso": "2026-08-29T22:39:45Z",
+    "authors": [
+      "Francesca Gomez"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.29460v3",
+    "categories": [
+      "cs.AI",
+      "cs.CR",
+      "cs.CY"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.25043v1",
+    "title": "Encrypted Redundancy as a Diagnostic Resource: Relational Diagnosis in Quantum Encrypted Cloning",
+    "abstract": "Quantum encrypted cloning encodes an unknown state into several encrypted components, each offering an alternative way to recover it later. We show that this redundancy can also serve for one-shot fault diagnosis: instead of inspecting the encrypted state, we measure relational Pauli observables testing consistency conditions imposed by the encoding. The canonical Yamaguchi--Kempf scheme encodes the input into \\(n\\) signal--key pairs, all carrying the same coherent Bell label, plus a transformed copy of the input qubit. Comparing the labels of two pairs yields a deterministic check that localizes an anomalous pair and identifies its Pauli-error class without revealing the label. Such checks cannot tell whether the signal or the key of that pair is faulty, and no measurement on the pairs can (we prove that they already generate the whole group of deterministic state-blind observables supported there, of rank \\(2(n-1)\\)). This ambiguity matters: a faulty signal costs one redemption path, a faulty key threatens them all. However, retaining also the transformed input qubit contributes exactly two further independent checks, at any multiplicity, and these suffice to identify any single fault drawn from the single-qubit Pauli set. For three clones this gives six checks in all, and we prove that no smaller set of state-blind observables achieves the same resolution. Across clone multiplicities, parity governs how many components must be measured jointly to reach this resolution, not the resolution itself. These findings are then abstracted into a general framework --- state-blind observables, deterministic healthy references, syndrome-induced fault partitions, redemption-oriented sufficiency --- yielding \\textit{relational diagnosability}: a syndrome need not identify every fault, only enough of it to select a safe redemption path.",
+    "comment": "33 pages, 2 figures, 3 tables. Companion to arXiv:2604.10155 and arXiv:2605.27421, whose reduced-state characterizations are used here; those preprints have been revised (v2) to correct a sign in a worked example, and the corrected sign is the one adopted throughout this paper",
+    "journalRef": null,
+    "date": "Aug 29",
+    "published_iso": "2026-08-29T08:44:04Z",
+    "authors": [
+      "Gabriele Gianini",
+      "Omar Hasan",
+      "Stelvio Cimato",
+      "Ernesto Damiani"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.25043v1",
+    "categories": [
+      "quant-ph",
+      "cs.CR",
+      "cs.DC"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "2608.29112v2",
+    "title": "Renormaly: Reference-Anchored Renormalization for Anomaly Detection Under Distribution Shift",
+    "abstract": "Industrial anomaly detectors degrade substantially under imaging conditions that differ from training, such as changes in illumination, background, or viewpoint. While a common remedy is to learn shift-invariant features, we show that misalignment of the normal reference remains a key bottleneck: much of the lost accuracy can be recovered without modifying the features. We find that augmenting frozen kNN memory banks with target normals recovers at least 80\\% of shift-induced I-AUROC loss across evaluated benchmarks and backbones. However, this recalibration requires target normals from each new setup, which may be scarce or unavailable. We propose \\textbf{Renormaly}, which \\textbf{Re}normalizes the residuals of a frozen detector against its source \\textbf{Norm}al reference, without target-side training, in two deployment scenarios: source-only and few-shot. In the source-only setting, Renormaly estimates nuisance directions from content-preserving perturbations of source images and caps excess feature spread along these directions at the source-normal level, preserving localized defect evidence. In the few-shot setting, it re-centers the residuals on the source reference, using an empirical-Bayes weight that balances target evidence against sampling noise. Renormaly achieves {\\em state-of-the-art performance under distribution shift} in both settings. In the few-shot setting, our method outperforms competing methods using half as many target normal samples, demonstrating its sample efficiency. Notably, this robustness does not come at the expense of conventional AD performance: Renormaly remains competitive on standard benchmarks that do not explicitly evaluate distribution shift, including VisA, Real-IAD, and MVTec-AD.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 29",
+    "published_iso": "2026-08-29T07:41:34Z",
+    "authors": [
+      "Dat Cao",
+      "Son Nghiem",
+      "Phan Nguyen",
+      "Jun Rekimoto",
+      "Jhih-Ciang Wu"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.29112v2",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2609.22193v1",
+    "title": "Quantum-Stable Robust Principal Component Analysis: Theory and Evidence from NISQ Regimes",
+    "abstract": "Robust Principal Component Analysis (RPCA) is a fundamental technique for extracting low-rank structures from data corrupted by sparse anomalies and noise. While classical RPCA and its stable variants have been widely studied, their computational cost grows prohibitively with data dimensionality. Motivated by emerging trends in quantum machine learning, this paper introduces Quantum-Stable RPCA, the first quantum algorithm for robust low-rank and sparse decomposition under noisy intermediate-scale quantum (NISQ) constraints. Our approach integrates Quantum Singular Value Thresholding (QSVT) for low-rank recovery with Quantum Sparse Approximation (QSA) for anomaly detection, while explicitly modeling gate, decoherence, and measurement errors inherent in quantum hardware. We establish six theoretical results covering recovery guarantees, identifiability, robustness to approximate structure, quantum noise resilience, convergence of alternating minimization, and generalization bounds, thereby extending classical RPCA theory to the quantum regime. Extensive Qiskit-based simulations confirm that Quantum-Stable RPCA delivers significant runtime improvements over classical solvers while maintaining competitive reconstruction accuracy, even under realistic NISQ noise levels. This work provides a blueprint for quantum-enhanced robust learning, bridging machine learning and signal processing paradigms.",
+    "comment": null,
+    "journalRef": "Majumdar, A. Quantum-stable robust principal component analysis: theory and evidence from NISQ regimes. Quantum Mach. Intell. 8, 6 (2026)",
+    "date": "Aug 29",
+    "published_iso": "2026-08-29T07:00:08Z",
+    "authors": [
+      "Angshul Majumdar"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.22193v1",
+    "categories": [
+      "eess.SP",
+      "cs.ET"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "2609.29640v1",
+    "title": "Distributed Algorithms for Filtering, Estimation, and Fault Detection over Cyber-Physical-Systems: A Tutorial and Survey",
+    "abstract": "This survey provides overview of distributed estimation, filtering, and fault detection techniques in the context of cyber-physical systems (CPS). To establish a strong foundation, we first define essential aspects of linear dynamical systems and related graph theoretic concepts, emphasizing observability conditions that are key for local state estimation.   After discussing consensus algorithms, this survey highlights single-time and double-time-scale consensus-based estimation and filtering approaches. We provide a detailed comparative analysis of these methodologies, examining their computational requirements, communication overhead, and performance characteristics in resource-constrained environments. We further explore different diffusion-based estimation techniques and observationally redundant designs to enhance resilience and robustness against failures and adversarial attacks.   In addition, we investigate distributed fault detection methods that enable local isolation of faults over large-scale CPS. We present both stateless and stateful detection mechanisms, along with threshold-based techniques that balance detection accuracy and false alarm rates. These approaches are essential for maintaining system integrity and preventing cascading failures in critical infrastructure.   This survey concludes with an exploration of diverse real-world applications. We examine implementation challenges and algorithm adaptations in smart grid and power networks, social systems, target tracking and localization, and intelligent transportation systems.   By bridging theoretical insights with practical applications, this survey and tutorial provides valuable understanding and research directions in the field of distributed algorithm design for CPS, offering both newcomers and experienced researchers a comprehensive resource for addressing current challenges and future opportunities.",
+    "comment": "Annual Reviews in Control",
+    "journalRef": null,
+    "date": "Aug 29",
+    "published_iso": "2026-08-29T04:18:00Z",
+    "authors": [
+      "Mohammadreza Doostmohammadian",
+      "Mahdi Shamsi",
+      "Hadi Zayyani",
+      "Nader Meskin",
+      "Hamid R. Rabiee"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2609.29640v1",
+    "categories": [
+      "eess.SY",
+      "eess.SP",
+      "math.OC"
+    ],
+    "category": "timeseries"
+  },
+  {
+    "id": "2608.28790v1",
+    "title": "ASTRA - Agentic System for Ticket Resolution and Analysis",
+    "abstract": "Technical operations teams resolve large volumes of incidents by synthesizing fragmented evidence from ticket text, historical cases, system logs, and technical documentation. Existing automation often relies on monolithic generation without explicit evidence modeling or provenance, making outputs difficult to verify when critical signals are sparse across sources. We propose ASTRA, an agentic system for ticket resolution in which a central orchestrator coordinates three specialist information-gathering agents and drives a judge-orchestrator refinement loop to produce evidence-backed troubleshooting reports. TicketSimilarityAgent retrieves relevant historical precedents through dense retrieval and LLM reranking; LogAgent distills hundreds of thousands of log lines into structured, quote-grounded findings using deterministic filtering and constrained LLM analysis; and DomainKnowledgeAgent retrieves relevant technical knowledge via the Model Context Protocol (MCP). Their outputs are transformed into a claim-evidence representation linking each claim to a verbatim source passage, assigning a support level, and preventing cross-attribution. A JudgeAgent scores the report on five criteria, while the OrchestratorAgent converts low scores into targeted follow-up queries for bounded iterative refinement. Evaluated on 987 real-world telecom fault tickets across seven product lines, ASTRA achieves a mean quality score of 4.13/5.0, with 59.9% of reports identifying the fault area at the component-family level or better. Relevance and Clarity scores are 4.88 and 4.94, respectively, while fabricated technical details remain below 3% of error cases. Stratification by fault type reveals that hardware faults remain substantially harder than software or configuration faults (Cohen's d=0.80), pointing to a fundamental limitation of text-based evidence channels for hardware fault diagnosis.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 28",
+    "published_iso": "2026-08-28T18:50:17Z",
+    "authors": [
+      "Shashidhar Reddy Javaji",
+      "Mohamed Trabelsi",
+      "Jin Cao",
+      "Huseyin Uzunalioglu"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.28790v1",
+    "categories": [
+      "cs.MA",
+      "cs.AI",
+      "cs.IR",
+      "cs.LG",
+      "cs.SE"
+    ],
+    "category": "structured"
+  },
+  {
+    "id": "2608.28375v1",
+    "title": "Localizing Global Discrepancies: Marginal Contributions and Contextual Anomaly Detection",
+    "abstract": "Global goodness-of-fit and discrepancy statistics can establish that a sample departs from a reference distribution without identifying which observations drive the departure. We develop a framework for this localization problem by assigning to each observation its conditional or marginal contribution across random statistical contexts. This connects resampling diagnostics and data valuation to projection theory and event-level anomaly detection. For symmetric statistics, fixed-size replacement is exactly equivalent to centered conditional localization. For U-statistics, the addition score equals the first Hoeffding/Hájek contribution; for smooth distributional functionals it is related at leading order to the influence function; and for unbiased known-background MMD it reduces exactly to the MMD witness.   This viewpoint also yields more efficient estimators. Matched-context subtraction removes fluctuations unrelated to the observation, while for pairwise MMD the event-containing terms give a simple localizer. On the LHC Olympics anomaly-detection benchmark, the pair estimator converges to the direct empirical MMD witness with the predicted 1/(Rm^2) scaling, where m is batch size and R the number of batches. At m=1000 and R=5x106 it reaches correlation 0.9993 with essentially identical AUC.   We also ask when context contains information beyond an event's own features. In a shared-latent toy model, the full single-event signal and background distributions are identical by construction, forcing isolated-event AUC=0.5. Discriminating information survives only in cross-event dependence induced by the shared latent parameter; the ensemble recovers this information, whereas an independent-latent control does not. This separates two roles of context: efficient localization of a global discrepancy and genuinely additional class information when the alternative contains shared structure.",
+    "comment": "32 pages",
+    "journalRef": null,
+    "date": "Aug 28",
+    "published_iso": "2026-08-28T14:27:33Z",
+    "authors": [
+      "Tommaso dorigo"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.28375v1",
+    "categories": [
+      "stat.ML",
+      "cs.LG",
+      "physics.data-an"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "2608.28105v1",
+    "title": "Experimental and Signal Processing Techniques for Fault Diagnosis on a Small Horizontal-Axis Wind Turbine Generator",
+    "abstract": "Small HAWT is a technology characterized by non-trivial critical points, basically because it is targeted for domestic use and therefore cheap manufacturing and control must conjugate with good efficiency under possibly complex flow conditions (especially in urban environment). Therefore, dynamical control optimization and noise and vibration mitigation are pressing issues for this kind of technology. Despite it is peculiar of small HAWTs that the generator constitutes a non-negligible fraction of the total mass and therefore the electromechanical coupling is relevant, condition monitoring of small HAWT generators is an overlooked topic. The present work is a test case study of damage diagnosis on a permanent magnet generator of a HAWT having 3 kW of maximum power and 2 meters of rotor diameter. The experimental analysis is conducted through wind tunnel tests and on a generator test rig where a damaged and an undamaged generators have been driven at different rotational speeds. Vibration measurements are collected in the wind tunnel through radial accelerometers near the rear bearing of the shaft and in the test rig through uni-axial accelerometers (fixed in radial positions, in order to be aligned with front and rear bearings). The test rig data result being particularly useful for studying the low-frequency tail of the vibration spectrum, where the characteristic frequencies of the bearing are located. The experimental data are analyzed in the time and frequency domain for feature extraction: a fault in the cage of the bearing supporting the generator is diagnosed using in particular the spectral coherence analysis.",
+    "comment": null,
+    "journalRef": "Vibration 2019, 2(2), 187-200",
+    "date": "Aug 28",
+    "published_iso": "2026-08-28T09:11:47Z",
+    "authors": [
+      "Francesco Natili",
+      "Francesco Castellani",
+      "Davide Astolfi",
+      "Matteo Becchetti"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.28105v1",
+    "categories": [
+      "eess.SP"
+    ],
+    "category": "acoustic"
+  },
+  {
+    "id": "2608.28070v1",
+    "title": "CF-YOLO: Context-Aware Feature Refinement for Camouflaged Industrial Micro-Defect Detection",
+    "abstract": "Automated detection of surface micro-defects on industrial components, such as copper tubes, is critically important for quality assurance but remains challenging due to the minute scale of anomalies and their visual camouflage against complex backgrounds. These factors lead to weak feature representations and high rates of false positives and missed detections. To address these issues, we propose a novel real-time detection framework designed for efficient context perception and feature refinement. Our method integrates a Context-Perception Aggregation Module (CPAM), which synergises large-kernel perception for macro-texture context and small-kernel aggregation for sharp boundary delineation, effectively breaking the background camouflage. Furthermore, a Feature Additive Refinement Module (FARM) employs a linear-complexity additive token mixer to globally verify and refine the representation of fine-grained anomalies, suppressing noise-induced errors. To support research in this domain, we introduce the Copper Tube Defect Dataset (CTDD), a manually annotated benchmark containing 1,847 images and 4,898 boundingbox defect instances from copper-tube inspection scenarios. Extensive experiments demonstrate that our detector achieves strong and consistent performance on CTDD, outperforming representative baseline detectors, including YOLOv11, by 2.2% in mAP@50 and 3.9% in Precision while maintaining real-time inference speed. This work provides a robust and efficient solution for high-precision industrial inspection, bridging the gap between contextual understanding and detailed feature analysis. Our code and model are available at: https://github.com/Yu-Xinda/CFYOLO-Context-Aware-Feature-Refinement-for-Camouflaged-Industrial-Micro-Defect-Detection",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 28",
+    "published_iso": "2026-08-28T08:38:40Z",
+    "authors": [
+      "Xinda Yu",
+      "Kunxin Zheng",
+      "Chunan Yu",
+      "Qingbo Song",
+      "Hao Xiao"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.28070v1",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2608.27610v1",
+    "title": "ShiftSplit-AD: Separating Domain Shift from Defects in Foundation-Feature Visual Anomaly Detection",
+    "abstract": "Visual anomaly detectors based on frozen foundation-model features commonly score distances from test patches to a memory of normal features. Benign acquisition changes can also enlarge these distances, confounding domain variation with defects. We investigate whether structured decomposition of nearest-normal DINOv2 residuals can suppress shift-induced evidence while retaining unseen defects. ShiftSplit-AD decomposes the patch residual matrix into low-rank and row-sparse components and scores the sparse component, with an optional low-rank/sparse fusion. The experiments expose a central trade-off rather than a universal separation: genuine defects can contain correlated, low-dimensional structure, so filtering broad residual activity may also remove defect information. On AeBAD-S, using settings fixed after Bottle development, sparse-only scoring improves image AUROC from 0.6780 to 0.7294 and AUPRC from 0.8052 to 0.8465. Paired bootstrap 95% intervals for the improvements are [0.0238, 0.0808] and [0.0170, 0.0650], respectively. However, sparse-only scoring reduces mean clean AUROC from 0.9890 to 0.9133 on four held-out MVTec categories and degrades Bottle localization. These findings show that residual decomposition can help when domain shift strongly contaminates anomaly evidence, but preserving defect structure remains the limiting problem.",
+    "comment": "7 pages, 5 figures. Independent research manuscript",
+    "journalRef": null,
+    "date": "Aug 27",
+    "published_iso": "2026-08-27T18:42:38Z",
+    "authors": [
+      "Muhamathu Ameer Ali Aacaas Muhamath"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.27610v1",
+    "categories": [
+      "cs.CV"
+    ],
+    "category": "image"
+  },
+  {
+    "id": "2608.27606v1",
+    "title": "Robust model-based clustering via mixtures of multivariate pseudo-Voigt distributions",
+    "abstract": "We propose a multivariate extension of the pseudo-Voigt profile-a weighted convex combination of Gaussian and Cauchy distributions-within a finite mixture modeling framework for robust model-based clustering and outlier detection. To ensure parsimony and coherence within clusters, shared location and scale parameters are imposed between the Gaussian and Cauchy components. Parameter estimation is carried out via an Expectation Maximization algorithm, with latent variables facilitating efficient likelihood-based inference. The performance of the proposed model is evaluated through simulation studies and applications to real-world data. Comparisons with established robust models, including mixtures of contaminated normal distributions, are provided to illustrate the model's clustering accuracy and outlier detection capabilities. The framework is shown to be particularly effective for data characterized by heavy-tailed behavior.",
+    "comment": null,
+    "journalRef": null,
+    "date": "Aug 27",
+    "published_iso": "2026-08-27T18:38:42Z",
+    "authors": [
+      "Babak F. Dehkordi",
+      "Jeffrey L. Andrews",
+      "Andrew Jirasek"
+    ],
+    "org": "",
+    "orgSource": null,
+    "url": "https://arxiv.org/abs/2608.27606v1",
+    "categories": [
+      "stat.ME",
+      "stat.ML"
+    ],
+    "category": "timeseries"
+  }
+]

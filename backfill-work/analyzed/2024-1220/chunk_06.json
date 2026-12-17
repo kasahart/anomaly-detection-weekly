@@ -1,0 +1,247 @@
+{
+  "2412.10792v1": {
+    "titleJa": "Deep One-Class Support Vector Data Descriptionを用いた産業機械の音響ベース異常検知",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MIMII"
+    ],
+    "what": "産業機械の状態監視における低コストなマイクロホン音響データに対し、対数メルスペクトログラムを入力としてDenseオートエンコーダとOne-Class Deep SVDDの異音検知性能とパラメータ効率を比較評価した研究。",
+    "whatEn": "This study evaluates and compares a baseline dense autoencoder and one-class deep Support Vector Data Description (deep SVDD) using log-Mel spectrograms of industrial machinery sound on the MIMII dataset.",
+    "novel": "著者らは、様々な機械種別・故障条件・SNR環境下での比較を通じ、部分空間次元2のDeep SVDDがDenseオートエンコーダより高い異音検知性能を示しつつ学習パラメータ数を7.4分の1に削減できる点を実証的な知見として提示している。",
+    "novelEn": "The authors highlight the empirical finding that deep SVDD with subspace dimension 2 achieves higher AUC across SNR levels while requiring 7.4x fewer trainable parameters than a baseline dense autoencoder.",
+    "method": "産業機械の音響信号から対数メルスペクトログラムを抽出して入力とし、部分空間次元の異なるOne-Class Deep SVDDモデルとベースラインのDenseオートエンコーダ（AE）を構築して異なる雑音水準で異常スコアを評価する。",
+    "methodEn": "Log-Mel spectrograms extracted from machinery sound are fed into one-class deep SVDD models with varying subspace dimensions and compared against a baseline dense autoencoder.",
+    "validation": "MIMII音響データセットにおける評価で、部分空間次元2のDeep SVDDはSNR 6 dB・0 dB・-6 dBで平均AUC 0.84・0.80・0.69を達成し（ベースラインAEは0.82・0.72・0.64）、学習可能パラメータ数も7.4倍少なかったと報告している。",
+    "validationEn": "On the MIMII sound dataset, deep SVDD (subspace dimension 2) achieves average AUC scores of 0.84, 0.80, and 0.69 at 6 dB, 0 dB, and -6 dB SNRs versus 0.82, 0.72, and 0.64 for the dense AE, with 7.4x fewer trainable parameters.",
+    "discussion": "アブストラクトには、機械タイプごとの詳細な性能内訳や、ドメインシフト（異なる稼働条件・録音環境）に対する評価、および推論時のリアルタイム計算時間の記載はない。",
+    "discussionEn": "The abstract does not report per-machine-type breakdowns, domain shift evaluations across operating conditions, or runtime inference latency.",
+    "abstractJa": "産業機器の頻繁な故障や誤作動により、機械の効率的な状態監視のためにマイクロホンのような低コストで導入が容易なセンサーを活用することへの関心が高まっている。マイクロホンは、広帯域特性と他のセンサーでは感度が低い微細な異常を検知できる能力を備えており、広く用いられている状態監視センサーに対する低コストな代替手段を提供する。本研究では、故障した産業機械を対象に、異なる機械タイプおよび故障条件にわたる異常検知性能を評価・比較する。機械音の対数メルスペクトログラムを入力として用い、2つの異なる手法、すなわちベースラインのDenseオートエンコーダ（AE）と異なる部分空間次元を持つOne-Class Deep Support Vector Data Description（deep SVDD）について、曲線下面積（AUC）スコアで性能を評価した。MIMII音響データセットを用いた結果は、部分空間次元が2のdeep SVDD手法が優れた異常検知性能を発揮し、信号対雑音比（SNR）6 dB、0 dB、-6 dBにおいてそれぞれ平均AUCスコア0.84、0.80、0.69を達成することを示している（ベースラインモデルではそれぞれ0.82、0.72、0.64）。さらに、deep SVDDはベースラインのDense AEよりも学習可能パラメータ数が7.4分の1と少なく、有効性と計算効率の双方における優位性を強調している。",
+    "nextReads": [
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      },
+      {
+        "label": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection (2019)",
+        "id": null
+      },
+      {
+        "label": "Description and Discussion on DCASE 2020 Challenge Task 2: Unsupervised Anomalous Sound Detection for Machine Condition Monitoring (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2412.10765v1": {
+    "titleJa": "ニューラルネットワーク・メタ分類器：異常領域セグメンテーションの信頼性向上",
+    "domain": "image",
+    "setting": "semi_supervised",
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "自動運転などのオープンセット環境における意味的セグメンテーションの異常画素検出信頼性を高めるため、エントロピー最大化の事後処理であるロジスティック回帰メタ分類器を軽量な全結合ニューラルネットワークで置き換える手法を提案した研究。",
+    "whatEn": "This paper improves open-set anomaly segmentation reliability by replacing the logistic regression post-processing meta classifier used with entropy maximization with a lightweight fully connected neural network and introducing informative OOD examples.",
+    "novel": "著者らは、異常領域セグメンテーションの事後処理において表現力の高い軽量全結合ニューラルネットワークをメタ分類器として採用した点と、エントロピー最大化訓練を実用上改善する「情報量の多い分布外（OOD）サンプル」の概念を導入した点を新規性としている。",
+    "novelEn": "The authors claim novelty in substituting a lightweight fully connected neural network for logistic regression as the anomaly segmentation meta classifier and introducing informative out-of-distribution examples to enhance entropy maximization training.",
+    "method": "閉集合クラスで学習した意味的セグメンテーションに対し、情報量の多いOODサンプルを用いたエントロピー最大化訓練を施した上で、異常画素の検出信頼性を高める後処理段として従来のロジスティック回帰の代わりに軽量な全結合ニューラルネットワーク・メタ分類器を適用する。",
+    "methodEn": "Closed-set semantic segmentation networks are trained with entropy maximization using informative OOD examples, followed by a lightweight fully connected neural network meta classifier to filter anomalous pixel predictions.",
+    "validation": "実験により提案ニューラルネットワーク・メタ分類器がロジスティック回帰を上回る性能を示したこと、情報量の多いOODサンプルが訓練結果を改善すること、および両分類器の挙動に強い相関があることを確認したと報告している。",
+    "validationEn": "Experiments demonstrate that the neural network meta classifier outperforms logistic regression, informative OOD examples improve entropy maximization training, and the behaviors of both meta classifiers strongly correlate.",
+    "discussion": "著者ら自身がニューラルネットワーク化に伴う解釈性の低下を議論として挙げており、またアブストラクトには使用データセット名やAUPRC・FPR95等の定量数値は記載されていない。",
+    "discussionEn": "The authors explicitly discuss the loss of interpretability compared to logistic regression, and the abstract omits dataset names and quantitative metrics.",
+    "abstractJa": "深層ニューラルネットワーク（DNN）は意味的セグメンテーションの現代的な解決策であり、通常は事前に定義された閉集合クラス上で動作するように訓練される。しかし、オープンセット環境では意味的に未知の物体や異常に遭遇する可能性がある。道路走行はそのような環境の一例であり、安全性の観点から、DNNが学習した意味領域の外部で動作していることを確実に示すことが重要である。異常領域セグメンテーションへの一つのアプローチはエントロピー最大化であり、これは異常ピクセルの検出信頼性を向上させるためにメタ分類（meta classification）と呼ばれるロジスティック回帰に基づく後処理ステップと組み合わされる。我々は、このロジスティック回帰メタ分類器を、より表現力の高い軽量な全結合ニューラルネットワークに置き換えることを提案する。提案するニューラルネットワーク・メタ分類器の長所と短所を分析し、ロジスティック回帰を上回る優れた性能を実証する。また、実践においてエントロピー最大化を用いる際の訓練結果を改善する「情報量の多い分布外（OOD）サンプル」という概念を導入する。最後に、解釈性の喪失について議論し、ロジスティック回帰とニューラルネットワークの挙動が強く相関していることを示す。",
+    "nextReads": [
+      {
+        "label": "Entropy Maximization and Meta Classification for Out-of-Distribution Detection in Semantic Segmentation (2021)",
+        "id": null
+      },
+      {
+        "label": "SegmentMeIfYouCan: A Benchmark for Anomaly Segmentation (2021)",
+        "id": null
+      },
+      {
+        "label": "Standardized Max Logits: A Simple yet Effective Approach for Identifying Unexpected Road Obstacles in Urban-Scene Segmentation (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2412.10738v1": {
+    "titleJa": "アブダクション推論を用いたスマートホームにおける未知攻撃の診断",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICIoT2023",
+      "IoT-23"
+    ],
+    "what": "スマートホーム環境における未知のサイバー攻撃を検知・診断し適切なセキュリティ対策を選択するため、教師なしIsolation Forestによる異常検知とAnswer Set Programming（ASP）によるアブダクション推論を統合した手法を提案した研究。",
+    "whatEn": "This paper combines unsupervised Isolation Forest anomaly detection with Answer Set Programming (ASP)-based abductive reasoning to detect and diagnose unknown network attacks in smart homes.",
+    "novel": "著者らは、単なる未知攻撃の検知にとどまらず、スマートホームの振る舞いとセキュリティ要件をASP論理プログラムとしてモデル化し、反駁によるアブダクションで攻撃クラスと違反要件を特定して検知器自身の偽陽性削減と対策選択につなげる点を新規性としている。",
+    "novelEn": "The authors claim novelty in encoding smart-home behaviors and security requirements in Answer Set Programming and applying abduction by refutation to network anomalies to identify attack classes, violated requirements, and reduce detector false positives.",
+    "method": "スマートホームの挙動と要件をASP論理プログラムでモデル化し、ラベルなしデータで学習したIsolation Forestの異常スコアへZスコア閾値処理を適用してネットワーク異常を検出した上で、異常を論理プログラムに符号化して反駁によるアブダクションを実行し攻撃クラスと違反要件を診断する。",
+    "methodEn": "Smart-home behavior and requirements are modeled as an ASP logic program; Z-score thresholding on an unlabeled Isolation Forest detects network anomalies, which are encoded into ASP for abduction by refutation to diagnose attack classes and violated requirements.",
+    "validation": "CICIoT2023およびIoT-23データセットの18種類の攻撃に対する適合率・再現率・F1スコアを評価し、十分な文脈データがある場合に診断ロジックが真の異常を特定しつつ異常検知器の偽陽性を削減することを示したと報告している。",
+    "validationEn": "Evaluated against 18 attacks from CICIoT2023 and IoT-23, experiments show the detector flags strong attack traces and the diagnostic ASP logic identifies true anomalies while reducing false positives when given sufficient context.",
+    "discussion": "十分な文脈データが与えられない場合の性能低下や依存性について示唆されているほか、アブストラクトには具体的な適合率・再現率・F1スコアの数値やASP推論の計算時間は記載されていない。",
+    "discussionEn": "The abstract notes that false-positive reduction relies on sufficient contextual data, and omits quantitative precision/recall/F1 figures and ASP reasoning runtime.",
+    "abstractJa": "報告されている脆弱性の数が示すように、セキュリティ攻撃は増加の一途をたどっている。その中でも、既存攻撃の新種、技術的盲点、または未発見の攻撃を含む未知の攻撃は、持続的なセキュリティに対する課題となっている。これは、これらの攻撃を診断し適切なセキュリティ対策の選択を可能にする技術が限られているためである。本論文では、攻撃のクラスと違反されたセキュリティ要件を特定することで未知の攻撃を検知・診断し、適切なセキュリティ対策の選択を可能にする自動技術を提案する。本技術は、未知の攻撃を検知する異常検知と、それらを診断するアブダクション推論（abductive reasoning）を組み合わせている。まず、スマートホームの振る舞いと要件をAnswer Set Programming（ASP）における論理プログラムとしてモデル化する。次に、未知の攻撃シナリオを模擬するためラベルなしデータを用いて訓練したIsolation Forestの異常スコアに対してZスコア閾値処理を適用する。最後に、ネットワーク異常を論理プログラムに符号化し、反駁によるアブダクション（abduction by refutation）を実行して、攻撃のクラスおよびこの異常が違反し得るセキュリティ要件を特定する。ネットワークトラフィックの異常を検知・診断するスマートホームシナリオを用いて本技術を実証した。2つのデータセット（CICIoT2023およびIoT-23）が提供する正解ラベルからの18の攻撃に対して、異常検知器および診断技術の適合率、再現率、F1スコアを評価した。実験の結果、ネットワークトレースが攻撃の強い指標となる場合に異常検知器が効果的に異常を特定することが示された。また、十分な文脈データが提供された場合、診断ロジックは真の異常を効果的に特定し、異常検知器が報告する偽陽性の数を削減する。最後に、本技術が適切なセキュリティ対策の選択をどのように支援できるかを議論する。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment (2023)",
+        "id": null
+      },
+      {
+        "label": "Abductive Logic Programming for Intrusion Detection and Diagnosis (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2412.10115v1": {
+    "titleJa": "フィルタか補償か：異常検知における分布シフトに対する不変表現に向けて",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "FiCo",
+    "datasets": [],
+    "what": "分布シフトを伴う実世界データでの異常検知において、Reverse Distillation（RD）枠組みで生じる教師・生徒ネットワーク間の不整合を補償とフィルタリングの2段階で解消する手法FiCo（Filter or Compensate）を提案した研究。",
+    "whatEn": "This paper proposes FiCo (Filter or Compensate) to address teacher-student misalignment in Reverse Distillation-based anomaly detection under distribution shift via compensation and invariant filtering modules.",
+    "novel": "著者らは、分布不変な正常性学習に基づく従来のRD系手法で教師と生徒間の不整合（misalignment）が検知失敗を招く問題を特定し、分布固有情報の補償（DiSCo）と異常情報の除去（DiIFi）を組み合わせた点を新規性としている。",
+    "novelEn": "The authors claim novelty in identifying teacher-student misalignment under distribution shift in Reverse Distillation and resolving it through Distribution-Specific Compensation (DiSCo) and Distribution-Invariant Filtering (DiIFi).",
+    "method": "まずDistribution-Specific Compensation（DiSCo）モジュールによって分布固有の情報を補償し教師・生徒ネットワーク間の不整合を低減した上で、Distribution-Invariant Filter（DiIFi）モジュールによってすべての異常情報をフィルタリングし分布不変な正常性を獲得する。",
+    "methodEn": "FiCo first compensates distribution-specific information via the DiSCo module to align teacher and student networks, then filters out abnormal information via the DiIFi module to capture distribution-invariant normality.",
+    "validation": "3つの異なる異常検知ベンチマークでの広範な実験により、既存の最先端手法を上回り、分布外シフト環境のみならず分布内（ID）シナリオでも従来RD系手法より高い性能を示したと報告している。",
+    "validationEn": "Extensive experiments on three anomaly detection benchmarks report that FiCo outperforms state-of-the-art methods under distribution shift and even surpasses prior RD-based methods in the in-distribution scenario.",
+    "discussion": "アブストラクトには評価に用いた3つのベンチマークの具体名、AUROC等の定量スコア、およびモデルパラメータ数や推論速度の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the three AD benchmarks, report quantitative scores, or detail computational overhead added by DiSCo and DiIFi.",
+    "abstractJa": "近年の異常検知（AD）手法は、分布内（ID）データにおいて大きな成功を収めている。しかし、実世界のデータはしばしば分布シフトを示し、従来のAD手法では大幅な性能低下を引き起こす。この観点から、分布シフトを伴うADを探求した先行研究は少なく、Reverse Distillation（RD）フレームワークに基づく分布不変な正常性学習が提案されてきた。しかしながら、我々は教師ネットワークと生徒ネットワークの間の不整合（misalignment）が検知失敗を引き起こすことを観察し、ADにおける分布シフト課題に対処するためFiCo（Filter or Compensate）を提案する。FiCoはまず、Distribution-Specific Compensation（DiSCo）モジュールを介して分布固有の情報を補償し、教師ネットワークと生徒ネットワーク間の不整合を低減する。次に、Distribution-Invariant Filter（DiIFi）モジュールによってすべての異常情報をフィルタリングし、分布不変な正常性を獲得する。3つの異なるADベンチマークにおける広範な実験はFiCoの有効性を実証しており、既存のすべての最先端（SOTA）手法を上回り、さらにRDベースの手法と比較してIDシナリオにおいてもより優れた結果を達成している。コードは https://github.com/znchen666/FiCo で公開されている。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": null
+      },
+      {
+        "label": "Towards Domain-Generalizable Anomaly Detection via Distribution-Invariant Normality Learning (2024)",
+        "id": null
+      },
+      {
+        "label": "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2412.09819v1": {
+    "titleJa": "FDM-Bench：積層造形タスクにおける大規模言語モデル評価のための包括的ベンチマーク",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "FDM-Bench"
+    ],
+    "what": "熱溶解積層法（FDM）による3Dプリンティング分野において、ユーザクエリ応答および様々な異常を含むGコードの異常検知能力を基準に大規模言語モデル（LLM）を評価するベンチマークFDM-Benchを構築した研究。",
+    "whatEn": "This paper introduces FDM-Bench, a benchmark dataset for evaluating LLMs in Fused Deposition Modeling (FDM) additive manufacturing across multi-level user queries and G-code anomaly detection.",
+    "novel": "著者らは、特定ユースケースにとどまっていた従来研究の限界を補うため、多様な熟練度のユーザ質問と各種異常を含むGコードサンプルを網羅してクローズド／オープンソースLLMを包括評価できるFDM-Benchを構築した点を新規性としている。",
+    "novelEn": "The authors claim novelty in constructing FDM-Bench to comprehensively evaluate multiple closed- and open-source LLMs across varied-expertise user queries and diverse G-code anomalies in additive manufacturing.",
+    "method": "多様な経験レベルのユーザ質問と各種プリント異常を表すGコードサンプルからなるFDM-Benchを作成し、GPT-4o、Claude 3.5 Sonnet、Llama-3.1-70B、Llama-3.1-405Bを評価して専門家パネルによる詳細査定とGコード異常検知評価を実施する。",
+    "methodEn": "FDM-Bench pairs user queries across experience levels with anomalous G-code samples, evaluating GPT-4o, Claude 3.5 Sonnet, Llama-3.1-70B, and Llama-3.1-405B via expert assessment and G-code anomaly detection.",
+    "validation": "実験の結果、Gコード異常検知ではクローズドソースモデル（GPT-4o、Claude 3.5 Sonnet）が概してオープンソースモデルを上回り、ユーザクエリ応答ではLlama-3.1-405Bが他モデルよりわずかに優位を示したと報告している。",
+    "validationEn": "Evaluation indicates that closed-source models (GPT-4o and Claude 3.5 Sonnet) generally outperform open-source models in G-code anomaly detection, whereas Llama-3.1-405B holds a slight advantage on user queries.",
+    "discussion": "アブストラクトにはFDM-Benchの総サンプル数、異常カテゴリの詳細内訳、および各モデルの具体的な精度・F1スコアの数値は記載されていない。",
+    "discussionEn": "The abstract does not report the dataset size, breakdown of G-code anomaly types, or quantitative accuracy and F1 scores for the evaluated models.",
+    "abstractJa": "熱溶解積層法（FDM）は、その柔軟性とコスト効率の高さから広く利用されている積層造形（AM）技術であり、医療や航空宇宙など多様な産業で応用されている。近年の発展により手頃な価格のFDM装置が入手可能となり、多様なユーザの間で導入が進んでいる。しかし、FDMにおける設計・計画・製造プロセスには専門的な学際的知識が必要である。複雑なパラメータの管理とFDMにおけるプリント欠陥の解消は依然として困難である。これらの技術的複雑さは、技術的背景を持たない個人や他分野の訓練を受けていない専門技術者さえもがAMの設計・製造に参加する上での最も重大な障壁となっている。テキストおよびコード処理において高度な能力を持つ大規模言語モデル（LLM）は、FDMにおけるこれらの課題に対処する可能性を秘めている。しかし、この分野におけるLLM応用に関する既存研究は限られており、複数のモデルやタスクにわたる包括的な評価を提供することなく特定のユースケースに焦点を当てるのが一般的であった。この点に対応するため、FDM固有のタスクでLLMを評価するために設計されたベンチマークデータセットFDM-Benchを導入する。FDM-Benchは、様々な経験レベルにわたるユーザクエリと、多様な異常を表すGコードサンプルを含めることで徹底的な評価を可能にする。FDM-Bench上で2つのクローズドソースモデル（GPT-4oおよびClaude 3.5 Sonnet）と2つのオープンソースモデル（Llama-3.1-70BおよびLlama-3.1-405B）を評価した。FDMの専門家パネルがユーザクエリに対するモデルの回答を詳細に査定した。その結果、Gコードの異常検知においては概してクローズドソースモデルがオープンソースモデルを上回る一方で、ユーザクエリへの応答においてはLlama-3.1-405Bが他のモデルに対してわずかな優位性を示すことが明らかになった。これらの知見は、FDMにおけるLLMの能力に関する研究を推進するための基盤ツールとしてのFDM-Benchの可能性を強調している。",
+    "nextReads": [
+      {
+        "label": "G-Code Anomaly Detection in Additive Manufacturing Using Machine Learning (2023)",
+        "id": null
+      },
+      {
+        "label": "Evaluating Large Language Models on Engineering and Manufacturing Tasks (2024)",
+        "id": null
+      },
+      {
+        "label": "DesignBench: Benchmarking Multimodal Large Language Models for Engineering Design (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2412.10473v1": {
+    "titleJa": "CONCLAD：継続的新規クラス検出器",
+    "domain": "general",
+    "setting": "semi_supervised",
+    "task": "新規性検知",
+    "taskEn": "Novel Class Detection",
+    "proposedMethod": "CONCLAD",
+    "datasets": [],
+    "what": "展開後の継続学習環境において、オラクルに依存せず未知クラスを自動識別しクラス間を弁別・学習し続ける継続的新規クラス検出器CONCLADを提案した研究。",
+    "whatEn": "This paper introduces CONCLAD (COntinuous Novel CLAss Detector), an iterative uncertainty-based method for continual novel class detection and incremental model updating in post-deployment data without full oracle supervision.",
+    "novel": "著者らは、新規性検知でオラクルを仮定する非現実的な従来研究に対し、反復的不確実性推定による既知・新規クラスおよび新規クラス間の識別、高確信サンプルの擬似ラベリング、ならびに曖昧サンプルに対するごく少数の教師ありクエリを統合した点を新規性としている。",
+    "novelEn": "The authors claim novelty in eliminating unrealistic continual-learning oracle assumptions by combining iterative uncertainty estimation to separate known and distinct novel classes with high-confidence pseudo-labeling and a tiny supervision query budget.",
+    "method": "各新規タスクにおいて反復的な不確実性推定アルゴリズムを適用して既知クラスと新規クラス、および新規クラス同士を区別する。高い確信度で新規クラスと予測されたサンプルは自動擬似ラベリングしてモデル更新に用い、同時に微小な教師ありクエリ予算を用いて曖昧な新規クラス予測を反復的に問い合わせる。",
+    "methodEn": "At each task, iterative uncertainty estimation separates known from novel classes and distinguishes among novel classes; high-confidence predictions are pseudo-labeled for updates while a tiny supervision budget queries ambiguous predictions.",
+    "validation": "複数のデータセット、アブレーション実験、および実験設定にわたる評価を通じて、継続的に新規クラスと旧クラスのサンプルを分離する提案手法の有効性を示したと報告している。",
+    "validationEn": "Evaluations across multiple datasets, ablations, and experimental settings demonstrate CONCLAD's effectiveness at continuously separating novel and old class samples.",
+    "discussion": "アブストラクトには使用データセットの具体名、精度・AUROC等の定量数値、および教師ありクエリ予算の具体的割合や破局的忘却への影響詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the evaluation datasets, report quantitative metrics, specify the exact query budget size, or detail catastrophic forgetting trade-offs.",
+    "abstractJa": "継続学習（continual learning）の分野では、新規性検知のためにいわゆるオラクル（oracle）に依存することが一般的であるが、これは非現実的である。本論文では、展開後（post-deployment）データにおける継続的な新規クラス検出という十分に探求されていない問題に対する包括的解決策であるCONCLAD（「COntinuous Novel CLAss Detector」）を導入する。各新規タスクにおいて、本アプローチは反復的な不確実性推定アルゴリズムを用いて既知クラスのサンプルと新規クラスのサンプルを区別し、さらに異なる新規クラス同士をも識別する。高い確信度で新規クラスに属すると予測されたサンプルは自動的に擬似ラベリングされ、モデルの更新に使用される。同時に、ごくわずかな教師あり予算を用いて曖昧な新規クラス予測を反復的に問い合わせ、これらも更新中に利用される。複数のデータセット、アブレーション実験、および実験設定にわたる評価により、新規クラスと旧クラスのサンプルを継続的に分離する本手法の有効性が実証された。コードは論文採択時に公開予定である。",
+    "nextReads": [
+      {
+        "label": "Open World Recognition (2015)",
+        "id": null
+      },
+      {
+        "label": "Novel Class Discovery in Continual Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "Generalized Category Discovery (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2412.09740v1": {
+    "titleJa": "TelApart：ケーブルブロードバンド網におけるネットワーク障害と加入者宅内障害の識別",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "TelApart",
+    "datasets": [],
+    "what": "ケーブルブロードバンド網において、Proactive Network Maintenance（PNM）インフラのテレメトリデータからネットワーク内部のRF障害と加入者宅内のRF障害を自動識別する故障診断システムTelApartを提案した研究。",
+    "whatEn": "This paper presents TelApart, an unsupervised fault diagnosis system that uses cable Proactive Network Maintenance (PNM) telemetry to distinguish internal cable network impairments from customer-premise faults.",
+    "novel": "著者らは、公的ツールが欠如していたケーブル網対宅内障害の自動判別において、類似異常パターンを示す機器をクラスタリングする教師なしMLと、顧客障害チケット由来の指標による自動ハイパーパラメータ調整を組み合わせた点を新規性としている。",
+    "novelEn": "The authors claim novelty in designing an automated PNM telemetry fault diagnosis system pairing unsupervised anomaly pattern clustering with programmatic hyperparameter tuning derived from ISP trouble tickets.",
+    "method": "欠損・重複・非整列を含むPNMテレメトリデータを前処理した上で、類似する異常パターンを共有するケーブル機器をグループ化する教師なし機械学習モデルを適用し、ISPの顧客障害チケットから導出した指標を用いてハイパーパラメータをプログラム的に自動調整する。",
+    "methodEn": "TelApart handles missing, duplicated, and unaligned PNM telemetry points, applies an unsupervised clustering model to group devices with shared anomalous patterns, and tunes hyperparameters automatically via ISP trouble-ticket metrics.",
+    "validation": "ケーブルISPから提供された実世界データを用いた評価により、TelApartが異なる種類の障害（ネットワーク障害と宅内障害）を効果的に識別できることを示したと報告している。",
+    "validationEn": "Using real-world data contributed by a cable ISP, TelApart is shown to effectively distinguish between internal network faults and customer-premise faults.",
+    "discussion": "アブストラクトには実データの規模、分類精度や適合率等の定量結果、および他事業者網への汎化検証やチケットラベルノイズへの耐性詳細は記載されていない。",
+    "discussionEn": "The abstract does not report dataset size, quantitative fault-classification metrics, or sensitivity to noisy trouble tickets and cross-ISP generalization.",
+    "abstractJa": "ケーブルブロードバンドネットワークでは、2種類の無線周波数（RF）障害が頻繁に発生する。すなわち、ケーブルネットワーク内部で発生する障害と、ブロードバンドネットワークの末端、つまり加入者宅内で発生する障害である。異なる障害には修復のために異なる種類の技術要員が必要となるため、これら2種類の障害を識別することは重要である。現在、ケーブル業界には障害の種類を自動診断するための公開ツールが不足している。本研究では、ケーブルブロードバンド網向けの故障診断システムTelApartを提案する。TelApartは、障害の種類を効果的に識別するため、ケーブル網内のProactive Network Maintenance（PNM）インフラによって収集されたテレメトリデータを使用する。TelApartの設計の中核となるのは、類似する異常パターンを共有するケーブル機器をグループ化する教師なし機械学習モデルである。ISPが多様な条件下で手作業のハイパーパラメータ調整なしにTelApartを展開できるよう、ISPの顧客障害チケットから導出した指標を用いてモデルのハイパーパラメータをプログラム的に調整する。また、PNMシステムによって収集されたテレメトリデータに多数の欠損・重複・非整列データ点が含まれるというデータ課題にも対処する。ケーブルISPから提供された実世界データを用いて、TelApartが異なる種類の障害を効果的に識別できることを示す。",
+    "nextReads": [
+      {
+        "label": "Proactive Network Maintenance in Cable Broadband Networks (2020)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Clustering of Time-Series Telemetry for Network Fault Localization (2022)",
+        "id": null
+      },
+      {
+        "label": "Automated Root Cause Analysis in Broadband Access Networks (2023)",
+        "id": null
+      }
+    ]
+  }
+}

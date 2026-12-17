@@ -1,0 +1,280 @@
+{
+  "2403.08689v1": {
+    "titleJa": "胸部解剖構造の構造的一貫性を活用したX線画像の教師なし異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SimSID",
+    "datasets": [
+      "ZhangLab",
+      "COVIDx",
+      "CheXpert"
+    ],
+    "what": "胸部X線画像における患者間の解剖学的構造の類似性・一貫性を活用した教師なし異常検知フレームワークSimSIDを提案する。",
+    "whatEn": "Proposes SimSID, an unsupervised anomaly detection framework for radiography images that exploits recurrent anatomical consistency across patients.",
+    "novel": "著者らは、特徴空間における空間認識型メモリ行列（space-aware memory matrix）とインペインティングブロックを組み合わせ、反復的な視覚パターンとして解剖構造を分類・再構成する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining a space-aware memory matrix with an in-painting block in feature space to taxonomize ingrained anatomical structures into recurrent visual patterns.",
+    "method": "異常検知を画像再構成タスクとして定式化し、特徴空間に空間認識型メモリ行列とインペインティングブロックを配置する。学習時に正常な解剖構造を反復的視覚パターンとして記憶し、推論時に未知または変容した視覚パターンを異常として識別する。",
+    "methodEn": "Formulates anomaly detection as feature-space reconstruction using a space-aware memory matrix and an in-painting block, taxonomizing normal anatomical patterns during training to flag unseen or altered patterns at inference.",
+    "validation": "教師なし異常検知において、ZhangLab、COVIDx、CheXpertの各ベンチマークデータセットで既存最先端手法をAUCスコアでそれぞれ+8.0%、+5.0%、+9.9%上回ったと報告されている。",
+    "validationEn": "SimSID is reported to outperform state-of-the-art unsupervised anomaly detection methods by +8.0%, +5.0%, and +9.9% AUC on ZhangLab, COVIDx, and CheXpert, respectively.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、構造的一貫性に依拠するため撮影体位や撮像プロトコルが大きく異なる画像への適用性はアブストラクトからは判断できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, reliance on structural consistency may be sensitive to large variations in imaging protocols or patient positioning.",
+    "abstractJa": "X線撮影プロトコルは特定の身体部位に焦点を当てるため、非常に類似性の高い画像が生成され、患者間で反復的に現れる解剖学的構造が得られる。この構造的情報を活用することで、X線画像からの異常検知を容易にできる可能性がある。この目的のため、我々はX線画像のインペインティングおよび異常検知のためのシンプルな空間認識型メモリ行列（SimSID）を提案する。異常検知を画像再構成タスクとして定式化し、特徴空間における空間認識型メモリ行列とインペインティングブロックで構成する。学習時、SimSIDは定着した解剖学的構造を反復的な視覚パターンへと分類整理でき、推論時にはテスト画像から異常（未知または変容した視覚パターン）を識別できる。我々のSimSIDは、教師なし異常検知においてZhangLab、COVIDx、CheXpertの各ベンチマークデータセットで最先端手法をAUCスコアでそれぞれ+8.0%、+5.0%、+9.9%上回った。コード: https://github.com/MrGiovanni/SimSID",
+    "nextReads": [
+      {
+        "label": "Memorizing Normality to Detect Anomaly: Memory-augmented Deep Autoencoder for Unsupervised Anomaly Detection (2019)",
+        "id": "1904.02639"
+      },
+      {
+        "label": "squid: Deep Feature In-Painting for Unsupervised Anomaly Detection (2023)",
+        "id": "2111.13495"
+      },
+      {
+        "label": "CheXpert: A Large Chest Radiograph Dataset with Uncertainty Labels and Expert Comparison (2019)",
+        "id": "1901.07031"
+      }
+    ]
+  },
+  "2403.08652v1": {
+    "titleJa": "ブラックボックス深層ニューラルネットワークからの説明・根拠・不確実性の抽出",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "分布外検知・説明生成",
+    "taskEn": "OOD Detection & Explainability",
+    "proposedMethod": null,
+    "datasets": [
+      "CIFAR-10"
+    ],
+    "what": "再学習を行うことなく任意のブラックボックス深層ニューラルネットワーク（DNN）から説明、根拠、不確実性推定を抽出し、異常検知や分布外検知（OOD検知）にも適用可能なベイズ的アプローチを提案する。",
+    "whatEn": "Proposes a Bayesian approach to extract explanations, justifications, and uncertainty estimates from any black-box DNN without retraining, applicable to anomaly detection and OOD detection.",
+    "novel": "著者らは、メモリ面・計算面で効率的でありながら、再学習なしに任意のブラックボックスDNNから経験的に裏付けられた確信度と説明・根拠を引き出せるベイズ的手法を提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a memory- and compute-efficient Bayesian method that extracts empirically justified confidence, explanations, and justifications from any black-box DNN without retraining.",
+    "method": "ブラックボックスDNNに対して再学習を伴わないベイズ的手法を適用し、推論の根拠となる証拠、説明、およびタスク確信度（不確実性推定）を抽出して異常検知やOOD検知に活用する。",
+    "methodEn": "Applies a retraining-free Bayesian procedure to black-box DNNs to extract uncertainty estimates, supporting evidence, and explanations for tasks including anomaly and OOD detection.",
+    "validation": "CIFAR-10データセットでの検証により、DNNの解釈可能性と信頼性を大幅に向上させることが示されたと報告されている。",
+    "validationEn": "Validation on the CIFAR-10 dataset is reported to show significant improvements in DNN interpretability and reliability.",
+    "discussion": "アブストラクトには具体的な手法の数理詳細、定量結果、および制約事項の記載はなく、実運用の異常検知データセットでの検証範囲は示されていない。",
+    "discussionEn": "The abstract does not state mathematical details, quantitative metrics, or limitations, and validation in the abstract is limited to CIFAR-10.",
+    "abstractJa": "深層ニューラルネットワーク（DNN）は、経験的に正当化されたタスク確信度を本質的に計算・提示するわけではない。ミッションクリティカルな応用においては、DNNの推論過程とその根拠となる証拠の両方を理解することが重要である。本論文では、DNNから説明、根拠、および不確実性推定を抽出するための新しいベイズ的アプローチを提案する。提案アプローチはメモリと計算の双方において効率的であり、異常検知や分布外検知タスクへの応用を含め、再学習を一切行わずに任意のブラックボックスDNNへ適用できる。CIFAR-10データセットで提案アプローチを検証し、DNNの解釈可能性と信頼性を大幅に向上させられることを示した。",
+    "nextReads": [
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)",
+        "id": "1610.02136"
+      },
+      {
+        "label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2016)",
+        "id": "1506.02142"
+      },
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": "1807.03888"
+      }
+    ]
+  },
+  "2403.08572v1": {
+    "titleJa": "Caformer：因果的視点からの時系列解析の再考",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "Caformer",
+    "datasets": [],
+    "what": "非定常時系列において環境要因が引き起こす偽相関を除去し、次元間・時間間のロバストな依存関係を捉える因果的TransformerフレームワークCaformerを提案する。",
+    "whatEn": "Proposes Caformer, a causal Transformer framework for time series analysis that mitigates environment-induced spurious correlations and models cross-dimension and cross-time dependencies.",
+    "novel": "著者らは、Dynamic Learner、Environment Learner（バックドア調整による偽相関の緩和）、Dependency Learnerの3要素により因果的視点から時系列解析を行う点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in addressing time series from a causal perspective via three modules—Dynamic Learner, Environment Learner with back-door adjustment, and Dependency Learner.",
+    "method": "Dynamic Learnerで次元間の動的相互作用を明らかにし、Environment Learnerでバックドア調整により環境要因に起因する偽相関を緩和した上で、Dependency Learnerにより時間軸と次元軸を横断する頑健な相互作用を推論する。",
+    "methodEn": "Uses a Dynamic Learner to uncover dynamic cross-dimension interactions, an Environment Learner with back-door adjustment to mitigate spurious environmental correlations, and a Dependency Learner to infer robust cross-time and cross-dimension interactions.",
+    "validation": "長期・短期予測、補完、分類、および異常検知の5つの主要時系列タスクにおいて、一貫して最先端の性能と適切な解釈可能性を示したと報告されている。",
+    "validationEn": "Reported to achieve consistent state-of-the-art performance with interpretability across five mainstream time series tasks, including long/short-term forecasting, imputation, classification, and anomaly detection.",
+    "discussion": "アブストラクトには使用ベンチマーク名、異常検知タスクでの具体的な学習設定、定量スコア、および制約事項の記載はない。",
+    "discussionEn": "The abstract does not specify benchmark dataset names, training settings for anomaly detection, quantitative scores, or limitations.",
+    "abstractJa": "時系列解析はさまざまな領域で幅広い応用を持つ重要なタスクである。しかし、非定常時系列において次元間および時間間の依存関係を効果的に捉えることは、特に環境要因の文脈において大きな課題となる。環境によって誘発される偽相関は、次元間依存関係と時間間依存関係の因果関係を撹乱する。本論文では、因果的視点から時系列解析を行うための新しいフレームワークCaformer（Causal Transformer）を提案する。具体的には、提案フレームワークはDynamic Learner、Environment Learner、Dependency Learnerの3つのコンポーネントで構成される。Dynamic Learnerは次元間の動的な相互作用を明らかにし、Environment Learnerはバックドア調整を用いて環境によって引き起こされる偽相関を緩和し、Dependency Learnerは時間と次元の双方にまたがる頑健な相互作用を推論することを目的とする。Caformerは、長期・短期予測、補完、分類、および異常検知を含む5つの主要な時系列解析タスクにおいて、適切な解釈可能性を備えつつ一貫して最先端の性能を示している。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": "2110.02642"
+      },
+      {
+        "label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis (2023)",
+        "id": "2210.02186"
+      },
+      {
+        "label": "iTransformer: Inverted Transformers Are Effective for Time Series Forecasting (2024)",
+        "id": "2310.06625"
+      }
+    ]
+  },
+  "2403.08464v1": {
+    "titleJa": "医用異常検知のための暗黙的ガイダンス付き拡散モデル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知・局在化",
+    "taskEn": "Anomaly Detection & Segmentation",
+    "proposedMethod": "THOR",
+    "datasets": [],
+    "what": "拡散モデルを用いた教師なし医用画像異常検知において、病変のない健常組織領域の整合性を保ちつつ擬似健常画像を復元する手法THORを提案する。",
+    "whatEn": "Proposes THOR (Temporal Harmonization for Optimal Restoration), a diffusion-based unsupervised medical anomaly detection method that preserves healthy tissue integrity during pseudo-healthy restoration.",
+    "novel": "著者らは、時間的異常マップ（temporal anomaly maps）を通じた暗黙的ガイダンスをデノイジング過程に統合することで、非病変領域の過剰な改変と偽陽性を抑える点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating implicit guidance via temporal anomaly maps into the diffusion denoising process to prevent misalignment in unaffected healthy regions.",
+    "method": "拡散モデルのデノイジング過程に時間的異常マップによる暗黙的ガイダンスを組み込むことで、病変除去時に健常組織の情報が損なわれないよう調和的に復元を行う。",
+    "methodEn": "Refines the diffusion denoising process with implicit guidance from temporal anomaly maps so that pseudo-healthy restorations preserve unaffected healthy anatomy.",
+    "validation": "脳MRIおよび手首X線画像における異常検知および異常領域セグメンテーションの比較評価で、既存の拡散モデルベース手法を上回ったと報告されている。",
+    "validationEn": "Comparative evaluations on brain MRIs and wrist X-rays report that THOR outperforms existing diffusion-based methods in both anomaly detection and segmentation.",
+    "discussion": "アブストラクトには使用した具体的数据セット名や定量評価値、推論時間などの計算コストに関する制約の記載はない。",
+    "discussionEn": "The abstract does not specify exact dataset names, quantitative metrics, or limitations such as diffusion inference latency.",
+    "abstractJa": "拡散モデルは、病変画像を擬似的な健常画像へと変換する性能を高めることで、教師なし異常検知を進展させてきた。しかしながら、標準的な手法では病変除去の際に重要な情報が損なわれ、元のスキャン画像における非病変領域と整合しない復元結果が生じる場合がある。このような不一致は不注意にも偽陽性率を増加させて特異度を低下させ、放射線科の読影評価を複雑にする。本論文では、時間的異常マップを介した暗黙的ガイダンスを統合することでデノイジング過程を洗練させるTemporal Harmonization for Optimal Restoration（THOR）を提案する。THORは、病変の影響を受けていない領域における健常組織の完全性を保持することを目的としている。比較評価の結果、THORは脳MRIおよび手首X線画像における異常検知およびセグメンテーションにおいて既存の拡散モデルベース手法を上回ることが示された。コード: https://github.com/ci-ber/THOR_DDPM",
+    "nextReads": [
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models using Simplex Noise (2022)",
+        "id": "2204.11022"
+      },
+      {
+        "label": "Diffusion Models for Medical Anomaly Detection (2022)",
+        "id": "2203.04306"
+      },
+      {
+        "label": "AutoDDPM: Automated Denoising Diffusion Probabilistic Models for Medical Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2403.10550v1": {
+    "titleJa": "双方向正規化流を用いた半教師あり学習による異常トラフィック検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常トラフィック検知",
+    "taskEn": "Anomaly Traffic Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "正常トラフィックのみを用いて擬似異常サンプルを生成し、モデルサイズを削減しつつ異常ネットワークトラフィックを検知する3段階の異常検知フレームワークを提案する。",
+    "whatEn": "Proposes a three-stage anomaly network traffic detection framework trained solely on normal traffic that generates pseudo-anomaly samples in latent space for lightweight inference.",
+    "novel": "著者らは、異常に関する事前知識なしに双方向正規化流の生成方向を用いて標準正規分布空間から擬似異常サンプルを生成し、推論時には2モジュールのみで動作する軽量な構成とした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in generating pseudo-anomaly samples without prior anomaly knowledge via the reverse generation pass of bidirectional normalizing flows, enabling compact two-module inference.",
+    "method": "第1段階で再構成手法により正常サンプルの深層表現を学習し、第2段階で双方向正規化流モジュールにより表現を標準正規分布へ変換した上で、ノイズ付加後の逆生成方向により擬似異常サンプルを生成する。第3段階で潜在空間上の正常サンプルと擬似異常サンプルを識別する分類器を学習し、推論時は2モジュールのみで検知を行う。",
+    "methodEn": "First learns deep representations of normal traffic via reconstruction, then maps them to a standard normal distribution with a bidirectional normalizing flow and adds noise before inverse generation to synthesize pseudo-anomalies; finally trains a latent-space classifier, requiring only two modules at inference.",
+    "validation": "異常ネットワークトラフィック検知の一般的なベンチマークデータセットにおいて、最先端の結果を達成したと報告されている。",
+    "validationEn": "Experiments on common anomaly network traffic detection benchmarks are reported to achieve state-of-the-art results.",
+    "discussion": "論文タイトルでは「半教師あり学習（Semi-Supervised Learning）」と称しているが、アブストラクト上は正常トラフィックのみで学習して擬似異常を生成する構成であり、具体的なデータセット名・定量値・制約事項の記載はない。",
+    "discussionEn": "Although the title uses 'Semi-Supervised Learning', the abstract states that training uses only normal traffic with generated pseudo-anomalies; dataset names, quantitative metrics, and limitations are not reported.",
+    "abstractJa": "インターネットの急速な発展に伴い、さまざまな種類の異常トラフィックがネットワークセキュリティを脅かしている。我々は異常ネットワークトラフィック検知の問題に取り組み、正常トラフィックのみを用いた3段階の異常検知フレームワークを提案する。提案フレームワークは異常に関する事前知識なしに擬似異常サンプルを生成でき、異常データの検知を実現する。まず、再構成手法を用いて正常サンプルの深層表現を学習する。次に、双方向フローモジュールを用いてこれらの表現を標準正規分布へ正規化する。異常サンプルを模擬するため、正規化された表現にノイズを加えた上で双方向フローモジュールの生成方向へと通す。最後に、潜在空間において正常サンプルと擬似異常サンプルを区別するための単純な分類器を学習する。推論時には、異常サンプルを検知するために提案フレームワークの2つのモジュールのみを必要とし、モデルサイズの大幅な削減につながる。実験によると、提案手法は異常ネットワークトラフィック検知の一般的なベンチマークデータセットにおいて最先端の結果を達成した。コードは https://github.com/ZxuanDang/ATD-via-Flows.git で公開されている。",
+    "nextReads": [
+      {
+        "label": "DifferNet: Same Same But DifferNet: Semi-Supervised Defect Detection with Normalizing Flows (2021)",
+        "id": "2008.12577"
+      },
+      {
+        "label": "CFLOW-AD: Real-Time Unsupervised Anomaly Detection with Localization via Conditional Normalizing Flows (2022)",
+        "id": "2107.12571"
+      },
+      {
+        "label": "FastFlow: Unsupervised Anomaly Detection and Localization via 2D Normalizing Flows (2021)",
+        "id": "2111.07677"
+      }
+    ]
+  },
+  "2403.08027v1": {
+    "titleJa": "McCatch：次元データおよび非次元データセットにおけるスケーラブルなマイクロクラスタ検出",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "外れ値・マイクロクラスタ検出",
+    "taskEn": "Outlier & Microcluster Detection",
+    "proposedMethod": "McCatch",
+    "datasets": [],
+    "what": "非次元データにも対応し、孤立した単独外れ値（シングルトン）と複数の外れ値からなるマイクロクラスタの双方を異常スコアで統一的に順位付けできるスケーラブルな検出アルゴリズムMcCatchを提案する。",
+    "whatEn": "Proposes McCatch, a scalable algorithm that works on both dimensional and nondimensional datasets to detect and uniformly score singleton outliers and nonsingleton outlier microclusters.",
+    "novel": "著者らは、1NN距離とグループ1NN距離を比較する提案プロット「Oracle」を活用し、非次元データを含む多様なモダリティで単独外れ値とマイクロクラスタの双方を原理的・自律的かつスケーラブルにスコア化できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in leveraging their proposed 'Oracle' plot (1NN Distance vs. Group 1NN Distance) to provide principled, hands-off, scalable scoring for both singleton and nonsingleton microclusters even on nondimensional data.",
+    "method": "各点・グループの1近傍距離（1NN Distance）とグループ1近傍距離（Group 1NN Distance）の関係を表すOracleプロットに基づき、単独外れ値および共謀・反復を示す非シングルトンマイクロクラスタを識別して異常スコアを付与する。",
+    "methodEn": "Identifies and scores both singleton outliers and nonsingleton microclusters using the 'Oracle' plot contrasting 1NN Distance against Group 1NN Distance.",
+    "validation": "最大100万要素を含む31個の実・合成データセットで11の既存手法を上回り、特に非シングルトンマイクロクラスタや非次元データで優位性を示したと報告されている。グラフ、指紋、ネットワークログ（22.2万件のDoS攻撃マイクロクラスタを約3分で検出）、テキスト、衛星画像でも有効性を示した。",
+    "validationEn": "Across 31 real and synthetic datasets (up to 1M elements), McCatch is reported to outperform 11 baselines, especially on nonsingleton microclusters and nondimensional data, and detects a 30-element DoS attack microcluster in 222K network logs in ~3 minutes.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、近傍距離計算に基づくため非常に高次元な生データや距離関数の選択による影響は用途に応じた検討が必要と推察される。",
+    "discussionEn": "The abstract does not explicitly state limitations; as an inference, nearest-neighbor-based detection depends on an appropriate distance metric for nondimensional data.",
+    "abstractJa": "非次元データであっても動作し、シングルトンのマイクロクラスタ（「一回限り」の外れ値）と非シングルトンのマイクロクラスタの双方を異常スコアによってまとめて順位付けできる外れ値検出器をどのように構築できるだろうか。また、スケーラブルかつ「手放し（hands-off）」な単一の方式で原理的なスコアを得るにはどうすればよいだろうか。外れ値のマイクロクラスタは不正行為における共謀や反復などを示唆するため、その特定は非常に望まれる。本論文では、提案する「Oracle」プロット（1NN距離対グループ1NN距離）を活用してマイクロクラスタを検出する新アルゴリズムMcCatchを提案する。最大100万データ要素を含む31個の実データセットおよび合成データセットを調査し、McCatchが上記の2つの問いの双方に答える唯一の手法であり、特にデータに非シングルトンマイクロクラスタが含まれる場合や非次元データである場合に、他の11手法を上回ることを示す。さらに、グラフ、指紋、ネットワーク接続ログ、テキストデータ、衛星画像においてMcCatchが意味のあるマイクロクラスタを検出できることも実証する。例えば、ネットワークログ内の22.2万データ要素に対して通常のデスクトップPC上でわずか約3分で、確認済みの「DoS（Denial of Service）」攻撃からなる30要素のマイクロクラスタを発見した。",
+    "nextReads": [
+      {
+        "label": "Gen2Out: Detecting and Ranking Generalized Anomalies (2021)",
+        "id": null
+      },
+      {
+        "label": "LOF: Identifying Density-Based Local Outliers (2000)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2403.08013v1": {
+    "titleJa": "海底工学における異常検知のための教師あり時系列分類",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "海底工学における構造システムの監視を目的として、正常（Intact）と破損（Broken）の2状態からなる物理システムシミュレーション時系列データに対する教師あり機械学習分類手法を調査・比較する。",
+    "whatEn": "Investigates supervised machine learning classification algorithms for structural monitoring in subsea engineering using simulated time series of a physical system in Intact and Broken states.",
+    "novel": "著者らは、統計的散布度指標や次元削減手法を用いた時系列データの前処理を体系的に検討し、直感的なベースライン手法を提示して複数指標で比較した点を貢献として述べている。",
+    "novelEn": "The authors present a structured comparison of supervised classifiers, statistical dispersion preprocessing, dimensionality reduction, and an intuitive baseline for subsea structural anomaly detection.",
+    "method": "統計的散布度指標と次元削減手法を用いて時系列データの前処理を行い、直感的なベースライン手法を含む各種教師あり分類アルゴリズムを学習してIntact状態とBroken状態を判別する。",
+    "methodEn": "Preprocesses temporal signals via statistical dispersion measures and dimension reduction, then evaluates supervised classification algorithms and a baseline model to distinguish Intact vs. Broken states.",
+    "validation": "複数の性能指標に基づく比較から、意思決定支援ツールとしての機械学習技術の有効性が示されたと報告されている。",
+    "validationEn": "Comparisons across multiple performance metrics are reported to show the advantage of machine learning techniques for decision making.",
+    "discussion": "アブストラクトによると検証は物理システムに基づくシミュレーションデータ上で行われており、実海底設備でのデータ検証や具体的な定量スコア、制約事項は記載されていない。",
+    "discussionEn": "Per the abstract, evaluation relies on simulated physical-system data; real-world subsea deployment results, exact metrics, and limitations are not reported.",
+    "abstractJa": "時系列分類は、構造システムの監視において極めて重要である。本研究では、正常（Intact）と破損（Broken）の2つの状態を持つ物理システムに基づくシミュレーションデータに対し、教師あり機械学習分類アルゴリズムの活用を調査する。統計的散布度の尺度や次元削減手法を用いた時系列データの前処理について包括的な議論を提供する。さらに、直感的なベースライン手法を提示し、その効率性を議論する。最後に、異なる性能指標に基づく各種手法の比較で締めくくり、意思決定のツールとして機械学習技術を用いる利点を示す。",
+    "nextReads": [
+      {
+        "label": "Time Series Classification: A Review (2017)",
+        "id": null
+      },
+      {
+        "label": "Structural Health Monitoring Using Machine Learning: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "ROCKET: Exceptionally Fast and Accurate Time Series Classification Using Random Convolutional Kernels (2020)",
+        "id": "1910.13051"
+      }
+    ]
+  },
+  "2403.14678v1": {
+    "titleJa": "本質的に安全な設計と実行時エラー検知を用いた安全性重視応用における深層学習認証フレームワークに向けて",
+    "domain": "general",
+    "setting": "weakly_supervised",
+    "task": "分布外検知・安全性認証",
+    "taskEn": "OOD Detection & Safety Certification",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "航空分野などの安全性重視（safety-critical）応用における深層学習システムの認証に向け、本質的に安全な設計と実行時エラー検知（不確実性定量化や分布外検知など）に基づくフレームワークと新しいモデル構造を提案する。",
+    "whatEn": "Proposes a certification framework for deep learning in safety-critical applications based on inherently safe design and run-time error detection, along with a novel model structure.",
+    "novel": "著者らは、弱教師あり表現学習によるもつれ解消変数の獲得、実行時安全性技術（不確実性定量化・OOD検知・特徴崩壊・敵対的攻撃）の要件整理、および回帰ラベルなしで回帰・不確実性予測とOOD検知を行えるモデル構造を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in combining weakly-supervised disentangled representation design, certification desiderata across four run-time safety dimensions, and a label-free regression, uncertainty, and OOD-capable model structure.",
+    "method": "航空ユースケースにおいて弱教師あり表現学習を用いてデータの背後の物理機構に対応するもつれ解消変数を復元し、さらに不確実性定量化、分布外検知（OOD検知）、特徴崩壊（feature collapse）、敵対的攻撃への対処要件を満たす新しいモデル構造を設計する。",
+    "methodEn": "Recovers disentangled variables via weakly-supervised representation learning for inherently safe design, evaluates four run-time safety techniques (uncertainty, OOD detection, feature collapse, adversarial attacks), and introduces a model structure performing regression, uncertainty, and OOD detection without regression labels.",
+    "validation": "航空分野の具体的ユースケースを通じて、もつれ解消変数の復元や提案モデルの振る舞い・要件充足性を検討したと述べられている。",
+    "validationEn": "Demonstrated on a concrete aviation use case showing disentangled variable recovery and fulfillment of the formulated certification desiderata.",
+    "discussion": "アブストラクトには定量的なベンチマーク評価値やデータセット名、実運用認証における具体的制約事項の記載はない。",
+    "discussionEn": "The abstract does not report dataset names, quantitative benchmark results, or specific deployment limitations.",
+    "abstractJa": "予測、意思決定、または状態推定のために深層学習ベースのシステムを採用する応用分野が増え続けているにもかかわらず、そのようなシステムを安全性重視（safety-critical）の応用に展開できるようにする認証プロセスはほとんど確立されていない。本研究では、航空およびその他の安全性重視領域で生じる実世界の問題を取り上げ、認証されたモデルに求められる要件を調査する。この目的のため、深層学習システムの堅牢性と信頼性を検証することを目指した機械学習研究コミュニティの方法論を調査し、実世界問題への適用可能性の観点から評価する。次に、（i）本質的に安全な設計（inherently safe design）と（ii）実行時エラー検知（run-time error detection）に基づく、深層学習認証に向けた新しいフレームワークを確立する。航空分野の具体的なユースケースを用いて、弱教師あり表現学習の使用を通じて深層学習モデルがいかにもつれ解消された（disentangled）変数を復元できるかを示す。我々は、このようなシステム設計が本質的に一般的なモデルの失敗を起こしにくく、データの背後にある基礎的メカニズムを符号化していることを検証可能であると主張する。続いて、モデルの実行時安全性に関連する4つの技術、すなわち（i）不確実性定量化、（ii）分布外検知、（iii）特徴崩壊（feature collapse）、（iv）敵対的攻撃を調査する。それぞれの適用可能性を評価し、認証されたモデルが満たすべき望ましい要件（desiderata）のセットを定式化する。最後に、本研究で議論したすべての望ましい特性を備え、学習に回帰ラベルを必要とせずに回帰および不確実性予測ならびに分布外入力の検知を実行できる新しいモデル構造を提案する。深層学習認証の現状と今後の見通し、ならびにその産業的・社会的意義の議論をもって締めくくる。",
+    "nextReads": [
+      {
+        "label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2017)",
+        "id": "1612.01474"
+      },
+      {
+        "label": "Uncertainty Estimation Using a Single Deep Deterministic Neural Network (2020)",
+        "id": "2003.02037"
+      },
+      {
+        "label": "Challenging Common Assumptions in the Unsupervised Learning of Disentangled Representations (2019)",
+        "id": "1811.12359"
+      }
+    ]
+  }
+}

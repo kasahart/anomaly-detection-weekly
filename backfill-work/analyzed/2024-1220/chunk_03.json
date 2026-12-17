@@ -1,0 +1,280 @@
+{
+  "2412.12949v1": {
+    "titleJa": "テーブルグレープの異常検知に向けた合成データ生成",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Dual-Canny Edge Detection (DCED)",
+    "datasets": [],
+    "what": "果樹栽培における病害や害虫被害の早期発見に向け、少数の正常・異常画像からテーブルグレープの合成異常データを自動生成するデータ拡張手法を提案した研究。",
+    "whatEn": "This study proposes an automated synthetic anomaly data generation method for table grapes to support early detection of illnesses and pest infestations using an initial collection of normal and anomalous samples.",
+    "novel": "著者らは、高度な専門知識を要さず農家が容易に用意できる正常・異常サンプルのみから、Dual-Canny Edge Detection（DCED）フィルタとSegment Anything Model（SAM）を用いて自然な異常合成画像を自動生成できる点を新規性としている。",
+    "novelEn": "The authors claim novelty in automatically generating synthetic anomalous berry images using a Dual-Canny Edge Detection (DCED) filter and Segment Anything Model masks from only user-supplied normal and anomalous samples without expert setup.",
+    "method": "正常な果実表面の滑らかさと欠陥部の複雑なテクスチャの違いに着目し、DCEDフィルタで病害や害虫由来のテクスチャを強調した上で、SAMによるセグメンテーションマスクを用いて異常果実を選択し正常果実へシームレスに合成する。",
+    "methodEn": "Based on the observation that defects exhibit more complex textures than smooth normal berries, a DCED filter highlights defect-related textures and Segment Anything Model masks are used to select and seamlessly blend anomalous berries onto normal ones.",
+    "validation": "提案したデータセット拡張手法によりテーブルグレープ用異常分類器の精度が向上し、他の果物種にも一般化可能であることを示したと報告している。",
+    "validationEn": "Experiments show that the proposed dataset augmentation technique improves the accuracy of a table grape anomaly classifier and can generalize to other fruit types.",
+    "discussion": "アブストラクトには、データセットのサンプル数や分類精度の具体的な定量値、および他果実での評価結果の詳細は記載されていない。",
+    "discussionEn": "The abstract does not report dataset sizes, quantitative classifier accuracy metrics, or experimental details on other fruit types.",
+    "abstractJa": "果物栽培における病害や害虫被害の早期検出は、収量品質および植物の健康を維持する上で極めて重要である。こうした問題の自動検出には、特にデータ駆動型ソリューションを用いたコンピュータビジョンやロボティクスの活用が進んでいる。しかし、これらの異常は発生頻度が低いため、アルゴリズムの訓練に必要なデータの収集・処理が大きな障壁となっている。このデータ不足に対する解決策の一つが、高品質な合成異常サンプルの生成である。このタスクには数多くの手法が存在するものの、そのほとんどはセットアップに高度な訓練を受けた専門家を必要とする。本研究では、ユーザから提供される初期の正常および異常サンプルの集合のみを必要とする自動的な合成異常生成の課題に取り組む。これは農家にとっても容易な作業である。本手法をテーブルグレープ栽培の文脈で実証する。具体的には、正常な果実が比較的滑らかな表面を持つのに対し、欠陥はより複雑なテクスチャをもたらすという観察に基づき、Dual-Canny Edge Detection（DCED）フィルタを導入する。このフィルタは、病害、害虫被害、その他の欠陥を示す追加的なテクスチャを強調する。続いてSegment Anything Modelによって提供されるセグメンテーションマスクを用い、異常な果実を選択して正常な果実上にシームレスに合成する。提案するデータセット拡張技術によりテーブルグレープの異常分類器の精度が向上すること、また本アプローチが他の果物の種類にも一般化可能であることを示す。",
+    "nextReads": [
+      {
+        "label": "Segment Anything (2023)",
+        "id": null
+      },
+      {
+        "label": "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization (2021)",
+        "id": null
+      },
+      {
+        "label": "DRAEM - A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2412.12850v1": {
+    "titleJa": "粗粒度知識を考慮した敵対的学習による高精度な視覚的異常検知の強化",
+    "domain": "image",
+    "setting": "semi_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "正常データで学習したオートエンコーダが異常までも再構成してしまう課題に対し、少量の粗粒度ラベル付き異常データを用いた敵対的学習により視覚的異常検知および異常箇所の局在化精度を向上させる手法を提案した研究。",
+    "whatEn": "This paper proposes a coarse-knowledge-aware adversarial learning method using a small coarsely-labeled anomaly dataset to prevent auto-encoders from reconstructing anomalies and improve visual anomaly detection and localization.",
+    "novel": "著者らは、再構成特徴量の分布を正常特徴量の分布へ整列させる粗粒度知識考慮型の敵対的学習と、パッチレベルの異常ラベルが無くても異常画像の全パッチ特徴を異常と見なすことでパッチ単位の分布整列を実現できる厳密な証明を新規性としている。",
+    "novelEn": "The authors claim novelty in a coarse-knowledge-aware adversarial learning strategy aligning reconstructed and normal feature distributions, along with a patch-level extension and formal proof requiring no patch-level anomaly annotations.",
+    "method": "少量の粗粒度（画像レベル）ラベル付き異常データセットを収集し、敵対的学習によって異常サンプルの再構成特徴分布を正常特徴分布へ整列させることで異常の再構成能力を抑制する。さらに微細な異常に対応するためパッチレベルの敵対的学習戦略を導入する。",
+    "methodEn": "Using a small coarsely-labeled anomaly dataset, adversarial learning aligns reconstructed feature distributions with normal ones to suppress anomaly reconstruction, further extended to patch-level adversarial alignment by treating patches from anomalous images as anomalies.",
+    "validation": "4つの医療データセットおよび2つの産業用データセットにおける実験により、提案手法が異常検知および異常箇所の局在化性能を向上させる有効性を示したと報告している。",
+    "validationEn": "Experiments on four medical datasets and two industrial datasets demonstrate the effectiveness of the proposed method in improving detection and localization performance.",
+    "discussion": "アブストラクトには使用した6つのデータセットの具体名やAUC・F1等の定量値、および計算コストに関する制約の記載はない。",
+    "discussionEn": "The abstract does not name the specific medical or industrial datasets, report quantitative detection/localization metrics, or discuss computational overhead.",
+    "abstractJa": "多くの教師なし視覚的異常検知手法は、正常サンプルを再構成するようにオートエンコーダを訓練し、その再構成誤差マップを用いて異常の検出と局在化を行う。しかし、ニューラルネットワークの高いモデリング能力と汎化能力により、一部の異常も良好に再構成されてしまい、検出および局在化の精度が不十分になる場合がある。本論文では、まず少量の粗粒度ラベル付き異常データセットを収集する。次に、再構成された特徴量の分布を正常特徴量の分布と整列させるための粗粒度知識考慮型敵対的学習手法を開発する。この整列により、オートエンコーダの異常に対する再構成能力を効果的に抑制し、検出精度を向上させることができる。さらに、異常画像において異常はごく小さな領域しか占めないことが多い点を考慮し、パッチレベルの敵対的学習戦略を開発する。パッチレベルの異常情報は利用できないものの、異常画像からの任意のパッチ特徴を単に異常と見なすだけで、提案する知識考慮型手法が再構成パッチ特徴の分布も正常パッチ特徴の分布と整列できることを厳密に証明する。4つの医療データセットおよび2つの産業用データセットでの実験結果は、検出および局在化性能を向上させる本手法の有効性を実証している。",
+    "nextReads": [
+      {
+        "label": "Memory-augmented Deep Autoencoder for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "DRAEM - A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "SimpleNet: A Simple Network for Image Anomaly Detection and Localization (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2412.12683v1": {
+    "titleJa": "ShiftedBronzes：オープンワールド設定におけるドメイン細粒度分類のベンチマークと分析",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ShiftedBronzes",
+      "Ding"
+    ],
+    "what": "古代中国史の青銅器年代判定という専門的ドメインにおいて、現実的な分布シフトを含むオープンワールド設定での分布外検知（OOD検知）を評価するための新ベンチマークShiftedBronzesを構築・分析した研究。",
+    "whatEn": "This study introduces ShiftedBronzes, a benchmark dataset for fine-grained bronze ware dating under open-world distribution shifts, and analyzes post-hoc, vision-language model, and generation-based out-of-distribution (OOD) detection methods.",
+    "novel": "著者らは、青銅鼎データセットを拡張して2種類の青銅器データと7種類の分布シフトOODデータを含むShiftedBronzesを構築し、専門ドメインにおける各種OOD検知手法の振る舞いの違いを明らかにした点を新規性としている。",
+    "novelEn": "The authors claim novelty in creating the ShiftedBronzes benchmark with two bronze ware types and seven OOD shift categories, revealing distinct behaviors of general OOD detectors on specialized fine-grained domain tasks.",
+    "method": "青銅鼎データセットを拡張して7種類の分布シフトOODデータを組み込んだShiftedBronzesおよび5つの一般的なOODデータセットを対象に、事後適用型（post-hoc）、事前学習済み大規模視覚モデル（VLM）ベース、生成ベースの各種OOD検知手法を網羅的にベンチマーク評価する。",
+    "methodEn": "Expanding the bronze Ding dataset with seven OOD shift types, the study benchmarks widely adopted post-hoc, pre-trained Vision Large Model (VLM)-based, and generation-based OOD detection methods on ShiftedBronzes and five general OOD datasets.",
+    "validation": "実験分析を通じて、post-hoc・VLMベース・生成ベース手法に関する従来の知見を検証するとともに、専門データセット上での特有の挙動や一般向けOOD検知手法をドメイン固有タスクへ適用する際の課題を明らかにしたと報告している。",
+    "validationEn": "Benchmarking results validate prior findings on general datasets while highlighting distinct behaviors and unique challenges when applying general OOD detection methods to domain-specific bronze ware dating.",
+    "discussion": "アブストラクトには各手法の具体的な精度数値や使用した5つの一般OODデータセットの名称、データ公開時期の詳細は記載されていない。",
+    "discussionEn": "The abstract does not report specific quantitative scores, name the five general OOD datasets, or provide a release timeline beyond stating code and data will be available later.",
+    "abstractJa": "専門分野における実世界アプリケーションでは、複雑な分布外（OOD）課題への対処が一般的かつ重要な関心事である。本研究では、古代中国史研究における重要課題である細粒度な青銅器年代判定タスクに着目し、ShiftedBronzesと名付けたベンチマークデータセットを開発した。青銅鼎（Ding）データセットを大幅に拡張することで、ShiftedBronzesには青銅器年代判定シナリオで一般的に遭遇する分布シフトを示す2種類の青銅器データと7種類のOODデータが組み込まれている。ShiftedBronzesおよび5つの一般的な汎用OODデータセットに対し、広く採用されている多様な事後適用（post-hoc）型、事前学習済み大規模視覚モデル（VLM）ベース、および生成ベースのOOD検知手法を用いたベンチマーク実験を実施した。実験結果の分析を通じて、post-hoc型、VLMベース、生成ベース手法に関する従来の結論を検証するとともに、専門データセット上でのそれぞれの異なる振る舞いを明らかにした。これらの知見は、青銅器年代判定のようなドメイン固有のタスクへ汎用OOD検知手法を適用する際の特有の課題を浮き彫りにしている。ShiftedBronzesベンチマークが、青銅器年代判定分野とOOD検知手法の発展の双方に有益な洞察を提供することを期待する。データセットおよび関連コードは後日公開予定である。",
+    "nextReads": [
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (2022)",
+        "id": null
+      },
+      {
+        "label": "A Simple Baseline for Detecting Out-of-Distribution Samples in Fine-Grained Visual Recognition (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2412.12617v1": {
+    "titleJa": "PO3AD：より高精度な3D点群異常検知に向けた点オフセット予測",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PO3AD",
+    "datasets": [
+      "Anomaly-ShapeNet",
+      "Real3D-AD"
+    ],
+    "what": "異常サンプルを含まない設定での3D点群異常検知において、擬似異常点に対する点オフセット学習と法線ベクトル誘導型の擬似異常拡張を組み合わせた手法PO3ADを提案した研究。",
+    "whatEn": "This paper introduces PO3AD, a 3D point cloud anomaly detection method under the anomaly-free setting that learns point offsets toward informative pseudo-abnormal points using normal-vector-steered augmentation.",
+    "novel": "著者らは、正常点と擬似異常点へ均等に注意を配分すると異常偏差への注目が希薄化するという知見に基づき、情報量の多い擬似異常点へのオフセット予測に焦点を当てた点と法線ベクトル誘導型データ拡張を新規性としている。",
+    "novelEn": "The authors claim novelty in focusing on point offset learning toward informative pseudo-abnormal points rather than uniform reconstruction, paired with a normal-vector-steered augmentation technique for credible pseudo anomalies.",
+    "method": "法線ベクトルに誘導されたデータ拡張で信頼性の高い擬似異常点を生成し、それらの擬似異常点に対する点オフセットを予測するタスクを通じて正常データ表現を効果的に蒸留し、無秩序かつ疎な3D点群から異常を検出する。",
+    "methodEn": "Using normal-vector-steered augmentation to synthesize credible pseudo anomalies, PO3AD learns point offsets targeting informative pseudo-abnormal points to distill normal 3D geometric representations.",
+    "validation": "Anomaly-ShapeNetおよびReal3D-ADデータセットを用いた包括的な評価で既存SOTA手法を上回り、検出AUC-ROCにおいてそれぞれ平均9.0%および1.4%の向上を達成したと報告している。",
+    "validationEn": "Comprehensive evaluation on Anomaly-ShapeNet and Real3D-AD shows that PO3AD outperforms prior state-of-the-art approaches, achieving average detection AUC-ROC gains of 9.0% and 1.4%, respectively.",
+    "discussion": "アブストラクトには点レベル局在化（Pixel/Point-level AUC等）の数値や、法線推定ノイズ・推論速度に対する制約の記載はない。",
+    "discussionEn": "The abstract does not report point-level localization metrics, sensitivity to noisy surface normals, or inference latency constraints.",
+    "abstractJa": "異常データを含まない設定（anomaly-free setting）での点群異常検知は、異常を示す偏差を特定するために3D正常データの特徴を正確に捉える必要があり、大きな課題を伴う。現在の取り組みは、変化を加えた擬似異常データから正常サンプルを復元するといった再構成タスクの設計に焦点を当てている。我々の知見によれば、正常データと擬似異常データに均等に注意を配分すると、異常な偏差に対するモデルの焦点が希薄化する傾向がある。さらにこの課題は、3D点群データが本質的に無秩序かつ疎であるという性質によって一層複雑化する。こうした困難に対処するため、我々はより情報量の多い擬似異常点を対象として点オフセットの学習を重視する革新的なアプローチを導入し、正常データ表現のより効果的な蒸留を促進する。また、法線ベクトルによって誘導されるデータ拡張技術を開発し、訓練プロセスの効率を高める信頼性の高い擬似異常の生成を可能にした。Anomaly-ShapeNetおよびReal3D-ADデータセットを用いた包括的な実験評価により、提案手法が既存の最先端手法を上回り、これら2つのデータセットにおいてAUC-ROC検出指標でそれぞれ平均9.0%および1.4%の向上を達成したことが実証された。",
+    "nextReads": [
+      {
+        "label": "Real3D-AD: A Dataset of Point Cloud Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Toward Accurate 3D Anomaly Detection via Multi-View Geometry (2024)",
+        "id": null
+      },
+      {
+        "label": "B3D: Benchmarking 3D Industrial Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2412.12566v1": {
+    "titleJa": "ITP：分布外検知のためのインスタンス適応型テスト時プルーニング",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "ITP",
+    "datasets": [],
+    "what": "重みスパース化に基づく分布外（OOD）検知において、選択されたパラメータがOODデータに過剰な確信度を示す問題に対処する事後適用型手法Instance-aware Test Pruning（ITP）を提案した研究。",
+    "whatEn": "This paper proposes Instance-aware Test Pruning (ITP), a post-hoc out-of-distribution (OOD) detection method combining coarse-grained and instance-level fine-grained parameter pruning to mitigate overconfident OOD predictions.",
+    "novel": "著者らは、従来の重みスパース化手法で選択された分布内（ID）重要パラメータがOODデータに対し過信を引き起こす現象を経験的に発見し、粗粒度プルーニングと右片側Z検定によるインスタンス単位の細粒度テスト時プルーニングを統合した点を新規性としている。",
+    "novelEn": "The authors claim novelty in empirically identifying that ID-selected parameters can be overconfident on OOD inputs and addressing this via coarse-grained pruning combined with a right-tailed Z-score test for instance-aware fine-grained pruning.",
+    "method": "まずIDデータからクラス固有のパラメータ寄与分布を推定して冗長パラメータを粗粒度で削減し、さらにテスト時に右片側Z検定を用いてインスタンスごとに過信を引き起こすパラメータを適応的に除去した上で、プルーニング後のモデルからOODスコアを算出する。",
+    "methodEn": "ITP estimates class-specific parameter contribution distributions on ID data for coarse-grained pruning, then applies a right-tailed Z-score test at inference time to adaptively prune instance-level overconfident parameters before computing OOD scores.",
+    "validation": "広く採用されているベンチマークを用いた広範な実験により、ITPの有効性と競争力のあるOOD検知性能を検証したと報告している。",
+    "validationEn": "Extensive experiments on widely adopted benchmarks verify the effectiveness of ITP and demonstrate competitive OOD detection performance.",
+    "discussion": "アブストラクトには評価に用いた具体的ベンチマーク名やAUROC・FPR95等の定量数値、インスタンス毎のテスト時プルーニングによる推論コストの詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the specific OOD benchmarks used, report quantitative metrics (e.g., AUROC or FPR95), or detail per-instance pruning inference overhead.",
+    "abstractJa": "分布外（OOD）検知は、実世界シナリオにおける深層モデルの信頼性の高い展開を保証する上で極めて重要である。近年、過剰パラメータ化の観点から、重みスパース化技術を活用した一連の手法が有望な性能を示している。これらの手法は通常、分布内（ID）データにとって重要なパラメータを選択することで、冗長なパラメータがOOD検知に与える悪影響を軽減することに焦点を当てている。しかし、我々はこうして選択されたパラメータがOODデータに対して過剰な確信度で振る舞い、OOD検知を損なう可能性があることを経験的に見出した。この課題に対処するため、Instance-aware Test Pruning（ITP）と呼ばれるシンプルかつ効果的な事後適用（post-hoc）手法を提案する。ITPは粗粒度および細粒度の両レベルでのパラメータプルーニングを考慮してOOD検知を実行する。具体的には、ITPはまずIDデータを探索することでクラス固有のパラメータ寄与分布を推定する。この寄与分布を用いて、ITPは冗長なパラメータを排除する粗粒度プルーニングを実施する。さらに重要な点として、ITPは右片側Z検定に基づく細粒度テストプルーニング処理を採用し、インスタンスレベルの過信パラメータを適応的に除去する。最終的に、ITPはプルーニングされたモデルからOODスコアを導出し、より信頼性の高い予測を実現する。広く採用されているベンチマークにおける広範な実験によりITPの有効性が検証され、競争力のある性能が実証された。",
+    "nextReads": [
+      {
+        "label": "DICE: Leveraging Sparsification for Out-of-Distribution Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "ReAct: Out-of-distribution Detection With Rectified Activations (2021)",
+        "id": null
+      },
+      {
+        "label": "ASH: Extremely Simple Activation Shaping for Out-of-Distribution Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2412.12504v1": {
+    "titleJa": "分布を考慮したロバスト学習によるLLMベース関連性モデリングの強化",
+    "domain": "general",
+    "setting": "supervised",
+    "task": "関連性モデリング",
+    "taskEn": "Relevance Modeling",
+    "proposedMethod": "DaRL",
+    "datasets": [],
+    "what": "大規模言語モデル（LLM）を用いた検索関連性モデリングにおいて、過信や分布シフトによる性能低下を防ぐ分布考慮型ロバスト学習フレームワークDaRLを提案した研究。",
+    "whatEn": "This paper proposes Distribution-Aware Robust Learning (DaRL), a framework that uses out-of-distribution (OOD) detection and multi-stage fine-tuning to improve fine-grained discriminability and distribution-shift robustness in LLM-based relevance modeling.",
+    "novel": "著者らは、細粒度な関連性識別用の損失関数、OOD検知技術を用いて訓練集合に十分含まれないサンプルを能動選択するDistribution-Aware Sample Augmentation（DASA）、およびIDとOOD性能のギャップを埋める多段階ファインチューニングを統合した点を新規性としている。",
+    "novelEn": "The authors claim novelty in combining a fine-grained relevance loss, an OOD-detection-based Distribution-Aware Sample Augmentation (DASA) module, and a multi-stage fine-tuning strategy to bridge ID and OOD performance.",
+    "method": "細粒度のクエリ・アイテム関連性を識別する損失関数を設計し、OOD検知に基づくDASAモジュールで元の訓練データで十分にカバーされていないサンプルを能動選択してファインチューニング用データ拡張を行い、さらに多段階ファインチューニングにより分布内（ID）と分布外（OOD）の双方の性能を同時に高める。",
+    "methodEn": "DaRL designs a loss function for fine-grained relevance degrees, applies the DASA module using OOD detection to actively select underrepresented samples for fine-tuning, and performs multi-stage fine-tuning to jointly improve ID and OOD performance.",
+    "validation": "Alipayの保険商品検索においてDaRLがオンライン展開されていることが報告されているが、アブストラクト末尾が省略されているため定量的な評価数値の詳細は確認できない。",
+    "validationEn": "The abstract reports that DaRL has been deployed online for Alipay's insurance product search, though quantitative evaluation metrics are not present before the truncated end of the abstract.",
+    "discussion": "提供されたアブストラクト末尾が途切れており、オンラインABテストやオフライン評価の定量結果および具体的な制約事項はアブストラクトから読み取れない。",
+    "discussionEn": "The provided abstract is truncated at the end, leaving quantitative evaluation results and explicit limitations unspecified.",
+    "abstractJa": "事前学習済み大規模言語モデル（LLM）の急速な進歩に伴い、近年の取り組みでは関連性モデリングにLLMの能力を活用することで性能向上が図られている。これは通常、クエリとアイテム間の関連性を判定するために特別にアノテーションされたデータセット上でLLMをファインチューニングするプロセスを通じて行われる。しかし、ファインチューニングと推論を通じてLLMを関連性モデリングに単純に適用する場合には2つの限界がある。第一に、検索関連性の評価のように単純な「はい／いいえ」の回答を超える繊細なタスクに対して本質的に効率的ではない点である。そのため、モデルが過剰な確信度を示し、検索エンジンで用いられる細粒度な関連性の度合い（強関連、弱関連、無関連など）を区別することに苦労する場合がある。第二に、実世界シナリオにおけるデータ分布シフトに直面した際、著しい性能劣化を示す点である。本論文では、Alipay Searchにおける関連性モデリングのために、新たな分布考慮型ロバスト学習フレームワーク（DaRL）を提案する。具体的には、様々な細粒度のクエリ・アイテム関連性にわたるLLMベース関連性モデリングの識別能力を高める効果的な損失関数を設計する。また、LLMベース関連性モデリングの汎化性能を向上させるため、まず分布考慮型サンプル拡張（DASA）モジュールを提案する。このモジュールは分布外（OOD）検知技術を活用し、元の訓練集合で十分にカバーされていない適切なサンプルをモデルファインチューニングのために能動的に選択する。さらに、分布内（ID）性能とOOD性能を同時に向上させ、両者の性能ギャップを埋めるために多段階ファインチューニング戦略を採用する。DaRLはAlipayの保険商品検索に提供するためオンライン展開されている……",
+    "nextReads": [
+      {
+        "label": "A Unified Framework for Out-of-Distribution Detection in Text Classification (2022)",
+        "id": null
+      },
+      {
+        "label": "Pre-trained Language Models for Relevance Modeling in Search (2023)",
+        "id": null
+      },
+      {
+        "label": "Active Learning under Distribution Shift (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2501.17164v1": {
+    "titleJa": "IoTにおける大規模モデルの分割知識蒸留：アーキテクチャ、課題、および解決策",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "知識蒸留",
+    "taskEn": "Knowledge Distillation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "予知保全やヘルスケア監視などを含むIoTシステムにおいて、生データをローカルに保持したまま計算資源制約下で大規模モデルを小型・展開可能なモデルへ蒸留する分割知識蒸留フレームワークを提案した研究。",
+    "whatEn": "This work analyzes challenges of deploying large models in IoT systems (such as predictive maintenance and healthcare monitoring) and proposes a split knowledge distillation framework to distill large models onto resource-constrained devices while keeping raw data local.",
+    "novel": "著者らは、知識蒸留と分割学習（split learning）を統合することで、エネルギー消費の最小化と低遅延なモデル訓練要件の両立を図りつつデータプライバシーを保護するフレームワークと、動的資源管理や適応的モデル分割等の解決策を提示した点を新規性としている。",
+    "novelEn": "The authors claim novelty in integrating knowledge distillation with split learning to minimize energy consumption and training latency while keeping raw IoT data local, alongside dynamic resource management and adaptive partitioning solutions.",
+    "method": "エネルギー制約・遅延要件・デバイス異種性といったIoTでの課題を整理し、動的資源管理、適応的モデル分割、クラスタ協調学習を導入するとともに、分割学習と知識蒸留を統合してエッジサーバとIoTデバイス間で協調的に小型モデルを蒸留する。",
+    "methodEn": "The framework combines split learning and knowledge distillation with dynamic resource management, adaptive model partitioning, and clustered collaborative training to distill deployable models onto IoT devices without sharing raw data.",
+    "validation": "提案フレームワークの実現可能性と性能を評価するためのケーススタディを実施したと報告している。",
+    "validationEn": "A case study is presented to evaluate the feasibility and performance of the proposed split knowledge distillation framework.",
+    "discussion": "アブストラクトにはケーススタディの具体的なタスク（予知保全等の個別精度）やデータセット名、定量結果、および通信ボトルネックに関する詳細制約は記載されていない。",
+    "discussionEn": "The abstract does not specify the case study dataset, quantitative accuracy or energy/latency numbers, or specific communication overhead limits.",
+    "abstractJa": "大規模モデル（LM）は、インテリジェント音声アシスタント、予知保全、ヘルスケア監視などのアプリケーションを可能にし、モノのインターネット（IoT）システムにおいて計り知れない可能性を秘めている。しかし、エッジサーバ上でLMを訓練することはデータプライバシーの懸念を引き起こし、一方でIoTデバイス上へ直接展開することは計算資源およびメモリ資源の制約によって制限される。我々は、エネルギー制約、遅延要件、デバイスの異種性など、IoTシステムにおけるLM訓練の主要な課題を分析し、動的リソース管理、適応的モデル分割、クラスタ協調訓練といった潜在的解決策を提案する。さらに、生データをローカルに保持したまま、LMをIoTデバイス向けに展開可能なより小型のバージョンへ効率的に蒸留するための分割知識蒸留フレームワークを提案する。このフレームワークは、知識蒸留と分割学習を統合することでエネルギー消費を最小化し、低遅延なモデル訓練要件を満たす。提案フレームワークの実現可能性と性能を評価するためにケーススタディを提示する。",
+    "nextReads": [
+      {
+        "label": "Split Learning: Health without Sharing Raw Data (2018)",
+        "id": null
+      },
+      {
+        "label": "Distilling the Knowledge in a Neural Network (2015)",
+        "id": null
+      },
+      {
+        "label": "Federated Learning for Predictive Maintenance in IoT (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2412.16200v1": {
+    "titleJa": "3次元畳み込み変分オートエンコーダによるEELSスペクトル画像のロバストなスペクトル異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "3D-CVAE",
+    "datasets": [],
+    "what": "電子エネルギー損失分光スペクトルイメージング（EELS-SI）データにおいて、空間的およびスペクトル的相関を保持したまま微細なスペクトル異常を自動検知する3D畳み込み変分オートエンコーダ（3D-CVAE）を提案した研究。",
+    "whatEn": "This paper introduces a Three-Dimensional Convolutional Variational Autoencoder (3D-CVAE) for unsupervised automated detection of subtle spectral anomalies in EELS Spectrum Imaging (EELS-SI) datacubes.",
+    "novel": "著者らは、EELS-SIデータの完全な3次元構造を活用して空間・スペクトル相関を同時に保持し、負の対数尤度損失でバルクスペクトルから学習することで、ノイズ支配的な領域や多様なシフト幅でも高い異常検知性能と再構成品質を維持する点を新規性としている。",
+    "novelEn": "The authors claim novelty in leveraging the full 3D structure of EELS-SI datacubes with negative log-likelihood loss trained on defect-free bulk spectra, maintaining clear bimodal separation and reconstruction quality even in noise-dominated spectral regions.",
+    "method": "欠陥のない材料に特徴的なバルクスペクトルに対して負の対数尤度損失を用いて3D-CVAEを訓練し、データキューブ全体の空間・スペクトル相関を保持しながらバルク特徴を再構成することで、そこからの逸脱としてスペクトル異常を教師なしで検知する。",
+    "methodEn": "Trained on defect-free bulk spectra using negative log-likelihood loss, the 3D-CVAE reconstructs bulk features across the 3D spatial-spectral datacube to detect spectral anomalies in an unsupervised manner.",
+    "validation": "材料欠陥を模したFe L-edgeピークシフトを用いて主成分分析（PCA）と比較評価し、3D-CVAEが様々なシフト規模で一貫して優れた異常検知性能と正常・異常スペクトル間の明瞭な二峰性分離を示すことを報告している。",
+    "validationEn": "Evaluated against PCA using Fe L-edge peak shifts simulating material defects, 3D-CVAE achieves superior detection across shift magnitudes with clear bimodal separation between normal and anomalous spectra.",
+    "discussion": "異常濃度が低下するにつれてPCAに対する性能優位性が縮小することがアブストラクトで指摘されており、また実測欠陥データや定量的AUC値の詳細記載はない。",
+    "discussionEn": "The abstract notes that performance advantages over PCA diminish as anomaly concentration decreases, and does not report quantitative AUC values or real defect validation beyond simulated peak shifts.",
+    "abstractJa": "我々は、電子エネルギー損失分光スペクトルイメージング（EELS-SI）データにおける自動異常検知のために、3次元畳み込み変分オートエンコーダ（3D-CVAE）を導入する。本アプローチはEELS-SIデータの完全な3次元構造を活用し、データキューブ全体にわたる空間的相関とスペクトル的相関の双方を保持しながら微細なスペクトル異常を検出する。負の対数尤度損失を採用しバルクスペクトル上で訓練を行うことで、モデルは欠陥のない材料に特有のバルク特徴を再構成するよう学習する。異常検知手法の検討において、提案する3D-CVAEアプローチと主成分分析（PCA）の双方を評価し、材料欠陥を模擬するよう設計されたFe L-edgeピークシフトを用いて性能を検証した。その結果、3D-CVAEは優れた異常検知性能を達成し、様々なシフトの大きさに対して一貫した性能を維持することが示された。本手法は正常スペクトルと異常スペクトル間の明瞭な二峰性分離を示し、信頼性の高い分類を可能にする。さらなる分析により、低次元表現がデータ中の異常に対してロバストであることも検証された。異常濃度が低下するにつれてPCAに対する性能上の優位性は縮小するものの、本手法は困難でノイズが支配的なスペクトル領域においても高い再構成品質を維持する。このアプローチは、EELS-SIデータにおけるスペクトル異常の教師なし自動検出のためのロバストな枠組みを提供し、特に複雑な材料系の解析において有用である。",
+    "nextReads": [
+      {
+        "label": "Hyperspectral Anomaly Detection with Convolutional Variational Autoencoders (2022)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Anomaly Detection in Electron Energy Loss Spectroscopy (2023)",
+        "id": null
+      },
+      {
+        "label": "Auto-Encoding Variational Bayes (2014)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "2405.11315v1": {
+    "titleJa": "MediCLIP：フューショット医用画像異常検知に向けたCLIPの適応",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "医用異常検知・局在化",
+    "taskEn": "Medical Anomaly Detection & Localization",
+    "proposedMethod": "MediCLIP",
+    "datasets": [],
+    "what": "データ収集・アノテーションコストが高い医用画像領域において、少数の正常医用画像のみから自己教師ありファインチューニングと医用異常合成タスクによりCLIPを適応させるフューショット異常検知手法MediCLIPを提案する論文である。",
+    "whatEn": "This paper proposes MediCLIP, adapting CLIP to few-shot medical image anomaly detection and localization via self-supervised fine-tuning and disease-pattern anomaly synthesis tasks.",
+    "novel": "著者らは、汎用CLIPを医用画像のフューショット異常検知へ初めて本格適応させ、一般的な疾患パターンを模擬する一連の医用画像異常合成タスクを設計して自己教師ありファインチューニングを行う点を新規性としている。",
+    "novelEn": "The authors claim novelty in addressing few-shot medical image AD by designing medical anomaly synthesis tasks that simulate common disease patterns for self-supervised CLIP fine-tuning.",
+    "method": "一般的な疾患パターンを模擬する一連の医用画像異常合成タスクを設計し、少数の正常医用画像のみを用いた自己教師ありファインチューニングによってCLIPの強力な汎化能力を医用異常検知・局在化へ転移する。",
+    "methodEn": "MediCLIP designs medical anomaly synthesis tasks simulating common disease patterns to self-supervisedly fine-tune CLIP using only few-shot normal medical images.",
+    "validation": "3つの異なる医用異常検知タスクにおける広範な実験で、異常検知および局在化の双方において他手法を上回る最先端性能を示したと報告され、コードもGitHubで公開されている。",
+    "validationEn": "Extensive experiments across three distinct medical anomaly detection tasks demonstrate state-of-the-art detection and localization performance, with code released on GitHub.",
+    "discussion": "アブストラクトには3つの医用データセット・モダリティの具体名やAUROC数値、未知疾患パターンへの汎化限界に関する記載はない。",
+    "discussionEn": "The abstract does not name the three medical datasets/modalities, report exact AUROC/PRO metrics, or discuss generalization limits to unseen pathology types.",
+    "abstractJa": "医療上の意思決定分野において、医用画像における精密な異常検知は臨床医を支援する上で極めて重要な役割を果たす。しかし、先行研究は異常検知モデルの訓練のために大規模データセットに依存しており、開発コストを増大させていた。本論文はまず、データ収集とアノテーションの双方が非常に高価である医療分野にとって決定的に重要な、フューショット設定における医用画像異常検知タスクに焦点を当てる。我々は、自己教師ありファインチューニングを通じてCLIPモデルをフューショット医用画像異常検知に適応させる革新的なアプローチであるMediCLIPを提案する。CLIPは視覚言語モデルとして多様な下流タスクで卓越したゼロ／フューショット性能を示すものの、医用画像の異常検知においては依然として不十分である。この課題に対処するため、医用画像における一般的な疾患パターンを模擬する一連の医用画像異常合成タスクを設計し、CLIPの強力な汎化能力を医用画像異常検知タスクへと転移させる。フューショットの正常医用画像のみが与えられた場合でも、MediCLIPは異常検知および局在化において他手法と比較して最先端の性能を達成する。3つの異なる医用異常検知タスクにおける広範な実験により、提案アプローチの優位性が実証された。コードは https://github.com/cnulab/MediCLIP で公開されている。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "MVFA: Visual-Language Adapter for Zero-/Few-Shot Medical Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2405.11258v4": {
+    "titleJa": "API脅威検知のための小規模言語モデル拡張合成",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "API脅威検知",
+    "taskEn": "API Threat Detection",
+    "proposedMethod": "SLM-API",
+    "datasets": [
+      "CSIC 2010",
+      "ATRDF 2023"
+    ],
+    "what": "規模や構造多様性に乏しいAPIトラフィックデータセットを補強するため、構造制約と識別器一貫性検査の下でコンパクトなTransformerにより正常・悪意あるAPIリクエストをトークン置換拡張するSLM-APIを提案する論文である。",
+    "whatEn": "This paper proposes SLM-API, a Small Language Model (SLM)-augmented synthesis framework that expands limited API security datasets by replacing selected tokens under structural constraints and a discriminator consistency check.",
+    "novel": "著者らは、構造制約および別訓練した識別器による一貫性チェックを組み込んだSLMトークン置換により、リクエストの構造と文脈的妥当性を保ったままAPI異常検知用データを制御拡張できる点を新規性としている。",
+    "novelEn": "The authors claim novelty in controlled API request synthesis via a compact Transformer constrained by structural rules and a discriminator consistency check, outperforming plain MLMs, DeepSeek generation, and duplication.",
+    "method": "コンパクトなTransformerモデルを用い、構造制約および別途訓練した識別器の一貫性チェックの下で正常・悪意リクエスト内の選択トークンを置換して合成データを生成し、各種異常検知モデルに供給する。",
+    "methodEn": "SLM-API uses a compact Transformer to substitute selected tokens in benign and malicious API requests subject to structural constraints and discriminator consistency checks before training downstream detectors.",
+    "validation": "CSIC 2010およびATRDF 2023で評価し、ランダムフォレストのF1スコアがそれぞれ97.67%（拡張なし比+1.00pt）・91.24%（同+21.12pt）に達した一方、エンドポイントファミリー除外実験で未見ルートへの不均一な転移も確認されたと報告されている。",
+    "validationEn": "On CSIC 2010 and ATRDF 2023, SLM-API boosts Random Forest F1 scores to 97.67% (+1.00 pp) and 91.24% (+21.12 pp), while holdout ablations reveal uneven transfer to excluded endpoint routes.",
+    "discussion": "アブストラクト自体がエンドポイントファミリーを除外した際の未見ルートへの転移が不均一であることを制約・課題として明記している。",
+    "discussionEn": "The abstract explicitly notes uneven transfer performance to held-out endpoint routes in endpoint-family holdout experiments.",
+    "abstractJa": "アプリケーションプログラミングインターフェース（API）は、不正な利益を得るために脆弱性を悪用しようとする悪意ある攻撃者からの絶え間ない脅威に直面している。効果的な異常検知は、実世界のAPI挙動を捉えた多様で代表的なデータセットに依存している。しかし、既存のデータセットは範囲が限られていたり、プライバシー制限があったり、ロバストな検知モデルを訓練するために必要な構造的多様性を欠いていたりすることが多い。この課題に対処するため、リクエストの構造および文脈的関連性を保持することを意図した制約付きで限定的なAPIデータセットを拡張するように設計された、小規模言語モデル（SLM）拡張合成フレームワークを提案する。SLM-APIと呼ばれる提案フレームワークは、構造的制約および別途訓練された識別器による一貫性検査の下で、正常および悪意あるリクエスト内の選択されたトークンを置換するためにコンパクトなTransformerベースモデルを活用する。2つのベンチマークデータセットであるCSIC 2010 HTTPデータセットおよびATRDF 2023上で提案フレームワークを評価し、事前学習モデル、通常のマスク言語モデル、DeepSeekによる生成、および複製対照群と比較して制御されたデータ拡張を検証した。さらに、拡張データを各種異常検知モデルに適用し、分類性能への影響を評価した。提案手法はCSIC 2010でランダムフォレストのF1スコア97.67%、ATRDF 2023で91.24%を達成し、拡張なしの訓練と比較してそれぞれ1.00ポイントおよび21.12ポイントの改善を示した。構成要素のアブレーションおよびエンドポイントファミリーのホールドアウト評価により、置換制約の役割および除外ルートへの不均一な転移が明らかとなった。",
+    "nextReads": [
+      {
+        "label": "CSIC 2010 HTTP Dataset for Web Attack Detection (2010)",
+        "id": null
+      },
+      {
+        "label": "Data Augmentation with Language Models for Network Security (2023)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Web API Anomaly and Attack Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.11247v2": {
+    "titleJa": "APIインジェクション攻撃を検知するための検索ベース分類によるフューショット異常検知フレームワーク",
+    "domain": "structured",
+    "setting": "few_shot",
+    "task": "API攻撃検知",
+    "taskEn": "API Injection Attack Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CSIC 2010",
+      "ATRDF 2023"
+    ],
+    "what": "未知ペイロードや正規機能の悪用によるAPIインジェクション攻撃を検知するため、API専用FastText埋め込みと近似最近傍探索による検索ベース分類（classification-by-retrieval）を用いた教師なしフューショット異常検知手法を提案する論文である。",
+    "whatEn": "This paper proposes an unsupervised few-shot anomaly detection framework for API injection attacks combining a dedicated FastText-based API language model with Approximate Nearest Neighbor classification-by-retrieval.",
+    "novel": "著者らは、少数の正常APIリクエスト例のみを用いて、API向けに訓練したFastText言語モデルと近似最近傍探索に基づく軽量・高速な検索ベース分類枠組みを構築した点を新規性としている。",
+    "novelEn": "The authors claim novelty in building a lightweight, fast few-shot API anomaly detector using only a few normal API requests via a FastText-based API embedding model and Approximate Nearest Neighbor retrieval.",
+    "method": "第1段階でFastText埋め込みに基づくAPI専用の汎用言語モデルを訓練し、第2段階で少数の正常APIリクエスト例を用いた近似最近傍探索（ANN）による検索ベース分類で異常リクエストを検知する。",
+    "methodEn": "First, a dedicated FastText-based language model for APIs is trained; second, Approximate Nearest Neighbor search performs classification-by-retrieval using only a few normal API request examples.",
+    "validation": "CSIC 2010およびATRDF 2023データセットでの評価により、最先端の教師なし異常検知ベースラインと比較してAPI攻撃検知精度が向上したと報告されている。",
+    "validationEn": "Evaluated on CSIC 2010 and ATRDF 2023, the framework is reported to improve API attack detection accuracy over state-of-the-art unsupervised anomaly detection baselines.",
+    "discussion": "アブストラクトには具体的なF1/AUROC数値やショット数（何件の正常例を用いたか）、推論速度および意味的文脈の複雑な攻撃への制約に関する記載はない。",
+    "discussionEn": "The abstract does not report exact accuracy/F1 scores, the specific number of normal shot examples, latency figures, or limitations on multi-step semantic API abuse.",
+    "abstractJa": "アプリケーションプログラミングインターフェース（API）インジェクション攻撃とは、機密データへのアクセスや不正目的でのオンラインシステム操作のために悪用されることの多い、APIの不正または悪意ある利用を指す。APIを欺瞞的に利用する攻撃者を特定することは要求の厳しい問題である。APIセキュリティ分野では注目すべき進展と貢献があるものの、攻撃で見られる一般的な既知のペイロードに一致しない新規手法を用いる攻撃者に対処する際には依然として大きな課題が残る。また、攻撃者は意図された境界を超える目的で標準機能を非従来的に悪用する可能性もある。したがって、APIセキュリティはこれまで以上に高度かつ動的である必要があり、異常な挙動を迅速に特定し対応できる機械学習モデルなどの高度な計算知能手法が求められる。これらの課題に応えるため、2つの主要部分からなる新規の教師なしフューショット異常検知フレームワークを提案する。第一に、FastText埋め込みに基づくAPI向けの専用汎用言語モデルを訓練する。次に、検索ベース分類（classification-by-retrieval）アプローチにおいて近似最近傍探索を用いる。本フレームワークにより、正常APIリクエストのわずかな例のみを用いて高速かつ軽量な分類モデルを訓練することが可能となる。CSIC 2010およびATRDF 2023データセットを用いて本フレームワークの性能を評価した。その結果、本フレームワークは最先端（SOTA）の教師なし異常検知ベースラインと比較してAPI攻撃検知精度を向上させることが実証された。",
+    "nextReads": [
+      {
+        "label": "Enriching Word Vectors with Subword Information (FastText) (2017)",
+        "id": null
+      },
+      {
+        "label": "Approximate Nearest Neighbor Search for Anomaly Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Web API Anomaly Detection Using Natural Language Processing (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.11238v2": {
+    "titleJa": "SimAD：時系列異常検知のためのシンプルな非類似度ベースアプローチ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "SimAD",
+    "datasets": [],
+    "what": "パッチ化埋め込みエンコーダEmbedPatchと正常・異常間の分布差を強調するContrastFusionを備えた時系列異常検知手法SimAD、および既存評価指標の欠点を補う新指標UAff・NAffを提案する論文である。",
+    "whatEn": "This paper introduces SimAD, a dissimilarity-based time-series anomaly detection method with EmbedPatch and ContrastFusion modules, alongside two new evaluation metrics, Unbiased Affiliation (UAff) and Normalized Affiliation (NAff).",
+    "novel": "著者らは、長期時間窓を扱うEmbedPatchと分布差を際立たせるContrastFusionからなる非類似度ベース枠組みSimAD、ならびに識別性と意味的明瞭性を備えた2つの新評価指標UAff・NAffを提案した点を新規性としている。",
+    "novelEn": "The authors claim novelty in proposing the EmbedPatch encoder and ContrastFusion module within a dissimilarity-based SimAD architecture, plus two theoretically and experimentally validated metrics (UAff and NAff).",
+    "method": "拡張された時間窓を処理するパッチベース特徴抽出器とEmbedPatchエンコーダで正常挙動パターンを統合し、正常・異常データの分布差を強調するContrastFusionモジュールで非類似度ベースの検知を行う。併せて評価指標UAff・NAffを導入する。",
+    "methodEn": "SimAD applies patching and the EmbedPatch encoder over extended temporal windows to represent normal patterns, followed by ContrastFusion to accentuate normal-abnormal distributional differences; UAff and NAff evaluate detections.",
+    "validation": "7つの多様な時系列データセットでの実験において最先端手法を上回り、6つの多変量データセットでF1を19.85%、Aff-F1を4.44%、NAff-F1を77.79%、AUCを9.69%相対改善したと報告され、コードと事前学習モデルも公開されている。",
+    "validationEn": "Across seven time-series datasets, SimAD reports relative gains over SOTA of 19.85% in F1, 4.44% in Aff-F1, 77.79% in NAff-F1, and 9.69% in AUC on six multivariate datasets; code and checkpoints are on GitHub.",
+    "discussion": "アブストラクトには7つのデータセットの具体名や学習時の異常ラベル有無（正常・異常比較の具体的構築法）、推論コストの詳細は記載されていない。",
+    "discussionEn": "The abstract does not list the seven dataset names, clarify how normal/abnormal contrastive pairs are formed during training, or report computational complexity limitations.",
+    "abstractJa": "再構成ベースの深層学習手法が普及しているにもかかわらず、時系列異常検知は依然として非常に困難な課題である。既存アプローチは限られた時間文脈、正常パターンの不十分な表現、および欠陥のある評価指標に苦しむことが多く、これらすべてが異常挙動の検知有効性を阻害している。これらの問題に対処するため、時系列異常検知のためのシンプルな非類似度ベースアプローチ（Simple dissimilarity-based approach for time series Anomaly Detection）であるSimADを導入する。具体的には、SimADはまず拡張された時間窓を処理可能なパッチベース特徴抽出器を組み込み、EmbedPatchエンコーダを採用して正常な挙動パターンを完全に統合する。第二に、SimAD内に革新的なContrastFusionモジュールを設計し、正常データと異常データの間の分布的差異を強調することで異常検知の頑健性を強化する。第三に、より高い識別性と意味的明瞭性を提供することで既存指標の限界を克服するよう設計された2つのロバストな拡張評価指標、Unbiased Affiliation（UAff）およびNormalized Affiliation（NAff）を導入する。これら2つの指標の信頼性は理論的および実験的解析の双方によって実証されている。7つの多様な時系列データセット上で実施した実験により、最先端手法と比較したSimADの優れた性能が明確に示され、6つの多変量データセットにおいてF1で19.85%、Aff-F1で4.44%、NAff-F1で77.79%、AUCで9.69%の相対的改善を達成した。コードおよび事前学習モデルは https://github.com/EmorZz1G/SimAD で公開されている。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      },
+      {
+        "label": "Local Evaluation of Time Series Anomaly Detection Algorithms (Affiliation Metrics) (2022)",
+        "id": null
+      },
+      {
+        "label": "PatchTST: A Time Series is Worth 64 Words (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2405.11230v1": {
+    "titleJa": "OTLP：混合整数線形計画法を用いた出力閾値最適化",
+    "domain": "structured",
+    "setting": null,
+    "task": "出力閾値最適化・不正検知",
+    "taskEn": "Threshold Optimization & Fraud Detection",
+    "proposedMethod": "OTLP",
+    "datasets": [
+      "Credit Card Fraud Detection Dataset"
+    ],
+    "what": "クラス不均衡の激しい分類問題や複雑な業務要件を伴う確率出力型分類器に対し、混合整数線形計画法（MILP）を用いて最適な推論閾値を求めるモデル非依存フレームワークOTLPを提案する論文である。",
+    "whatEn": "This paper proposes OTLP, a model-agnostic output thresholding framework using mixed integer linear programming (MILP) to optimize decision thresholds under severe class imbalance and complex operational constraints.",
+    "novel": "著者らは、従来の理論的閾値最適化では対応困難なプロダクト要件や複雑制約・多様な目的関数を、混合整数線形計画法で柔軟に組み込めるモデル非依存フレームワークOTLPを提案した点を新規性としている。",
+    "novelEn": "The authors claim novelty in formulating model-agnostic output thresholding via MILP so practitioners can optimize arbitrary objective functions under custom product/business constraints.",
+    "method": "確率推定値を出力する任意の分類器に対して、多様な目的関数および実務制約の集合を混合整数線形計画法（MILP）として定式化し、推論時に用いる最適閾値を探索する。",
+    "methodEn": "Given probability estimates from any classifier, OTLP formulates threshold selection as a mixed integer linear program supporting customizable objective functions and business constraints.",
+    "validation": "クレジットカード不正検知データセット（Credit Card Fraud Detection Dataset）を用いて本フレームワークの有用性を評価したと報告されている。",
+    "validationEn": "The framework's usefulness is evaluated using the Credit Card Fraud Detection Dataset.",
+    "discussion": "アブストラクトにはクレジットカード不正検知データセット上での具体的な精度・コスト改善数値、および大規模サンプル数に対するMILP求解時間のスケーラビリティ制約に関する記載はない。",
+    "discussionEn": "The abstract does not report quantitative metric improvements on the fraud dataset or discuss MILP solver runtime scalability on large datasets.",
+    "abstractJa": "出力閾値最適化（Output thresholding）は、訓練データセットおよびテストデータセット上で確率推定値を生成できる任意の分類器に対して、推論時に使用すべき最良の閾値を探索する技術である。これは、デフォルトの閾値がクラス分布の不均衡に対応できず最良の性能を出せない高度な不均衡分類問題において特に有用である。本論文では、モデルに依存せず、均衡分類問題および不均衡分類問題の双方を含む多様な問題群に対して異なる目的関数と異なる制約集合をサポートできる、混合整数線形計画法（MILP）を用いた閾値最適化フレームワークOTLPを提案する。これは、理論的な閾値最適化技術では機械学習モデルを利用するアプリケーションのプロダクト関連要件や複雑さに対処できない実世界の応用において特に有用である。クレジットカード不正検知データセット（Credit Card Fraud Detection Dataset）の使用を通じて、本フレームワークの有用性を評価する。",
+    "nextReads": [
+      {
+        "label": "Thresholding Classifiers to Maximize F1 Score (2014)",
+        "id": null
+      },
+      {
+        "label": "Cost-Sensitive Learning for Credit Card Fraud Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Mixed Integer Optimization for Classification Thresholding (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2405.11141v2": {
+    "titleJa": "統計的機械学習によるオートマトン学習の強化：ネットワークセキュリティ事例研究",
+    "domain": "structured",
+    "setting": null,
+    "task": "IDS振る舞い検証",
+    "taskEn": "IDS Behavioral Verification",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ネットワーク侵入検知システム（IDS）の振る舞い検証に向けて、解釈可能な機械学習で数値トラフィック特徴を侵入検知判断と相関する区間に離散化し、オートマトン学習で状態機械を導出する手法を提案する論文である。",
+    "whatEn": "This paper uses interpretable machine learning to discretize numeric network-traffic ranges into IDS-decision-correlated intervals before automata learning, supporting formal behavioral verification of network intrusion detection systems.",
+    "novel": "著者らは、数値データをそのまま扱うことが困難な既存オートマトン学習に対し、IDSの判断と強く相関する数値区間を解釈可能MLで自動抽出し抽象化するパイプラインと、商用NIDSでの実証結果を新規性としている。",
+    "novelEn": "The authors claim novelty in bridging automata learning to numeric network traffic by using interpretable ML to partition numeric ranges aligned with IDS decisions, validated on a commercial NIDS.",
+    "method": "解釈可能な機械学習を用いてネットワークトラフィックの数値範囲をIDSの侵入検知判断と強く相関する区間へ分割・抽象化し、その後オートマトン学習を適用して状態機械を導出する（モデル検査・時相クエリ検査に活用）。",
+    "methodEn": "Interpretable ML partitions numeric traffic features into intervals correlated with IDS decisions for abstraction, enabling automata learning to infer compact state machines amenable to model checking.",
+    "validation": "産業パートナーRabbitRun Technologiesの商用NIDSに適用し、専門家ベースの抽象化と比較して状態数・遷移数を平均67.5%削減しつつ精度を平均28%向上させ、実装と実験データを公開していると報告されている。",
+    "validationEn": "Applied to RabbitRun Technologies' commercial NIDS, the approach reduces learned state-machine states and transitions by 67.5% on average while improving accuracy by 28% over expert-based abstraction; code and data are released.",
+    "discussion": "アブストラクトには使用した解釈可能MLモデル・オートマトン学習アルゴリズムの具体名や、連続的状態爆発に対する制約に関する記載はない。",
+    "discussionEn": "The abstract does not specify the exact interpretable ML or automata-learning algorithms used or discuss explicit limitations.",
+    "abstractJa": "侵入検知システム（IDS）はネットワークセキュリティにとって極めて重要である。これらのシステムの検証は、ネットワークプラットフォームの異質性や絶えず変化するサイバー脅威の状況など、さまざまな要因によって複雑化している。本論文では、侵入検知システムの振る舞い検証を支援することを目的として、ネットワークトラフィックデータから状態機械を導出するためにオートマトン学習を用いる。本研究の最も革新的な側面は、ネットワークトラフィックデータの数値的性質ゆえに既存のオートマトン学習技術を直接適用できないという課題に対処する点にある。具体的には、解釈可能な機械学習（ML）を用いて、侵入検知に関するシステムの判断と強く相関する区間へと数値範囲を分割する。続いて、オートマトン学習の前にこれらの区間を用いて数値範囲を抽象化する。産業界のパートナーであるRabbitRun Technologies社が開発した商用ネットワーク侵入検知システムに、我々のML強化型オートマトン学習アプローチを適用した。その結果、専門家ベースの数値データ抽象化を用いる場合と比較して、学習された状態機械の状態数と遷移数を平均67.5%削減しつつ、精度を平均28%向上させた。さらに、得られた状態機械は、モデル検査や時相クエリ検査を通じてシステムレベルのセキュリティ要件を検証し、これまで未知であったシステム挙動を探求する上で実務者を支援する。実装および実験データはオンラインで公開している。",
+    "nextReads": [
+      {
+        "label": "Automata Learning for Network Protocol and Security Verification (2021)",
+        "id": null
+      },
+      {
+        "label": "Active Automata Learning (L*) for Stateful System Analysis (1987)",
+        "id": null
+      },
+      {
+        "label": "Interpretable Machine Learning for Network Intrusion Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.11034v1": {
+    "titleJa": "グラフ機械学習における安全性：脅威と保護策",
+    "domain": "structured",
+    "setting": null,
+    "task": "グラフML安全性サーベイ",
+    "taskEn": "Graph ML Safety Survey",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "金融不正検知などの重要領域で使われるグラフ機械学習（Graph ML）の安全性について、信頼性・汎化性・機密性の3側面からモデル・データ・攻撃の脅威と保護策を体系化したサーベイ論文である。",
+    "whatEn": "This survey systematically categorizes safety threats (model, data, and attack threats) and safeguards for Graph Machine Learning across reliability, generalizability, and confidentiality, referencing critical uses such as financial fraud detection.",
+    "novel": "著者らは、信頼性・汎化性・機密性の3つの重要側面ごとにモデル脅威・データ脅威・攻撃脅威の分類体系（taxonomy）を構築し、保護戦略を体系整理した点を貢献としている。",
+    "novelEn": "The authors contribute a structured taxonomy organizing Graph ML safety threats into model, data, and attack threats across reliability, generalizability, and confidentiality.",
+    "method": "Graph MLの安全性を信頼性・汎化性・機密性の3軸に分解し、各軸に対する脅威をモデル脅威・データ脅威・攻撃脅威の3分類で整理して防御戦略をレビューしている。",
+    "methodEn": "The survey analyzes Graph ML safety along reliability, generalizability, and confidentiality, reviewing threats under model, data, and attack categories alongside corresponding defense strategies.",
+    "validation": "サーベイ論文のため独自の定量実験は報告されておらず、安全性重視のGraph MLに向けた研究課題を提示している。",
+    "validationEn": "As a survey paper, it provides a taxonomy and research roadmap rather than original experimental benchmarks.",
+    "discussion": "アブストラクトには対象文献数や対象期間、各防御手法の定量的なトレードオフ比較の詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify the number of surveyed papers, timeframe, or quantitative comparisons across safeguards.",
+    "abstractJa": "グラフ機械学習（Graph ML）は近年大きな進展を遂げている。グラフ構造データを処理する卓越した能力により、Graph ML技術は金融、医療、交通などの重要領域を含む多様な応用で広く利用されている。その社会的便益にもかかわらず、近年の研究はGraph MLモデルの普及に伴う重大な安全性上の懸念を浮き彫りにしている。安全性を重視した設計を欠く場合、これらのモデルは信頼性の低い予測を生成し、乏しい汎化性を示し、データの機密性を損なう可能性がある。金融不正検知のようなリスクの高いシナリオでは、これらの脆弱性が個人と社会全体の双方を危険にさらしかねない。したがって、これらのリスクを緩和し、応用における公衆の信頼を高めるために、安全性志向のGraph MLモデルの開発を優先することが不可欠である。本サーベイ論文では、Graph MLの安全性を高める上で不可欠な3つの重要側面、すなわち信頼性（reliability）、汎化性（generalizability）、機密性（confidentiality）を探求する。各側面に対する脅威を、モデル脅威、データ脅威、攻撃脅威の3つの見出しの下に分類・解析する。この新たな分類体系に基づき、これらの脅威から保護するための有効な戦略をレビューする。我々の体系的レビューは、実用的で安全性中心のGraph MLモデルの開発を目指す将来の研究に向けた基盤を築くものである。さらに、安全なGraph ML実践の重要性を強調し、この重要分野におけるさらなる調査のための有望な道筋を示唆する。",
+    "nextReads": [
+      {
+        "label": "Adversarial Attacks and Defenses on Graphs: A Review (2020)",
+        "id": null
+      },
+      {
+        "label": "Trustworthy Graph Neural Networks: Aspects, Methods, and Trends (2022)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Networks for Financial Fraud Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.10757v3": {
+    "titleJa": "グラフバックドア攻撃の再考：分布保存の視点から",
+    "domain": "structured",
+    "setting": null,
+    "task": "グラフ攻撃・外れ値回避",
+    "taskEn": "Graph Backdoor & Outlier Evasion",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "従来のグラフバックドア攻撃のトリガーが分布外（OOD）となり外れ値検出で容易に除去される点を踏まえ、OOD検知器と敵対的学習を組み合わせて分布内（ID）トリガーを生成するステルスなグラフバックドア攻撃を研究した論文である。",
+    "whatEn": "This paper studies unnoticeable graph backdoor attacks using an OOD detector and adversarial learning to generate in-distribution (ID) triggers that evade widely used outlier detection defenses.",
+    "novel": "著者らは、既存グラフバックドア攻撃のトリガーがOODであり外れ値検出で容易に剪定される事実を実証的に示した上で、OOD検知器と敵対的学習を併用してID属性を持つトリガーを生成する攻撃問題を定式化した点を新規性としている。",
+    "novelEn": "The authors claim novelty in empirically showing existing graph backdoor triggers are OOD and easily pruned by outlier detectors, and proposing an adversarial OOD-detector-guided generator for stealthy in-distribution triggers.",
+    "method": "トリガー属性をクリーンデータの分布内に保つためOOD検知器と敵対的学習戦略を組み合わせて分布内（ID）トリガーを生成し、さらに汚染グラフ上で学習される被害モデルによるトリガー記憶を強化するモジュールを導入する。",
+    "methodEn": "An OOD detector is paired with adversarial learning to synthesize trigger attributes within the clean data distribution, alongside modules enhancing trigger memorization in the victim GNN.",
+    "validation": "実世界データセットでの広範な実験により、高い攻撃成功率を維持したまま多様な防御戦略（外れ値検出を含む）を回避できるIDトリガーの有効性が示されたと報告されている。",
+    "validationEn": "Extensive experiments on real-world graph datasets show the generated ID triggers bypass various defense strategies while maintaining high attack success rates.",
+    "discussion": "攻撃側のステルス性研究であり、アブストラクトには使用した実世界グラフデータセット名や具体的な攻撃成功率・回避率数値、およびこうしたIDトリガーを検知する対抗防御策の詳細は記載されていない。",
+    "discussionEn": "The abstract does not list specific graph dataset names, exact attack success or defense bypass rates, or countermeasures against ID-preserving backdoor triggers.",
+    "abstractJa": "グラフニューラルネットワーク（GNN）は多様なタスクで目覚ましい性能を示している。しかし、近年の研究によりGNNがバックドア攻撃に対して脆弱であることが明らかになっている。一般に、バックドア攻撃は訓練グラフ内の一連のノードにバックドアトリガーと目標クラスラベルを付与することでグラフを汚染する。汚染されたグラフ上で訓練されたGNNは、トリガーが付与されたテストノードを目標クラスへと誤予測するよう誘導される。その有効性にもかかわらず、我々の実証解析は既存手法によって生成されたトリガーが分布外（OOD）となる傾向があり、クリーンなデータと大きく異なることを示している。したがって、これらの注入されたトリガーは実世界の応用において広く使われている外れ値検出手法によって容易に検知・剪定されてしまう。そこで本論文では、分布内（ID）トリガーを用いた目立たないグラフバックドア攻撃という新たな問題を研究する。IDトリガーを生成するため、OOD検知器と敵対的学習戦略を組み合わせて分布内のトリガー属性を生成する。IDトリガーで高い攻撃成功率を確保するため、汚染グラフで訓練される被害モデルによるトリガー記憶を強化するように設計された新規モジュールを導入する。実世界データセットにおける広範な実験により、高い攻撃成功率を維持しつつ多様な防御戦略を回避できる分布内トリガーを生成する提案手法の有効性が実証された。",
+    "nextReads": [
+      {
+        "label": "Backdoor Attacks to Graph Neural Networks (2021)",
+        "id": null
+      },
+      {
+        "label": "UGBA: Unnoticeable Graph Backdoor Attacks (2023)",
+        "id": null
+      },
+      {
+        "label": "Out-of-Distribution Detection for Graph Neural Networks (2022)",
+        "id": null
+      }
+    ]
+  }
+}

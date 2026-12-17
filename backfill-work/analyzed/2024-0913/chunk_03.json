@@ -1,0 +1,279 @@
+{
+  "2409.05672v4": {
+    "titleJa": "FoMo-0D：ゼロショット表形式外れ値検出のための基盤モデル",
+    "domain": "structured",
+    "setting": "zero_shot",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "FoMo-0D",
+    "datasets": [],
+    "what": "表形式データの外れ値検出における教師なしモデル選択およびハイパーパラメータ調整のボトルネックを解消するため、合成データで事前学習し新規タスクへの再学習や調整なしでゼロショット外れ値予測を行う基盤モデルFoMo-0Dを提案している。",
+    "whatEn": "Proposes FoMo-0D, a pre-trained foundation model for zero-shot tabular outlier detection that bypasses unsupervised model and hyperparameter selection by predicting outlier/inlier labels directly without fine-tuning.",
+    "novel": "著者らは、ラベルなしでは体系的なモデル選択やハイパーパラメータ調整が困難であるという表形式外れ値検出の課題に対し、合成データで事前学習した基盤モデルによりパラメータのファインチューニングや追加学習を一切行わずゼロショットで推論できる点を主張している。",
+    "novelEn": "The authors claim novelty in bypassing unsupervised algorithm and hyperparameter selection altogether via a synthetic-data-pretrained foundation model that performs zero-shot outlier prediction with no labeled data, retraining, or tuning.",
+    "method": "合成データで事前学習したモデルを用い、未知の表形式外れ値検出タスクに対してパラメータのファインチューニングや追加学習、ハイパーパラメータ調整を行わずにテストサンプルが外れ値か正常値かを直接予測する。",
+    "methodEn": "Pre-trains a foundation model on synthetic data and directly predicts whether test samples are outliers or inliers on unseen tabular tasks without parameter fine-tuning, additional training, or hyperparameter tuning.",
+    "validation": "57個の実世界データセット上で26手法のベースラインと比較評価し、大半のベースラインを上回り2位手法と統計的有意差のない競争力ある性能を示したほか、推論時間は1サンプル平均7.7 msで従来手法より7倍以上高速であったと報告している。",
+    "validationEn": "Evaluated across 57 real-world datasets against 26 baselines, reportedly outperforming most baselines with no statistically significant difference from the second-best method while averaging 7.7 ms per sample (at least 7x speedup).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、合成データでの事前学習に基づくため、合成分布と大きく乖離する特殊なドメイン特徴構造への適応限界が推論される。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, pre-training exclusively on synthetic data may face distribution gaps on unusual real-world tabular structures.",
+    "abstractJa": "外れ値検出（OD）は実世界での応用が数多く存在するため、膨大な研究蓄積を有する。教師なしタスクであることから、ラベルによる教師なしでのモデル選択はODにおける主要なボトルネックとなっている。調整可能なハイパーパラメータを備えたODアルゴリズムが数多く存在するにもかかわらず、教師なしでアルゴリズムとハイパーパラメータを選択する体系的手法の欠如が、実務での有効活用を制限している。本論文では、表形式データ上のゼロショット外れ値検出のための事前学習済み基盤モデルであるFoMo-0Dを提示し、モデル選択の障壁を完全に回避する。合成データで事前学習されたFoMo-0Dは、パラメータのファインチューニングを行わずにテストサンプルの（外れ値／正常値）ラベルを直接予測でき、新たなタスクが与えられた際にラベル付きデータも追加学習もハイパーパラメータ調整も必要としない。57個の実世界データセット上で26個のベースラインと比較した広範な実験により、FoMo-0Dは極めて競争力が高く、大部分のベースラインを上回り、2番目に優れた手法と統計的有意差がないことが示された。さらに、FoMo-0Dは推論時間の効率も高く、1サンプルあたり平均わずか7.7 msであり、従来手法と比較して少なくとも7倍の高速化を達成している。今後の研究を促進するため、データ合成および事前学習の実装ならびにモデルチェックポイントはhttps://github.com/A-Chicharito-S/FoMo-0Dにて公開されている。",
+    "nextReads": [
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": "2206.09426"
+      },
+      {
+        "label": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second (2022)",
+        "id": "2207.01848"
+      },
+      {
+        "label": "Toward Unsupervised Outlier Detection Model Selection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2409.05611v1": {
+    "titleJa": "Adapted-MoE：異常検知のためのテスト時適応を備えた混合エキスパートモデル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Adapted-MoE",
+    "datasets": [
+      "Texture AD"
+    ],
+    "what": "同一カテゴリ内の正常データ分布の多様性と学習・テスト間の分布バイアスに対処するため、表現学習ベースのルーティングネットワーク・複数エキスパート・テスト時適応を組み合わせた教師なし異常検知手法Adapted-MoEを提案している。",
+    "whatEn": "Proposes Adapted-MoE, an unsupervised anomaly detection framework combining a routing network, multiple subclass experts, and test-time adaptation to handle intra-category normal distribution variation and train-test distribution bias.",
+    "novel": "著者らは、単一決定境界のみを学習して同一カテゴリ内サブクラス間の分布差やテスト時分布バイアスを見落としていた従来法に対し、分割統治による複数エキスパートの独立境界学習とテスト時適応によるバイアス解消を組み合わせた点を主張している。",
+    "novelEn": "The authors claim novelty in replacing single-boundary normal modeling with a divide-and-conquer routing-and-expert architecture for subclass variations, coupled with test-time adaptation to mitigate train-test feature bias.",
+    "method": "表現学習に基づくルーティングネットワークで同一カテゴリのサンプルをサブクラス特徴空間へ振り分け、複数のエキスパートモデルで多様な正常表現と独立した決定境界を学習し、さらにテスト時適応によって未知テストサンプル表現とエキスパート分布間のバイアスを除去する。",
+    "methodEn": "Routes same-category samples into subclass feature spaces via a representation-learning router, trains multiple experts for independent normal decision boundaries, and applies test-time adaptation to remove train-test feature distribution bias.",
+    "validation": "3カテゴリから複数サブクラスを提供するTexture ADベンチマークで評価し、ベースラインモデルと比較してI-AUROCを2.18%〜7.20%、P-AUROCを1.57%〜16.30%向上させ、最先端手法を上回ったと報告している。",
+    "validationEn": "Evaluated on the Texture AD benchmark spanning multiple subclasses across three categories, reportedly improving I-AUROC by 2.18%-7.20% and P-AUROC by 1.57%-16.30% over the baseline and outperforming state-of-the-art methods.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、実験がTexture ADの3カテゴリに限定されており、物体系ベンチマークへの汎用性や複数エキスパート・テスト時適応による計算コストは確認されていない（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, evaluation is reported only on three categories of Texture AD, leaving generalization to object benchmarks and test-time adaptation overhead unreported.",
+    "abstractJa": "正常サンプルの表現に基づいて異常を識別する教師なし異常検知手法の多くは、近年顕著な進歩を遂げている。しかし、既存手法は学習データセット内のサンプルを識別するための単一の決定境界しか学習せず、実世界において同一カテゴリ内であっても正常サンプルの特徴分布にばらつきがあることを無視している。さらに、テストセットと学習セットの間に依然として分布バイアスが存在する点も考慮されていなかった。そこで我々は、分割統治によって同一カテゴリサンプルの複数分布を扱うため、ルーティングネットワークと一連のエキスパートモデルを含むAdapted-MoEを提案する。具体的には、表現学習に基づくルーティングネットワークを提案し、同一カテゴリのサンプルをサブクラス特徴空間へとルーティングする。次に、一連のエキスパートモデルを用いて多様な正常サンプルの表現を学習し、複数の独立した決定境界を構築する。さらに、未知のテストサンプル表現とエキスパートモデルが学習した特徴分布との間のバイアスを除去するため、テスト時適応（test-time adaption）を提案する。我々の実験は、3つのカテゴリから複数のサブクラスを提供するデータセット、すなわちTexture ADベンチマーク上で実施した。Adapted-MoEはベースラインモデルの性能を大幅に向上させ、I-AUROCで2.18%〜7.20%、P-AUROCで1.57%〜16.30%の増加を達成し、現在の最先端手法を上回った。コードはhttps://github.com/にて公開されている。",
+    "nextReads": [
+      {
+        "label": "A Unified Model for Multi-class Anomaly Detection (2022)",
+        "id": "2206.03687"
+      },
+      {
+        "label": "Tent: Fully Test-Time Adaptation by Entropy Minimization (2020)",
+        "id": "2006.10726"
+      },
+      {
+        "label": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (2017)",
+        "id": "1701.06538"
+      }
+    ]
+  },
+  "2409.05543v3": {
+    "titleJa": "ランダムビットストリームのオンライン異常検知と品質評価",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "サイバーセキュリティ向けに生成される真性乱数ビットストリームの潜在的バイアスを監視するため、NIST検定と統計解析を組み合わせてビット生成と同時かつファームウェア上で動作するオンライン異常検知・エントロピー推定手順を報告している。",
+    "whatEn": "Reports a firmware-implemented online anomaly detection and entropy estimation procedure for true random bit streams, combining NIST Adaptive Proportion and Repetition Count tests with Monobit and RUNS statistical analysis.",
+    "novel": "著者らは、NISTのAdaptive ProportionおよびRepetition Count検定にMonobit・RUNSによる統計解析とエントロピー推定を組み合わせ、乱数生成と並行してファームウェア上でリアルタイム動作するオンライン品質監視手順を実装・特性評価した点を提示している。",
+    "novelEn": "The authors present an integrated firmware implementation running concurrently with bit generation that augments NIST Adaptive Proportion and Repetition Count tests with Monobit and RUNS analyses plus source entropy estimation.",
+    "method": "学習を行わない統計検定ベースの手順として、NISTのAdaptive Proportion検定およびRepetition Count検定をMonobitおよびRUNSに基づく統計解析で補完し、ビットストリーム生成と同時にファームウェア上で異常検知とエントロピー推定を実行する。",
+    "methodEn": "Implements a training-free statistical monitoring pipeline in firmware that runs NIST Adaptive Proportion and Repetition Count tests alongside Monobit and RUNS statistical analyses and entropy estimation in parallel with bit generation.",
+    "validation": "シリコンベースの量子エントロピー源から生成されたビットストリームに対して実験的検証を実施し、手順の特性評価を行ったと報告しているが、検出率や処理スループット等の定量数値はアブストラクトに記載されていない。",
+    "validationEn": "Experimentally validated and characterized on bit streams produced by a quantum silicon-based entropy source, though concrete detection rates or throughput figures are not reported in the abstract.",
+    "discussion": "アブストラクトには定量的な評価数値や誤検知率、ならびに他のハードウェア乱数生成器への適用に関する制約事項の記載はない。",
+    "discussionEn": "The abstract does not report quantitative detection metrics, false-alarm rates, or limitations across other entropy-source architectures.",
+    "abstractJa": "ランダムビットストリームの生成は、とりわけサイバーセキュリティをはじめとする様々な応用で必要とされる。予測可能性やシステム侵害に伴うリスクを軽減するためには、高品質でロバストなランダム性を確保することが極めて重要である。真性乱数は最高水準の予測不可能性を提供する。しかし、乱数生成に利用されるプロセスにおける潜在的なバイアスを慎重に監視する必要がある。本論文では、真性乱数ビットストリーム中の異常を検知するためのオンライン手順の実装と特性評価を報告する。これはNISTのAdaptive Proportion検定およびRepetition Count検定に基づき、MonobitおよびRUNSに依拠した統計解析によって補完される。この手順はファームウェアとして実装され、ビットストリーム生成と同時に実行されるとともに、情報源のエントロピー推定も提供する。本アプローチの実験的検証は、量子シリコンベースのエントロピー源によって生成されたビットストリームに対して実施された。",
+    "nextReads": [
+      {
+        "label": "Recommendation for the Entropy Sources Used for Random Bit Generation (NIST SP 800-90B) (2018)",
+        "id": null
+      },
+      {
+        "label": "A Statistical Test Suite for Random and Pseudorandom Number Generators for Cryptographic Applications (NIST SP 800-22) (2010)",
+        "id": null
+      },
+      {
+        "label": "Online Health Tests for True Random Number Generators (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2409.05495v1": {
+    "titleJa": "灯台光センサにおける故障検出のための機械学習の活用",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障検出",
+    "taskEn": "Fault Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "海上安全を担う灯台の光抵抗センサ（フォトレジスタ）の動作タイミングずれによる誤作動を自動検出するため、4種類の機械学習アルゴリズムを比較評価している。",
+    "whatEn": "Evaluates four machine learning algorithms—decision trees, random forest, extreme gradient boosting, and multi-layer perceptron—to automatically detect timing malfunctions in lighthouse photoresistor sensors.",
+    "novel": "著者らは、従来見過ごされやすかった灯台光センサの点灯・消灯タイミングの漸進的なずれを自動検出する機械学習ベースのアプローチを新たに導入したと主張している。",
+    "novelEn": "The authors claim to introduce an innovative machine learning-based approach to automatically detect gradual operational timing misalignments in lighthouse photoresistor sensors.",
+    "method": "決定木、ランダムフォレスト、XGBoost（extreme gradient boosting）、および多層パーセプトロン（MLP）の4種類の機械学習アルゴリズムを用いて光センサのタイミング異常・故障検出性能を比較する。",
+    "methodEn": "Compares four machine learning models—decision trees, random forest, extreme gradient boosting, and multi-layer perceptron—on detecting operational timing discrepancies in lighthouse light sensors.",
+    "validation": "実験の結果、多層パーセプトロン（MLP）が最も有効であり、最小10〜15分程度のわずかなタイミングのずれも検出できたと報告している。",
+    "validationEn": "Reports that the multi-layer perceptron is the most effective among the four evaluated models, capable of detecting timing discrepancies as small as 10-15 minutes.",
+    "discussion": "アブストラクトには学習・評価データの規模、ラベル付けの具体的な条件、他モデルの定量スコア、ならびに天候や季節変動による誤検出等の制約事項に関する記載はない。",
+    "discussionEn": "The abstract does not specify dataset size, training-label details, quantitative metrics across all four models, or limitations under varying weather and seasonal daylight shifts.",
+    "abstractJa": "灯台は、危険な海岸線、浅瀬、暗礁、岩場などの危険海域を知らせるとともに、入港や航空航法を支援することで、海上の安全確保に重要な役割を果たしている。これは、時間帯に応じて作動または停止する光抵抗センサを用いることで実現されている。しかし、これらのセンサの誤作動によって照明の動作タイミングが徐々にずれる可能性があるという重大な問題がある。本論文では、このような誤作動を自動的に検出するための革新的な機械学習ベースのアプローチを導入する。我々は、決定木、ランダムフォレスト、極端勾配ブースティング（extreme gradient boosting）、および多層パーセプトロン（multi-layer perceptron）の4つの異なるアルゴリズムを評価する。得られた知見は、多層パーセプトロンが最も効果的であり、10〜15分というわずかなタイミングのずれも検出可能であることを示している。この精度により、灯台の光センサにおける故障検出を自動化するための極めて効率的なツールとなる。",
+    "nextReads": [
+      {
+        "label": "A Survey on Sensor Fault Detection and Diagnosis (2020)",
+        "id": null
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": "1603.02754"
+      },
+      {
+        "label": "Machine Learning for Predictive Maintenance: A Survey (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2409.05466v2": {
+    "titleJa": "Proto-OOD：プロトタイプ特徴類似度による分布外物体検出の強化",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "Proto-OOD",
+    "datasets": [
+      "Pascal VOC",
+      "MS-COCO"
+    ],
+    "what": "限定されたカテゴリで学習した物体検出器が分布外（OOD）物体を誤分類する問題に対し、対照損失で強化したカテゴリプロトタイプとの特徴類似度と負例埋め込み生成器を用いるOOD物体検出ネットワークProto-OODを提案している。",
+    "whatEn": "Proposes Proto-OOD, an out-of-distribution object detection network that combines contrastive category prototypes, a negative embedding generator for training a similarity module, and prototype similarity scoring.",
+    "novel": "著者らは、同一カテゴリ特徴が密にクラスタリングされる観察とフューショット学習のプロトタイプ着想に基づき、対照損失によるプロトタイプ強化と負例埋め込み生成による類似度モジュール学習を組み合わせた新構造Proto-OODおよび既存評価指標の限界を改善する新評価プロトコルを主張している。",
+    "novelEn": "The authors claim novelty in the Proto-OOD architecture—combining contrastive prototype learning with a negative embedding generator to train the OOD similarity module—and in proposing a more reasonable OOD object detection evaluation protocol.",
+    "method": "対照損失を用いてカテゴリプロトタイプの表現力を高めるとともに、学習時には負例埋め込み生成器（negative embedding generator）でOODサンプルを生成して類似度モジュールを学習し、推論時は入力特徴とカテゴリプロトタイプ間の類似度を評価してOOD物体を検出する。",
+    "methodEn": "Enhances category prototype compactness with contrastive loss, synthesizes OOD features via a negative embedding generator to train a similarity module, and detects OOD objects at inference by measuring input-to-prototype feature similarity.",
+    "validation": "Pascal VOCを分布内（ID）データセット、MS-COCOを分布外（OOD）データセットとした評価において、Proto-OODがFPR（偽陽性率）を大幅に低減したと報告している。",
+    "validationEn": "Evaluated with Pascal VOC as in-distribution and MS-COCO as out-of-distribution, reportedly significantly reducing the false positive rate (FPR).",
+    "discussion": "アブストラクトには具体的なFPR・AUROC等の定量数値やベースライン手法名、ならびに提案する新評価プロトコルの詳細や制約事項の記載はない。",
+    "discussionEn": "The abstract does not report numerical FPR/AUROC figures, name compared baselines, or detail the proposed evaluation protocol and its limitations.",
+    "abstractJa": "限られたカテゴリサンプルで学習されたニューラルネットワークは、分布外（OOD）の物体を誤予測することが多い。我々は、特徴空間において同一カテゴリのサンプルの特徴はより密にクラスタリングされ、異なるカテゴリのものはより分散していることを観察した。これに基づき、OOD検知にプロトタイプ類似度を用いることを提案する。フューショット学習で広く使われているプロトタイプ特徴を活用し、新しいOOD検出ネットワーク構造（Proto-OOD）を導入する。Proto-OODは対照損失を用いてカテゴリプロトタイプの表現力を高め、入力特徴とカテゴリプロトタイプ間の類似度を評価することでOODデータを検知する。学習時にProto-OODは負例埋め込み生成器を用いて類似度モジュール学習用のOODサンプルを生成する。Pascal VOCを分布内データセット、MS-COCOをOODデータセットとして用いた場合、Proto-OODはFPR（偽陽性率）を大幅に低減する。さらに、既存評価指標の限界を考慮し、より合理的な評価プロトコルを提案する。コードは公開予定である。",
+    "nextReads": [
+      {
+        "label": "VOS: Learning What You Don't Know by Virtual Outlier Synthesis (2022)",
+        "id": "2202.01197"
+      },
+      {
+        "label": "Prototypical Networks for Few-shot Learning (2017)",
+        "id": "1703.05175"
+      },
+      {
+        "label": "Unknown-Aware Object Detection: Learning What You Don't Know from Videos in the Wild (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2409.05389v1": {
+    "titleJa": "周期パターンの新しい表現と学習不要な異常検知への応用",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "periodic-sparse decomposition",
+    "datasets": [],
+    "what": "炭素繊維織物やディスプレイパネルのような周期的テクスチャを持つ工業製品に対し、正常画像による事前学習なしで単一画像から周期パターンとスパース異常・ノイズを同時分離する周期スパース分解と画素レベル異常スコアリングを提案している。",
+    "whatEn": "Proposes periodic-sparse decomposition and a pixel-level anomaly scoring strategy for untrained anomaly detection on periodic industrial textures from a single image without normal training samples.",
+    "novel": "著者らは、未知の異常や計測ノイズを含む単一画像から周期成分を抽出する課題に対し、連続パラメータ上の周期画像の新しい自己表現（self-representation）に基づく周期スパース分解と、厳密な周期性を満たさない実画像向けの画素レベル異常スコアリング戦略を新規として主張している。",
+    "novelEn": "The authors claim novelty in defining a continuous-parameter self-representation of periodic images embedded within a joint periodic-sparse decomposition framework, plus a pixel-level anomaly scoring strategy for imperfect real-world periodicity.",
+    "method": "連続パラメータ集合上で定義された周期画像の自己表現（self-representation）を用い、スパースな異常およびガウスノイズと同時に周期パターン学習を行う結合最適化枠組み（periodic-sparse decomposition）を構築し、厳密に周期的でない実工業画像向けに新たな画素レベル異常スコアリングを適用する。",
+    "methodEn": "Embeds a continuous-parameter self-representation of periodic images into a joint periodic-sparse decomposition optimization that models sparse anomalies and Gaussian noise simultaneously, paired with a pixel-level anomaly scoring strategy.",
+    "validation": "シミュレーション事例および実世界の工業画像事例の双方において、提案手法の周期パターン学習および異常検知における有効性を実証したと報告している。",
+    "validationEn": "Demonstrates effectiveness for periodic pattern learning and anomaly detection across both simulated studies and real-world industrial case studies.",
+    "discussion": "アブストラクトには使用データセット名、比較ベースライン、定量的AUROCスコア、ならびに画像ごとの反復最適化の計算時間や非周期・複合テクスチャへの適用限界に関する記載はない。",
+    "discussionEn": "The abstract does not name specific datasets, compared baselines, numerical scores, or discuss per-image optimization runtime and limits on non-periodic textures.",
+    "abstractJa": "炭素繊維織物やディスプレイパネルなど、周期的なテクスチャや表面を有する工業製品は多岐にわたる。これらの製品に対する従来の画像ベース品質検査手法では、（異常やノイズを含まない）正常画像から周期パターンを同定し、その後、見え方が一致しない異常画素を検出する必要がある。しかし、未知の異常や計測ノイズが存在する状況下で、単一の画像から周期パターンを正確に抽出することは依然として困難である。この課題に対処するため、本論文では連続パラメータの集合上で定義された周期画像の新しい自己表現を提案する。これにより、スパースな異常およびガウスノイズを同時にモデル化しながら、周期スパース分解（periodic-sparse decomposition）と呼ばれる結合最適化の枠組みに周期パターン学習を組み込むことができる。最後に、周期性の仮定を厳密には満たさない実世界の工業画像に対して、異常検知の性能を高める新たな画素レベル異常スコアリング戦略を提案する。シミュレーション事例および実世界事例の双方が、周期パターン学習と異常検知における提案手法の有効性を実証している。",
+    "nextReads": [
+      {
+        "label": "Smooth-Sparse Decomposition for Anomaly Detection in Smooth Signals (2017)",
+        "id": null
+      },
+      {
+        "label": "Robust Principal Component Analysis? (2009)",
+        "id": "0912.3599"
+      },
+      {
+        "label": "Fabric Defect Detection Based on Periodic Texture Decomposition (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2409.05383v1": {
+    "titleJa": "動画異常検知のための深層学習：レビュー",
+    "domain": "video",
+    "setting": null,
+    "task": "異常検知（サーベイ）",
+    "taskEn": "Video Anomaly Detection (Survey)",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "動画異常検知（VAD）における深層学習手法について、半教師あり・弱教師あり・完全教師あり・教師なし・オープンセット教師ありの5つの教師あり水準と事前学習済み大規模モデルに基づく最新研究までを体系的に網羅したサーベイ論文である。",
+    "whatEn": "Provides a comprehensive survey of deep learning for video anomaly detection (VAD) across five supervision regimes (semi-supervised, weakly supervised, fully supervised, unsupervised, open-set supervised) as well as recent pre-trained large model approaches.",
+    "novel": "著者らは、半教師ありVADや小規模モデル中心だった従来サーベイの限界を補い、5種類の教師水準の体系的分類・特性比較・公開データセット・オープンソースコード・評価指標を整理し、事前学習済み大規模モデルに基づく最新VAD研究まで踏み込んだ点を主張している。",
+    "novelEn": "The authors claim to remedy prior surveys' narrow focus on semi-supervised VAD and small models by presenting a unified taxonomy across five supervision settings, covering pre-trained large-model VAD, datasets, metrics, and open-source implementations.",
+    "method": "VADを教師信号の水準に応じて5カテゴリに分類した分類体系を構築し、各手法群の特性議論、性能比較、公開データセット・コード・評価指標の整理、および今後の研究方向性の提示を行う文献調査である。",
+    "methodEn": "Constructs a taxonomy spanning five supervision levels, analyzes method characteristics and benchmark comparisons, catalogs public datasets, codebases, and evaluation metrics, and outlines future VAD research directions.",
+    "validation": "サーベイ論文であり、新規アルゴリズムの実験評価ではなく既存研究の性能比較とデータセット・指標の網羅的整理を行っている。",
+    "validationEn": "As a survey paper, it synthesizes existing performance comparisons, public datasets, and evaluation metrics rather than introducing and validating a new model.",
+    "discussion": "著者らは、従来レビューが半教師あり設定や小規模モデルに偏っていた課題に対処しつつ、今後のコミュニティに向けた重要な研究方向性を提示したと述べている。",
+    "discussionEn": "The authors note addressing the narrow scope of past reviews and outlining open research directions for the VAD community.",
+    "abstractJa": "動画異常検知（VAD）は、動画内の正常性から逸脱する行動や事象を発見することを目的とする。コンピュータビジョン分野における長年の課題として、VADは着実な進展を遂げてきた。深層学習の時代においては、能力と容量を拡大し続けるアーキテクチャの爆発的発展に伴い、VADタスク向けに多様な深層学習ベース手法が次々と登場し、検知アルゴリズムの汎化能力を大きく向上させ、応用シナリオを広げてきた。したがって、このように多数の手法と膨大な文献が存在する状況において、包括的なサーベイが急務となっている。本論文では、半教師あり、弱教師あり、完全教師あり、教師なし、およびオープンセット教師ありVADという5つの異なるカテゴリのスペクトルを網羅する広範かつ包括的な研究レビューを提示し、さらに事前学習済み大規模モデルに基づく最新のVAD研究にも踏み込むことで、半教師ありVADや小規模モデルベース手法のみに焦点を当てていた過去のレビューの限界を補う。異なる教師水準を持つVADタスクについて、体系的に整理された分類体系を構築し、各タイプの手法の特性を深く議論し、性能比較を示す。さらに本レビューでは、前述したすべてのVADタスクを網羅する公開データセット、オープンソースコード、および評価指標を取り上げる。最後に、VADコミュニティに向けた今後の重要な研究方向性をいくつか提示する。",
+    "nextReads": [
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "VAD-LLaMA / Video Anomaly Detection with Large Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Survey (2019)",
+        "id": "1901.03407"
+      }
+    ]
+  },
+  "2409.05378v1": {
+    "titleJa": "生徒-教師ネットワークと符号付き距離学習によるメモリレスマルチモーダル異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MDSS",
+    "datasets": [],
+    "what": "RGB画像と3D点群を用いるマルチモーダル教師なし異常検知において、特徴を保存するメモリバンクによる追加メモリ消費を回避するため、軽量な生徒-教師ネットワークと符号付き距離関数（SDF）を統合したメモリレス手法MDSSを提案している。",
+    "whatEn": "Proposes MDSS, a memoryless multimodal unsupervised anomaly detection method for RGB images and 3D point clouds that replaces memory banks with a lightweight student-teacher network and a signed distance function.",
+    "novel": "著者らは、従来の2Dメモリバンク着想型マルチモーダル異常検知手法が大量のマルチモーダル特徴保持に余分なメモリを要する課題に対し、点群生成マスク付き動的損失を用いる生徒-教師ネットワークと表面との符号付き距離を予測するSDFによりメモリバンク不要で両モダリティを相補統合した点を主張している。",
+    "novelEn": "The authors claim novelty in eliminating multimodal feature memory banks via MDSS, combining a dynamically masked RGB student-teacher network with a point-cloud signed distance function to generate complementary aligned anomaly maps.",
+    "method": "正常RGB画像および点群から動的損失で生成したマスクを用いて軽量な生徒-教師ネットワークを学習し両者の出力差から異常スコアマップを得る一方、正常点群から点と表面の符号付き距離を予測する符号付き距離関数（SDF）を学習して別の異常スコアマップを生成し、それらを整列・統合して最終異常スコアマップを算出する。",
+    "methodEn": "Trains a lightweight student-teacher network on normal RGB images with point-cloud-derived dynamic masks to score RGB discrepancies, trains a signed distance function on normal point clouds to score surface deviations, and aligns both maps into a unified anomaly map.",
+    "validation": "実験の結果、MDSSは最先端のメモリバンク型手法Shape-guidedと同等でありながらより安定した性能を示し、さらに他のベースライン手法を上回ったと報告している。",
+    "validationEn": "Reports that MDSS achieves comparable yet more stable performance than the state-of-the-art memory-bank method Shape-guided while outperforming other baseline methods.",
+    "discussion": "アブストラクトには使用した3D異常検知データセット名（MVTec 3D-AD等）や定量的AUROC・PROスコア、推論メモリ・速度の数値、ならびに複雑な非多様体形状に対するSDFの制約に関する記載はない。",
+    "discussionEn": "The abstract does not name specific benchmarks, report numerical AUROC/PRO or memory figures, or discuss SDF limitations on complex geometries.",
+    "abstractJa": "教師なし異常検知はコンピュータビジョンにおける困難なタスクであり、2Dベースの異常検知手法はこれまで広く研究されてきた。しかし、RGB画像と3D点群に基づくマルチモーダル異常検知にはさらなる探究が必要である。既存手法は主に2Dベース異常検知で広く使われるメモリバンク型手法に着想を得ており、マルチモーダル特徴を格納するために余分なメモリを消費し得る。本研究では、マルチモーダル異常検知のための新しいメモリレス手法MDSSを提案する。これは軽量な生徒-教師ネットワークと符号付き距離関数（signed distance function）を用いてそれぞれRGB画像と3D点群から学習し、2つのモダリティからの異常情報を相補的に統合する。具体的には、生徒-教師ネットワークは正常RGB画像と動的損失によって点群から生成されたマスクを用いて学習され、異常スコアマップは生徒と教師の出力間の乖離から得られる。さらに、符号付き距離関数は正常点群から点と表面との間の符号付き距離を予測するよう学習し、得られた符号付き距離を用いて異常スコアマップを生成する。その後、これらの異常スコアマップを整列させて検知のための最終的な異常スコアマップを生成する。実験結果は、MDSSが最先端のメモリバンクベース手法であるShape-guidedと同等でありつつより安定しており、さらに他のベースライン手法を上回る性能を示すことを示している。",
+    "nextReads": [
+      {
+        "label": "Shape-Guided: Dual-Modal Anomaly Detection via Shape-Guided Representation (2023)",
+        "id": null
+      },
+      {
+        "label": "MVTec 3D-AD: A Comprehensive Real-World Dataset for 3D Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation (2019)",
+        "id": "1901.05103"
+      }
+    ]
+  }
+}

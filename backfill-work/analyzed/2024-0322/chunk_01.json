@@ -1,0 +1,280 @@
+{
+  "2403.14497v1": {
+    "titleJa": "MULDE：デノイジングスコアマッチングによるマルチスケール対数密度推定を用いた映像異常検知",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "映像異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "MULDE",
+    "datasets": [],
+    "what": "映像特徴ベクトルの分布をニューラルネットワークで対数密度としてモデル化し、テスト時の尤度推定値にしきい値を設けて低遅延で映像異常を検知する手法MULDEを提案する。",
+    "whatEn": "Proposes MULDE, a low-latency video anomaly detection method that models the log-density of video feature vectors via multiscale denoising score matching and detects anomalies by thresholding likelihood estimates.",
+    "novel": "著者らは、ノイズレベル選択を不要とするため複数スケールのノイズ下での特徴分布を正則化項で整合させつつデノイジングスコアマッチングを適用し、テスト時にガウス混合モデルでマルチスケールの異常指標を統合する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in adapting denoising score matching across multiple noise levels with a cross-scale alignment regularizer—eliminating noise-hyperparameter tuning—and fusing multi-scale scores with a Gaussian mixture model.",
+    "method": "映像から抽出した特徴ベクトルに対し、複数スケールのノイズを注入した分布を整合性正則化付きデノイジングスコアマッチングで学習する。推論時は浅いネットワークとガウス混合モデルに順伝播させるだけでマルチスケールな対数密度指標を統合して異常を検知する。",
+    "methodEn": "Trains a shallow network via regularized denoising score matching over video features perturbed at multiple noise scales, then combines multiscale anomaly scores at test time using a Gaussian mixture model.",
+    "validation": "5つの代表的な映像異常検知ベンチマークを用いた実験により、物体中心（object-centric）およびフレーム中心（frame-centric）の双方の設定で最先端の性能を達成し、遅延も最小限に抑えられたと報告されている。",
+    "validationEn": "Experiments on five video anomaly detection benchmarks report state-of-the-art performance in both object-centric and frame-centric setups with minimal inference latency.",
+    "discussion": "アブストラクトには使用した5つのベンチマーク名や具体的な定量数値、および特徴抽出器の選択による制約事項の記載はない。",
+    "discussionEn": "The abstract does not name the five benchmark datasets, report quantitative AUC numbers, or state limitations regarding feature extractor choice.",
+    "abstractJa": "我々は映像異常検知に対する新しいアプローチを提案する。映像から抽出された特徴ベクトルを固定の分布を持つ確率変数の実現値として扱い、この分布をニューラルネットワークでモデル化する。これにより、テスト映像の尤度を推定し、尤度推定値にしきい値を設けることで映像異常を検知できるようになる。学習データにノイズを注入して分布のモデル化を容易にするデノイジングスコアマッチングの変種を用いて、映像異常検知器を学習する。ハイパーパラメータ選択を不要にするため、さまざまなノイズレベルにわたるノイズ付き映像特徴の分布をモデル化し、異なるノイズレベルのモデルを整合させる傾向のある正則化項を導入する。テスト時には、複数のノイズスケールにおける異常指標をガウス混合モデルで結合する。この映像異常検知器の実行による遅延は最小限であり、推論には特徴量を抽出して浅いニューラルネットワークとガウス混合モデルに順伝播させるだけである。5つの代表的な映像異常検知ベンチマークでの実験により、物体中心設定とフレーム中心設定の双方で最先端の性能が実証された。",
+    "nextReads": [
+      {
+        "label": "Generative Modeling by Estimating Gradients of the Data Distribution (2019)",
+        "id": "1907.05600"
+      },
+      {
+        "label": "Score-Based Generative Modeling through Stochastic Differential Equations (2021)",
+        "id": "2011.13456"
+      },
+      {
+        "label": "Attributes-based Representations for Accurate and Interpretable Video Anomaly Detection (2023)",
+        "id": "2212.00789"
+      }
+    ]
+  },
+  "2404.07955v2": {
+    "titleJa": "三重成分行列分解：大域成分・局所成分・ノイズ成分の分離",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知・特徴抽出",
+    "taskEn": "Anomaly Detection & Feature Extraction",
+    "proposedMethod": "TCMF",
+    "datasets": [],
+    "what": "スパースかつ大きなノイズに汚染された複数の関連観測行列から、共通（大域）成分・固有（局所）成分・ノイズ成分の3つを厳密に分離・復元する三重成分行列分解アルゴリズムTCMFを提案する。",
+    "whatEn": "Proposes Triple Component Matrix Factorization (TCMF), an alternating minimization algorithm that provably recovers global (common), local (unique), and sparse noise components from corrupted multi-source observation matrices.",
+    "novel": "著者らは、観測数の約3倍のパラメータ推定を要する非凸非平滑最適化問題に対し、KKT条件のテイラー級数展開による解析を通じて線形収束と厳密復元を理論的に保証し、計算の大部分を分散実行可能とした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in provably separating the three components via a distributed alternating minimization scheme with linear convergence established through Taylor-series analysis of KKT conditions.",
+    "method": "制約付き非凸非平滑最適化問題として三重成分行列分解を定式化し、各反復で交互最小化法により共通特徴・固有特徴・スパースノイズを分離・推定する。",
+    "methodEn": "Formulates three-way decomposition as a constrained nonconvex nonsmooth optimization problem and solves it via a distributable alternating minimization algorithm.",
+    "validation": "KKT条件に基づく線形収束の理論的証明に加え、映像セグメンテーションおよび異常検知の数値実験においてTCMFの優れた特徴抽出能力が示されたと報告されている。",
+    "validationEn": "Alongside theoretical linear convergence guarantees, numerical experiments in video segmentation and anomaly detection are reported to highlight TCMF's superior feature extraction.",
+    "discussion": "アブストラクトには使用データセット名、定量評価指標、およびノイズのスパース性仮定など理論的適用条件を超える実データへの制約の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name specific datasets, report quantitative detection metrics, or detail practical constraints beyond sparse corruption assumptions.",
+    "abstractJa": "本研究では、ノイズを含むデータからの共通特徴および固有特徴の抽出問題を扱う。スパースで潜在的に大きなノイズによって汚染されたN個の異なる関連ソースからのN個の観測行列があるとき、これらのノイズ付き観測から共通成分と固有成分を復元できるだろうか。推定すべきパラメータ数が観測数の約3倍に達するため、これは困難なタスクである。この難しさにもかかわらず、我々はこれら3つの成分を厳密に復元するための直感的な交互最小化アルゴリズムである三重成分行列分解（TCMF）を提案する。TCMFは2つの顕著な特徴により文献中の既存手法と一線を画す。第一に、TCMFはノイズを含む観測から3つの成分を証明可能に分離する原理的な手法である。第二に、TCMFにおける計算の大部分は分散実行が可能である。技術面では、この問題を制約付き非凸非平滑最適化問題として定式化する。問題の複雑さにもかかわらず、対応するカルーシュ・クーン・タッカー（KKT）条件を解くことでその解のテイラー級数による特徴付けを提供する。この特徴付けを用いることで、交互最小化アルゴリズムが各反復で着実に進展し、真値（ground truth）へ線形収束することを示せる。映像セグメンテーションおよび異常検知における数値実験は、TCMFの優れた特徴抽出能力を強調している。",
+    "nextReads": [
+      {
+        "label": "Robust Principal Component Analysis? (2011)",
+        "id": "0912.3599"
+      },
+      {
+        "label": "Personalized Federated Learning with Feature Alignment and Decomposition (2023)",
+        "id": null
+      },
+      {
+        "label": "Outlier Detection via Low-Rank and Sparse Matrix Decomposition (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2403.14738v1": {
+    "titleJa": "スマート衛星IoTシステムにおける異常検知タスク",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "スマート衛星IoTシステムの環境センサーデータに対して、リアルタイム性とラベル不足の制約下で産業事故やサイバー攻撃を未然に防ぐ教師なし深層学習異常検知システムを提案する。",
+    "whatEn": "Proposes an unsupervised deep learning anomaly detection system based on GAN and self-attention for real-time environmental sensor monitoring in smart satellite IoT systems.",
+    "novel": "著者らは、敵対的生成ネットワーク（GAN）と自己注意機構（self-attention）を組み合わせ、局所部分系列の特徴を考慮して環境センサー変数間の線形・非線形依存性を学習し、再構成誤差と識別誤差を結合した異常スコアを用いる点を主張している。",
+    "novelEn": "The authors propose combining a GAN with self-attention over local subsequences to model linear and nonlinear sensor dependencies, scoring anomalies via combined reconstruction and discrimination errors.",
+    "method": "GANと自己注意機構を用いて局所部分系列に含まれる異なる特徴情報を考慮しながら変数間の複雑な依存関係を学習し、再構成誤差と識別器誤差を組み合わせた異常スコアでリアルタイムに異常点を監視する。",
+    "methodEn": "Combines a generative adversarial network and self-attention to capture inter-variable dependencies across local subsequences, computing anomaly scores from both reconstruction and discriminator errors.",
+    "validation": "実センサーデータにおいて多くの場合でベースライン手法を上回り、高いリアルタイム性能と良好な解釈可能性を示し、スマート衛星IoTシステム上で動作可能であると報告されている。",
+    "validationEn": "Reported to outperform baselines in most cases on real sensor data with high real-time performance, good interpretability, and deployability on a smart satellite IoT system.",
+    "discussion": "アブストラクトには具体的なベースライン名、データセット仕様、定量的評価値、および衛星IoT端末の計算リソース制約の数値詳細は記載されていない。",
+    "discussionEn": "The abstract does not report dataset names, compared baselines, quantitative metrics, or exact hardware resource constraints on satellite IoT nodes.",
+    "abstractJa": "機器が稼働している際、異常検知のために環境センサーデータをリアルタイムで収集することは、産業プロセスの事故やネットワーク攻撃を防止しシステムの安全性を確保するための重要な環の一つである。しかし、特定のリアルタイム要件を伴う環境下では、環境センサーの異常検知は依然として次の困難に直面している。(1) 環境センサーデータの変数間における複雑な非線形相関特性には効果的な表現手法が欠如しており、データ間の分布を捉えることが難しい。(2) 複雑な機械学習モデルを用いてリアルタイム監視要件を確保することは困難であり、機器コストも高すぎる。(3) サンプルデータがあまりにも少ないため、教師あり学習におけるラベル付きデータが不足する。本論文では、教師なし深層学習異常検知システムを提案する。敵対的生成ネットワーク（GAN）と自己注意機構に基づき、局所部分系列に含まれる異なる特徴情報を考慮して、環境センサー変数間の複雑な線形および非線形依存性を自動的に学習し、再構成誤差と識別誤差を組み合わせた異常スコア計算手法を用いる。これにより、実センサーデータの異常点を高いリアルタイム性能で監視でき、実際の稼働環境に適したインテリジェント衛星IoTシステム上で動作可能である。この異常検知はほとんどの場合でベースライン手法を上回り、優れた解釈可能性を有しているため、環境センサー監視における産業事故やサイバー攻撃の防止に活用できる。",
+    "nextReads": [
+      {
+        "label": "MAD-GAN: Multivariate Anomaly Detection for Time Series Data with Generative Adversarial Networks (2019)",
+        "id": "1901.04997"
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": "2110.02642"
+      },
+      {
+        "label": "USAD: UnSupervised Anomaly Detection on Multivariate Time Series (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2403.14280v5": {
+    "titleJa": "ブロックチェーンセキュリティのための大規模言語モデル：体系的文献レビュー",
+    "domain": "structured",
+    "setting": null,
+    "task": "ブロックチェーン異常検知・セキュリティ調査",
+    "taskEn": "Blockchain Security & Anomaly Detection Survey",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ブロックチェーンセキュリティ（LLM4BS）における大規模言語モデル（LLM）の応用範囲（トランザクション異常検知、スマートコントラクト監査、脆弱性修復など）、影響、および制約を体系的にレビューする。",
+    "whatEn": "Conducts a systematic literature review on applying Large Language Models to blockchain security (LLM4BS), covering transaction anomaly detection, smart contract auditing, vulnerability repair, and limitations.",
+    "novel": "著者らは、サイバーセキュリティの中でも特にブロックチェーンセキュリティに特化してLLMの適用メカニズム・機会・制約を網羅的に整理した体系的レビューを提供する点を貢献としている。",
+    "novelEn": "The authors provide a systematic literature review specifically mapping LLM mechanisms, security applications, and operational constraints in the blockchain security domain.",
+    "method": "既存文献を網羅的に調査・分類し、スマートコントラクト監査、トランザクション異常検知、脆弱性修復、プログラム解析、暗号資産コミュニティでの参加主体としての活用などにおけるLLM統合メカニズムを整理する。",
+    "methodEn": "Examines and categorizes existing literature across smart contract auditing, transaction anomaly detection, vulnerability repair, program analysis, and cryptocurrency ecosystem roles.",
+    "validation": "既存研究の体系的分析を通じて、LLMをブロックチェーンセキュリティに活用する際の利点とともに、スケーラビリティ・プライバシー・倫理面などの課題と潜在的リスクを整理している。",
+    "validationEn": "Synthesizes prior studies to highlight security benefits alongside scalability, privacy, and ethical challenges of LLM4BS.",
+    "discussion": "アブストラクト自身がスケーラビリティの課題、プライバシー懸念、および倫理的懸念をLLM4BSの主要な制約・リスクとして挙げており、体系的レビューであるため単一手法の実験ベンチマークは提示されていない。",
+    "discussionEn": "The abstract notes scalability, privacy concerns, and ethical issues as major constraints of LLM4BS; as a literature survey, it does not present a new experimental benchmark.",
+    "abstractJa": "大規模言語モデル（LLM）は、サイバーセキュリティ内のさまざまな領域において強力なツールとして台頭している。特に近年、ブロックチェーンセキュリティ（BS）の文脈でLLMを応用する研究が増加している。しかし、ブロックチェーンセキュリティにおけるLLMの応用範囲、影響、および潜在的制約の全貌に関する包括的な理解には依然としてギャップが残されている。このギャップを埋めるため、我々はブロックチェーンセキュリティにLLMを応用する研究（LLM4BS）に焦点を当てた文献レビューを実施する。本研究は、既存研究を包括的に分析・理解し、LLMがブロックチェーンシステムのセキュリティ強化にいかに貢献するかを解明することを目的とする。既存文献の徹底的な調査を通じて、スマートコントラクト監査、トランザクション異常検知、脆弱性修復、スマートコントラクトのプログラム解析、および暗号資産コミュニティにおける参加者としての役割など、ブロックチェーンセキュリティのさまざまな側面へのLLMの統合メカニズムを掘り下げる。さらに、スケーラビリティ、プライバシーの懸念、倫理的懸念などの要因を考慮し、ブロックチェーンセキュリティ強化にLLMを活用する際の課題と限界を評価する。この徹底したレビューは、LLM4BSのタスクにおける機会と潜在的リスクに光を当て、研究者、実務者、政策立案者の双方に貴重な洞察を提供する。",
+    "nextReads": [
+      {
+        "label": "A Survey on Large Language Models for Cybersecurity (2024)",
+        "id": null
+      },
+      {
+        "label": "GPTScan: Detecting Logic Vulnerabilities in Smart Contracts by Combining GPT with Program Analysis (2024)",
+        "id": "2308.03314"
+      },
+      {
+        "label": "Blockchain Anomaly Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2403.14262v1": {
+    "titleJa": "教師なし異常検知のためのアンサンブル型構造ベース異常スコアリングを用いた拡散モデル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知・セグメンテーション",
+    "taskEn": "Anomaly Detection & Segmentation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "健常画像のみで学習する拡散モデルベースの教師なし医用画像異常検知において、輝度差だけでなく構造的差異を捉えるために異なるカーネルサイズの構造的類似性（SSIM）を適応的にアンサンブルする異常スコアリング手法を提案する。",
+    "whatEn": "Proposes an adaptive multi-kernel Structural Similarity (SSIM) ensembling scoring mechanism for diffusion-based unsupervised medical anomaly detection and pathology segmentation.",
+    "novel": "著者らは、従来のL1誤差が構造的差異を捉えきれない点と単一カーネルサイズのSSIMが病変の種類・大きさに対して感度を持つ点を指摘し、複数カーネルサイズのSSIMを適応的にアンサンブルして病変に依存しないスコアリングを実現した点を主張している。",
+    "novelEn": "The authors claim novelty in bridging intensity-only L1 scoring gaps using an adaptive ensemble of SSIM scores across multiple kernel sizes to mitigate pathology-specific kernel sensitivity.",
+    "method": "健常データのみで学習した拡散モデルによる再構成結果と入力画像の比較において、単一のL1誤差や単一カーネルSSIMの代わりに、複数のカーネルサイズを用いたSSIMスコアを適応的にアンサンブルして異常マップを算出する。",
+    "methodEn": "Replaces classical l1 error in diffusion-based UAD with an adaptive ensemble of Structural Similarity (SSIM) computations over multiple kernel sizes to capture both intensity and structural disparities.",
+    "validation": "脳MRIの異常検知（病変セグメンテーション）において、このアンサンブル戦略が拡散モデルの性能を向上させ、多様な病変に対するカーネルサイズ感度を緩和することが示されたと報告されている。",
+    "validationEn": "Demonstrated on brain MRI anomaly detection, the ensembling strategy is reported to improve diffusion model segmentation performance and reduce sensitivity to kernel sizes across pathologies.",
+    "discussion": "アブストラクトには使用した具体的な脳MRIデータセット名や定量評価指標（Dice・AUROC等）、および拡散モデルの計算コストに関する制約の記載はない。",
+    "discussionEn": "The abstract does not specify brain MRI dataset names, quantitative scores (e.g., Dice or AUROC), or computational overhead constraints.",
+    "abstractJa": "教師あり深層学習技術は医用画像解析において有望な成果を示している。しかし、包括的なアノテーション付きデータセットを必要とするため、特に希少疾患において課題が生じる。その結果、学習には健常データのみを必要とする教師なし異常検知（UAD）が、病変セグメンテーションの実行可能な代替手段として台頭している。しかし、近年のUADの異常スコアリング関数は輝度のみに焦点を当て構造的な差異を見落とすことが多く、セグメンテーション性能を阻害している。本研究では、このギャップを埋めるための構造的類似性（SSIM）の可能性を調査する。SSIMは輝度と構造の双方の差異を捉えることができ、古典的な $l1$ 誤差に対して有利となり得る。しかし我々は、異なる病変に対してSSIM計算の最適なカーネルサイズが1つではないことを示す。そこで、より病変に依存しないスコアリング機構を提供するため、さまざまなカーネルサイズに対する適応的なアンサンブル戦略を調査する。このアンサンブル戦略により拡散モデル（DM）の性能が向上し、さまざまな病変にわたる異なるカーネルサイズへの感度が緩和されることを実証し、脳MRI異常検知におけるその有望性を強調する。",
+    "nextReads": [
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models using Simplex Noise (2022)",
+        "id": "2204.11022"
+      },
+      {
+        "label": "Masked Diffusion Models for Unsupervised Anomaly Detection in Brain MRI (2023)",
+        "id": null
+      },
+      {
+        "label": "Image Quality Assessment: From Error Visibility to Structural Similarity (2004)",
+        "id": null
+      }
+    ]
+  },
+  "2403.14233v1": {
+    "titleJa": "SoftPatch：ノイズデータを用いた教師なし異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SoftPatch",
+    "datasets": [
+      "MVTecAD",
+      "BTAD"
+    ],
+    "what": "学習データにラベルなしのノイズ（異常サンプルの混入）が含まれる現実的な教師なし異常検知設定において、パッチ単位でノイズ除去と境界のソフト化を行うメモリベース手法SoftPatchを提案する。",
+    "whatEn": "Proposes SoftPatch, a memory-based unsupervised image anomaly detection method that performs patch-level noise elimination and boundary softening to handle contaminated training sets.",
+    "novel": "著者らは、画像感覚的異常検知においてラベルレベルのノイズを初めて本格的に扱い、コアセット構築前にパッチ単位のノイズ識別器で外れ値スコアを算出してメモリバンクに格納し異常検知境界をソフト化する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in addressing label-level noise in sensory anomaly detection by scoring and filtering noisy patches via noise discriminators before coreset construction and storing scores to soften detection boundaries.",
+    "method": "コアセット構築前にノイズ識別器を用いてパッチ単位の外れ値スコアを生成・ノイズ除去し、さらにそのスコアをメモリバンクに保存して推論時の異常検知境界をソフト化することで、コアセット手法の過信（overconfidence）を緩和する。",
+    "methodEn": "Uses patch-level noise discriminators to assign outlier scores and eliminate noisy patches prior to coreset construction, storing the scores in the memory bank to soften anomaly decision boundaries.",
+    "validation": "多様なノイズシーンの実験において、MVTecADおよびBTADベンチマークで既存の最先端手法を上回り、ノイズのない通常設定でもそれらと同等の性能を維持したと報告されている。",
+    "validationEn": "Across varied noise scenarios on MVTecAD and BTAD, SoftPatch is reported to outperform state-of-the-art methods while matching them under clean, noise-free settings.",
+    "discussion": "アブストラクトには具体的なノイズ混入率の範囲や定量スコア、メモリバンク構築コストに関する制約の記載はない。",
+    "discussionEn": "The abstract does not specify tested noise ratios, exact numerical AUROC scores, or memory/runtime trade-offs.",
+    "abstractJa": "主流の教師なし異常検知（AD）アルゴリズムは学術データセットでは良好な性能を示すものの、クリーンな学習データという理想的な実験設定に依存しているため実用上の性能は制限されている。ノイズを含むデータでの学習は実世界の異常検知において不可避な問題であるにもかかわらず、ほとんど議論されてこなかった。本論文では、画像の感覚的異常検知におけるラベルレベルのノイズを初めて考察する。この問題を解決するため、パッチレベルで効率的にデータのノイズを除去するメモリベースの教師なしAD手法SoftPatchを提案する。コアセット構築前に、ノイズ識別器を利用してパッチレベルのノイズ除去のための外れ値スコアを生成する。次に、そのスコアをメモリバンクに保存し、異常検知の境界をソフト化する。既存手法と比較して、SoftPatchは正常データに対する強力なモデリング能力を維持しつつ、コアセットにおける過信（overconfidence）問題を緩和する。さまざまなノイズシーンにおける包括的な実験により、SoftPatchはMVTecADおよびBTADベンチマークで最先端のAD手法を上回り、ノイズのない設定においてもそれらの手法と同等の性能を示すことが実証された。",
+    "nextReads": [
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "Anomaly Detection with Noisy Training Data via Blind-Spot Reconstruction (2023)",
+        "id": null
+      },
+      {
+        "label": "InReaCh: Informed Refinement of Normal Representations for Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2403.14213v1": {
+    "titleJa": "マルチクラス異常検知に向けて：クラス間干渉に対抗するクラス認識型統合モデルの探求",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "マルチクラス異常検知",
+    "taskEn": "Multi-class Anomaly Detection",
+    "proposedMethod": "MINT-AD",
+    "datasets": [],
+    "what": "複数カテゴリの正常画像を単一モデルで学習するマルチクラス統合異常検知において、学習時のクラスラベルを活用してクラス間干渉を抑制する手法MINT-ADを提案する。",
+    "whatEn": "Proposes MINT-AD (Multi-class Implicit Neural representation Transformer for unified Anomaly Detection), leveraging fine-grained category labels during training to mitigate inter-class interference.",
+    "novel": "著者らは、既存の統合モデルが見過ごしていたクラスラベル情報を活用し、暗黙的ニューラル表現（INR）ネットワークによりカテゴリ情報と位置情報を特徴埋め込み空間へ射影してクラス認識型クエリ埋め込みを生成する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using fine-grained category labels via an implicit neural representation network to project class and position information into class-aware query embeddings for the transformer decoder.",
+    "method": "マルチクラス分布を学習してTransformerデコーダ向けのクラス認識型クエリ埋め込みを生成し、再構成モデル内のクラス間干渉を軽減する。さらに暗黙的ニューラル表現ネットワークでカテゴリと位置情報を特徴空間へ射影し、分類損失と事前確率損失で教師付けを行う。",
+    "methodEn": "Generates class-aware query embeddings for a transformer decoder by projecting class and positional information through an implicit neural representation network supervised with classification and prior probability losses.",
+    "validation": "複数のデータセットでの実験結果により、MINT-ADが既存の統合学習（unified training）モデルを上回ることが示されたと報告されている。",
+    "validationEn": "Experimental results on multiple datasets are reported to show that MINT-AD outperforms existing unified multi-class anomaly detection models.",
+    "discussion": "アブストラクトには具体的なデータセット名や定量評価値、およびテスト時に未知カテゴリが入力された場合などの制約事項の記載はない。",
+    "discussionEn": "The abstract does not name the benchmark datasets, report quantitative scores, or discuss limitations when category labels are unavailable or noisy.",
+    "abstractJa": "単一クラス異常検知モデルの高い実用性を背景に、近年の学術研究はより複雑なマルチクラス異常検知に関心を寄せるようになっている。このタスクのためにいくつかの論文が統合モデル（unified models）を設計しているものの、クラス間干渉を緩和するための強力な手段であるクラスラベルの有用性を見落としがちである。この課題に対処するため、学習段階で細粒度のカテゴリ情報を活用する統合異常検知向けマルチクラス暗黙的ニューラル表現Transformer（MINT-AD）を導入する。マルチクラス分布を学習することで、モデルはTransformerデコーダ向けのクラス認識型クエリ埋め込みを生成し、再構成モデル内のクラス間干渉を緩和する。このような暗黙的ニューラル表現ネットワークを用いることで、MINT-ADはカテゴリ情報と位置情報を特徴埋め込み空間へ射影でき、さらに分類損失および事前確率損失関数によって教師付けされる。複数のデータセットでの実験結果から、MINT-ADが既存の統合学習モデルを上回ることが実証された。",
+    "nextReads": [
+      {
+        "label": "A Unified Model for Multi-class Anomaly Detection (2022)",
+        "id": "2206.03687"
+      },
+      {
+        "label": "OmniAL: A Unified CNN Framework for Unsupervised Anomaly Localization (2023)",
+        "id": "2303.11602"
+      },
+      {
+        "label": "HVQ-Trans: Hierarchical Vector Quantized Transformer for Multi-class Unsupervised Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2403.14179v3": {
+    "titleJa": "AdaProj：補助分類タスクを用いた異音検知のための適応的スケーリング角度マージン部分空間射影",
+    "domain": "acoustic",
+    "setting": "self_supervised",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": "AdaProj",
+    "datasets": [
+      "DCASE2022",
+      "DCASE2023"
+    ],
+    "what": "メタ情報や自己教師あり学習に基づく補助分類タスクを用いて埋め込み空間を学習する異音検知において、正常データの分布を過剰に制約しない新しい損失関数AdaProjを提案する。",
+    "whatEn": "Proposes AdaProj, a novel angular margin subspace projection loss for learning embedding spaces via auxiliary classification tasks in anomalous sound detection.",
+    "novel": "著者らは、各クラスのデータを単一のクラス中心点に押し込める従来の角度マージン損失とは異なり、クラス間の角度マージンを保ちながらクラス固有の部分空間へ射影することで正常データ分布の過度な制約を避け、データの詳細な表現を可能にした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in projecting embeddings onto class-specific subspaces rather than single class centers while preserving inter-class angular margins, yielding less restrictive normal distributions.",
+    "method": "補助分類タスクによる埋め込み学習において、適応的にスケーリングされた角度マージンを用いて各クラスの特徴を点状の中心ではなくクラス固有の部分空間へ射影する損失関数AdaProjでモデルを学習し、その後正常データの分布を推定する。",
+    "methodEn": "Trains the embedding model on auxiliary classification tasks using AdaProj to project each class onto an adaptively scaled subspace with angular separation, followed by normal distribution estimation.",
+    "validation": "DCASE2022およびDCASE2023の異音検知データセットでの実験により、AdaProjを用いた埋め込み空間学習が他の一般的な損失関数を大きく上回ることが示されたと報告されている。",
+    "validationEn": "Experiments on the DCASE2022 and DCASE2023 anomalous sound detection datasets are reported to show that AdaProj significantly outperforms other commonly used loss functions.",
+    "discussion": "アブストラクトには具体的な定量スコアや部分空間次元の設定感度、および制約事項の記載はない。",
+    "discussionEn": "The abstract does not report exact AUC/pAUC numbers, sensitivity to subspace dimensionality, or explicit limitations.",
+    "abstractJa": "半教師あり異音検知における最先端のアプローチは、まずメタ情報や自己教師あり学習に基づく補助分類タスクを用いて埋め込み空間を学習し、その後に正常データの分布を推定する手法である。本研究では、埋め込みモデルの学習に用いる新しい損失関数AdaProjを提案する。各クラスのデータを対応するクラス中心へ可能な限り近づけるよう射影する一般的な角度マージン損失とは対照的に、AdaProjはクラス間の角度マージンを確保しつつ、データをクラス固有の部分空間（subspaces）へと射影することを学習する。これにより、得られる正常データ埋め込みの分布は他の損失関数ほど厳しく制約される必要がなくなり、データをより詳細に捉えることが可能となる。DCASE2022およびDCASE2023の異音検知データセットで実施した実験において、AdaProjを用いて埋め込み空間を学習することが他の一般的な損失関数を大きく上回ることが示された。",
+    "nextReads": [
+      {
+        "label": "Sub-cluster AdaCos: Learning Representations for Anomalous Sound Detection (2021)",
+        "id": "2104.06041"
+      },
+      {
+        "label": "Description and Discussion on DCASE 2023 Challenge Task 2: First-Shot Unsupervised Anomalous Sound Detection for Machine Condition Monitoring (2023)",
+        "id": "2305.07828"
+      },
+      {
+        "label": "ArcFace: Additive Angular Margin Loss for Deep Face Recognition (2019)",
+        "id": "1801.07698"
+      }
+    ]
+  }
+}

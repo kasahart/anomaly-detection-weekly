@@ -1,0 +1,279 @@
+{
+  "2502.20125v2": {
+    "titleJa": "システムネットワークにおける敵対エージェントの発見：ロボット実機展開",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "被覆タスクを実行するロボット群（swarm）において、正常なロボット挙動のシミュレーションデータのみで正規化フローを学習し、環境文脈に応じた運動の尤度から敵対的（異常）エージェントを検知する文脈依存異常検知手法を提案・実機検証している。",
+    "whatEn": "This paper proposes a contextual anomaly detection method for robot swarms that trains a normalizing flow solely on simulated normal robot trajectories to compute motion likelihoods and detect antagonistic agents, validated in hardware experiments.",
+    "novel": "著者は、事前に異常の性質を一切知ることなく容易に利用可能な正常ロボット挙動のシミュレーションデータのみで学習でき、実機ハードウェア実験でもシミュレーションと同等の結果を得て、最先端手法より予測性能と検知頑健性を向上させた点を主張している。",
+    "novelEn": "The authors claim novelty in training exclusively on simulated normal behavior without prior knowledge of anomaly types, achieving higher normalizing-flow predictive accuracy and detection robustness while generalizing directly to hardware robot swarm experiments.",
+    "method": "ロボット群の正常挙動シミュレーションデータを用いて正規化フロー（normalizing flow）を学習し、現在の環境文脈におけるロボット運動の尤度を予測した上で、その予測尤度に基づく検知基準により各ロボットエージェントを正常か敵対的（異常）かに分類する。",
+    "methodEn": "A normalizing flow trained on normal swarm simulations predicts the likelihood of each robot's motion given its local environmental context, and a detection criterion classifies agents as normal or antagonistic based on predicted likelihoods.",
+    "validation": "5種類の敵対的行動戦略に対する評価で、最良の検知基準が正常エージェントの偽陽性率5%未満を維持しながら各敵対タイプを少なくとも80%正しく分類し、さらに実機ロボットでのハードウェア実験でもシミュレーションと同様の結果を確認したと報告している。",
+    "validationEn": "Evaluated across five antagonistic strategies, the best criterion classifies at least 80% of each antagonistic type correctly at under 5% false positive rate for normal robots, with hardware experiments closely matching simulation results.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したロボット実機の台数・機種やシミュレーション環境名、ならびにより緩やかな・協調的なステルス型敵対戦略や環境変化に対する感度の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, swarm size, robot hardware specifications, or sensitivity to subtler coordinated or stealthy antagonistic behaviors.",
+    "abstractJa": "被覆（カバレッジ）タスクを実行するロボット群の物理的運動に対して、文脈的異常検知手法を提案および適用する。ロボット群の正常な挙動に関するシミュレーションを用い、現在の環境文脈におけるロボットの運動の尤度を予測するように正規化フロー（normalizing flow）を学習させる。運用時には、観測された運動の予測尤度が検知基準によって用いられ、ロボットエージェントを正常または敵対的（antagonistic）として分類する。提案手法は5種類の異なる敵対的挙動戦略に対して評価される。重要な点として、学習には容易に利用可能な正常ロボット挙動のシミュレーションデータのみが用いられるため、異常の性質を事前に知っている必要がない。最良の検知基準は、正常ロボットエージェントに対する偽陽性率を5%未満に維持しながら、各敵対的タイプの少なくとも80%を正しく分類する。さらに、本手法はハードウェア実験においても検証されており、シミュレーションシナリオと同様の結果が得られている。最先端アプローチと比較して、正規化フローの予測性能および検知基準の頑健性の双方が向上している。",
+    "nextReads": [
+      {
+        "label": "Normalizing Flows for Probabilistic Modeling and Inference (2021)",
+        "id": "1912.02762"
+      },
+      {
+        "label": "Anomaly Detection in Multi-Robot Swarms: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Resilient Multi-Agent Coordination Against Adversarial Robots (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2502.19848v3": {
+    "titleJa": "One-for-More：異常検知のための継続拡散モデル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "One-for-More",
+    "datasets": [
+      "MVTec",
+      "VisA"
+    ],
+    "what": "未知の新たな製品カテゴリやパターンが順次追加される継続的異常検知において、拡散モデルが抱える忠実性幻覚（faithfulness hallucination）・破滅的忘却・正常画像への過学習を克服する継続拡散モデルOne-for-Moreを提案している。",
+    "whatEn": "This paper proposes One-for-More, a continual diffusion model for anomaly detection that prevents catastrophic forgetting and hallucination via low-memory iterative SVD gradient projection and an anomaly-masked conditioning network.",
+    "novel": "著者は、マルコフ過程で巨大メモリを要する勾配射影正則化を線形表現の推移性に基づく反復特異値分解（SVD）で微小メモリかつ性能劣化なしに実現した点、および拡散モデルの正常画像への過学習を防ぐ異常マスクネットワークを条件機構に導入した点を主張している。",
+    "novelEn": "The authors claim novelty in reducing gradient-projection memory overhead via iterative SVD leveraging linear representation transitivity, paired with an anomaly-masked conditioning network to prevent overfitting to normal images.",
+    "method": "過去の知識を保護する方向へ勾配を修正する勾配射影正則化を、線形表現の推移性に基づく反復SVD法で省メモリ実装して破滅的忘却を抑え、さらに拡散モデルの条件付け機構を強化する異常マスクネットワーク（anomaly-masked network）を組み込んで正常画像への過学習を防ぐ。",
+    "methodEn": "Gradient projection protects prior task knowledge by modifying parameter updates using a low-memory iterative SVD approximation based on linear representation transitivity, while an anomaly-masked network enhances diffusion conditioning against normal overfitting.",
+    "validation": "MVTecおよびVisAデータセットを用いた継続異常検知の実験において、18設定中17設定で第1位を達成したと報告している（GitHubでコード公開）。",
+    "validationEn": "For continual anomaly detection across MVTec and VisA, One-for-More ranks first in 17 out of 18 experimental settings, with code available on GitHub.",
+    "discussion": "アブストラクトには具体的な制約事項、18設定のうち第1位を逃した1設定の条件、具体的なAUROC・忘却率（forgetting measure）の数値、および拡散モデルの推論ステップ数・計算速度の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, details of the 1/18 setting where it did not rank first, numerical AUROC or forgetting scores, or diffusion inference latency.",
+    "abstractJa": "生成モデルの台頭に伴い、すべてのタスクを単一の生成フレームワーク内に統合することへの関心が高まっている。異常検知手法もこの範疇に含まれ、任意の異常画像が与えられた際に正常サンプルを生成または再構成するために拡散モデルを利用している。しかし我々の研究では、拡散モデルが深刻な「忠実性幻覚（faithfulness hallucination）」および「破滅的忘却（catastrophic forgetting）」に苦しんでおり、予測不能なパターンの増加に対応できないことが明らかになった。上記の問題を緩和するため、我々は安定した継続学習を達成するために勾配射影を用いる継続拡散モデルを提案する。勾配射影は、学習済み知識を保護する方向へ勾配を修正することでモデル更新に正則化を課す。しかし諸刃の剣として、マルコフ過程によってもたらされる巨大なメモリコストも必要となる。そこで、線形表現の推移性に基づく反復的特異値分解（SVD）手法を提案し、ごくわずかなメモリ消費かつ性能損失ほぼゼロでこれを実現する。最後に、拡散モデルが正常画像へ「過学習（over-fitting）」するリスクを考慮し、拡散モデルの条件付け機構を強化する異常マスクネットワーク（anomaly-masked network）を提案する。継続的異常検知において、我々の手法はMVTecおよびVisAの18設定中17設定で第1位を達成した。コードは https://github.com/FuNz-0/One-for-More で公開されている。",
+    "nextReads": [
+      {
+        "label": "DiffusionAD: Norm-guided One-step Denoising Diffusion for Anomaly Detection (2023)",
+        "id": "2303.08730"
+      },
+      {
+        "label": "UCD: Unsupervised Continual Anomaly Detection via Contrastive Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "Continual Learning with Orthogonal Gradient Projection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2502.19755v1": {
+    "titleJa": "HALO：結合最適化による頑健な分布外検知",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "HALO",
+    "datasets": [],
+    "what": "敵対的攻撃に晒されやすい分布外（OOD）検知において、クリーン性能と敵対的頑健性の双方を高い水準で両立するため、敵対的分類枠組みTRADESを拡張して新規損失項を加えた頑健OOD検知手法HALOを提案している。",
+    "whatEn": "This paper proposes HALO (Helper-based AdversariaL OOD detection), adapting the TRADES robust classification framework with a novel objective term to maintain strong OOD detection performance on both clean and adversarially attacked data.",
+    "novel": "著者は、OODデータ攻撃のみに強いかクリーン性能が低下しがちな従来手法の制約に対し、TRADESを頑健OOD検知問題へ拡張し、分類性能とOOD検知性能の双方を引き上げる追加損失項を組み込んでクリーン／頑健トレードオフを改善した点を主張している。",
+    "novelEn": "The authors claim novelty in extending TRADES to robust OOD detection with an additional loss term that boosts both clean classification and OOD detection, achieving transfer-attack resistance and plug-and-play compatibility.",
+    "method": "敵対的頑健分類手法TRADESを分布外検知問題へ拡張し、クリーンデータ上の分類・検知性能と敵対的摂動下の頑健性のトレードオフを改善する新規損失項を導入して結合最適化を行う（ハイパーパラメータで調整可能かつ既存OOD枠組みと併用可能）。",
+    "methodEn": "HALO extends TRADES to robust OOD detection with an added joint-optimization loss term balancing clean and robust performance, offering tunable hyperparameters and out-of-the-box compatibility with existing OOD detectors.",
+    "validation": "複数のデータセットと攻撃設定での広範な実験により、次点手法と比較してクリーン環境で平均AUROC +3.15、敵対的攻撃下で+7.07の改善を達成し、転移攻撃（transferred attacks）への耐性も確認したと報告している（GitHubでコード公開）。",
+    "validationEn": "Extensive experiments across multiple datasets and attack settings report average AUROC gains of +3.15 (clean) and +7.07 (under adversarial attacks) over the next best method, along with resistance to transferred attacks, with code on GitHub.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したデータセット名・攻撃手法名（PGD・AutoAttack等）、学習時に補助OODデータを必要とするか否か、および敵対的学習に伴う計算コストについての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark dataset names, specific adversarial attack protocols, whether auxiliary outlier data is used during training, or training compute overhead.",
+    "abstractJa": "効果的な分布外（OOD）検知は、実世界シナリオにおける機械学習モデルの安全な展開にとって極めて重要である。しかし近年の研究は、OOD検知手法が敵対的攻撃に対して脆弱であり、ハイリスクな応用において致命的な失敗につながる可能性があることを示している。この発見は、さまざまな攻撃設定の下で性能を維持できる頑健なOOD検知手法の研究を促してきた。先行アプローチはこの問題で進展を遂げてきたものの、OODデータに対する攻撃にのみ頑健性を示す、あるいは高いクリーン性能を維持できないといった数多くの限界に直面している。本研究では、既存の頑健分類フレームワークであるTRADESを頑健OOD検知問題へと拡張適用し、新規の目的関数を見出した。OOD検知における強いクリーン／頑健トレードオフの決定的な重要性を認識し、分類性能および検知性能を高める追加の損失項を導入する。我々のアプローチであるHALO（Helper-based AdversariaL OOD detection）は既存手法を凌駕し、数多くのデータセットおよび攻撃設定にわたって最先端性能を達成している。広範な実験により、次点最良手法と比較してクリーン設定で平均AUROCが3.15、敵対的攻撃下で7.07向上することが実証された。さらに、HALOは転移攻撃（transferred attacks）に対する耐性を示し、ハイパーパラメータ選択を通じて性能を調整可能であり、既存のOOD検知フレームワークとそのまま組み合わせて使用できるため、さらなる性能向上の余地を残している。コードは https://github.com/hugo0076/HALO で公開されている。",
+    "nextReads": [
+      {
+        "label": "Theoretically Principled Trade-off between Robustness and Accuracy (TRADES) (2019)",
+        "id": "1901.08573"
+      },
+      {
+        "label": "ATOM: Robustifying Out-of-Distribution Detection Using Outlier Mining (2021)",
+        "id": "2006.15207"
+      },
+      {
+        "label": "OSAD: Towards Adversarially Robust Out-of-Distribution Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.19534v1": {
+    "titleJa": "検索拡張型異常検知（RAAD）：再学習なしの機敏なモデル調整",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RAAD",
+    "datasets": [],
+    "what": "再学習なしで人間からのリアルタイムフィードバックを反映し異常検知モデルの誤陽性を削減するため、検索拡張生成（RAG）に着想を得てベクトルストアの人間アノテーション例で次のバッチ推論結果を即座に修正する検索拡張型異常検知（RAAD）を提案している。",
+    "whatEn": "This paper introduces Retrieval Augmented Anomaly Detection (RAAD), a RAG-inspired human-in-the-loop feedback mechanism that uses human-annotated examples stored in a vector database to adjust model outputs on the next batch without retraining.",
+    "novel": "著者は、高スループット・高精度が求められる行動ネットワーク異常検知モデル等の軽量運用に向け、人間のアノテーション済み事例をベクトルストアへ格納するだけでモデル再学習なしに直後の推論バッチ出力を動的に修正できるRAG着想のRAAD機構を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in adapting RAG principles to anomaly detection via RAAD, enabling real-time false-positive reduction on the very next inference batch from human-annotated vector-store examples without model retraining.",
+    "method": "人手によるフィードバックとしてアノテーションされた事例をベクトルストアへ送信・蓄積し、再学習を行うことなく次の推論バッチ処理時に類似事例を検索参照して異常検知モデルの出力を修正する。",
+    "methodEn": "Human-annotated examples are indexed in a vector store, and during inference, retrieved examples immediately modify the anomaly detector's outputs on the next processed batch without retraining weights.",
+    "validation": "手法の汎用性を示すため、複数のモデルアーキテクチャおよび画像・テキスト・グラフベースデータを含む複数モダリティでベンチマーク評価を実施したと報告している。",
+    "validationEn": "Benchmarked across several model architectures and multiple modalities—including images, text, and graph-based data—to demonstrate cross-domain generalization.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したデータセット・ベースモデル名、誤陽性削減率や再現率変化・検索遅延などの定量評価数値、およびベクトルストア増大や誤った人手フィードバックに対する耐性の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific benchmark datasets or model architectures, quantitative false-positive reduction or latency numbers, or robustness to noisy human annotations.",
+    "abstractJa": "我々は、異常検知モデルを強化するために誤陽性の削減に焦点を当てたリアルタイム（人間参加型：human-in-the-loop）フィードバックのための新規メカニズムを提案する。本手法は、行動ネットワーク異常検知モデルの軽量な展開のために設計された。この方法論は、高い適合率を維持しつつスループットを重視する類似の領域にも容易に統合可能である。本論文では、Retrieval Augmented Generation（検索拡張生成）から着想を得た新規手法であるRetrieval Augmented Anomaly Detection（RAAD）を導入する。人間がアノテーションした事例はベクトルストアへ送信され、モデル推論において直後の処理バッチでモデル出力を修正することができる。この技術の汎化性を実証するため、我々は画像、テキスト、およびグラフベースデータを含む複数のデータモダリティと、いくつかの異なるモデルアーキテクチャにおいてベンチマーク評価を実施した。",
+    "nextReads": [
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": "2005.11401"
+      },
+      {
+        "label": "Human-in-the-Loop Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Online False Positive Reduction in Behavioral Network Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.19307v3": {
+    "titleJa": "複雑動的システムにおける異常検知：埋め込み理論と物理着想型一貫性を用いた体系的フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TDC-AE",
+    "datasets": [
+      "C-MAPSS"
+    ],
+    "what": "振動や有界運動を示す産業・サイバーフィジカル複雑動的システムの異常検知に向け、フラクタルWhitney埋め込み定理に基づく状態・時間微分ペア埋め込みと時間微分一貫性損失を持つオートエンコーダTDC-AEを提案している。",
+    "whatEn": "This paper proposes a system-theoretic anomaly detection framework for dynamical systems grounded in the Fractal Whitney Embedding Prevalence Theorem, introducing state-derivative embeddings and the Temporal Differential Consistency Autoencoder (TDC-AE).",
+    "novel": "著者は、複雑なシステムダイナミクスへ拡張されたフラクタルWhitney埋め込み普及定理を基盤に、状態と時間微分のペアを埋め込み表現として採用し、潜在変数の近似時間微分と動的表現を整合させるTDC-Lossを備えたTDC-AEを設計した点を主張している。",
+    "novelEn": "The authors claim novelty in grounding dynamical anomaly detection in the Fractal Whitney Embedding Prevalence Theorem via state-derivative pair embeddings and enforcing temporal coherence through TDC-Loss in TDC-AE.",
+    "method": "状態と時間微分のペアを埋め込み戦略として用い、潜在変数の近似微分と動的表現を整列させる時間微分一貫性損失（TDC-Loss）を組み込んだTemporal Differential Consistency Autoencoder（TDC-AE）によって時間的一貫性と物理的整合性を保ちながら異常信号を捉える。",
+    "methodEn": "Using state-derivative pairs as embeddings, TDC-AE enforces alignment between approximated latent-variable derivatives and dynamic representations via TDC-Loss, detecting anomalies when system dynamics break physical consistency.",
+    "validation": "ターボファンエンジン劣化ベンチマークC-MAPSSの2つのサブセット（FD001、FD003）で評価し、LSTMと同等の性能を達成しつつTransformerを上回り、さらに積和演算（MAC）数を約100分の1に削減できることを示したと報告している。",
+    "validationEn": "Evaluated on C-MAPSS subsets FD001 and FD003, TDC-AE matches LSTMs and outperforms Transformers while achieving nearly a 100x reduction in MAC operations for lightweight edge computing.",
+    "discussion": "アブストラクトには具体的な制約事項、C-MAPSSの他サブセット（FD002・FD004）での評価や具体的なAUROC・F1数値、学習時の正常データ要件、および高ノイズ実測信号での時間微分推定誤差の影響についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, results on C-MAPSS FD002/FD004, exact numerical AUROC/F1 scores, training supervision assumptions, or sensitivity of numerical derivative estimation to measurement noise.",
+    "abstractJa": "複雑な動的システムにおける異常検知は、産業インフラおよびサイバーフィジカルインフラの信頼性、安全性、および効率性を確保する上で不可欠である。予知保全は多大なコストを伴う故障を防ぐのに役立ち、デジタル化されたシステムが脅威の増大に直面する中でサイバーセキュリティ監視も重要性を増している。これらのシステムの多くは振動的挙動や有界運動を示し、物理的一貫性の原則に従いながら構造化された時間的依存関係を捉える異常検知手法を必要とする。本研究では、古典的な埋め込み理論および物理に着想を得た一貫性原理に基づく、異常検知へのシステム理論的アプローチを提案する。我々は、従来の埋め込み技術を複雑なシステムダイナミクスへと拡張するフラクタルWhitney埋め込み普及定理（Fractal Whitney Embedding Prevalence Theorem）を基盤とする。さらに、システムの進化を捉えるための埋め込み戦略として状態・微分ペア（state-derivative pairs）を導入する。時間的コヒーレンスを強制するため、潜在変数の近似された微分とそれらの動的表現とを整列させるTDC-Lossを組み込んだTemporal Differential Consistency Autoencoder（TDC-AE）を開発する。ターボファンエンジン劣化のベンチマークであるC-MAPSSデータセットの2つのサブセット（FD001、FD003）上で本手法を評価する。TDC-AEはLSTMに匹敵しTransformerを上回る性能を示しつつ、積和演算（MAC）数を約100分の1に削減しており、軽量なエッジコンピューティングに特に適している。我々の知見は、異常が安定したシステムダイナミクスを乱し、異常検知のための頑健な信号を提供するという仮説を裏付けている。",
+    "nextReads": [
+      {
+        "label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (C-MAPSS) (2008)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning on Dynamical Systems and Time-Delay Embeddings (2022)",
+        "id": null
+      },
+      {
+        "label": "ICODE: Unifying Explainable Anomaly Detection and Root Cause Analysis in Dynamical Systems (2025)",
+        "id": "2502.12086"
+      }
+    ]
+  },
+  "2502.19305v2": {
+    "titleJa": "豊かでありながらノイズの多い金融グラフにおける企業不正検知",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "KeGCN_R",
+    "datasets": [],
+    "what": "企業ネットワークの相互作用を捉える企業不正検知において、ノイズの多い非企業ノードの支配による「情報過多」と未発覚不正がラベルノイズを生む「隠れた不正」に対処するため、知識グラフ埋め込みと2段階頑健学習を用いる手法${\\rm KeGCN}_{R}$を提案している。",
+    "whatEn": "This paper collects 18-year Chinese financial records into three labeled corporate graph datasets and proposes Knowledge-enhanced GCN with Robust Two-stage Learning (KeGCN_R) to address non-company node information overload and hidden-fraud label noise.",
+    "novel": "著者は、18年分の中国企業財務記録から不正ラベル付き3グラフデータセットを構築した点に加え、非企業ノード支配によるGCNメッセージパッシング阻害を知識グラフ埋め込みで緩和し、未検知違反によるラベルノイズを2段階学習で克服する${\\rm KeGCN}_{R}$を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in constructing three 18-year financial graph datasets and designing KeGCN_R, which uses Knowledge Graph Embeddings to counter non-company node overload and two-stage learning to tolerate hidden-fraud label noise.",
+    "method": "知識グラフ埋め込み（Knowledge Graph Embeddings）を活用して多数の非企業ノードによる情報過多を緩和しつつ企業ネットワークの豊かな相互作用を学習し、さらに潜在的な未発覚不正（隠れた不正）による学習データ内のノイズラベルに対する頑健性を高める2段階学習法を${\\rm KeGCN}_{R}$に採用する。",
+    "methodEn": "KeGCN_R leverages Knowledge Graph Embeddings to filter out noise from dominant non-company nodes during message passing and applies a robust two-stage learning procedure to handle noisy labels caused by undetected hidden fraud.",
+    "validation": "18年分の中国財務記録から構築した3つの不正ラベル付きグラフデータセットでの広範な実験により、企業間相互作用の重要性を確認するとともに、不正検知の有効性と頑健性において多数の強力なベースラインを上回る${\\rm KeGCN}_{R}$の優位性を実証したと報告している。",
+    "validationEn": "Extensive experiments on the three collected financial graph datasets validate the importance of corporate interactions and show KeGCN_R outperforming strong baselines in fraud detection effectiveness and robustness.",
+    "discussion": "アブストラクトには具体的な制約事項、構築した3つのグラフデータセットの具体的なノード・エッジ数や公開可否、2段階学習の具体的機構、およびAUC・F1等の定量数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, graph sizes or public availability of the three datasets, details of the two-stage learning schedule, or exact numerical AUROC/F1 metrics.",
+    "abstractJa": "企業不正検知は、不正な財務諸表や違法なインサイダー取引などの不正行為を行う企業を自動的に識別することを目的としている。従来の学習ベース手法は、企業ネットワークにおける豊かな相互作用を効果的に統合することに失敗している。このギャップを埋めるため、我々は中国における18年間の財務記録を収集し、不正ラベル付きの3つのグラフデータセットを構築した。金融グラフの特性を分析し、2つの顕著な問題を浮き彫りにした。(1) 情報過多（information overload）：企業ノードに対する（ノイズの多い）非企業ノードの支配がグラフ畳み込みネットワーク（GCN）におけるメッセージパッシングのプロセスを阻害する問題、および (2) 隠れた不正（hidden fraud）：収集されたデータ内に未検知の違反行為が大きな割合で存在する可能性である。隠れた不正の問題は学習データセットにノイズの多いラベルを導入し、不正検知結果を損なう。このような課題に対処するため、我々は情報過多を緩和するために知識グラフ埋め込み（Knowledge Graph Embeddings）を活用して豊かな表現を効果的に学習する、頑健な2段階学習付き知識強化GCN（${\\rm KeGCN}_{R}$）という新規のグラフベース手法を提案する。提案モデルは、隠れた不正に対する頑健性を高めるために2段階学習手法を採用している。広範な実験結果は、相互作用の重要性を裏付けるだけでなく、不正検知の有効性および頑健性の観点から数々の強力なベースラインに対する${\\rm KeGCN}_{R}$の優位性を示している。",
+    "nextReads": [
+      {
+        "label": "A Comprehensive Survey on Graph Anomaly Detection with Deep Learning (2021)",
+        "id": "2106.07178"
+      },
+      {
+        "label": "CARE-GNN: Enhancing Graph Neural Network-based Fraud Detectors against Camouflaged Fraudsters (2020)",
+        "id": "2008.08692"
+      },
+      {
+        "label": "HUGE: A Label-Free Heterophily-Guided Approach for Unsupervised Graph Fraud Detection (2025)",
+        "id": "2502.13308"
+      }
+    ]
+  },
+  "2503.00053v1": {
+    "titleJa": "6G駆動型ドローンスウォームにおけるインフラ監視のためのAIとセマンティック通信",
+    "domain": "general",
+    "setting": null,
+    "task": "故障検出",
+    "taskEn": "Fault Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "5Gネットワークの遅延・信頼性限界や人手点検の高コスト・危険性といった重要インフラ監視のボトルネックを解消するため、6G超高信頼低遅延通信（URLLC）、エッジAI、セマンティック通信、および構造化報告用LLMを統合したドローンスウォームシステムを提案している。",
+    "whatEn": "This paper proposes a 6G-enabled drone swarm infrastructure monitoring system integrating ultra-reliable low-latency communications, edge AI, semantic communication, and LLMs for structured output and report generation to accelerate fault detection.",
+    "novel": "著者は、大規模ドローン群の協調に不十分な5Gや手作業点検の制約に対し、6G URLLC・エッジAI・セマンティック通信および構造化出力・レポート生成用LLMを組み合わせた統合的なインフラ点検フレームワークを提案した点を主張している。",
+    "novelEn": "The authors propose unifying 6G URLLC, edge AI, semantic communication, and LLM-based structured reporting in a drone swarm framework to overcome 5G coordination limits and manual inspection bottlenecks.",
+    "method": "6Gの超高信頼・低遅延通信を基盤とし、エッジAIによる現場処理とセマンティック通信による効率的情報伝達を組み合わせるとともに、構造化出力と点検レポート生成のために大規模言語モデル（LLM）を採用する。",
+    "methodEn": "The framework combines 6G URLLC networking, edge AI, and semantic communication across a drone swarm, using LLMs to produce structured inspection outputs and fault reports.",
+    "validation": "アブストラクト上では「従来手法と比べて検査コストを削減し故障検出速度を向上させるという仮説（hypothesized）」として述べており、実証実験や定量評価結果は報告されていない。",
+    "validationEn": "The abstract states that the framework is hypothesized to lower inspection costs and speed up fault detection, without reporting empirical experiments or simulation metrics.",
+    "discussion": "アブストラクト自身が効果を「仮説（hypothesized）」として記述しており、実機実験・シミュレーションによる検証結果、具体的な故障検出モデルやエッジAIの学習設定、およびセマンティック通信帯域の定量評価は記載されていない。",
+    "discussionEn": "The abstract explicitly frames the benefits as a hypothesis without experimental or simulation validation, specific edge-AI detector designs, or training supervision details.",
+    "abstractJa": "さまざまな産業分野において、重要インフラを監視するために無人航空機（ドローン）を導入する動きが勢いを増している。組織としての要請が、経費の最小化、プロセスの迅速化、および検査作業員が直面する危険の軽減に向けてこの進展を後押ししている。しかし、従来のインフラ監視システムは重大なボトルネックに直面している。5Gネットワークは大規模なドローン協調に必要な遅延および信頼性を欠いており、一方で手作業による検査は依然としてコストが高く低速である。我々は、検査を自動化するために超高信頼・低遅延通信、エッジAI、およびセマンティック通信を統合する6G対応ドローンスウォームシステムを提案する。構造化出力およびレポート生成のためにLLMを採用することにより、我々のフレームワークは既存手法と比較して検査コストを削減し、故障検出速度を向上させるという仮説を立てている。",
+    "nextReads": [
+      {
+        "label": "Semantic Communications for 6G Wireless Networks: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "UAV-Enabled Infrastructure Inspection Using Edge AI: A Review (2023)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models for Autonomous Drone Inspection and Reporting (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2502.19200v2": {
+    "titleJa": "HDM：統合画像異常検知のためのハイブリッド拡散モデル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "HDM",
+    "datasets": [],
+    "what": "画像異常検知において生成タスクと識別タスクが分離されて連携が損なわれる課題を解決するため、拡散異常生成モジュール（DAGM）・拡散識別モジュール（DDM）・確率最適化モジュール（POM）を単一枠組みへ統合したハイブリッド拡散モデルHDMを提案している。",
+    "whatEn": "This paper proposes the Hybrid Diffusion Model (HDM), unifying anomaly synthesis and anomaly localization via a Diffusion Anomaly Generation Module (DAGM), a Diffusion Discriminative Module (DDM), and a Probability Optimization Module (POM).",
+    "novel": "著者は、異常サンプル生成と異常領域検知の協調不足という分離問題に対し、リアルで多様な異常を生成するDAGM、逆拡散過程で生成異常と正常サンプルの差を確率分布に基づき精密局在化するDDM、および両段階の分布を洗練するPOMを統合した点を主張している。",
+    "novelEn": "The authors claim novelty in unifying generation and discrimination through DAGM (diverse anomaly synthesis), DDM (reverse-diffusion probabilistic localization), and POM (joint probability distribution refinement across both phases).",
+    "method": "DAGMが代表性に優れた現実的かつ多様な異常サンプルを生成し、DDMが逆拡散プロセスを用いて生成異常と正常サンプル間の差異を捉え確率分布に基づく精密な異常領域検知・局在化を行い、さらにPOMが生成・識別双方の確率分布を洗練して学習サンプルの品質を保証する。",
+    "methodEn": "DAGM synthesizes realistic, diverse anomaly samples; DDM applies reverse diffusion to capture distributional differences between generated and normal samples for detection and localization; and POM refines probability distributions across both modules.",
+    "validation": "複数の産業用画像データセットにおける広範な実験により、画像レベルおよびピクセルレベルの異常検知性能（AUROC指標）の双方で最先端手法を大幅に上回ることを実証したと報告している。",
+    "validationEn": "Extensive experiments on multiple industrial image datasets show HDM outperforms state-of-the-art methods on both image-level and pixel-level AUROC.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用した産業用画像データセット名（MVTec AD・VisA等）、具体的なAUROC数値、および拡散モデルの学習・推論に伴う計算コストや時間についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific industrial dataset names, numerical AUROC scores, or diffusion training and inference compute costs.",
+    "abstractJa": "画像異常検知は、産業用品質検査や医用イメージングなどの応用において極めて重要な役割を果たしており、製品品質およびシステム信頼性の向上に直接貢献している。しかし、既存手法は複雑で多様な異常パターンに苦戦することが多い。特に、生成タスクと識別タスクの分離は、異常サンプルの生成と異常領域の検知との間の効果的な協調を制限している。これらの課題に対処するため、我々は生成と識別を単一の統一フレームワークへと統合する新規のハイブリッド拡散モデル（HDM）を提案する。本モデルは、Diffusion Anomaly Generation Module（DAGM）、Diffusion Discriminative Module（DDM）、およびProbability Optimization Module（POM）の3つの主要モジュールから構成される。DAGMは現実的で多様な異常サンプルを生成し、その代表性を高める。次にDDMは逆拡散プロセスを適用して生成サンプルと正常サンプルとの差異を捉え、確率分布に基づく精密な異常領域検知および局在化を可能にする。POMは生成フェーズおよび識別フェーズの双方において確率分布を洗練し、学習に高品質なサンプルが使用されることを保証する。複数の産業用画像データセットにおける広範な実験は、我々の手法が最先端アプローチを上回り、AUROCで測定された画像レベルおよびピクセルレベルの異常検知性能の双方を大幅に向上させることを実証している。",
+    "nextReads": [
+      {
+        "label": "DiffusionAD: Norm-guided One-step Denoising Diffusion for Anomaly Detection (2023)",
+        "id": "2303.08730"
+      },
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": "2108.07610"
+      },
+      {
+        "label": "One-for-More: Continual Diffusion Model for Anomaly Detection (2025)",
+        "id": "2502.19848"
+      }
+    ]
+  }
+}

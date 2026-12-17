@@ -1,0 +1,284 @@
+{
+  "2504.13768v3": {
+    "titleJa": "Equi-Euler GraphNet：多体系における力および軌道の同時予測のための等変・時間動力学情報付きグラフニューラルネットワーク",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "軸受デジタルツイン・故障予測",
+    "taskEn": "Physics-Informed Bearing Digital Twin",
+    "proposedMethod": "Equi-Euler GraphNet",
+    "datasets": [],
+    "what": "故障の早期兆候（摩耗やミスアライメント）となる内部接触力と軌道を高精度かつリアルタイムに同時予測するため、ユークリッド変換等変メッセージパッシングとオイラー積分に基づく反復ノード更新を備えた物理情報GNN「Equi-Euler GraphNet」を提案し、円筒ころ軸受で検証している。",
+    "whatEn": "Proposes Equi-Euler GraphNet, a physics-informed GNN combining Euclidean-equivariant force message passing and Euler-integration temporal node updates to jointly predict internal contact forces and trajectories in cylindrical roller bearings at up to 200x solver speedup.",
+    "novel": "著者らは、軌道予測に偏っていた既存GNNに対し、接触力などの内部荷重と大域軌道を同時に予測できるメッシュフリー物理情報GNNを構築し、（1）ユークリッド変換下で一貫した相互作用力としての等変メッセージパッシングと（2）オイラー積分に基づく時間認識型反復ノード更新（および円筒ころ軸受での軌道輪・転動体動力学分離）を導入した点を主張している。",
+    "novelEn": "The authors introduce a mesh-free physics-informed GNN simultaneously predicting internal contact forces and trajectories via Euclidean-equivariant edge messages and Euler-integrated temporal node updates tailored to cylindrical roller bearings.",
+    "method": "システム部品をノード、相互作用をエッジとするメッシュフリー枠組みにおいて、（1）エッジメッセージをユークリッド変換下で整合的な相互作用力と解釈する等変メッセージパッシングスキームと、（2）遠隔相互作用の時間的影響を捉えるオイラー積分ベースの時間認識型反復ノード更新機構（円筒ころ軸受では軌道輪動力学と転動体拘束運動を分離）を高忠実度マルチフィジックスシミュレーションで学習する。",
+    "methodEn": "Represents components as nodes and interactions as edges using Euclidean-equivariant force message passing and Euler-integration temporal node updates (decoupling ring and rolling-element dynamics for roller bearings), trained on multiphysics simulations.",
+    "validation": "未知の回転速度・荷重・構成下でも学習分布外へ汎化して荷重と軌道を精密予測し、数千タイムステップにわたり最小誤差蓄積で安定ロールアウトを達成して軌道予測向け最先端GNNを上回り、従来ソルバと同等精度のまま最大200倍の高速化を達成したと報告している。",
+    "validationEn": "Generalizes to unseen speeds, loads, and configurations with stable rollouts over thousands of steps, outperforming SOTA trajectory GNNs and achieving up to 200x speedup over conventional multiphysics solvers at comparable accuracy.",
+    "discussion": "アブストラクトには具体的な制約事項、実機軸受試験片・フィールド計測データとの対照検証の有無、および異常検知や余寿命推定（RUL）の下流モデルに組み込んだ際の定量評価指標についての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, validation on physical test-rig measurements beyond multiphysics simulations, or standalone downstream fault/RUL prediction metrics.",
+    "abstractJa": "多体動的システムの正確かつリアルタイムのモデリングは、産業全体でデジタルツイン応用を実現する上で不可欠である。多くのデータ駆動型アプローチがシステム動力学の学習を目指しているものの、内部荷重（internal loads）とシステム軌道を同時に予測することは依然として主要課題である。この二重予測は故障検知および予知保全においてとりわけ重要であり、そこでは接触力のような内部荷重が運動に影響を与える前の摩耗やミスアライメントを反映する故障の早期指標として機能する。これらの力は劣化モデル（例：亀裂進展）への入力としても機能し、損傷予測や残存耐用寿命（RUL）推定を可能にする。我々は、多体系において内部力と大域的軌道を同時に予測する物理情報グラフニューラルネットワーク（GNN）であるEqui-Euler GraphNetを提案する。このメッシュフリー・フレームワークでは、ノードがシステム構成要素を表し、エッジが相互作用を符号化する。Equi-Euler GraphNetは2つの帰納バイアスを導入している：（1）エッジメッセージをユークリッド変換下で一貫した相互作用力として解釈する等変メッセージパッシング・スキーム、および（2）時間経過に伴う遠隔相互作用の影響を捉えるためのオイラー積分に基づく時間認識型反復ノード更新機構である。円筒ころ軸受向けに調整されており、軌道輪の動力学と転動体の拘束運動とを分離している。高忠実度マルチフィジックス・シミュレーション上で学習されたEqui-Euler GraphNetは学習分布を超えて汎化し、未知の速度、荷重、および構成の下で荷重と軌道を正確に予測する。軌道予測に焦点を当てた最先端GNNを上回り、最小限の誤差蓄積で数千タイムステップにわたる安定ロールアウトを提供する。同等の精度を維持しながら従来のソルバに対して最大200倍の高速化を達成しており、デジタルツイン、設計、および保全のための効率的な低次元化モデル（reduced-order model）として機能する。",
+    "nextReads": [
+      {
+        "label": "Learning Complex Physics with Graph Networks (GNS) (2020)",
+        "id": "2002.09405"
+      },
+      {
+        "label": "E(n) Equivariant Graph Neural Networks (2021)",
+        "id": "2102.09844"
+      },
+      {
+        "label": "Heterogeneous Temporal Graph Neural Network for Virtual Sensing (HTGNN) (2024)",
+        "id": "2407.18691"
+      }
+    ]
+  },
+  "2504.13648v1": {
+    "titleJa": "ポットホール検出および特性評価の強化：道路異常システムにおける統合セグメンテーションと深度推定",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "道路異常（ポットホール）検出",
+    "taskEn": "Road Pothole Detection & Characterization",
+    "proposedMethod": "YOLOv8-seg + Depth Map Integration",
+    "datasets": [],
+    "what": "面積・深さを含む道路ポットホールの完全な特性評価を行うため、事前学習済みYOLOv8-segの転移学習によるポットホール検出・セグメンテーションと対応深度マップの統合を行い、サウジアラビアのアル・コバール市およびKFUPMキャンパスで収集した新規画像・深度マップデータセットで検証している。",
+    "whatEn": "Adopts transfer-learned YOLOv8-seg for road pothole detection and segmentation and merges predicted masks with corresponding depth maps to quantify pothole area and depth on a newly collected Al-Khobar/KFUPM image-depth dataset.",
+    "novel": "著者らは、手作業や検出カウントにとどまりポットホールの立体特性を評価できなかった従来道路異常システムに対し、事前学習済みYOLOv8-segによる精密な領域・面積抽出と深度マップ統合による詳細深度情報の抽出を組み合わせ、新規の画像・深度データセットを構築した点を主張している。",
+    "novelEn": "The authors address incomplete pothole characterization in prior detectors by combining YOLOv8-seg transfer learning for area measurement with depth-map integration for detailed depth estimation on a newly built dataset.",
+    "method": "車載ダッシュボードカメラで撮影した画像と対応深度マップからなる新規データセット上で事前学習済みYOLOv8-segモデルを転移学習し、ポットホールの検出・セグメンテーションと面積算出を行った上で、セグメンテーション画像を深度マップと統合してポットホールの詳細な深さ情報を抽出する。",
+    "methodEn": "Fine-tunes YOLOv8-seg via transfer learning on dashboard-camera images to detect, segment, and compute pothole areas, then merges segmentation masks with depth maps to extract depth profiles.",
+    "validation": "サウジアラビアのアル・コバール市およびKFUPMキャンパスの多様な道路環境で収集した画像・深度マップデータセットに適用し、従来の道路異常検知システムよりも包括的なポットホール特性評価を可能にすることを示したと報告しているが、定量的なmAP・IoU・深度誤差数値はアブストラクトに記載されていない。",
+    "validationEn": "Applied to a newly collected Al-Khobar and KFUPM dataset of images and depth maps, enabling richer pothole characterization than prior road anomaly systems (exact dataset counts and numerical mAP/depth-error scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、新規収集データセットの枚数・公開可否、深度マップ取得センサ（ステレオ／LiDAR／単眼推定）の詳細、および検出精度・深さ推定誤差・処理FPSの定量数値についての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, dataset sample counts/availability, depth-acquisition sensor modality, or quantitative segmentation/depth error metrics.",
+    "abstractJa": "道路異常検知は道路の維持管理および運転者・車両双方の安全向上において極めて重要な役割を果たす。近年の道路異常検知向け機械学習アプローチは、手間と時間のかかる手作業解析や異常カウントのプロセスを克服してきたものの、道路ポットホール（路面陥没）の完全な特性評価を提供するには至っていないことが多い。本論文では、車載ダッシュボードカメラで撮影されたデジタル画像を用いてポットホールを自動特性評価するため、事前学習済みYOLOv8-segモデルを採用した転移学習を活用する。本研究には、サウジアラビアのアル・コバール市およびKFUPMキャンパスの多様な道路環境から収集された、画像および対応する深度マップの双方を含む新たなデータセットの作成が含まれる。我々のアプローチはポットホール検出とセグメンテーションを実行してポットホールを精密に局在化し、その面積を計算する。続いて、セグメンテーションされた画像をその深度マップと統合し、ポットホールに関する詳細な深さ情報を抽出する。このセグメンテーションと深度データの統合は、従来の深層学習ベース道路異常検知システムと比較してより包括的な特性評価を提供する。総じて、本手法は道路ハザードの検出と特性評価を改善することで自動運転車のナビゲーションを大幅に強化する潜在力を持つだけでなく、道路維持管理当局が道路損傷に対してより効果的に対応する支援も行う。",
+    "nextReads": [
+      {
+        "label": "YOLO9tr: A Lightweight Model Using Generalized Efficient Layer Aggregation Network and Attention for Pavement Damage Detection (2024)",
+        "id": "2406.11254"
+      },
+      {
+        "label": "RDD2022: A Multi-National Image Dataset for Automatic Road Damage Detection (2022)",
+        "id": "2209.08538"
+      },
+      {
+        "label": "Pothole Detection and Depth Estimation Using RGB-D Cameras (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2504.13569v1": {
+    "titleJa": "ニューラルネットワークにおけるベイズ継続学習および忘却",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "ベイズ継続学習・OOD検知",
+    "taskEn": "Bayesian Continual Learning & OOD Detection",
+    "proposedMethod": "MESU (Metaplasticity from Synaptic Uncertainty)",
+    "datasets": [
+      "MNIST",
+      "CIFAR-100"
+    ],
+    "what": "破滅的忘却と破滅的記憶（過度の制約）のジレンマに陥るニューラルネットワークにおいて、シナプスの不確実性に応じてパラメータを更新するベイズ枠組みMESUを提案し、タスク境界なしでのストリーミング継続学習と認識論的不確実性に基づくOOD検知を両立させている。",
+    "whatEn": "Introduces Metaplasticity from Synaptic Uncertainty (MESU), a Bayesian continual learning framework updating parameters by synaptic uncertainty without explicit task boundaries, achieving strong retention, plasticity, and epistemic OOD detection on Permuted MNIST and CIFAR-100.",
+    "novel": "著者らは、明示的タスク境界に依存せず過度に制約されにくい「メタ可塑性・ベイズ推論・ヘッセ行列ベース正則化」を統合したMESUにより、重要知識の保持と古い不要情報の段階的忘却の原理的両立および複数重みサンプリングによる信頼性の高い認識論的不確実性（OOD検知）を実現した点を主張している。",
+    "novelEn": "The authors unify metaplasticity, Bayesian inference, and Hessian-based regularization into MESU, allowing boundary-free streaming adaptation while preserving epistemic uncertainty estimation for OOD detection.",
+    "method": "シナプスの不確実性に応じてネットワークパラメータの更新幅を制御するベイズ継続学習枠組みMESU（Metaplasticity from Synaptic Uncertainty）を構築し、重要な知識を保持しながら未使用・旧式情報を徐々に解放するとともに、推論時に重みを複数回サンプリングして認識論的不確実性を算出しOOD検知を行う。",
+    "methodEn": "Updates network parameters scaled by Bayesian synaptic uncertainty (MESU) to balance knowledge retention and gradual forgetting without task boundaries, sampling weights multiple times at test time to estimate epistemic uncertainty for OOD detection.",
+    "validation": "200個の逐次Permuted MNISTタスクでは正解率・追加タスク学習能力・OODデータ検知で確立された継続学習手法を上回り、さらにCIFAR-100の増分学習でもタスク境界不要の特性により幅広いシナリオで従来手法を一貫して凌駕したと報告している（具体的数値は記載なし）。",
+    "validationEn": "Outperforms established continual learning baselines on accuracy, plasticity, and OOD detection across 200 sequential Permuted MNIST tasks, and consistently outperforms conventional methods on incremental CIFAR-100 without task boundaries (exact metrics omitted in the abstract).",
+    "discussion": "アブストラクト自体が、認識論的不確実性算出のための唯一の計算コストは「適切な出力統計を得るために重みを複数回サンプリングすること」である点に言及している。また定量的数値スコア（精度・AUROC等）はアブストラクトに記載されていない。",
+    "discussionEn": "The authors explicitly note that epistemic OOD uncertainty requires multiple weight samplings at inference, while omitting exact numerical accuracy and OOD AUROC scores in the abstract.",
+    "abstractJa": "生物学的シナプスは記憶の保持と柔軟性のバランスを苦もなく取るが、人工ニューラルネットワークは破滅的忘却（catastrophic forgetting）と破滅的記憶（catastrophic remembering）という極端な状態に依然として苦戦している。本論文では、不確実性に応じてネットワークパラメータを更新するベイズ的枠組みであるMetaplasticity from Synaptic Uncertainty（MESU）を導入する。このアプローチは学習と忘却の原理的な組合せを可能にし、重要な知識が保持される一方で未使用または旧式となった情報が徐々に解放されることを保証する。過度に制約されるリスクがある標準的ベイズアプローチや明示的なタスク境界に依存する一般的な継続学習手法とは異なり、MESUはストリーミングデータにシームレスに適応する。さらに信頼性の高い認識論的不確実性（epistemic uncertainty）推定値を提供し、分布外（OOD）検知を可能にする。その唯一の計算コストは、適切な出力統計を得るために重みを複数回サンプリングすることである。画像分類ベンチマークでの実験は、MESUが新しいタスクに対する可塑性を維持しながら破滅的忘却を緩和することを実証している。200の逐次Permuted MNISTタスクを学習した際、MESUは正解率、追加タスクを学習する能力、およびOODデータ検知の観点から確立された継続学習技術を上回った。さらに、タスク境界に依存しない特性により、MESUは幅広いシナリオにわたってCIFAR-100タスクの増分学習において従来の学習技術を一貫して上回っている。我々の成果はメタ可塑性（metaplasticity）、ベイズ推論、およびヘッセ行列ベースの正則化の着想を統合し、頑健で永続的な学習への生物学に着想を得た道筋を提供するものである。",
+    "nextReads": [
+      {
+        "label": "Overcoming Catastrophic Forgetting in Neural Networks (EWC) (2017)",
+        "id": "1612.00796"
+      },
+      {
+        "label": "Variational Continual Learning (VCL) (2017)",
+        "id": "1710.10628"
+      },
+      {
+        "label": "Uncertainty Quantification in Continual Open-World Learning (COUQ) (2024)",
+        "id": "2412.16409"
+      }
+    ]
+  },
+  "2504.13560v1": {
+    "titleJa": "画像認識型プロンプト生成を用いたゼロショット産業異常セグメンテーション",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "ゼロショット異常セグメンテーション",
+    "taskEn": "Zero-Shot Anomaly Segmentation",
+    "proposedMethod": "IAP-AS",
+    "datasets": [],
+    "what": "固定プロンプトに依存し多様な産業環境への適応性が限られていた従来のテキスト誘導型ゼロショット異常セグメンテーションを改善するため、画像タギングモデルとLLMを用いて対象画像の属性に応じた動的・文脈認識プロンプトを生成するIAP-ASを提案している。",
+    "whatEn": "Proposes Image-Aware Prompt Anomaly Segmentation (IAP-AS), using an image tagging model and an LLM to extract object attributes and dynamically generate context-aware prompts for zero-shot industrial anomaly segmentation.",
+    "novel": "著者らは、固定テキストプロンプトに頼っていた従来ゼロショット異常セグメンテーションに対し、画像タギングモデルと大規模言語モデル（LLM）を連携させて入力画像から抽出した物体属性に基づく動的な文脈認識プロンプトを自動生成するIAP-ASを主張している。",
+    "novelEn": "The authors replace static fixed prompts in zero-shot anomaly segmentation with dynamic, context-aware prompts generated from extracted image attributes via an image tagging model and an LLM.",
+    "method": "画像タギングモデルを用いて検査画像から物体属性を抽出し、その属性情報をもとに大規模言語モデル（LLM）で動的な文脈認識プロンプト（context-aware prompts）を生成してテキスト誘導型のゼロショット異常セグメンテーション（IAP-AS）を実行する。",
+    "methodEn": "Extracts object attributes from input images using an image tagging model and prompts an LLM to synthesize dynamic context-aware prompts guiding zero-shot anomaly segmentation.",
+    "validation": "実験においてIAP-ASがF1-max指標を最大10%向上させ、動的かつ非構造的な産業環境における優れた適応性・汎化性を示したと報告しているが、使用ベンチマーク名やベースライン名はアブストラクトに記載されていない。",
+    "validationEn": "Reports improving the F1-max metric by up to 10% in experiments, demonstrating adaptability across dynamic industrial environments (specific dataset names and baselines are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用した産業用データセット名（MVTec AD・VisA等）、利用した画像タギング・LLM・VLMバックボーンの具体名、および推論時のLLM呼び出しコストについての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, evaluated benchmark datasets, specific tagging/LLM/VLM backbones, or per-image prompt-generation latency.",
+    "abstractJa": "異常領域セグメンテーション（anomaly segmentation）は産業の品質、保守、および安定性に不可欠である。既存のテキスト誘導型ゼロショット異常セグメンテーションモデルは有効であるものの、固定プロンプトに依存しており、多様な産業シナリオにおける適応性が制限されている。このことは、柔軟で文脈認識型のプロンプト戦略の必要性を浮き彫りにしている。我々は、画像タギングモデル（image tagging model）および大規模言語モデル（LLM）を用いて動的で文脈認識型のプロンプトを生成することにより異常領域セグメンテーションを強化する、Image-Aware Prompt Anomaly Segmentation（IAP-AS）を提案する。IAP-ASは画像から物体属性を抽出し、文脈認識型プロンプトを生成することで、動的で非構造的な産業環境における適応性と汎化性を向上させる。実験において、IAP-ASはF1-max指標を最大10%改善し、優れた適応性と汎化性を実証した。これは産業全体にわたる異常領域セグメンテーションのためのスケーラブルな解決策を提供する。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "GenCLIP: Generalizing CLIP Prompts for Zero-shot Anomaly Detection (2025)",
+        "id": "2504.14919"
+      },
+      {
+        "label": "Crane: Context-Guided Prompt Learning and Attention Refinement for Zero-Shot Anomaly Detection (2025)",
+        "id": "2504.11055"
+      }
+    ]
+  },
+  "2504.13531v2": {
+    "titleJa": "局所表現整合RNNは時系列タスクを解けるか？",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列学習安定化・異常検知基盤",
+    "taskEn": "Local Representation Alignment RNNs",
+    "proposedMethod": "Gradient-Regularized LRA RNN",
+    "datasets": [],
+    "what": "時系列予測・異常検知・制御などに用いられるRNNにおいて、BPTTに代わるターゲット伝播型の局所表現整合（LRA）学習が依然として勾配消失に陥り勾配クリッピングも効かないことを暴き、更新方向の勾配正則化を導入して収束と性能を大幅改善した研究である。",
+    "whatEn": "Investigates Local Representation Alignment (LRA) for training RNNs stably without BPTT—relevant to time-series forecasting and anomaly detection—showing LRA RNNs still suffer from vanishing gradients and fixing this via directional gradient regularization.",
+    "novel": "著者らは、ネットワークを部分グラフへ分解するLRAでも実際には勾配消失が生じ既存提案の勾配クリッピングがほぼ無効果であるという仮定の誤りを実験的に覆した上で、更新方向への勾配正則化を導入することで勾配流を回復させ、時間的順序などのベンチマーク性能を大幅向上させた点を主張している。",
+    "novelEn": "The authors overturn assumptions that subgraph-decomposed LRA avoids vanishing gradients and that gradient clipping suffices, introducing directional gradient regularization to restore gradient flow and convergence.",
+    "method": "ターゲット伝播に基づく局所更新法であるLocal Representation Alignment（LRA）RNNにおける正規化と局所誤差関数を精査した上で、更新方向への勾配正則化（gradient regularization）を導入して勾配消失を解消し収束性を高めている。",
+    "methodEn": "Analyzes local representation alignment (LRA) target-propagation RNNs across normalizations and local losses, adding gradient regularization along the update direction to preserve gradient flow.",
+    "validation": "3つの代表的時系列ベンチマーク課題（temporal order、3-bit temporal order、random permutation）で比較した結果、正則化付きLRA RNNが正則化なしLRA RNNを大きく上回ったと報告している（実異常検知ベンチマークでの数値検証はアブストラクトに記載なし）。",
+    "validationEn": "Shows regularized LRA RNN considerably outperforms unregularized LRA on three benchmark tasks (temporal order, 3-bit temporal order, random permutation), though direct anomaly-detection dataset evaluations are omitted in the abstract.",
+    "discussion": "異常検知は安定したRNNが貢献する適用分野の一つとして挙げられており、本論文自体は合成ベンチマーク課題（temporal order等）を用いた基礎学習則の検証研究である点に留意が必要である。",
+    "discussionEn": "Anomaly detection is cited as a motivating temporal application; empirical tests in the abstract are conducted on synthetic sequence benchmarks (temporal order and permutation tasks) rather than anomaly datasets.",
+    "abstractJa": "リカレントニューラルネットワーク（RNN）は、リアルタイム処理、ストリーミングデータ、および学習サンプル数が限られるケースで一般的に用いられている。時間を通じた誤差逆伝播法（BPTT）はRNNを学習するための主流アルゴリズムであるが、勾配爆発および勾配消失を起こしやすい点や生物学的に妥当でない点について頻繁に批判されている。本論文では、局所更新を用い前述の不安定性の低減を目指す、RNN向けのターゲット伝播（target propagation）に基づく手法を提示し評価する。安定したRNNモデルを持つことは、自然言語処理、時系列予測、異常検知、制御システム、およびロボティクスといった幅広い分野での実用的利用を高める。提案ソリューションは局所表現整合（Local Representation Alignment: LRA）を用いる。我々はこの手法の性能を徹底的に分析し、正規化や異なる局所誤差関数で実験を行い、この種の学習の挙動に関する特定の仮定を反証する。すなわち、ネットワークを部分グラフに分解しているにもかかわらずモデルが依然として勾配消失に苦しむことを実証する。また、LRAで提案されている勾配クリッピングがネットワーク性能にほとんどまたは全く影響を与えないことも示す。これにより勾配消失のために学習が非常に困難なLRA RNNモデルが生じる。我々は更新方向への勾配正則化（gradient regularization）を導入することでこの問題に対処し、この修正が勾配流を促進して収束に意味のある影響を与えることを実証する。アルゴリズムの性能を比較・議論し、正則化付きLRA RNNが3つの代表的な指標タスク（temporal order、3-bit temporal order、およびrandom permutation）において正則化なし版を大幅に上回ることを示す。",
+    "nextReads": [
+      {
+        "label": "Training Recurrent Neural Networks with Local Representation Alignment (LRA) (2020)",
+        "id": null
+      },
+      {
+        "label": "Impact of Recurrent Neural Networks and Deep Learning Frameworks on Real-Time Lightweight Time Series Anomaly Detection (2024)",
+        "id": "2407.18439"
+      },
+      {
+        "label": "On the Difficulty of Training Recurrent Neural Networks (2012)",
+        "id": "1211.5063"
+      }
+    ]
+  },
+  "2504.13460v6": {
+    "titleJa": "フューショット時間的行動局在化のための証拠連鎖マルチモーダル推論",
+    "domain": "video",
+    "setting": "few_shot",
+    "task": "フューショット行動・異常局在化",
+    "taskEn": "Few-Shot Action & Anomaly Localization",
+    "proposedMethod": "CoE Multimodal Reasoning (VAL-VLM)",
+    "datasets": [
+      "ActivityNet1.3",
+      "THUMOS14",
+      "Human-related Anomaly Localization Dataset"
+    ],
+    "what": "少数の学習サンプルから未知の行動や異常の時間区間を特定するフューショット時間的行動局在化（TAL）において、映像のみに頼らずVLMとLLMから段階的な証拠連鎖（Chain-of-Evidence: CoE）テキスト記述を生成して視覚-テキスト整合を行う手法を提案し、新設の人間関連異常局在化データセットでも検証している。",
+    "whatEn": "Proposes a few-shot temporal action localization framework using semantic-aware text-visual alignment and Chain-of-Evidence (CoE) VLM/LLM reasoning, validated on ActivityNet1.3, THUMOS14, and a newly collected Human-related Anomaly Localization Dataset.",
+    "novel": "著者らは、映像レベル情報のみに偏りテキストの意味支援を欠いていた従来フューショットTALに対し、クエリ動画とサポート動画を多段階で整合させる意味認識テキスト-視覚整合モジュールと、VLMおよびLLMを段階的に導いて行動の時間依存性と因果関係を表現する証拠連鎖（CoE）推論を設計し、新たな人間関連異常局在化データセットも構築した点を主張している。",
+    "novelEn": "The authors claim novelty in semantic-aware multi-level text-visual alignment and Chain-of-Evidence (CoE) VLM/LLM reasoning to capture causal temporal dependencies, alongside releasing a new Human-related Anomaly Localization Dataset.",
+    "method": "クエリ動画とサポート動画を異なるレベルで整合させる意味認識テキスト-視覚整合（semantic-aware text-visual alignment）モジュールを構築し、同時にVision-Language Model（VLM）とLLMを段階的に誘導して行動の時間的依存関係や因果関係を言語化した証拠連鎖（Chain-of-Evidence: CoE）テキスト記述を生成させて行動・異常の共通性と変動性を捉える。",
+    "methodEn": "Aligns query and support videos across semantic levels via a text-visual alignment module while progressively guiding a VLM and LLM to produce Chain-of-Evidence (CoE) descriptions encoding temporal and causal action cues.",
+    "validation": "公開ベンチマークのActivityNet1.3、THUMOS14、および新規構築したHuman-related Anomaly Localization Dataset上で広範な実験を実施し、単一インスタンスおよび複数インスタンス双方のシナリオで既存手法を大幅に上回ったと報告している（具体的mAP数値は記載なし）。",
+    "validationEn": "Extensive experiments on ActivityNet1.3, THUMOS14, and the newly collected Human-related Anomaly Localization Dataset significantly outperform existing methods in both single- and multi-instance settings (exact mAP scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、新規収集したHuman-related Anomaly Localization Datasetの規模・カテゴリ数・取得元の詳細、および定量的mAPやショット数別スコアについての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, scale/categories of the newly collected Human-related Anomaly Localization Dataset, or quantitative mAP scores across few-shot splits.",
+    "abstractJa": "従来の時間的行動局在化（TAL）手法は大量の詳細アノテーション付きデータに依存している一方、フューショットTALは未知の行動カテゴリを特定するために少数の学習サンプルのみを用いることでこの依存性を軽減する。しかし、既存のフューショットTAL手法は通常映像レベルの情報のみに焦点を当てており、行動局在化タスクに有益な意味的支援を提供できるテキスト情報を軽視している。これらの問題に対処するため、本研究では局在化性能を向上させる証拠連鎖（Chain-of-Evidence: CoE）マルチモーダル推論による新たなフューショット時間的行動局在化手法を提案する。具体的には、行動の共通性とバリエーションを捉えるため、異なるレベルでクエリ動画とサポート動画を整合させるよう設計された意味認識型テキスト-視覚整合（semantic-aware text-visual alignment）モジュールを含む新たなフューショット学習フレームワークを設計する。同時に、テキストレベルで行動間の時間的依存関係および因果関係をより良く表現するため、視覚言語モデル（VLM）と大規模言語モデル（LLM）を段階的に誘導して動画のCoEテキスト記述を生成する証拠連鎖（CoE）推論手法を設計する。生成されたテキストは視覚特徴よりも多くの行動の変動性を捉えることができる。公開されているActivityNet1.3、THUMOS14、および我々が新たに収集したHuman-related Anomaly Localization Dataset上で広範な実験を実施した。実験結果は、提案手法が単一インスタンスおよび複数インスタンスのシナリオの双方で既存手法を大幅に上回ることを実証している。ソースコードおよびデータは https://github.com/MICLAB-BUPT/VAL-VLM で公開されている。",
+    "nextReads": [
+      {
+        "label": "SlowFastVAD: Video Anomaly Detection via Integrating Simple Detector and RAG-Enhanced Vision-Language Model (2025)",
+        "id": "2504.10320"
+      },
+      {
+        "label": "EventVAD: Training-Free Event-Aware Video Anomaly Detection (2025)",
+        "id": "2504.13092"
+      },
+      {
+        "label": "Holmes-VAD: Towards Unbiased and Explainable Video Anomaly Detection via Multi-modal LLM (2024)",
+        "id": "2406.12235"
+      }
+    ]
+  },
+  "2504.13429v1": {
+    "titleJa": "グラフのための有界かつ一様なエネルギーベース分布外検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "グラフ分布外検知（OOD検知）",
+    "taskEn": "Graph Node-Level OOD Detection",
+    "proposedMethod": "NODESAFE",
+    "datasets": [],
+    "what": "グラフニューラルネットワーク（GNN）のノードレベル分布外（OOD）検知において、既存手法GNNSAFEの負エネルギースコアの非有界性とロジットシフトによる極端な集約スコアの課題を克服するため、負エネルギースコアを有界化しロジットシフトを緩和する2つの最適化項を加えたNODESAFEを提案している。",
+    "whatEn": "Proposes NODESAFE for node-level graph OOD detection, adding two optimization terms to GNNSAFE that bound negative energy scores and mitigate logit shifts to prevent extreme aggregation artifacts.",
+    "novel": "著者らは、負エネルギースコア集約を行う先行手法GNNSAFEではスコアの非有界性とロジットシフトによってノード間集約が極端値に左右されOOD検知精度を著しく損ねることを突き止め、負エネルギーを有界にしロジットシフトを抑える2つの最適化項を導入したNODESAFEを主張している。",
+    "novelEn": "The authors diagnose score-aggregation vulnerability in GNNSAFE caused by unbounded negative energy scores and logit shifts, introducing NODESAFE's two optimization terms to bound energies and stabilize logits.",
+    "method": "負エネルギースコアの集約に基づくGNNSAFEを基盤とし、負エネルギースコアを有界（bounded）にして極端なノードスコア生成を抑える最適化項と、ロジットシフト（logit shift）を緩和する最適化項の2つを組み込むことでノードレベルOOD検知を強化している。",
+    "methodEn": "Extends GNNSAFE's negative-energy propagation with two optimization terms: one bounding negative energy scores to curb extreme node values and another mitigating logit shifts across nodes.",
+    "validation": "実験結果によりノードレベルOOD検知能力の劇的向上を示し、例えば構造操作（Structure Manipulation）により生じるOODデータ検知において、OODデータ露出なしのシナリオでFPR95を現行SOTA比28.4%、OOD露出ありのシナリオで22.7%低減したと報告している。",
+    "validationEn": "Dramatically improves node-level OOD detection; for OOD data induced by Structure Manipulation, NODESAFE reduces FPR95 from current SOTA by 28.4% without OOD exposure and 22.7% with OOD exposure.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用したグラフベンチマークデータセット名（Cora・Amazon・Twitch等）、AUROC値、およびOOD露出あり／なし双方の完全な実験比較条件についての詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific graph benchmark dataset names, AUROC metrics, or full hyperparameter details across OOD-exposure regimes.",
+    "abstractJa": "実世界応用におけるグラフの重要な役割とその高いセキュリティ要件を考えると、分布外（OOD）データを検知するグラフニューラルネットワーク（GNN）の能力を向上させることは喫緊の研究課題である。近年の研究GNNSAFEは負エネルギースコア（negative energy scores）の集約に基づくフレームワークを提案し、ノードレベルのOODデータを検知するGNNの性能を大幅に向上させた。しかし、我々の研究により、ノード間のスコア集約は負エネルギースコアの非有界性（unboundedness）およびロジットシフト（logit shifts）によって極端な値の影響を受けやすく、それがノードレベルOODデータを検知するGNNの精度を著しく制限していることが分かった。本論文では、負エネルギースコアを有界にし、ロジットシフトを緩和する2つの最適化項を追加することによってノードの極端なスコア生成を低減するNODESAFEを提案する。実験結果は、本アプローチがノードレベルでOODデータを検知するGNNの能力を劇的に向上させることを示しており、例えば構造操作（Structure Manipulation）によって誘起されるOODデータの検知において、FPR95（低いほど良い）の指標がOODデータ露出なしのシナリオで現行SOTAから28.4%、露出ありのシナリオで22.7%削減された。",
+    "nextReads": [
+      {
+        "label": "Energy-based Out-of-Distribution Detection on Graphs (GNNSAFE) (2023)",
+        "id": null
+      },
+      {
+        "label": "Enhancing Out-of-Distribution Detection with Extended Logit Normalization (ELogitNorm) (2025)",
+        "id": "2504.11434"
+      },
+      {
+        "label": "HGOE: Hybrid External and Internal Graph Outlier Exposure for Graph OOD Detection (2024)",
+        "id": "2407.21742"
+      }
+    ]
+  },
+  "2504.13399v1": {
+    "titleJa": "自動運転安全のためのゼロショット未知危険物体検出に向けたマルチエージェント視覚言語システムに向けて",
+    "domain": "video",
+    "setting": "zero_shot",
+    "task": "ゼロショット危険物体検知",
+    "taskEn": "Zero-Shot Hazardous Object Detection",
+    "proposedMethod": "Multi-Agent VLM-LLM-CLIP System (COOOLER)",
+    "datasets": [
+      "COOOL",
+      "COOOLER"
+    ],
+    "what": "事前定義物体カテゴリに頼る既存手法が予測不能な未知（ラベル外）危険物体に苦戦する自動運転の映像ストリーム安全課題に対し、VLM・LLM・CLIPを組み合わせたゼロショット危険物体検出・説明パイプラインおよびノイズ除去・自然言語記述拡張版ベンチマークCOOOLERを提案している。",
+    "whatEn": "Combines a VLM, an LLM, and CLIP for zero-shot hazardous object detection and explanation in autonomous-driving video streams, and releases COOOLER—a denoised, natural-language-extended version of the COOOL out-of-label benchmark.",
+    "novel": "著者らは、VLMとLLMの推論にCLIPのバウンディングボックス照合を組み合わせて未知危険物体の検出と局在化・説明をゼロショットで統合した点、および基盤的ベンチマークCOOOLをノイズ除去し完全な自然言語危険記述で拡張した正解データセットとコサイン類似度評価ツール群（COOOLER）を公開した点を主張している。",
+    "novelEn": "The authors claim novelty in integrating VLM/LLM reasoning with CLIP bounding-box alignment for zero-shot hazard detection and releasing COOOLER, a denoised natural-language extension of COOOL with semantic cosine-similarity evaluation.",
+    "method": "交通シーン内の危険物体を検知する視覚言語モデル（VLM）および大規模言語モデル（LLM）から成るパイプラインにOpenAIのCLIPモデルを組み込んで予測危険物体とバウンディングボックス注釈を照合し局在化精度を向上させる。またCOOOLベンチマークのノイズ除去・完全自然言語記述拡張版データセット（COOOLER）上で予測記述と正解記述間のコサイン類似度による評価法を定義している。",
+    "methodEn": "Combines a VLM and LLM to detect and describe traffic hazards, refines bounding-box localization via OpenAI CLIP matching, and evaluates predictions on denoised/extended COOOLER ground-truth hazard descriptions via semantic cosine similarity.",
+    "validation": "拡張したCOOOLERデータセット上で予測危険記述と注釈付き正解記述との意味的コサイン類似度を用いた評価を実施し、現在の視覚言語ベースアプローチの長所と限界を明らかにするとともにモデル・スクリプト・データを公開したと報告している（定量スコア数値は記載なし）。",
+    "validationEn": "Evaluates semantic cosine similarity between predicted hazard descriptions and annotated ground truth on COOOLER, uncovering strengths and limitations of current vision-language hazard detection systems while releasing models, scripts, and data (numerical scores are omitted in the abstract).",
+    "discussion": "アブストラクトには本編で現行VLMベース手法の長所と限界を明らかにした旨が記されているものの、具体的な失敗傾向や定量類似度・検出率スコア、および車載リアルタイム推論遅延についての詳細は記載されていない。",
+    "discussionEn": "The abstract notes that strengths and limitations of current vision-language approaches are analyzed, while omitting specific failure modes, quantitative similarity/detection scores, and real-time latency.",
+    "abstractJa": "映像データ、とりわけ映像ストリーム内の異常な危険（hazards）を検知することは、自動運転における重大な課題である。既存モデルは事前定義された物体カテゴリへの依存により、予測不可能なラベル外（out-of-label）の危険に対して苦戦することが多い。本論文では、危険の特定および説明を改善するために、視覚言語推論とゼロショット物体検出を統合したマルチモーダルアプローチを提案する。我々のパイプラインは、交通シーン内の危険物体を検知するための視覚言語モデル（VLM）および大規模言語モデル（LLM）から構成される。局在化精度を向上させるため、予測された危険とバウンディングボックスアノテーションを照合するOpenAIのCLIPモデルを組み込むことで物体検出を洗練する。モデル性能を評価するため、基盤的なCOOOL（Challenge-of-Out-of-Label）異常検知ベンチマークデータセットのノイズを除去し、危険アノテーション向けの完全な自然言語記述で拡張した正解データセット（COOOLER）を作成する。拡張データセット上でコサイン類似度を用いた危険検出・ラベリング評価の手段を定義する。この評価は、各動画について予測された危険記述と注釈付き正解との間の意味的類似度を考慮する。さらに、大規模な危険検出データセットを構造化・管理するための一連のツールを公開する。我々の知見は現在の視覚言語ベースアプローチの長所と限界を浮き彫りにし、自律型危険検知システムの今後の改善に向けた洞察を提供する。モデル、スクリプト、およびデータは https://github.com/mi3labucm/COOOLER.git で公開されている。",
+    "nextReads": [
+      {
+        "label": "OoDIS: Anomaly Instance Segmentation and Detection Benchmark (2024)",
+        "id": "2406.11835"
+      },
+      {
+        "label": "VANE-Bench: Video Anomaly Evaluation Benchmark for Conversational LMMs (2024)",
+        "id": "2406.10326"
+      },
+      {
+        "label": "SegmentMeIfYouCan: A Benchmark for Anomaly Segmentation (2021)",
+        "id": "2104.14812"
+      }
+    ]
+  }
+}

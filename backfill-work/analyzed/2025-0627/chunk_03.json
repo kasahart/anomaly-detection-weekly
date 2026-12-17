@@ -1,0 +1,280 @@
+{
+  "2506.20574v1": {
+    "titleJa": "多変量時系列における異常検知のための教師なし戦略のベンチマーク評価",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "ベンチマーク・異常検知",
+    "taskEn": "Unsupervised Time Series AD Benchmark",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "多変量時系列の教師なし異常検知におけるTransformerベース手法（特にiTransformer）の設計・運用上の論点を検証し、主要ハイパーパラメータ感度、スコアからのラベル抽出と評価指標、学習データへの異常混入影響および代替損失関数、ならびに複数Transformerモデル比較を体系的に実施している。",
+    "whatEn": "Benchmarks Transformer approaches—focusing on iTransformer—for unsupervised multivariate time series anomaly detection, examining hyperparameters, score thresholding and metrics, training contamination sensitivity, alternative losses, and cross-model comparisons.",
+    "novel": "著者らは、近年提案されたiTransformerの時系列異常検知適用におけるウィンドウ幅・ステップ幅・モデル次元数の影響解析、多次元異常スコアからのラベル抽出法と評価指標の検討、学習時異常データ混入への代替損失関数の緩和効果検証、および多様なデータセット上でのTransformer比較という4点の体系的貢献を提示している。",
+    "novelEn": "The authors contribute a four-part empirical study applying iTransformer to anomaly detection, analyzing window/step/dimension sensitivity, thresholding metrics, contamination-resilient loss functions, and multi-Transformer comparisons.",
+    "method": "iTransformerを中心に複数のTransformerベース時系列異常検知モデルを対象として、（i）ウィンドウサイズ・ステップサイズ・モデル次元のパラメータ影響、（ii）多次元異常スコアからの異常ラベル抽出法と適切評価指標、（iii）学習データ内の異常混入に対する代替損失関数の耐性、（iv）多様なデータセット間での性能比較を評価している。",
+    "methodEn": "Evaluates iTransformer and several Transformer-based detectors across diverse datasets, testing window/step/dimension hyperparameters, score-to-label extraction metrics, and alternative loss functions under training contamination.",
+    "validation": "多様なデータセットにわたり複数のTransformerベース時系列異常検知モデルおよび学習時異常混入対策用の代替損失関数の比較評価を行ったと述べているが、具体的なデータセット名や数値スコアはアブストラクトに記載されていない。",
+    "validationEn": "Reports a comprehensive comparison of several Transformer models and contamination-mitigation losses across diverse datasets, though specific dataset names and numerical metrics are omitted in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用したベンチマークデータセット名（SMD・MSL・PSM等）、比較したTransformerモデル一覧、および定量評価数値についての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, evaluated benchmark dataset names, the exact set of compared Transformer architectures, or quantitative benchmark numbers.",
+    "abstractJa": "多変量時系列における異常検知は、ヘルスケア、金融サービス、製造、あるいは物理検知器の監視といったさまざまな分野で重要な問題である。予期せぬエラーや故障がいつ発生するかを正確に特定することは不可欠であるが、異常の未知の性質および時系列次元間の複雑な相互依存性により依然として困難である。本論文では、近年の提案であるiTransformerアーキテクチャに焦点を当て、時系列異常検知向けのTransformerベースのアプローチを調査する。我々の貢献は次の4点である：（i）iTransformerの時系列異常検知への応用を探究し、ウィンドウサイズ、ステップサイズ、およびモデル次元数などの主要パラメータが性能に与える影響を分析すること、（ii）多次元異常スコアから異常ラベルを抽出する手法を検討し、そのようなラベルに適した評価指標を議論すること、（iii）学習中に異常データが存在する場合の影響を研究し、その影響を緩和する上での代替損失関数の有効性を評価すること、および（iv）時系列異常検知向けの多様なデータセットにわたり複数のTransformerベースモデルの包括的比較を提示することである。",
+    "nextReads": [
+      {
+        "label": "iTransformer: Inverted Transformers Are Effective for Time Series Forecasting (2023)",
+        "id": "2310.06625"
+      },
+      {
+        "label": "mTSBench: Benchmarking Multivariate Time Series Anomaly Detection and Model Selection at Scale (2025)",
+        "id": "2506.21550"
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": "2110.02642"
+      }
+    ]
+  },
+  "2507.02917v3": {
+    "titleJa": "Echo State Transformer：有限メモリ上のアテンション",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列解析・異常検知",
+    "taskEn": "Linear-Time Time Series Transformer",
+    "proposedMethod": "EST (Echo State Transformer)",
+    "datasets": [
+      "Time Series Library"
+    ],
+    "what": "系列長に対して2次計算量となる標準Transformerの制約を解消しワーキングメモリ動態を取り込むため、適応リーク率を持つ並列リザーバ（Echo State Network）群を固定サイズメモリとし、その有限メモリ単位にのみアテンションを適用する線形計算量モデルEcho State Transformer（EST）を提案している。",
+    "whatEn": "Proposes Echo State Transformer (EST), integrating Transformer attention with parallel Echo State Network reservoirs as finite working memory units to achieve linear complexity in sequence length, outperforming SOTA baselines in classification and anomaly detection on Time Series Library.",
+    "novel": "著者らは、入力トークン全体ではなく適応リーク率（adaptive leak rate）で時間性を自律調整する並列リザーバ（固定数のメモリ単位）上にアテンションを適用することで、ステップ当たり定数計算量・系列全体で線形計算量を達成しつつ、時間イベントへの高感度と異常検知・分類の最先端性能を両立したESTを主張している。",
+    "novelEn": "The authors claim novelty in shifting Transformer attention from input tokens to a fixed set of parallel Echo State reservoirs with learned adaptive leak rates, breaking quadratic scaling while achieving SOTA in classification and anomaly detection.",
+    "method": "独自の学習済み内部動態と適応リーク率を持つ複数の並列ランダム再帰ネットワーク（Echo State Networkリザーバ）を軽量な固定サイズワーキングメモリとして構築し、入力トークン同士ではなくその固定数リザーバ単位上でTransformerアテンションを計算することで線形計算量を達成している。",
+    "methodEn": "Uses parallel Echo State reservoirs with distinct learned dynamics and adaptive leak rates as fixed-size working memory, applying Transformer attention over the finite reservoir units instead of all input tokens.",
+    "validation": "5カテゴリ・69タスクから成るTime Series Libraryベンチマークで評価した結果、ESTは5カテゴリ中2カテゴリ（分類および異常検知タスク）で全体1位を獲得して強力な最先端ベースラインを上回り、短期予測でも競争力のある性能を示したと報告している（具体的F1・MSE数値は記載なし）。",
+    "validationEn": "Evaluated across 69 tasks in 5 categories of Time Series Library, ranking first overall in two categories—outperforming SOTA baselines on classification and anomaly detection—while remaining competitive in short-term forecasting (exact numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、Time Series Library内の異常検知対象データセット別のF1スコア数値、および並列リザーバ数・サイズ設定と長期予測性能のトレードオフについての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, per-dataset F1 scores on the anomaly detection subset of Time Series Library, or sensitivity to reservoir count and size.",
+    "abstractJa": "大規模言語モデルおよびその基盤となるTransformerアーキテクチャは驚くほど効率的である一方、私たちの脳が言語などの多様な認知タスクをどのように処理・学習するか、またワーキングメモリをどのように活用するかを反映していない。さらに、Transformerは系列長に伴う計算複雑性の2次関数的増大という計算上の制約に直面する。これらの制約に動機づけられ、我々は標準的な計算障壁を克服するために効率的なワーキングメモリ動態を活用するアーキテクチャの設計を目指す。我々は、この課題を解決しつつ分類および検知タスクで最先端の性能を実証するハイブリッドアーキテクチャ、Echo State Transformers（EST）を導入する。ESTはTransformerのアテンション機構をリザーバコンピューティング（Reservoir Computing）のノードと統合し、固定サイズのメモリシステムを構築する。Echo State Networkから着想を得て、我々のアプローチは軽量で効率的なワーキングメモリとして複数のリザーバ（ランダム再帰ネットワーク）を並列に活用する。これらの独立したユニットは適応的リーク率（adaptive leak rate）を伴う独自の学習済み内部動態を有し、自身の時間性を動的に調整することを可能にする。入力トークンの代わりにあらかじめ定められた固定数のユニットに対してアテンションを適用することにより、ESTは系列全体に対して線形計算複雑性を達成し、標準Transformerの2次関数的スケーリング問題を効果的に打破する。我々は近年の時系列ベンチマークである5カテゴリ・69タスクから成るTime Series Library上でESTを評価した。結果は、ESTが5カテゴリのうち2カテゴリで総合1位となり、分類および異常検知タスクにおいて強力な最先端ベースラインを上回る一方、短期予測でも競争力を維持することを示している。これらの結果は、アテンション機構を入力系列全体から進化する固定セットのメモリユニットへ移すことで、ステップ当たり一定の計算複雑性を達成しつつ時間的事象に対する高い感度を維持できることを実証している。",
+    "nextReads": [
+      {
+        "label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis / Time Series Library (2022)",
+        "id": "2210.02186"
+      },
+      {
+        "label": "The 'echo state' approach to analysing and training recurrent neural networks (Jaeger, 2001)",
+        "id": null
+      },
+      {
+        "label": "Benchmarking Unsupervised Strategies for Anomaly Detection in Multivariate Time Series (2025)",
+        "id": "2506.20574"
+      }
+    ]
+  },
+  "2506.20693v1": {
+    "titleJa": "E-ABIN：生体ネットワークにおける異常検知のための説明可能モジュール",
+    "domain": "structured",
+    "setting": null,
+    "task": "生体ネットワーク異常検知",
+    "taskEn": "Explainable Biological Network AD",
+    "proposedMethod": "E-ABIN",
+    "datasets": [],
+    "what": "単一データセット依存やグラフィカルインターフェース欠如の課題を抱えていた遺伝子発現・メチル化由来ネットワークからの疾患関連遺伝子異常特定に対し、SVM・RFやGAE・GAANを統一プラットフォームに統合した説明可能な汎用異常検知枠組みE-ABINを提案している。",
+    "whatEn": "Introduces E-ABIN, a user-friendly, explainable framework integrating classical ML (SVM, Random Forest) and graph deep learning (GAE, GAAN) to detect and interpret anomalies in gene expression and methylation biological networks.",
+    "novel": "著者らは、遺伝子異常検知が単一データセットや可視化インターフェースの乏しさに縛られていた課題に対し、古典的機械学習とグラフ深層学習（GAE・GAAN等）を単一の使いやすいGUI付きプラットフォームへ統合して複数オミクスネットワークでの精度と解釈性を両立したE-ABINを主張している。",
+    "novelEn": "The authors integrate classical ML (SVM, Random Forest) and graph deep learning (GAE, GAAN) into a unified, accessible GUI platform (E-ABIN) for cross-dataset explainable anomaly detection in biological networks.",
+    "method": "遺伝子発現データまたはメチル化由来ネットワークから疾患状態と健常対照を区別する異常パターンを特定・解釈するため、サポートベクターマシン（SVM）、ランダムフォレスト（RF）、グラフオートエンコーダ（GAE）、およびGraph Adversarial Attributed Networks（GAAN）などの手法を統一的なプラットフォームに統合している。",
+    "methodEn": "Integrates SVMs, Random Forests, Graph Autoencoders (GAEs), and Graph Adversarial Attributed Networks (GAANs) within an interpretable platform operating on gene expression and methylation networks.",
+    "validation": "膀胱がん（bladder cancer）およびセリアック病（coeliac disease）のケーススタディを通じてE-ABINの有用性を実証し、生物学的に関連性の高い異常を発見して疾患メカニズムへの洞察を提供できたと報告している（定量精度数値や発見遺伝子リストはアブストラクトに記載なし）。",
+    "validationEn": "Demonstrates E-ABIN via bladder cancer and coeliac disease case studies, uncovering biologically relevant anomalies and disease mechanisms (quantitative accuracy scores and gene metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した膀胱がん・セリアック病コホート名とサンプル数、説明可能性手法の具体的アルゴリズム、および各統合モデル（SVM・RF・GAE・GAAN）間の定量比較数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, cohort sizes, exact interpretability attribution methods, or quantitative performance comparisons across SVM, RF, GAE, and GAAN.",
+    "abstractJa": "大規模オミクスデータの利用可能性の増大は、解釈可能な結果を提供しながら複雑な遺伝子発現データセットを処理できる頑健な解析フレームワークを必要としている。近年の人工知能の進歩により、疾患状態と健常対照群とを区別する異常な分子パターンの特定が可能になっている。モデル解釈可能性の向上と相まって、これらのツールは現在、疾患表現型を駆動している可能性のある遺伝子の特定を支援している。しかし、遺伝子異常検知に対する現在のアプローチは依然として単一データセットに限定され、利用しやすいグラフィカルインターフェースを欠いていることが多い。本論文では、生体ネットワークにおける異常検知のための汎用かつ説明可能なフレームワークE-ABIN（Explainable module for Anomaly detection in BIological Networks）を導入する。E-ABINは古典的機械学習とグラフベースの深層学習技術を統一された使いやすいプラットフォーム内に統合し、遺伝子発現またはメチル化由来のネットワークから異常を検知・解釈することを可能にする。サポートベクターマシン、ランダムフォレスト、グラフオートエンコーダ（GAE）、およびGraph Adversarial Attributed Networks（GAAN）などのアルゴリズムを統合することにより、E-ABINは解釈可能性を維持しつつ高い予測精度を保証する。我々は膀胱がんおよびセリアック病のケーススタディを通じてE-ABINの有用性を実証し、生物学的に関連性の高い異常を効果的に明らかにして疾患メカニズムへの洞察を提供している。",
+    "nextReads": [
+      {
+        "label": "Rethinking Cancer Gene Identification through Graph Anomaly Analysis (HIPGNN) (2024)",
+        "id": "2412.17240"
+      },
+      {
+        "label": "DCOR: Anomaly Detection in Attributed Networks via Dual Contrastive Learning Reconstruction (2024)",
+        "id": "2412.16788"
+      },
+      {
+        "label": "Generative Adversarial Attributed Network Anomaly Detection (GAAN) (2020)",
+        "id": "2006.10234"
+      }
+    ]
+  },
+  "2506.20090v1": {
+    "titleJa": "予知保全手法のサーベイ：分類および回帰を通じた予後予測の分析",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全（サーベイ）",
+    "taskEn": "Predictive Maintenance Survey",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "設備の故障予測および残存耐用寿命（RUL）予測に向けた予知保全（PdM）研究において、これまで単独の比較分析が欠けていた「回帰ベース手法（RUL推定）」と「分類ベース手法（所定時間区間内の故障確率予測）」の違いに焦点を当てて最新動向・課題・ハイブリッド手法を整理したサーベイ論文である。",
+    "whatEn": "Surveys predictive maintenance (PdM) prognostics methodologies, presenting a dedicated comparative analysis between regression-based Remaining Useful Life (RUL) estimation and classification-based failure-probability forecasting across defined time intervals.",
+    "novel": "著者らは、数多くのPdM研究が存在しながら未実施だった予後予測における回帰アプローチ対分類アプローチの独立比較研究を行い、データ不均衡・高次元特徴空間などの課題やハイブリッド・AI駆動予後予測システムの新興トレンドを体系整理した点を貢献としている。",
+    "novelEn": "The authors provide a standalone comparative synthesis of regression vs. classification paradigms in PdM prognostics alongside key challenges (class imbalance, high-dimensional features) and hybrid AI trends.",
+    "method": "近年の予知保全（PdM）文献を横断的に分析し、特にRULを数値推定する回帰ベース手法と所定時間区間内の故障確率を予測する分類ベース手法の比較、データ不均衡や高次元特徴空間といった課題、およびハイブリッド型・AI駆動型予後予測システムのトレンドをレビューしている。",
+    "methodEn": "Systematically analyzes recent PdM literature comparing RUL regression and interval-failure classification methodologies, highlighting data imbalance, high-dimensionality challenges, and hybrid AI solutions.",
+    "validation": "サーベイ論文であるため、特定のデータセット上での新たなベンチマーク実験数値はアブストラクトには含まれていない（公開データセット・プラットフォーム・オープンソースツールの体系レビューは今後の課題としている）。",
+    "validationEn": "As a literature survey, no new experimental benchmark scores are reported in the abstract (reviewing public datasets, platforms, and open-source tools is noted as future work).",
+    "discussion": "著者ら自身が「公開データセット、ベンチマークプラットフォーム、オープンソースツールなどの実務的側面の体系レビューは今後の課題（future work）」である点をアブストラクトに明記している。",
+    "discussionEn": "The authors explicitly note that systematically reviewing public PdM datasets, benchmarking platforms, and open-source tools remains future work.",
+    "abstractJa": "予知保全（PdM）は現代の産業実務における不可欠な要素となっている。PdMは、予期せぬダウンタイムを減少させ資産ライフサイクル管理を最適化することにより、運用信頼性およびコスト管理において重要な役割を果たす。機械学習および深層学習は、設備故障および残存耐用寿命（RUL）のより精密な予測を可能にしてきた。PdMに関して多くの研究が行われてきたものの、回帰ベースのアプローチと分類ベースのアプローチとの間の独立した比較研究はこれまで存在しなかった。本レビューでは、予後予測（prognostics）における分類手法と回帰手法の比較利用に一層強く焦点を当てながら、幅広いPdM方法論を概観する。回帰ベース手法が典型的にRULの推定値を提供するのに対し、分類ベース手法は定義された時間間隔にわたる故障確率の予測を提示する。近年の文献の包括的分析を通じて、我々は主要な進展、データ不均衡や高次元特徴空間などの課題、およびハイブリッドアプローチやAI駆動型予後予測システムを含む新興トレンドを強調する。本レビューは、研究者および実務者にさまざまなPdM手法の長所と妥協点に関する認識を提供し、今後の研究の特定とより頑健で方向づけられた適応型保全システムの構築を支援することを目指している。今後の課題には、PdM研究の進展を支えるための公開データセット、ベンチマークプラットフォーム、およびオープンソースツールといった実用的側面の体系的レビューが含まれ得る。",
+    "nextReads": [
+      {
+        "label": "Current Trends Review: Leveraging Digital Twins for AI-Guided Predictive Maintenance (2024)",
+        "id": "2406.13117"
+      },
+      {
+        "label": "On the Tunability of Random Survival Forests Model for Predictive Maintenance (2025)",
+        "id": "2504.14744"
+      },
+      {
+        "label": "Data-Driven Maintenance Optimization: Aligning Prognostic Learning with Decision Objective (2025)",
+        "id": "2506.19698"
+      }
+    ]
+  },
+  "2506.20011v1": {
+    "titleJa": "系統エッジ故障検知のための再帰的ARX",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "系統エッジ故障検知",
+    "taskEn": "Grid-Edge Fault Detection",
+    "proposedMethod": "Recursive ARX (rARX)",
+    "datasets": [],
+    "what": "大きな故障電流を供給できないインバータや系統エッジの分散電源により従来の故障検知が機能しにくい将来電力網に対し、系統連系インバータ上でリアルタイムシステム同定を行うRecursive ARX（rARX）を実装し、高インピーダンス故障と大負荷増加の識別を実証している。",
+    "whatEn": "Applies real-time Recursive ARX (rARX) system identification on a grid-connected inverter for online power-system fault detection, quickly detecting large faults and distinguishing high-impedance faults from large load increases.",
+    "novel": "著者らは、大容量故障電流に依存する従来保護方式の限界に対し、リアルタイムオンラインシステム同定であるRecursive ARX（rARX）を系統連系インバータ上に適用することで、大故障の高速検知と高インピーダンス故障対大負荷増加の峻別を同時に実現できる点を主張している。",
+    "novelEn": "The authors propose online Recursive ARX (rARX) system identification on inverter-interfaced grids, overcoming low inverter fault-current limits to separate high-impedance faults from normal load jumps.",
+    "method": "系統連系インバータ上にリアルタイムオンラインシステム同定手法であるRecursive ARX（rARX）を実装し、同定されたシステムパラメータや予測残差の変化を通じて大故障の迅速な検知および高インピーダンス故障と大きな負荷増加との識別を行っている。",
+    "methodEn": "Implements Recursive ARX (rARX) real-time system identification on a grid-connected inverter to detect faults and discriminate high-impedance faults from sudden load increases.",
+    "validation": "実験により、提案rARX手法が大規模な故障を迅速に検知できるだけでなく、高インピーダンス故障と大きな負荷増加を区別できることが実証されたと報告しているが、具体的な実験規模・検知時間（ミリ秒）・誤警報率数値は記載されていない。",
+    "validationEn": "Experiments demonstrate rapid detection of large faults and accurate separation of high-impedance faults from large load increases (numerical detection times, fault counts, and false-alarm rates are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用したテスト系統や実機インバータ構成、定量的検知遅延・精度数値、および複数インバータ協調時の干渉やノイズ下での安定性についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, inverter testbed specifications, quantitative detection-latency/accuracy figures, or behavior across multi-inverter distribution feeders.",
+    "abstractJa": "将来の電力網は、インバータが既存の故障検知手法を支えるような大きな故障電流を供給できないため、また分散型電源が系統のエッジから故障へ電流を供給し得るため、故障を特定するための新たな方法を必要とする。本論文は、オンライン電力システム故障検知のためのリアルタイム・システム同定（real-time system identification）の利用を提案する。具体的には、系統連系インバータ上でRecursive ARX（rARX）システム同定を実装している。実験は、提案するrARX手法が大規模な故障を迅速に検知できるとともに、高インピーダンス故障と大きな負荷増加とを区別できることを実証している。これらの結果は、rARXによる系統エッジ故障検知が現代の電力網の信頼性と安全性を向上させるための有望な研究方向であることを示している。",
+    "nextReads": [
+      {
+        "label": "Real-Time Anomaly Tracking in Cyber-Physical Systems via Dynamic Behavior Analysis (2024)",
+        "id": "2406.12438"
+      },
+      {
+        "label": "High Impedance Fault Detection in Inverter-Dominated Microgrids: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Modelling & Steady State Compliance Testing of an Improved Time Synchronized PMU (2025)",
+        "id": "2504.09883"
+      }
+    ]
+  },
+  "2506.19934v1": {
+    "titleJa": "クラウドコンピューティングのサイバーセキュリティを保護する新アプローチを備えたハイブリッド侵入検知システム",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "クラウド侵入検知",
+    "taskEn": "Cloud Hybrid Intrusion Detection",
+    "proposedMethod": "HyIDS (D_TreeEVO)",
+    "datasets": [
+      "CIC_DDoS2019",
+      "CSE_CIC_DDoS2018",
+      "NSL-KDD"
+    ],
+    "what": "クラウドコンピューティング環境のセキュリティ脅威に対して複雑性・高次元性・性能の問題に対処するため、Energy-Valley Optimizer（EVO）による最適特徴選択と教師あり機械学習分類器（D_TreeEVO等）を組み合わせたハイブリッド侵入検知システムHyIDSを提案している。",
+    "whatEn": "Proposes HyIDS, a Hybrid Intrusion Detection System using the Energy-Valley Optimizer (EVO) for optimal feature selection followed by supervised ML classifiers (D_TreeEVO), achieving >99% accuracy on CIC_DDoS2019, CSE_CIC_DDoS2018, and NSL-KDD.",
+    "novel": "著者らは、特徴選択にメタヒューリスティック最適化アルゴリズムEnergy-Valley Optimizer（EVO）を導入して最適特徴セットを抽出し教師ありML分類器と結合した新たなハイブリッド侵入検知システムHyIDS（D_TreeEVO）を構築し、特徴選択においてGrey Wolf Optimizer（GWO）を上回った点を主張している。",
+    "novelEn": "The authors claim novelty in integrating Energy-Valley Optimizer (EVO)-based feature selection with supervised ML classifiers in HyIDS (D_TreeEVO), outperforming Grey Wolf Optimizer (GWO) across three cloud/network IDS benchmarks.",
+    "method": "クラウドネットワークトラフィックデータから複雑性と次元数を削減するため、Energy-Valley Optimizer（EVO）を用いて最適な特徴セットを選択し、選択された特徴に対して教師あり機械学習分類モデル（決定木ベースのD_TreeEVO等）を適用して脅威を識別・緩和する。",
+    "methodEn": "Applies the Energy-Valley Optimizer (EVO) to select optimal traffic feature subsets and trains supervised machine learning classifiers (such as D_TreeEVO) for intrusion classification.",
+    "validation": "CIC_DDoS2019、CSE_CIC_DDoS2018、NSL-KDDの3データセットで計32回実行して評価し、Grey Wolf Optimizer（GWO）より優れた特徴選択性能を示したほか、D_TreeEVOモデルがCIC_DDoS2019で正解率99.13%・検知率98.941%、CSE_CIC_DDoS2018で99.78%、NSL-KDDで正解率99.50%・検知率99.48%を達成したと報告している。",
+    "validationEn": "Evaluated over 32 runs on CIC_DDoS2019, CSE_CIC_DDoS2018, and NSL-KDD, where EVO outperforms GWO in feature selection and D_TreeEVO attains 99.13% accuracy (98.941% DR) on CIC_DDoS2019, 99.78% on CSE_CIC_DDoS2018, and 99.50% accuracy (99.48% DR) on NSL-KDD.",
+    "discussion": "アブストラクトには具体的な制約事項、EVO特徴選択に伴う探索計算時間・メモリコスト、選択された特徴数、およびゼロデイ・未見攻撃クラスに対する汎化評価の有無についての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, EVO optimization runtime overhead, selected feature counts, or evaluation on unseen zero-day attack splits.",
+    "abstractJa": "サイバーセキュリティは、クラウドコンピューティングの世界が直面している最も重要な課題の一つである。近年、インターネットベースのサービスを提供するクラウドコンピューティング環境におけるスマートデバイスの普及が一般化している。したがって、これらの環境におけるセキュリティ脅威を考慮することが不可欠である。侵入検知システムの使用はこれらのシステムの脆弱性を緩和できる。さらに、ハイブリッド侵入検知システムは従来の侵入検知システムと比較してより優れた保護を提供できる。これらのシステムは複雑性、次元数、および性能に関連する問題に対処する。本研究は、初期脅威を特定・緩和するハイブリッド侵入検知システム（HyIDS）を提案することを目的とする。本研究の主な革新は、ハイブリッド侵入検知システム（HyIDS）に対する新手法の導入である。この目的のために、最適な特徴セットを選択するためにEnergy-Valley Optimizer（EVO）が用いられ、それが教師あり機械学習モデルを用いて分類される。提案アプローチはCIC_DDoS2019、CSE_CIC_DDoS2018、およびNSL-KDDデータセットを用いて評価された。評価とテストのため、提案システムは合計32回実行された。提案アプローチの結果はGrey Wolf Optimizer（GWO）と比較される。CIC_DDoS2019データセットでは、D_TreeEVOモデルが正解率99.13%および検知率98.941%を達成している。さらにこの結果はCSE_CIC_DDoS2018データセットでは99.78%に達する。NSL-KDDとの比較では、正解率99.50%および検知率（DT）99.48%を示している。特徴選択において、EVOはGWOを上回っている。本研究の結果は、EVOがHyIDS性能向けの最適化器としてより優れた結果をもたらすことを示している。",
+    "nextReads": [
+      {
+        "label": "Energy Valley Optimizer: A Novel Metaheuristic Algorithm (2023)",
+        "id": null
+      },
+      {
+        "label": "FLARE: Feature-based Lightweight Aggregation for Robust Evaluation of IoT Intrusion Detection (2025)",
+        "id": "2504.15375"
+      },
+      {
+        "label": "A Temporal Convolutional Network-based Approach for Network Intrusion Detection (2024)",
+        "id": "2412.17452"
+      }
+    ]
+  },
+  "2506.19929v2": {
+    "titleJa": "軸受故障診断における強化学習と従来深層学習アプローチの比較分析",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "軸受故障診断",
+    "taskEn": "RL vs. DL Bearing Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "大量のラベル付きデータを要し動的環境への適応性が乏しい従来の軸受振動故障診断手法に対し、機械状態監視の軸受故障分類タスクにおける強化学習（特にDeep Q-Networks: DQN）と従来教師あり深層学習の実現可能性・適応性・計算コストを比較検証している。",
+    "whatEn": "Compares reinforcement learning (specifically Deep Q-Networks, DQN) against conventional supervised deep learning models for vibration-based bearing fault classification in machine condition monitoring, evaluating accuracy, reward-driven adaptability, and computational demands.",
+    "novel": "著者らは、軸受故障分類タスクへDeep Q-Networks（DQN）を適用して従来型教師あり深層学習と対比し、制御環境下で同等の性能を発揮しつつ最適化された報酬構造のもとで動的環境への高い適応性を示す点、および計算負荷面のトレードオフを明らかにした点を提示している。",
+    "novelEn": "The authors evaluate Deep Q-Networks (DQN) for bearing fault diagnosis against supervised deep learning, showing matched accuracy under controlled settings and superior adaptability with tailored reward structures alongside higher compute demands.",
+    "method": "回転機械の振動解析による軸受故障分類タスクに対してDeep Q-Networks（DQN）に基づく強化学習モデルと従来型の教師あり深層学習モデルを実装し、制御された条件下での精度、報酬構造を最適化した際の適応性、および計算要件を比較分析している。",
+    "methodEn": "Implements Deep Q-Networks (DQN) with tuned reward structures alongside conventional supervised deep learning baselines for vibration-based bearing fault classification.",
+    "validation": "実験の結果、本研究で構築したRLモデルは制御条件下では従来の教師あり学習モデルと同等の性能に並び、最適化された報酬構造を備えた場合には適応性で優位を示す一方、高い計算要求がさらなる改善点として浮き彫りになったと報告している（具体的データセット名・数値は記載なし）。",
+    "validationEn": "Shows DQN models match traditional supervised learning models under controlled conditions and excel in adaptability with optimized reward structures, while noting elevated computational requirements (dataset names and numerical accuracy scores are omitted in the abstract).",
+    "discussion": "アブストラクト自体が、RLモデルの「計算負荷の高さ（computational demands）」が今後の改善課題である点を明記している。また使用した軸受振動データセット名や定量的精度・学習時間比較の数値はアブストラクトに記載されていない。",
+    "discussionEn": "The authors explicitly highlight computational demands as a limitation of RL approaches, while omitting specific bearing dataset names and quantitative accuracy/runtime comparisons.",
+    "abstractJa": "回転機械における軸受故障は重大な運用中断と保守コストにつながり得る。軸受故障診断の現代的手法は振動解析と機械学習技術に大きく依存しているが、それらはしばしば広範なラベル付きデータを必要とし、動的環境へうまく適応できない場合がある。本研究は、軸受故障診断の精度と適応性を高めるため、機械状態監視における軸受故障分類タスクに対する強化学習（RL）、とりわけDeep Q-Networks（DQN）の実現可能性を探究する。結果は、本研究で開発されたRLモデルが制御された条件下では従来の教師あり学習モデルの性能に匹敵し得る一方で、最適化された報酬構造を備えた際には適応性において優れていることを実証している。しかしながら、それらの計算上の要求はさらなる改善の余地がある領域を浮き彫りにしている。これらの知見は、RLが従来手法を補完する潜在力を実証し、適応的診断フレームワークへの道を開くものである。",
+    "nextReads": [
+      {
+        "label": "Continual learning for rotating machinery fault diagnosis with cross-domain environmental and operational variations (2025)",
+        "id": "2504.10151"
+      },
+      {
+        "label": "Playing Atari with Deep Reinforcement Learning (DQN) (2013)",
+        "id": "1312.5602"
+      },
+      {
+        "label": "Ensemble-Enhanced Graph Autoencoder with GAT and Transformer-Based Encoders for Robust Fault Diagnosis (2025)",
+        "id": "2504.09427"
+      }
+    ]
+  },
+  "2506.19821v1": {
+    "titleJa": "数理最適化による厳密行列セレーション：ストレスおよび有効性ベースモデル",
+    "domain": "structured",
+    "setting": null,
+    "task": "行列セレーション・構造解析",
+    "taskEn": "Exact Matrix Seriation Optimization",
+    "proposedMethod": "Hamiltonian Path / MIP Matrix Seriation",
+    "datasets": [],
+    "what": "クラスタリングや異常検知など関係データの可視化・分析に広く用いられる行列セレーション（行・列の並べ替えによる潜在構造発見）に対し、従来のヒューリスティックを超えた厳密解法を与える組合せ・混合整数数理最適化およびハミルトン経路再定式化の統一枠組みを提案している。",
+    "whatEn": "Presents a unified mathematical optimization framework (combinatorial/mixed-integer programming and Hamiltonian path reformulations) for exact matrix seriation across Moore and von Neumann neighborhoods, supporting relational clustering and anomaly detection.",
+    "novel": "著者らは、従来のヒューリスティック手法と厳密解法のギャップを埋めるため、非線形定式化およびその線形化を含む近傍ベースストレス基準の新たな数理計画モデルを提案し、さらにムーア近傍やフォン・ノイマン近傍の構造化設定向けに再配置行列の空間配置と解釈性を制御できるハミルトン経路ベース再定式化を開発した点を主張している。",
+    "novelEn": "The authors propose exact nonlinear and linearized mathematical programming models for neighborhood stress criteria and a novel Hamiltonian path reformulation for Moore and von Neumann neighborhoods.",
+    "method": "組合せ最適化および混合整数最適化（MIP）を用いてセレーションの目的関数と制約を高忠実度で表現する統一数理プログラミングモデル（非線形定式化および線形化モデル）を構築し、ムーア近傍・フォン・ノイマン近傍等の構造化設定に対してハミルトン経路ベースの再定式化を適用している。",
+    "methodEn": "Formulates neighborhood-based stress criteria using nonlinear and linearized mixed-integer programs, alongside a Hamiltonian path reformulation controlling spatial arrangement and interpretability.",
+    "validation": "合成データセット、実世界データセット、および行列セレーション文献の共著ネットワークに基づく新規ベンチマークでの広範な実験により、解の品質と解釈性が向上することを示したと報告している（定量スコア数値は記載なし）。",
+    "validationEn": "Extensive experiments on synthetic datasets, real-world datasets, and a newly curated coauthorship network benchmark show improved solution quality and interpretability (numerical metrics are omitted in the abstract).",
+    "discussion": "異常検知を応用分野の一つとして挙げている関係データ行列再配置の数理最適化研究であり、具体的な異常検知タスクでの実験評価や大規模行列に対する厳密MIPソルバの計算時間スケーリングの詳細はアブストラクトに記載されていない（一部推論）。",
+    "discussionEn": "Anomaly detection is noted as a broader application of matrix seriation; direct anomaly-detection benchmarks and MIP runtime scaling on large matrices are not detailed in the abstract (inferred).",
+    "abstractJa": "行列の行と列を並べ替えて潜在構造を明らかにする問題である行列セレーション（matrix seriation）は、データサイエンス、とりわけ関係データの可視化および分析における基礎技術である。その応用はクラスタリング、異常検知、その他に及ぶ。本研究では、厳密かつモデルベースの視点から行列セレーションに取り組むための数理最適化に根ざした統一フレームワークを提示する。本アプローチは組合せ最適化および混合整数最適化を活用してセレーションの目的関数と制約を高忠実度で表現し、従来のヒューリスティック手法と厳密解法技術との間のギャップを埋める。我々は非線形定式化およびそれらの線形化対照モデルを含む、近傍ベースのストレス基準のための新たな数理計画モデルを導入する。ムーア近傍およびフォン・ノイマン近傍などの構造化された設定に対しては、並べ替えられた行列における空間配置および解釈可能性を効果的に制御可能とする新たなハミルトン経路ベース（Hamiltonian path-based）の再定式化を開発する。我々のモデルの実用的影響を評価するため、合成および実世界データセット、ならびに行列セレーション文献からの共著ネットワークに基づいて新たに精選したベンチマーク上で広範な実験を実施する。結果は、これらの最適化ベース定式化が解の品質および解釈可能性を高めるだけでなく、データサイエンスにおける新たな領域へ行列セレーションを拡張するための汎用的な基盤を提供することを示している。",
+    "nextReads": [
+      {
+        "label": "Matrix Seriation: A Review of Algorithms and Applications (2010)",
+        "id": null
+      },
+      {
+        "label": "Outlyingness Scores with Cluster Catch Digraphs (2025)",
+        "id": "2501.05530"
+      },
+      {
+        "label": "IDGraphs: Intrusion Detection and Analysis Using Stream Compositing (2025)",
+        "id": "2506.21425"
+      }
+    ]
+  }
+}

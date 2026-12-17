@@ -1,0 +1,278 @@
+{
+  "2312.13615v1": {
+    "titleJa": "機械音異音検知のための自己教師あり複素ニューラルネットワーク",
+    "domain": "acoustic",
+    "setting": "self_supervised",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MIMII"
+    ],
+    "what": "時系列信号における位相連続性情報を活用するため、複素スペクトルを入力として複素数演算を行い、自己教師あり学習で学習する機械音異音検知手法を提案する。",
+    "whatEn": "This paper proposes a machine sound anomalous sound detection algorithm using a deep complex network trained with self-supervision on complex spectra.",
+    "novel": "著者らは、従来の振幅スペクトルベースの手法に対し、ネットワーク全体で複素数演算を行って位相情報を保持し、機械種別ごとに複素特徴と振幅特徴の重みを制御するアテンション機構と自己教師あり機械ID識別タスクを組み合わせることで、MIMIIデータセットにおいてAUCを大幅に向上させたと主張している。",
+    "novelEn": "The authors claim that performing end-to-end complex arithmetic to preserve phase continuity, weighting complex and magnitude bottleneck features via attention, and using a self-supervised machine-ID classification task substantially improves AUC over magnitude-spectrum baselines on MIMII.",
+    "method": "複素スペクトルを入力とする深層複素ネットワークに対し、機械種別に応じたアテンションで複素特徴と振幅特徴を制御し、正常音の機械IDを分類する自己教師ありタスクを学習させ、テスト時のクロスエントロピースコアにより異常を判定する。",
+    "methodEn": "The network takes complex spectra, uses attention to weight complex and magnitude bottleneck features by machine type, trains on a self-supervised multiclass machine-ID classification task over normal sounds, and flags anomalies using output cross-entropy scores.",
+    "validation": "MIMIIデータセットを用いた実験において、従来の振幅スペクトルベースのアルゴリズムと比較して大幅に高いAUCスコアを達成したと報告している。",
+    "validationEn": "Experiments on the MIMII dataset report substantially higher area under the curve (AUC) scores than conventional magnitude-spectrum-based algorithms.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない（推論：正常音の機械ID識別を代理タスクとしているため、機械IDなどのメタ情報が利用可能な設定を前提としている）。",
+    "discussionEn": "The abstract does not explicitly state limitations (inferred: the self-supervised proxy task assumes availability of machine identifier classes during training).",
+    "abstractJa": "本論文では、自己教師あり学習によって訓練された深層複素ネットワークを用いた機械音の異音検知アルゴリズムを提案する。時系列信号における異常の検知には位相連続性情報が重要であるという事実を利用し、提案アルゴリズムは複素スペクトルを入力として受け取り、全工程を通じて複素数演算を実行する。位相情報の有用性は機械音の種類によって異なり得るため、機械種別に応じて複素スペクトルおよび振幅スペクトルのボトルネック特徴量の重みを制御するアテンション機構も適用する。複数クラスの中から正常入力音の機械識別子（ID）を分類する自己教師ありタスクを実行するようネットワークを学習させる。テスト時には、学習済みモデルがIDを正しく分類できない場合に入力信号を異常として検知する。すなわち、マルチクラス識別タスクの出力クロスエントロピースコアが事前定義された閾値を下回る場合に異常の存在を判定する。MIMIIデータセットを用いた実験により、提案アルゴリズムが従来の振幅スペクトルベースのアルゴリズムよりもはるかに高いAUC（Area Under the Curve）スコアを示すことが確認された。",
+    "nextReads": [
+      {
+        "label": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection (2019)",
+        "id": "1909.09347"
+      },
+      {
+        "label": "Deep Complex Networks (2018)",
+        "id": "1705.09792"
+      },
+      {
+        "label": "Self-Supervised Learning for Anomalous Sound Detection (2023)",
+        "id": "2312.09578v1"
+      }
+    ]
+  },
+  "2312.13334v1": {
+    "titleJa": "透明性とプライバシー：金融不正検知における説明可能AIと連合学習の役割",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不正検出",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "金融機関間のデータプライバシー保護と予測結果の透明性を両立するため、連合学習（FL）と説明可能AI（XAI）を統合した金融不正検知フレームワークを提案する。",
+    "whatEn": "This research introduces a financial fraud detection approach integrating Federated Learning (FL) and Explainable AI (XAI) to preserve customer data privacy while providing transparent predictions.",
+    "novel": "著者らは、不均衡データやデータプライバシー法規により中央集権的なデータ共有が不可能な金融不正検知において、連合学習による協調学習とXAIによる人間専門家向けの解釈性付与を組み合わせることで、高い検知性能と透明性・信頼性を同時に実現したと主張している。",
+    "novelEn": "The authors claim that combining Federated Learning for privacy-preserving collaborative training across institutions with XAI for human-interpretable predictions addresses class imbalance, privacy constraints, and transparency requirements simultaneously.",
+    "method": "各金融機関が顧客データを直接共有せずに連合学習（FL）を用いて不正検知モデルを協調学習し、説明可能AI（XAI）を組み込むことで予測根拠を人間の専門家へ提示する。",
+    "methodEn": "Financial institutions collaboratively train a fraud detection model via Federated Learning without sharing raw customer data, while integrating XAI techniques so predictions can be interpreted by human experts.",
+    "validation": "現実的な取引データセットを用いた実験により、FLベースの不正検知システムが一貫して高い性能指標を示したと報告している。",
+    "validationEn": "Experimental results on realistic transaction datasets report that the FL-based fraud detection system consistently achieves high performance metrics.",
+    "discussion": "アブストラクトには使用したデータセット名、比較ベースライン、および具体的な数値指標や制約事項が記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific dataset names, baseline comparisons, or quantitative metric values.",
+    "abstractJa": "不正取引およびその検知方法は、世界中の金融機関にとって依然として重大な問題である。資産を保護し顧客の信頼を維持するための高度な不正検知システムの必要性は金融機関にとって極めて重要であるが、いくつかの要因が効果的かつ効率的な不正検知システムの開発を困難にしている。そのような要因の一つは、不正取引が希少であり、多くの取引データセットが不均衡であること、すなわち正当な取引に比べて不正取引のサンプル数が少ないという事実である。このデータ不均衡は、不正検知モデルの性能や信頼性に影響を及ぼし得る。さらに、すべての金融機関が遵守すべきデータプライバシー法規のため、より高性能な中央集権的モデルを構築するために顧客データを共有することは不可能である。加えて、不正検知技術はユーザー体験を損なわないよう透明性を備えている必要がある。そこで本研究では、これらの課題に対処するため、連合学習（FL）と説明可能AI（XAI）を用いた新たなアプローチを導入する。FLにより、金融機関は顧客データを直接共有することなく不正取引を検知するモデルを協調的に学習でき、データのプライバシーと機密性を保護する。一方、XAIの統合により、モデルによる予測を人間の専門家が理解・解釈できるようになり、システムに透明性と信頼性の層を加える。現実的な取引データセットに基づく実験結果から、FLベースの不正検知システムが一貫して高い性能指標を示すことが明らかになった。本研究は、不正との闘いにおける効果的かつプライバシー保護型のツールとしてのFLの可能性を裏付けている。",
+    "nextReads": [
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (FedAvg, 2017)",
+        "id": "1602.05629"
+      },
+      {
+        "label": "Federated Learning for Credit Card Fraud Detection",
+        "id": null
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (SHAP, 2017)",
+        "id": "1705.07874"
+      }
+    ]
+  },
+  "2312.13218v1": {
+    "titleJa": "FiFAR：委譲学習のための不正検知データセット",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不正検出",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "FiFAR"
+    ],
+    "what": "人間とAIの協働意思決定（Learning to Defer: L2D）研究のため、50名の多様な合成不正アナリスト予測と作業容量制約を備えた銀行口座不正検知データセットFiFARを公開する。",
+    "whatEn": "This paper introduces FiFAR (Financial Fraud Alert Review Dataset), a synthetic bank account fraud detection dataset with predictions from 50 varied synthetic analysts and realistic human work capacity constraints for Learning to Defer (L2D) benchmarking.",
+    "novel": "著者らは、金融不正検知におけるL2D研究向けの公開データセットが存在せず、人間の作業容量制約も見落とされがちであった点に対し、偏りや特徴依存性の異なる50名の合成アナリストと作業容量制約の定義を含むFiFARを構築し、容量考慮型L2Dおよび棄却学習のベースラインを提示したと主張している。",
+    "novelEn": "The authors claim to fill the lack of public L2D benchmarks in financial fraud detection by releasing FiFAR with 50 complex synthetic experts and realistic capacity constraints, and by proposing capacity-aware L2D and rejection learning baselines.",
+    "method": "多様なバイアス・特徴依存性を持つ50名の合成不正アナリストの予測データと現実的な作業容量制約を定義したFiFARを構築し、現実的なデータ利用条件の下で容量考慮型L2D手法および棄却学習アプローチを開発・評価する。",
+    "methodEn": "The authors construct FiFAR with 50 synthetic analysts exhibiting varied biases and feature dependencies alongside work capacity constraints, and develop capacity-aware L2D and rejection learning baselines.",
+    "validation": "300の異なるテストシナリオにわたるベンチマーク評価により、提案した容量考慮型L2Dおよび棄却学習ベースラインの挙動を検証したと報告している。",
+    "validationEn": "The proposed baselines are benchmarked across an array of 300 distinct testing scenarios under realistic data availability conditions.",
+    "discussion": "本データセットのアナリスト予測は実在の人間ではなく合成アナリストに基づくものであるため、実務における人間の判断特性との差異に留意する必要がある（アブストラクトでは300シナリオでの具体的な定量スコアの詳細は省略されている）。",
+    "discussionEn": "The dataset relies on synthetic rather than real human analysts, and the abstract does not report specific quantitative benchmark scores across the 300 scenarios.",
+    "abstractJa": "公開データセットの制約は、ハイブリッド意思決定システムにおいて人間とAIの能力を最適に組み合わせることを目指す委譲学習（Learning to Defer: L2D）アルゴリズムの開発とベンチマーク評価を大きく妨げてきた。このようなシステムでは、人間の稼働可能性やドメイン固有の懸念が困難をもたらす一方、学習および評価のために人間の予測を取得することには高コストが伴う。金融不正検知はアルゴリズムと人間の専門家が連携して機能することが多い高リスク領域であるが、人間とAIのチーミングに関するこの重要な応用を対象としたL2D向けの公開データセットは存在しない。L2D研究におけるこのギャップを埋めるため、我々はFinancial Fraud Alert Review Dataset（FiFAR）を導入する。これは合成銀行口座不正検知データセットであり、多様なバイアスと特徴量依存性を持つ高度に複雑で多様な50名の合成不正アナリストの予測を含んでいる。また、L2Dシステムにおいて見落とされがちな側面である人間の作業容量制約について現実的な定義を提供し、実世界条件下における割り当てシステムの広範な検証を可能にする。我々はこのデータセットを用いて、現実的なデータ利用可能性条件の下で容量考慮型L2D手法および棄却学習アプローチを開発し、300通りの異なるテストシナリオ群でこれらのベースラインをベンチマーク評価する。このデータセットがL2D手法の体系的、厳密、再現可能かつ透明な評価と比較を促進する中核的基盤となり、意思決定システムにおけるより相乗的な人間・AI協働の発展に寄与すると考えている。公開データセットおよび詳細な合成専門家情報は https://github.com/feedzai/fifar-dataset で公開されている。",
+    "nextReads": [
+      {
+        "label": "Consistent Estimators for Learning to Defer to an Expert (2020)",
+        "id": "2006.01862"
+      },
+      {
+        "label": "Learning to Defer to Multiple Experts: Consistent Surrogate Losses, Confidence Calibration, and Conformal Ensembles (2022)",
+        "id": "2201.07891"
+      },
+      {
+        "label": "Evaluating Anomaly Detection and Human-in-the-Loop Workflows in Financial Fraud",
+        "id": null
+      }
+    ]
+  },
+  "2312.13035v2": {
+    "titleJa": "非接触呼吸パターン分類のための1D-CNNの進化的最適化",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Respiration Anomaly Classification",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "非接触型インコヒーレント光波センシング（LWS）で取得した時系列呼吸データに対し、転移学習と遺伝的アルゴリズムで最適化した1D-CNNを用いて正常および異常呼吸パターンを分類する。",
+    "whatEn": "This study classifies regular and abnormal time-series breathing patterns captured via non-contact incoherent light-wave sensing (LWS) using a 1D-CNN optimized by a genetic algorithm with transfer learning.",
+    "novel": "著者らは、複数世代にわたり1D-CNNを訓練する際の計算負荷という課題に対し、事前学習済みモデルからの転移学習を遺伝的アルゴリズムによるアーキテクチャ最適化に組み込むことで、訓練時間を大幅に削減しつつ効率的な呼吸異常分類を実現したと主張している。",
+    "novelEn": "The authors claim that integrating transfer learning from a pre-trained model into genetic-algorithm optimization of a 1D-CNN significantly reduces training computation time across generations while achieving effective respiration anomaly classification.",
+    "method": "1次元時系列の呼吸信号に対して1D-CNNを分類器として用い、事前学習済みモデルからの転移学習で初期化した上で遺伝的アルゴリズムによりネットワーク構造を最適化して分類精度を最大化する。",
+    "methodEn": "A 1D-CNN classifies 1D respiration time series, using transfer learning from a pre-trained model to accelerate training while a genetic algorithm optimizes the network architecture.",
+    "validation": "LWSによる正常・各種異常呼吸データセット上で評価し、転移学習が複数世代の学習計算時間を大幅に削減したとしているが、アブストラクト内に具体的な分類精度や速度向上の数値は示されていない。",
+    "validationEn": "Evaluated on a non-contact LWS respiration dataset containing regular and abnormal patterns, the study reports substantial training time reductions, though exact accuracy or speedup figures are not provided in the abstract.",
+    "discussion": "アブストラクトには具体的な定量結果、データセット規模、および制約事項が明記されていない（推論：ラベル付き呼吸パターンデータを要するため、未知の異常呼吸パターンへの対応には限界がある可能性がある）。",
+    "discussionEn": "The abstract does not report specific accuracy numbers, dataset size, or explicit limitations (inferred: supervised classification may not generalize to unseen abnormal breathing patterns).",
+    "abstractJa": "本研究では、時系列呼吸データの分類に向けた深層学習ベースのアプローチを提示する。本データセットには、非接触型インコヒーレント光波センシング（LWS）技術によって取得された通常の呼吸パターンおよび様々な形態の異常呼吸が含まれる。データの1次元（1D）特性を踏まえ、分類目的のために1次元畳み込みニューラルネットワーク（1D-CNN）を採用した。分類精度を最大化するため、遺伝的アルゴリズムを用いて1D-CNNアーキテクチャを最適化した。複数世代にわたる1D-CNNの学習に伴う計算複雑性に対処するため、事前学習済みモデルからの転移学習を実装した。このアプローチにより学習に必要な計算時間が大幅に削減され、最適化プロセスの効率が向上した。本研究は、精密かつ効率的な呼吸分類を通じて呼吸異常検知を強化するための深層学習手法の応用可能性について有益な知見を提供するものである。",
+    "nextReads": [
+      {
+        "label": "1D Convolutional Neural Networks and Applications: A Survey (2021)",
+        "id": "1905.03554"
+      },
+      {
+        "label": "Non-contact Respiration Monitoring and Anomaly Detection Using Optical Sensors",
+        "id": null
+      },
+      {
+        "label": "Neuroevolution of Deep Neural Networks for Time-Series Classification",
+        "id": null
+      }
+    ]
+  },
+  "2401.09443v1": {
+    "titleJa": "CRD：実用的な異常検知のための協調表現距離",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "CRD",
+    "datasets": [],
+    "what": "エッジ環境での画像パッチベース欠陥検出におけるメモリ・時間計算量（O(n)）の課題を解決するため、協調表現モデルに基づく閉形式の距離計算手法CRDを提案する。",
+    "whatEn": "This paper proposes Collaborative Representation Distance (CRD), a closed-form patch distance metric for visual defect detection that eliminates O(n) nearest-neighbor search overhead on edge devices.",
+    "novel": "著者らは、L0制約付き最近傍距離をL2制約に緩和して閉形式解を導出し、主たる計算負荷をデプロイ前に高性能サーバで事前計算可能とすることで、エッジ端末上では保存パッチ群へのアクセスなしに単純な行列乗算のみで数百倍の高速化と大幅なメモリ削減を達成したと主張している。",
+    "novelEn": "The authors claim that relaxing L0 nearest-neighbor distance to an L2 collaborative representation yields a closed-form solution whose main burden can be pre-computed on a server, leaving only a lightweight matrix multiplication on edge devices for several-hundred-fold speedup and large memory savings.",
+    "method": "画像パッチ間の距離計算においてL0制約をL2制約の協調表現モデルへ緩和して閉形式解を求め、サーバ側で事前に射影行列を計算しておくことで、推論時はエッジGPU上で単純な行列乗算のみを実行する。",
+    "methodEn": "The method relaxes the L0-constrained nearest-neighbor distance to an L2 collaborative representation model with a closed-form solution, pre-computes the heavy terms on a server before deployment, and performs only matrix multiplication at inference.",
+    "validation": "実産業シナリオでの評価により、既存最先端手法と比較してわずかな性能低下に抑えつつ計算効率を数百倍向上させ、メモリオーバーヘッドを大幅に削減したと報告している。",
+    "validationEn": "Evaluations on real industrial scenarios report several hundred times faster computation and greatly reduced memory overhead with only a slight performance drop compared to state-of-the-art methods.",
+    "discussion": "アブストラクト内でも既存最先端手法と比べてわずかな精度低下があることが述べられており、使用したベンチマーク名や具体的なAUROC等の数値は記載されていない。",
+    "discussionEn": "The authors note a slight performance drop compared to prior state-of-the-art methods, and the abstract does not specify dataset names or exact accuracy metrics.",
+    "abstractJa": "外観欠陥検出はインテリジェント産業において重要な役割を果たしている。パッチベースの手法は視覚画像を位置に応じた画像パッチの集合として捉え、錠剤の傷などの製品上の微小な欠陥に対して高い識別能力を発揮する。しかし、クエリ画像と保存されたパッチ間の最近傍探索は時間・空間計算量の両面で $O(n)$ の複雑性を占め、エッジ環境への展開において厳しい課題となる。本論文では、協調表現モデルを介した画像パッチの距離計算に対する代替アプローチを提案する。$L_0$ 制約付きの最近傍距離から出発し、制約を $L_2$ 制約へと緩和することで、元の保存済み画像パッチ集合へ実際にアクセスすることなく閉形式で高速に距離を解く。さらに、この閉形式解の主要な計算負荷はデプロイ前に高性能サーバ上で事前計算可能であることを指摘する。その結果、エッジデバイス上での距離計算は単純な行列乗算のみを要する極めて軽量でGPU親和性の高い処理となる。実産業シナリオにおける性能評価では、既存の最先端手法と比較してわずかな性能低下にとどめつつ、計算効率を数百倍向上させ、メモリオーバーヘッドを大幅に削減できることが実証されている。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore, 2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "Sparse Representation and Collaborative Representation for Pattern Classification",
+        "id": null
+      },
+      {
+        "label": "Lightweight Visual Anomaly Detection for Edge Industrial Inspection",
+        "id": null
+      }
+    ]
+  },
+  "2312.14190v1": {
+    "titleJa": "素粒子物理学における異常検知のための機械学習",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "素粒子物理学における検出器監視および標準模型を超える新物理探索のための、機械学習を用いた分布外検知（OOD検知）・異常検知の最新技術を概観するレビュー論文である。",
+    "whatEn": "This review article surveys state-of-the-art machine learning techniques for anomaly and out-of-distribution detection in particle physics experiments.",
+    "novel": "本論文はサーベイ／レビューであり、高エネルギー粒子衝突型加速器が生み出す大規模かつ複雑なデータセットにおける異常検知の課題と、素粒子物理学実験での成功事例を体系的に整理している。",
+    "novelEn": "As a review article, it synthesizes the challenges of applying ML-based anomaly detection to large, complex collider datasets and highlights successful experimental applications in particle physics.",
+    "method": "素粒子検出器のモニタリングや稀な新現象の探索に用いられる最新の機械学習ベース異常検知・分布外検知手法と、実験データへの適用上の課題を整理・解説する。",
+    "methodEn": "The article reviews ML-based anomaly and OOD detection methodologies applied to detector monitoring and searches for physics beyond the Standard Model, analyzing dataset scale and complexity challenges.",
+    "validation": "レビュー論文であるため新規実験による定量ベンチマークは報告されておらず、既存実験における成功事例の概観にとどまっている。",
+    "validationEn": "As a review paper, no new benchmark metrics are reported; validation consists of reviewing successful applications in particle physics experiments.",
+    "discussion": "アブストラクトには特定の手法やデータセットに関する制約の詳細は記載されていない（推論：サーベイ対象論文の選定基準や比較詳細は本文を参照する必要がある）。",
+    "discussionEn": "The abstract does not explicitly state limitations or specific benchmark comparisons (inferred: method-level trade-offs are detailed in the full review).",
+    "abstractJa": "分布外データ点の検知は、素粒子物理学において一般的なタスクである。これは複雑な素粒子検出器の監視や、標準模型を超える新たな現象・物理を示唆する可能性のある稀で予期しない事象の特定に利用される。近年における異常検知のための機械学習の進展は、素粒子物理学の諸問題に対するこうした技術の活用を後押ししている。本レビュー論文は、機械学習を用いた素粒子物理学における異常検知の最先端技術の概要を提供する。高エネルギー粒子衝突型加速器によって生成されるような大規模かつ複雑なデータセットにおける異常検知に伴う課題を議論するとともに、素粒子物理学実験における異常検知の代表的な成功事例を取り上げる。",
+    "nextReads": [
+      {
+        "label": "Residual ANODE (2023)",
+        "id": "2312.11629v1"
+      },
+      {
+        "label": "Anomaly Detection for Physics Beyond the Standard Model at the LHC",
+        "id": null
+      },
+      {
+        "label": "A Living Review of Machine Learning for Particle Physics",
+        "id": null
+      }
+    ]
+  },
+  "2312.12913v1": {
+    "titleJa": "一度生成し、二度活用する異常検知（POUTA）",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "POUTA",
+    "datasets": [],
+    "what": "再構成ネットワーク内のエンコーダ・デコーダ表現の対称な差異を再利用することで、精度と計算効率を両立する視覚異常検知手法POUTAを提案する。",
+    "whatEn": "This paper proposes POUTA (Produce Once Utilize Twice for Anomaly detection), which reuses encoder and decoder representations of a reconstructive network to improve visual anomaly classification and localization accuracy and efficiency.",
+    "novel": "著者らは、再構成ネットワークのエンコーダ表現とデコーダ表現がそれぞれ元画像と再構成画像の特徴を表している点に着目し、対称な表現間の差異を粗密（coarse-to-fine）処理で較正するとともに識別ネットワーク側の特徴抽出を不要にすることで、従来手法およびフューショット手法を上回る性能と軽量化を実現したと主張している。",
+    "novelEn": "The authors claim that reusing symmetric encoder-decoder discrepancies via a coarse-to-fine calibration process eliminates separate feature extraction in the discriminative network, reducing parameters while outperforming prior and even few-shot anomaly detection methods.",
+    "method": "再構成ネットワークのエンコーダとデコーダの対称な層間表現の差分を抽出し、高レベル表現と教師信号損失によって各識別層の意味表現を較正するcoarse-to-fine処理を通じて精細な異常領域局在化を行う。",
+    "methodEn": "POUTA takes discrepancies between symmetric encoder and decoder representations of a reconstructive network and refines them through a coarse-to-fine calibration guided by high-level features and a supervision loss.",
+    "validation": "広範な実験において、より少ないコストで既存手法と同等以上の性能を示し、特別な設計なしに最先端のフューショット異常検知手法よりも優れた性能を達成したと報告している。",
+    "validationEn": "Extensive experiments report superior or comparable performance to prior methods at lower cost, as well as outperforming state-of-the-art few-shot anomaly detection methods without specialized design.",
+    "discussion": "アブストラクトには使用したベンチマーク名、具体的な数値、学習時の教師信号（正常データのみか合成異常を用いるか）や制約事項の詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify benchmark dataset names, exact quantitative scores, the exact nature of the supervision loss, or explicit limitations.",
+    "abstractJa": "視覚的異常検知は、正常な外観から逸脱した領域を分類および局在化することを目的とする。このタスクには埋め込みベースの手法と再構成ベースの手法が2大アプローチとして存在する。しかし、産業用検査においては効率が十分でないか、精度が十分でないかのいずれかの課題がある。この問題に対処するため、我々は再構成ネットワークに潜在する識別情報を再利用することで精度と効率の双方を向上させるPOUTA（Produce Once Utilize Twice for Anomaly detection）を導出した。我々は、再構成ネットワークのエンコーダ表現とデコーダ表現がそれぞれ元画像および再構成画像の特徴を表し得ることを見出した。そして、対称な再構成表現間の差異は概ね正確な異常情報を提供する。この情報をさらに精緻化するため、POUTAでは各識別層のセマンティクスを高レベル表現と教師あり損失によって較正するcoarse-to-fineプロセスを提案する。上記のモジュールを備えたPOUTAは、従来手法よりも精密な異常箇所の局在化を提供する能力を有する。さらに、表現の再利用により識別ネットワークにおける特徴抽出プロセスを除外できるため、パラメータ数が削減され効率が向上する。広範な実験により、POUTAはより少ないコストで既存手法を上回るか同等の性能を示すことが明らかになった。さらにPOUTAは、特別な設計なしに最先端のフューショット異常検知手法よりも優れた性能を達成しており、学習データに内在する表現を学習する強力な能力を有していることを示している。",
+    "nextReads": [
+      {
+        "label": "DRAEM - A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": "2108.07610"
+      },
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": "2201.10703"
+      },
+      {
+        "label": "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2312.12639v1": {
+    "titleJa": "マルチロボット巡回における集団的異常知覚：制約付き相互作用が正確な合意形成を促進する",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "マルチロボット巡回（MRP）において、個々のロボットのノイズを含む異常検知を局所通信と定足数閾値による集団的合意形成で補完する際の、通信ネットワーク結合度と合意精度の関係を調査する。",
+    "whatEn": "This study investigates how emergent communication connectivity in multi-robot patrolling (MRP) affects speed and accuracy of collective anomaly perception consensus via pairwise communication and quorum thresholds.",
+    "novel": "著者らは、従来のアイドル時間ベースのMRPアルゴリズムに集団的異常知覚の合意形成を組み込み、ロボットの混合を促す高結合なアルゴリズムほど合意到達は速いものの、検知ノイズがある環境では中程度に制約された結合度の方が誤検知（偽陽性）の拡散を抑えグループF値で優れることを示したと主張している。",
+    "novelEn": "The authors claim to reveal a trade-off in collective anomaly perception: higher emergent communication connectivity yields faster consensus, whereas moderate (constrained) connectivity better suppresses false-positive propagation under detection noise, improving group-level F-score.",
+    "method": "未改変のアイドル時間ベースマルチロボット巡回アルゴリズムに、局所的なペアワイズ通信と定足数（quorum）閾値による環境異常知覚の合意形成目的を追加し、異なる結合度・ノイズ条件下で比較分析する。",
+    "methodEn": "Unmodified idleness-based MRP algorithms are augmented with local pairwise communication and a quorum threshold to reach consensus on detected environmental anomalies, evaluating consensus speed and group-level F-score.",
+    "validation": "実験分析により、高結合なアルゴリズムは合意形成が速い一方、検知ノイズ下では適度に制約された結合度の方が偽陽性の拡散を防ぎグループF値が高くなることが示されたとしている。",
+    "validationEn": "Evaluations indicate that while high-connectivity MRP algorithms reach consensus faster, constrained moderate connectivity achieves higher group-level F-score when anomaly detections contain noise.",
+    "discussion": "アブストラクトには実験環境（シミュレータか実機か）、ロボット台数、および具体的F値の記載がない（推論：個々のロボット上の異常検知器自体の性能や通信遅延条件に依存する可能性がある）。",
+    "discussionEn": "The abstract does not specify simulation vs. hardware setup, robot count, or exact F-score values (inferred: outcomes may depend on individual detector noise models and communication constraints).",
+    "abstractJa": "マルチロボットシステムの実世界における重要な応用の一つはマルチロボット巡回（MRP）であり、ロボットは一定間隔で領域を巡回する活動を実行しなければならない。MRPの動機には、セキュリティ上の脅威となり得る異常の検知が含まれる。MRPアルゴリズムは開発面である程度の成熟を示しているものの、検知された異常の集団的知覚を活用してセキュリティ点検の場所の優先順位付けを行う能力という重要な潜在的利点は未検討のまま残されている。これは、個々のロボットレベルでのノイズを含む異常検知が、異常が真に存在する可能性が高いかどうかのグループレベルでの合意形成によって補償され得るためである。本研究では、局所的なペアワイズ通信と定足数閾値を介して環境知覚の合意に達するという追加目的を与えた場合における、未改変のアイドル時間ベース巡回アルゴリズムの性能を検証する。一般に、創発的な通信ネットワークのより高い結合度で測られるロボットの物理的混合を促進するMRPアルゴリズムは、より速く合意に達することがわかった。しかし、異常検知にノイズが存在する場合には、グループレベルのF値で測定される偽陽性検知の拡散を抑制するため、より中程度（制約された）結合度レベルの方が望ましい。これらの知見は、ユーザーによるMRPアルゴリズムの選択や今後のアルゴリズム開発に指針を与えるものである。",
+    "nextReads": [
+      {
+        "label": "Multi-Robot Patrolling: A Survey of Algorithms and Performance Metrics",
+        "id": null
+      },
+      {
+        "label": "Decentralized Collective Perception and Consensus in Swarm Robotics",
+        "id": null
+      },
+      {
+        "label": "Best-of-n Collective Decision-Making in Multi-Robot Systems",
+        "id": null
+      }
+    ]
+  }
+}

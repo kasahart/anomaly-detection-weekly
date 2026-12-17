@@ -1,0 +1,280 @@
+{
+  "2503.02995v1": {
+    "titleJa": "リカレンスプロットを活用した高インピーダンス故障の同定",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "中圧配電網における高インピーダンス故障（HIF）を検知するため、三相差動電流のウェーブレット係数をリカレンス行列へ変換し、2段階の木構造分類器で内部故障とHIFを識別する手法を提案している。",
+    "whatEn": "This paper proposes a two-stage classification framework using wavelet coefficients of 3-phase differential currents converted into recurrence plots to detect High Impedance Faults (HIFs) in medium voltage distribution networks.",
+    "novel": "著者らは、三相差動電流のウェーブレット特徴をリカレンスプロット（リカレンス行列）へ変換して非線形・過渡特性を抽出し、1段目で内部故障を識別して2段目でHIFを他内部故障から分離する体系的フレームワークを提示している。",
+    "novelEn": "The authors integrate wavelet-transformed 3-phase differential currents with recurrence matrix analysis inside a two-stage classifier separating internal faults and HIFs.",
+    "method": "PSCAD/EMTDCで模擬した内部故障（HIF含む）、外部故障、正常状態に対し、三相差動電流からウェーブレット係数を用いて特徴抽出してリカレンス行列に変換し、第1段階で内部故障を識別し第2段階でHIFを他の内部故障と区別する木構造分類器を適用する。",
+    "methodEn": "Wavelet coefficients of 3-phase differential currents are converted into recurrence matrices; a two-stage tree-based classifier first detects internal faults and then isolates HIFs from other internal faults.",
+    "validation": "Random ForestおよびDecision Treeが優れた性能を示し、第1段階で99.24%、第2段階で98.26%の精度を達成したと報告されている。",
+    "validationEn": "Tree-based classifiers (Random Forest and Decision Tree) are reported to achieve 99.24% accuracy in stage one and 98.26% in stage two.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、検証がPSCAD/EMTDCによるシミュレーションデータ（計2,190ケース）に基づいており、実配電線フィールド計測データでの検証有無は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, evaluation relies on PSCAD/EMTDC simulations rather than field measurements from live distribution networks.",
+    "abstractJa": "本論文は、リカレンスプロットと機械学習を用いて中圧配電網における高インピーダンス故障（HIF）を検知するための体系的アプローチを提示する。まず、PSCAD/EMTDCソフトウェアを用いて300件のHIFを含む1,150件の内部故障、1,000件の外部故障、および40件の正常状態をシミュレーションする。ウェーブレット係数を用いて三相差動電流から主要特徴を抽出し、それらをリカレンス行列（recurrence matrices）に変換する。第1分類段階が内部故障を識別し、第2段階がHIFを他の内部故障と区別する多段階分類フレームワークが採用される。このフレームワークは精度、適合率、再現率、およびF1スコアを用いて評価される。特にRandom ForestおよびDecision Treeといった木構造ベース分類器が優れた性能を達成し、第1段階で99.24%、第2段階で98.26%の精度を記録した。結果は、配電網における故障検知のためにリカレンス解析と機械学習を統合することの有効性を実証している。",
+    "nextReads": [
+      {
+        "label": "High Impedance Fault Detection in Distribution Systems: A Review (2020)",
+        "id": null
+      },
+      {
+        "label": "Power System Fault Diagnosis with Quantum Computing and Efficient Gate Decomposition (2024)",
+        "id": "2401.09800v1"
+      },
+      {
+        "label": "Recurrence Plots for the Analysis of Complex Systems (2007)",
+        "id": null
+      }
+    ]
+  },
+  "2503.02800v3": {
+    "titleJa": "RAAD-LLM：LLMとRAG統合を用いた適応的異常検知",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RAAD-LLM",
+    "datasets": [
+      "SKAB"
+    ],
+    "what": "データ疎性や運転条件の変化が生じる産業予知保全（PdM）において、特定データセットへのファインチューニングなしにドメイン知識を取り込み正常状態の理解を動的更新できる、LLMとRAGを統合した適応的異常検知フレームワークRAAD-LLMを提案している。",
+    "whatEn": "This paper presents RAAD-LLM, an adaptive time-series anomaly detection framework integrating Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG) for predictive maintenance without dataset-specific fine-tuning.",
+    "novel": "著者らは、検索拡張生成（RAG）でドメイン固有知識を活用してファインチューニング不要で時系列異常検知を強化する点、正常運転条件の理解を動的に更新する適応機構、および時系列入力への意味情報付与による工場オペレータとの協調的意思決定を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating RAG with LLMs for fine-tuning-free time-series anomaly detection that dynamically updates normal baselines and enriches input series semantically for operator collaboration.",
+    "method": "大規模言語モデル（LLM）に検索拡張生成（RAG）を統合してドメイン固有知識を取り込み、データセット固有のファインチューニングを行わずに正常運転条件の認識を動的に調整しながら時系列の異常検知を行う。",
+    "methodEn": "RAAD-LLM pairs an LLM with Retrieval-Augmented Generation (RAG) to inject domain knowledge and dynamically adapt its understanding of normal operating conditions without fine-tuning.",
+    "validation": "プラスチック製造工場の実世界データおよびSkoltech Anomaly Benchmark（SKAB）で検証し、実世界データセットにおいて従来モデル比で精度を70.7%から88.6%へ大きく向上させたと報告されている。",
+    "validationEn": "Validated on a real-world plastics manufacturing plant and the Skoltech Anomaly Benchmark (SKAB), RAAD-LLM is reported to boost accuracy from 70.7% to 88.6% on the plant dataset.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、推論としてLLMとRAGの呼び出しに伴う推論レイテンシや、高頻度ストリーミング時系列データに対するスケーラビリティの詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; LLM/RAG inference latency and throughput under high-frequency streaming telemetry are not detailed.",
+    "abstractJa": "複雑な産業環境における異常検知は、特にデータの疎性と進化する運転条件を特徴とする文脈において特有の課題を突きつける。そのような環境における予知保全（PdM）は、適応的かつ転移可能であり、ドメイン固有の知識を統合できる方法論を要求する。本論文では、検索拡張生成（RAG）と統合された大規模言語モデル（LLM）を活用する適応的異常検知のための新しいフレームワークRAAD-LLMを提示する。このアプローチは前述のPdMの課題に対処する。ドメイン固有の知識を効果的に利用することにより、RAAD-LLMは特定のデータセットでのファインチューニングを必要とせずに時系列データにおける異常検知を強化する。このフレームワークの適応機構により、正常な運転条件に対する理解を動的に調整し、それによって検知精度を高めることが可能となる。プラスチック製造工場での実世界応用およびSkoltech Anomaly Benchmark（SKAB）を通じてこの方法論を検証する。結果は、実世界データセットにおける精度が我々の従来モデルの70.7%から88.6%へ上昇するなど、大幅な改善を示している。入力系列データに意味情報を付与できるようにすることで、RAAD-LLMはモデルと工場オペレータ間のより協調的な意思決定を促進するマルチモーダル機能を組み込んでいる。全体として、我々の知見はPdMにおける異常検知手法を革新し、様々な産業にわたる異常検知の実装方法にパラダイムシフトをもたらし得るRAAD-LLMの能力を裏付けている。",
+    "nextReads": [
+      {
+        "label": "Enhancing Cybersecurity in Critical Infrastructure with LLM-Assisted Explainable IoT Systems (2025)",
+        "id": "2503.03180v1"
+      },
+      {
+        "label": "Explainable Predictive Maintenance: A Survey of Current Methods, Challenges and Opportunities (2024)",
+        "id": "2401.07871v1"
+      },
+      {
+        "label": "SKAB: Skoltech Anomaly Benchmark (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2503.02691v1": {
+    "titleJa": "エッジベース視覚異常検知のためのメモリ効率的な継続学習",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PaSTe",
+    "datasets": [],
+    "what": "計算資源とメモリが制約されたエッジデバイス上で動的データ分布に適応する視覚異常検知の継続学習（CLAD）を実現するため、軽量手法PaSTeと圧縮リプレイ（Compressed Replay）技術の有効性を検証している。",
+    "whatEn": "This paper investigates edge-based Continual Learning for Visual Anomaly Detection (CLAD), showing that the lightweight PaSTe architecture paired with Compressed Replay boosts pixel F1 by 10% while cutting memory overhead up to 91.5%.",
+    "novel": "著者らは、エッジ向け視覚異常検知手法PaSTeを継続学習（CLAD）文脈で初めて検証し、STFPMより軽量でありながらピクセルF1を10%向上させる点と、PaSTeの構造を活かした圧縮リプレイにより従来リプレイ比で最大91.5%のメモリ削減を達成した点を主張している。",
+    "novelEn": "The authors present an edge CLAD investigation showing PaSTe outperforms STFPM by 10% in pixel F1 while supporting Compressed Replay techniques that reduce memory overhead by up to 91.5%.",
+    "method": "低メモリ消費の教師生徒特徴ピラミッド整合手法STFPMとエッジ特化型軽量手法PaSTeをベースに、過去タスク知識を保持するリプレイ手法および特徴を圧縮保存する圧縮リプレイ（Compressed Replay）を組み合わせて継続学習を行う。",
+    "methodEn": "Evaluating STFPM and the lightweight PaSTe architecture with Replay, the authors leverage PaSTe's structure to apply Compressed Replay for incremental visual anomaly detection on edge devices.",
+    "validation": "PaSTeはReplay併用時にSTFPM比でピクセルF1性能を10%改善し、Compressed Replay技術により従来STFPM用Replayと比較してメモリオーバーヘッドを最大91.5%削減できることが実証されたと報告されている。",
+    "validationEn": "Results show PaSTe with Replay improves pixel F1 by 10% over STFPM and Compressed Replay cuts memory overhead by up to 91.5%, proving feasibility on resource-constrained edge devices.",
+    "discussion": "アブストラクトには具体的な制約事項や個別ベンチマークデータセット名の記載はなく、推論としてリプレイ用バッファが全く使えない環境（リプレイフリー継続学習）や破局的忘却の長期ステップ挙動はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations or benchmark dataset names; behavior under replay-free settings or long sequences of incremental tasks is not detailed.",
+    "abstractJa": "視覚異常検知（VAD）は、コンピュータビジョンにおいて多数の実世界応用を持つ重要なタスクである。しかし、これらのモデルをエッジデバイスに展開することは、計算資源およびメモリ資源の制約といった大きな課題を伴う。さらに、実世界設定における動的なデータ分布は継続的なモデル適応を必要とし、限られた資源下での展開を一層複雑にしている。これらの課題に対処するため、我々はエッジデバイス上の視覚異常検知のための継続学習（CLAD）問題に関する新しい調査を提示する。エッジデバイス上でのメモリフットプリントが小さいことからSTFPMアプローチを評価し、Replayアプローチと組み合わせた際に良好な性能を示すことを確認する。さらに、エッジ向けに特別設計されたものの継続学習の文脈ではまだ探求されていなかった最近提案の手法PaSTeの挙動を研究する。我々の結果は、PaSTeがSTFPMの軽量版であるだけでなく優れた異常検知性能も達成し、Replay技術との併用でF1ピクセル性能を10%向上させることを示している。特に、PaSTeの構造により一連の圧縮リプレイ（Compressed Replay）技術を用いたテストが可能となり、STFPMに対する従来のReplayと比較してメモリオーバーヘッドを最大91.5%削減した。本研究は、資源制約のあるエッジデバイス上でCLADシナリオにおいて逐次適応・学習するVADモデルを展開することの実現可能性を証明している。",
+    "nextReads": [
+      {
+        "label": "Student-Teacher Feature Pyramid Matching for Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "FedDyMem: Efficient Federated Learning with Dynamic Memory and Memory-Reduce for Unsupervised Image Anomaly Detection (2025)",
+        "id": "2502.21012v3"
+      },
+      {
+        "label": "Continual Learning for Anomaly Detection: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2503.02649v1": {
+    "titleJa": "ロータ故障を伴うクアッドロータの学習ベース受動的耐故障制御",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障耐性制御",
+    "taskEn": "Fault-Tolerant Control",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ロータ故障情報やコントローラ切り替えなしで正常から完全ロータ故障まで任意の単一ロータ故障に対処するクアッドロータ向け学習ベース受動的耐故障制御（PFTC）のため、故障検知と制御を統合したSelector-Controller構造を提案している。",
+    "whatEn": "This paper proposes a Selector-Controller policy network for learning-based passive fault-tolerant control (PFTC) of quadrotors, integrating fault detection and control across normal to complete single-rotor failure.",
+    "novel": "著者らは、故障検知モジュールと制御器を単一のSelector-Controller方策ネットワークに統合することでPFTCの多故障適応性と能動的耐故障制御（AFTC）の高い制御性能を両立し、RL・行動クローニング・教師あり故障学習のハイブリッドで訓練した点を主張している。",
+    "novelEn": "The authors claim novelty in unifying a fault detection module and controller into a Selector-Controller network trained via a hybrid of reinforcement learning, behavior cloning, and supervised fault learning.",
+    "method": "故障検知モジュールとコントローラを統合したSelector-Controllerネットワーク構造を構築し、強化学習（RL）、行動クローニング（BC）、および故障情報を用いた教師あり学習を相乗させたハイブリッドフレームワークで方策ネットワークを訓練する。",
+    "methodEn": "A unified Selector-Controller policy network combining fault detection and control is trained using a hybrid framework of reinforcement learning, behavior cloning, and supervised learning with fault information.",
+    "validation": "広範なシミュレーションおよび実機実験により、最先端のPFTCおよびAFTCアプローチと比較して故障応答速度と位置追従性能の大幅な向上が実証されたと報告されている。",
+    "validationEn": "Extensive simulations and real-world experiments are reported to validate significant gains in fault response speed and position tracking over SOTA PFTC and AFTC methods.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、対象が単一ロータ故障（normalからcomplete failureまで）であり複数ロータ同時故障や定量的比較数値の詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; scope is described for arbitrary single-rotor failures, with multi-rotor failure handling and exact numerical metrics not detailed.",
+    "abstractJa": "本論文は、いかなるロータ故障情報もコントローラ切り替えも必要とせずに、無故障から完全なロータ故障までの範囲を含む任意の単一ロータ故障に対処できる、クアッドロータのための学習ベース受動的耐故障制御（PFTC）手法を提案する。ロータ故障を外乱として扱い複数の故障シナリオに対して単一のコントローラに頼る既存手法とは異なり、我々のアプローチは新しいSelector-Controllerネットワーク構造を導入する。このアーキテクチャは故障検知モジュールとコントローラを統合された単一の方策ネットワークへと組み込み、PFTCの複数故障シナリオへの適応性と能動的耐故障制御（AFTC）の優れた制御性能を効果的に両立させる。性能を最適化するため、方策ネットワークは強化学習（RL）、行動クローニング（BC）、および故障情報を用いた教師あり学習を相乗させるハイブリッドフレームワークを用いて訓練される。広範なシミュレーションおよび実世界実験が提案手法を検証しており、最先端のPFTCおよびAFTCアプローチと比較して故障応答速度および位置追従性能における大幅な改善を実証している。",
+    "nextReads": [
+      {
+        "label": "World Models for Anomaly Detection during Model-Based Reinforcement Learning Inference (2025)",
+        "id": "2503.02552v1"
+      },
+      {
+        "label": "Fault-Tolerant Control for Quadrotors: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Reinforcement Learning for Quadrotor Control under Rotor Failure (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2503.02552v1": {
+    "titleJa": "モデルベース強化学習推論中の異常検知のための世界モデル",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "学習ベース制御器の実世界展開における安全性と信頼性を確保するため、モデルベース強化学習（MBRL）の世界モデルを推論時にも活用して予測と実システム挙動の乖離を連続監視する異常検知手法を提案している。",
+    "whatEn": "This paper leverages world models from Model-Based Reinforcement Learning during inference to monitor discrepancies between predicted and observed system behavior for task-agnostic safety anomaly detection.",
+    "novel": "著者らは、学習段階にとどまらず展開後の推論時にも世界モデルによる状態空間の予測誤差監視を行い、タスク固有知識なしで緊急停止等の安全措置を起動できる普遍的枠組みを実機クアッドコプターまで含めて実証した点を主張している。",
+    "novelEn": "The authors show that monitoring world-model prediction discrepancies at inference time provides task-agnostic anomaly detection—detecting geometry changes, gravity shifts, and unexpected forces on a real quadcopter.",
+    "method": "モデルベース強化学習（MBRL）で獲得した世界モデルの予測状態と実際の観測システム挙動との不一致（予測誤差）を推論時に継続監視し、誤差閾値を超えた場合に緊急停止等の適切な安全措置を発動する。",
+    "methodEn": "During inference, the system continuously compares world-model predictions against observed states; when discrepancies exceed an error threshold, safety actions such as emergency stops are triggered without task-specific knowledge.",
+    "validation": "ロボット制御のシミュレーション実験で局所ロボット形状や重力加速度の変化を認識でき、さらにアジャイル・クアッドコプターを用いた実世界実験で機体に作用する予期せぬ外力を検知できたと報告されている。",
+    "validationEn": "Simulated robot control tasks and real-world agile quadcopter experiments are reported to detect changes in robot geometry, gravity magnitude, and unexpected external forces.",
+    "discussion": "アブストラクトには具体的な制約事項や誤差閾値の設定方法・定量指標（検知遅延や誤報率等）の記載はなく、世界モデル自体のモデル化誤差と真の環境異常を区別する感度の詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, threshold selection details, or quantitative false-alarm/latency metrics.",
+    "abstractJa": "学習ベースのコントローラは、その安全性と信頼性への懸念から実世界アプリケーションから意図的に除外されることが多い。我々は、モデルベース強化学習（MBRL）における最先端の世界モデル（world models）を学習フェーズを超えて活用し、展開された方策が十分に熟知している状態空間の領域内でのみ動作することを保証する方法を探求する。これは、推論中に世界モデルの予測と観測されたシステム挙動との間の乖離を継続的に監視することによって達成される。誤差閾値を超えた場合には、緊急停止などの適切な措置を起動することが可能となる。これはタスク固有の知識を一切必要とせず、したがって普遍的に適用可能である。確立されたロボット制御タスクにおけるシミュレーション実験は本手法の有効性を示しており、局所的なロボット形状の変化や大域的な重力加速度の大きさの変化を認識している。アジャイル・クアッドコプターを用いた実世界実験は、機体に作用する予期せぬ力を検知することでこのアプローチの利点をさらに実証している。これらの結果は、新しく不利な条件下であっても、本来は予測困難な学習ベースコントローラの安全で信頼性の高い運用がいかに達成できるかを示している。",
+    "nextReads": [
+      {
+        "label": "Learning-Based Passive Fault-Tolerant Control of a Quadrotor with Rotor Failure (2025)",
+        "id": "2503.02649v1"
+      },
+      {
+        "label": "Dream to Control: Learning Behaviors by Latent Imagination (2020)",
+        "id": null
+      },
+      {
+        "label": "Safe Reinforcement Learning: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2503.02506v1": {
+    "titleJa": "ラベルシフト下における頑健なマルチソースドメイン適応",
+    "domain": "general",
+    "setting": null,
+    "task": "ドメイン適応",
+    "taskEn": "Domain Adaptation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ラベルシフトとデータ汚染の異質性を含む多クラス分類問題における教師なしマルチソースドメイン適応（MSDA）に向けて、外れ値検出技術に着想を得た精緻化手順を備えたドメイン重み付き経験リスク最小化フレームワークを提案している。",
+    "whatEn": "This paper proposes a domain-weighted empirical risk minimization framework with an outlier-detection-inspired refinement procedure for robust multi-source domain adaptation under label shift and data contamination.",
+    "novel": "著者らは、ターゲットドメインのクラス比率を頑健に推定するために外れ値検出技術に着想を得た精緻化ステップをドメイン重み付き経験リスク最小化へ組み込み、有限標本誤差界の理論解析も与えた点を主張している。",
+    "novelEn": "The authors claim novelty in adding an outlier-detection-inspired refinement procedure to domain-weighted empirical risk minimization for target class-proportion estimation, supported by finite-sample error bounds.",
+    "method": "複数のラベル付きソースドメインからラベルなしターゲットドメインのクラス比率を頑健に推定するため、外れ値検出に着想を得た精緻化手順を組み込んだドメイン重み付き経験リスク最小化（ERM）を用い、推定クラス比率に基づいて頑健なターゲット分類器を構築する。",
+    "methodEn": "The method estimates target class proportions via domain-weighted empirical risk minimization coupled with an outlier-detection-inspired refinement step, then constructs robust target classifiers.",
+    "validation": "有限標本誤差界に関する理論解析により精緻化ステップの改善効果を示し、数値シミュレーションおよび実データ応用で提案手法の優位性を実証したと報告されている。",
+    "validationEn": "Theoretical finite-sample error bounds, numerical simulations, and real-data applications are reported to demonstrate the superiority of the proposed approach.",
+    "discussion": "アブストラクトには具体的な制約事項や個別データセット名・定量数値の記載はなく、推論として全ソースドメインのラベル空間がターゲットドメインと一致している（クローズドセット）前提が置かれている。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark names, or numerical scores; by inference, it assumes a shared closed-set category space across sources and target.",
+    "abstractJa": "データ量が増大し続けるにつれ、複数のソースからデータを集約することがますます一般的になっている。モデル学習のために複数のソースを活用することで、通常はテストデータセットにおける予測性能が向上する。教師なしマルチソースドメイン適応は、ソースドメインからのラベル付きサンプルを用いることでターゲットドメインにおけるラベルなしサンプルのラベルを予測することを目的としている。本研究は、ラベルシフトとデータ汚染の異質性に対する多カテゴリ分類問題のための頑健なマルチソースドメイン適応に焦点を当てる。ターゲットドメインのクラス比率を頑健に推定するためのドメイン重み付き経験リスク最小化フレームワークを調査する。外れ値検出技術に着想を得て、このフレームワーク内に精緻化手順を提案する。推定されたクラス比率を用いて、ターゲットドメイン向けの頑健な分類器を構築することができる。理論的には、ドメイン重み付き経験リスク最小化の有限標本誤差界を研究し、精緻化ステップによる改善を強調する。数値シミュレーションおよび実データ応用により、提案手法の優位性を実証している。",
+    "nextReads": [
+      {
+        "label": "When Unsupervised Domain Adaptation meets One-class Anomaly Detection (2025)",
+        "id": "2502.21022v3"
+      },
+      {
+        "label": "Detecting and Correcting for Label Shift with Black Box Predictors (2018)",
+        "id": null
+      },
+      {
+        "label": "Multi-Source Domain Adaptation: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2503.02424v2": {
+    "titleJa": "汎用異常検知のための単一画像内における内在的正常プロトタイプの探求",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "INP-Former",
+    "datasets": [
+      "MVTec-AD",
+      "VisA",
+      "Real-IAD"
+    ],
+    "what": "学習セットの外部正常参照画像との位置・外観ズレによる精度低下を回避するため、テスト画像自体から直接「内在的正常プロトタイプ（INPs）」を抽出して正常トークンのみを再構成する汎用異常検知手法INP-Formerを提案している。",
+    "whatEn": "This paper proposes INP-Former, which extracts Intrinsic Normal Prototypes (INPs) directly from the test image itself rather than external training references, guiding reconstruction for single-class, multi-class, few-shot, and zero-shot AD.",
+    "novel": "著者らは、異常画像内にもテスト画像と同一条件下で整合した有用な正常情報が残っている点に着目し、正常トークンの線形結合からINPsを抽出するINP Extractor、INP Coherence Loss、INP-Guided Decoder、およびSoft Mining Lossを統合した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in extracting Intrinsic Normal Prototypes directly from each test image via an INP Extractor and INP Coherence Loss, driving an INP-Guided Decoder trained with a Soft Mining Loss.",
+    "method": "正常トークンを線形結合してテスト画像から直接INPsを抽出するINP Extractorと、INPsがテスト画像の正常性を忠実に表すよう制約するINP Coherence Lossを導入し、それらでINP-Guided Decoderを誘導して正常トークンのみ再構成させ再構成誤差を異常スコアとする。また学習時に困難サンプルを優先するSoft Mining Lossを用いる。",
+    "methodEn": "INP-Former linearly combines normal tokens via an INP Extractor regularized by an INP Coherence Loss to obtain test-image INPs, guides an INP-Guided Decoder to reconstruct only normal tokens, and uses a Soft Mining Loss during training.",
+    "validation": "MVTec-AD、VisA、およびReal-IADにおけるシングルクラス、マルチクラス、フューショットADの各タスクで最先端性能を達成し、さらにゼロショットAD能力も示すことが報告されており、コードも公開されている。",
+    "validationEn": "INP-Former is reported to achieve SOTA across single-class, multi-class, and few-shot AD on MVTec-AD, VisA, and Real-IAD while exhibiting zero-shot capability, with code publicly available.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、推論として画像の大半を異常領域が占める極端な欠陥（テスト画像内に十分な正常トークンが残らない場合）でのINP抽出の限界が想定される。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, extracting reliable INPs from a single test image assumes anomalies remain localized so sufficient normal tokens exist.",
+    "abstractJa": "異常検知（AD）は産業検査において不可欠であるが、既存手法は通常、テスト画像を学習セットからの正常参照と「比較」することに依存している。しかし、外観や位置の変動によりこれら参照とテスト画像との整列が複雑になり、検知精度が制限されることが多い。我々は、ほとんどの異常が局所的な変動として現れること、すなわち異常画像内であっても貴重な正常情報が残っていることを観察した。この情報は異常と同一の画像に由来するため有用であり、異常とより良く整合し得る。したがって、学習セットからの外部正常性に依存するのではなく、テスト画像から直接Intrinsic Normal Prototypes（INP）を抽出する新しい手法INP-Formerを提案する。具体的には、正常トークンを線形結合してINPを表現するINP Extractorを導入する。さらに、INPがテスト画像の正常性を忠実に表現できるようにINP Coherence Lossを提案する。続いてこれらのINPはINP-Guided Decoderを誘導して正常トークンのみを再構成させ、再構成誤差が異常スコアとして機能する。加えて、学習中に最適化が困難なサンプルを優先するためのSoft Mining Lossを提案する。INP-FormerはMVTec-AD、VisA、およびReal-IADにわたるシングルクラス、マルチクラス、およびフューショットADタスクにおいて最先端性能を達成し、汎用的で普遍的なADソリューションとしての地位を確立している。注目すべきことに、INP-Formerはある程度のゼロショットAD能力も実証している。コードは https://github.com/luow23/INP-Former で公開されている。",
+    "nextReads": [
+      {
+        "label": "UniAD: A Unified Model for Multi-class Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Dinomaly: The Less Is More Philosophy in Multi-Class Unsupervised Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "ClipSAM: CLIP and SAM Collaboration for Zero-Shot Anomaly Segmentation (2024)",
+        "id": "2401.12665v2"
+      }
+    ]
+  },
+  "2503.02234v1": {
+    "titleJa": "時間再帰差分ネットワークに基づく予測を用いた非定常映像における異常検知",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "空撮リモートセンシング映像など時間的に特徴統計が変化する非定常映像の異常検知において、時間再帰差分ネットワークによる予測と自己回帰移動平均（ARMA）推定を組み合わせた手法を提案している。",
+    "whatEn": "This paper addresses non-stationarity in video anomaly detection (such as aerial remote-sensing videos) using a time-recursive differencing network followed by autoregressive moving average estimation.",
+    "novel": "著者らは、既存の再構成・予測型映像異常検知モデルがほとんど明示的に扱ってこなかった映像データの「非定常性」に対し、時間再帰差分ネットワークと自己回帰移動平均推定の併用によって対処する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in explicitly addressing time-varying non-stationarity in video anomaly detection via a time-recursive differencing prediction network paired with ARMA estimation.",
+    "method": "単純なオプティカルフローベースの映像特徴量を入力とし、時間再帰差分ネットワークを用いて映像の非定常性に対処しながら予測を行い、続いて自己回帰移動平均（ARMA）推定を適用して異常検知を行う。",
+    "methodEn": "Operating on optical-flow video features, a time-recursive differencing network handles temporal non-stationarity during prediction, followed by autoregressive moving average estimation.",
+    "validation": "3つの空撮映像データセットと2つの標準異常検知映像データセットでEER、AUC、およびROC曲線に基づく定性的・定量的評価を実施し、最先端手法を含む複数既存手法に対する優位性が示されたと報告されている。",
+    "validationEn": "Qualitative and quantitative comparisons (EER, AUC, ROC) across three aerial and two standard video anomaly datasets are reported to outperform existing state-of-the-art methods.",
+    "discussion": "アブストラクトには具体的な制約事項や個別データセット名・数値スコアの記載はなく、推論として単純なオプティカルフロー特徴への依存が複雑な意味的異常や静止画的異常の検知を制約する可能性が考えられる。",
+    "discussionEn": "The abstract does not explicitly state limitations, dataset names, or numerical scores; by inference, relying on simple optical-flow features may limit sensitivity to non-motion semantic anomalies.",
+    "abstractJa": "空撮リモートセンシングを通じて撮影されたものを含むほとんどの映像は、時間とともに変化する特徴統計量を持つという点で本質的に非定常である。映像異常検知のための洗練された再構成および予測モデルが存在するものの、非定常性の効果的な処理が明示的に検討されることは稀であった。本論文では、時間再帰差分ネットワーク（time-recursive differencing network）を用いた予測に続いて自己回帰移動平均推定を行うことで映像異常検知を実行することを提案する。差分ネットワークは、異常検知中の映像データにおける非定常性を効果的に処理するために採用されている。予測プロセスに焦点を当て、単純なオプティカルフローベースの映像特徴量を考慮し、3つの空撮映像データセットと2つの標準的な異常検知映像データセット上で定性的および定量的な結果を生成することにより、提案アプローチの有効性を実証している。最先端手法を含むいくつかの既存手法とのEER、AUC、およびROC曲線に基づく比較は、提案アプローチの優位性を明らかにしている。",
+    "nextReads": [
+      {
+        "label": "Future Frame Prediction for Anomaly Detection — A New Baseline (2018)",
+        "id": null
+      },
+      {
+        "label": "Transformer Based Self-Context Aware Prediction for Few-Shot Anomaly Detection in Videos (2025)",
+        "id": "2503.00670v1"
+      },
+      {
+        "label": "AnyAnomaly: Zero-Shot Customizable Video Anomaly Detection with LVLM (2025)",
+        "id": "2503.04504v4"
+      }
+    ]
+  }
+}

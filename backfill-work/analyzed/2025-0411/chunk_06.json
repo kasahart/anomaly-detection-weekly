@@ -1,0 +1,213 @@
+{
+  "2504.03342v1": {
+    "titleJa": "EOOD：エントロピーに基づく分布外検知",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "EOOD",
+    "datasets": [],
+    "what": "OODサンプルに対する深層ニューラルネットワーク（DNN）の過信に対処するため、分布内（ID）と擬似OODサンプルの情報流差異が最も顕著なネットワークブロックを特定し、その条件付きエントロピーをOOD確信度スコアとするフレームワークEOODを提案した研究。",
+    "whatEn": "This paper proposes Entropy-based Out-Of-distribution Detection (EOOD), which identifies the DNN block exhibiting the largest ID-versus-pseudo-OOD information flow divergence and scores OOD inputs via conditional entropy at that block.",
+    "novel": "著者らは、IDデータとOODデータでDNN内部の情報流が異なる点に着目し、IDサンプルと擬似OODサンプルを用いて情報流差異が最も明確な特定ブロックを選択した上でその条件付きエントロピーをOODスコアとして用いる点を新規性としている。",
+    "novelEn": "The authors claim novelty in pinpointing the specific intermediate DNN block with maximal ID-versus-pseudo-OOD information flow discrepancy and computing block-level conditional entropy as the OOD confidence score.",
+    "method": "分布内（ID）サンプルと擬似OOD（pseudo-OOD）サンプルの双方を用いてDNN内部の情報流差異がより顕著に現れる特定ブロックをまず同定し、次にその選択されたブロックにおける条件付きエントロピーを算出してOOD確信度スコアとして利用する。",
+    "methodEn": "EOOD uses ID and pseudo-OOD samples to locate the DNN block where ID and OOD information flows diverge most strongly, then computes conditional entropy on that selected block as the OOD detection score.",
+    "validation": "多様なIDおよびOOD設定にわたる包括的実験により、EOODが分布外検知で有効に機能し既存の最先端手法を上回る優位性を示したと報告している。",
+    "validationEn": "Comprehensive experiments across varied ID and OOD benchmarks demonstrate EOOD's effectiveness and superiority over state-of-the-art OOD detectors.",
+    "discussion": "アブストラクトには評価に用いた具体的データセット名・バックボーン構造、擬似OODサンプルの生成方法、およびAUROC・FPR95等の定量数値や計算オーバーヘッドの詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify the ID/OOD datasets, backbone networks, pseudo-OOD generation mechanism, or quantitative AUROC/FPR95 scores.",
+    "abstractJa": "深層ニューラルネットワーク（DNN）は、分布外（OOD）サンプルに遭遇した際に過剰な確信度を示すことが多く、実展開における大きな課題となっている。DNNは分布内（ID）データセット上で訓練されるため、DNNを通過するIDサンプルの情報流（information flow）は必然的にOODサンプルの情報流とは異なる。本論文では、エントロピーに基づく分布外検知（EOOD）フレームワークを提案する。EOODはまず、IDサンプルと擬似OOD（pseudo-OOD）サンプルの双方を用いて、IDサンプルとOODサンプルの間の情報流の差異がより顕著に現れる特定のブロックを特定する。次に、選択されたブロック上の条件付きエントロピーをOOD確信度スコアとして計算する。様々なIDおよびOOD設定にわたって実施された包括的な実験により、OOD検知におけるEOODの有効性と最先端手法に対する優位性が実証された。",
+    "nextReads": [
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "ITP: Instance-Aware Test Pruning for Out-of-Distribution Detection (2024)",
+        "id": "2412.12566v1"
+      }
+    ]
+  },
+  "2504.03306v1": {
+    "titleJa": "Multi-Flow：産業用異常検知のための多視点強化型正規化流",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Multi-Flow",
+    "datasets": [
+      "Real-IAD"
+    ],
+    "what": "単一視点では製品の全特性を捉えきれない実生産環境に向け、正規化流（Normalizing Flows）の厳密尤度推定を隣接視点間のクロスビュー・メッセージパッシング機構で拡張した多視点異常検知手法Multi-Flowを提案した研究。",
+    "whatEn": "This paper proposes Multi-Flow, extending normalizing flows with a cross-view message-passing scheme across neighboring camera views to improve exact-likelihood anomaly detection on Real-IAD.",
+    "novel": "著者らは、単一視点シナリオで優れた性能を示す正規化流がマルチビューデータ内の事前情報・視点間相関を活用できていなかったギャップを埋め、隣接視点間で情報を流通させるクロスビュー・メッセージパッシング付き多視点正規化流を構築した点を新規性としている。",
+    "novelEn": "The authors claim novelty in bridging single-view normalizing flows to multi-view industrial inspection by introducing a cross-view message-passing scheme that fuses information across neighboring views for enhanced exact likelihood estimation.",
+    "method": "正規化流ベースモデルを基盤とした新規マルチビューアーキテクチャを構築し、隣接する視点間で情報を交換・融合するクロスビュー・メッセージパッシング機構によって異なる視点間の情報を統合し、より高精度な厳密尤度推定により異常検知を行う。",
+    "methodEn": "Multi-Flow introduces a multi-view normalizing flow architecture with cross-view message passing between neighboring views to fuse multi-view context into exact likelihood estimation.",
+    "validation": "実世界の多視点産業データセットReal-IADにおける実証評価で、画像単位（image-wise）およびサンプル単位（sample-wise）の双方の異常検知タスクで既存ベースラインを上回り新たなSOTAを達成したと報告している。",
+    "validationEn": "Empirically validated on the real-world multi-view Real-IAD dataset, Multi-Flow sets a new state of the art, surpassing existing baselines on both image-wise and sample-wise anomaly detection.",
+    "discussion": "アブストラクトには画像単位・サンプル単位AUROC等の定量数値、異常箇所の局在化（pixel-level）性能、および視点数の増加やカメラ配置変動に対する計算コスト・ロバスト性の詳細は記載されていない。",
+    "discussionEn": "The abstract does not report quantitative AUROC/AP metrics, pixel-level localization performance, or computational scaling with varying view counts.",
+    "abstractJa": "性能の高い異常検知手法が数多く提案されるにつれ、単一視点（single-view）タスクの多くは比較的良好な水準まで解決されてきた。しかし、実世界の生産シナリオでは単一の画像だけでは特性を完全に捉えられない複雑な工業製品が関与することが多い。正規化流（normalizing flow）に基づくアプローチは単一カメラシナリオでは既に良好に機能するものの、現在は多視点（multi-view）データに含まれる事前情報を活用していない。我々はこれらのフローベースモデルを強固な基盤として用いることでこのギャップを埋めることを目指し、新規な多視点異常検知手法Multi-Flowを提案する。Multi-Flowは新規なマルチビューアーキテクチャを採用しており、その厳密尤度推定（exact likelihood estimation）は異なる視点間の情報を融合することによって強化される。このために、隣接する視点間で情報が流れるようにする新しいクロスビュー・メッセージパッシング（cross-view message-passing）スキームを提案する。実世界の多視点データセットReal-IAD上で実証検証を行い、画像単位（image-wise）およびサンプル単位（sample-wise）の双方の異常検知タスクにおいて現行ベースラインを上回り、新たな最先端に到達した。",
+    "nextReads": [
+      {
+        "label": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "CFLOW-AD: Real-Time Unsupervised Anomaly Detection with Localization via Conditional Normalizing Flows (2022)",
+        "id": null
+      },
+      {
+        "label": "FlowCLAS: Enhancing Normalizing Flow Via Contrastive Learning For Anomaly Segmentation (2024)",
+        "id": "2411.19888v2"
+      }
+    ]
+  },
+  "2504.03229v1": {
+    "titleJa": "機械振動データにおける故障検知と重大度推定のためのロバストな手法",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Detection & Severity Estimation",
+    "proposedMethod": null,
+    "datasets": [
+      "IMS"
+    ],
+    "what": "機械システムの予知保全に向け、Temporal Graph Convolutional Network（T-GCN）で空間・時間依存性を捉えて状態予測を行い、異常スコアの平均と標準偏差に基づく新たな故障重大度指標でスコア変動を抑えた連続的重大度推定を行う手法を提案した研究。",
+    "whatEn": "This paper uses a Temporal Graph Convolutional Network (T-GCN) for multivariate vibration prediction and introduces a fault severity index based on the mean and standard deviation of anomaly scores for stable severity estimation on IMS bearing and fanjet datasets.",
+    "novel": "著者らは、異常スコアの激しい変動が故障重大度推定の精度を損なう課題に対し、T-GCNによる変動運転条件下での時空間状態予測と、異常スコアの平均・標準偏差から連続的で信頼性の高い指標を算出する新規故障重大度指標を組み合わせた点を新規性としている。",
+    "novelEn": "The authors claim novelty in pairing T-GCN spatiotemporal vibration prediction with a fault severity index derived from the mean and standard deviation of anomaly scores to suppress abrupt score fluctuations.",
+    "method": "Temporal Graph Convolutional Network（T-GCN）モデルにより多変量時系列データの変数間の空間的・時間的依存関係を捉えて変化する運転条件下の将来状態を予測し、得られた異常スコアの平均と標準偏差に基づく故障重大度指標を算出して連続的かつ安定した重大度評価を行う。",
+    "methodEn": "A Temporal Graph Convolutional Network (T-GCN) models spatiotemporal dependencies across vibration channels to forecast states, and a severity index computed from the mean and standard deviation of anomaly scores yields smooth fault progression tracking.",
+    "validation": "公開されているIMS軸受データセットおよびファンジェット電動推進システムから収集した実験データセットの2つで検証し、異常スコアの急激な変動と不整合を大幅に低減することを実証したと報告している。",
+    "validationEn": "Validated on the open IMS bearing dataset and experimental data from a fanjet electric propulsion system, the method significantly reduces abrupt fluctuations and inconsistencies in anomaly scores.",
+    "discussion": "アブストラクトには定量的な予知精度・早期故障検知時間・重大度単調性スコアや比較ベースラインモデル名、およびグラフ構造構築手順やT-GCNの訓練条件の詳細は記載されていない。",
+    "discussionEn": "The abstract does not report quantitative severity monotonicity/lead-time metrics, baseline comparisons, or details on how the sensor graph adjacency matrix and T-GCN training splits are constructed.",
+    "abstractJa": "本論文は、機械システムの予知保全を強化するために、多変量時系列データにおける故障検知と重大度推定のためのロバストな手法を提案する。変数間の空間的および時間的依存関係の双方を捉えるためにTemporal Graph Convolutional Network（T-GCN）モデルを使用する。これにより、変動する運転条件下での正確な将来状態予測が可能となる。故障重大度推定の精度を低下させる異常スコアの変動という課題に対処するため、異常スコアの平均と標準偏差に基づく新規の故障重大度指標（fault severity index）を導入する。これにより、連続的で信頼性の高い重大度測定が生成される。公開されているIMS軸受データセットと、ファンジェット電動推進システムから収集されたデータの2つの実験データセットを用いて提案手法を検証した。結果は、提案手法が異常スコアの急激な変動や不整合を大幅に低減することを実証している。これは、安全性が重視されるアプリケーションにおける保守計画とリスク管理のためのより信頼できる基盤を提供するものである。",
+    "nextReads": [
+      {
+        "label": "T-GCN: A Temporal Graph Convolutional Network for Traffic Prediction (2019)",
+        "id": null
+      },
+      {
+        "label": "Remaining Useful Life Prediction and Fault Severity Assessment for Bearings (2022)",
+        "id": null
+      },
+      {
+        "label": "Explainable fault and severity classification for rolling element bearings using Kolmogorov-Arnold networks (2024)",
+        "id": "2412.01322v3"
+      }
+    ]
+  },
+  "2504.03793v1": {
+    "titleJa": "粒子加速器向けの展開可能な継続学習に向けた展望",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "継続学習",
+    "taskEn": "Continual Learning",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "数千台の機器を同期させる粒子加速器における異常検知や機械保護・制御のMLモデルが測定可能／不可パラメータの分布ドリフトにより長期運用に至れない課題に対し、継続学習（continual learning）技術の適用可能性と課題をレビューした展望論文。",
+    "whatEn": "This outlook paper reviews ML applications in particle accelerators (including anomaly detection and machine protection), analyzes why data distribution drifts block long-term deployment, and surveys continual learning strategies as a path forward.",
+    "novel": "著者らは、粒子加速器分野でMLソリューションの長期実運用を妨げているデータ分布ドリフトの要因を整理し、異常検知・予測診断・最適化制御の各領域において既存の継続学習技術がいかにモデル性能を維持できるかの適用機会と課題を体系的に提示した点を貢献としている。",
+    "novelEn": "The authors map key distribution-drift failure points across particle accelerator ML tasks—including anomaly detection and machine protection—and identify opportunities and challenges for deploying continual learning.",
+    "method": "粒子加速器における既存のML応用と分布ドリフトに起因する制約を議論した上で、既存の継続学習技術をレビューし、加速器でのデータ分布ドリフトに対処するための潜在的応用可能性と今後の課題を調査する。",
+    "methodEn": "The paper examines distribution-drift limitations in existing particle accelerator ML deployments and reviews continual learning methods to assess their suitability for long-term accelerator operations.",
+    "validation": "展望・レビュー論文であるため新規の実験や定量的性能評価は報告されておらず、加速器コミュニティにおける継続学習研究のロードマップ提示に焦点を当てている。",
+    "validationEn": "As an outlook and review paper, no new empirical experiments or quantitative metrics are reported.",
+    "discussion": "アブストラクトには対象とした具体的加速器施設名や個別の継続学習アルゴリズム間の比較実験結果は記載されていない。",
+    "discussionEn": "The abstract does not name specific accelerator facilities or provide quantitative continual-learning benchmark evaluations.",
+    "abstractJa": "粒子加速器は大電力かつ複雑な機械である。これらの機械の途切れない運転を確保するためには数千台の機器を同期させる必要があり、設計、最適化と制御、異常検知および機械保護を含む多くの課題への対処が求められる。近年の進展により、機械学習（ML）はより高度な予測診断（prognostics）、最適化、および制御を支援する可能性を秘めている。粒子加速器におけるいくつかの応用向けにMLベースのソリューションが開発されてきたものの、測定可能なパラメータおよび測定不可能なパラメータ双方の変化に起因する粒子加速器データの分布ドリフトのため、実展開に至ったのはごく一部であり、長期使用に至ったものはさらに少ない。本論文では、粒子加速器内で継続学習（continual learning）が分布ドリフト下でのMLモデル性能の維持を可能にする主要領域のいくつかを特定する。具体的には、まず粒子加速器における既存のML応用と分布ドリフトによるその限界について議論する。次に、既存の継続学習技術をレビューし、加速器におけるデータ分布ドリフトに対処するための潜在的応用を調査する。継続学習を適用する上での機会と課題を特定することで、本論文は新たな分野を切り開き、粒子加速器向けの展開可能な継続学習に向けたさらなる研究努力を触発することを目指す。",
+    "nextReads": [
+      {
+        "label": "Continual Learning in Industrial Processes and Scientific Facilities: A Review (2023)",
+        "id": null
+      },
+      {
+        "label": "Real-time Anomaly Detection at the L1 Trigger of CMS Experiment (2024)",
+        "id": "2411.19506v1"
+      },
+      {
+        "label": "Machine Learning for Particle Accelerators: Challenges and Opportunities (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2504.02999v1": {
+    "titleJa": "強化学習、変分オートエンコーダ、および能動学習を用いた時系列データにおける異常検知",
+    "domain": "timeseries",
+    "setting": "semi_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "データセンター・センサー網・金融などの時系列異常検知において手動パラメータ調整や新規異常タイプへの未適応を克服するため、LSTMを組み込んだ深層強化学習（DRL）、変分オートエンコーダ（VAE）、および能動学習を統合した手法を提案した研究。",
+    "whatEn": "This paper integrates Deep Reinforcement Learning (DRL), a Variational Autoencoder (VAE), LSTM sequence modeling, and Active Learning to detect novel anomaly classes in time series with minimal labeled data.",
+    "novel": "著者らは、手動の閾値・パラメータ調整を排し最小限のラベル付きデータのみで新たな異常クラスを継続的に学習できるよう、LSTM付き時系列モデリング上でDRL・VAE・能動学習を統合した点を新規性としている。",
+    "novelEn": "The authors claim novelty in combining DRL, VAE, LSTM, and Active Learning to eliminate manual parameter tuning and adapt to new time-series anomaly types with minimal labeling.",
+    "method": "Long Short-Term Memory（LSTM）ネットワークを組み込んで時系列データとその依存関係を効果的にモデル化しつつ、深層強化学習（DRL）、変分オートエンコーダ（VAE）、および能動学習を統合することで、最小限のラベル付きデータから新しい異常クラスの検知を可能にする。",
+    "methodEn": "An LSTM models temporal dependencies within an integrated DRL, VAE, and Active Learning framework, querying minimal labels to adapt to newly emerging anomaly types.",
+    "validation": "実世界データセットでの評価により、提案するDRL-VAEおよび能動学習の統合手法が既存手法を大幅に改善したと報告している。",
+    "validationEn": "Evaluations on real-world datasets show that the combined DRL-VAE and Active Learning framework substantially improves over existing time series anomaly detection methods.",
+    "discussion": "アブストラクトには評価に用いた実世界データセットの具体名、F1・AUROC等の定量数値、能動学習のラベル予算割合、および強化学習エージェントの報酬設計・学習安定性の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the real-world datasets, report quantitative F1/AUROC scores, specify active-learning query budgets, or detail the DRL reward formulation.",
+    "abstractJa": "本論文では、時系列データにおける異常を検知するための新規アプローチを提示する。このアプローチは、データセンター、センサーネットワーク、金融などのドメインにおいて極めて重要である。従来の手法は手動でのパラメータ調整に苦戦することが多く、新しい種類の異常に適応することができない。本手法は、深層強化学習（DRL）を変分オートエンコーダ（VAE）および能動学習（Active Learning）と統合することでこれらの限界を克服する。Long Short-Term Memory（LSTM）ネットワークを組み込むことで、本アプローチは系列データとその依存関係を効果的にモデル化し、最小限のラベル付きデータで新しい異常クラスを検知することを可能にする。実世界データセットでの評価によって示される通り、我々の革新的なDRL-VAEと能動学習の組み合わせは既存手法を大幅に改善し、異常検知技術を強化するとともに時系列解析を進展させる。",
+    "nextReads": [
+      {
+        "label": "Time Series Anomaly Detection via Reinforcement Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "Active Anomaly Detection with Deep Reinforcement Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "OmniAnomaly: Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2504.02994v1": {
+    "titleJa": "学習済み適応型フィルタを通じたログベース異常検知の改善",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "HDFS",
+      "BGL"
+    ],
+    "what": "DeepLogやLogAnomaly等の次イベント予測型教師なしログ異常検知がすべてのログ系列へ固定のTop-kフィルタ閾値を適用して精度を損なう問題に対し、マルコフ決定過程と深層強化学習（DRL）でログ系列ごとに適応的な正常／異常フィルタ閾値を学習する手法を提案した研究。",
+    "whatEn": "This paper replaces fixed top-k thresholds in next-event-prediction log anomaly detectors (DeepLog and LogAnomaly) with a Deep Reinforcement Learning (DRL)-trained adaptive filter tailored to each log sequence on HDFS and BGL.",
+    "novel": "著者らは、ログ系列ごとの動的性質とばらつきを無視する固定k値設定の限界を指摘し、適切な適応フィルタ閾値の選択をマルコフ決定過程（MDP）として定式化して深層強化学習（DRL）で系列別の正常／異常閾値を学習する点を新規性としている。",
+    "novelEn": "The authors claim novelty in formulating per-sequence top-k threshold selection as a Markov Decision Process solved via Deep Reinforcement Learning to adaptively set normal/abnormal filter thresholds across varying log sequences.",
+    "method": "ログ系列から次のログイベントを予測する教師なしアプローチにおいて、全系列一律のTop-k条件ではなく系列ごとの動的特性に応じてフィルタ閾値を決定する問題をマルコフ決定過程（MDP）として定義し、深層強化学習（DRL）によって学習済み適応型フィルタ（learned adaptive filter）を構築する。",
+    "methodEn": "Modeling per-sequence threshold selection as an MDP, a DRL agent learns an adaptive filter that dynamically assigns normal/abnormal top-k acceptance criteria for individual log sequences.",
+    "validation": "HDFSおよびBGLの2データセット上で2つの最先端教師なしログ異常検知手法（DeepLogおよびLogAnomaly）に適用して広範な実験を行い、固定設定を大きく上回る異常検知性能を達成したと報告している。",
+    "validationEn": "Extensive experiments integrating the learned adaptive filter with DeepLog and LogAnomaly on HDFS and BGL significantly outperform fixed-k configurations.",
+    "discussion": "アブストラクトにはF1スコア・適合率・再現率などの具体的な定量数値、DRLの報酬関数設計（教師信号の有無）や状態表現、および推論時のフィルタ決定レイテンシの詳細は記載されていない。",
+    "discussionEn": "The abstract does not report quantitative F1/precision/recall metrics, specify the MDP reward signal (e.g., whether anomaly labels guide DRL training), or report runtime latency.",
+    "abstractJa": "ログメッセージはシステム実行時の重要な情報を記録しており、異常挙動の検知および現代のソフトウェアシステムの管理に有用である。近年、ログベース異常検知のために多くの教師ありおよび教師なし学習手法が提案されている。最先端の教師なし手法は、ログ系列が与えられた際に次のログイベントを予測し、同一のフィルタ条件を使用する固定構成（すなわち、予測された上位k個のログイベントを正常な次のイベントと見なす固定のk）を適用するが、すべてのログ系列に対して1つの固定kを設定するため異なるログ系列における動的な性質とばらつきを無視してしまい、検知段階での性能低下につながる。近年、動的環境において知的な意思決定を行うために深層強化学習（DRL）が広く適用されている。本研究では、異なるログ系列に対して適応型フィルタを適用する必要があると主張する。これを実現するため、DRLに基づいて学習済み適応型フィルタ（learned adaptive filter）を構築し、異なるログ系列に対して異なる正常／異常フィルタ閾値を適用する新規アプローチを提案する。マルコフ決定過程（MDP）を定義し、学習済み適応型フィルタをDRLで解くことができる問題として定式化する。2つのデータセット（HDFSおよびBGL）において、2つの最先端ログベース異常検知教師なしアプローチ（DeepLogおよびLogAnomaly）上でこの学習済み適応型フィルタを評価した。広範な実験により、提案アプローチは固定構成を上回り、ログベース異常検知において大幅に優れた性能を達成することが示された。",
+    "nextReads": [
+      {
+        "label": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "LogAnomaly: Unsupervised Detection of Sequential and Quantitative Anomalies in Unstructured Logs (2019)",
+        "id": null
+      },
+      {
+        "label": "System Log Parsing with Large Language Models: A Review (2025)",
+        "id": "2504.04877v2"
+      }
+    ]
+  }
+}

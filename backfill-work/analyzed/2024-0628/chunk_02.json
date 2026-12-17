@@ -1,0 +1,279 @@
+{
+  "2406.18197v4": {
+    "titleJa": "視覚言語異常検知のための人手不要な自動プロンプト生成：メタガイド型プロンプト最適化スキーム",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MPTS",
+    "datasets": [],
+    "what": "事前学習済み視覚言語モデル（VLM）を用いたフューショット異常検知・異常領域セグメンテーションにおいて、人手によるプロンプト設計を不要にする自動プロンプト最適化フレームワークを提案する研究。",
+    "whatEn": "This paper proposes a human-free automated prompt optimization framework for few-shot anomaly detection and pixel-wise anomaly segmentation using pre-trained vision-language models (VLMs).",
+    "novel": "著者らは、異常サンプル不在下で学習用異常を合成するOAGM、合成異常への過学習を防ぐメタガイド型プロンプトチューニングMPTS、およびViTの局所特徴の不一致を解消するLocality-Aware Attentionを組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining the Object-Attention Anomaly Generation Module (OAGM) for training anomaly synthesis, the Meta-Guiding Prompt-Tuning Scheme (MPTS) to prevent overfitting to synthetic anomalies, and Locality-Aware Attention to preserve patch spatial correspondence in ViT encoders.",
+    "method": "OAGMにより異常画像を合成し、MPTSで学習可能なプロンプトの勾配最適化方向を反復調整して連続潜在空間内で最適化する。さらにViT画像エンコーダに近傍パッチのみを参照するLocality-Aware Attentionを導入し、ピクセル単位の異常領域セグメンテーション精度を高める。",
+    "methodEn": "OAGM synthesizes anomalous training samples while MPTS iteratively guides the gradient optimization direction of learnable prompts in continuous latent space; additionally, Locality-Aware Attention restricts each local patch to attend only to nearby patches for accurate pixel-wise anomaly segmentation.",
+    "validation": "アブストラクトでは提案手法により人間による意味的制約のないプロンプト埋め込み探索とピクセル単位異常領域セグメンテーションの精度向上が可能と述べられているが、具体的な評価データセット名や数値指標は明記されていない。",
+    "validationEn": "The abstract states that the framework optimizes prompt embeddings without human semantic constraints and improves pixel-wise anomaly segmentation precision, though specific benchmark dataset names and quantitative metrics are omitted.",
+    "discussion": "アブストラクトには使用ベンチマーク、比較ベースライン、ショット数、および合成異常の品質や計算コストに関する具体的な記載がない。",
+    "discussionEn": "The abstract does not specify benchmark datasets, baseline comparisons, few-shot counts, or computational overhead and synthetic anomaly quality constraints.",
+    "abstractJa": "事前学習済み視覚言語モデル（VLM）はフューショット学習を通じてさまざまな下流タスクに高い適応性を示すため、プロンプトに基づく異常検知は有望なアプローチとなっている。従来手法は特定の異常タイプに関する事前知識を要する人手作成のプロンプトに依存している。我々の目標は、人手による介入を排除し、データ駆動型手法によってプロンプトを最適に学習する人手不要なプロンプトベース異常検知フレームワークを開発することである。このアプローチにおける主な課題は、学習段階における異常サンプルの欠如である。さらに、VLMにおけるVision Transformer（ViT）ベースの画像エンコーダは、元画像と出力特徴マップの間の局所特徴の不一致により、ピクセル単位の異常領域セグメンテーションには理想的ではない。第1の課題に対処するため、学習用の異常サンプルを合成するObject-Attention Anomaly Generation Module（OAGM）を開発した。さらに、我々のMeta-Guiding Prompt-Tuning Scheme（MPTS）は、合成異常への過学習を避けるために学習可能なプロンプトの勾配ベース最適化方向を反復的に調整する。第2の課題に対しては、各局所パッチ特徴が近傍のパッチ特徴のみに注意を向けるようにし、元の位置に対応する局所特徴を保持するLocality-Aware Attentionを提案する。このフレームワークにより、人間の意味的制約から解放された連続潜在空間において誤差逆伝播法で最適なプロンプト埋め込みを探索できる。また、改良されたLocality-Aware Attentionによりピクセル単位の異常領域セグメンテーションの精度が向上する。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "April-GAN: A Zero-/Few-Shot Anomaly Classification and Segmentation Method for CVPR 2023 VAND Workshop (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2406.18067v1": {
+    "titleJa": "方言識別における分布外検知のためのエネルギーベースモデルの探索",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "MEJEM",
+    "datasets": [],
+    "what": "方言識別システムにおいて未知・分布外（OOD）データを検知するため、エネルギーベースモデルに基づくマージン強化型結合エネルギーモデルMEJEMを提案する研究。",
+    "whatEn": "This study introduces Margin-Enhanced Joint Energy Model (MEJEM), an energy-based approach for detecting unseen or out-of-distribution (OOD) data in dialect identification.",
+    "novel": "著者らは、生成モデルとエネルギーマージン損失を統合したMEJEMの方言OOD検知への導入、Sharpness-Aware Minimization（SAM）による汎化性能向上、およびエネルギースコアがソフトマックススコアを上回ることを示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in proposing MEJEM combining a generative model with energy margin loss for dialect OOD detection, optimizing generalization via Sharpness-Aware Minimization, and showing that energy scores outperform softmax scores.",
+    "method": "生成モデルとエネルギーマージン損失を統合したMEJEMを構築し、Sharpness-Aware Minimizationを用いて損失と損失曲面の鋭さの双方を最小化することでロバストな方言識別およびOODスコア算出を行う。",
+    "methodEn": "MEJEM integrates a generative model with an energy margin loss and is trained using Sharpness-Aware Minimization to jointly minimize loss and sharpness, with energy-based scoring used for OOD detection.",
+    "validation": "方言識別タスクにおける実験によりエネルギーベースモデルの有効性を検証し、2種類のOODスコアの比較からエネルギースコアがソフトマックススコアを上回ったと報告している。",
+    "validationEn": "Experiments on dialect identification tasks validate the proposed energy-based model, with comparisons of two OOD scores reported to show energy scores outperforming softmax scores.",
+    "discussion": "アブストラクトには使用された方言データセット名、入力モダリティ（音声かテキストか）、具体的な定量数値、および学習ラベル構成の明記がない。",
+    "discussionEn": "The abstract does not specify the dialect datasets used, whether inputs are speech or text, exact quantitative metrics, or explicit training label assumptions.",
+    "abstractJa": "方言の多様な性質は、特定の言語パターンで学習されたモデルにとって課題となり、未知または分布外（OOD）データに直面した際に誤りを生じやすくする。本研究では、方言におけるOOD検知のために特別に設計された新しいマージン強化型結合エネルギーモデル（MEJEM）を提案する。生成モデルとエネルギーマージン損失を統合することで、我々のアプローチは方言識別システムの堅牢性を高めることを目指す。さらに、OOD方言検知のための2つのOODスコアを調査し、我々の知見はエネルギースコアがソフトマックススコアを上回ることを明確に示している。Sharpness-Aware Minimizationを活用して結合モデルの学習プロセスを最適化することで、損失と鋭さ（sharpness）の双方を最小化しモデルの汎化性能を向上させる。方言識別タスクで実施された実験はエネルギーベースモデルの有効性を検証し、その性能に関する貴重な知見を提供する。",
+    "nextReads": [
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Your Classifier is Secretly an Energy Based Model and You Should Treat it Like One (2020)",
+        "id": null
+      },
+      {
+        "label": "Sharpness-Aware Minimization for Efficiently Improving Generalization (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2406.18012v3": {
+    "titleJa": "適応的視点合成を用いたマルチオブジェクトシーンにおける視点不変なピクセル単位異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常箇所の局在化",
+    "taskEn": "Anomaly Localization",
+    "proposedMethod": "OmniAD",
+    "datasets": [
+      "ToyCity"
+    ],
+    "what": "カメラ視点が変化する複数物体シーンにおいて正常データのみで学習しピクセル単位で異常を局在化するScene ADタスクを定義し、ベンチマークToyCityと手法OmniADを提案する研究。",
+    "whatEn": "This paper formalizes Scene Anomaly Detection (Scene AD) for unsupervised pixel-wise anomaly localization under varying viewpoints and multiple objects, introducing the ToyCity dataset, view-synthesis augmentations, and OmniAD.",
+    "novel": "著者らは、実環境インフラ監視を想定したScene ADタスクの定式化、初のマルチオブジェクト・マルチビュー実画像データセットToyCityの構築、非異常領域を拡張する2種の視点合成データ拡張、およびReverse Distillationを改良したOmniADを新規性として主張している。",
+    "novelEn": "The authors claim novelty in defining the Scene AD task, releasing ToyCity as the first multi-object multi-view real-image benchmark for unsupervised AD, designing two non-anomalous view-synthesis augmentation strategies, and developing OmniAD over Reverse Distillation.",
+    "method": "正常画像のみを用いる教師なし設定で、非異常領域の合成画像を生成する2種類の視点合成データ拡張と、Reverse Distillation手法を改良したOmniADを組み合わせ、視点変化に対して頑健なピクセル単位の異常箇所の局在化を行う。",
+    "methodEn": "Under an unsupervised setting without labeled anomalies, two data augmentation strategies synthesize additional non-anomalous views, paired with OmniAD—a refinement of Reverse Distillation—for view-invariant pixel-wise anomaly localization.",
+    "validation": "ToyCityベンチマーク上で評価を行い、視点拡張を併用したOmniADが拡張なしのReverse Distillationと比較してピクセル単位のF1スコアで64.33%の向上を示したと報告している。",
+    "validationEn": "Evaluations on ToyCity report that OmniAD with augmented views achieves a 64.33% improvement in pixel-wise F1 score over Reverse Distillation without augmentation.",
+    "discussion": "アブストラクトからは絶対値のF1スコアやAUROC、他の最新異常検知ベースラインとの比較数値は不明であり、合成データ拡張の視点合成手法の詳細や実橋梁等への適用検証もアブストラクト内には記載されていない。",
+    "discussionEn": "The abstract does not report absolute F1 or AUROC values, quantitative comparisons against other baselines, technical details of the view synthesis method, or validation on real infrastructure scenes beyond ToyCity.",
+    "abstractJa": "橋梁や建築物などの重要インフラを含む建築環境では、撮影された画像における予期せぬ異常や正常状態からの逸脱を綿密に監視する必要がある。異常検知手法はこのタスクの自動化に寄与し得るが、このような環境で異常検知を効果的に展開するには、これまで評価されてこなかった重大な課題が存在する。これらの課題には、変化するカメラ視点、シーン内の複数物体の存在、および学習用のラベル付き異常データの欠如が含まれる。これらに包括的に対処するため、我々はこうした特定の実世界条件下における教師なし・ピクセル単位の異常箇所の局在化タスクとしてScene Anomaly Detection（Scene AD）を導入・定式化する。Scene ADの進展を評価するには、教師なし異常検知のための初のマルチオブジェクト・マルチビュー実画像データセットであるToyCityの開発が必要であった。ToyCityを用いた初期評価では、確立された異常検知ベースラインが頑健なピクセルレベル局在化を達成するのに苦戦することが明らかとなった。これに対処するため、汎化性を高める目的で非異常領域の追加合成画像を生成する2つのデータ拡張戦略を作成した。しかし、これら合成画像の追加のみではわずかな改善にとどまった。そこで、より強力なベースラインを確立するためにReverse Distillation手法を改良したOmniADを開発した。実験により、拡張ビューと併用したOmniADは拡張なしのReverse Distillationと比較してピクセル単位のF1スコアで64.33%の増加をもたらすことが実証された。総じて本研究は、Scene ADタスクの定義、ToyCityベンチマーク、視点合成拡張アプローチ、およびOmniAD手法を提供するものである。プロジェクトページ：https://drags99.github.io/OmniAD/",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": null
+      },
+      {
+        "label": "PAD: A Dataset and Benchmark for Pose-agnostic Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "MAD: A Multi-view Anomaly Detection Dataset and Benchmark (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2407.11006v2": {
+    "titleJa": "基盤モデルの有効性評価：ファインチューニングの意思決定を支援するベンチマーキング手法の高度化",
+    "domain": "general",
+    "setting": null,
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "ThroughCut",
+    "datasets": [],
+    "what": "基盤モデル（Gemma-2B/7B）の一般クエリと専門ドメインクエリにおける応答特性を評価し、応答スループットの外れ値を自動特定する外れ値検出手法ThroughCutを提案する研究。",
+    "whatEn": "This study benchmarks foundational LLMs (Gemma-2B and Gemma-7B) across commonplace and domain-specific queries and introduces ThroughCut, an outlier detection technique for identifying response throughput outliers based on conciseness.",
+    "novel": "著者らは、ファインチューニング前の意思決定支援に向けた多領域LLMベンチマーキング手法の体系化と、応答の簡潔性に基づいてスループットの外れ値を自動識別する新しい外れ値検出手法ThroughCutの開発を新規性として主張している。",
+    "novelEn": "The authors claim novelty in establishing a comprehensive multidomain LLM benchmarking framework for fine-tuning decisions and developing ThroughCut to automatically identify response throughput outliers based on conciseness.",
+    "method": "サイバーセキュリティ・医学・金融・一般知識などのプロンプトに対してGemma-2BおよびGemma-7Bの推論時間・応答長・スループット・品質・リソース使用率を測定し、簡潔性に基づく外れ値検出手法ThroughCutを適用して異常なスループット応答を抽出する。",
+    "methodEn": "Evaluating Gemma-2B and Gemma-7B across cybersecurity, medicine, finance, and common knowledge prompts, the framework measures latency, length, throughput, quality, and resource use while applying ThroughCut to detect conciseness-based throughput outliers.",
+    "validation": "実験によりモデルサイズとプロンプト種別が応答長と品質に有意に影響し、一般プロンプトは不規則な間隔で多様かつ一貫性のない応答を生成する一方、ドメイン特化プロンプトは妥当な時間内で一貫して簡潔な応答を生成したと報告している。",
+    "validationEn": "Experiments on Gemma-2B and Gemma-7B report that model size and prompt type significantly affect response length and quality, with domain-specific prompts yielding consistently concise responses whereas common prompts produce inconsistent outputs.",
+    "discussion": "アブストラクトにはThroughCutの具体的な数理的アルゴリズムや他外れ値検出手法との比較、および使用データセットの詳細や定量的指標が記載されていない。",
+    "discussionEn": "The abstract does not detail the algorithmic mechanism of ThroughCut, compare it against standard outlier detectors, or specify prompt dataset sizes and quantitative benchmark scores.",
+    "abstractJa": "近年、大規模言語モデル（LLM）はさまざまな領域へと拡大している。しかしながら、ドメイン特化型の下流タスク向けにファインチューニングを行う前のベンチマーキングに有用となり得る、一般知識クエリと比較したドメイン特化クエリに対するモデルの性能評価には依然として課題が残っている。本研究では、サイバーセキュリティ、医学、金融を含む多様な領域にわたってLLM（具体的にはGemma-2BおよびGemma-7B）を一般知識クエリと比較評価する。本研究は、問題の定式化、データ分析、および簡潔性に基づいて応答スループットの外れ値を自動識別する新しい外れ値検出手法「ThroughCut」の開発を含む、基盤モデルを評価するための包括的な方法論を活用する。この方法論的厳密さにより、提示された評価フレームワークの信頼性が高まる。本研究では推論時間、応答長、スループット、品質、およびリソース利用の評価に焦点を当て、これらの要因間の相関を調査した。その結果、モデルサイズおよび推論に用いたプロンプトの種類が応答長と品質に有意な影響を与えることが示された。さらに、多様な種類のクエリを含む一般プロンプトは不規則な間隔で多様かつ一貫性のない応答を生成する一方、ドメイン特化プロンプトは妥当な時間内で一貫して簡潔な応答を生成した。総じて本研究は、マルチドメインAI研究におけるベンチマーキング手順の信頼性を高めるための包括的評価フレームワークの必要性を強調している。",
+    "nextReads": [
+      {
+        "label": "Holistic Evaluation of Language Models (HELM) (2022)",
+        "id": null
+      },
+      {
+        "label": "Gemma: Open Models Based on Gemini Research and Technology (2024)",
+        "id": null
+      },
+      {
+        "label": "Benchmarking Large Language Model Inference Performance (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2406.17606v1": {
+    "titleJa": "侵入検知のための拡散モデルに基づく敵対的浄化",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ネットワーク侵入検知システム（IDS）に対する敵対的攻撃を無力化するため、拡散モデルを用いた敵対的浄化（adversarial purification）の有効性と最適パラメータ構成を検証する研究。",
+    "whatEn": "This paper investigates diffusion-based adversarial purification for network intrusion detection systems (IDS) to neutralize adversarial perturbations while preserving normal detection performance.",
+    "novel": "著者らは、ネットワーク侵入検知の文脈で未開拓であった拡散モデルの敵対的浄化能力を実証し、拡散ノイズ量と拡散ステップ数の関係に関する新たな知見を明らかにした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in demonstrating the unexplored potential of diffusion models for adversarial purification in network intrusion detection and uncovering optimal relationships between diffusion noise and diffusion steps.",
+    "method": "ネットワークトラフィック特徴量上の敵対的摂動を拡散モデルで浄化する手順を導入し、通常時の検知性能への影響を最小化しつつ敵対的ロバスト性を最大化する拡散ノイズおよびステップ数のパラメータ構成を体系的に分析する。",
+    "methodEn": "Diffusion models are applied to purify adversarial perturbations in network intrusion detection inputs, with systematic parameter exploration balancing diffusion noise and step count to maximize robustness with minimal clean-data degradation.",
+    "validation": "2つのデータセットと5種類の敵対的攻撃に対する実験により有効性を検証したと報告しているが、具体的なデータセット名・攻撃手法名・定量スコアはアブストラクト内に記載されていない。",
+    "validationEn": "Experiments are reported across two datasets and five adversarial attacks, though specific dataset names, attack types, and numerical metrics are not detailed in the abstract.",
+    "discussion": "アブストラクトには使用データセット・攻撃種別の具体名、浄化処理による推論遅延（リアルタイム侵入検知への影響）、および学習データのラベル条件に関する記述がない。",
+    "discussionEn": "The abstract does not identify the specific datasets or adversarial attacks evaluated, report inference latency overhead for real-time IDS deployment, or specify training label assumptions.",
+    "abstractJa": "サイバー攻撃の高度化に伴い、侵入検知システムへの機械学習技術の統合が進んでいるが、敵対的サンプル（adversarial examples）の台頭が重大な課題となっている。これらの巧妙に作成された摂動は機械学習モデルを誤誘導し、攻撃者が検知を回避したり誤警報を発生させたりすることを可能にする。これへの対策として敵対的浄化（adversarial purification）が有望な解決策として浮上しており、特に拡散モデルが有望な結果を示している。しかし、侵入検知の文脈におけるその浄化能力は未開拓のままである。本論文では、ネットワーク侵入検知における敵対的サンプルの浄化において拡散モデルが有効であることを実証する。拡散パラメータの包括的な分析を通じて、通常性能への影響を最小限に抑えながら敵対的ロバスト性を最大化する最適構成を特定する。重要な点として、本研究は拡散ノイズと拡散ステップの間の関係に関する知見を明らかにしており、この分野への新たな貢献となる。我々の実験は2つのデータセットおよび5つの敵対的攻撃に対して実施された。実装コードは公開されている。",
+    "nextReads": [
+      {
+        "label": "Diffusion Models for Adversarial Purification (DiffPure) (2022)",
+        "id": null
+      },
+      {
+        "label": "Adversarial Examples in Network Intrusion Detection Systems: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "TabDDPM: Modelling Tabular Data with Diffusion Models (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2406.17826v2": {
+    "titleJa": "衛星テレメトリにおける異常検知のための欧州宇宙機関ベンチマーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ESA-ADB",
+    "datasets": [
+      "ESA-ADB",
+      "ESA Anomalies Dataset"
+    ],
+    "what": "宇宙機運用における多変量時系列異常検知の研究を促進するため、欧州宇宙機関（ESA）の実ミッションテレメトリに基づくベンチマークESA-ADBおよび階層的評価パイプラインを公開する研究。",
+    "whatEn": "This paper introduces the European Space Agency Benchmark for Anomaly Detection in Satellite Telemetry (ESA-ADB), providing annotated real-world telemetry datasets and a hierarchical evaluation pipeline.",
+    "novel": "著者らは、ESAの宇宙機運用エンジニアと機械学習専門家の緊密な協力により構築された実運用衛星テレメトリのESA Anomalies Datasetと、運用者のニーズを反映した新しい階層的評価パイプラインを含む再現可能な標準ベンチマークESA-ADBを新規性として主張している。",
+    "novelEn": "The authors claim novelty in co-developing ESA-ADB with ESA spacecraft operations engineers, releasing real-life annotated telemetry from multiple ESA missions alongside a novel hierarchical evaluation pipeline aligned with operator requirements.",
+    "method": "3つのESAミッションの実テレメトリ（うち2ミッションをESA-ADBに収録）からなるアノテーション付きデータセットを構築し、運用要件を考慮した階層的評価パイプライン上で代表的な異常検知アルゴリズム群を評価する。",
+    "methodEn": "Annotated real-life telemetry from three ESA missions (two included in ESA-ADB) is curated, and representative multivariate time-series anomaly detection algorithms are evaluated within a novel hierarchical evaluation pipeline.",
+    "validation": "代表的な異常検知アルゴリズムを新規階層評価パイプラインで評価した結果、運用者のニーズを満たすには新たなアプローチが必要であることが示されたと報告している。",
+    "validationEn": "Assessments of typical anomaly detection algorithms under the hierarchical evaluation pipeline are reported to show that new approaches are still needed to meet spacecraft operators' requirements.",
+    "discussion": "アブストラクトには評価対象とした具体的なアルゴリズム名、データセットのサンプル数やチャネル数、および各手法の定量スコアは明記されていない。",
+    "discussionEn": "The abstract does not list the specific baseline algorithms evaluated, dataset dimensions, or individual quantitative benchmark scores.",
+    "abstractJa": "機械学習は、宇宙機運用にとって極めて重要なタスクである衛星テレメトリの異常検知を改善する大きな可能性を秘めている。この可能性は現在、多変量時系列異常検知、とりわけ衛星テレメトリという困難な事例に対する包括的なベンチマークの不足によって妨げられている。衛星テレメトリにおける異常検知のための欧州宇宙機関ベンチマーク（ESA-ADB）は、この課題に対処し、当該分野の新たな標準を確立することを目指している。これは欧州宇宙機関（ESA）の宇宙機運用エンジニアと機械学習専門家の緊密な協力の成果である。新たに導入されたESA Anomalies Datasetには、3つの異なるESAミッションから得られたアノテーション付きの実テレメトリが含まれており、そのうち2つがESA-ADBに含まれている。我々の新しい階層的評価パイプラインで評価された典型的な異常検知アルゴリズムの結果は、運用者のニーズに対処するためには新たなアプローチが必要であることを示している。ESA-ADBのすべての要素は完全な再現性を確保するために公開されている。",
+    "nextReads": [
+      {
+        "label": "Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding (2018)",
+        "id": null
+      },
+      {
+        "label": "Current Time Series Anomaly Detection Benchmarks are Flawed and are Creating the Illusion of Progress (2021)",
+        "id": null
+      },
+      {
+        "label": "Towards a Rigorous Evaluation of Time-Series Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2406.17537v2": {
+    "titleJa": "SincVAE：SincNetと変分オートエンコーダを用いたEEGデータ上の異常検知を改善する新たな手法",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SincVAE",
+    "datasets": [],
+    "what": "脳波（EEG）データからのてんかん発作検知において、発作を含まない正常データのみで学習し、SincNetフィルタを初層に組み込んだ変分オートエンコーダSincVAEを提案する研究。",
+    "whatEn": "This paper proposes SincVAE, which integrates SincNet bandpass filters as the first layer of a Variational Autoencoder trained exclusively on seizure-free EEG data to detect epileptic seizures.",
+    "novel": "著者らは、発作を含まないデータのみを用いる学習（著者らは半教師ありと表現）により極端なクラス不均衡問題を回避しつつ、SincNetの学習可能なバンドパスフィルタ群をVAE初層に組み込むことで周波数帯域抽出の前処理を不要にした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in avoiding class imbalance by training solely on seizure-free EEG data (termed semi-supervised by the authors) and embedding an ad-hoc array of learnable SincNet bandpass filters as the first layer of a VAE to eliminate manual band-isolation preprocessing.",
+    "method": "発作を含まない正常EEGデータのみで学習する設定のもと、変分オートエンコーダ（VAE）の第1層としてSincNet由来の学習可能バンドパスフィルタ群を統合し、有益な周波数帯域を自動抽出して異常検知を行う。",
+    "methodEn": "Trained exclusively on non-seizure EEG recordings, SincVAE places a learnable array of SincNet bandpass filters as the first layer of a Variational Autoencoder to capture informative frequency bands directly without manual filtering preprocessing.",
+    "validation": "実験結果によりSincVAEがEEGデータにおける発作検知を改善し、発作前期（preictal）における早期発作識別および発作後期（postictal）を通じた患者モニタリングが可能であると報告している。",
+    "validationEn": "Results are reported to indicate that SincVAE improves EEG seizure detection and can identify early seizures during the preictal stage as well as monitor patients across the postictal stage.",
+    "discussion": "アブストラクトには使用したEEGデータセット名や被験者数、比較ベースライン、および感度・特異度・誤報率などの定量数値が明記されていない。なお、正常データのみを用いる学習を著者らは半教師あり（semi-supervised）と呼称している点に留意が必要である。",
+    "discussionEn": "The abstract does not specify the EEG datasets, patient counts, baseline models, or quantitative detection metrics; notably, the authors refer to training exclusively on normal (seizure-free) data as 'semi-supervised'.",
+    "abstractJa": "過去数十年にわたり、脳波（EEG）モニタリングは神経疾患の診断、とりわけ発作の検知において中心的なツールとなっている。世界で最も有病率の高い神経疾患の1つであるてんかんは、人口の約1%に影響を及ぼしている。これらの患者は重大なリスクに直面しており、日常生活における信頼性の高い継続的な発作モニタリングの必要性が強調されている。文献で議論されている技術のほとんどは教師あり機械学習（ML）手法に依存している。しかし、てんかん性EEG波形のバリエーションを正確にラベリングすることの難しさが、これらのアプローチの使用を複雑にしている。さらに、発作イベントの希少性によりデータ内に高い不均衡が生じ、教師あり学習アプローチにおいて予測性能の低下を招く可能性がある。これに対し、半教師ありアプローチ（正常データのみでの学習）を用いることで、発作を含まないデータのみを用いてモデルを学習でき、データ不均衡に関連する問題を回避できる。本研究では、「SincVAE」と呼ばれる新しい深層学習ベースの手法を活用し、EEGデータからてんかん発作を検知するための半教師ありアプローチを提案する。この提案では、変分オートエンコーダ（VAE）の第1層として専用のバンドパスフィルタ配列の学習を組み込んでおり、有益な周波数帯域を特定・分離する前処理段階を不要にする可能性がある。結果として、SincVAEがEEGデータにおける発作検知を改善し、発作前期（preictal）における早期の発作識別や、発作後期（postictal）を通じた患者のモニタリングが可能であることが示された。",
+    "nextReads": [
+      {
+        "label": "Speaker Recognition from Raw Waveform with SincNet (2018)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Anomaly Detection in EEG Using Variational Autoencoders (2021)",
+        "id": null
+      },
+      {
+        "label": "CHB-MIT Scalp EEG Database for Seizure Detection (2010)",
+        "id": null
+      }
+    ]
+  },
+  "2406.17172v1": {
+    "titleJa": "堅牢なゼロトラストアーキテクチャ：ブロックチェーンに基づく連合学習と異常検知の統合フレームワーク",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IoTネットワークにおける安全な分散型コラボレーションを実現するため、ブロックチェーン型連合学習と教師なしクラスタリングによる異常検知・信頼計算を統合した堅牢なゼロトラストアーキテクチャ（ZTA）を提案する研究。",
+    "whatEn": "This paper proposes a robust Zero Trust Architecture (ZTA) for decentralized IoT networks that integrates blockchain-based federated learning, robust aggregation, trust computation, and unsupervised clustering for anomaly detection.",
+    "novel": "著者らは、侵害されたクライアントからの悪意ある更新に対抗する堅牢な集約機構、教師なしクラスタリングを用いて変化するユーザ文脈に適応しゼロデイ攻撃などの新規異常を検知する適応型アルゴリズム、およびノード間で局所・大域異常を共有する信頼計算の統合を新規性として主張している。",
+    "novelEn": "The authors claim novelty in unifying blockchain-based federated learning with robust aggregation against compromised clients and adaptive incremental clustering/anomaly detection to track evolving user contexts and share local and global anomalies for trust computation.",
+    "method": "ブロックチェーンベースの連合学習に悪意ある更新を抑制する堅牢集約を組み込み、教師なしクラスタリングと増分異常検知を用いて変化するユーザ文脈に適応しながらローカル・グローバル異常を識別・共有し、動的な信頼計算を行う。",
+    "methodEn": "Using blockchain-based federated learning with robust aggregation against malicious client updates, the framework runs adaptive incremental anomaly detection and unsupervised clustering to identify and share local and global anomalies for decentralized trust computation.",
+    "validation": "アブストラクトには実験に使用したデータセットやシミュレーション環境、検知精度や通信・計算オーバーヘッドに関する定量的な評価結果が記載されていない。",
+    "validationEn": "The abstract does not report experimental datasets, simulation setups, or quantitative results regarding detection accuracy, trust reliability, or system overhead.",
+    "discussion": "アブストラクトに実証実験や定量評価の記述がなく、今後の課題としてスケーラビリティ向上、ディリクレ過程の活用、プライバシー保護、耐量子暗号の統合が挙げられていることから、提案枠組みの実験的検証の詳細は本文確認が必要である。",
+    "discussionEn": "The abstract lacks empirical evaluation metrics and lists scalability, Dirichlet process extensions, privacy preservation, and post-quantum cryptography as future work, leaving experimental validation details unconfirmed from the abstract alone.",
+    "abstractJa": "本論文は、IoTネットワーク内での効率的なリモートワークとコラボレーションを可能にする分散システム向けに特化した、堅牢なゼロトラストアーキテクチャ（ZTA）を提案する。ブロックチェーンベースの連合学習の原理を用い、提案フレームワークには侵害されたクライアントからの悪意ある更新に対抗するよう設計された堅牢な集約機構が含まれており、グローバル学習プロセスのセキュリティを強化する。さらに、安全で信頼性の高い信頼計算はリモートワークとコラボレーションに不可欠である。堅牢なZTAフレームワークは異常検知と信頼計算を統合し、分散型で安全かつ信頼性の高いデバイス間コラボレーションを保証する。我々は、ゼロデイ攻撃などの新規な異常を検知するために教師なしクラスタリングを用い、変化するユーザ文脈に動的に適応する適応型アルゴリズムを導入する。信頼性が高くスケーラブルな信頼計算を保証するため、増分異常検知とクラスタリング手法を採用してノード間で局所的および大域的な異常を識別・共有することにより、変化するユーザ文脈に動的に適応するアルゴリズムを開発する。今後の方向性には、スケーラビリティの向上、高度な異常検知のためのディリクレ過程、プライバシー保護技術、および新たな量子脅威から保護するための耐量子暗号手法の統合が含まれる。",
+    "nextReads": [
+      {
+        "label": "Federated Learning for IoT Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "DIoT: A Federated Self-learning Anomaly Detection System for IoT (2019)",
+        "id": null
+      },
+      {
+        "label": "Byzantine-Robust Federated Learning: Impact of Malicious Clients (2021)",
+        "id": null
+      }
+    ]
+  }
+}

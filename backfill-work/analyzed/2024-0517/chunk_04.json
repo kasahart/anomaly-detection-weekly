@@ -1,0 +1,182 @@
+{
+  "2405.06875v1": {
+    "titleJa": "LogicAL：教師なし異常箇所局在化に向けた論理的異常合成",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常箇所の局在化",
+    "taskEn": "Anomaly Localization",
+    "proposedMethod": "LogicAL",
+    "datasets": [
+      "MVTecLOCO",
+      "MVTecAD",
+      "VisA",
+      "MADsim"
+    ],
+    "what": "構造的欠陥に偏っていた従来の異常合成を超えて、論理的制約を破る論理的異常と構造的異常の両方を写実的に生成するエッジ操作ベースの異常合成枠組みLogicALを提案する論文である。",
+    "whatEn": "This paper proposes LogicAL, an edge-manipulation-based anomaly synthesis framework for unsupervised anomaly localization that generates photo-realistic logical and structural anomalies.",
+    "novel": "著者らは、従来の異常合成が構造的欠陥に偏り論理的制約を無視していたのに対し、論理的制約を意図的に破る論理的異常生成戦略と構造的異常生成戦略、さらにエッジ再構成を組み込んだ点を新規性としている。",
+    "novelEn": "The authors claim novelty in addressing the structural bias of existing anomaly synthesis via edge manipulation strategies for both logical constraint-breaking and structural defects, plus edge reconstruction in the network.",
+    "method": "エッジ操作に基づき、論理的制約を破る論理的異常生成戦略とそれを補完する構造的異常生成戦略で写実的な合成異常を生成し、さらにネットワーク構造にエッジ再構成を導入して異常箇所の局在化精度を高める。",
+    "methodEn": "LogicAL synthesizes photo-realistic logical and structural anomalies through edge-manipulation strategies and incorporates edge reconstruction into the localization network architecture.",
+    "validation": "MVTecLOCO、MVTecAD、VisA、MADsimの4つの困難なデータセットにおける広範な実験で、論理的・構造的双方の異常箇所の局在化における優位性を確認したと報告されている。",
+    "validationEn": "Extensive experiments on MVTecLOCO, MVTecAD, VisA, and MADsim are reported to confirm the advantage of LogicAL on both logical and structural anomaly localization.",
+    "discussion": "アブストラクトには各データセットの具体的な定量スコアや生成画像の品質評価・計算負荷、制約事項の記載はない。",
+    "discussionEn": "The abstract does not report exact localization metrics on each dataset, synthesis computational cost, or explicit limitations.",
+    "abstractJa": "異常箇所の局在化は、産業用生産ラインの効率を向上させる実用的な技術である。異常は多様であり収集が困難であるため、既存の教師なし研究では通常、異常合成手法が組み込まれている。しかし、それらの大半は構造的欠陥の合成に偏っており、背後の論理的制約を無視している。このギャップを埋め異常箇所の局在化性能を押し上げるため、本研究ではエッジ操作に基づく異常合成フレームワークLogicALを提案し、写実的な論理的異常および構造的異常の双方を生成する。論理的制約を破ることに長けた論理的異常生成戦略と、構造的欠陥合成を補完する構造的異常生成戦略を導入する。さらに、ネットワーク構造にエッジ再構成を導入することで異常箇所の局在化性能を一段と向上させる。困難なMVTecLOCO、MVTecAD、VisA、およびMADsimデータセットにおける広範な実験により、論理的および構造的異常箇所の局在化の双方において提案するLogicALの優位性が検証された。",
+    "nextReads": [
+      {
+        "label": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization (2022)",
+        "id": null
+      },
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2405.06467v1": {
+    "titleJa": "Attend, Distill, Detect：異常検知のためのアテンション対応エントロピー蒸留",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "DCAM",
+    "datasets": [],
+    "what": "マルチクラス教師なし異常検知におけるクラス間干渉を緩和するため、訓練時のみ使用する分散畳み込みアテンションモジュール（DCAM）と空間KLダイバージェンス・チャネル類似度蒸留を提案する論文である。",
+    "whatEn": "This paper proposes DCAM (Distributed Convolutional Attention Module) and attention-aware entropy distillation to mitigate cross-class interference in multi-class unsupervised industrial anomaly detection without adding inference latency.",
+    "novel": "著者らは、推論時には一切使用せずレイテンシを保持したまま、マルチクラス間の高分散に起因するクラス間干渉を抑えるDCAMおよびマルチスケール・空間KL/チャネルコサイン損失を提案した点を新規性としている。",
+    "novelEn": "The authors claim novelty in a training-only DCAM module paired with multi-scale spatial KL-divergence and channel-wise cosine similarity distillation that alleviates cross-class interference while preserving inference latency.",
+    "method": "生徒ネットワークの特徴マップ全体に畳み込みアテンションブロック（DCAM）を分散配置して無関係情報をマスクし、空間KLダイバージェンスとチャネル方向コサイン類似度でマルチスケール特徴蒸留を行う（推論時はDCAMを除去）。",
+    "methodEn": "DCAM distributes convolutional attention blocks across student feature maps during training to mask irrelevant information under spatial KL-divergence and channel-wise cosine similarity losses, while dropping DCAM at inference.",
+    "validation": "推論レイテンシを維持したまま、マルチクラスベースラインと比較して3.92%の性能向上を達成したと報告されている。",
+    "validationEn": "The proposed distillation is reported to achieve a 3.92% performance gain over the multi-class baseline while preserving inference latency.",
+    "discussion": "アブストラクトには評価データセット名や具体的なAUROC等の絶対値、ワンモデル版との比較数値の記載はない。",
+    "discussionEn": "The abstract does not name the evaluation benchmark datasets, report absolute baseline scores, or discuss explicit limitations.",
+    "abstractJa": "教師なし異常検知は、高いスループットと精度が不可欠な産業現場において多様な応用を包含している。初期の研究は1クラス1モデル（one-class-one-model）のパラダイムを中心としており、大規模な生産環境では大きな課題をもたらす。知識蒸留に基づくマルチクラス異常検知は低レイテンシと相応に良好な性能を約束するものの、1クラス版と比較して性能が大幅に低下する。本研究では、複数クラスや対象物体間に大きな分散がある場合に教師ネットワークと生徒ネットワーク間の蒸留プロセスを改善するDCAM（Distributed Convolutional Attention Module）を提案する。両ネットワークの特徴ピラミッドから得られるマルチレベル知識の混合を活用する統合マルチスケール特徴マッチング戦略により、マルチクラスシナリオ固有の課題でもある多様なサイズの異常検知を直感的に支援する。簡潔に述べると、DCAMモジュールは生徒ネットワークの特徴マップ全体に分散配置された畳み込みアテンションブロックから構成され、生徒の学習中に無関係な情報をマスクすることを本質的に学習して「クラス間干渉（cross-class interference）」問題を緩和する。このプロセスは、空間次元におけるKLダイバージェンスを用いた相対エントロピーの最小化と、教師および生徒の同一特徴マップ間のチャネル方向コサイン類似度によって補完される。これらの損失により、スケール不変性の達成および非線形関係の捕捉が可能となる。さらに、異常スコアリングには学習済み特徴マップと損失のみを必要とするため、DCAMモジュールは訓練時のみに使用され推論時には使用されない点を強調したい。これにより、レイテンシを維持したままマルチクラスベースラインより3.92%の性能向上を達成した。",
+    "nextReads": [
+      {
+        "label": "UniAD: A Unified Model for Multi-class Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Student-Teacher Feature Pyramid Matching for Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.06234v1": {
+    "titleJa": "TS3IM：画像類似度評価の知見を通じた時系列の構造的類似性の解明",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列類似度評価",
+    "taskEn": "Time Series Similarity Assessment",
+    "proposedMethod": "TS3IM",
+    "datasets": [],
+    "what": "画像解析の構造的類似性指標（SSIM）に着想を得て、トレンド・変動性・構造的整合性の多次元から時系列の類似度を測る新規指標TS3IMを提案する論文である。",
+    "whatEn": "This paper introduces TS3IM (Structured Similarity Index Measure for Time Series), an SSIM-inspired similarity metric evaluating trend, variability, and structural integrity for time-series tasks including anomaly detection.",
+    "novel": "著者らは、画像品質評価指標SSIMの構造的類似性の考え方を時系列へ転用し、トレンド・変動性・構造整合性を統合的に評価する指標TS3IMを提案した点を新規性としている。",
+    "novelEn": "The authors claim novelty in adapting image SSIM insights into a multidimensional time-series metric (TS3IM) capturing trend, variability, and structural integrity.",
+    "method": "従来の相関ベースの指標ではなく、時系列データのトレンド、変動性、構造的整合性という複数次元を評価して構造的類似度を算出する。",
+    "methodEn": "TS3IM evaluates multiple similarity dimensions—trend, variability, and structural integrity—to measure structural similarity between time series.",
+    "validation": "実験において従来手法と比較し、動的時間伸縮法（DTW）との評価結果類似度が1.87倍高く、敵対的認識タスクでは50%以上の改善を示したと報告されている。",
+    "validationEn": "Experiments are reported to show TS3IM is 1.87x more similar to Dynamic Time Warping (DTW) than traditional correlation methods and improves adversarial recognition by over 50%.",
+    "discussion": "アブストラクトには異常検知ベンチマーク上での具体的な検知精度数値や評価データセット名の記載はない。",
+    "discussionEn": "The abstract does not report standalone anomaly detection benchmark scores, dataset names, or explicit limitations.",
+    "abstractJa": "時系列解析の領域において、類似度を正確に測定することは予測、異常検知、クラスタリングなどの応用にとって極めて重要である。しかし、既存の指標は時系列データの複雑で多次元的な性質を捉えられないことが多く、その有効性と応用範囲を制限している。本論文では、画像解析における構造的類似性指標（SSIM）の成功に着想を得て、時系列における構造的類似性を評価することでこれらの限界に対処するよう調整された新規アプローチであるStructured Similarity Index Measure for Time Series（TS3IM）を提案する。TS3IMは、トレンド、変動性、構造的整合性といった類似性の複数次元を評価し、よりニュアンスに富んだ包括的な尺度を提供する。この指標は大きな飛躍を表すものであり、時系列データ解析のためのロバストなツールを提供し、電力消費監視、交通流解析、敵対的認識などの分野においてより正確で包括的な系列解析と意思決定支援をもたらす。また、計算上の相関に大きく依存する従来手法と比較して、TS3IMは評価結果において動的時間伸縮法（DTW）との類似度が1.87倍高く、敵対的認識において50%以上向上することが広範な実験結果によって示されている。",
+    "nextReads": [
+      {
+        "label": "Image Quality Assessment: From Error Visibility to Structural Similarity (2004)",
+        "id": null
+      },
+      {
+        "label": "Elastic Measures for Time Series Classification and Clustering (2018)",
+        "id": null
+      },
+      {
+        "label": "Structural Similarity Metrics for Time Series Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.06198v3": {
+    "titleJa": "MAPL：半教師あり異常検知のためのメモリ拡張と擬似ラベリング",
+    "domain": "image",
+    "setting": "semi_supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "MAPL",
+    "datasets": [
+      "BHAD",
+      "MVTec AD",
+      "VisA",
+      "MDPP"
+    ],
+    "what": "産業用表面欠陥の半教師あり異常検知に向けて、異常シミュレーション・1クラス分類器アンサンブルによる擬似ラベリング・メモリ拡張学習を統合したエンドツーエンド手法MAPLを提案する論文である。",
+    "whatEn": "This paper proposes MAPL (Memory Augmentation and Pseudo-Labeling), an end-to-end semi-supervised industrial surface defect detection method combining anomaly simulation, one-class ensemble pseudo-labeling, and memory-augmented learning.",
+    "novel": "著者らは、シミュレーション異常へのラベル欠如を補う1クラス分類器アンサンブルの自動ハイパーパラメータ選択付き擬似ラベラーと、メモリプール上の正常標本との差分解析を統合した点を新規性としている。",
+    "novelEn": "The authors claim novelty in combining anomaly simulation, an automated hyperparameter-selecting one-class ensemble pseudo-labeler, and memory-augmented normal-difference analysis in an end-to-end pipeline.",
+    "method": "異常シミュレーション戦略で模擬異常を生成し、1クラス分類器アンサンブルに基づく擬似ラベラーで主要ハイパーパラメータを自動選択して頑健な擬似ラベルを付与し、メモリプール内の正常サンプルとの差分から異常領域をエンドツーエンドで予測する。",
+    "methodEn": "MAPL generates simulated anomalies, assigns pseudo-labels via a one-class classifier ensemble with automated hyperparameter selection, and predicts abnormal regions end-to-end by comparing inputs against a normal memory pool.",
+    "validation": "BHADデータセット（MVTec AD、VisA、MDPPを含む）での広範な実験により、平均画像レベルAUROC 86.2%を達成し、元のMemSegモデル比で5.1%向上したと報告され、コードも公開されている。",
+    "validationEn": "On the BHAD dataset (covering MVTec AD, VisA, and MDPP), MAPL is reported to achieve 86.2% average image-level AUROC, a 5.1% gain over MemSeg, with source code publicly available.",
+    "discussion": "アブストラクトには推論速度（FPS）の具体的数値やピクセルレベル局在化指標、極端なクラス不均衡下での制約事項の記載はない。",
+    "discussionEn": "The abstract does not report inference FPS figures, pixel-level localization AUROC/PRO scores, or explicit failure-mode limitations.",
+    "abstractJa": "大量のラベルなしデータと識別困難な異常は、ほとんどの産業現場で克服する必要のある喫緊の課題である。この課題に対処するため、産業環境における表面欠陥を検出するための新しい手法であるMemory Augmentation and Pseudo-Labeling（MAPL）を導入する。本手法はまず、模擬異常サンプルを生成することで希少または未知の異常タイプを認識するモデルの能力を大幅に向上させる異常シミュレーション戦略を導入する。模擬異常サンプルに対するラベル付けの欠如に対処するため、本研究では1クラス分類器アンサンブルに基づく擬似ラベリング手法を採用しており、主要な擬似ラベリング用ハイパーパラメータを自動選択することで、限られたラベル付きデータの下でのモデルの頑健性を高める。同時に、メモリプール内の入力サンプルと正常サンプルの差異を解析することで異常領域を効果的に予測するメモリ拡張学習機構を導入する。MAPLは入力データから直接異常領域を特定するエンドツーエンド学習フレームワークを採用しており、検出の効率性とリアルタイム性能を最適化している。最近開発されたBHADデータセット（MVTec AD [1]、VisA [2]、およびMDPP [3] を含む）上で広範な試験を実施した結果、MAPLは平均画像レベルAUROCスコア86.2%を達成し、元のMemSeg [4] モデルと比較して5.1%の向上を示した。ソースコードは https://github.com/jzc777/MAPL で公開されている。",
+    "nextReads": [
+      {
+        "label": "MemSeg: A semi-supervised method for image surface defect detection using differences and commonalities (2023)",
+        "id": null
+      },
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "BGAD: Explicit Boundary Guided Semi-Push-Pull Contrastive Learning for Supervised Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2405.06172v1": {
+    "titleJa": "グラフ構造データにおける異常検知：サーベイ",
+    "domain": "structured",
+    "setting": null,
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "複雑な実世界グラフにおける異常検知技術について、応用領域、仮定と手法に基づく新分類体系、各手法の利点・欠点、今後の研究方向性を体系的に整理したサーベイ論文である。",
+    "whatEn": "This survey provides a comprehensive overview of anomaly detection techniques on graph-structured data, introducing a new taxonomy based on assumptions and techniques alongside application domains and future directions.",
+    "novel": "著者らは、前提仮定と技術手法の双方に基づく新たな分類体系（taxonomy）を提示し、各カテゴリの基礎的アイデアと長所・短所を整理した点を貢献としている。",
+    "novelEn": "The authors position their contribution as a new taxonomy categorizing state-of-the-art graph anomaly detection methods by underlying assumptions and techniques, along with comparative pros/cons.",
+    "method": "グラフ異常検知手法を仮定と技術に基づいて分類・整理し、応用領域、基本アイデア、長所と短所、および未解決の将来課題を網羅的に概観している。",
+    "methodEn": "The survey organizes existing graph anomaly detection literature under an assumption- and technique-based taxonomy, reviewing core ideas, strengths, weaknesses, and open challenges.",
+    "validation": "サーベイ論文であるため、独自のベンチマーク実験に関する記載はアブストラクトに含まれていない。",
+    "validationEn": "As a survey paper, no original experimental benchmarks are reported in the abstract.",
+    "discussion": "アブストラクトには対象とした論文数・対象期間や、動的グラフ・大規模グラフでの定量比較に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify the surveyed timeframe, number of reviewed papers, or quantitative benchmark comparisons.",
+    "abstractJa": "実世界のグラフは異常検知などの効果的な解析を行う上で処理が複雑である。しかし近年、グラフベース異常検知をめぐる課題に対処する研究努力がいくつか行われている。本論文では、グラフデータに対する異常検知技術の包括的な概観を論じる。また、それらの異常検知技術が利用される多様な応用領域についても議論する。仮定および技術に基づいて多様な最先端異常検知手法を分類する新たな分類体系を提示する。各カテゴリ内において、異常検知を改善するために行われてきた基礎的な研究アイデアを議論する。さらに、現行の異常検知技術の長所と短所を論じる。最後に、グラフ構造データにおける異常検知の潜在的な今後の研究方向性を提示する。",
+    "nextReads": [
+      {
+        "label": "A Comprehensive Survey on Graph Anomaly Detection with Deep Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "BOND: Benchmarking Unsupervised Outlier Node Detection on Static Attributed Graphs (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning on Graphs for Fraud Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "2410.10289v2": {
+    "titleJa": "ゼロショット異常検知のためのきめ細かい異常プロンプト学習",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Zero-Shot Anomaly Detection",
+    "proposedMethod": "FAPrompt",
+    "datasets": [],
+    "what": "対象データセットでの学習・デモンストレーションなしに視覚言語モデルで産業欠陥や医用異常を検知するゼロショット異常検知（ZSAD）において、きめ細かい異常パターンを捉えるプロンプト学習手法FAPromptを提案する。",
+    "whatEn": "This paper proposes FAPrompt, a fine-grained abnormality prompt learning framework for zero-shot anomaly detection (ZSAD) using Compound Abnormality Prompt learning (CAP) and Data-dependent Abnormality Prior learning (DAP).",
+    "novel": "著者らは、「損傷」「欠陥」といった粗い意味表現のみに頼る既存ZSADプロンプトに対し、同一の正常セマンティクスから派生する多様な異常パターンを分解学習するCompound Abnormality Prompt learning（CAP）と、各テスト画像の異常特徴からサンプル固有の異常事前分布を学習してプロンプトを動的適応させるDAPを組み合わせ、19のデータセットで既存最先端を上回ったと主張している。",
+    "novelEn": "The authors claim that decomposing diverse fine-grained abnormality patterns via Compound Abnormality Prompt learning (CAP) and dynamically adapting prompts per test image via Data-dependent Abnormality Prior learning (DAP) substantially outperforms SOTA on 19 industrial and medical datasets.",
+    "method": "複合異常プロンプト学習（CAP）により同一正常セマンティクスから分岐する相補的かつ分解されたきめ細かい異常プロンプト群を学習し、さらにデータ依存異常事前学習（DAP）により各テスト画像の異常特徴からサンプルごとの事前情報を取得してプロンプトを動的に適応させる。",
+    "methodEn": "FAPrompt introduces Compound Abnormality Prompt learning (CAP) to learn complementary, decomposed fine-grained abnormality prompts and Data-dependent Abnormality Prior learning (DAP) to adapt prompts dynamically per test image.",
+    "validation": "産業欠陥と医用異常の双方を網羅する19の実世界データセットにおける包括的実験で、画像レベルおよびピクセルレベルのZSADタスクの双方において最先端手法を大幅に上回ったと報告している。",
+    "validationEn": "Comprehensive experiments on 19 real-world industrial and medical datasets report substantially outperforming state-of-the-art methods in both image- and pixel-level ZSAD tasks.",
+    "discussion": "アブストラクトには19データセットの具体名、使用したベースVLM（CLIP等）や補助学習データセット構成、具体的AUROC／PRO値および推論オーバーヘッドや制約事項の記載はない。",
+    "discussionEn": "The abstract does not list the 19 dataset names, base vision-language model, auxiliary training setup, exact AUROC scores, or explicit limitations.",
+    "abstractJa": "現行のゼロショット異常検知（ZSAD）手法は、データセット固有の学習やデモンストレーションを一切用いずに、大規模な事前学習済み視覚言語モデルへプロンプトを与えることで対象データセット内の異常を検知する上で顕著な成功を収めている。しかし、これらの手法は「損傷した（damaged）」「不完全な（imperfect）」「欠陥のある（defective）」物体といった粗い（coarse-grained）異常セマンティクスのみを捉えるプロンプトの作成・学習に焦点を当てがちである。そのため、これら一般的な異常パターンから多様な形で逸脱する様々な異常の詳細を認識する能力には限界がある。この限界に対処するため、我々は正確なZSADに向けてきめ細かい異常プロンプト（Fine-grained Abnormality Prompts）を学習するよう設計された新規フレームワークFAPromptを提案する。この目的のため、FAPromptには同一の正常セマンティクスから派生する多様な異常パターンをモデル化するよう異常プロンプトを強制し、相補的で分解された異常プロンプト集合を学習する新規モジュールであるCompound Abnormality Prompt learning（CAP）が導入される。一方で、きめ細かい異常パターンはデータセットごとに異なり得る。クロスデータセット汎化を高めるため、各テスト画像の異常特徴からサンプルごとの異常事前情報を学習し、個別のテスト画像へ異常プロンプトを動的に適応させる別の新規モジュール、Data-dependent Abnormality Prior learning（DAP）もFAPromptに導入される。産業欠陥および医用異常の双方を網羅する19の実世界データセットにおける包括的な実験により、FAPromptが画像レベルおよびピクセルレベルのZSADタスクの双方で最先端手法を大幅に上回ることが実証された。コードは https://github.com/mala-lab/FAPrompt で公開されている。",
+    "nextReads": [
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": "2310.18961"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "TAB: Text-Align Anomaly Backbone Model for Industrial Inspection Tasks (2023)",
+        "id": "2312.09480v1"
+      }
+    ]
+  },
+  "2410.10234v2": {
+    "titleJa": "LADMIM：離散潜在空間におけるマスク画像モデリングを用いた論理異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Logical Anomaly Detection",
+    "proposedMethod": "LADMIM",
+    "datasets": [],
+    "what": "画像内の物体の組み合わせや配置の逸脱といった大域的な論理的異常を、事前学習済みセグメンテーションモデルなしで検知するため、離散潜在空間でのマスク画像モデリングに基づく教師なし手法LADMIMを提案する。",
+    "whatEn": "This paper introduces LADMIM (Logical Anomaly Detection with Masked Image Modeling), an unsupervised framework that formulates anomaly detection as predicting discrete latent distributions over masked regions to capture long-range logical dependencies without segmentation models.",
+    "novel": "著者らは、局所パターン中心の従来AD手法が苦手とする論理的異常に対し、マスク領域のピクセルではなく離散潜在表現の分布を予測するマスク補完タスクとして定式化することで、低レベルのピクセル変動に左右されずに長距離パッチ間依存と論理制約を学習でき、事前学習済みセグメンテーションモデル不要で高い性能を得たと主張している。",
+    "novelEn": "The authors claim that predicting discrete latent distributions rather than raw pixels in a masked image modeling task makes the model invariant to low-level pixel variance, captures long-range logical dependencies, and achieves competitive performance without any pre-trained segmentation models.",
+    "method": "画像を離散潜在表現へ写像し、マスクされた領域における離散潜在変数の分布を予測するマスク補完（Masked Image Modeling）タスクを教師なしで学習することで、パッチ間の長距離依存関係と大域的論理構造を捉えて異常を検知する。",
+    "methodEn": "LADMIM formulates unsupervised AD as a mask completion task in discrete latent space, predicting the distribution of discrete latents in masked regions to learn long-range inter-patch logical dependencies.",
+    "validation": "5つのベンチマークで異常検知性能を評価し、事前学習済みセグメンテーションモデルを用いずに従来と同等水準の性能を達成するとともに、論理的異常検知性能を左右する主要因を実験的に明らかにしたと報告している。",
+    "validationEn": "Evaluated across five benchmarks, LADMIM achieves competitive logical anomaly detection performance without pre-trained segmentation models and characterizes key factors governing logical AD accuracy.",
+    "discussion": "アブストラクトには使用した5つのベンチマーク名（例：MVTec LOCO AD等）や具体的なAUROC数値、および微細な構造的（局所）欠陥に対する感度との両立に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the five benchmarks, report quantitative AUROC metrics, or detail trade-offs between logical and fine-grained structural defect detection.",
+    "abstractJa": "物体の誤った組み合わせや位置の逸脱などの異常を検知することは、教師なし異常検知（AD）における困難な問題である。従来のAD手法は主に正常画像の局所パターンに焦点を当てているため、大域的パターンに現れる論理的異常（logical anomalies）の検知に苦戦している。これら困難な論理的異常を効果的に検知するため、我々はマスク画像モデリング（masked image modeling）と離散表現学習の力を活用する新たな教師なしADフレームワークであるLADMIM（Logical Anomaly Detection with Masked Image Modeling）を導入する。我々の核心的洞察は、欠損領域を予測することがモデルにパッチ間の長距離依存性を学習させるという点にある。具体的には、ADをマスク領域における離散潜在表現（discrete latents）の分布を予測するマスク補完タスクとして定式化する。離散潜在表現の分布はピクセル空間における低レベルな分散に対して不変であるため、モデルは画像内の論理的依存関係に望ましく焦点を当てることができ、論理的ADにおける精度を向上させる。我々は5つのベンチマーク上でAD性能を評価し、事前学習済みセグメンテーションモデルを一切用いずに互換性のある性能を達成することを示す。また、包括的な実験を実施して論理的AD性能に影響を及ぼす主要因を明らかにする。",
+    "nextReads": [
+      {
+        "label": "Few Shot Part Segmentation Reveals Compositional Logic for Industrial Anomaly Detection (2023)",
+        "id": "2312.13783v2"
+      },
+      {
+        "label": "BEiT: BERT Pre-Training of Image Transformers (2022)",
+        "id": "2106.08254"
+      },
+      {
+        "label": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2410.10151v1": {
+    "titleJa": "変電所における高インピーダンス低電流アーク故障の検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Arc Fault Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "低圧配電系統の二次側で生じる高インピーダンス・低電流のアーク故障を、変電所変圧器の高圧一次側の電流計測のみから検知し、発生時刻と継続時間を特定する物理考慮型解析手法を提案する。",
+    "whatEn": "This paper presents a physics-aware analytics approach using the Hankel Alternative View of Koopman Operator and Series2Graph to detect secondary-side high-impedance, low-current arcing faults from primary-side substation transformer measurements.",
+    "novel": "著者らは、従来のデバイス側や変圧器二次側での検知に対し、通常運用閾値以下の低電流アーク故障を一次側計測のみから変圧器励磁突入電流や正常な過渡現象と識別して発生時刻・継続時間まで特定できる点を主張している。",
+    "novelEn": "Unlike prior device- or secondary-side detectors, the authors claim their combination of Hankel Koopman analysis and Series2Graph detects low-current arcing faults from the primary side below normal operating thresholds while distinguishing acceptable primary transients and inrush currents.",
+    "method": "Hankel Alternative View of Koopman Operatorアプローチを用いて通常運転・過渡現象とアーク故障を識別し、さらにSeries2Graph手法を用いて故障の発生時刻および継続時間を同定する。",
+    "methodEn": "The methodology applies the Hankel Alternative View of Koopman Operator to separate arcing faults from standard operations and transformer inrush currents, and uses Series2Graph to pinpoint fault onset and duration.",
+    "validation": "実験結果により、同程度の大きさの一次側正常過渡現象と二次側低圧アーク故障電流を区別しつつ、偽陽性を抑えて故障発生と継続時間を正確に特定できる有効性を示したと報告している。",
+    "validationEn": "Results demonstrate accurate identification of fault occurrence and duration while minimizing false positives during comparable primary-side transients, though numerical metrics and dataset details are omitted from the abstract.",
+    "discussion": "アブストラクトには使用した実験・シミュレーション系統の構成や具体的検知精度・誤報率の数値、およびノイズや多系統分岐環境における制約事項は記載されていない。",
+    "discussionEn": "The abstract does not specify the testbed or dataset details, quantitative detection/false-positive metrics, or limitations under grid noise.",
+    "abstractJa": "アークフラッシュの危険や重大な機器損傷の可能性を伴う低圧（LV）配電系統におけるアーク故障は、特定の条件下では検知が極めて困難である。特に、変電所変圧器の高圧側（ライン側）でのセンシングを用いて検知を試みる場合はなおさらである。本論文は、通常運転イベント以下の電流閾値および変圧器励磁突入電流（inrush currents）とともに、変電所変圧器の一次側から高インピーダンス・低電流のアーク故障を検知する分析ベースの物理考慮型アプローチを提示する。提案手法は、アーク故障を通常運転から区別するためにHankel Alternative View Of Koopman Operatorアプローチを活用する一方、故障の発生時刻および継続時間を特定するためにSeries2Graph手法を採用する。デバイス側または変圧器二次側でこのような故障を検知する先行研究とは異なり、本研究は二次側で発生した故障に対して配電変電所変圧器の一次側での故障検知に成功したことを実証する。本アプローチは、一次側で想定され許容される過渡現象と、二次側で発生し得る同程度の大きさのLVアーク故障電流とを区別するという実践的課題に対処している。結果は、類似特性イベント中の偽陽性リスクを最小化しつつ故障の発生と継続時間を正確に特定する提案手法の有効性を実証しており、これにより配電系統の信頼性と運用効率が向上する。このアプローチは、同様の変圧器構成を採用する従来型電力網およびスマート電力網の双方に恩恵をもたらし得る。",
+    "nextReads": [
+      {
+        "label": "Series2Graph: Graph-based Subsequence Anomaly Detection for Time Series (2020)",
+        "id": "2007.15311"
+      },
+      {
+        "label": "Chaos as an Intermittently Forced Linear System (HAVOK, Brunton et al., 2017)",
+        "id": "1608.05306"
+      },
+      {
+        "label": "High-Impedance Fault Detection in Power Distribution Networks: A Survey",
+        "id": null
+      }
+    ]
+  },
+  "2410.10050v1": {
+    "titleJa": "ネットワーク侵入検知システムの改善に向けたXAIベースの特徴選択",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ネットワーク侵入検知システム（IDS）の説明性と検知性能を高めるため、説明可能AI（XAI）に基づく5つの新たな特徴選択（属性選択）手法を提案し、従来手法と比較する。",
+    "whatEn": "This work proposes five novel eXplainable AI (XAI)-based feature selection methods to identify critical intrusion attributes, improving both detection performance and analyst explainability in network intrusion detection systems (IDS).",
+    "novel": "著者らは、IDSにおいて不足していたAIモデルの説明性と特徴選択の結びつきを強化するため、複数のAIモデル由来の重要属性を5種の新たなXAIベース属性選択手法で抽出し、既存の最先端特徴選択戦略と体系的に比較した点を貢献として主張している。",
+    "novelEn": "The authors claim that five new XAI-based attribute selection strategies grounded in distinct AI models outperform state-of-the-art feature selection methods across most tested IDS models while aiding analyst reasoning.",
+    "method": "異なるAI手法から得られるXAI寄与情報と5つの新たな属性選択手法を組み合わせて侵入検知に重要な特徴量を特定し、各種IDSモデルへの適用効果と既存特徴選択手法との比較を行う。",
+    "methodEn": "The framework derives attribute importance via XAI across distinct AI methods paired with five novel attribute-selection strategies, then evaluates downstream IDS performance against existing feature-selection baselines.",
+    "validation": "最先端の特徴選択戦略との比較実験において、提案するXAIベース特徴選択を用いた場合に大半のAIモデルがより優れた性能を示したと報告し、ソースコードも公開している。",
+    "validationEn": "Comparative evaluations report that most tested AI models achieve better IDS performance using the proposed XAI-based feature selection methods than with state-of-the-art feature selection baselines.",
+    "discussion": "アブストラクトには評価に使用したIDSデータセット名（CICIDS等）、具体的なXAI手法（SHAP等）や5つの属性選択手法の名称、具体的精度数値および制約事項は記載されていない。",
+    "discussionEn": "The abstract does not name the IDS datasets, the underlying XAI explainers or five selection techniques, exact accuracy scores, or explicit limitations.",
+    "abstractJa": "AIモデルの説明可能性と評価は、ネットワークセキュリティ分野における現代の侵入検知システム（IDS）の安全性にとって極めて重要な要素であるが、依然として不足している。したがって、攻撃検知とその記述を強化する最も重要な特徴量を特定するため、特徴選択はIDSのこうした側面にとって不可欠である。本研究では、この問題に対して説明可能AI（XAI）手法を適用する新たな方法を提案することで、IDSにおける特徴選択問題に取り組む。異なるAI手法から生じる重要属性を、5つの新たな属性選択手法と連携して特定する。続いて、多くの最先端特徴選択戦略と我々のXAIベース特徴選択手法を比較し、本研究で提案するXAIベースアプローチを用いた場合に大半のAIモデルがより優れた性能を示すことを実証する。新たな特徴選択技術を提供し複数のXAIベース戦略の基盤を確立することで、本研究はセキュリティアナリストに対し、重要な侵入特性のより良い把握を提供してIDSのAI意思決定推論を支援する。さらに、コミュニティが我々の基盤的XAIベース特徴選択フレームワークの上にさらなるモデルを開発できるよう、ソースコードを公開する。",
+    "nextReads": [
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (SHAP, 2017)",
+        "id": "1705.07874"
+      },
+      {
+        "label": "Explainable Artificial Intelligence for Intrusion Detection Systems: A Survey",
+        "id": null
+      },
+      {
+        "label": "A Study on Transferability of Deep Learning Models for Network Intrusion Detection (2023)",
+        "id": "2312.11550v1"
+      }
+    ]
+  },
+  "2410.09861v1": {
+    "titleJa": "汎用特徴抽出器の潜在表現に基づく点群新規性検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "新規性検知",
+    "taskEn": "Novelty Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ShapeNet"
+    ],
+    "what": "正常・異常カテゴリに依存しないデータ（数学的フラクタル3D点群等）で一度だけ事前学習した汎用グラフベース・オートエンコーダの潜在ベクトル上で一クラス分類を行う、教師なし3D点群新規性検知手法を提案する。",
+    "whatEn": "This paper proposes an unsupervised 3D point cloud novelty detection approach that performs one-class classification on latent vectors extracted by a general graph-based autoencoder pretrained once on category-independent data such as fractal 3D point clouds.",
+    "novel": "著者らは、対象カテゴリごとにオートエンコーダを再学習し3D座標空間での再構成誤差を測る従来手法に対し、正常・異常カテゴリと無関係な汎用点群（フラクタル3D点群など）で一度だけ学習した汎用特徴抽出器の凝縮された潜在表現上で一クラス分類を行うことで、未知カテゴリの形状特徴も再学習なしで抽出でき計算負荷を削減しつつ高精度を達成したと主張している。",
+    "novelEn": "The authors claim that applying one-class classification in the condensed latent space of a general graph-based autoencoder trained once on category-independent point clouds (e.g., fractal 3D point clouds) avoids per-category autoencoder retraining and outperforms coordinate-space reconstruction methods.",
+    "method": "正常／異常カテゴリとは独立した点群データセット（数学的に生成したフラクタル3D点群など）でグラフベース・オートエンコーダからなる汎用特徴抽出器を一度だけ学習し、入力点群を変換した潜在ベクトルに対して一クラス分類を実行して新規性検知を行う。",
+    "methodEn": "A general graph-based autoencoder is trained once on a category-independent point cloud dataset (such as mathematically generated fractal 3D point clouds) to map input point clouds to latent vectors, upon which a one-class classifier performs novelty detection.",
+    "validation": "ShapeNetデータセットの複数サブセットを用いた実験により、汎用特徴抽出器が未知カテゴリの形状特徴も抽出できることと、潜在表現に基づく提案アプローチが既存手法を上回ることを実証したと報告している。",
+    "validationEn": "Experiments across several subsets of ShapeNet confirm that the general feature extractor captures shape features of unseen categories and outperforms existing 3D novelty detection methods.",
+    "discussion": "アブストラクトにはShapeNet上での具体的なAUROC値、使用した一クラス分類器の種類、および実測産業点群（MVTec 3D-AD等の欠陥・微細局所異常）への適用限界については記載されていない。",
+    "discussionEn": "The abstract does not report numerical AUROC scores, the specific one-class classifier used, or evaluation on fine-grained local surface anomalies such as industrial 3D defect benchmarks.",
+    "abstractJa": "我々は、汎用点群特徴抽出器と一クラス分類器を活用した、効果的な教師なし3D点群新規性検知アプローチを提案する。汎用特徴抽出器はグラフベースのオートエンコーダで構成され、正常／異常カテゴリとは独立した数学的生成によるフラクタル3D点群データセットなどの点群データセットで一度だけ学習される。入力点群はまず汎用特徴抽出器によって潜在ベクトルへ変換され、その後、潜在ベクトル上で一クラス分類が実行される。3D座標空間で再構成誤差を測定する既存手法と比較して、我々のアプローチは形状情報が凝縮された潜在表現を利用するため、より直接的かつ効果的な新規性検知が可能となる。我々の汎用特徴抽出器が未知カテゴリの形状特徴を抽出でき、オートエンコーダの再学習を不要にして計算負担を軽減することを確認した。ShapeNetデータセットの複数サブセットでの実験を通じて提案手法の性能を検証し、潜在空間ベースのアプローチが既存手法を上回ることを実証した。",
+    "nextReads": [
+      {
+        "label": "ShapeNet: An Information-Rich 3D Model Repository (2015)",
+        "id": "1512.03012"
+      },
+      {
+        "label": "Dynamic Graph CNN for Learning on Point Clouds (DGCNN, 2019)",
+        "id": "1801.07829"
+      },
+      {
+        "label": "DAS3D: Dual-modality Anomaly Synthesis for 3D Anomaly Detection (2024)",
+        "id": "2410.09821v2"
+      }
+    ]
+  },
+  "2410.09821v2": {
+    "titleJa": "DAS3D：3D異常検知のための二重モダリティ異常合成",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "3D Anomaly Detection",
+    "proposedMethod": "DAS3D",
+    "datasets": [
+      "MVTec 3D-AD",
+      "Eyescandies"
+    ],
+    "what": "3D点群・深度とRGB画像のマルチモーダル産業異常検知向けに、3D欠陥特性を模倣する二重モダリティ異常合成法と再構成ベース識別ネットワークDAS3Dを提案する。",
+    "whatEn": "This paper proposes DAS3D, a self-supervised dual-modality (3D and RGB) anomaly synthesis method paired with a reconstruction-based discriminative network and augmentation dropout for 3D anomaly detection.",
+    "novel": "著者らは、2D自己教師あり異常検知で有効な異常合成をほとんど未開拓だった3D＋RGBマルチモーダル領域へ拡張し、3D欠陥の特性を模倣する簡潔な二重モダリティ異常合成、両モダリティの元・再構成埋め込みを融合する二重モダリティ識別器、および汎化性を高める拡張ドロップアウト機構を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in extending self-supervised anomaly synthesis to dual-modality 3D+RGB data, fusing original and reconstructed dual-modal embeddings in a discriminator, and introducing augmentation dropout to improve discriminator generalization.",
+    "method": "3DとRGBの双方にわたって3D欠陥特性を模倣する二重モダリティ異常拡張を適用し、再構成ベース識別ネットワークにおいて両モダリティの元埋め込みと再構成埋め込みを融合する二重モダリティ識別器と拡張ドロップアウト機構により異常検知・セグメンテーションを行う。",
+    "methodEn": "DAS3D synthesizes realistic dual-modality 3D/RGB defects, feeds them through a reconstruction-based discriminative network that fuses original and reconstructed embeddings across both modalities, and applies augmentation dropout to prevent overfitting to synthetic artifacts.",
+    "validation": "MVTec 3D-ADおよびEyescandiesデータセットでの広範な実験において、検知精度（detection precision）で最先端手法を上回り、セグメンテーション性能でも競争力のある結果を達成したと報告している。",
+    "validationEn": "Extensive experiments on MVTec 3D-AD and Eyescandies report outperforming state-of-the-art methods in detection precision while achieving competitive segmentation performance.",
+    "discussion": "アブストラクトには具体的なAUROC／PRO数値や、セグメンテーションにおいて最先端を上回りきれなかったケースの詳細、ならびに合成異常と実3D欠陥のギャップに関する制約は記載されていない。",
+    "discussionEn": "The abstract does not report exact AUROC/PRO numbers or analyze why segmentation performance was competitive rather than strictly state-of-the-art across all metrics.",
+    "abstractJa": "異常サンプルの合成は、自己教師あり2D産業異常検知において効果的な戦略であることが証明されている。しかし、このアプローチはマルチモダリティ異常検知、特に3DおよびRGB画像を含む領域ではほとんど探究されていない。本論文では、シンプルでありながら3D欠陥の特性を模倣可能な、3D異常合成のための新たな二重モダリティ拡張手法を提案する。この異常合成手法と組み合わせ、2つのモダリティの元の埋め込みと再構成された埋め込みを融合して異常検知を行う二重モダリティ識別器を備えた、再構成ベースの識別型異常検知ネットワークを導入する。さらに、識別器の汎化性を高めるために拡張ドロップアウト（augmentation dropout）機構を設計する。広範な実験により、我々の手法がMVTec 3D-ADおよびEyescandiesデータセットの双方において検知精度で最先端手法を上回り、セグメンテーション性能でも競争力のある結果を達成することが示されている。",
+    "nextReads": [
+      {
+        "label": "Eyecandies: A Dataset for Unsupervised Anomaly Detection in 3D + RGB (2022)",
+        "id": null
+      },
+      {
+        "label": "The MVTec 3D-AD Dataset for Unsupervised 3D Anomaly Detection and Localization (2022)",
+        "id": "2112.09045"
+      },
+      {
+        "label": "DRAEM - A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": "2108.07610"
+      }
+    ]
+  },
+  "2410.09567v3": {
+    "titleJa": "Timeseria：オブジェクト指向時系列処理ライブラリ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列解析",
+    "taskEn": "Time Series Processing & Anomaly Detection",
+    "proposedMethod": "Timeseria",
+    "datasets": [],
+    "what": "欠損データ、不均一サンプリング間隔、集計値と点観測の違い、タイムゾーンやサマータイムなどの実務上の課題に対処し、再構成・予測・異常検知モデルまで備えたPython製オブジェクト指向時系列処理ライブラリTimeseriaを紹介する。",
+    "whatEn": "This paper introduces Timeseria, an object-oriented Python time series library designed around reusable logical units to handle irregular sampling, missing data, time zones, and extensible models for reconstruction, forecasting, and anomaly detection.",
+    "novel": "著者らは、一般的な解析フレームワークが見落としがちな不均一サンプリングやタイムゾーン・DST・点観測と区間集計の差異といった非自明な時系列処理課題を、再利用可能な論理単位（オブジェクト）の設計によって一貫性を保ちながら本質的に解決し、数百万点規模の対話的可視化まで統合した点を特徴として挙げている。",
+    "novelEn": "The authors highlight that Timeseria's object-oriented design enforces consistency across irregular sampling, missingness, punctual vs. aggregated observations, time zones, and DST, while integrating extensible anomaly detection models and million-point interactive plotting.",
+    "method": "再利用可能な論理オブジェクトを基盤とした設計により、リサンプリング・集計変換、データ欠損処理、および拡張可能なデータ再構成・予測・異常検知モデル群と大規模対話プロット機能を統一的に提供する。",
+    "methodEn": "Timeseria provides base object abstractions, resampling and aggregation transforms, extensible statistical/ML models for reconstruction, forecasting, and anomaly detection, and a scalable interactive plotting engine.",
+    "validation": "ソフトウェアライブラリ論文であるため、特定のベンチマークデータセットにおける異常検知精度の定量比較実験はアブストラクト内に報告されていない。",
+    "validationEn": "As a software library paper, no quantitative anomaly detection benchmark experiments are reported in the abstract.",
+    "discussion": "アブストラクトからは組み込まれている異常検知アルゴリズムの具体的種類や、数百万点処理時のメモリ・計算ベンチマーク結果は確認できない。",
+    "discussionEn": "The abstract does not list the specific built-in anomaly detection algorithms or runtime/memory benchmarks.",
+    "abstractJa": "TimeseriaはPythonで実装されたオブジェクト指向の時系列処理ライブラリであり、時系列データの操作およびその上での統計・機械学習モデルの構築を容易にすることを目的としている。一般的なデータ解析フレームワークとは異なり、高い一貫性を確保するために容易に組み合わせ可能な、明確に定義された再利用可能な論理単位（オブジェクト）から構築されている。このアプローチにより、Timeseriaはデータ欠損、不均一なサンプリングレート、集計データと点観測の違い、タイムゾーン、サマータイムなど、過小評価されがちな複数の非自明な課題に設計段階から対処できる。Timeseriaは包括的な基本データ構造、リサンプリングおよび集計のためのデータ変換、一般的なデータ操作機能、ならびにデータ再構成、予測、異常検知のための拡張可能なモデルを備えている。また、数百万のデータ点さえも処理可能な高機能な対話的プロットエンジンも統合している。",
+    "nextReads": [
+      {
+        "label": "sktime: A Unified Interface for Machine Learning with Time Series (2019)",
+        "id": "1909.07872"
+      },
+      {
+        "label": "Darts: User-Friendly Modern Machine Learning for Time Series (2022)",
+        "id": "2110.03224"
+      },
+      {
+        "label": "Task-oriented Time Series Imputation Evaluation via Generalized Representers (2024)",
+        "id": "2410.06652v2"
+      }
+    ]
+  },
+  "2410.09530v1": {
+    "titleJa": "機械学習を用いた配水システムにおける異常検知と流入圧力予測",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "配水網における漏水や閉塞などの異常検知と効率的な水圧管理のため、CNN-EMDによる配水点圧力予測ベースの異常検知モデルとCNN-EMD-LSTMによる必要流入圧力予測モデルの2つを提案する。",
+    "whatEn": "This study presents two models for water distribution network management: a CNN-EMD pressure-forecasting model that detects leaks and blockages by comparing predictions with actual pressures, and a CNN-EMD-LSTM model for predicting required inlet pressure.",
+    "novel": "著者らは、経験的モード分解（EMD）で圧力時系列の変動成分と異常を抽出しつつCNNおよびLSTMと組み合わせることで、2か月間の15分間隔データから配水網の異常検知と流入圧力予測の双方を高精度に行える点を示したと報告している。",
+    "novelEn": "The authors combine Empirical Mode Decomposition (EMD) with CNN and CNN-LSTM architectures on 15-minute pressure telemetry to achieve 85%–95% anomaly detection accuracy and 93% inlet-pressure prediction accuracy.",
+    "method": "2か月間にわたり15分ごとに収集された履歴圧力データを経験的モード分解（EMD）とCNN（CNN-EMD）で解析して各地点の将来圧力を予測し、実測値との比較から漏水・閉塞等の異常を検知する。また流入圧力予測にはCNN-EMD-LSTMを用いる。",
+    "methodEn": "The first model applies CNN-EMD to 15-minute historical pressure data to forecast distribution-point pressures and flag leaks/blockages from prediction discrepancies; the second uses CNN-EMD-LSTM to forecast required inlet pressure.",
+    "validation": "1つ目のCNN-EMDモデルが異常検知で85%〜95%の精度を達成し、2つ目のCNN-EMD-LSTMモデルが流入圧力予測で平均93%の精度を達成したと報告している。",
+    "validationEn": "The CNN-EMD model reports 85% to 95% accuracy for anomaly detection, and the CNN-EMD-LSTM model reports an average accuracy of 93% for inlet pressure prediction.",
+    "discussion": "アブストラクトには対象配水網の規模・データセット公開有無、学習時の異常ラベル有無や比較ベースライン、偽陽性率や早期検知リードタイムなどの制約事項は記載されていない。",
+    "discussionEn": "The abstract does not report the network scale, dataset availability, training label assumptions, baseline comparisons, or false-positive rates.",
+    "abstractJa": "本研究は、配水ネットワークにおける圧力管理を最適化するための2つのモデルを提示する。第1のモデルは、配水地点における圧力を予測し、その予測値と実測データを比較することで、漏水や閉塞などの異常を検知する。早期検知により適時の介入が可能となり、経済的損失を最小化してシステムの持続可能性を確保できる。第2のモデルは、様々な配水地点の影響に基づいて必要な流入圧力を推定し、廃棄を減らし資源管理を最適化しつつ安定した給水を確保する。両モデルは予測プロセスを強化するために現代の機械学習アルゴリズムを利用している。手法には、2か月間にわたり15分ごとに収集された履歴データを分析して将来の圧力を予測するCNN-EMDモデルが含まれる。経験的モード分解（EMD）法は変動や異常を識別し、予測精度を向上させる。第2のモデルはCNN、EMD、およびLSTM技術を組み合わせて、配水地点の影響を強調しながら必要な流入圧力を予測する。結果は、CNN-EMDおよびCNN-EMD-LSTMモデルが圧力管理能力を向上させ、第1のモデルが85%から95%の異常検知精度を達成し、第2のモデルが平均93%の精度で流入圧力を予測することを示している。これにより柔軟なシステム調整が可能となり、流入圧力に影響を与える重要因子の特定ができる。結論として、CNN-EMDやLSTMのような高度な機械学習モデルは配水ネットワークにおける圧力管理を大幅に改善し、問題の早期特定を促進し、効率的な給水を確保し、将来世代に向けた資源管理を最適化する。",
+    "nextReads": [
+      {
+        "label": "Empirical Mode Decomposition (Huang et al., 1998)",
+        "id": null
+      },
+      {
+        "label": "Leak Detection in Water Distribution Networks Using Machine Learning: A Review",
+        "id": null
+      },
+      {
+        "label": "Abnormality Forecasting: Time Series Anomaly Prediction via Future Context Modeling (2024)",
+        "id": "2410.12206v1"
+      }
+    ]
+  }
+}

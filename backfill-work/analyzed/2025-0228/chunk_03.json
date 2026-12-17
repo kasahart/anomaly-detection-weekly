@@ -1,0 +1,280 @@
+{
+  "2502.18687v1": {
+    "titleJa": "米国国家空域システム（NAS）における運航混乱の特定と特徴付け",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "NAS"
+    ],
+    "what": "航空交通システムに多大な損失をもたらす米国国家空域システム（NAS）の運航混乱について、2010年以降の運用データにクラスタ解析と異常検知モデルを適用し、地域的パターンと深刻度に基づく運航日の類型化と傾向分析を行っている。",
+    "whatEn": "This study applies cluster analysis and anomaly detection models to post-2010 U.S. National Airspace System (NAS) operational data to identify, classify, and characterize geographical and temporal patterns of air traffic disruptions.",
+    "novel": "著者は、クラスタ解析によって航空交通の運用性能と地理的混乱パターンに基づく4タイプ・12カテゴリの運航日を同定し、さらに異常検知モデルを組み合わせることで同一クラスタ内の日々を混乱の深刻度によって一段と細かく識別できる点を示している。",
+    "novelEn": "The authors combine cluster analysis—identifying four types and twelve categories of NAS operational days—with anomaly detection models that agree with clustering while further stratifying days within each cluster by disruption severity.",
+    "method": "2010年以降の米国国家空域システム（NAS）の運用データに対し、地理的パターンを伴う運航混乱を特定するクラスタ解析手法と異常検知モデルの双方を適用し、運航日の類型分類と同一クラスタ内での深刻度評価を行う。",
+    "methodEn": "Both cluster analysis and anomaly detection models are applied to historical U.S. NAS operational performance metrics since 2010 to group disruption patterns and score severity within clusters.",
+    "validation": "全運航日のうちNAS混乱（0.8%）と東部超混乱（1.2%）が最重度、16.5%が地域限定の中等度混乱、81.5%が円滑運用日であることを同定し、異常検知結果がクラスタと整合するとともに特にCOVID以降および夏・冬季に混乱頻度が増加している傾向を確認したと報告している。",
+    "validationEn": "The analysis identifies severe NAS Disruption (0.8%) and East Super Disruption (1.2%) days, 16.5% regional disruptions, and 81.5% smooth days, showing rising disruption frequency post-COVID and peaks in summer and winter.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したクラスタリングおよび異常検知アルゴリズムの具体名、ならびに混乱の真のベンチマーク定義に対する定量検証指標についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific clustering and anomaly detection algorithms used, or quantitative validation metrics against external disruption ground truth.",
+    "abstractJa": "米国国家空域システム（NAS）における混乱は、航空交通システムの参加者に多大な損失をもたらし、公衆の懸念を引き起こしている。我々は2010年以降のNASにおいて地理的パターンを伴う運航上の混乱を特定するため、クラスタ解析および異常検知モデルという2つの手法を適用する。航空交通システムの運用性能と混乱の地理的パターンに従って区別される、4つのタイプおよび12のカテゴリの運航日を同定した。それぞれ日数の0.8%および1.2%を占める2つのクラスタ（NAS DisruptionおよびEast Super Disruption）は、米国航空交通システムにおける最も混乱した運航日を表している。別の16.5%の日はNASの特定地域に集中したより軽度ながら依然として重大な混乱を特徴とし、残りの81.5%の日ではNASは比較的円滑に運用されている。異常検知の結果はクラスタ結果と良好な一致を示し、さらに混乱の深刻度によって同一クラスタ内の日を区別している。結果は、特にCOVID以降において混乱の頻度が増加傾向にあることを示している。加えて、混乱は夏季および冬季に最も頻繁に発生している。",
+    "nextReads": [
+      {
+        "label": "Clustering and Anomaly Detection in Air Traffic Management Operations (2022)",
+        "id": null
+      },
+      {
+        "label": "Characterizing System-Wide Delays in the U.S. National Airspace System (2021)",
+        "id": null
+      },
+      {
+        "label": "Data-Driven Disruption Analysis for Aviation Networks (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.18601v2": {
+    "titleJa": "Tighten The Lasso：凸包体積に基づく異常検知手法",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "分布外（OOD）サンプルは分布内サンプルよりもデータセットの凸包（convex hull）体積を大きく増加させるという幾何学的性質を利用し、サンプル除去に伴う凸包体積の変化からOODと分布内の決定境界を構築する異常検知手法を提案している。",
+    "whatEn": "This paper proposes a convex-hull-volume-based OOD and anomaly detection algorithm that iteratively removes samples causing marginal convex hull expansion until volume changes stabilize, plus a fast criterion predicting when it excels over SOTA baselines.",
+    "novel": "著者は、OODサンプルが分布内サンプルと比べて凸包体積を顕著に膨張させるという観察に基づきサンプルを反復除去して境界を定める手法と、本手法が既存の最先端手法を上回り得るデータセットを高速に判定する計算効率の良い基準を導入した点を主張している。",
+    "novelEn": "The authors claim novelty in establishing an ID/OOD boundary via iterative convex hull volume shrinkage and introducing a computationally efficient criterion identifying datasets where the method outperforms SOTA detectors.",
+    "method": "データセットからサンプルを反復的に除去しながら凸包（CH）の体積を計算し、サンプル除去によるCH体積の変化が有意でなくなった時点で停止することで、分布外（OOD）データと分布内データの間の決定境界を構築する。",
+    "methodEn": "The algorithm iteratively removes outer samples while recomputing the dataset's convex hull volume, stopping when further removals no longer significantly alter the volume to delineate the ID/OOD boundary.",
+    "validation": "10個のデータセットにおいて広く使われている7つの異常検知手法と比較評価し、最先端（SOTA）技術に匹敵する性能を示すとともに、SOTAを上回るデータセットの特定基準の有効性を確認したと報告している。",
+    "validationEn": "Evaluated against seven widely used anomaly detection methods across ten datasets, the algorithm matches state-of-the-art performance and reliably identifies datasets where it surpasses SOTA competitors.",
+    "discussion": "アブストラクトには具体的な制約事項、10データセットの名称や次元数、AUROC等の定量数値は記載されておらず、推論として高次元空間における厳密な凸包体積計算の計算複雑性（次元の呪い）が制約となり得る。",
+    "discussionEn": "The abstract does not explicitly state limitations, dataset names/dimensionalities, or numerical scores; an inferred constraint is the exponential scaling of exact convex hull volume computation in high dimensions.",
+    "abstractJa": "分布外（OOD）データの検知は、モデルの信頼性と頑健性を維持するための極めて重要なタスクである。本研究では、OODサンプルが分布内（in-distribution）サンプルと比較して凸包（CH）の体積を余分に増加させるという観察を活用することで、データセットの凸包の性質を利用する新規異常検知アルゴリズムを提案する。そこで、サンプルを除去しながらCHの体積を反復的に計算し、除去によってCHの体積が大きく変化しなくなった時点で停止することにより、OODデータと分布内データの間の決定境界を確立する。提案アルゴリズムは10個のデータセットにわたって広く用いられている7つの異常検知手法と比較評価され、最先端（SOTA）技術に匹敵する性能を実証している。さらに、提案手法が既存のSOTAアプローチを上回るデータセットを特定するための計算効率の良い基準を導入する。",
+    "nextReads": [
+      {
+        "label": "One-Class Classification via Convex Hulls (2018)",
+        "id": null
+      },
+      {
+        "label": "Geometric Anomaly Detection in High-Dimensional Spaces (2022)",
+        "id": null
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": "2206.09426"
+      }
+    ]
+  },
+  "2502.18334v5": {
+    "titleJa": "構造的整列によるグラフ・テスト時適応の改善",
+    "domain": "structured",
+    "setting": null,
+    "task": "テスト時適応",
+    "taskEn": "Graph Test-Time Adaptation",
+    "proposedMethod": "TSA",
+    "datasets": [],
+    "what": "不正検知などのグラフ学習においてネットワーク接続性の変化を含む分布シフトが生じた際、ソースデータセットでの再学習なしに推論時に事前学習済みモデルのグラフ構造を整列・適応させるグラフ・テスト時適応アルゴリズムTSAを提案している。",
+    "whatEn": "This paper introduces Test-Time Structural Alignment (TSA), a Graph Test-Time Adaptation (GTTA) algorithm that adapts a pretrained graph model to structural and feature distribution shifts at inference time without source-data retraining.",
+    "novel": "著者は、グラフデータの分布シフトの理論的理解に基づき、近傍ラベル分布シフトへの不確実性考慮型近傍重み付け、SNRに基づく自ノード表現と集約近傍表現の適応的バランシング、および残余ラベル・特徴シフトを補正する決定境界精緻化の3戦略を相乗統合した点を主張している。",
+    "novelEn": "The authors claim novelty in grounding TSA in graph shift theory via three synergistic strategies: uncertainty-aware neighborhood weighting, SNR-based balancing of ego and neighborhood representations, and decision boundary refinement.",
+    "method": "事前学習済みグラフモデルの再学習を行わずテスト時に（1）近傍ラベル分布シフトに対応する不確実性考慮型近傍重み付け、（2）信号対雑音比（SNR）に基づく自ノードと集約近傍表現の適応的均衡化、（3）残存するラベル・特徴シフトを修正する決定境界精緻化を適用する。",
+    "methodEn": "During test-time inference, TSA combines uncertainty-aware neighborhood weighting, SNR-guided balancing between self-node and aggregated neighbor embeddings, and decision boundary refinement without touching source training data.",
+    "validation": "合成データセットおよび実世界データセットでの広範な実験により、非グラフ系TTA手法および最先端のグラフTTAベースラインの双方を一貫して上回ったと報告している。",
+    "validationEn": "Extensive experiments on synthetic and real-world datasets show TSA consistently outperforms both non-graph TTA methods and state-of-the-art GTTA baselines.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したグラフデータセット名（不正検知データ等を含むか）、適応に必要なテスト時計算コスト、および定量的精度数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific benchmark dataset names, test-time adaptation compute overhead, or numerical accuracy improvements.",
+    "abstractJa": "グラフベース学習は、推薦、不正検知、および素粒子物理学などの多様な領域において相互作用パターンを捉えることに優れている。しかし、その性能は分布シフト、特にネットワーク接続性を変化させる分布シフトの下で低下することが多い。これらのシフトに対処する現行手法は通常、ソースデータセットでの再学習を必要とし、これは計算上またはプライバシー上の制約から実行不可能なことが多い。我々は、再学習のコストをかけることなく推論中にグラフ構造を整列させるよう事前学習済みモデルを適応させる、グラフ・テスト時適応（GTTA）のための新規アルゴリズムであるTest-Time Structural Alignment（TSA）を導入する。グラフデータ分布シフトの理論的理解に基づき、TSAは3つの相乗的戦略を採用している。すなわち、近傍ラベル分布シフトに対応するための不確実性認識型近傍重み付け、信号対雑音比に基づく自己ノード表現と集約近傍表現の適応的バランシング、および残余のラベル・特徴シフトを補正するための決定境界精緻化である。合成データセットおよび実世界データセットにおける広範な実験は、TSAが非グラフTTA手法および最先端GTTAベースラインの双方を一貫して上回ることを実証している。",
+    "nextReads": [
+      {
+        "label": "GADT3: Cross-Domain Graph Anomaly Detection via Test-Time Training (2025)",
+        "id": "2502.14293"
+      },
+      {
+        "label": "Tent: Fully Test-Time Adaptation by Entropy Minimization (2020)",
+        "id": "2006.10726"
+      },
+      {
+        "label": "Test-Time Adaptation on Graphs: Challenges and Opportunities (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.18328v1": {
+    "titleJa": "視覚から音へ：視覚ベースアルゴリズムによる音響異常検知の高度化",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "主にサンプル単位の異常分類にとどまっていた従来の音響異常検知（AAD）に対し、事前学習済み特徴抽出器の埋め込みを活用する視覚的異常検知（VAD）アルゴリズムをスペクトログラムへ適応させ、きめ細かい時間・周波数領域での異常箇所の局在化と説明可能性向上を実現している。",
+    "whatEn": "This paper adapts Visual Anomaly Detection (VAD) algorithms using pre-trained feature embeddings to spectrograms for Audio Anomaly Detection (AAD), achieving fine-grained time-frequency anomaly localization and improved explainability.",
+    "novel": "著者は、従来AAD手法の多くがサンプル全体の分類に限られ解釈性に乏しい点に対し、事前学習済み特徴抽出器を用いる最新の視覚異常検知技術を音響ドメインのスペクトログラムへ転用することで、異常が「いつ・どの周波数で」発生したかを局在化し説明可能にした点を主張している。",
+    "novelEn": "The authors claim novelty in transferring pre-trained-embedding VAD algorithms to audio spectrograms, moving beyond sample-level classification to deliver actionable, fine-grained temporal-frequency localization.",
+    "method": "事前学習済み特徴抽出器から生成された埋め込みを利用する視覚的異常検知（VAD）アルゴリズムを音響信号のスペクトログラム表現へと適応させ、サンプル全体の異常検知だけでなくスペクトログラム上のきめ細かい時間・周波数局在化を実行する。",
+    "methodEn": "Embedding-based visual anomaly detection algorithms are adapted to audio spectrograms to detect anomalies while localizing their exact time-frequency regions for end-user explainability.",
+    "validation": "産業用および環境音のベンチマークデータセットで評価を行い、音響信号の異常検知におけるVAD技術の有効性と、局在化された異常特定による説明可能性・実用性向上を実証したと報告している。",
+    "validationEn": "Evaluated on industrial and environmental audio benchmarks, the adapted VAD algorithms effectively detect audio anomalies while improving explainability through localized time-frequency anomaly maps.",
+    "discussion": "アブストラクトには具体的な制約事項、適応した個別のVADアルゴリズム名（PatchCore等）や事前学習済み抽出器名、使用した産業・環境音ベンチマーク名（DCASE・MIMII等）、およびAUROC・局在化精度の数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific VAD algorithms or pre-trained backbones adapted, benchmark names, or quantitative detection and localization metrics.",
+    "abstractJa": "視覚的異常検知（VAD）における近年の進展は、事前学習済み特徴抽出器によって生成された埋め込みを活用する高度なアルゴリズムを導入してきた。これらの発展に着想を得て、我々は音響異常検知（AAD）の問題に対処するため、そのようなアルゴリズムの音響ドメインへの適応を調査する。主に異常サンプルの分類を行う既存のほとんどのAAD手法とは異なり、我々のアプローチはスペクトログラム内における異常のきめ細かい時間・周波数局在化を導入し、説明可能性を大幅に向上させる。この能力により、異常がどこでいつ発生しているかをより精密に理解することが可能となり、エンドユーザーにとって結果をより実用的なものにする。産業用および環境音ベンチマーク上で本アプローチを評価し、音響信号中の異常を検知する上でのVAD技術の有効性を実証した。さらに、局在化された異常特定を可能にすることで説明可能性を向上させ、音響異常検知システムをより解釈可能で実用的なものにしている。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2021)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "PaDiM: A Patch Distribution Modeling Framework for Anomaly Detection and Localization (2020)",
+        "id": "2011.08785"
+      },
+      {
+        "label": "DCASE Anomalous Sound Detection Benchmark Overview (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.18233v1": {
+    "titleJa": "フィードフォワードニューラルネットワークに基づく天然ガスポンプユニットのソフトウェア実装型故障診断",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "シミュレーションモデル頼みで実機の状態把握が困難だった従来の天然ガスポンプユニット（GPU）の人工ニューラルネットワーク（ANN）診断に対し、実機GTK-25-iの音響・振動プロセスの統計量および振幅特徴を用いたリアルタイム状態分類ANNを構築している。",
+    "whatEn": "This paper develops a feedforward artificial neural network (ANN) for real-time fault diagnosis of natural gas pumping units (GPUs) using statistical and peak-amplitude features extracted from real acoustic and vibration signals of a GTK-25-i unit.",
+    "novel": "著者は、ワークフローのシミュレーションデータに頼るのではなく、実機ガスポンプユニット（GTK-25-i）の音響・振動信号から上位5つの最大振幅成分と標準偏差を入力パイプラインでリアルタイムに算出して「正常」「現行（current）」「欠陥（defective）」の3技術状態を分類する実用ANN診断系を構築した点を示している。",
+    "novelEn": "The authors replace simulation-trained diagnostics with real acoustic and vibration measurements from a GTK-25-i GPU, extracting the top five maximum amplitude components and standard deviation in real time for three-state ANN classification.",
+    "method": "イタリアNuovo Pignone製GTK-25-iガスポンプユニットの実測音響・振動信号を統計解析し、各サンプルの音響・振動信号の最大振幅上位5成分および標準偏差をリアルタイム入力パイプラインで計算して、誤差逆伝播法で学習した全結合フィードフォワードANNにより3状態（nominal、current、defective）へ分類する。",
+    "methodEn": "The real-time pipeline extracts the five maximum amplitude components and standard deviation from acoustic and vibration signals of a GTK-25-i GPU, feeding a TensorFlow/Keras fully connected feedforward ANN trained via backpropagation across nominal, current, and defective states.",
+    "validation": "テストの結果、1,475信号サンプルの「nominal」状態で適合率1.0000、「current」状態で適合率0.9853、「defective」状態で適合率0.9091を達成し、実用に十分な精度で技術状態を分類できたと報告している。",
+    "validationEn": "On 1,475 test signal samples, the feedforward ANN achieves classification precisions of 1.0000 for the nominal state, 0.9853 for the current state, and 0.9091 for the defective state.",
+    "discussion": "アブストラクトには具体的な制約事項、再現率（recall）や欠陥状態の混同行列詳細、学習・テスト分割条件、および異なる機種・出力のGPUへ適用する際の再学習やドメイン転移の必要性についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, recall or F1 metrics alongside precision, train/test split protocols, or whether retraining is needed to generalize across different GPU types and power ratings.",
+    "abstractJa": "近年、ガスポンプユニット（GPU）の診断に対する人工ニューラルネットワーク（ANN）の利用がますます注目を集めている。通常、ANNの学習はGPUワークフローのモデル上で実施され、欠陥状態を模擬するために生成された診断データセットが用いられる。しかし、それにより得られた結果ではGPUの実際の状態を評価することができない。そこで、GPUの音響および振動プロセスの特性値をANNの入力データとして用いることを提案する。GPU型式GTK-25-i（イタリアNuovo Pignone社製）の運転によって生成された実際の振動および音響プロセスについて記述統計解析を実施した。ANNの入力に到達する診断徴候パケットの生成を行った。診断特徴量は、音響および振動信号の最大振幅上位5成分ならびに各サンプルの標準偏差の値である。診断徴候はGPUの3つの技術状態に対してANNデータ入力パイプライン内で直接リアルタイム計算される。Python 3プログラミング言語のTensorFlow、Keras、NumPy、pandasフレームワークを用い、誤差逆伝播アルゴリズムで学習する深層全結合フィードフォワードANNのアーキテクチャを開発した。開発されたANNの学習およびテスト結果が提示されている。テストの結果、全1,475信号サンプルのうち「nominal（定格）」状態に対する信号分類適合率は1.0000、「current（現行）」状態では0.9853、「defective（欠陥）」状態では0.9091であった。開発されたANNを用いることで、GPUの故障発生を未然に防ぐ実用上十分な精度でGPUの技術状態を分類することが可能となる。ANNはあらゆる型式および出力のGPUの診断に使用できる。",
+    "nextReads": [
+      {
+        "label": "Acoustic and Vibration Monitoring of Rotating Machinery and Compressors: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Intelligent Fault Diagnosis of Type and Severity in Low-Frequency, Low Bit-Depth Signals (2024)",
+        "id": "2411.06299"
+      },
+      {
+        "label": "Feedforward Neural Networks for Condition Monitoring in Gas Pipeline Compression Stations (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2502.18224v1": {
+    "titleJa": "エビデンシャル学習によるマルチラベル分布外検知",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "PASCAL-VOC",
+      "MS-COCO",
+      "NUS-WIDE"
+    ],
+    "what": "1枚の画像に複数ラベルが付与されるマルチラベル視覚認識における分布外（OOD）検知という複雑な課題に対し、Beta Evidential Neural Networkを用いて尤度と予測不確実性を同時に推定し、2種類の新たな不確実性ベースOODスコアを提案している。",
+    "whatEn": "This paper addresses multi-label visual out-of-distribution (OOD) detection using a CNN with a Beta Evidential Neural Network to jointly estimate likelihood and predictive uncertainty, proposing two evidence-based OOD scores (Max and Sum).",
+    "novel": "著者は、従来の単一ラベル前提OOD手法では対応が難しいマルチラベル画像認識に対し、Beta Evidential Neural Networkに基づくCNNアーキテクチャでサンプルの尤度と予測不確実性を計算し、最大エビデンスに基づく「OOD - score Max」と全出力のエビデンスを合算する「OOD score - Sum」を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in designing a Beta Evidential Neural Network CNN for multi-label OOD detection and introducing two uncertainty-based scoring functions—OOD-score Max and OOD-score Sum.",
+    "method": "Beta Evidential Neural Networkを組み込んだCNNアーキテクチャによってマルチラベル入力の尤度および予測不確実性を算出し、最大エビデンスに基づくOOD - score Maxと全出力のエビデンスを考慮するOOD score - Sumという2つの不確実性ベーススコアを用いてOOD検知を行う。",
+    "methodEn": "A CNN equipped with a Beta Evidential Neural Network outputs Beta-distributed evidence parameters to quantify likelihood and uncertainty, scored via either maximum evidence (OOD-score Max) or total summed evidence (OOD-score Sum).",
+    "validation": "PASCAL-VOC、MS-COCO、NUS-WIDEという3つの広く使われるマルチラベル画像データセットで広範な実験を行い、複数の最先端手法を上回るOOD検知性能を実証したと報告している。",
+    "validationEn": "Extensive experiments on PASCAL-VOC, MS-COCO, and NUS-WIDE demonstrate superior multi-label OOD detection performance compared to several state-of-the-art methods.",
+    "discussion": "アブストラクトには具体的な制約事項、比較に使用した具体的な最先端手法名やID/OOD分割プロトコル、AUROC・FPR95等の定量評価数値、およびマルチラベル分類精度への影響についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific OOD test splits and baseline names, quantitative AUROC/FPR95 scores, or impact on in-distribution multi-label mAP.",
+    "abstractJa": "機械学習アルゴリズムにとって重要な要件は、良好な性能を発揮するだけでなく、未知のシナリオに直面した際にも頑健性と適応性を示すことである。これらの特性を達成する一つの方法は、深層学習モデルに分布外（OOD）データ、すなわち学習時に使用された分布とは異なる分布に属するデータを検知する能力を付与することである。これらのデータが通常マルチラベルである場合、状況はさらに複雑になる。本論文では、視覚認識問題に適用してこれらの課題に対処するため、エビデンシャル深層学習（evidential deep learning）に基づくアプローチを提案する。より具体的には、サンプルの尤度と予測不確実性の双方を計算するためにBeta Evidential Neural Networkを使用するCNNアーキテクチャを設計した。これらの結果に基づき、我々はOODデータ検知のための2つの新しい不確実性ベーススコアを提案する。(i) 最大エビデンスに基づくOOD - score Max、および (ii) すべての出力からのエビデンスを考慮するOOD score - Sum である。PASCAL-VOC、MS-COCO、およびNUS-WIDEという3つの広く使用されているデータセットを用いて提案アプローチを検証する広範な実験を実施し、複数の最先端手法に対する優位性を実証した。",
+    "nextReads": [
+      {
+        "label": "Evidential Deep Learning to Quantify Classification Uncertainty (2018)",
+        "id": "1806.01768"
+      },
+      {
+        "label": "Can Multi-Label Classification Networks Know What They Don't Know? (JointEnergy) (2021)",
+        "id": "2109.14162"
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": "2210.07242"
+      }
+    ]
+  },
+  "2502.18002v2": {
+    "titleJa": "異常検知に関するラドン・ニコディム的視点：理論と示唆",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RN-Loss",
+    "datasets": [],
+    "what": "有効な異常検知損失関数の設計原理を測度論のラドン・ニコディム（Radon-Nikodým）の定理に求め、通常の損失関数にラドン・ニコディム導関数を乗じる枠組みRN-LossをPAC学習可能性の枠組みで理論的に証明し、96データセットで検証している。",
+    "whatEn": "This paper grounds anomaly detection loss design in the Radon-Nikodým theorem, introducing RN-Loss (multiplying vanilla loss by the Radon-Nikodým derivative), proving gains under PAC learnability, and evaluating across 96 univariate and multivariate datasets.",
+    "novel": "著者は、通常の損失関数にラドン・ニコディム導関数を掛けることで教師あり異常検知では重み付き損失、分布仮定下の教師なし異常検知ではCBLOF（cluster-based local outlier factor）へと統一的に帰着し、PAC学習理論のもとで普遍的に性能向上をもたらすことを証明した点を主張している。",
+    "novelEn": "The authors claim novelty in proving via PAC learnability that weighting vanilla losses by the Radon-Nikodým derivative (RN-Loss) unifies supervised weighted losses and unsupervised cluster-based local outlier factors while improving performance across domains.",
+    "method": "文脈に応じて変化するラドン・ニコディム導関数（教師あり設定では重み付き損失、分布仮定下の教師なし設定ではクラスタベース局所外れ値因子）を通常の損失関数に乗じたRN-Lossを構築して異常検知モデルを学習・適用する。",
+    "methodEn": "RN-Loss multiplies a vanilla loss function by a context-specific Radon-Nikodým derivative—yielding a weighted loss for supervised AD or a cluster-based local outlier factor form for unsupervised AD.",
+    "validation": "ヘルスケア・サイバーセキュリティ・金融など多様な領域の単変量・多変量データを含む96個のデータセットで評価し、RN導関数アルゴリズムが多変量データセットの68%（F1スコア基準）で最先端手法を上回り、単変量時系列データセットの72%で最高F1スコアを達成したと報告している。",
+    "validationEn": "Evaluated on 96 univariate and multivariate datasets across healthcare, cybersecurity, and finance, RN-Loss algorithms outperform state-of-the-art methods on 68% of multivariate datasets (by F1) and achieve peak F1 on 72% of univariate time series.",
+    "discussion": "アブストラクトには具体的な制約事項、教師なし設定で必要となる「分布仮定」の具体的条件、96データセットの個別名称、およびRN導関数推定の計算コストや外れ値混入時の安定性についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific distributional assumptions needed in the unsupervised case, individual dataset names, or estimation overhead for the Radon-Nikodým derivative.",
+    "abstractJa": "効果的な異常検知損失関数の設計を裏付ける原理とは何か？その答えは、測度論における基本概念であるラドン・ニコディム（Radon-Nikodým）の定理にある。本論文の核心的洞察は、通常の損失関数にラドン・ニコディム導関数を乗じることで全般的に性能が向上するということである。我々はこれをRN-Lossと呼ぶ。PAC（Probably Approximately Correct）学習可能性の設定を用いてこれを証明する。文脈に応じて、ラドン・ニコディム導関数は異なる形態をとる。教師あり異常検知の最も単純なケースでは、ラドン・ニコディム導関数は単純な重み付き損失の形をとる。教師なし異常検知（分布仮定を伴う）のケースでは、ラドン・ニコディム導関数は一般的なクラスタベース局所外れ値因子（cluster based local outlier factor）の形をとる。我々はヘルスケア、サイバーセキュリティ、および金融を含む多様な領域からの単変量および多変量データを含む96個のデータセット上でアルゴリズムを評価する。RN導関数アルゴリズムは、多変量データセットの68%において（F1スコアに基づき）最先端手法を上回り、また時系列（単変量）データセットの72%において最高F1スコアを達成することを示している。",
+    "nextReads": [
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": "2206.09426"
+      },
+      {
+        "label": "CBLOF: Discovering Cluster-Based Local Outliers (2003)",
+        "id": null
+      },
+      {
+        "label": "Density Ratio Estimation in Machine Learning (2012)",
+        "id": null
+      }
+    ]
+  },
+  "2502.17961v1": {
+    "titleJa": "電力設備のための改良型YOLOv7xベース欠陥検出アルゴリズム",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "電力系統の安定運用に不可欠な電力設備の視覚的欠陥・異常検出を高速かつ高精度に行うため、YOLOv7xにACmix畳み込み混合注意機構・Biformer注意機構・MPDIoU損失関数を導入した改良アルゴリズムを提案している。",
+    "whatEn": "This paper proposes an improved YOLOv7x defect and anomaly detection algorithm for power equipment that integrates an ACmix mixed attention module, a Biformer attention mechanism, and the MPDIoU bounding-box regression loss.",
+    "novel": "著者は、YOLOv7xを基盤として（1）背景ノイズと無関係特徴を抑制するACmixモジュール、（2）重要特徴への注力を強めるBiformer注意機構、（3）予測枠と正解枠の不一致を抑えるMPDIoU損失関数への置換を組み合わせた点を主張している。",
+    "novelEn": "The authors claim novelty in enhancing YOLOv7x with ACmix to suppress background clutter, Biformer attention to sharpen key defect features, and MPDIoU loss to reduce bounding-box mismatch.",
+    "method": "YOLOv7xネットワークに対して背景ノイズを抑制するACmix畳み込み混合注意機構と主要特徴認識を高めるBiformer注意機構を追加し、さらに予測バウンディングボックスと正解バウンディングボックスの位置関係を包括的に評価するため元の損失関数をMPDIoU関数へ置き換える。",
+    "methodEn": "ACmix and Biformer attention modules are added to YOLOv7x for noise suppression and discriminative feature focus, while the original box regression loss is replaced by MPDIoU.",
+    "validation": "実験により検出精度が向上し、全対象カテゴリでmAP@0.5が93.5%、適合率97.1%、再現率97%を達成したと報告している。",
+    "validationEn": "Experiments demonstrate improved accuracy, achieving 93.5% mAP@0.5 across all target categories with 97.1% precision and 97% recall.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した電力設備画像データセットの名称・枚数・対象設備・欠陥カテゴリ数、ベースラインYOLOv7xや他手法との比較数値、ならびに推論速度（FPS）やエッジ展開可能性についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, dataset size or defect category details, baseline YOLOv7x comparison figures, or inference frame rate (FPS).",
+    "abstractJa": "電力設備の正常な稼働は電力システムにおいて極めて重要な役割を果たしており、電力設備の異常検知は非常に大きな意義を持っている。本論文は、電力設備向けの改良型YOLOv7xベース異常検知アルゴリズムを提案する。第1に、背景ノイズや無関係な特徴を効果的に抑制し、それによってネットワークの特徴抽出能力を高めるために、ACmix畳み込み混合注意機構モジュールを導入する。第2に、重要特徴への焦点を強化し、特徴画像を柔軟に認識するネットワークの能力を向上させるために、Biformer注意機構をネットワークに追加する。最後に、予測バウンディングボックスと正解バウンディングボックスの関係をより包括的に評価するため、元の損失関数をMPDIoU関数に置き換え、予測バウンディングボックスの不一致問題に対処する。改良されたアルゴリズムは検出精度を向上させ、全対象カテゴリでmAP@0.5が93.5%、適合率97.1%、再現率97%を達成している。",
+    "nextReads": [
+      {
+        "label": "YOLOv7: Trainable Bag-of-Freebies Sets New State-of-the-Art for Real-Time Object Detectors (2022)",
+        "id": "2207.02696"
+      },
+      {
+        "label": "ACmix: On the Integration of Self-Attention and Convolution (2021)",
+        "id": "2111.14556"
+      },
+      {
+        "label": "BiFormer: Vision Transformer with Bi-Level Routing Attention (2023)",
+        "id": "2303.08810"
+      }
+    ]
+  }
+}

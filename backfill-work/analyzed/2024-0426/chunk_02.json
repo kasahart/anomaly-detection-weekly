@@ -1,0 +1,278 @@
+{
+  "2404.15625v1": {
+    "titleJa": "分子グラフにおける分布外検知の最適化：拡散モデルを用いた新アプローチ",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "PGR-MOOD",
+    "datasets": [],
+    "what": "分子グラフを対象とした分布外検知（OOD検知）において、プロトタイプグラフ再構成を用いて分布内（ID）分類性能とのトレードオフなしに高速かつ高精度にOOD分子を検出する手法「PGR-MOOD」を提案している。",
+    "whatEn": "Proposes PGR-MOOD, an auxiliary diffusion-based prototypical graph reconstruction framework for out-of-distribution (OOD) detection in molecular graphs without sacrificing in-distribution classification.",
+    "novel": "著者らは、ID分類器と表現学習を共有せず補助拡散モデルを用いる点に加え、複雑なグラフ構造を考慮した類似度指標、IDに沿いOODから離れたプロトタイプグラフの事前生成、および推論時にテストサンプルごとに反復的な生成過程を省略できる高効率な検出機構を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a graph-aware similarity metric, a generator producing prototypical graphs aligned with ID and separated from OOD samples, and a scalable detector that avoids running iterative denoising for every test molecule.",
+    "method": "入力分子と再構成グラフの一致度を測るグラフ構造対応の類似度指標を導入し、ID傾向を持つプロトタイプグラフ群を事前構築しておくことで、テスト時には新規分子ごとの拡散生成を省略しプロトタイプグラフとの類似度比較のみでOODを判定する。",
+    "methodEn": "Uses a graph-structured matching metric and a generative model to pre-construct prototypical ID-aligned graphs, enabling test-time OOD detection via similarity comparison without per-sample iterative diffusion denoising.",
+    "validation": "10のベンチマークデータセットと6つのベースライン手法を用いた広範な実験により、提案手法の有効性が示されたと報告されている。",
+    "validationEn": "Extensive experiments on ten benchmark datasets against six baselines are reported to demonstrate the effectiveness of PGR-MOOD.",
+    "discussion": "アブストラクトには使用した10個のベンチマークデータセットの具体名や定量指標、計算時間の数値、制約事項に関する記載がない。",
+    "discussionEn": "The abstract does not list the specific names of the ten benchmark datasets, quantitative metrics, runtime measurements, or explicit limitations.",
+    "abstractJa": "オープンワールドのテストデータセットには分布外（OOD）サンプルが混在していることが多く、配備されたモデルは正確な予測を行うのに苦労する。従来の検知手法は同じ表現学習モデルを共有しているため、OOD検知性能と分布内（ID）分類性能の間でトレードオフを取る必要があった。本研究では、入力分子と再構成されたグラフとの類似度を比較する補助拡散モデルベースのフレームワークを採用することで、OOD分子を検知することを提案する。ID学習サンプルを再構成する方向への生成バイアスにより、OOD分子の類似度スコアははるかに低くなり、検知が容易になる。概念的には単純であるものの、この素朴なフレームワークを実用的な検知応用へと拡張することは、依然として2つの大きな課題によって制限されている。第一に、ユークリッド距離に基づく一般的な類似度指標は複雑なグラフ構造を考慮できていない。第二に、反復的なノイズ除去ステップを伴う生成モデルは、特に膨大な薬剤プール上で実行する場合に時間がかかる。これらの課題に対処するため、我々の研究は分子OOD検知のためのプロトタイプグラフ再構成（PGR-MOOD）というアプローチを開拓し、3つの革新に基づいている。i) 入力分子と再構成分子の一致度を包括的に定量化する効果的な指標、ii) IDに沿いつつOODからは離れたプロトタイプグラフを構築する独創的なグラフ生成器、iii) テストサンプルと事前構築されたプロトタイプグラフとの類似度を比較し、新しい分子ごとの生成プロセスを省略する効率的でスケーラブルなOOD検出器である。10のベンチマークデータセットと6つのベースラインを用いた広範な実験を行い、我々の手法の優位性を実証した。",
+    "nextReads": [
+      {
+        "label": "Graph Out-of-Distribution Detection via Diffusion Models (2023)",
+        "id": null
+      },
+      {
+        "label": "GOOD: A Graph Out-of-Distribution Benchmark (2022)",
+        "id": null
+      },
+      {
+        "label": "Score-based Generative Modeling in Graph Space (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2404.15609v1": {
+    "titleJa": "変分ベイズスパース主成分分析を用いたアルカリ水電解装置の動的故障検知および診断",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "VBSPCA",
+    "datasets": [],
+    "what": "グリーン水素製造に用いられるアルカリ水電解装置（AWE）のプロセス監視において、観測ノイズの影響を抑えつつ動的な故障検知・診断を行う変分ベイズスパース主成分分析（VBSPCA）手法を提案している。",
+    "whatEn": "Proposes variational Bayesian sparse principal component analysis (VBSPCA) for dynamic fault detection and diagnosis in noisy industrial alkaline water electrolyzer (AWE) processes.",
+    "novel": "著者らは、ガウス事前分布（L2正則化に対応）およびラプラス事前分布（L1正則化に対応）に基づくVBSPCAを導出して射影行列のスパース性を獲得し、動的潜在変数の相関をスパース自己回帰で解析して故障再構成により故障変数を診断する枠組みを提示している。",
+    "novelEn": "The authors derive VBSPCA variants under Gaussian (L2) and Laplace (L1) priors for sparse projection matrices, combined with sparse autoregression for dynamic latent correlations and fault reconstruction for diagnosis.",
+    "method": "ガウスまたはラプラス事前分布の下でVBSPCAによりスパースな射影行列を学習し、得られた動的潜在変数の時間的相関をスパース自己回帰でモデル化するとともに、故障再構成によって故障要因となる変数を特定する。",
+    "methodEn": "Applies VBSPCA with Gaussian or Laplace priors to obtain sparse projections, models dynamic latent correlations via sparse autoregression, and identifies faulty variables through fault reconstruction.",
+    "validation": "産業用水素製造プロセスを用いた検証試験により、ガウス事前分布・ラプラス事前分布のいずれに基づくVBSPCAもAWEの重大な故障を効果的に検知・診断できることが確認されたと報告されている。",
+    "validationEn": "Verified on an industrial hydrogen production process, demonstrating that both Gaussian-prior and Laplace-prior VBSPCA effectively detect and diagnose critical AWE faults.",
+    "discussion": "アブストラクトには、学習時の正常データのみの使用可否、比較した既存手法、定量的な検知率や誤報率、および非線形プロセスへの適用制約に関する記載がない。",
+    "discussionEn": "The abstract does not specify whether training relies solely on normal data, comparison baselines, quantitative metrics, or limitations regarding process nonlinearity.",
+    "abstractJa": "電解水素製造は、グリーン水素の重要な供給源であるだけでなく、再生可能エネルギーの消費課題に対処するための鍵となる戦略でもある。アルカリ水電解装置（AWE）を通じた安全な水素製造のためには、信頼できるプロセス監視技術が不可欠である。しかし、産業環境で収集されるAWEプロセスデータはランダムノイズによって容易に汚染され、監視手法に新たな課題を突きつけている。本研究では、プロセス監視のために変分ベイズスパース主成分分析（VBSPCA）手法を開発する。射影行列のスパース性を得るために、それぞれ $\\ell_2$ 正則化および $\\ell_1$ 正則化に対応するガウス事前分布およびラプラス事前分布に基づくVBSPCA手法を導出した。続いて、動的潜在変数の相関をスパース自己回帰によって解析し、故障再構成によって故障変数を診断する。本手法の有効性は産業用水素製造プロセスによって検証され、試験結果からガウス事前分布ベースとラプラス事前分布ベース双方のVBSPCAがAWEにおける重大な故障を効果的に検知・診断できることが示された。",
+    "nextReads": [
+      {
+        "label": "Dynamic Latent Variable Modeling for Process Monitoring and Fault Diagnosis (2018)",
+        "id": null
+      },
+      {
+        "label": "Sparse Principal Component Analysis for Industrial Fault Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Variational Bayesian PCA for Noisy Process Monitoring (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2404.16887v1": {
+    "titleJa": "大規模環境におけるインシデント対応のための異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AIDR",
+    "datasets": [],
+    "what": "ウォルマートのビジネスおよびシステム健全性をリアルタイムで監視し、インシデント検知時間の短縮と誤報削減を実現する大規模異常検知プロダクト「AI Detect and Respond (AIDR)」の実運用事例と設計を報告している。",
+    "whatEn": "Presents AIDR (AI Detect and Respond), a large-scale real-time anomaly detection system deployed at Walmart to monitor business and system health and accelerate incident response.",
+    "novel": "著者らは、統計手法・機械学習・深層学習の単変量および多変量モデルとドメイン知識に基づく静的閾値ルールを併用し、ドリフト検知と顧客フィードバックによる品質評価ループやセルフオンボーディングを備えた分散運用基盤を構築した点を特徴として挙げている。",
+    "novelEn": "The authors highlight combining statistical, ML, and deep learning models with domain-specific static rule thresholds in a distributed architecture featuring drift-aware feedback loops and self-onboarding.",
+    "method": "単変量および多変量の統計・機械学習・深層学習モデルと静的ルール閾値を分散サービス上で統合運用し、ドリフト検知アルゴリズムとユーザーフィードバックのループによってモデル品質を継続的に評価・維持する。",
+    "methodEn": "Deploys univariate and multivariate statistical, ML, and deep learning models alongside rule-based thresholds on distributed services, using drift detection and customer feedback loops to monitor model quality.",
+    "validation": "3か月間の検証で25以上のチーム向けに3,000以上のモデルから予測を提供し、主要インシデントの63%をカバーして平均検知時間（MTTD）を7分以上短縮し、従来手法より誤報を削減したと報告されている。",
+    "validationEn": "Over a 3-month validation serving 3,000+ models to 25+ teams, AIDR reportedly covered 63% of major incidents, reduced mean-time-to-detect (MTTD) by over 7 minutes, and lowered false positives.",
+    "discussion": "アブストラクトには使用した具体的なモデルアーキテクチャや学習時のラベル設定の詳細は記載されていない。また著者ら自身、残りのインシデント網羅拡大、ノイズ削減、根本原因推奨（RCR）との統合が今後の課題であると述べている。",
+    "discussionEn": "The abstract does not detail specific model architectures or label supervision settings, and notes ongoing challenges in expanding incident coverage, further reducing noise, and integrating root cause recommendation (RCR).",
+    "abstractJa": "我々は、ウォルマートのビジネスおよびシステムの健全性をリアルタイムで監視する機械学習ベースの異常検知プロダクト「AI Detect and Respond (AIDR)」を提示する。3か月間の検証期間中、本プロダクトは25を超えるアプリケーション、プラットフォーム、および運用チームに対して3,000以上のモデルから予測を提供し、主要インシデントの63%をカバーするとともに平均検知時間（MTTD）を7分以上短縮した。従来の異常検知手法とは異なり、我々のソリューションは統計的手法、機械学習（ML）、および深層学習モデルを活用しつつ、ドメイン固有の知識を取り入れるためにルールベースの静的閾値も引き続き組み込んでいる。単変量および多変量MLモデルの双方が、スケーラビリティと高可用性のために分散サービスを通じて配備・維持されている。AIDRは、ドリフト検知アルゴリズムと顧客フィードバックの組み合わせによってモデル品質を評価するフィードバックループを備えている。また、セルフオンボーディング機能とカスタマイズ性も提供する。AIDRは多様な社内チームにおいて、従来手法よりも短い検知時間と少ない誤報で成功を収めている。今後は、インシデントのカバー範囲と防止の拡大、ノイズの削減、そしてエンドツーエンドのAIDR体験を実現するための根本原因推奨（RCR）とのさらなる統合を目指している。",
+    "nextReads": [
+      {
+        "label": "Time-Series Anomaly Detection Service at Microsoft (2019)",
+        "id": null
+      },
+      {
+        "label": "RobustTAD: Robust Time Series Anomaly Detection via Decomposition and Convolutional Neural Networks (2020)",
+        "id": null
+      },
+      {
+        "label": "Large-Scale Real-Time Anomaly Detection for Cloud Monitoring (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2404.15390v3": {
+    "titleJa": "Explaining-Away変分オートエンコーダによる視覚推論における不確実性表現の改善",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "EA-VAE",
+    "datasets": [],
+    "what": "変分オートエンコーダ（VAE）がコントラスト変動や画像破損、分布外検知（OOD検知）において適切な不確実性表現を欠く問題を改善するため、大域的スケーリング潜在変数を導入した「Explaining-Away VAE（EA-VAE）」を提案している。",
+    "whatEn": "Proposes Explaining-Away VAE (EA-VAE), introducing a global scaling latent variable into variational autoencoders to remedy defective uncertainty representations across contrast shifts, image corruption, and out-of-distribution detection.",
+    "novel": "著者らは、古典的コンピュータビジョンに着想を得た大域的スケーリング潜在変数という簡潔な帰納バイアスにより、不確実性の規範的要件を回復し、生物学的神経回路で広く見られる除算正規化（divisive normalization）が創発することを解析的・実験的に示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in introducing a global scaling latent variable as a mild inductive bias that analytically accounts for contrast- and OOD-related uncertainty modulation and induces divisive normalization.",
+    "method": "標準VAEのアーキテクチャに対して大域的なスケーリング潜在変数を追加することで、入力画像のコントラストやOOD性に連動した不確実性変調と除算正規化様の振る舞いを実現する。",
+    "methodEn": "Extends the standard VAE architecture with a global scaling latent variable, inducing divisive normalization and calibrating posterior uncertainty under contrast variations and OOD inputs.",
+    "validation": "標準的なNISTデータセットから医用画像や自然画像セットまで幅広いデータセットに適用し、コントラスト依存計算、画像破損、OOD検知などの条件下で不確実性表現の規範的要件が回復されることが示されたと報告されている。",
+    "validationEn": "Applied across standard NIST, medical, and natural image datasets, reportedly demonstrating restored normative uncertainty behavior under contrast shifts, corruptions, and OOD detection.",
+    "discussion": "アブストラクトには、具体的なデータセット名（NIST以外の医用・自然画像）、定量的なOOD検知スコア、および高解像度生成モデルへの拡張性や制約に関する詳細の記載がない。",
+    "discussionEn": "The abstract does not name the specific medical or natural image datasets, report quantitative OOD metrics, or discuss limitations in scaling to high-resolution image synthesis.",
+    "abstractJa": "不確実性下での最適な計算には、信念に関する適切な確率的表現が必要である。深層生成モデル、特に変分オートエンコーダ（VAE）は、特有の計算不可能な積分を回避しつつ推論に不確実性を関連づける潜在表現を構築することで、この要求を満たす可能性を持っている。しかし我々は、コントラスト依存計算、画像破損、分布外検知（OOD検知）といった一連の関連するコンピュータビジョン条件下において、まさにその不確実性表現が不整合に陥ることを示す。古典的なコンピュータビジョンから着想を得て、我々はExplaining-Away VAE（EA-VAE）と呼ぶ、大域的なスケーリング潜在変数を通じて単純でありながら強力な帰納バイアスを導入する、標準VAEへの原理的な拡張を提示する。EA-VAEを標準的なNISTデータセットから豊富な医用画像および自然画像セットに至る多様なコンピュータビジョン領域とデータセットに適用することで、EA-VAEが不確実性に関する規範的要件を回復することを示す。さらに、導入されたスケーリング潜在変数がコントラスト関連および分布外関連の不確実性変調に与える寄与の解析的裏付けを提供し、この穏やかな帰納バイアスが幅広い問題において顕著な利点をもたらすことを実証する。加えて、EA-VAEが欠陥のある推論を是正するために、生物学的神経ネットワークに広く見られるモチーフである除算正規化（divisive normalization）を動員することを見出した。我々の結果は、容易に実装可能でありながら強力なVAEアーキテクチャの更新によって、確率的計算における不確実性の欠陥推論を改善できることを示している。",
+    "nextReads": [
+      {
+        "label": "Auto-Encoding Variational Bayes (2014)",
+        "id": null
+      },
+      {
+        "label": "Likelihood Regret: An Out-of-Distribution Detection Score For Variational Auto-encoder (2020)",
+        "id": null
+      },
+      {
+        "label": "Do Deep Generative Models Know What They Don't Know? (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2404.15033v1": {
+    "titleJa": "IPAD：産業プロセス異常検知データセット",
+    "domain": "video",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "IPAD"
+    ],
+    "what": "道路交通や人間行動中心だった従来の動画異常検知（VAD）に対し、16種類の産業機器の合成・実動画（計6時間以上）と周期性アノテーションを含む産業プロセス異常検知データセット「IPAD」と、周期記憶モジュールを用いた基盤的検知手法を提案している。",
+    "whatEn": "Introduces IPAD, an industrial video anomaly detection dataset covering 16 industrial devices over 6 hours of synthetic and real video with periodicity annotations, alongside a period memory module and LoRA-based sim-to-real transfer framework.",
+    "novel": "著者らは、プライバシーやセキュリティ制約で不足していた産業生産現場向けの専用VADデータセットを構築し、産業プロセスの鍵となる「周期性」をアノテーションした点、および周期記憶モジュールと合成データ学習済みモデルのLoRAアダプタによる実環境移行を提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in building the first periodicity-annotated industrial VAD dataset (IPAD) combining synthetic and real factory footage, and introducing a period memory module with LoRA-based synthetic-to-real migration.",
+    "method": "基本的な再構成モデルに周期記憶モジュールとスライディングウィンドウ検査機構を組み込んで産業プロセスの周期情報を捉え、さらにLoRAアダプタを用いて合成データで事前学習したモデルを実世界の産業動画シナリオへと移行する。",
+    "methodEn": "Augments a reconstruction model with a period memory module and sliding-window inspection mechanism to capture process periodicity, and uses LoRA adapters to migrate models trained on synthetic data to real industrial footage.",
+    "validation": "16種類の産業機器を含む6時間超の合成・実世界映像からなるIPADデータセットを構築・公開し、周期性を活用した再構成およびLoRA移行の枠組みを提示したと報告されている。",
+    "validationEn": "Establishes the IPAD dataset spanning 16 industrial devices and over 6 hours of synthetic and real video, demonstrating the proposed periodicity-aware reconstruction and LoRA adaptation framework.",
+    "discussion": "アブストラクトには定量的なベンチマーク評価スコアや比較対象手法、および合成・実データそれぞれにおける異常種別の内訳や学習時のラベル有無に関する具体的な記載がない。",
+    "discussionEn": "The abstract does not report quantitative benchmark scores, comparison baselines, specific anomaly categories, or explicit training-label details.",
+    "abstractJa": "動画異常検知（VAD）は動画フレーム内の異常を認識することを目的とした挑戦的なタスクであり、既存の大規模VAD研究は主に道路交通や人間の活動シーンに焦点を当ててきた。産業シーンには多様な予測不能な異常が存在することが多く、これらのシナリオにおいてVAD手法は重要な役割を果たし得る。しかし、プライバシーやセキュリティに関する懸念から、産業生産シナリオに特化して調整された適用可能なデータセットや手法が不足している。このギャップを埋めるため、我々は産業シナリオにおけるVAD向けに特別に設計された新しいデータセット「IPAD」を提案する。我々のデータセットにおける産業プロセスは、現地での工場調査および技術者との議論を通じて選定された。このデータセットは16種類の異なる産業機器をカバーし、合成映像および実世界映像の双方を6時間以上含んでいる。さらに、産業プロセスの重要な特徴、すなわち周期性をアノテーションしている。提案データセットに基づき、基本的な再構成モデルにおいて周期情報を効果的に調査するための周期記憶モジュールおよびスライディングウィンドウ検査機構を導入する。我々のフレームワークは、初期段階で合成データを用いて事前学習されたモデルを実世界シナリオへ効果的に移行するためにLoRAアダプタを活用する。我々が提案するデータセットと手法は、産業用動画異常検知の分野におけるギャップを埋め、動画理解タスクおよびスマートファクトリーの展開を促進するものである。",
+    "nextReads": [
+      {
+        "label": "Real-World Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Memory-Augmented Deep Autoencoder for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "LoRA: Low-Rank Adaptation of Large Language Models (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2404.14933v1": {
+    "titleJa": "Fin-Fed-OD：金融テーブルデータに対する連合外れ値検出",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "Fin-Fed-OD",
+    "datasets": [],
+    "what": "企業間のデータ共有がプライバシーや競争上の理由で制限される環境において、金融テーブルデータ上の未知の外れ値検出性能を各組織のデータを秘匿したまま向上させる連合学習手法「Fin-Fed-OD」を提案している。",
+    "whatEn": "Proposes Fin-Fed-OD, a federated outlier detection framework that improves the detection of unknown anomalies on financial tabular data across organizations without sharing raw private data.",
+    "novel": "著者らは、オープンワールド仮定の下で未知異常の分布が動的に変化する実環境に対し、各クライアント所有のオートエンコーダから得られる潜在表現を活用して正常データ（インライア）の決定境界を精緻化し、生データではなくモデルパラメータのみを共有してデータ秘匿性と外れ値検出精度を両立した点を主張している。",
+    "novelEn": "The authors claim novelty in leveraging latent representations from client-owned autoencoders within a federated learning setup to refine inlier decision boundaries while sharing only model parameters.",
+    "method": "各組織が保有するオートエンコーダから抽出した潜在表現を用いて正常クラスの決定境界を精緻化し、生データや機密情報を共有せずモデルパラメータのみを組織間で共有することで、オープンワールド下での未知外れ値の識別能力を高める。",
+    "methodEn": "Uses latent representations from client-owned autoencoders to refine inlier decision boundaries and aggregates only model parameters across organizations via federated learning to preserve data confidentiality.",
+    "validation": "分散環境下において2つの標準的な金融テーブルデータセットと1つの画像データセットで評価を行い、推論フェーズにおける各組織のモデルの未知外れ値分類性能が大きく向上したと報告されている。",
+    "validationEn": "Evaluated in a distributed setting on two standard financial tabular datasets and one image dataset, reportedly showing strong improvements in classifying unknown outliers during inference.",
+    "discussion": "アブストラクトには使用したデータセットの具体名、比較した連合学習または異常検知のベースライン手法、定量指標、およびクライアント間の非独立同一分布（Non-IID）性や通信コストに関する制約の記載がない。",
+    "discussionEn": "The abstract does not name the specific datasets or baselines, report quantitative metrics, or discuss limitations related to non-IID client distributions or communication overhead.",
+    "abstractJa": "実世界シナリオにおける異常検知は、動的で多くの場合未知である異常分布のために課題を呈しており、オープンワールド仮定の下で動作するロバストな手法が求められる。この課題は、モデルが民間組織によって運用される実用的な設定において一層深刻化し、プライバシーや競争上の懸念からデータ共有が妨げられる。潜在的な利点があるにもかかわらず、組織間での異常情報の共有は制限されている。本論文は、データの機密性を損なうことなく個々の組織内での外れ値検出を強化する方法という問いに取り組む。我々は、表現学習と連合学習（フェデレーテッドラーニング）技術を活用して未知の異常の検知を改善する新規手法を提案する。具体的には、我々のアプローチはクライアントが所有するオートエンコーダから得られた潜在表現を利用して、インライア（正常データ）の決定境界を精緻化する。注目すべき点として、組織間で共有されるのはモデルパラメータのみであり、データプライバシーが保護される。提案手法の有効性は、分散設定において2つの標準的な金融テーブルデータセットと1つの画像データセットで評価された。その結果、推論フェーズにおいて各組織のモデルによる未知の外れ値の分類が大幅に改善されることが示された。",
+    "nextReads": [
+      {
+        "label": "Federated Learning for Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      },
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2404.15382v1": {
+    "titleJa": "侵入検知のための対照事前学習による特徴分布シフトの緩和",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "SwapCon",
+    "datasets": [
+      "Kyoto2006+"
+    ],
+    "what": "ネットワーク侵入検知（NID）における時間経過に伴う特徴分布シフト問題に対処するため、対照事前学習を用いてシフト不変な特徴情報を圧縮するモデル「SwapCon」を提案している。",
+    "whatEn": "Proposes SwapCon, a contrastive pretraining and fine-tuning model designed to mitigate temporal feature distribution shifts in network intrusion detection (NID).",
+    "novel": "著者らは、コンピュータビジョンや自然言語処理で成功を収めてきた事前学習パラダイムをNIDに導入し、事前学習段階でシフト不変な特徴情報を圧縮した上でファインチューニング段階で精緻化する点、および適切な数値埋め込み戦略の有効性を示した点を主張している。",
+    "novelEn": "The authors claim novelty in adapting contrastive pretraining to tabular/network intrusion detection to compress shift-invariant features before fine-tuning, combined with an effective numerical embedding strategy.",
+    "method": "事前学習段階において対照学習により特徴分布シフトに対して不変な特徴情報を圧縮し、続くファインチューニング段階で検知タスク向けに適応させるとともに、数値特徴量の適切な埋め込み戦略を組み込む。",
+    "methodEn": "Compresses shift-invariant feature representations during contrastive pretraining, refines the model via fine-tuning, and incorporates a dedicated numerical feature embedding strategy.",
+    "validation": "Kyoto2006+データセットを用いて特徴分布シフトの存在を例証しつつ評価した結果、適切なサイズのモデルを事前学習することで特徴分布シフトに対するロバスト性が8%以上向上し、XGBoostやk近傍法（KNN）ベースのモデルを大きく上回ったと報告されている。",
+    "validationEn": "Evaluated on the Kyoto2006+ dataset, reportedly improving robustness against feature distribution shifts by over 8% and outperforming XGBoost and KNN-based baselines by a large margin.",
+    "discussion": "アブストラクトには単一データセット（Kyoto2006+）での評価のみが述べられており、他の最新侵入検知ベンチマークや深層学習ベースラインとの比較、および計算コストやファインチューニング時のラベル要件に関する詳細な制約は明記されていない。",
+    "discussionEn": "The abstract reports evaluation only on Kyoto2006+ and lacks details on comparisons with newer deep NID baselines, computational overhead, or label requirements during fine-tuning.",
+    "abstractJa": "近年、ネットワーク侵入検知（NID）問題を解決するために機械学習（ML）、特に深層学習（DL）を用いることへの関心が高まっている。しかし、時間経過に伴う特徴の分布変化がモデル性能に悪影響を及ぼすため、特徴分布シフトの問題は依然として困難な課題である。有望な解決策の一つとして、モデルの事前学習が新たな学習パラダイムとして登場し、特徴分布シフトに対するロバスト性をもたらしてコンピュータビジョン（CV）や自然言語処理（NLP）で成功を収めている。このパラダイムがNID問題にも有益であるかを検証するため、我々はNIDの文脈におけるMLモデル「SwapCon」を提案する。SwapConは事前学習段階でシフト不変な特徴情報を圧縮し、ファインチューニング段階で精緻化する。我々はKyoto2006+データセットを用いて特徴分布シフトの証拠を例示する。適切なサイズのモデルを事前学習することで、特徴分布シフトに対するロバスト性を8%以上向上させられることを示す。さらに、適切な数値埋め込み戦略が事前学習モデルの性能をさらに高めることも示す。追加の実験により、提案されたSwapConモデルがeXtreme Gradient Boosting（XGBoost）およびK近傍法（KNN）ベースのモデルを大差で上回ることも示された。",
+    "nextReads": [
+      {
+        "label": "Revisiting Deep Learning Models for Tabular Data (2021)",
+        "id": null
+      },
+      {
+        "label": "Self-Supervised Contrastive Learning for Tabular Data (2020)",
+        "id": null
+      },
+      {
+        "label": "Benchmarking Network Intrusion Detection Under Concept Drift (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2404.14746v1": {
+    "titleJa": "機械学習モデルの研究と評価を強化するための顧客レベル不正活動検知ベンチマーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "個々の取引レベルではなく高度な不正スキームの検知に不可欠な顧客レベルの行動パターンを捉えつつ、厳格なプライバシー基準を満たす構造化データセット群からなる不正検知ベンチマークを構築・提供している。",
+    "whatEn": "Introduces a privacy-compliant structured benchmark dataset designed for customer-level fraudulent activity detection, capturing broader customer behavior patterns beyond transaction-level records.",
+    "novel": "著者らは、プライバシー上の懸念から不足していた顧客中心の特徴量を包含する大規模かつプライバシー準拠の顧客レベル不正検知ベンチマークを整備し、多様な機械学習モデルの包括的評価を可能にした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in addressing the scarcity of privacy-compliant customer-level fraud datasets by creating a structured benchmark encapsulating customer-centric behavioral features for model evaluation.",
+    "method": "厳格なプライバシーガイドラインを遵守しながら顧客中心の特徴量を抽出した構造化データセット群を構築し、多様な機械学習モデルの長所と短所を体系的に評価できるベンチマーク環境を設計した。",
+    "methodEn": "Constructs structured datasets encapsulating customer-centric behavioral features under strict privacy guidelines to form an evaluation benchmark for machine learning fraud detection models.",
+    "validation": "多様な機械学習モデルの包括的評価を可能にするベンチマークを構築したことが述べられているが、アブストラクト内には具体的なモデル群の比較結果やデータセットの規模・数値指標は示されていない。",
+    "validationEn": "Establishes the benchmark for evaluating various machine learning models, though specific model comparison results, dataset scale, and quantitative metrics are not reported in the abstract.",
+    "discussion": "アブストラクトにはベンチマークの正式名称や収録サンプル数、匿名化手法、および既存データセットとの定量的比較や制約事項に関する記載がない。",
+    "discussionEn": "The abstract does not disclose the benchmark's specific name, sample count, anonymization mechanism, quantitative baseline results, or explicit limitations.",
+    "abstractJa": "不正検知の分野において、包括的でプライバシーに準拠したデータセットが利用可能であることは、機械学習研究を発展させ効果的な不正対策システムを開発する上で極めて重要である。従来のデータセットは取引レベルの情報に焦点を当てることが多く、有用ではあるものの、巧妙な不正スキームを検知するために不可欠な顧客行動パターンのより広範な文脈を見落としている。主にプライバシー上の懸念からこうしたデータが不足していることが、顧客レベルで効果的に動作する予測モデルの開発と検証を大きく妨げている。このギャップに対処するため、本研究では顧客レベルの不正検知向けに特別に設計された構造化データセットを含むベンチマークを導入する。このベンチマークは、ユーザーの機密性を確保するための厳格なプライバシーガイドラインを遵守するだけでなく、顧客中心の特徴量を包含することで豊富な情報源を提供する。我々は多様な機械学習モデルの包括的な評価を可能にするベンチマークを開発し、不正活動の予測における各モデルの長所と短所のより深い理解を促進する。本研究を通じて、データ利用可能性における既存のギャップを埋め、次世代の不正検知技術の開発を後押しする貴重なリソースを研究者および実務家に提供することを目指す。",
+    "nextReads": [
+      {
+        "label": "A Survey on Credit Card Fraud Detection Using Machine Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "IEEE-CIS Fraud Detection Benchmark Analysis (2020)",
+        "id": null
+      },
+      {
+        "label": "Privacy-Preserving Financial Fraud Detection (2022)",
+        "id": null
+      }
+    ]
+  }
+}

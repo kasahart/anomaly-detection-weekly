@@ -1,0 +1,286 @@
+{
+  "2312.10494v2": {
+    "titleJa": "ベイズニューラルネットワークは兵器システムの予知保全を改善するか？",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": "LaplaceNN",
+    "datasets": [],
+    "what": "区間打ち切りデータと時間変動共変量を含む高信頼兵器システムの故障時間モデル化において、ベイズ推論を導入したニューラルネットワーク手法LaplaceNNを実装・評価する。",
+    "whatEn": "This study implements LaplaceNN, a Bayesian inference process for neural networks modeling time-to-failure in highly reliable weapon systems with interval-censored data and time-varying covariates.",
+    "novel": "著者らは、兵器システムの予知保全という区間打ち切り・時間変動共変量を伴う故障時間予測課題に対してベイズニューラルネットワーク（LaplaceNN）を適用し、ROC AUC、PR AUC、および信頼性曲線による体系的ベンチマークを行ったと報告している。",
+    "novelEn": "The authors apply Bayesian neural network inference (LaplaceNN) to time-to-failure modeling of weapon systems with interval-censored observations and time-varying covariates, benchmarking both discrimination and calibration.",
+    "method": "区間打ち切り故障データと時間変動共変量に対してニューラルネットワークのベイズ推論プロセス（LaplaceNN）を実装し、故障時間予測および不確実性較正をモデル化する。",
+    "methodEn": "The authors implement a Bayesian inference procedure for neural networks (LaplaceNN) to model time-to-failure from interval-censored data and time-varying covariates.",
+    "validation": "合成データセットおよび実データセット上で、ROC AUC、PR AUC、および信頼性曲線（reliability curve）の可視化を用いてベンチマーク評価を実施したとしているが、具体的数値はアブストラクトに記載されていない。",
+    "validationEn": "Benchmarked on synthetic and real datasets using ROC AUC, PR AUC, and reliability curve visualizations, though specific metric values are not reported in the abstract.",
+    "discussion": "アブストラクトには、ベイズNNが非ベイズ手法を改善したかというタイトルの問いに対する定量的結論や比較ベースライン名、データセット詳細、制約事項が記載されていない。",
+    "discussionEn": "The abstract does not report quantitative results, baseline comparisons, dataset details, or explicit limitations answering whether BNNs outperformed alternatives.",
+    "abstractJa": "我々は、区間打ち切りデータおよび時間変動共変量を有する高信頼性兵器システムの故障までの時間をモデル化するために、ニューラルネットワークに対するベイズ推論プロセスを実装する。合成データセットおよび実データセットにおいて、受信者動作特性（ROC）曲線下面積（AUC）、適合率-再現率（PR）AUC、および信頼性曲線の可視化などの標準的な分類指標を用いて、我々のアプローチであるLaplaceNNを分析しベンチマーク評価する。",
+    "nextReads": [
+      {
+        "label": "A Scalable Laplace Approximation for Neural Networks (KFAC-Laplace, 2018)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Predictive Maintenance: A Survey",
+        "id": null
+      },
+      {
+        "label": "Identity Curvature Laplace Approximation for Improved Out-of-Distribution Detection (2023)",
+        "id": "2312.10464v2"
+      }
+    ]
+  },
+  "2312.10464v2": {
+    "titleJa": "分布外検知の改善に向けた単位曲率ラプラス近似",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "ICLA",
+    "datasets": [
+      "CIFAR-10",
+      "CIFAR-100",
+      "ImageNet"
+    ],
+    "what": "安全性が重要な応用における不確実性推定と分布外検知（OOD検知）を効率的に改善するため、単位曲率と事前精度の最適化を用いるラプラス近似手法ICLAを提案する。",
+    "whatEn": "This paper introduces Identity Curvature Laplace Approximation (ICLA), which replaces standard curvature with identity curvature and optimizes prior precision to improve out-of-distribution (OOD) detection while maintaining calibration.",
+    "novel": "著者らは、従来のフィッシャー情報行列による曲率と典型的な特徴埋め込みとの間のアライメント不整合がOOD検知を損なうことを指摘し、単位曲率を採用して事前精度を最適化するICLAが、較正性能を保ちつつOOD検知を大幅に改善することを示したと主張している。",
+    "novelEn": "The authors attribute limitations of standard Laplace approximation to misalignment between feature embeddings and Fisher information curvature, claiming that ICLA—and alternatively Fisher penalties or sharpness-aware minimization—substantially improves OOD detection.",
+    "method": "事後共分散の定式化においてフィッシャー情報行列に基づく従来の曲率を単位曲率（identity curvature）へ置き換え、事前分布の精度パラメータを最適化するラプラス近似（ICLA）を構成する。またフィッシャー正則化やSAMとの併用効果も検証する。",
+    "methodEn": "ICLA formulates the Laplace posterior covariance using identity curvature instead of standard Fisher curvature and optimizes the prior precision; the authors also investigate pairing standard Laplace approximation with Fisher penalties or sharpness-aware minimization.",
+    "validation": "CIFAR-10、CIFAR-100、ImageNetにおける評価で、較正スコアを維持したままOOD検知性能を大幅に向上させ、さらにフィッシャーペナルティやSAMが標準ラプラス近似の不確実性推定を強化することを確認したと報告している。",
+    "validationEn": "Evaluations on CIFAR-10, CIFAR-100, and ImageNet report significantly improved OOD detection while preserving calibration scores, alongside gains from Fisher penalties and sharpness-aware minimization.",
+    "discussion": "アブストラクトには具体的なAUROC・FPR95・ECEの数値、比較したOODベンチマークの詳細、および制約事項は記載されていない。",
+    "discussionEn": "The abstract does not report exact AUROC, FPR95, or calibration numbers, OOD test dataset names, or explicit limitations.",
+    "abstractJa": "不確実性推定は安全性が極めて重要な応用において不可欠であり、そこでは頑健な分布外（OOD）検知が必須となる。従来のベイズ手法は効果的であるものの、高い計算要求によって妨げられることが多い。代替手段として、ラプラス近似は不確実性推定に対してより実用的かつ効率的なアプローチを提供する。本論文では、単位曲率（identity curvature）を用い、事前精度（prior precision）を最適化することによって従来の事後共分散定式化に挑む新手法、Identity Curvature Laplace Approximation（ICLA）を導入する。この革新的な設計は、較正スコアを維持しつつ、CIFAR-10、CIFAR-100、ImageNetなどの著名なデータセットにおけるOOD検知性能を大幅に向上させる。我々はこの改善を、典型的な特徴埋め込みとフィッシャー情報行列で測定される曲率との間のアライメントの問題に起因するものと分析している。我々の知見は、フィッシャーペナルティやシャープネス考慮最小化（SAM）技術を組み込むことで、標準的なラプラス近似の不確実性推定能力を大幅に強化できることを実証することによってさらに裏付けられている。",
+    "nextReads": [
+      {
+        "label": "Laplace Redux - Effortless Bayesian Deep Learning (2021)",
+        "id": "2106.14806"
+      },
+      {
+        "label": "Being Bayesian, Even Just a Bit, Fixes Overconfidence in ReLU Networks (2020)",
+        "id": "2002.10118"
+      },
+      {
+        "label": "Sharpness-Aware Minimization for Efficiently Improving Generalization (SAM, 2021)",
+        "id": "2010.01412"
+      }
+    ]
+  },
+  "2312.10187v2": {
+    "titleJa": "TSRNet：マルチモーダル時間・スペクトログラム復元ネットワークによるリアルタイム心電図異常検知のシンプルな枠組み",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TSRNet",
+    "datasets": [
+      "PTB-XL"
+    ],
+    "what": "正常な心電図（ECG）データのみで学習し、時間領域と時間周波数（スペクトログラム）領域の双方を復元することで心電図の異常をリアルタイムに検知するTSRNetを提案する。",
+    "whatEn": "This paper proposes TSRNet (Multimodal Time and Spectrogram Restoration Network), an unsupervised restoration-based framework trained solely on normal ECG data across both time and spectrogram domains for real-time ECG anomaly detection.",
+    "novel": "著者らは、ECG信号の時間領域とスペクトログラム領域の双方から表現を抽出する復元ネットワークTSRNetと、心電図のピークに着目した新たな推論指標「Peak-based Error」を組み合わせることで、学習可能パラメータ数を最小限に抑えつつ高い識別性能を実現したと主張している。",
+    "novelEn": "The authors claim that combining dual-domain (time series and spectrogram) restoration in TSRNet with a novel Peak-based Error inference criterion improves normal-vs-abnormal ECG discrimination while minimizing trainable parameters.",
+    "method": "正常ECGデータのみを用いて時間系列とスペクトログラムのマルチモーダル復元ネットワークTSRNetを学習させ、推論時には心電図のピーク部分に焦点を当てたPeak-based Errorにより異常スコアを算出する。",
+    "methodEn": "Trained solely on normal ECG data, TSRNet restores ECG signals using both time-series and spectrogram representations, and computes anomaly scores at inference via a Peak-based Error focusing on ECG peaks.",
+    "validation": "大規模心電図データセットPTB-XLを用いた実験により、学習可能パラメータ数を抑えた高効率な設計の下でECG異常検知における有効性を実証したと報告している。",
+    "validationEn": "Experimental results on the large-scale PTB-XL dataset report effective ECG anomaly detection while minimizing trainable parameter count.",
+    "discussion": "アブストラクトにはPTB-XLでの具体的なAUROC／F1数値、比較ベースライン手法名、推論速度の実測値、および制約事項の記載はない（推論：ピーク検出が困難な強いノイズや極端な不整脈波形ではPeak-based Errorの感度が変動し得る）。",
+    "discussionEn": "The abstract does not report exact accuracy/AUC numbers, compared baselines, latency measurements, or explicit limitations (inferred: Peak-based Error sensitivity under severe ECG noise or baseline wander merits verification).",
+    "abstractJa": "心電図（ECG）は、心拍数や心拍リズムなど心臓の健康状態の様々な側面を評価するために用いられる貴重な信号である。心臓疾患の特定およびECGデータにおける異常検知において極めて重要な役割を果たしている。しかし、正常なECG信号と異常なECG信号を区別することは困難な課題となり得る。本論文では、学習に正常なECGデータのみを用いて健康でない状態を識別する異常検知を活用するアプローチを提案する。さらに、利用可能な情報を強化し頑健なシステムを構築するため、ECG信号の時系列側面と時間-周波数領域側面の双方を考慮することを提案する。その結果、ECG信号における異常検知のために特別に設計された、マルチモーダル時間・スペクトログラム復元ネットワーク（TSRNet）と呼ばれる専用ネットワークを導入する。TSRNetは復元ベースの異常検知のカテゴリに属し、時系列領域とスペクトログラム領域の両方から着想を得ている。両領域から表現を抽出することで、TSRNetはECG信号の包括的な特性を効果的に捉える。このアプローチにより、ネットワークは優れた識別能力を備えた頑健な表現を学習でき、正常と異常なECGパターンをより効果的に区別することが可能となる。さらに、異常検知において重要な要素であるECGピークに特化して着目する「Peak-based Error」と名付けた新たな推論手法を導入する。大規模データセットPTB-XLでの実験結果は、学習可能パラメータ数を最小化して効率性を優先しつつ、ECG異常検知における我々のアプローチの有効性を実証している。コードは https://github.com/UARK-AICV/TSRNet で公開されている。",
+    "nextReads": [
+      {
+        "label": "PTB-XL, a large publicly available electrocardiography dataset (2020)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Anomaly Detection in Electrocardiograms Using Reconstruction Networks",
+        "id": null
+      },
+      {
+        "label": "Self-supervised Complex Network for Machine Sound Anomaly Detection (2023)",
+        "id": "2312.13615v1"
+      }
+    ]
+  },
+  "2312.11536v2": {
+    "titleJa": "決定境界に基づく高速な分布外検知器",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "学習済みモデルの特徴空間から補助モデルを構築することなく、特徴量から決定境界までの距離の閉形式下界推定を用いて高速に分布外検知（OOD検知）を行う手法を提案する。",
+    "whatEn": "This paper proposes a hyperparameter-free, auxiliary-model-free OOD detector that uses a closed-form lower bound of feature distance to decision boundaries, regularized by feature deviation from the training mean.",
+    "novel": "著者らは、特徴量平均からの偏差が等しい水準で比較すると分布内（ID）特徴はOOD特徴より決定境界から遠くに位置することを見出し、決定境界までの距離を解析的閉形式で下界推定して平均からの偏差で正則化することで、補助モデルもハイパーパラメータも不要な高速OOD検知器を実現したと主張している。",
+    "novelEn": "The authors report finding that ID features lie further from decision boundaries than OOD features when compared at equal deviation from the training feature mean, and claim their closed-form lower-bound estimator regularized by mean deviation yields a hyperparameter-free, auxiliary-model-free OOD detector.",
+    "method": "特徴量から決定境界までの距離を厳密な下界として解析的・閉形式で高速推定し、学習特徴の平均からの偏差に基づいてその距離を正則化することで、追加モデルやハイパーパラメータ調整なしにOODスコアを計算する。",
+    "methodEn": "The detector computes an analytically proven closed-form tight lower bound on feature-space distance to decision boundaries and regularizes it by feature deviation from the training feature mean, requiring no auxiliary models or hyperparameters.",
+    "validation": "広範な実験において、推論遅延のオーバーヘッドをほぼ無視できる水準に抑えつつ、最先端手法と同等以上のOOD検知性能を達成したと報告している。",
+    "validationEn": "Extensive experiments report matching or surpassing state-of-the-art OOD detection effectiveness while incurring negligible inference latency overhead.",
+    "discussion": "アブストラクトには実験に使用したデータセット・モデルアーキテクチャや具体的なAUROC／FPR95値、ならびに非線形・非線形分類ヘッドを持つモデルでの制約は記載されていない。",
+    "discussionEn": "The abstract does not list the evaluated datasets, backbone architectures, exact AUROC/FPR95 metrics, or limitations such as assumptions on the classifier head geometry.",
+    "abstractJa": "効率的かつ効果的な分布外（OOD）検知は、AIシステムの安全な展開に不可欠である。既存の特徴空間手法は効果的であるものの、学習特徴量から構築される補助モデルへの依存により大きな計算オーバーヘッドを伴うことが多い。本論文では、特徴空間に埋め込まれた豊富な情報を活用しつつも補助モデルを用いない計算効率の高いOOD検知器を提案する。具体的には、決定境界までの特徴距離に基づいてOODサンプルを検知する。計算コストを最小限に抑えるため、この距離を厳密に下界で抑えることが解析的に証明された効率的な閉形式推定を導入する。我々の推定に基づき、分布内（ID）特徴はOOD特徴よりも決定境界から遠くにある傾向があることを見出した。さらに、学習特徴の平均からの偏差が等しい水準で比較した場合、IDサンプルとOODサンプルがより良く分離されることを発見した。決定境界までの距離を平均からの特徴偏差に基づいて正則化することで、ハイパーパラメータ不要かつ補助モデル不要のOOD検知器を開発する。我々の手法は広範な実験において、推論遅延のオーバーヘッドをほとんど生じさせることなく最先端手法の有効性に匹敵またはそれを上回る性能を達成した。総じて我々のアプローチは、OOD検知における効率と有効性のトレードオフを大幅に改善する。コードは https://github.com/litianliu/fDBD-OOD で公開されている。",
+    "nextReads": [
+      {
+        "label": "ViM: Out-Of-Distribution with Virtual-logit Matching (2022)",
+        "id": "2203.10807"
+      },
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (Mahalanobis, 2018)",
+        "id": "1807.03888"
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": "2010.03759"
+      }
+    ]
+  },
+  "2312.09780v2": {
+    "titleJa": "RANRAC：ランダムレイコンセンサスによる頑健なニューラルシーン表現",
+    "domain": "image",
+    "setting": null,
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "RANRAC",
+    "datasets": [],
+    "what": "オクルージョンやカメラ姿勢推定誤差、レンズフレアなどの不整合を含む画像群からニューラルシーン表現（NeRFやライトフィールドネットワーク）を学習する際、古典的RANSACに着想を得て不整合視点（外れ値）を排除する手法RANRACを提案する。",
+    "whatEn": "This paper introduces RANRAC (RANdom RAy Consensus), a fuzzy adaptation of RANSAC for neural scene representations (NeRFs and light field networks) that detects and excludes inconsistent views and outlier rays caused by occlusions, noisy camera poses, or lens flare.",
+    "novel": "著者らは、頑健損失で外れ値の重みを下げる従来アプローチとは異なり、RANSACをファジー化して大規模モデルへ適用し、モデルパラメータ決定に必要な最小サンプル数を調整可能ハイパーパラメータとして仮説生成・検証を行うことで、浮遊アーティファクトのない高品質な再構成を実現したと主張している。",
+    "novelEn": "Unlike robust-loss down-weighting, the authors propose a fuzzy RANSAC adaptation for large-scale neural models—treating the minimal sample count as a tunable hyperparameter—to actively exclude inconsistent rays and eliminate floating artifacts.",
+    "method": "古典的RANSACによる外れ値検出パラダイムをニューラルシーン表現向けにファジー適応し、最小サンプル数をハイパーパラメータとしてデータ駆動モデルによる仮説生成とノイズ環境下での仮説検証を行い、不整合な光線・視点を除外する。",
+    "methodEn": "RANRAC adapts RANSAC to neural radiance fields and light-field networks via fuzzy consensus, generating hypotheses from sampled rays/views with a tunable minimal sample size and validating them to exclude inconsistent perspectives.",
+    "validation": "合成シーンおよび実写シーンの双方において、オクルージョン、ノイズを含むカメラ姿勢推定、ピンボケ視点など多様な不整合下で新視点合成および遮蔽画像からの単発再構成が最先端の頑健手法を大幅に上回ったと報告している。",
+    "validationEn": "Results on both synthetic and captured scenes report significant improvements over state-of-the-art robust methods for NeRF novel-view synthesis under occlusions, pose noise, and defocus, as well as single-shot light-field reconstruction.",
+    "discussion": "アブストラクトには使用データセット名、具体的PSNR／SSIM値、および仮説生成の反復計算コストや極端な高外れ値率環境での制約の詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify dataset names, exact image-quality metrics, computational overhead of hypothesis sampling, or failure limits at very high outlier ratios.",
+    "abstractJa": "画像観測へのシーンモデルのフィッティングに依存するニューラルラジアンスフィールドやライトフィールドネットワークなどの学習ベースシーン表現は、オクルージョン、不正確に推定されたカメラパラメータ、レンズフレアといった影響によって生じる画像内の不整合が存在する場合に課題に直面するのが一般的である。この課題に対処するため、我々は古典的なRANSACベースの外れ値検出によるモデルフィッティングから着想を得て、不整合データの影響を排除する効率的なアプローチであるRANdom RAy Consensus（RANRAC）を導入する。頑健損失の定式化に基づいて外れ値の影響を重み下げする手法とは対照的に、我々のアプローチは不整合な視点を確実に検知して除外し、浮遊アーティファクトのないクリーンな画像をもたらす。この目的のため、RANSACパラダイムのファジー適応を定式化し、大規模モデルへの適用を可能にする。モデルパラメータを決定するための最小サンプル数を調整可能なハイパーパラメータとして解釈し、データ駆動モデルを用いた仮説の生成を調査し、ノイズ環境下における仮説の検証を分析する。我々は、ニューラルラジアンスフィールドに基づく実世界画像からのフォトリアリスティックで頑健な多視点再構成と、ライトフィールドネットワークに基づく単発（single-shot）再構成の双方に対する本解決策の適合性と可能性を実証する。特に結果は、オクルージョン、ノイズを含むカメラ姿勢推定、および非焦点視点を含む様々な不整合を有する合成シーンと実写シーンの両方における新視点合成で、最先端の頑健手法と比較して大幅な改善を示している。さらに結果は、遮蔽された画像からの単発再構成においても大幅な改善を示している。プロジェクトページ：https://bennobuschmann.com/ranrac/",
+    "nextReads": [
+      {
+        "label": "RobustNeRF: Ignoring Distractors with Robust Losses (2023)",
+        "id": "2302.00833"
+      },
+      {
+        "label": "Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography (RANSAC, 1981)",
+        "id": null
+      },
+      {
+        "label": "NeRF in the Wild: Neural Radiance Fields for Unconstrained Photo Collections (2021)",
+        "id": "2008.02268"
+      }
+    ]
+  },
+  "2312.09650v1": {
+    "titleJa": "Madtls：産業用通信のためのきめ細かいミドルボックス対応エンドツーエンドセキュリティ",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Middlebox Security for IDS",
+    "proposedMethod": "Madtls",
+    "datasets": [],
+    "what": "侵入検知（IDS）などのミドルボックス機能とエンドツーエンドの通信セキュリティを両立させるため、産業用ネットワークの厳格な遅延・帯域・細粒度アクセス制御要件に特化したプロトコルMadtlsを提案する。",
+    "whatEn": "This paper proposes Middlebox-aware DTLS (Madtls), an end-to-end security protocol tailored to industrial control networks that gives middleboxes such as intrusion detection systems bit-level read and write access control with minimal overhead.",
+    "novel": "著者らは、従来のインターネット向けミドルボックス対応プロトコルには産業通信で必須の最小権限による細粒度アクセス制御、緊急停止などのメッセージ注入機能、および厳しい遅延・帯域制約への対応が欠けていた点を指摘し、制約付きハードウェア上でもビット単位の読み書き制御を低オーバーヘッドで実現するMadtlsを提案したと主張している。",
+    "novelEn": "The authors claim Madtls fills critical gaps in prior middlebox-aware security protocols by supporting bit-level read/write access control for least-privilege middleboxes and message injection under tight industrial latency, bandwidth, and hardware constraints.",
+    "method": "DTLSを産業用ネットワーク向けに拡張したMadtlsにより、侵入検知等のミドルボックスに対して通信データのビットレベルでの読み取り・書き込みアクセス制御を提供し、緊急メッセージ注入も可能にする。",
+    "methodEn": "Madtls extends DTLS to grant authorized middleboxes fine-grained bit-level read and write access to in-flight industrial messages—including message injection—while minimizing bandwidth and processing overhead.",
+    "validation": "制約のあるハードウェア上でも最小限の帯域幅・処理オーバーヘッドでビット単位の読み書きアクセス制御を実現できると述べているが、アブストラクト内に具体的なベンチマーク数値や実験環境詳細は記載されていない。",
+    "validationEn": "The abstract states that Madtls achieves bit-level access control with minimal bandwidth and processing overhead even on constrained hardware, though specific testbed metrics are omitted.",
+    "discussion": "本論文は侵入検知システム自体（検知アルゴリズム）ではなくそれを安全に動作させる通信プロトコル基盤の提案であり、アブストラクトからは具体的評価実験の詳細や制約は読み取れない。",
+    "discussionEn": "This work addresses secure network protocol support for industrial IDS middleboxes rather than detection modeling itself, and the abstract omits quantitative evaluation details and limitations.",
+    "abstractJa": "産業用制御システムは、侵入検知やネットワーク内処理などのミドルボックス機能への依存をますます強めている。しかし、従来のエンドツーエンドセキュリティプロトコルは、通過中のデータへの必要なアクセスを阻害する。従来のインターネット向けのミドルボックス対応エンドツーエンドセキュリティプロトコルに関する近年の研究は、エンドツーエンドのセキュリティ保証とミドルボックスの間のジレンマを解消する可能性を示しているものの、現在の最先端技術には産業用通信にとって不可欠な機能が欠如している。最も重要な点として、産業環境ではミドルボックスが真に最小権限モードで動作するためのきめ細かいアクセス制御が求められる。同様に高度な応用では、ミドルボックスが特定のメッセージ（例：緊急停止）を注入できることさえ要求される。一方で、産業シナリオでは従来のインターネットには見られない厳しい遅延および帯域幅の制約に晒されることが多い。現在の最先端技術には重要な機能が欠けているため、我々は産業用ネットワークのニーズに特化して調整されたミドルボックス対応エンドツーエンドセキュリティプロトコルであるMiddlebox-aware DTLS（Madtls）を提案する。Madtlsは、制約のあるハードウェア上であっても最小限の帯域幅および処理オーバーヘッドで、通信データに対するミドルボックスのビットレベルの読み取りおよび書き込みアクセス制御を提供する。",
+    "nextReads": [
+      {
+        "label": "Middlebox-Aware TLS: Enabling Inspection Without Compromising End-to-End Security",
+        "id": null
+      },
+      {
+        "label": "Security and Intrusion Detection in Industrial Control Systems: A Survey",
+        "id": null
+      },
+      {
+        "label": "DTLS 1.3 for Resource-Constrained Industrial IoT Devices",
+        "id": null
+      }
+    ]
+  },
+  "2312.09578v1": {
+    "titleJa": "異音検知のための自己教師あり学習",
+    "domain": "acoustic",
+    "setting": "self_supervised",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": "FeatEx",
+    "datasets": [
+      "DCASE2023 ASD"
+    ],
+    "what": "人手アノテーションによるメタ情報を用いた補助分類タスクの難易度が低い場合に埋め込み表現の情報量が低下する問題に対処するため、自己教師あり学習手法「特徴交換（FeatEx）」による異音検知（ASD）を提案する。",
+    "whatEn": "This paper proposes Feature Exchange (FeatEx), a self-supervised learning approach for anomalous sound detection (ASD) that avoids uninformative embeddings when auxiliary metadata classification tasks are too easy.",
+    "novel": "著者らは、シンプルかつ効果的な自己教師あり学習手法FeatExを提案して既存のSSLアプローチと比較・統合した結果、DCASE2023 ASDデータセットにおいて既発表のすべての結果を大きく上回る新たな最先端性能を達成したと主張している。",
+    "novelEn": "The authors claim that FeatEx—both alone and combined with existing SSL methods—learns richer embeddings for ASD without relying solely on easy metadata classification, achieving a new state of the art on DCASE2023 ASD by a large margin.",
+    "method": "補助的なメタ情報分類タスクに頼りすぎることによる表現の貧弱化を防ぐため、特徴交換（FeatEx）に基づく自己教師あり学習（SSL）タスクを導入し、さらに既存のSSL手法と組み合わせて異音検知用の音響埋め込みを学習する。",
+    "methodEn": "The method introduces Feature Exchange (FeatEx) as a self-supervised learning pretext task and combines it with existing SSL approaches to learn noise-robust, informative acoustic embeddings for ASD.",
+    "validation": "DCASE2023 ASDデータセットにおいて、他のすべての公開結果（published results）を大差で上回る新たな最先端性能を達成したと報告している。",
+    "validationEn": "Evaluation on the DCASE2023 ASD dataset reports a new state-of-the-art performance outperforming all other published results by a large margin.",
+    "discussion": "アブストラクトには具体的なAUC／pAUCのスコア値、特徴交換の具体的なアルゴリズム手順、および制約事項の記載はない。",
+    "discussionEn": "The abstract does not report exact AUC/pAUC scores, implementation details of feature exchange, or explicit limitations.",
+    "abstractJa": "最先端の異音検知（ASD）システムは、埋め込み空間を学習するために補助分類タスクを用いて訓練されることが多い。そうすることで、システムはノイズに対して頑健であり非対象音響イベントを無視する埋め込みを学習できるが、クラスラベルとして使用するための手動でアノテーションされたメタ情報を必要とする。しかし、分類タスクの難易度が下がるほど埋め込みの情報量は少なくなり、結果として生じるASD性能も低下する。この問題に対する解決策は、自己教師あり学習（SSL）を利用することである。本研究では、ASDのためのシンプルでありながら効果的なSSLアプローチである特徴交換（feature exchange: FeatEx）を提案する。さらに、FeatExを既存のSSLアプローチと比較および統合する。主な成果として、DCASE2023 ASDデータセットにおいて他のすべての公開結果を大差で上回る新たな最先端性能が得られた。",
+    "nextReads": [
+      {
+        "label": "Description and Discussion on DCASE 2023 Challenge Task 2: First-Shot Unsupervised Anomalous Sound Detection for Machine Condition Monitoring (2023)",
+        "id": "2305.07828"
+      },
+      {
+        "label": "Sub-Cluster AdaCos: Learning Representations for Anomalous Sound Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "Self-supervised Complex Network for Machine Sound Anomaly Detection (2023)",
+        "id": "2312.13615v1"
+      }
+    ]
+  },
+  "2312.09480v1": {
+    "titleJa": "TAB：産業用外観検査タスクのためのテキスト整合型異常バックボーンモデル",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection & Localization",
+    "proposedMethod": "TAB",
+    "datasets": [
+      "MVTecAD",
+      "BTAD",
+      "KSDD2"
+    ],
+    "what": "視覚言語モデルCLIPを活用し、正常状態と異常状態の視覚・テキスト整合埋め込み空間を同時に考慮して製造ドメイン向けに事前学習した産業用検査向けバックボーン基盤モデルTABを提案する。",
+    "whatEn": "This paper proposes TAB (Text-Align Anomaly Backbone), a manufacturing-domain backbone foundation model trained by leveraging CLIP to jointly align visual and textual embeddings for normal and abnormal conditions.",
+    "novel": "著者らは、ImageNetなどの汎用データセットの事前学習特徴に依存する従来手法に対し、CLIPを用いて正常・異常双方の視覚-テキスト整合埋め込み空間で事前学習した異常特化バックボーンTABを構築することで、下流の異常検知・局在化およびフューショット設定の既存手法の性能を大幅に底上げできると主張している。",
+    "novelEn": "The authors claim that pre-training a manufacturing-tailored backbone using CLIP over visual and text-aligned normal/abnormal embedding spaces markedly improves downstream anomaly detection and localization and boosts prior methods in few-shot scenarios.",
+    "method": "視覚言語モデルCLIPを活用し、正常状態と異常状態に対応する視覚およびテキスト整合埋め込み空間を同時に考慮して産業検査向けの事前学習済みバックボーン（TAB）を学習し、下流の異常検知・異常箇所の局在化タスクへ適用する。",
+    "methodEn": "Using the vision-language CLIP model, TAB learns a pre-trained backbone tailored to industrial inspection by jointly modeling visual and text-aligned embedding spaces for normal and abnormal states, which serves as the backbone for downstream detection and localization methods.",
+    "validation": "MVTecAD、BTAD、KSDD2などの複数データセットでの実験により下流タスク性能の顕著な向上を示し、さらにTABの事前学習重みを用いることで既存手法がより少ない学習データのフューショットシナリオでも優れた性能を発揮することを確認したと報告している。",
+    "validationEn": "Experiments on MVTecAD, BTAD, and KSDD2 report marked gains in downstream anomaly detection and localization, as well as improved few-shot performance when plugging TAB weights into existing methods.",
+    "discussion": "アブストラクトには具体的なAUROC／PRO指標の数値、CLIPのバックボーン訓練に用いたデータセットの構成（正常・異常データの有無）や制約事項の記載はない。",
+    "discussionEn": "The abstract does not specify quantitative metrics, the exact composition of pre-training data used for TAB, or explicit limitations.",
+    "abstractJa": "近年、産業用検査タスクにおける異常検知および異常箇所の局在化への注目が高まっている。既存研究は印象的な成果を示しているものの、大規模な学習データセットや、ImageNetのような多様なデータセットで訓練された事前学習済みモデルから抽出される頑健な特徴量に大きく依存していることが多い。本研究では、製造ドメインに特化したバックボーンモデルを巧みに学習するため、視覚言語モデルCLIPを活用した新たなフレームワークを提案する。我々のアプローチは、正常状態と異常状態に対する視覚埋め込み空間およびテキスト整合埋め込み空間を同時に考慮する。結果として得られる事前学習済みバックボーンは、産業用の下流タスク、特に異常検知および異常箇所の局在化における性能を著しく向上させる。特筆すべきことに、この改善はMVTecAD、BTAD、KSDD2などの複数のデータセットで実施された実験によって実証されている。さらに、我々の事前学習済みバックボーンの重みを用いることで、既存研究がより少ない学習データでのフューショットシナリオにおいて優れた性能を達成できるようになる。提案する異常バックボーンは、より精密な異常検知と局在化のための基盤モデルを提供する。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (CLIP, 2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": "2310.18961"
+      }
+    ]
+  }
+}

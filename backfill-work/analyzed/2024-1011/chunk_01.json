@@ -1,0 +1,276 @@
+{
+  "2410.08121v1": {
+    "titleJa": "クレジットカード不正検知のための異種グラフオートエンコーダ",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "不正検出",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "カード保有者・加盟店・取引間の複雑な関係を表す異種グラフ表現に対し、アテンション機構付きGNNと正常取引のみで学習するオートエンコーダを統合したクレジットカード不正検知手法を提案する。",
+    "whatEn": "This paper proposes a credit card fraud detection approach combining Graph Neural Networks (GNNs) with attention on heterogeneous financial graphs and an autoencoder trained on genuine transactions.",
+    "novel": "著者らは、同種グラフでは捉えにくい金融エコシステム内の多様なエンティティ間の関係性を異種グラフで表現し、さらにアテンション機構と正常取引学習型オートエンコーダによる再構成逸脱検知を組み合わせることでクラス不均衡に対処し、既存グラフ手法を上回る性能を達成したと主張している。",
+    "novelEn": "The authors claim that applying attention-based GNNs to heterogeneous financial graphs alongside an autoencoder trained on genuine transactions effectively addresses class imbalance and outperforms benchmarks like GraphSAGE and FI-GRL.",
+    "method": "カード保有者・加盟店・取引などを含む金融データの異種グラフに対してアテンション付きGNNを適用し、正当取引データで学習したオートエンコーダで潜在表現を獲得して再構成時の逸脱を不正候補として検知する。",
+    "methodEn": "The model applies GNNs with attention mechanisms to heterogeneous graphs linking cardholders, merchants, and transactions, integrating an autoencoder trained on genuine transactions to flag reconstruction deviations as potential fraud.",
+    "validation": "GraphSAGEやFI-GRLなどのベンチマーク手法との比較実験において、AUC-PR 0.89およびF1スコア 0.81を達成し優位性を示したと報告している。",
+    "validationEn": "Experiments report outperforming benchmark algorithms including GraphSAGE and FI-GRL, achieving an AUC-PR of 0.89 and an F1-score of 0.81.",
+    "discussion": "アブストラクトには使用した具体的な決済データセット名・規模・時間分割条件および制約事項の記載はない（推論：異種グラフが大規模化する実運用環境での推論遅延や動的グラフ更新への対応は本文での確認が必要である）。",
+    "discussionEn": "The abstract does not specify the dataset name, size, temporal split, or explicit limitations (inferred: scalability and latency on large evolving transaction graphs warrant examination in the full paper).",
+    "abstractJa": "デジタル革命は金融取引に大きな影響を与え、クレジットカード利用の顕著な増加をもたらしている。しかし、この利便性には不正行為の大幅な増加という代償が伴う。不正検知のための従来の機械学習手法は、金融データ内に内在する相互接続性を捉えることに苦戦することが多い。本論文では、金融データの異種グラフ表現に適用されるアテンション機構を備えたグラフニューラルネットワーク（GNN）を活用した、新たなクレジットカード不正検知アプローチを提案する。同種グラフとは異なり、異種グラフはカード保有者、加盟店、取引といった金融エコシステム内の様々なエンティティ間の複雑な関係を捉え、不正分析のためのより豊かで包括的なデータ表現を提供する。正当な取引が不正な取引を大幅に上回る不正データ特有のクラス不均衡に対処するため、提案アプローチはオートエンコーダを統合する。正当な取引で学習されたこのオートエンコーダは潜在表現を学習し、再構成時の逸脱を潜在的な不正としてフラグ付けする。本研究では2つの重要な問いを調査する：（1）アテンション機構を備えたGNNを異種グラフに適用した場合、クレジットカード不正をどの程度効果的に検知・防止できるか？（2）アテンション付きオートエンコーダアプローチの有効性は従来手法と比較してどうか？結果は有望であり、提案モデルがGraphSAGEやFI-GRLなどのベンチマークアルゴリズムを上回り、優れたAUC-PR 0.89およびF1スコア 0.81を達成することを実証している。本研究は、アテンション機構付きGNNの活用とオートエンコーダによるクラス不均衡への対処を通じて、不正検知システムおよび金融取引全体の安全性を大きく前進させるものである。",
+    "nextReads": [
+      {
+        "label": "Inductive Representation Learning on Large Graphs (GraphSAGE, 2017)",
+        "id": "1706.02216"
+      },
+      {
+        "label": "Graph Neural Networks for Financial Fraud Detection: A Review",
+        "id": null
+      },
+      {
+        "label": "Comparative Evaluation of Anomaly Detection Methods for Fraud Detection in Online Credit Card Payments (2023)",
+        "id": "2312.13896v1"
+      }
+    ]
+  },
+  "2410.08000v1": {
+    "titleJa": "AHA：人間支援による分布外汎化と分布外検知",
+    "domain": "general",
+    "setting": "semi_supervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection & Generalization",
+    "proposedMethod": "AHA",
+    "datasets": [],
+    "what": "共変量シフトと意味的シフトが混在する実環境（in the wild）において、限られた人間アノテーション予算を最大曖昧解消領域へ集中させてOOD汎化とOOD検知を同時に改善する枠組みAHAを提案する。",
+    "whatEn": "This paper introduces AHA (Adaptive Human-Assisted OOD learning), a human-assisted framework that jointly improves OOD generalization and OOD detection by labeling examples in a maximum disambiguation region.",
+    "novel": "著者らは、意味的OODと共変量シフトOODの件数がほぼ均衡する最大曖昧解消領域をノイズあり二分探索で高確率に特定し、その領域内の少数のサンプルに人間のラベル付けを集中することで、人間支援なしの既存最先端手法を双方のタスクで大きく上回ったと主張している。",
+    "novelEn": "The authors claim that identifying a maximum disambiguation region—where semantic and covariate OOD data roughly equalize—via noisy binary search and querying human labels there outperforms unassisted state-of-the-art methods on both OOD generalization and detection with only a few hundred annotations.",
+    "method": "まずノイズあり二分探索アルゴリズムにより意味的OODと共変量OODが拮抗する最大曖昧解消領域を高確率で同定し、固定されたアノテーション予算内で同領域のサンプルに人間のフィードバックを付与してOOD汎化とOOD検知の双方を学習・改善する。",
+    "methodEn": "AHA uses a noisy binary search algorithm to locate the maximum disambiguation region where semantic and covariate OOD counts roughly balance, then concentrates human annotations within this region to distinguish the two shifts.",
+    "validation": "広範な実験により、わずか数百件の人間アノテーションのみで、人間支援を用いない既存最先端手法をOOD汎化およびOOD検知の両面で大幅に上回る性能を確認したと報告している。",
+    "validationEn": "Extensive experiments report significantly outperforming existing non-human-assisted state-of-the-art methods in both OOD generalization and OOD detection using only a few hundred human annotations.",
+    "discussion": "アブストラクトには使用したベンチマークデータセット名、具体的精度指標値、および人間のラベリング誤りや複数シフト混在時の挙動などの制約事項は明記されていない。",
+    "discussionEn": "The abstract does not name the evaluated benchmark datasets, report exact metric gains, or discuss limitations such as human label noise.",
+    "abstractJa": "実世界の応用に展開された現代の機械学習モデルは分布シフトに直面することが多く、それは共変量（covariate）または意味的（semantic）な分布外（OOD）シフトとして現れる。これらのシフトはOOD汎化およびOOD検知における課題を引き起こす。本論文では、実環境（in the wild）でデータにラベル付けを行う人間支援フレームワークを通じて、OOD汎化とOOD検知の双方に同時に取り組む新たな統合アプローチAHA（Adaptive Human-Assisted OOD learning）を導入する。我々のアプローチは、意味的OODデータと共変量OODデータの数が概ね等しくなる新たな最大曖昧解消領域（maximum disambiguation region）内のサンプルに戦略的にラベル付けを行う。この領域内でラベル付けを行うことで、2種類のOODデータを最大限に弁別でき、固定されたラベリング予算の効用を最大化できる。我々のアルゴリズムはまず、ノイズあり二分探索アルゴリズムを利用して最大曖昧解消領域を高確率で特定する。続いてアルゴリズムは特定されたラベリング領域内でのアノテーションを継続し、人間からのフィードバックの恩恵を最大限に引き出す。広範な実験により我々のフレームワークの有効性が検証されている。わずか数百件の人間アノテーションのみで、本手法がOOD汎化とOOD検知の双方において人間支援を伴わない既存の最先端手法を大幅に上回ることを観測した。コードは \\url{https://github.com/HaoyueBaiZJU/aha} で公開されている。",
+    "nextReads": [
+      {
+        "label": "Open-Set Recognition and Out-of-Distribution Detection in the Wild",
+        "id": null
+      },
+      {
+        "label": "How to Train Your OOD Detector with Wild Data",
+        "id": null
+      },
+      {
+        "label": "Active Learning under Covariate and Semantic Distribution Shifts",
+        "id": null
+      }
+    ]
+  },
+  "2410.07617v1": {
+    "titleJa": "分布外検知のためのプロトタイプベース最適輸送",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "テスト入力と分布内（ID）プロトタイプおよび線形外挿による仮想外れ値との間の分布間差異を最適輸送（OT）コストで定量化し、分布外検知（OOD検知）を行う手法を提案する。",
+    "whatEn": "This paper proposes an out-of-distribution (OOD) detection method that uses optimal transport costs between test inputs, ID prototypes, and linearly extrapolated virtual outliers.",
+    "novel": "著者らは、IDプロトタイプへの最適輸送コストだけではID近傍のOODサンプル識別が不十分であるという課題に対し、線形外挿で生成した仮想外れ値（virtual outliers）への輸送コストを統合することでID・OOD間の識別性を高め、最先端手法を上回ったと主張している。",
+    "novelEn": "The authors claim that augmenting optimal transport costs to ID prototypes with transport costs to linearly extrapolated virtual outliers sharpens detection of near-ID OOD samples and outperforms state-of-the-art methods.",
+    "method": "テスト入力とIDプロトタイプ間の最適輸送コストを計算して各入力の分布差異への寄与を定量化するとともに、線形外挿により仮想外れ値を生成してOOD領域を近似し、双方の輸送コストを組み合わせてOODスコアを算出する。",
+    "methodEn": "The method computes optimal transport costs from test inputs to ID prototypes, generates virtual outliers via linear extrapolation to approximate the OOD region, and combines transport costs to both prototypes and virtual outliers.",
+    "validation": "実験により既存最先端手法に対する優位性を示したと報告しているが、アブストラクト内には具体的なデータセット名やAUROC／FPR95等の数値は記載されていない。",
+    "validationEn": "Experiments are reported to demonstrate superiority over state-of-the-art methods, though specific dataset names and numerical metrics are omitted from the abstract.",
+    "discussion": "アブストラクトには評価データセット、使用した特徴抽出器や学習設定の詳細、最適輸送計算の推論オーバーヘッドや制約事項の記載はない。",
+    "discussionEn": "The abstract does not specify evaluated datasets, feature backbone training details, computational overhead of optimal transport, or explicit limitations.",
+    "abstractJa": "分布外（OOD）入力を検知することは、実世界展開における深層ニューラルネットワークの信頼性を向上させる上で極めて重要である。本論文では、分布内（ID）データとOODデータの間に固有に存在する分布シフトに着想を得て、最適輸送（optimal transport）を活用してテスト入力とIDプロトタイプ間の分布差異を測定する新手法を提案する。得られる輸送コストは、全体の差異に対する各テスト入力の個別寄与を定量化するために用いられ、OOD検知のための望ましい尺度として機能する。IDプロトタイプへの輸送コストのみに依存するとIDデータに近いOOD入力を識別するのに不十分であるという問題に対処するため、線形外挿によってOOD領域を近似する仮想外れ値（virtual outliers）を生成する。IDプロトタイプへの輸送コストと仮想外れ値へのコストを組み合わせることで、IDデータ近傍のOODデータの検知が強調され、それによりID入力とOOD入力の区別が強化される。実験により、我々の手法が最先端手法を上回ることが実証されている。",
+    "nextReads": [
+      {
+        "label": "VOS: Learning What You Don't Know by Virtual Outlier Synthesis (2022)",
+        "id": "2202.01197"
+      },
+      {
+        "label": "Sinkhorn Distances: Lightspeed Computation of Optimal Transport (2013)",
+        "id": "1306.0895"
+      },
+      {
+        "label": "Out-of-Distribution Detection with Relative Angles (2024)",
+        "id": "2410.04525v2"
+      }
+    ]
+  },
+  "2410.07508v2": {
+    "titleJa": "MOLA：マルチブロック直交LSTMオートエンコーダを用いた産業プロセス監視の強化",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Detection",
+    "proposedMethod": "MOLA",
+    "datasets": [
+      "Tennessee Eastman Process"
+    ],
+    "what": "大規模産業プロセスの故障検知を正確かつ迅速に行うため、プロセス知識に基づくマルチブロック分割と直交制約付きLSTMオートエンコーダ、さらにベイズ融合を統合した監視枠組みMOLAを提案する。",
+    "whatEn": "This work introduces MOLA (Multi-block Orthogonal LSTM Autoencoder), an industrial process monitoring framework combining domain-informed multi-block decomposition, orthogonal latent representations, nonparametric T^2/CUSUM statistics, and Bayesian alarm fusion.",
+    "novel": "著者らは、潜在空間の冗長性を排除する直交性損失付きLSTMオートエンコーダ、プロセス専門知識によるマルチブロック分割、ノンパラメトリック・異種データ向けの距離ベースT^2および分位点CUSUM統計量、さらにアラーム発報順に応じて重み付けする適応重み付きベイズ融合（W-BF）を統合した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in enforcing latent orthogonality via loss constraints, structuring block-wise LSTM autoencoders with expert process knowledge, monitoring with nonparametric T^2 and quantile CUSUM, and accelerating detection via order-weighted Bayesian fusion (W-BF).",
+    "method": "専門知識に基づきプロセス変数を複数ブロックへ分割し、各ブロックで直交性損失付きLSTMオートエンコーダにより動的直交特徴を抽出する。次に各ブロックでT^2統計量およびCUSUMを算出し、アラーム発生順に応じた適応重み付きベイズ融合（W-BF）で大域的監視統計量へ統合して故障を検知する。",
+    "methodEn": "Process variables are grouped into knowledge-based blocks, each modeled by an Orthogonal LSTM Autoencoder; block-wise dynamic orthogonal features are monitored with Hotelling's T^2 and quantile CUSUM statistics and aggregated via adaptive weight-based Bayesian fusion (W-BF).",
+    "validation": "Tennessee Eastman Process（TEP）に適用し、各種ベンチマーク手法と比較してMOLAの有効性と効率性を実証したと報告している。",
+    "validationEn": "Applied to the Tennessee Eastman Process benchmark and compared against various baselines, MOLA is reported to demonstrate improved monitoring efficiency and fault detection effectiveness.",
+    "discussion": "アブストラクトにはTEP上での具体的な検出率・誤警報率・遅延時間の数値および学習時のデータ条件や制約事項は明記されていない（推論：ブロック分割にプロセス専門知識を要する点は新規プロセスへの導入コストになり得る）。",
+    "discussionEn": "The abstract does not report exact detection rates, false-alarm rates, or detection delays on TEP, nor explicit limitations (inferred: block partitioning relies on expert process knowledge).",
+    "abstractJa": "本研究では、産業プロセスの正確で信頼性の高い故障検知を実施するためのMulti-block Orthogonal Long short-term memory AutoencoderパラダイムであるMOLAを導入する。これを達成するため、MOLAは直交性に基づく損失関数を導入して潜在空間出力を制約することで、動的な直交特徴を効果的に抽出する。これは識別された特徴量の冗長性を排除するのに役立ち、それによって全体的な監視性能を向上させる。その上で、プロセス全体との関連性に関する専門家のプロセス知識を活用してプロセス変数を複数ブロックに分類するマルチブロック監視構造を提案する。各ブロックには専用の直交LSTMオートエンコーダモデルが割り当てられ、抽出された動的直交特徴は、本質的にノンパラメトリックかつ異種な多変量データストリーム向けに設計された距離ベースのHotellingの $T^2$ 統計量および分位点ベースの累積和（CUSUM）によって監視される。すべてのプロセス変数を単一モデルで扱う場合と比較して、このようなマルチブロック構造は特に大規模産業プロセスにおいて全体のプロセス監視性能を大幅に向上させる。最後に、アラームが発生した逐次順序に基づいてブロックに重みを割り当てることで故障検知速度を高めることを目的として、ブロックごとの全監視統計量を故障監視用の単一の大域的統計量に集約する適応重み付きベイズ融合（W-BF）フレームワークを提案する。我々はTennessee Eastman Processに適用し、様々なベンチマーク手法と性能を比較することでMOLAフレームワークの効率性と有効性を実証する。",
+    "nextReads": [
+      {
+        "label": "A Plant-Wide Industrial Process Control Problem (Tennessee Eastman Process, 1993)",
+        "id": null
+      },
+      {
+        "label": "Dynamic Process Monitoring Based on LSTM Autoencoder",
+        "id": null
+      },
+      {
+        "label": "Multi-Block Process Monitoring via Distributed Multivariate Statistics",
+        "id": null
+      }
+    ]
+  },
+  "2410.19742v1": {
+    "titleJa": "SALINA：野生生態系における持続可能なリアルタイム音響ソナー分析に向けて",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Environmental Anomaly Detection",
+    "proposedMethod": "SALINA",
+    "datasets": [],
+    "what": "環境異常検知や漁業管理などの時間制約の厳しい野生生態系監視のため、時空間適応と省電力管理モジュールを備えリアルタイムに音響ソナーデータを処理するシステムSALINAを提案・実地運用した。",
+    "whatEn": "This paper presents SALINA, a sustainable live acoustic sonar analytics system with spatial-temporal adaptations and an energy management module for continuous real-time underwater monitoring in wild ecosystems.",
+    "novel": "著者らは、関連データセットや事前学習DNNモデルおよび計算・電力資源が乏しい野外環境において、音響ソナーの時空間適応型リアルタイム処理と堅牢なエネルギー管理モジュールを統合したシステムSALINAを構築し、6か月間の24時間連続現地運用を実現したと主張している。",
+    "novelEn": "The authors claim SALINA overcomes dataset scarcity and wild-environment resource constraints through spatial-temporal acoustic processing adaptations and resilient energy management, sustaining 24/7 operation for six months across two Canadian rivers.",
+    "method": "音響ソナーデータのリアルタイム解析において空間・時間的適応処理を行い、さらに極端な気象条件にも対応して停電・欠測を防ぐエネルギー管理モジュールを組み込んで持続的な現地監視システムを構成する。",
+    "methodEn": "SALINA executes real-time sonar analytics with spatial and temporal adaptations alongside a robust energy management module that prevents outages under extreme weather.",
+    "validation": "カナダ・ブリティッシュコロンビア州の2つの河川で6か月間24時間連続運用を含む実環境テストを実施し、平均適合率（AP）で最大9.5%向上、追跡指標で10.1%向上を達成するとともに、異常気象下でも停電を防止したと報告している。",
+    "validationEn": "Deployed 24/7 for six months at two rivers in British Columbia, Canada, SALINA reports up to 9.5% improvement in average precision, a 10.1% increase in tracking metrics, and outage prevention during extreme weather.",
+    "discussion": "アブストラクトには音響データのモデル構造・学習手法や比較対象ベースラインの詳細、および環境異常検知タスク単体の定量評価値や他海域・他機器への移植制約は記載されていない。",
+    "discussionEn": "The abstract does not detail the underlying DNN architecture, training labels, baseline models, or standalone anomaly detection metrics.",
+    "abstractJa": "ソナーレーダーは音波の反射を用いて水中物体および構造物の視覚的表現を捉えるため、野生生態系における探査、マッピング、および連続監視に不可欠である。ソナーデータのリアルタイム分析は、迅速な意思決定が求められる環境異常検知や漁期中の資源管理などの時間制約の厳しい応用にとって極めて重要である。しかし、関連データセットおよび事前学習済みDNNモデルの双方の不足に加え、野生環境におけるリソース制限が、ライブソナー分析の効果的な展開と連続運用を妨げている。我々は、これらの課題に対処するよう設計された持続可能なライブソナー分析システムSALINAを提示する。SALINAは空間的および時間的適応を伴う音響ソナーデータのリアルタイム処理を可能にし、堅牢なエネルギー管理モジュールを通じてエネルギー効率の高い動作を実現する。カナダ・ブリティッシュコロンビア州の2つの内陸河川で6か月間にわたり展開されたSALINAは、24時間365日の連続水中監視を提供し、漁業管理と野生生物回復の取り組みを支援した。広範な実世界テストを通じて、SALINAは平均適合率で最大9.5%の改善と追跡指標で10.1%の向上を実証した。エネルギー管理モジュールは極端な気象にうまく対処し、停電を防止して緊急対応コストを削減した。これらの結果は、野生環境における音響データシステムの長期展開に関する有益な知見を提供する。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Underwater Sonar Image and Acoustic Analytics: A Survey",
+        "id": null
+      },
+      {
+        "label": "Energy-Aware Edge Computing for Wildlife and Environmental Monitoring",
+        "id": null
+      },
+      {
+        "label": "Real-Time Acoustic Monitoring in Aquatic Ecosystems",
+        "id": null
+      }
+    ]
+  },
+  "2410.06665v5": {
+    "titleJa": "既約表現の観点から再考する多重置換同変性",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "置換群および関連する群（リース積群など）の表現に対する同変線形層を既約表現とシューアの補題に基づいて特徴付け、グラフ異常検知などでの性能向上を実証する。",
+    "whatEn": "This paper characterizes equivariant linear layers for permutations and wreath products via irreducible representations and Schur's lemma, demonstrating gains on tasks including graph anomaly detection.",
+    "novel": "著者らは、従来のパラメータ共有に基づく導出に代わり既約表現とシューアの補題を用いることでDeepSetsや2-IGN・Deep Weight Space（DWS）等の同変層をより簡潔に導出し、さらに非整列対称集合（リース積同変性）において従来知られていたSiamese層以外に多数の非Siamese層が存在することを示し、グラフ異常検知等の性能を改善したと主張している。",
+    "novelEn": "The authors derive equivariant layers for DeepSets, 2-IGN, and Deep Weight Space networks via irreducible representations and Schur's lemma, and prove the existence of numerous non-Siamese wreath-equivariant layers that improve graph anomaly detection and alignment tasks.",
+    "method": "置換群およびリース積群の既約表現分解とシューアの補題を用いて同変線形層の完全な特徴付けを与え、非整列対称集合に対する追加の非Siamese同変層を構築する。",
+    "methodEn": "Using irreducible representations and Schur's lemma, the authors characterize permutation- and wreath-equivariant linear layers, uncovering non-Siamese equivariant layers for unaligned symmetric sets.",
+    "validation": "グラフ異常検知、重み空間アライメント、Wasserstein距離学習などのタスクにおける実験で、追加の非Siamese層が性能を向上させることを実証したと報告している。",
+    "validationEn": "Empirical evaluations report that the newly characterized non-Siamese layers improve performance in graph anomaly detection, weight space alignment, and Wasserstein distance learning.",
+    "discussion": "アブストラクトにはグラフ異常検知実験で用いたデータセット名、具体的AUC／AP数値、計算量や理論的制約の詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify the graph anomaly detection datasets, numerical metrics, or computational complexity trade-offs.",
+    "abstractJa": "本論文では、置換および関連する群の表現に対する同変線形層の特徴付けを探究する。パラメータ共有を用いてこれらの問題に取り組む従来手法とは異なり、既約表現とシューアの補題に基づく代替手法を検討する。この手法を用いることで、DeepSets、2-IGNグラフ同変ネットワーク、およびDeep Weight Space（DWS）ネットワークのような既存モデルに対する別様の導出を得る。DWSネットワークに対する導出は、従来の結果よりも大幅に簡潔である。次に、群のリース積（wreath product）に対する同変性が要求される非整列対称集合へと我々のアプローチを拡張する。先行研究では、ほぼすべてのリース積同変層がSiameseであるというかなり制限的な設定でしかこの問題を扱ってこなかった。対照的に、我々はこの場合における層の完全な特徴付けを与え、一部の設定では膨大な数の追加の非Siamese層が存在することを示す。また、これらの追加の非Siamese層がグラフ異常検知、重み空間アライメント、およびWasserstein距離の学習といったタスクにおいて性能を向上させ得ることを実証的に示す。コードは \\href{https://github.com/yonatansverdlov/Irreducible-Representations-of-Deep-Weight-Spaces}{GitHub} で公開されている。",
+    "nextReads": [
+      {
+        "label": "Invariant and Equivariant Graph Networks (IGN, 2019)",
+        "id": "1812.09902"
+      },
+      {
+        "label": "Deep Sets (2017)",
+        "id": "1703.06114"
+      },
+      {
+        "label": "Equivariant Architectures for Learning in Deep Weight Spaces (2023)",
+        "id": "2301.12780"
+      }
+    ]
+  },
+  "2410.06652v2": {
+    "titleJa": "一般化表現定理を用いたタスク指向型時系列データ補完の評価",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列補完評価",
+    "taskEn": "Task-Oriented Time Series Imputation Evaluation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "予測や異常検知などの下流時系列タスクに欠損値補完が与える影響を、再学習なしに一般化表現定理を用いて推定し、下流タスクにとって最適な補完値を選択・統合する評価手法を提案する。",
+    "whatEn": "This paper proposes a retraining-free evaluation method that estimates the downstream task gain (e.g., for forecasting or anomaly detection) of different time series imputation strategies and combines them accordingly.",
+    "novel": "著者らは、データの再構成特性のみを重視して下流タスク性能を無視していた従来の時系列補完評価に対し、下流ニューラルネットワークモデルと補完手法を結合して再学習なしで各補完戦略の下流利得を推定し、推定利得に応じて複数戦略の補完値を統合できると主張している。",
+    "novelEn": "The authors claim to bridge the gap between imputation quality and downstream utility by estimating the task gain of imputation strategies without retraining the downstream neural network and combining imputations based on estimated gains.",
+    "method": "タイトルにある一般化表現定理（Generalized Representers）の枠組みの下で、時系列補完手法と下流タスク用ニューラルネットワークモデルを組み合わせ、再学習を行うことなく異なる補完戦略の下流タスク利得を推定し、推定利得に基づき各補完戦略を組み合わせて最適補完値を生成する。",
+    "methodEn": "By coupling time series imputation with downstream neural network models via generalized representers, the approach estimates downstream task gains of candidate imputation strategies without retraining and blends them according to their estimated gains.",
+    "validation": "アブストラクト内には具体的な検証実験のデータセット名、対象下流タスク（異常検知等を含む）の数値結果や比較対象手法の詳細は記載されていない。",
+    "validationEn": "The abstract does not report specific datasets, quantitative metrics across downstream tasks such as anomaly detection, or baseline comparisons.",
+    "discussion": "アブストラクトからは異常検知を含む下流タスク別の改善幅や、近似による推定誤差・制約事項の詳細は読み取れない。",
+    "discussionEn": "The abstract does not detail performance gains specifically on anomaly detection or theoretical approximation errors of retraining-free gain estimation.",
+    "abstractJa": "時系列分析は、電力エネルギー、経済学、交通などの多くの分野で広く用いられており、予測、異常検知、分類などの様々なタスクを含んでいる。これらのタスクでは欠損値が広く観測され、既存手法に予測不能な悪影響を与えてさらなる応用を妨げることが多い。この状況に対し、既存の時系列補完手法は主にデータの特性に基づいて系列を復元することに焦点を当てており、下流タスクにおける復元系列の性能を無視している。下流タスク（例えば予測）の異なる要件を考慮し、本論文は効率的な下流タスク指向型の時系列補完評価アプローチを提案する。時系列補完を下流タスクに用いられるニューラルネットワークモデルと組み合わせることで、再学習なしに異なる補完戦略の下流タスクにおける利得を推定し、推定された利得に応じて異なる補完戦略を組み合わせることで下流タスクにとって最も好ましい補完値を与える。",
+    "nextReads": [
+      {
+        "label": "SAITS: Self-Attention-based Imputation for Time Series (2023)",
+        "id": "2202.08516"
+      },
+      {
+        "label": "Representer Point Selection for Explaining Deep Neural Networks (2018)",
+        "id": "1811.09720"
+      },
+      {
+        "label": "Benchmarking Time Series Imputation Methods for Downstream Anomaly Detection",
+        "id": null
+      }
+    ]
+  },
+  "2410.06576v1": {
+    "titleJa": "視覚的な正常表現と異常表現の関係性について",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "表面外観異常検知における異常サンプル不足を背景に、正常サンプルの視覚パターン空間とクラス別異常サンプルの表現空間との相関関係を実験的に検証し、転移学習への活用可能性を示す。",
+    "whatEn": "This paper investigates the relationship between anomaly-free visual pattern spaces and class-specific anomalous pattern spaces in surface anomaly detection to enable more effective transfer learning.",
+    "novel": "著者らは、ImageNetやLAION-2Bなどの大規模汎用データセットが表面・材料ドメインと相関が乏しいという問題に対し、正常サンプルの異常なし視覚パターン空間が各種異常パターンの空間と良好に相関するという仮説を網羅的実験で示し、それがドメイン適応やフューショット異常検知の有望な近傍ソースドメインとなり得ると主張している。",
+    "novelEn": "The authors hypothesize and empirically show that the space of anomaly-free normal patterns correlates well with class-specific anomalous pattern spaces—unlike generic sources such as ImageNet or LAION-2B—offering a readily available nearby domain for transfer learning, domain adaptation, and few-shot anomaly detection.",
+    "method": "表面・材料ドメインの異常なし正常サンプル表現空間と特定異常クラス（亀裂、錆など）の表現空間の相関を実験的に解析し、正常データ空間を転移学習のソースドメインとして活用する有効性を評価する。",
+    "methodEn": "Through systematic experiments, the authors analyze the correlation between anomaly-free visual representation spaces and class-specific anomaly spaces and evaluate initial transfer learning results built on this correlation.",
+    "validation": "網羅的実験により正常パターン空間とクラス別異常空間の相関性を確認し、この仮説を用いた初期の転移学習実験でも有望な結果が得られたとしているが、具体的データセット名や精度数値はアブストラクトに記載されていない。",
+    "validationEn": "Exhaustive experiments are reported to support the correlation hypothesis with encouraging initial transfer-learning results, though specific dataset names and accuracy figures are omitted from the abstract.",
+    "discussion": "アブストラクトには、正常空間内のクラス間分離マージンが狭い点への言及があるほか、実験データセットや定量的比較指標の詳細は記載されていない。",
+    "discussionEn": "The abstract notes that interclass separability in the anomaly-free domain often has narrow margins, and omits specific dataset names and quantitative metrics.",
+    "abstractJa": "異常検知はコンピュータビジョンにおける重要な問題であり、多様な実生活での応用を持つ。しかしながら、この問題に対する現行の解決策群には既知の体系的な欠点が存在する。特に、近年の表面異常検知タスクは、過去の一クラス分類モデルとは異なり、亀裂や錆などの複数の特定異常クラスの存在を想定している。しかし、異常の発生は稀であり異常サンプルが極めて乏しいため、そのような設定で深層学習モデルを構築することは依然として困難である。このような状況では転移学習が好ましいパラダイムとなってきた。しかし、ImageNet、JFT-300M、LAION-2Bといった大規模データセットを有する典型的なソースドメインは、転移学習の重要な前提である表面や材料のドメインと十分に相関しない。本論文では、正常サンプルの異常なし視覚パターンの空間が、クラス固有の異常サンプルの各種異常パターン空間のそれぞれと良好に相関するという重要な仮説を立て、網羅的な実験によってそれを示す。この仮説を転移学習に用いた最初の結果は確かに極めて有望であった。大量のサンプルを容易に備え、しばしばマージンは狭いもののクラス間分離性も示すこのような単純な近傍ドメインを見出すことは、有益な発見になると期待される。とりわけ、異常検知のためのドメイン適応およびフューショット学習を改善し、将来的に実環境下（in-the-wild）での異常検知を現実的に可能にすることが期待される。",
+    "nextReads": [
+      {
+        "label": "TAB: Text-Align Anomaly Backbone Model for Industrial Inspection Tasks (2023)",
+        "id": "2312.09480v1"
+      },
+      {
+        "label": "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Domain Adaptation and Few-Shot Transfer Learning for Industrial Surface Inspection",
+        "id": null
+      }
+    ]
+  }
+}

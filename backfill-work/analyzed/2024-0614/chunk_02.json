@@ -1,0 +1,283 @@
+{
+  "2406.08810v2": {
+    "titleJa": "カテゴリ非依存レジストレーション学習によるフューショット異常検知",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "外観検査・フューショット異常検知",
+    "taskEn": "Few-Shot Anomaly Detection",
+    "proposedMethod": "CAReg (Category-Agnostic Registration Learning)",
+    "datasets": [
+      "MVTec",
+      "MPDD"
+    ],
+    "what": "カテゴリごとに専用モデルを学習する必要性を排除し、未知のテストカテゴリに対してもモデルを微調整せずに少数の正常画像（サポートセット）との比較だけで異常検知できるフューショット異常検知（FSAD）フレームワークを提案している。",
+    "whatEn": "Proposes a few-shot anomaly detection (FSAD) framework using category-agnostic registration learning across normal images so a single model generalizes to novel test categories without fine-tuning.",
+    "novel": "著者らは、同一カテゴリの正常画像同士を位置合わせするレジストレーションを自己教師あり代理タスクとしてカテゴリ非依存の表現学習を行い、著者らの知る限り初めて未知カテゴリに対する微調整不要・単一モデルで全カテゴリに適用可能なFSADを実現した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using image registration as a self-supervised proxy task for category-agnostic representation learning, creating, to their knowledge, the first FSAD method requiring no fine-tuning for novel categories.",
+    "method": "多様なカテゴリの正常画像からなる学習セットで、同カテゴリ正常画像の位置合わせ（レジストレーション）を自己教師あり代理タスクとしてカテゴリ非依存表現を学習する。推論時はテスト画像と同カテゴリの少数正常サポート画像を位置合わせして特徴比較し異常を検知する。",
+    "methodEn": "Trains a category-agnostic encoder on multi-category normal images using registration between same-category normal images as a self-supervised proxy task, then detects anomalies at test time by comparing registered features of a query against a few normal support images.",
+    "validation": "MVTecおよびMPDDベンチマークでの広範な実験により、既存のFSAD最先端手法をそれぞれ11.3%および8.3%上回る性能改善を達成したと報告している（ソースコードはGitHubで公開）。",
+    "validationEn": "Demonstrated through extensive experiments on MVTec and MPDD benchmarks, improving over prior FSAD state-of-the-art by 11.3% and 8.3%, respectively (source code available on GitHub).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。サポートセットの枚数（shot数）ごとの性能変化や、物体間の幾何学的変動が大きい場合の位置合わせ精度への影響についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, sensitivity to the number of support shots, or registration robustness under large geometric variations.",
+    "abstractJa": "既存の異常検知（AD）手法のほとんどは、カテゴリごとに専用のモデルを必要とする。このようなパラダイムは有望な結果を示すものの、計算コストが高く非効率であり、実世界応用の要件を満たせていない。人間がクエリ画像を既知の正常画像と比較することで異常を検知する仕組みに着想を得て、本論文では新しいフューショットAD（FSAD）フレームワークを提案する。様々なカテゴリの正常画像からなる学習セットを用い、同一カテゴリの正常画像同士を位置合わせすることを目的とするレジストレーション（registration）を、自己教師ありのカテゴリ非依存表現学習のための代理タスクとして活用する。テスト時には、画像と同一カテゴリの少数の正常画像からなる対応サポートセットが与えられ、テスト画像の位置合わせされた特徴量と対応するサポート画像の特徴量を比較することで異常が特定される。このような設定により、モデルは未知のテストカテゴリへ汎化することができる。我々の知る限り、未知カテゴリに対してモデルの微調整を必要とせず、単一のモデルをすべてのカテゴリに適用可能にした初のFSAD手法である。広範な実験により提案手法の有効性が実証されている。特に、MVTecおよびMPDDベンチマークにおいて、FSADの現在の最先端（SOTA）をそれぞれ11.3%および8.3%向上させた。ソースコードは https://github.com/Haoyan-Guan/CAReg で公開されている。",
+    "nextReads": [
+      {
+        "label": "RegAD: Registration-based Few-Shot Anomaly Detection (2022)",
+        "id": "2207.07361"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2021)",
+        "id": "2106.08265"
+      }
+    ]
+  },
+  "2406.08305v4": {
+    "titleJa": "MSADM：マルチスケール意味化に基づく大規模言語モデル（LLM）支援エンドツーエンドネットワーク健全性管理",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "ネットワーク異常検知・故障診断",
+    "taskEn": "Network Anomaly Detection & Fault Diagnosis",
+    "proposedMethod": "MSADM (Multi-Scale Semanticized Anomaly Detection Model)",
+    "datasets": [],
+    "what": "異種ネットワーク（HNs）環境における運用管理（O&M）に向け、教師なしマルチスケールスケーリング、意味ルール木とアテンションを統合した異常検知モデルMSADM、およびChain-of-Thought型LLMによる自動故障診断レポート生成を統合したエンドツーエンド枠組みを提案している。",
+    "whatEn": "Proposes an LLM-assisted end-to-end network health management framework combining unsupervised multi-scale data scaling, a Multi-Scale Semanticized Anomaly Detection Model (MSADM), and a chain-of-thought LLM for fault analysis reporting.",
+    "novel": "著者らは、教師なしマルチスケールデータスケーリングによる異種デバイス情報への適応、意味ルール木とアテンションを融合して異常検知と同時にネットワーク意味情報を生成するMSADM、およびCoTベースのLLMによる適応的故障診断・最適化戦略レポート生成の統合を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining unsupervised multi-scale data scaling, MSADM (integrating semantic rule trees with attention to produce semantic context alongside anomaly detection), and a downstream chain-of-thought LLM for diagnostic reporting.",
+    "method": "まず教師なし学習に基づくマルチスケールデータスケーリングで異種ネットワークデータの尺度差を吸収し、次に意味ルール木とアテンション機構を結合したMSADMで異常検知とネットワーク意味情報の生成を行い、さらに下流に埋め込んだChain-of-Thought型LLMで詳細な故障情報と最適化戦略を含む分析レポートを生成する。",
+    "methodEn": "Applies unsupervised multi-scale scaling to handle heterogeneous network data, detects anomalies and generates network semantics via MSADM (semantic rule tree + attention), and uses a downstream chain-of-thought LLM to produce fault diagnosis reports and optimization strategies.",
+    "validation": "他の故障診断モデルとの比較実験を行い、ネットワーク故障診断における複数の評価指標で良好な性能を示したと報告している（具体的なデータセット名や数値指標はアブストラクトに記載なし）。",
+    "validationEn": "Compares the framework against other fault diagnosis models, reporting strong performance across several network fault diagnosis metrics (specific dataset names and quantitative metrics are not stated in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。LLM推論のレイテンシやハルシネーション抑制、意味ルール木の構築・保守コストについてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, LLM inference latency, hallucination safeguards, or rule-tree maintenance overhead.",
+    "abstractJa": "ネットワークデバイスおよびシステムの健全性管理は、現代のネットワーク運用・保守（O&M）の基盤である。専門家の識別や単純なルールベースアルゴリズムに依存する従来の健全性管理手法は、異種ネットワーク（HNs）環境への対応に苦戦している。さらに、特定の機械学習技術を用いる現在の最先端分散故障診断手法は、異種デバイス情報に対するマルチスケール適応性を欠いており、HNsにおける診断精度は不十分である。本論文では、LLM支援によるエンドツーエンドのインテリジェントネットワーク健全性管理フレームワークを開発する。このフレームワークはまず、HNsにおけるマルチスケールデータ問題に対処するため、教師なし学習に基づくマルチスケールデータスケーリング手法を提案する。第2に、意味ルール木（semantic rule tree）とアテンション機構を組み合わせ、異常を検知すると同時にネットワーク意味情報を生成するMulti-Scale Semanticized Anomaly Detection Model（MSADM）を提案する。最後に、故障診断結果を適応的に分析し、詳細な故障情報と最適化戦略を含む分析レポートを作成するため、下流にChain-of-Thoughtベースの大型言語モデルを埋め込む。提案スキームを他の故障診断モデルと比較し、ネットワーク故障診断の複数の指標において優れた性能を発揮することを実証した。",
+    "nextReads": [
+      {
+        "label": "A Survey on AIOps in the Era of Large Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "LogGPT: Exploring ChatGPT for Log-Based Anomaly Detection (2023)",
+        "id": "2309.01189"
+      },
+      {
+        "label": "Deep Learning for Network Anomaly Detection: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2406.08042v1": {
+    "titleJa": "IoT侵入検知のための効率的なネットワークトラフィック特徴セット",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "ネットワーク侵入検知・特徴選択",
+    "taskEn": "IoT Intrusion Detection & Feature Selection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IoTネットワーク侵入検知における機械学習モデルの計算効率とデータ品質を高めるため、5種類の統計的・選択的特徴選択手法による削減特徴セットが分類性能と学習時間に与える影響を複数のIoTデータセットで比較評価している。",
+    "whatEn": "Evaluates reduced network traffic feature sets produced by five feature selection methods across multiple IoT datasets, comparing their impact on ML intrusion classification performance and training time.",
+    "novel": "著者らは、Information Gain、カイ二乗検定、再帰的特徴消去、平均絶対偏差、分散比の組み合わせによって抽出した小型特徴セットが、汎化性能を損なうことなく学習時間と計算効率を大幅に改善する点を実証した貢献を主張している。",
+    "novelEn": "The authors claim contribution in benchmarking five feature selection techniques across multiple IoT network datasets and demonstrating that compact feature sets improve computational efficiency while preserving generalization.",
+    "method": "Information Gain、Chi-Squared Test、Recursive Feature Elimination、Mean Absolute Deviation、およびDispersion Ratioを組み合わせて抽出した小規模特徴セットを複数のIoTネットワークデータセットに適用し、MLモデルの分類性能と学習時間を比較している。",
+    "methodEn": "Applies combinations of Information Gain, Chi-Squared Test, Recursive Feature Elimination, Mean Absolute Deviation, and Dispersion Ratio across IoT network datasets to compare ML training time and classification performance on reduced feature subsets.",
+    "validation": "複数のIoTネットワークデータセット上で評価し、各データセットで最も影響力の高い特徴を特定するとともに、特徴セット間の性能差がほとんどないまま高い計算効率と良好な汎化性能を維持したことを報告している（具体的なデータセット名や数値は記載なし）。",
+    "validationEn": "Evaluated across multiple IoT network datasets, identifying impactful features per dataset and showing higher computational efficiency with comparable generalization across feature subsets (specific dataset names and numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。評価に使用した具体的なIoTデータセット名、比較したML分類器の種類、および削減率や学習時間の具体的数値はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific IoT dataset names, evaluated ML classifiers, or quantitative speed-up/accuracy numbers.",
+    "abstractJa": "サイバーセキュリティソリューションにおける機械学習（ML）モデルの使用には、冗長・欠損・ノイズ情報を取り除いた高品質なデータが求められる。最も関連性の高い特徴量を選択することで、データの完全性とモデル効率を大幅に向上させることができる。本研究では、複数のIoTネットワークデータセットにおいて、Information Gain、カイ二乗検定（Chi-Squared Test）、再帰的特徴消去（Recursive Feature Elimination）、平均絶対偏差（Mean Absolute Deviation）、および分散比（Dispersion Ratio）という異なる特徴選択手法の組み合わせによって得られた特徴セットを評価する。IoT侵入検知の計算効率を高めることを目的として、より小さな特徴セットがMLモデルの分類性能と学習時間の双方に与える影響を比較した。全体として各データセットで最も影響力のある特徴量が特定され、MLモデルは良好な汎化性能を維持しつつより高い計算効率を達成し、各特徴セット間にはほとんど差が見られなかった。",
+    "nextReads": [
+      {
+        "label": "Feature Selection for Intrusion Detection Systems: A Survey (2020)",
+        "id": null
+      },
+      {
+        "label": "TON_IoT Telemetry Dataset / BoT-IoT Dataset Analysis for IoT Intrusion Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Efficient Network Intrusion Detection Using Feature Selection and Ensemble Learning (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2406.08030v3": {
+    "titleJa": "コンセプトドリフト存在下における推進用モータの故障検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "故障検知・状態監視",
+    "taskEn": "Motor Fault Detection & Concept Drift Adaptation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "船舶用電気推進モータの固定子巻線過熱を早期検知するため、実運用データで観測されるコンセプトドリフト（データ統計特性の変化）の下でもモデル全体の再学習なしに安定した早期検知を維持できる機械学習監視手法を提案している。",
+    "whatEn": "Presents a machine learning monitoring approach for early detection of stator winding overheating in marine electrical propulsion motors that adapts to concept drift in operational data without full model retraining.",
+    "novel": "著者らは、温度計測値と固定閾値に頼る従来手法を上回る早期検知を実現しつつ、同型船舶群の実運用データで観測されるコンセプトドリフトの前後・最中においてもフル再学習なしで早期検知性能を維持できる監視設計を新規性として主張している。",
+    "novelEn": "The authors claim novelty in designing drift-adaptive monitors tailored to concept drift observed in fleet operational motor data, achieving earlier overheating detection than fixed temperature limits without requiring full retraining.",
+    "method": "システムが正常に動作している際の履歴データから正常挙動を学習するデータ駆動型監視器を構築し、特定の船団から収集された運用データで観測されるコンセプトドリフトに適応させることで、フル再学習を行わずに検知時間と誤報率の悪化を抑制する。",
+    "methodEn": "Learns normal motor behavior from historical operational data and incorporates adaptation mechanisms for concept drift observed across a ship fleet so monitoring continues during and after drift without full retraining.",
+    "validation": "実運用データに模擬過熱故障を注入した実験および実ドリフト・模擬ドリフト混合条件下での検証により、固定閾値・温度読み取りに基づく従来法より早期に過熱故障を検知し、コンセプトドリフト中およびドリフト後も再学習なしで早期検知できることを示したと報告している。",
+    "validationEn": "Validated on operational ship-motor data with injected simulated overheating faults and mixed real/simulated concept drifts, achieving earlier fault detection than fixed-threshold methods without full retraining.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、提案手法が「特定のクラスのモータから収集された運用データで観測されたある種のコンセプトドリフト」に対して設計されている点に触れており、他種のドリフトや実際の過熱事故データでの検証有無はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract notes the monitors are designed for a specific type of concept drift observed in a particular motor class, and relies on simulated overheating faults injected into operational data rather than real fault occurrences.",
+    "abstractJa": "機械学習および統計的手法は従来のモータ保護システムを改善し、進行中の故障に対する早期警告と検知を提供することができる。データ駆動型手法は、システムが正常な状況下でどのように振る舞うべきかを学習するために履歴データに依存する。基盤となるシステムにおける予期せぬ変化はデータの統計的性質の変化を引き起こす可能性があり、それによって検知までの時間や誤報（false alarms）の観点から故障検知アルゴリズムの性能を変化させる。コンセプトドリフト（concept drift）と呼ばれるこのような変化は、一定の性能を維持するために適応を必要とする。本論文では、船舶用電気推進モータの固定子巻線における過熱を検知するための機械学習アプローチを提示する。運用データに注入された模擬過熱故障を用いることで、温度読み取り値と固定閾値に基づく従来手法と比較して提案手法が早期検知を提供することが示された。提案する監視器は、船舶の船団における特定クラスのモータから収集された運用データで観測されたある種のコンセプトドリフトに対して動作するように設計されている。実データおよび模擬データのコンセプトドリフトを組み合わせて用いることで、提案する監視器が完全なモデル再学習を必要とせず、コンセプトドリフトの発生中および発生後にも早期検知を提供できることが示された。",
+    "nextReads": [
+      {
+        "label": "A Survey on Concept Drift Adaptation (2014)",
+        "id": null
+      },
+      {
+        "label": "Condition Monitoring and Fault Diagnosis of Electric Motors: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "Continual Learning and Concept Drift in Industrial Predictive Maintenance (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2406.16927v1": {
+    "titleJa": "頑健な筋電パターン認識のためのリーマン計量を用いた異常検知",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "異常動作検知・新規性検知",
+    "taskEn": "Anomaly Motion Detection & Pattern Recognition",
+    "proposedMethod": "SLED (Simplified Log-Euclidean Distance) on SPD Manifolds",
+    "datasets": [],
+    "what": "表面筋電図（sEMG）を用いた筋電パターン認識（MPR）において、学習時に含まれない異常・未知動作による誤干渉を防ぐため、対称正定値（SPD）多様体上の簡略化対数ユークリッド距離（SLED）に基づく異常動作検知手法を提案している。",
+    "whatEn": "Proposes an anomaly motion detection method for myoelectric pattern recognition (MPR) using Simplified Log-Euclidean Distance (SLED) on symmetric positive definite (SPD) manifolds to reject novel/anomalous hand motions.",
+    "novel": "著者らは、対称正定値多様体上のSLEDを用いることで目標動作と未知・異常動作の識別性を高め、両者を分離するより柔軟な動作境界を形成できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in applying Simplified Log-Euclidean Distance (SLED) on SPD manifolds to enhance separation and shape flexible boundaries between target and novel/anomalous motions in sEMG pattern recognition.",
+    "method": "表面筋電図（sEMG）データから線形判別分析（LDA）や畳み込みプロトタイプネットワーク（CPN）などの特徴抽出器で特徴を取得し、対称正定値（SPD）多様体上の簡略化対数ユークリッド距離（SLED）を計量として用いて学習済みの目標動作と未知・異常動作を判別する。",
+    "methodEn": "Extracts features using LDA or Convolutional Prototype Network (CPN) from sEMG signals and measures distances via Simplified Log-Euclidean Distance (SLED) on SPD manifolds to separate target motions from novel/anomalous motions.",
+    "validation": "6種類の目標動作と8種類の未知動作を記録したsEMGアームバンドデータで評価し、目標動作の分類精度90%を維持したまま、LDAおよびCPN特徴抽出器それぞれで未知動作検知精度89.7%および93.9%を達成し、既存手法を有意（p<0.05）に上回ったと報告している。",
+    "validationEn": "Evaluated on sEMG armband data with 6 target and 8 novel hand motions, achieving 89.7% (with LDA) and 93.9% (with CPN) novel motion detection accuracies while maintaining 90% target classification accuracy (p < 0.05).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。被験者間での転移性や、経時的な電極ずれ・筋疲労に対する頑健性についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, cross-subject generalization, or robustness under electrode shift and muscle fatigue.",
+    "abstractJa": "従来の筋電パターン認識（MPR）システムは制御された実験室環境では優れた性能を発揮するが、学習フェーズで遭遇しなかった異常動作や未知動作に直面すると干渉を受ける。学習セットと比較して特徴抽出器に基づき目標動作と未知動作を区別するために計量手法を用いることは、このような干渉を緩和する一般的な考え方である。本研究では、対称正定値（SPD）多様体の簡略化対数ユークリッド距離（SLED）に基づく革新的な異常動作検知手法を提案した。SLEDは目標動作と未知動作の間の識別性を高める。さらに、目標動作と未知動作を分離するより柔軟な動作境界を形成し、それによって未知動作を効果的に検知する。提案手法は、6種類の目標手の動作と8種類の未知手の動作を実行中に記録された表面筋電図（sEMG）アームバンドデータを用いて評価された。線形判別分析（LDA）および畳み込みプロトタイプネットワーク（CPN）の特徴抽出器に基づき、提案手法は目標動作の分類精度90%を維持しつつ、未知動作検知においてそれぞれ89.7%および93.9%の精度を達成し、統計的有意差（p<0.05）をもって既存手法を上回った。本研究は、異常動作干渉に対するMPRシステムの頑健性を向上させる貴重な解決策を提供するものである。",
+    "nextReads": [
+      {
+        "label": "Log-Euclidean Metrics for Fast and Simple Calculus on Diffusion Tensors / SPD Manifolds (2006)",
+        "id": null
+      },
+      {
+        "label": "Robust Classification with Convolutional Prototype Learning (CPN) (2018)",
+        "id": "1805.03438"
+      },
+      {
+        "label": "Novelty Detection in Myoelectric Control Systems: A Review (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2406.10282v1": {
+    "titleJa": "RISC-Vアーキテクチャにおけるハードウェアベース・スタックバッファオーバーフロー攻撃検知",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "ハードウェア侵入検知・攻撃検知",
+    "taskEn": "Hardware-based Stack Buffer Overflow Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "RISC-Vシステム上のスタックバッファオーバーフロー（SBO）攻撃に対し、PULPプラットフォームでのシミュレーションとマイクロアーキテクチャイベントの半教師あり異常検知技術を用いて、ハードウェアベース検知の有効性と限界を評価している。",
+    "whatEn": "Evaluates hardware-based stack buffer overflow (SBO) attack detection on RISC-V (PULP platform) by applying semi-supervised anomaly detection techniques to micro-architecture events.",
+    "novel": "著者らは、RISC-V上のマイクロアーキテクチャイベントに対する半教師あり異常検知の評価からハードウェア単体での検知性能課題を明らかにし、ハードウェアを一次防御としてソフトウェア検出器と同時併用するハイブリッド構成を提案した点を貢献として主張している。",
+    "novelEn": "The authors claim contribution in empirically assessing semi-supervised anomaly detection on RISC-V micro-architecture events for SBO attacks and identifying a concurrent hardware-primary plus software-detector defense strategy.",
+    "method": "RISC-V向けのPULPプラットフォーム上でシミュレーションを実行し、収集したマイクロアーキテクチャイベントに対して半教師あり異常検知手法を適用してスタックバッファオーバーフロー攻撃の検知性能を評価している。",
+    "methodEn": "Runs simulations on the RISC-V PULP platform and applies semi-supervised anomaly detection algorithms to micro-architecture event traces to detect stack buffer overflow attacks.",
+    "validation": "PULPプラットフォーム上でのシミュレーション評価により、ハードウェアベース異常検知の利点とともに検知性能面での課題が示され、ソフトウェアとハードウェアの併用が有望な解決策となることを報告している（具体的な異常検知アルゴリズム名や数値指標はアブストラクトに記載なし）。",
+    "validationEn": "Reports simulation findings on the PULP platform highlighting detection performance challenges alongside benefits of hardware monitoring, motivating concurrent software-hardware detection (specific algorithms and metrics are omitted in the abstract).",
+    "discussion": "アブストラクト自体が「検知性能の課題」を明記しており、ハードウェアベース手法単独ではなくソフトウェアとハードウェア検出器の同時併用が必要になる可能性を指摘している。具体的な誤報率や性能値は記載されていない。",
+    "discussionEn": "The abstract explicitly notes the challenge in detection performance when relying solely on hardware-based techniques, motivating concurrent software and hardware detectors; exact false-positive or detection numbers are not stated.",
+    "abstractJa": "本研究では、RISC-Vシステムにおけるスタックバッファオーバーフロー（SBO）攻撃をハードウェアベースのアプローチがどの程度良好に検知できるかを評価する。我々はPULPプラットフォーム上でシミュレーションを実施し、半教師あり異常検知技術を用いてマイクロアーキテクチャイベントを調査した。その結果、検知性能の課題が示された。したがって、潜在的な解決策は、ハードウェアを一次防御としつつソフトウェアベースおよびハードウェアベースの検出器を同時に組み合わせることである。ハードウェアベースのアプローチは、RISC-Vベースアーキテクチャを強化し得る魅力的な利点を有している。",
+    "nextReads": [
+      {
+        "label": "Hardware Performance Counters for Malware and Anomaly Detection: A Survey (2020)",
+        "id": null
+      },
+      {
+        "label": "PULP: Parallel Ultra Low Power RISC-V Platform (2018)",
+        "id": null
+      },
+      {
+        "label": "Microarchitectural Anomaly Detection for Embedded Systems (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2406.07880v3": {
+    "titleJa": "機械学習駆動型材料欠陥検出に関する包括的サーベイ",
+    "domain": "image",
+    "setting": null,
+    "task": "材料欠陥検出サーベイ",
+    "taskEn": "Material Defect Detection Survey",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "材料欠陥検出（MDD）における機械学習（特に深層学習）技術を5つの学習パラダイムに体系化して分析し、さらに航空宇宙・自動車等で重要性の高い複合材料における欠陥検出技術と今後の研究方向性をまとめた包括的サーベイ論文である。",
+    "whatEn": "Provides a comprehensive survey of machine learning techniques for material defect detection (MDD), categorizing methods into five learning paradigms with a dedicated focus on composite materials and future directions.",
+    "novel": "著者らは、最新のMDD研究を教師なし・教師あり・半教師あり・強化学習・生成学習の5カテゴリで体系的に整理し、各技術の原理・利点・課題を詳細に分析するとともに複合材料への適用に特化した整理を行った点を貢献として主張している。",
+    "novelEn": "The authors claim contributions in systematically structuring ML-based MDD literature into five learning paradigms, analyzing principles and trade-offs, and spotlighting composite material defect detection.",
+    "method": "材料欠陥検出に適用された機械学習手法を「教師なし学習」「教師あり学習」「半教師あり学習」「強化学習」「生成学習」の5つのカテゴリに分類し、各手法の主要原理・技術・利点・潜在的課題と複合材料向け技術を体系的に比較整理している。",
+    "methodEn": "Reviews and categorizes MDD literature into unsupervised, supervised, semi-supervised, reinforcement, and generative learning, examining core principles, advantages, challenges, and composite-material applications.",
+    "validation": "サーベイ論文であるため、新規モデルによる独自の定量ベンチマーク実験や評価数値はアブストラクトに記載されていない。",
+    "validationEn": "As a survey paper, no original benchmark experiments or numerical evaluation scores are reported in the abstract.",
+    "discussion": "アブストラクトには各学習パラダイムに潜む課題や今後の方向性を議論したことが記されているが、具体的な個別手法の限界リストはアブストラクト内には列挙されていない。",
+    "discussionEn": "The abstract states that potential challenges across the five ML categories and future directions are analyzed in the full survey without enumerating specific details in the abstract.",
+    "abstractJa": "材料欠陥（MD）は製品性能に影響を与え、関連製品における安全上の問題を引き起こす主要な課題である。MDの迅速かつ正確な特定および局在化は、MDに伴う現代の課題に対処する上で極めて重要な研究課題となっている。近年、特に深層学習に代表される機械学習（ML）技術の急速な進歩に牽引され、MLは材料欠陥検出（MDD）の中核技術および著名な研究方向性として急速に台頭している。最新文献の包括的レビューを通じて、我々はMDDに適用されるML技術を、教師なし学習、教師あり学習、半教師あり学習、強化学習、および生成学習という5つのカテゴリに体系的に調査する。使用される主要な原理および技術の詳細な分析を、これらの技術に伴う利点および潜在的課題とともに提供する。さらに、本サーベイは航空宇宙、自動車、建設、再生可能エネルギーなど様々な産業でますます広く応用されている重要な材料種別である複合材料における欠陥検出技術に焦点を当てている。最後に、ML技術を活用したMDDにおける将来の方向性を探求する。本サーベイはMLベースのMDD文献を統合し、将来の研究と実践のための基盤を提供するものである。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Surface Defect Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Composite Material Non-Destructive Testing and Defect Detection with ML (2023)",
+        "id": null
+      },
+      {
+        "label": "Visual Anomaly Detection in Industrial Inspection: Review (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2406.07694v1": {
+    "titleJa": "工業欠陥検出のベンチマークおよびモデル開発のための公開データセットに関するPRISMA駆動型系統的レビュー",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出データセットレビュー",
+    "taskEn": "Industrial Defect Detection Dataset Review",
+    "proposedMethod": "PRISMA-Driven Systematic Review",
+    "datasets": [
+      "NEU-CLS",
+      "NEU-DET",
+      "DAGM",
+      "KolektorSDD",
+      "PCB Defect Dataset"
+    ],
+    "what": "自動欠陥検出モデルの開発・ベンチマーク評価におけるアノテーション付き欠陥データセット不足の課題に対処するため、2015〜2023年に公開された15の工業欠陥検出データセットをPRISMA手法に基づき系統的に調査・比較している。",
+    "whatEn": "Conducts a PRISMA-driven systematic review of 15 publicly available industrial defect detection datasets published between 2015 and 2023, assessing image quality, defect coverage, and real-world applicability.",
+    "novel": "著者らは、2015年から2023年の公開工業欠陥データセット15件をPRISMAガイドラインに従って網羅的かつ批判的に検証し、ベンチマーク選定とモデル開発のための統合リファレンスを提示した点を貢献として主張している。",
+    "novelEn": "The authors claim contribution in consolidating and critically evaluating 15 public industrial defect datasets from 2015–2023 under a PRISMA systematic review protocol.",
+    "method": "PRISMAプロトコルに従い2015〜2023年の文献から15の公開欠陥検出データセット（NEU-CLS、NEU-DET、DAGM、KolektorSDD、PCB Defect Dataset、Hollow Cylindrical Defect Detection Datasetなど）を抽出し、画像品質・欠陥タイプの網羅性・実世界適用性の観点から体系的に比較分析している。",
+    "methodEn": "Identifies 15 public datasets (including NEU-CLS, NEU-DET, DAGM, KolektorSDD, PCB Defect Dataset, and Hollow Cylindrical Defect Detection Dataset) via PRISMA review and evaluates their image quality, defect representation, and real-world utility.",
+    "validation": "系統的レビュー論文であるため、新規アルゴリズムの実験数値ではなく、対象15データセットの特性・長所・短所の比較整理を成果として報告している。",
+    "validationEn": "As a systematic dataset review, no new detection algorithm experiments are reported; outcomes consist of structured comparisons across the 15 surveyed datasets.",
+    "discussion": "アブストラクトでは、アノテーション付き欠陥データセットの不足がモデル開発の障壁であること、および各データセットが画像品質や欠陥種類の表現・実世界適用性において固有の長所と限界を持つことを指摘している。",
+    "discussionEn": "The abstract highlights the scarcity of annotated defect datasets as a key barrier and notes that individual datasets exhibit distinct strengths and limitations in image quality, defect diversity, and real-world applicability.",
+    "abstractJa": "様々な産業における品質管理の近年の進歩では、効果的な欠陥検出のためにビデオカメラと画像処理の統合がますます活用されている。進展に対する重大な障壁は、自動欠陥検出モデルの開発と洗練に不可欠な、アノテーション付き欠陥を備えた包括的データセットの不足である。2015年から2023年にわたる本系統的レビューは、15の公開利用可能なデータセットを特定し、ベンチマークとモデル開発に対する有効性および適用可能性を評価するためにそれらを批判的に検証する。我々の調査結果は、NEU-CLS、NEU-DET、DAGM、KolektorSDD、PCB Defect Dataset、およびHollow Cylindrical Defect Detection Datasetなどの多様なデータセットの全体像を明らかにし、それぞれが画像品質、欠陥タイプの表現、および実世界での適用可能性の観点から固有の強みと限界を持つことを示している。本系統的レビューの目的は、これらのデータセットを1か所に統合し、そのような公開リソースを求める研究者に対して包括的なリファレンスを提供することである。",
+    "nextReads": [
+      {
+        "label": "Mixed Supervision for Surface-Defect Detection (KolektorSDD2) (2021)",
+        "id": null
+      },
+      {
+        "label": "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Visual Anomaly Detection in Industrial Inspection: Datasets and Benchmarks (2023)",
+        "id": null
+      }
+    ]
+  }
+}

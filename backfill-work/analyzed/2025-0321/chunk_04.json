@@ -1,0 +1,278 @@
+{
+  "2503.13160v3": {
+    "titleJa": "弱教師あり学習下における言語誘導型オープンワールド動画異常検知",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "LaGoVAD",
+    "datasets": [
+      "PreVAD"
+    ],
+    "what": "状況に応じて異常の定義が変化するオープンワールド動画異常検知（VAD）に向け、推論時にユーザーが与える自然言語定義に従って動的に異常スコアを適応させる弱教師ありモデルLaGoVADと、35,279本の階層ラベル・テキスト定義付き動画からなる大規模事前学習データセットPreVADを提案している。",
+    "whatEn": "Introduces LaGoVAD, a weakly supervised language-guided open-world video anomaly detector adapting anomaly definitions via user natural-language prompts at inference, alongside PreVAD, a 35,279-video pre-training dataset with multi-level labels and anomaly descriptions.",
+    "novel": "著者らは、異常定義を固定とする従来VADの限界を破る「可変定義型オープンワールドVADパラダイム」を提示し、動的動画合成と負例マイニング対照学習の2正則化戦略を備えたLaGoVADおよび明示的異常記述付き史上最大級の動画異常データセットPreVAD（35,279本）を構築した点を主張している。",
+    "novelEn": "The authors claim novelty in proposing variable-definition open-world VAD via LaGoVAD (with dynamic video synthesis for duration diversity and negative-mining contrastive regularization) and collecting PreVAD (35,279 annotated videos with semantic anomaly descriptions).",
+    "method": "弱教師あり学習の下で動画とユーザー提供の自然言語異常定義を異常スコアへ頑健に対応付けるLaGoVADを構築する。動的動画合成によって異常の相対持続時間を多様化する正則化戦略と、負例マイニングを伴う対照学習で特徴ロバスト性を高める正則化戦略を組み込み、新設した35,279本の大規模動画データセットPreVADで事前学習を行う。",
+    "methodEn": "Trains LaGoVAD under weak supervision on the 35,279-video PreVAD dataset to map video and natural-language anomaly definitions to anomaly scores, regularized via dynamic video synthesis and contrastive learning with negative mining.",
+    "validation": "7つのデータセットにおけるゼロショット実験により、LaGoVADが最先端（SOTA）の性能を達成したことが実証されたと報告している。",
+    "validationEn": "Zero-shot evaluations across seven benchmark datasets reportedly demonstrate state-of-the-art performance for LaGoVAD.",
+    "discussion": "アブストラクトにはゼロショット評価に用いた7データセットの具体名、AUC・AP等の定量数値、ならびに複雑な時空間条件や否定文を含む任意ユーザー定義プロンプトに対する言語追従限界に関する記載はない。",
+    "discussionEn": "The abstract does not list the seven evaluation datasets, report numerical AUC/AP scores, or examine failure modes under complex compositional or negated user anomaly definitions.",
+    "abstractJa": "動画異常検知（VAD）は、動画内で期待される状態から逸脱する異常を検知することを目的とする。オープンワールドのシナリオでは、要件の変化に伴って期待される事象が変化し得る。例えば、インフルエンザ流行中にはマスク未着用が異常とみなされるが、平時には正常とみなされる。しかし、既存手法は異常の定義が不変であると仮定しているため、オープンワールドには適用できない。この問題に対処するため、我々は推論時にユーザーが提供する自然言語を通じた誘導検知を可能にする、可変定義を伴う新しいオープンワールドVADパラダイムを提案する。このパラダイムでは、動画とテキスト定義から異常スコアへの頑健なマッピングを確立する必要がある。そこで我々は、2つの正則化戦略——動的動画合成により異常の相対持続時間を多様化する戦略、および負例マイニングを伴う対照学習により特徴のロバスト性を高める戦略——を用いて弱教師あり学習下で異常定義に動的に適応するモデルLaGoVAD（Language-guided Open-world Video Anomaly Detector）を提案する。このように適応可能なモデルを学習するには多様な異常定義が必要であるが、既存データセットは通常意味的記述のないラベルしか提供していない。このギャップを埋めるため、我々は異常を明示的に定義する多段階カテゴリラベルと記述を備えた35,279本の注釈付き動画を特徴とする、これまでで最大かつ最も多様な動画異常データセットであるPreVAD（Pre-training Video Anomaly Dataset）を収集した。7つのデータセットでのゼロショット実験はLaGoVADのSOTA性能を実証している。データセットおよびコードは https://github.com/Kamino666/LaGoVAD-PreVAD で公開されている。",
+    "nextReads": [
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Lavida / Open-Vocabulary Video Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "XD-Violence: A Large-scale Multi-modal Dataset for Violence Detection (2020)",
+        "id": "2007.02204"
+      }
+    ]
+  },
+  "2503.12910v3": {
+    "titleJa": "AFR-CLIP：状態なしから状態ありへの異常特徴修正によるゼロショット産業用異常検知の強化",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AFR-CLIP",
+    "datasets": [],
+    "what": "学習時に対象データセットのサンプルを一切使わないゼロショット異常検知（ZSAD）において、CLIPが異常状態ではなく物体カテゴリに整列してしまう制約を解消するため、画像誘導型テキスト修正により状態なしプロンプトへ欠陥情報を埋め込み正常／異常テキスト埋め込みと類似度比較するAFR-CLIPを提案している。",
+    "whatEn": "Proposes AFR-CLIP for zero-shot anomaly detection across industrial and medical domains, using image-guided textual rectification to inject implicit defect cues into stateless prompts for text-on-text similarity against stateful normal/abnormal embeddings, paired with Self Prompting and Multi-Patch Feature Aggregation.",
+    "novel": "著者らは、視覚特徴とテキスト特徴の直接コサイン類似度に頼る従来CLIPベースZSADが物体カテゴリ整合性に引きずられる限界に対し、画像内の潜在欠陥情報を状態なし（stateless）プロンプトへ埋め込んだ上で事前定義された状態あり（normal／abnormal）埋め込みとのtext-on-text類似度から異常マップを生成する異常特徴修正とSP・MPFAモジュールを主張している。",
+    "novelEn": "The authors claim novelty in replacing direct visual-textual cosine similarity with image-guided textual rectification—comparing defect-enriched stateless text embeddings against stateful normal/abnormal embeddings via text-on-text similarity—plus Self Prompting and Multi-Patch Feature Aggregation.",
+    "method": "まず異常状態を示さず物体カテゴリのみを記述する状態なし（stateless）プロンプトへ画像由来の潜在的欠陥情報を埋め込む画像誘導型テキスト修正（image-guided textual rectification）を行い、その強化されたテキスト埋め込みを事前定義済みの状態あり（正常／異常）埋め込み2種と比較したtext-on-text類似度によって異常領域マップを算出する。さらにマルチスケール特徴と複雑異常の知覚を高めるためSelf Prompting（SP）およびMulti-Patch Feature Aggregation（MPFA）モジュールを導入する。",
+    "methodEn": "Applies image-guided textual rectification to infuse image defect cues into stateless category prompts, computes anomaly maps via text-on-text similarity against stateful normal/abnormal embeddings, and adds Self Prompting (SP) and Multi-Patch Feature Aggregation (MPFA) for multi-scale perception.",
+    "validation": "産業ドメインおよび医療ドメインにまたがる11個の異常検知ベンチマークで広範な実験を実施し、ゼロショット異常検知（ZSAD）におけるAFR-CLIPの優位性を実証したと報告している。",
+    "validationEn": "Extensive experiments across eleven industrial and medical anomaly detection benchmarks reportedly demonstrate AFR-CLIP's superiority in zero-shot anomaly detection.",
+    "discussion": "アブストラクトには使用した11個のベンチマーク名（MVTec AD、VisA等）や画像・画素レベルAUROC/PROの具体的数値、補助学習データの有無、および推論速度や極めて微細な構造異常への制約に関する記載はない。",
+    "discussionEn": "The abstract does not name the eleven benchmarks, report numerical image/pixel AUROC/PRO scores, specify auxiliary fine-tuning data, or discuss inference latency.",
+    "abstractJa": "近年、ゼロショット異常検知（ZSAD）は、学習中にターゲットデータセットのサンプルを一切必要とせずに未知物体の欠陥を検出するものとして、産業検査および医療診断の重要なパラダイムとして台頭している。既存のCLIPベースZSAD手法は、視覚特徴とテキスト特徴間のコサイン類似度を測定することで異常マップを生成する。しかし、CLIPが異常状態ではなく物体カテゴリに整列していることが、異常検知における有効性を制限している。この限界に対処するため、我々はCLIPベースの異常特徴修正（anomaly feature rectification）フレームワークであるAFR-CLIPを提案する。AFR-CLIPはまず画像誘導型のテキスト修正（image-guided textual rectification）を実行し、異常状態を一切示さず物体カテゴリを記述する状態なし（stateless）プロンプトに画像からの潜在的欠陥情報を埋め込む。次に、豊かにされたテキスト埋め込みは事前定義された2つの状態あり（正常または異常）の埋め込みと比較され、それらのテキスト間（text-on-text）類似度が欠陥領域を強調する異常マップを与える。マルチスケール特徴と複雑な異常に対する知覚をさらに高めるため、自己プロンプティング（SP）およびマルチパッチ特徴集約（MPFA）モジュールを導入する。産業および医療ドメインにわたる11個の異常検知ベンチマークで広範な実験を実施し、ZSADにおけるAFR-CLIPの優位性を実証している。",
+    "nextReads": [
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": "2310.18961"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "AdaCLIP: Adapting CLIP with Hybrid Learnable Prompts for Zero-Shot Anomaly Detection (2024)",
+        "id": "2407.15795"
+      }
+    ]
+  },
+  "2503.12905v1": {
+    "titleJa": "UCF-Crime-DVS：スパイキングニューラルネットワークによる動画異常検知のための新規イベントベースデータセット",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "MSF",
+    "datasets": [
+      "UCF-Crime-DVS"
+    ],
+    "what": "動的視覚センサ（DVS）が持つ高ダイナミックレンジ・高時間分解能・低冗長性の利点を監視映像異常検知へ導入するため、初のDVSベース動画異常検知ベンチマークUCF-Crime-DVSを構築し、イベントデータを活用するスパイキングニューラルネットワーク（SNN）ベースのマルチスケールスパイキング融合ネットワーク（MSF）を提案している。",
+    "whatEn": "Introduces UCF-Crime-DVS, the first Dynamic Vision Sensor (DVS) event-based video anomaly detection benchmark, alongside a Multi-scale Spiking Fusion network (MSF) based on Spiking Neural Networks (SNNs) for weakly supervised VAD.",
+    "novel": "著者らは、従来のRGB・オプティカルフロー・テキスト特徴に依存していた監視VADに対して高時間分解能で移動物体捕捉に優れるイベントデータを導入すべく初のDVS動画異常検知データセットUCF-Crime-DVSを作成し、さらにSNNに基づく弱教師ありVADの新たなベースラインとなるマルチスケールスパイキング融合ネットワーク（MSF）を設計した点を主張している。",
+    "novelEn": "The authors claim novelty in creating UCF-Crime-DVS—the first event-based DVS benchmark for video anomaly detection—and designing an SNN-based Multi-scale Spiking Fusion network (MSF) to establish a baseline for SNN-based weakly supervised VAD.",
+    "method": "離散イベント列として視覚情報を記録する動的視覚センサ（DVS）データ向けにUCF-Crime-DVSベンチマークを構築した上で、スパイキングニューラルネットワーク（SNN）に基づくマルチスケールスパイキング融合ネットワーク（MSF）を設計し、イベントデータの動的情報を統合して弱教師あり動画異常検知を行う。",
+    "methodEn": "Constructs the event-based UCF-Crime-DVS benchmark and trains a Spiking Neural Network architecture—Multi-scale Spiking Fusion (MSF)—under weak supervision to exploit high-temporal-resolution DVS event dynamics.",
+    "validation": "UCF-Crime-DVSデータセット上での実験により、提案フレームワークの有効性と他モデルに対する優れた性能が実証され、SNNベース弱教師ありVADの新たなベースラインを確立したと報告している。",
+    "validationEn": "Experiments on UCF-Crime-DVS reportedly verify the effectiveness of MSF and its superior performance over competing models, establishing a new SNN-based weakly supervised VAD baseline.",
+    "discussion": "アブストラクトにはUCF-Crime-DVSの変換・収集仕様（シミュレータ変換か実DVSカメラ撮影か）、データセットの動画本数、AUC等の定量数値、およびSNNの省電力性やRGBカメラとの比較に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not clarify whether UCF-Crime-DVS was generated via event simulation or recorded directly, report quantitative AUC scores, or measure SNN energy savings.",
+    "abstractJa": "動画異常検知は高度監視システムにおいて重要な役割を果たしている。モデルの異常認識能力を高めるため、従来研究は通常RGB、オプティカルフロー、およびテキスト特徴を用いてきた。近年、動的視覚センサ（DVS）は極めて高いダイナミックレンジと時間分解能を持つ離散イベントとして視覚情報を捕捉する有望技術として台頭している。これは従来のカメラと比較してデータの冗長性を減らし移動物体の捕捉能力を高める。この豊かな動的情報を監視分野へ導入するため、我々は初のDVS動画異常検知ベンチマーク、すなわちUCF-Crime-DVSを作成した。この新しいデータモダリティを最大限に活用するため、スパイキングニューラルネットワーク（SNN）に基づくマルチスケールスパイキング融合ネットワーク（MSF）を設計した。本研究は、動画異常検知におけるイベントデータからの動的情報の潜在的応用を探究する。我々の実験は、UCF-Crime-DVS上における提案フレームワークの有効性と他モデルと比較した優れた性能を実証し、SNNベースの弱教師あり動画異常検知の新たなベースラインを確立している。",
+    "nextReads": [
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (UCF-Crime) (2018)",
+        "id": null
+      },
+      {
+        "label": "Event-Based Vision: A Survey (2020)",
+        "id": "1904.08405"
+      },
+      {
+        "label": "Training Spiking Neural Networks with Surrogate Gradients (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2503.15546v1": {
+    "titleJa": "オンライン取引向けLLM駆動ロボットエージェントに対するサイバーセキュリティ制約の強制",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Transaction Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "Eコマースや金融・サービス産業でオンライン取引を実行するLLM駆動型自律ロボットエージェントの情報漏えい・取引不正・システム操作リスクを抑えるため、ブロックチェーン技術・多要素認証（MFA）・リアルタイム異常検知を統合したセキュリティアーキテクチャを実装・評価している。",
+    "whatEn": "Implements a cybersecurity architecture combining blockchain technology, multi-factor authentication (MFA), and real-time anomaly detection to protect online transactions executed by LLM-driven autonomous robotic agents.",
+    "novel": "著者らは、急増するLLM駆動ロボットエージェントによるオンライン取引の脆弱性に対し、改ざん耐性のあるブロックチェーン、多要素認証（MFA）、およびリアルタイム異常検知を組み合わせた新しいセキュリティアーキテクチャを実装し、高精度な侵害検知と0.05秒の低遅延検証を両立した点を報告している。",
+    "novelEn": "The authors present a security architecture integrating blockchain, multi-factor authentication, and real-time anomaly detection to enforce cybersecurity constraints on LLM-driven transaction agents within 0.05s validation latency.",
+    "method": "オンライン取引を遂行するLLM駆動ロボットエージェントの周囲に、ブロックチェーン技術による取引整合性保証、多要素認証（MFA）、およびリアルタイム異常検知を組み合わせたセキュリティアーキテクチャを構築して取引を監視・検証する。",
+    "methodEn": "Combines blockchain logging, multi-factor authentication (MFA), and real-time anomaly detection to validate and safeguard online transactions executed by LLM-driven robotic agents.",
+    "validation": "取引完全性・応答時間・侵害検知精度を評価した結果、提案アーキテクチャは不正取引を90%削減し、侵害検知精度を98%へ向上させ、0.05秒のレイテンシ内で安全な取引検証を保証したと報告している。",
+    "validationEn": "Evaluated on transaction integrity, response time, and breach detection, reportedly cutting fraudulent transactions by 90%, reaching 98% breach detection accuracy, and validating transactions within 0.05 seconds.",
+    "discussion": "アブストラクトには評価に用いたテストベッドやデータセットの詳細、異常検知アルゴリズムの種類と学習設定、ならびにブロックチェーン合意形成のスケール上限と0.05秒遅延の測定条件に関する記載はない。",
+    "discussionEn": "The abstract does not detail the evaluation platform or dataset, specify the anomaly-detection model and training setup, or explain how blockchain validation scales within 0.05s.",
+    "abstractJa": "オンライン取引を実行する自律型ロボットエージェントへの大規模言語モデル（LLM）の統合は、重大なサイバーセキュリティ上の課題をもたらしている。本研究は、データ侵害、取引不正、およびシステム操作に関連するリスクを軽減するため、堅牢なサイバーセキュリティ制約を強制することを目的とする。背景として、Eコマース、金融、およびサービス産業におけるLLM駆動型ロボットシステムの台頭と、それらがもたらす脆弱性に焦点を当てている。取引を保護するために、ブロックチェーン技術と多要素認証（MFA）およびリアルタイム異常検知を組み合わせた新しいセキュリティアーキテクチャを実装した。取引完全性、応答時間、侵害検知精度などの主要性能指標を評価し、セキュリティとシステム性能の向上を示した。結果は、提案アーキテクチャが不正取引を90%削減し、侵害検知精度を98%に向上させ、0.05秒のレイテンシ内で安全な取引検証を保証したことを強調している。これらの知見は、LLM駆動型ロボットシステムの展開におけるサイバーセキュリティの重要性を強調し、多様なオンラインプラットフォームへ適応可能なフレームワークを示唆している。",
+    "nextReads": [
+      {
+        "label": "Agentic AI Security and Governance for Financial Transactions (2024)",
+        "id": null
+      },
+      {
+        "label": "Blockchain-Based Anomaly Detection for Secure E-Commerce (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Credit Card Fraud Detection (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2503.12600v2": {
+    "titleJa": "GraphEval：アイデア評価のための軽量グラフベースLLMフレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "新規性検知",
+    "taskEn": "Novelty Detection",
+    "proposedMethod": "GraphEval",
+    "datasets": [],
+    "what": "研究アイデア等の評価におけるLLMプロンプト手法の不安定性と複雑な意味構造の把握不足・新規性判断の限界を克服するため、小規模LLMで抽出した視点ノードをグラフ化しラベル伝播（GraphEval-LP）やGNN（GraphEval-GNN）＋新規性検知モデルで評価・盗用検知を行う軽量枠組みGraphEvalを提案している。",
+    "whatEn": "Proposes GraphEval, a lightweight graph-based LLM framework that decomposes research ideas into viewpoint-graphs linked via LLM relations/BERT similarity, supporting training-free label propagation (GraphEval-LP) and a trained GNN with a novelty detection module (GraphEval-GNN) that also detects plagiarism.",
+    "novel": "著者らは、複雑なアイデアを小規模LLMプロンプトで理解しやすい視点ノードに分解し、LLM関係抽出やBERT類似度によるエッジで結んだ視点グラフ上で評価スコア伝播を行う点、およびLLMが苦手とするアイデアの新規性の客観的評価を補う新規性検知モデル（盗用検知にも有効）をGraphEval-GNNへ統合した点を主張している。",
+    "novelEn": "The authors claim novelty in decomposing ideas into viewpoint-graphs via small LLMs for GraphEval-LP (training-free label propagation) and GraphEval-GNN augmented with a novelty-detection model to objectively judge idea novelty and catch plagiarism.",
+    "method": "小規模LLMのプロンプトにより複雑なアイデアを視点ノード群（viewpoint nodes）へ分解し、LLMベース関係抽出および／またはBERT類似度スコアでエッジを結んで視点グラフを構築した上で、（1）既知視点ノードから未知ノードへ評価スコアを伝播する学習不要のラベル伝播アルゴリズムGraphEval-LPと、（2）最小限の計算資源で評価スコアを予測し新規性検知モデルを組み込んで新規性判断と盗用検知を強化するGraphEval-GNNの2手法を提示する。",
+    "methodEn": "Decomposes ideas into viewpoint nodes with small LLMs, connects edges via LLM relation extraction or BERT similarity, and applies either training-free label propagation (GraphEval-LP) or a lightweight GraphEval-GNN equipped with a novelty detection model.",
+    "validation": "2つのデータセットでの実験により、GraphEvalは低い計算コストおよびAPIコストでF1スコアを少なくとも14%向上させ、さらに盗用されたアイデアも効果的に検出できることを示したと報告している。",
+    "validationEn": "Experiments on two datasets reportedly improve F1 scores by at least 14% with low computation and API cost while effectively detecting plagiarized ideas.",
+    "discussion": "アブストラクトには使用した2データセット名・使用小規模LLMの名称、F1スコアの絶対値および盗用検知単体の再現率・精度、ならびに多分野学術論文・非定型アイデアへの一般化制約に関する記載はない。",
+    "discussionEn": "The abstract does not name the two evaluation datasets or small LLMs, report absolute F1 or plagiarism-detection metrics, or discuss limitations on highly interdisciplinary ideas.",
+    "abstractJa": "大規模言語モデル（LLM）の強力な能力により、特に学術環境における研究アイデアの評価など、人間が生成したコンテンツの評価における利用が拡大している。既存の解決策は主にアイデア評価のためにプロンプトベースのLLM手法やファインチューニングされた軽量言語モデルに依存している。しかし、これらの手法は不安定であることが多く、アイデアに埋め込まれた複雑な意味情報を理解することに苦戦し、高品質な評価を実行する能力が阻害されている。上記の課題に対処するため、我々はアイデア評価のための軽量なグラフベースLLMフレームワークであるGraphEvalを提案する。我々の洞察は、小規模LLMからのプロンプトを用いて複雑なアイデアを理解可能な視点ノード（viewpoint nodes）へ分解できるという点にある。次にこれらの視点ノードを、LLMベースの関係抽出および／またはBERT類似度スコアから作成されたエッジを通じて互いに連結できる。作成された視点グラフ（viewpoint-graph）を用いて視点ノード間でスコアを簡便に伝播させ、アイデア評価のロバスト性を向上させることができる。特に、アイデア評価のための2つの軽量なグラフベース手法を提案する：(1) 既知の視点ノードから未知のノードへ評価スコアを伝播させる学習不要のラベル伝播アルゴリズムであるGraphEval-LP、(2) 観測されたグラフが与えられたときに最小限の計算資源で評価スコアを予測するよう学習されるグラフニューラルネットワーク（GNN）であるGraphEval-GNNである。さらに、アイデアの新規性を客観的に評価する上でのLLMの限界を克服するため、アイデアの新規性判断能力を高める新規性検知モデルをGraphEval-GNNへさらに提案する。2つのデータセットでの実験により、GraphEvalは低い計算およびAPIコストでF1スコアを少なくとも14%向上させることが示された。加えて、GraphEvalは盗用されたアイデアも効果的に検知できる。",
+    "nextReads": [
+      {
+        "label": "Can Large Language Models Generate Novel Research Ideas? (2024)",
+        "id": "2409.04109"
+      },
+      {
+        "label": "Graph Neural Networks for Anomaly Detection: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Semi-Supervised Learning with Gaussian Fields and Harmonic Functions (Label Propagation) (2003)",
+        "id": null
+      }
+    ]
+  },
+  "2503.12534v1": {
+    "titleJa": "Time-EAPCR-T：産業設備における異常検知のための汎用深層学習アプローチ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Time-EAPCR-T",
+    "datasets": [],
+    "what": "スマート製造設備から収集される多源異種・非線形・強結合・ノイズ干渉を含む多次元センサーデータでの異常検知を改善するため、既存のEAPCRおよびTime-EAPCRモデルの時系列処理部のLSTMモジュールをTransformerへ置き換えて多源特徴融合と時間特徴抽出を高めたTime-EAPCR-Tを提案している。",
+    "whatEn": "Proposes Time-EAPCR-T, replacing the LSTM module in Time-EAPCR's time-series processing component with a Transformer to improve multi-source heterogeneous feature fusion and temporal extraction for industrial equipment anomaly detection.",
+    "novel": "著者らは、次元削減や特徴選択に依存して情報損失や高次相互作用の捕捉困難を招く既存多源異種データ手法に対し、先行研究のEAPCR／Time-EAPCRを基盤として時系列処理部のLSTMをTransformerへ置換したTime-EAPCR-Tにより、明示的相関を欠く多源産業データの融合と時間特徴抽出を改善した点を主張している。",
+    "novelEn": "The authors claim novelty in upgrading Time-EAPCR by substituting a Transformer for its LSTM module to handle multi-source heterogeneity, nonlinear coupling, and feature fusion without information-losing dimensionality reduction.",
+    "method": "先行研究で提案されたEAPCRおよびTime-EAPCRアーキテクチャを基盤とし、Time-EAPCRの時系列処理コンポーネントにおけるLSTMモジュールをTransformerへと置き換えることで、多源異種産業データの効率的な特徴融合および長期的時間特徴抽出を実現する。",
+    "methodEn": "Extends the prior EAPCR and Time-EAPCR architectures by replacing the LSTM time-series module with a Transformer to fuse heterogeneous industrial sensor streams and capture temporal interactions.",
+    "validation": "4つの産業データセット全体での実験結果により、提案手法が既存の異常検知アプローチを上回る性能を示したと報告している。",
+    "validationEn": "Experimental results reportedly demonstrate that Time-EAPCR-T outperforms existing anomaly detection approaches across four industrial datasets.",
+    "discussion": "アブストラクトには使用した4つの産業データセット名、F1・AUROC等の定量数値、学習時の正常データのみ／教師ありの別、ならびにTransformer置換に伴う計算負荷・推論遅延の比較に関する記載はない。",
+    "discussionEn": "The abstract does not name the four industrial datasets, report numerical F1/AUROC scores, state training-label conditions, or compare runtime/memory costs against LSTM-based Time-EAPCR.",
+    "abstractJa": "インダストリー4.0の進展に伴い、知的製造ではリアルタイムの多次元データ収集のためにセンサーが広く活用されており、設備監視、プロセス最適化、および効率向上において極めて重要な役割を果たしている。産業データは、多源異種性、非線形性、強結合、および時間的相互作用といった特性を示すとともに、ノイズ干渉の影響も受ける。これらの複雑性により、従来の異常検知手法では重要特徴を抽出することが困難となり、検知精度と安定性に影響を及ぼしている。従来の機械学習アプローチは、処理能力と汎化能力の限界のためこうした複雑なデータに苦戦することが多く、実用応用には不十分である。深層学習の特徴抽出モジュールは画像やテキスト処理において顕著な性能を実証してきたが、明示的な相関を欠く多源異種産業データに適用すると依然として効果が乏しい。さらに、既存の多源異種データ処理技術は依然として次元削減や特徴選択に依存しており、情報損失や高次相互作用の捕捉困難につながる可能性がある。これらの課題に対処するため、本研究は先行研究で提案されたEAPCRおよびTime-EAPCRモデルを適用し、Time-EAPCRの時系列処理コンポーネント内のLSTMモジュールをTransformerへ置き換えた新モデルTime-EAPCR-Tを導入する。この改変により多源データの異種性に効果的に対処し、効率的な多源特徴融合を促進するとともに、多源産業データの時間的特徴抽出能力を高めている。実験結果は、提案手法が4つの産業データセット全体で既存アプローチを上回ることを実証しており、その幅広い応用可能性を浮き彫りにしている。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": "2110.02642"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection in Time Series: A Survey (2022)",
+        "id": "2211.05244"
+      },
+      {
+        "label": "Attention Is All You Need (2017)",
+        "id": "1706.03762"
+      }
+    ]
+  },
+  "2503.12478v2": {
+    "titleJa": "KDSelector：時系列異常検知のための知識強化・データ効率的モデル選択器学習フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "モデル選択",
+    "taskEn": "TSAD Model Selection",
+    "proposedMethod": "KDSelector",
+    "datasets": [],
+    "what": "異種多様な時系列に単一の最良時系列異常検知（TSAD）モデルが存在しない問題に対し、履歴データの知識を活用しつつ学習中の冗長・低重要度サンプルを動的剪定（プルーニング）してNNベースモデル選択器の精度と学習速度を高めるプラグアンドプレイ枠組みKDSelectorを提案している。",
+    "whatEn": "Proposes KDSelector, a plug-and-play, knowledge-enhanced and data-efficient framework for training neural-network time-series anomaly detection (TSAD) model selectors by incorporating historical knowledge and dynamically pruning redundant training samples.",
+    "novel": "著者らは、履歴データ上の全サンプルを反復学習して知識を十分活用できていなかった従来のNNベースTSADモデル選択器学習手法に対し、利用可能な履歴知識を選択器へ統合しつつ学習中に重要度の低い冗長サンプルを動的に刈り込む3つの主要コンポーネントを備えたプラグアンドプレイ枠組みKDSelectorを主張している。",
+    "novelEn": "The authors claim novelty in addressing underutilized historical knowledge and full-dataset iteration overhead in NN-based TSAD model selectors via three components that inject domain/historical knowledge and dynamically prune redundant training samples.",
+    "method": "既存のニューラルネットワークベース時系列異常検知（TSAD）モデル選択器にプラグアンドプレイモジュールとして組み込むKDSelectorを構築し、特別設計した3つの主要コンポーネントによって履歴データ中の利用可能な知識を選択器へ統合するとともに、学習過程で重要度の低い冗長サンプルを動的にプルーニングして精度と学習速度を向上させる。",
+    "methodEn": "Deploys KDSelector as a plug-and-play module for NN-based TSAD model selectors, using three components to inject historical meta-knowledge and dynamically prune low-importance or redundant samples during selector training.",
+    "validation": "KDSelectorを内部エンジンとして組み込んだTSADモデル選択システムを開発・実演し、モデル選択器の精度と学習速度が向上する様子をデモンストレーションで示したと述べている。",
+    "validationEn": "Built a working TSAD model selection system powered by KDSelector to demonstrate accuracy and training-speed improvements, accompanied by a demonstration video.",
+    "discussion": "デモンストレーション論文であり、アブストラクトには評価に用いたTSADベンチマーク群、候補検知器プール、精度・高速化倍率の定量的数値、ならびにプルーニング閾値設定の制約に関する記載はない。",
+    "discussionEn": "As a system demonstration paper, the abstract does not report the candidate TSAD model pool, benchmark datasets, or quantitative accuracy and training-speedup figures.",
+    "abstractJa": "実世界応用の高度に異種混在な時系列に対して単一の最良時系列異常検知（TSAD）モデルが存在しないため、モデル選択はTSAD分野における不可欠な問題として提起されている。しかし、各時系列に対して適切なTSADモデルを予測する選択器として履歴データを用いて分類モデル（特にニューラルネットワーク：NN）を学習する既存のモデル選択ソリューションは成功を収めているものの、既存ソリューションで用いられているNNベース選択器学習手法は履歴データ内の知識を十分に活用できておらず、すべての学習サンプルを反復処理する必要があるため、選択器の精度と学習速度が制限されている。これらの限界に対処するため、我々はNNベースのTSADモデル選択器を学習するための、知識強化型かつデータ効率的な新フレームワークKDSelectorを提案する。その3つの主要コンポーネントは、利用可能な知識を選択器に統合し、学習中に重要度の低い冗長なサンプルを動的に刈り込む（prune）よう特別に設計されている。我々はKDSelectorを内部に組み込んだTSADモデル選択システムを開発し、ユーザーがプラグアンドプレイモジュールとしてKDSelectorを用いることでいかにして選択器の精度と学習速度を向上させるかを実証する。デモンストレーション動画は https://youtu.be/2uqupDWvTF0 で公開されている。",
+    "nextReads": [
+      {
+        "label": "TSB-UAD: An End-to-End Benchmark Suite for Univariate Time-Series Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "MSAD: Model Selection for Time Series Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "AutoOD: Automated Outlier Detection via Meta-Learning (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2503.12228v1": {
+    "titleJa": "クラウド計算環境における大規模言語モデルの適応的耐障害機構",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "障害予測",
+    "taskEn": "Failure Prediction",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "クラウド計算環境で大規模言語モデル（LLM）を運用する際に頻発する資源障害・ネットワーク問題・計算オーバーヘッドへ対処するため、リアルタイム性能メトリクスに基づくデータ駆動型深層学習異常検知による障害予測、動的資源割当、および負荷適応型チェックポインティング・復旧を組み合わせた適応的耐障害機構を提案している。",
+    "whatEn": "Proposes an adaptive fault-tolerance framework for cloud-hosted Large Language Models combining real-time-metric deep learning anomaly detection for failure prediction, dynamic resource allocation, and load-adaptive checkpointing and recovery.",
+    "novel": "著者らは、チェックポインティング・冗長化・状態移送といった従来の静的耐障害機構をベースとしつつ、クラウドオーケストレーション・ミドルウェア内でリアルタイム性能指標に基づく深層学習異常検知による予知的障害防止と、負荷・状態に応じて動的に調整するチェックポイント／復旧戦略を統合したハイブリッドモデルを主張している。",
+    "novelEn": "The authors claim novelty in augmenting checkpointing, redundancy, and state transposition with DL-based anomaly detection over real-time metrics for predictive failure prevention plus load-adaptive checkpointing inside cloud orchestration middleware.",
+    "method": "チェックポインティング、冗長化、状態移送といった既知の耐障害機構を基盤に、リアルタイム性能メトリクスからシステム障害を予測・予防するデータ駆動型深層学習ベース異常検知をクラウドオーケストレーション・ミドルウェアに組み込み、さらに負荷とシステム状態に応じて動的に適応するチェックポインティング・復旧および動的資源割当を実行する。",
+    "methodEn": "Integrates deep learning anomaly detection over real-time cloud performance metrics inside orchestration middleware to predict failures proactively, paired with dynamic resource allocation and load-adaptive checkpointing/recovery.",
+    "validation": "実験の結果、大規模クラウド環境における耐障害性が大幅に強化され、従来の耐障害機構と比較してシステムダウンタイムを30%削減し、より高いモデリング可用性を達成したと報告している。",
+    "validationEn": "Experimental results reportedly demonstrate significantly enhanced cloud fault tolerance, cutting system downtime by 30% and improving model availability over classical fault-tolerance mechanisms.",
+    "discussion": "アブストラクトには使用したクラウド実験環境・テスト規模、深層学習異常検知モデルの具体構造・障害予測F1/AUCスコア、学習設定、および適応チェックポインティングによるオーバーヘッド数値に関する記載はない。",
+    "discussionEn": "The abstract does not describe the cloud testbed scale, specify the DL anomaly detector architecture or standalone failure-prediction metrics, or quantify checkpointing overhead.",
+    "abstractJa": "クラウド計算空間における大規模言語モデル（LLM）の急速な進化と大規模実験に伴い、障害シナリオにおけるセキュリティと効率性を保証するという課題が主要問題となっている。頻繁なリソース障害、ネットワーク問題、および計算オーバーヘッドといったクラウド計算シナリオにおいて大規模言語モデルの信頼性と可用性を確保するため、本研究は新しい適応的耐障害（fault tolerance）機構を提案する。これはチェックポインティング、冗長性、および状態移送（state transposition）といった既知の耐障害機構を基盤とし、リアルタイム性能メトリクスに基づく動的資源割当と障害予測を導入している。このハイブリッドモデルは、システム障害の予測的予防のためにクラウドオーケストレーション・ミドルウェアの寄与を支えるデータ駆動型の深層学習ベース異常検知技術を統合している。さらに、モデル性能への影響を最小限に抑えダウンタイムを最小化するために、負荷およびシステム状態に応じて動的に適応する適応的チェックポインティングおよび復旧戦略を統合している。実験結果は、設計されたモデルが大規模クラウド環境における耐障害性を大幅に高め、システムダウンタイムを30%削減し、従来の耐障害機構よりも高いモデリング可用性を有することを実証している。",
+    "nextReads": [
+      {
+        "label": "Varuna: Scalable, Low-cost Training of Massive Deep Learning Models (2022)",
+        "id": "2111.04007"
+      },
+      {
+        "label": "AIOps: Real-World Challenges and Research Innovations (2019)",
+        "id": null
+      },
+      {
+        "label": "Bamboo: Making Preemptible Instances Resilient for Affordable Training of Large DNNs (2023)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "2412.16264v4": {
+    "titleJa": "ネットワーク侵入検知のための戦略的選択および忘却を伴う継続学習",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知・継続学習",
+    "taskEn": "Continual Network Intrusion Detection",
+    "proposedMethod": "SSF (Strategic Selection and Forgetting)",
+    "datasets": [
+      "NSL-KDD",
+      "UNSW-NB15"
+    ],
+    "what": "脅威環境や正常挙動が変化しコンセプトドリフトが生じる動的ネットワーク環境において、ドリフトを引き起こす代表的な新サンプルの選択と古いサンプルの戦略的忘却でメモリバッファを継続更新する侵入検知向け継続学習手法SSFを提案している。",
+    "whatEn": "Proposes Strategic Selection and Forgetting (SSF), a continual learning method for network intrusion detection that refreshes a memory buffer by prioritizing drift-inducing new samples and forgetting outdated ones under concept drift.",
+    "novel": "著者らは、ドリフトパターンへの配慮不足や古い知識の過剰保持により適応性が低下する従来継続学習IDSの課題を指摘し、ドリフトの原因となる新サンプルを優先選択する戦略的サンプル選択と、顕著なドリフト検知時に古いサンプルを破棄してメモリを解放する戦略的忘却機構を統合したSSFを主張している。",
+    "novelEn": "The authors claim novelty in pairing drift-prioritizing strategic sample selection with drift-triggered strategic forgetting to continuously refresh the replay buffer without retaining stale network behaviors.",
+    "method": "常時更新されるメモリバッファを用いてモデルを継続更新する際、戦略的サンプル選択アルゴリズムによって「ドリフト」パターンを引き起こす代表的な新サンプルを優先選択して変化を学習させるとともに、顕著なドリフトを検知した際には戦略的忘却機構によって古いサンプルを破棄し最新データを取り込めるようメモリを確保する。",
+    "methodEn": "Maintains a refreshed memory buffer by prioritizing drift-inducing new samples through strategic selection while triggering strategic forgetting to discard outdated samples when significant concept drift occurs.",
+    "validation": "NSL-KDDおよびUNSW-NB15データセット上で評価し、ネットワーク侵入検知におけるコンセプトドリフトへの高い適応性と最先端（SOTA）性能を実証したと報告している（具体的精度・忘却率数値は記載なし）。",
+    "validationEn": "Evaluated on NSL-KDD and UNSW-NB15, demonstrating state-of-the-art performance and superior adaptability to concept drift in network intrusion detection (exact numerical scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、ドリフト検出器の閾値・判定基準やメモリバッファサイズ、ストリーム処理におけるラベル取得前提、および定量的評価数値についての詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, memory buffer sizes, label-availability assumptions during stream updates, or numerical accuracy/forgetting scores.",
+    "abstractJa": "侵入検知システム（IDS）はデジタルインフラストラクチャを保護する上で極めて重要である。動的なネットワーク環境では、脅威の状況と正常な運用挙動の双方が絶えず変化しており、コンセプトドリフト（concept drift）を引き起こす。継続学習はコンセプトドリフトの悪影響を緩和するものの、ドリフトパターンへの注意不足や古い知識の過剰な保持は依然としてIDSの適応性を阻害し得る。本論文では、絶えず更新されるメモリバッファを用いて継続的なモデル更新を提供する、IDS向けの新たな継続学習手法SSF（Strategic Selection and Forgetting）を提案する。我々のアプローチは、代表的な新サンプルを選択する戦略的サンプル選択アルゴリズムと、古いサンプルを破棄する戦略的忘却機構を特徴としている。提案する戦略的サンプル選択アルゴリズムは「ドリフト」パターンを引き起こす新サンプルを優先し、モデルが進化する状況をより良く理解できるようにする。さらに、顕著なドリフトを検知した際に古いサンプルを破棄してメモリを解放し、より新しいデータの取り込みを可能にする戦略的忘却を導入する。SSFは進化するパターンを効果的に捉え、データパターンの変化にモデルを整合させることで、コンセプトドリフトに対するIDSの適応性を大幅に高める。NSL-KDDおよびUNSW-NB15データセットにおけるSSFの最先端性能は、ネットワーク侵入検知におけるコンセプトドリフトに対する優れた適応性を実証している。コードは https://github.com/xinchen930/SSF-Strategic-Selection-and-Forgetting で公開されている。",
+    "nextReads": [
+      {
+        "label": "Continual Learning for Anomaly Detection and Intrusion Detection: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "AOC-IDS: Autonomous Online Framework with Contrastive Learning for Intrusion Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Gradient Episodic Memory for Continual Learning (GEM) (2017)",
+        "id": "1706.08840"
+      }
+    ]
+  },
+  "2412.15668v2": {
+    "titleJa": "多粒度分布外検知のための適応的階層グラフカット",
+    "domain": "image",
+    "setting": "semi_supervised",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "AHGC (Adaptive Hierarchical Graph Cut)",
+    "datasets": [
+      "CIFAR-10",
+      "CIFAR-100",
+      "Tiny-ImageNet"
+    ],
+    "what": "異なるデータセット間のラベル粒度の違い（例：CIFAR-10のcatとTiny-ImageNetのtabby cat）を無視して全ラベルなしデータを単純にOODとみなす従来手法の課題に対処するため、階層的KNNグラフのカットと対照的データ拡張を用いた適応的階層グラフカットネットワーク（AHGC）を提案している。",
+    "whatEn": "Proposes the Adaptive Hierarchical Graph Cut (AHGC) network for multi-granularity OOD detection, cutting a hierarchical cosine-similarity KNN graph to pseudo-label semantically aligned unlabeled images alongside dual-augmentation similarity maximization.",
+    "novel": "著者らは、実世界ではデータセットごとにラベル粒度が異なり同じ意味のサンプルが異なるラベルを持ち得る点に着目し、コサイン類似度に基づく階層的KNNグラフの連結性と密度から部分グラフへ分割して意味類似サンプルを統合するAHGCを提案した点を主張している。",
+    "novelEn": "The authors address label-granularity mismatches across datasets by constructing and cutting a hierarchical cosine-similarity KNN graph using linkage and density to merge semantically matching unlabeled samples with labeled clusters.",
+    "method": "画像間のコサイン類似度に基づく階層的KNNグラフを構築し、グラフの連結性と密度情報に基づいて複数部分グラフへ分割して意味的に類似したサンプルを統合し、部分グラフ内のラベル付き割合が閾値を超える場合は最多ラベルをラベルなし画像へ割り当てる。さらに各画像を2通り拡張して類似度を最大化し、類似度スコアでOOD検知を行う。",
+    "methodEn": "Builds a hierarchical cosine-similarity KNN graph, cuts it via linkage and density into semantic subgraphs to propagate majority labels where labeled ratios exceed a threshold, maximizes similarity across two image augmentations, and detects OOD via similarity scores.",
+    "validation": "CIFAR-10およびCIFAR-100での広範な実験により、代表的事例におけるFPR95でAHGCが最先端のOOD検知手法をCIFAR-100で81.24%、CIFAR-10で40.47%上回ったと報告している。",
+    "validationEn": "Extensive experiments on CIFAR-10 and CIFAR-100 show AHGC outperforms state-of-the-art OOD detection methods in representative cases by 81.24% on CIFAR-100 and 40.47% on CIFAR-10 in terms of FPR95.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に組み合わせたOODデータセットの完全な一覧、絶対FPR95・AUROC数値、および階層KNNグラフ構築・カットの計算コストについての詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the complete list of paired OOD test sets, absolute FPR95/AUROC values, or graph construction/cutting computational overhead.",
+    "abstractJa": "本論文は、分布内（ID）データで学習されたモデルが信頼できない予測を生成するのを防ぐため、意味的シフトを伴うテストサンプルを識別・棄却することを目的とする重要かつ困難なタスクである分布外（OOD）検知に焦点を当てる。先行研究は相応の成功を収めているものの、単にすべてのラベルなしデータをOODデータとみなし、異なるデータセットが異なるラベル粒度を持つケースを無視しているため、実世界の困難な応用には非効率である。例えば、CIFAR-10の「cat」とTiny-ImageNetの「tabby cat」は同じ意味を共有しているにもかかわらず、異なるラベル粒度のせいで異なるラベルを持つ。この目的のため、本論文では異なる画像間の意味的関係を深く探究する新たな適応的階層グラフカットネットワーク（AHGC）を提案する。具体的には、コサイン類似度に基づいて異なる画像間の類似度を評価するための階層的KNNグラフを構築する。グラフの連結性および密度情報に基づき、これらの意味的に類似したサンプルを統合するためグラフを複数の部分グラフに分割（カット）する。ある部分グラフ内のラベル付き割合が閾値より大きい場合、最も割合の高いラベルをラベルなし画像に割り当てる。モデルの汎化をさらに向上させるため、各画像を2つの拡張版へとデータ拡張し、2つの拡張版間の類似度を最大化する。最後に、OOD検知のために類似度スコアを活用する。2つの難易度の高いベンチマーク（CIFAR-10およびCIFAR-100）での広範な実験は、代表的事例においてAHGCが「FPR95」の観点から最先端のOOD検知手法をCIFAR-100で81.24%、CIFAR-10で40.47%上回ることを示しており、我々のAHGCの有効性を実証している。",
+    "nextReads": [
+      {
+        "label": "Out-of-Distribution Detection with Deep Nearest Neighbors (KNN) (2022)",
+        "id": "2204.06507"
+      },
+      {
+        "label": "SAL: Unlabeled Data Improves OOD Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Rethinking the Evaluation of Out-of-Distribution Detection: A Sorites Paradox (2024)",
+        "id": "2406.09867"
+      }
+    ]
+  },
+  "2412.15582v1": {
+    "titleJa": "連続時間動的グラフ生成のための深層確率論的フレームワーク",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "動的グラフ生成・異常検知",
+    "taskEn": "Continuous-Time Dynamic Graph Generation",
+    "proposedMethod": "DG-Gen",
+    "datasets": [],
+    "what": "データ拡張や異常検知などに有用な連続時間動的グラフ生成において、静的グラフに時間情報を後付けする従来手法と異なり、ある時刻における2ノード間のエッジ形成の同時確率を直接モデル化して自己回帰的に動的グラフを生成するフレームワークDG-Genを提案している。",
+    "whatEn": "Formalizes DG-Gen, a scalable, inductive deep probabilistic framework for continuous-time dynamic graph generation that autoregressively models the joint probability of edge formation between two nodes at a given time.",
+    "novel": "著者らは、静的グラフの拡張に頼っていた既存動的グラフ生成と根本的に異なり、連続的に変化する時間グラフ上のノード間相互作用を「特定時刻における2ノード間のエッジ形成同時確率」として直接モデル化し、仮定が少なくスケーラブルかつ帰納的（inductive）な自己回帰生成を可能にするDG-Genを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in directly modeling continuous-time dynamic interactions as the joint probability of edge formation between node pairs at a timestamp, enabling assumption-free, inductive autoregressive generation.",
+    "method": "連続的に変化する動的グラフデータに対し、特定時刻における2ノード間のエッジ形成の同時確率を直接確率論的にモデル化することで、スケーラブルかつ帰納的に新たな合成動的グラフを自己回帰生成するフレームワークDG-Genを構築している。",
+    "methodEn": "Models continuous-time graph evolution directly as the joint probability of timed node-pair edge formation, autoregressively generating synthetic dynamic graphs in an inductive, scalable manner.",
+    "validation": "5つのデータセットでの実験により、DG-Genは従来手法と比較してより忠実度の高いグラフを生成するだけでなく、リンク予測タスクの性能も大幅に向上させることを実証したと報告している（具体的データセット名・定量数値や異常検知下流評価は記載なし）。",
+    "validationEn": "Demonstrates across five datasets that DG-Gen produces higher-fidelity dynamic graphs than traditional methods and substantially improves link prediction performance (dataset names, numerical scores, and anomaly-detection experiments are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した5データセットの名称、および異常検知を応用目的として挙げているものの異常検知タスク自体での定量評価が含まれるか否かについては記載されていない（一部推論）。",
+    "discussionEn": "The abstract does not specify limitations, the five dataset names, or whether downstream anomaly detection—mentioned as a target application—was directly evaluated quantitatively (inferred).",
+    "abstractJa": "近年のグラフ表現学習の進展により、時間とともに進化するトポロジと特徴を示す動的グラフへと関心が移っている。このようなグラフの利用増加は、データ拡張、難読化（obfuscation）、および異常検知などの応用に適した生成モデルの極めて高い必要性を生み出している。しかし、連続的に変化する時間的グラフデータを扱える生成技術はほとんど存在せず、既存研究はノード間の動的相互作用をモデル化するために静的グラフに追加の時間情報を付与することに大きく依存している。本研究では、根本的に異なるアプローチを提案する。すなわち、我々は代わりに、ある与えられた時刻において2つのノード間にエッジが形成される同時確率として相互作用を直接モデル化する。これにより、大部分において仮定を必要とせず、スケーラブルかつ帰納的（inductive）な方式で新たな合成動的グラフを自己回帰的に生成できる。我々はこのアプローチを連続時間動的グラフ向けの生成フレームワークDG-Genとして定式化し、5つのデータセットにわたってその有効性を実証する。我々の実験は、DG-Genが従来手法と比較してより高い忠実度のグラフを生成するだけでなく、リンク予測タスクを大きく前進させることも実証している。",
+    "nextReads": [
+      {
+        "label": "Temporal Graph Networks for Deep Learning on Dynamic Graphs (2020)",
+        "id": "2006.10637"
+      },
+      {
+        "label": "A Deep Learning Framework for Evaluating Dynamic Network Generative Models and Anomaly Detection (2024)",
+        "id": "2406.11901"
+      },
+      {
+        "label": "Dynamic Graph Generation: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2412.15570v1": {
+    "titleJa": "DefFiller：顕著な鋼板表面欠陥生成のためのマスク条件付き拡散モデル",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥画像生成・欠陥検出",
+    "taskEn": "Defect Image Generation & Detection",
+    "proposedMethod": "DefFiller",
+    "datasets": [
+      "SD-Saliency-900"
+    ],
+    "what": "鉄鋼生産環境で欠陥の発生が不規則かつピクセル単位の注釈コストが重い課題に対処するため、レイアウトから画像への拡散モデルを用いてマスク条件と対になる欠陥画像を直接生成し、顕著性ベース欠陥検出モデルの学習を支援するDefFillerを提案している。",
+    "whatEn": "Introduces DefFiller, a mask-conditioned layout-to-image diffusion framework that generates steel surface defect images aligned with mask conditions to train saliency-based defect detectors without manual pixel-level annotation.",
+    "novel": "著者らは、ピクセルレベルのアノテーションを要する従来の生成データ拡張に対し、マスク条件に正確に合致した欠陥サンプルを自動生成して手作業アノテーションを不要にしつつ学習へ直接投入できるマスク条件付き拡散手法DefFillerと、生成品質・検出効果の評価枠組みを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in eliminating pixel-level annotation overhead via layout-to-image mask-conditioned diffusion (DefFiller) that produces defect images paired with ground-truth masks, plus a quality-and-utility evaluation framework.",
+    "method": "レイアウト・ツー・イメージ（layout-to-image）拡散モデルを活用し、与えたマスク条件に整合した鋼板表面欠陥サンプルを生成するDefFillerを構築して拡張データセットを作成し、顕著性ベースの欠陥検出モデルの学習に用いるとともに、生成画像品質および検出性能への影響を評価する枠組みを適用している。",
+    "methodEn": "Leverages a layout-to-image diffusion model conditioned on defect masks (DefFiller) to synthesize aligned defect images and masks for training saliency-based defect detectors, evaluated via a dedicated quality-impact framework.",
+    "validation": "SD-Saliency-900データセットでの実験により、DefFillerがマスク条件に正確に一致する高品質な欠陥画像を生成し、拡張データセットで学習した顕著性ベース欠陥検出モデルの性能を大幅に向上させたと報告している（具体的FIDやMAE・F値数値は記載なし）。",
+    "validationEn": "Experiments on SD-Saliency-900 show DefFiller generates high-quality mask-aligned defect images and significantly boosts saliency-based defect detection performance (specific FID and detection scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、SD-Saliency-900以外のデータセットへの汎化性、比較した生成ベースライン手法名、および定量評価数値や拡散サンプリング計算コストについての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, generalization beyond SD-Saliency-900, compared generative baselines, numerical metrics, or diffusion sampling cost.",
+    "abstractJa": "現在の顕著性ベースの欠陥検出手法は産業環境で有望性を示しているものの、鉄鋼生産環境における欠陥の予測不可能性がデータセット作成を複雑にし、モデル性能を阻害している。生成モデルを用いた既存のデータ拡張アプローチは、時間と資源を要するピクセルレベルのアノテーションを必要とすることが多い。この点に対処するため、我々はレイアウトから画像への（layout-to-image）拡散モデルを活用するマスク条件付き欠陥生成手法DefFillerを導入する。DefFillerはマスク条件と対になった欠陥サンプルを生成し、ピクセルレベルのアノテーションの必要性を排除してモデル学習での直接使用を可能にする。また、生成サンプルの品質および検出性能への影響を評価するための評価フレームワークも開発した。SD-Saliency-900データセットでの実験結果は、DefFillerが提供されたマスク条件に正確に一致する高品質な欠陥画像を生成し、拡張データセット上で学習された顕著性ベース欠陥検出モデルの性能を大幅に向上させることを実証している。",
+    "nextReads": [
+      {
+        "label": "SD-Saliency-900: Salient Object Detection in Strip Steel Surface Defects (2020)",
+        "id": null
+      },
+      {
+        "label": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model (2023)",
+        "id": "2312.05767"
+      },
+      {
+        "label": "DefectDiffu: Few-Shot Defect Image Generation based on Consistency Modeling (2024)",
+        "id": "2408.00372"
+      }
+    ]
+  },
+  "2412.19830v1": {
+    "titleJa": "文脈認識型IoT管理と最先端IoTトラフィック異常検知のための統一フレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "IoTトラフィック異常検知・管理",
+    "taskEn": "IoT Management & Traffic Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "拡大するIoTエコシステムのデバイス管理とネットワークセキュリティの複雑化に対処するため、IoTマニュアルや運用データの文脈知識を活用するLLMベースの管理タスク処理と、ネットワークトラフィック解析向けのファインチューニング済み異常検知モジュールを統合した統一フレームワークを提案している。",
+    "whatEn": "Presents a unified framework combining context-driven LLMs leveraging IoT manuals and operational data for administrative tasks with a fine-tuned network traffic anomaly detection module.",
+    "novel": "著者らは、デバイス管理・トラブルシューティング・セキュリティ適用といった管理業務を担う文脈駆動型LLMと、IoTトラフィック内の異常・脅威を検知するファインチューニング済み異常検知モジュールを一つの統一フレームワークへ統合し、精度と実環境展開スケーラビリティを両立した点を主張している。",
+    "novelEn": "The authors propose unifying contextual LLM-assisted IoT administration (grounded in manuals and operational data) with a fine-tuned traffic anomaly detector in a scalable, deployment-ready framework.",
+    "method": "IoTマニュアルおよび運用データから得られる文脈知識を活用した文脈駆動型大規模言語モデル（LLM）でデバイス管理・トラブルシューティング・セキュリティ執行を効率化する一方、ネットワークトラフィック解析向けにファインチューニングされた異常検知モジュールによって不規則性や脅威を検知する。",
+    "methodEn": "Grounds an administrative LLM in contextual IoT manuals and operational records while running a fine-tuned anomaly detection module over IoT network traffic to flag irregularities and threats.",
+    "validation": "評価により、関連する文脈情報の組み込みが多様なIoT管理タスクでのLLM応答の正確さと信頼性を大きく高めること、異常検知モジュールが最先端性能を達成すること、および実行時間・メモリ消費・応答効率の指標から実世界展開に適したスケーラビリティを持つことを示したと報告している。",
+    "validationEn": "Evaluations report improved accuracy and reliability of LLM administrative responses with contextual grounding, state-of-the-art IoT traffic anomaly detection performance, and scalable runtime/memory efficiency (specific datasets and numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用したIoTトラフィックデータセットや異常検知モジュールのベースアーキテクチャ・ファインチューニング用ラベル設定、および定量的な精度・実行時間数値についての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, IoT traffic datasets, anomaly module architecture or supervision details, or quantitative detection and resource-usage metrics.",
+    "abstractJa": "モノのインターネット（IoT）エコシステムの急速な拡大は、デバイス管理およびネットワークセキュリティにおいて増大する複雑性をもたらしている。これらの課題に対処するため、我々はIoT管理タスク向けの文脈駆動型大規模言語モデル（LLM）と、ネットワークトラフィック解析向けのファインチューニング済み異常検知モジュールを組み合わせた統一フレームワークを提示する。本フレームワークは、IoTマニュアルおよび運用データからの文脈知識を活用することにより、デバイス管理、トラブルシューティング、およびセキュリティ執行などの管理プロセスを効率化する。異常検知モデルは、卓越した精度を実現するためにファインチューニングを活用し、IoTトラフィック内の不規則性および脅威の特定において最先端の性能を達成している。評価により、関連する文脈情報を組み込むことで多様なIoT管理タスクに対するLLMベース応答の精度と信頼性が大幅に向上することが実証された。さらに、実行時間、メモリ消費量、応答効率といった資源使用指標は、本フレームワークのスケーラビリティおよび実世界IoT展開への適合性を実証している。",
+    "nextReads": [
+      {
+        "label": "Advanced Deep Learning Approach for Enhancing IoT Security (2024)",
+        "id": "2406.12400"
+      },
+      {
+        "label": "CyberSentinel: Efficient Anomaly Detection in Programmable Switch using Knowledge Distillation (2024)",
+        "id": "2412.16693"
+      },
+      {
+        "label": "Large Language Models for IoT Network Security and Management: A Survey (2024)",
+        "id": null
+      }
+    ]
+  }
+}

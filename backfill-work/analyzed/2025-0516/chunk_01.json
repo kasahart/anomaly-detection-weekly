@@ -1,0 +1,280 @@
+{
+  "2505.13496v1": {
+    "titleJa": "ADALog：自己注意マスク化言語モデルによるログの適応型教師なし異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "ログ異常検知",
+    "taskEn": "Log Anomaly Detection",
+    "proposedMethod": "ADALog",
+    "datasets": [
+      "BGL",
+      "Thunderbird",
+      "Spirit"
+    ],
+    "what": "動的フォーマットや断片化されたイベント列を含む異種ログデータにおいて、ログパーシングや厳格な系列依存・教師ありラベルに頼らず、単一ログ内の文脈関係を学習するマスク化言語モデルと正常データに基づく適応的閾値処理で異常を検知する教師なし手法ADALogを提案する研究である。",
+    "whatEn": "This paper proposes ADALog, an adaptive unsupervised log anomaly detection framework that fine-tunes a bidirectional Transformer masked language model on individual normal unstructured logs and applies adaptive percentile thresholding calibrated solely on normal data.",
+    "novel": "著者らは、ログパーサーや固定シーケンス長・ヒューリスティックな閾値に依存せず、非構造化単一ログ内の構文・意味パターンをマスク化言語モデリング（MLM）のトークン再構成確率として学習し、正常データのみに基づく適応パーセンタイル閾値処理で進化するシステムへ適応する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in avoiding log parsing and rigid sequence dependencies by operating on individual unstructured logs via MLM token-reconstruction scoring and normal-data-calibrated adaptive percentile thresholding.",
+    "method": "事前学習済み双方向Transformerエンコーダを正常ログ上でマスク化言語モデリング（MLM）タスクにより微調整して領域固有の構文・意味パターンを学習し、トークン単位の再構成確率を集約してログレベル異常スコアを算出するとともに正常データのみで較正した適応的パーセンタイル閾値で異常判定する（ADALog）。",
+    "methodEn": "ADALog fine-tunes a bidirectional pretrained Transformer encoder with masked language modeling on normal logs, aggregates token-level reconstruction probabilities into log-level anomaly scores, and calibrates adaptive percentile thresholds using normal data alone.",
+    "validation": "ベンチマークデータセットBGL、Thunderbird、およびSpiritで評価し、強い汎化性と既存の最先端教師あり・教師なし手法に匹敵する競争力のある性能を示し、さらにマスキング・微調整・トークン位置のアブレーション解析を行ったと報告している。",
+    "validationEn": "Evaluated on BGL, Thunderbird, and Spirit, ADALog is reported to exhibit strong generalization and competitive performance against state-of-the-art supervised and unsupervised baselines, backed by masking and token-position ablations.",
+    "discussion": "個々のデータセットに対する定量的なF1スコアやAUROC数値、および単一ログ単位の解析であるがゆえのイベント間順序・長期相関異常に対する挙動についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific F1/AUROC numerical metrics across BGL, Thunderbird, and Spirit, as well as handling of purely sequence-order anomalies across multiple normal-looking log lines, are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "現代のソフトウェアシステムは、動的フォーマット、断片化されたイベントシーケンス、および変動する時間パターンを含む膨大な異種ログデータを生成するため、異常検知は重要かつ困難となっている。これらの複雑さに対処するため、我々は多様な実世界環境にわたる実用的な適用可能性を目指して設計された適応型教師なし異常検知フレームワークであるADALogを提案する。ログパーシング、厳格なシーケンス依存性、あるいはラベル付きデータに依存する従来手法とは異なり、ADALogは個々の非構造化ログ上で動作し、ログ内（intra-log）の文脈関係を抽出し、正常データ上で適応的閾値処理を実行する。提案アプローチは、マスク化言語モデリングタスクを伴うTransformerベースの事前学習済み双方向エンコーダを利用し、正確な異常検知に不可欠なドメイン固有の構文的および意味的パターンを捕捉するために正常ログ上でファインチューニングを行う。異常はトークンレベルの再構成確率を介して特定され、ログレベルのスコアへ集約され、正常データのみを用いて較正された適応的パーセンタイルベース閾値処理が適用される。これにより、モデルは従来システムで一般的な硬直的でヒューリスティックな閾値を回避しつつ、進化するシステム挙動へ動的に適応できる。我々はベンチマークデータセットBGL、Thunderbird、およびSpirit上でADALogを評価し、強い汎化性と最先端の教師ありおよび教師なし手法に匹敵する競争力のある性能を示した。追加のアブレーション研究により、マスキング、ファインチューニング、およびトークン位置がモデルの挙動と解釈可能性に与える影響を検証している。",
+    "nextReads": [
+      {
+        "label": "OMLog: Online Log Anomaly Detection for Evolving System with Meta-learning (2024)",
+        "id": "2410.16612v1"
+      },
+      {
+        "label": "Adapting Large Language Models for Parameter-Efficient Log Anomaly Detection (2025)",
+        "id": "2503.08045v1"
+      },
+      {
+        "label": "LogBERT: Log Anomaly Detection via BERT (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2505.10441v1": {
+    "titleJa": "PIF：選好埋め込みによる異常検知",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PIF / PI-Forest",
+    "datasets": [],
+    "what": "構造化パターン（幾何・モデル構造等）に対する異常を検知するため、適応的分離手法の利点と選好埋め込み（preference embedding）の柔軟性を組み合わせ、高次元選好空間で木構造手法PI-Forestにより異常スコアを算出する手法PIFを提案する研究である。",
+    "whatEn": "This paper proposes PIF, an anomaly detection method for structured patterns that embeds data into a high-dimensional preference space and employs an efficient tree-based isolator, PI-Forest, to compute anomaly scores.",
+    "novel": "著者らは、適応的分離ベース手法の効率性と選好空間表現（preference embedding）の柔軟性を融合し、選好空間内における任意距離の測定と外れ値点の分離に特化した木構造モデルPI-Forestを構築した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in uniting preference embedding with adaptive isolation trees (PI-Forest) to effectively measure arbitrary distances and isolate anomalies relative to structured patterns.",
+    "method": "データを高次元の選好空間（preference space）へ埋め込んだ上で、選好空間内の距離計測と点の分離に適した効率的な木ベースアルゴリズムPI-Forestを適用して異常スコアを計算する（PIF）。",
+    "methodEn": "PIF maps input data into a high-dimensional preference embedding space and applies an efficient isolation-tree variant, PI-Forest, to isolate structural outliers and assign anomaly scores.",
+    "validation": "合成データセットおよび実データセットでの実験により、PIFが最先端の異常検知技術に対して良好な比較結果を示し、PI-Forestが選好空間での任意距離測定と分離に優れることを確認したと報告している。",
+    "validationEn": "Experiments on synthetic and real datasets are reported to show PIF comparing favorably against state-of-the-art anomaly detection methods and confirming PI-Forest's effectiveness in preference space.",
+    "discussion": "使用された具体的なベンチマークデータセット名、対象となる「構造化パターン（structured patterns）」の具体的事例、および高次元選好空間構築時のメモリ・計算量についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific datasets, concrete examples of the structured patterns tested, and memory/computational cost of high-dimensional preference embedding are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "我々は構造化パターンに対する異常を検知する問題に取り組む。この目的に向けて、適応的分離手法の利点と選好埋め込み（preference embedding）の柔軟性を組み合わせた新規の異常検知手法PIFを考案する。具体的には、データを高次元空間へ埋め込み、そこで効率的な木ベース手法であるPI-Forestを用いて異常スコアを計算することを提案する。合成データセットおよび実データセットでの実験は、PIFが最先端の異常検知技術と遜色なく比較され、PI-Forestが選好空間において任意の距離を測定し点を分離する上で優れていることを確認している。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "T-Linkage: A Continuous Relaxation of J-Linkage for Multi-Model Fitting (2014)",
+        "id": null
+      },
+      {
+        "label": "Isolation Forest in Novelty Detection Scenario (2025)",
+        "id": "2505.08489v1"
+      }
+    ]
+  },
+  "2505.10325v2": {
+    "titleJa": "無線ネットワークにおける特徴ドリフト検知のための表現学習アプローチ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "特徴ドリフト・無線異常検知",
+    "taskEn": "Feature Drift & Link Anomaly Detection",
+    "proposedMethod": "ALERT",
+    "datasets": [],
+    "what": "実展開後の無線ネットワークでAIモデルの性能劣化を招く特徴分布変化（ドリフト）を検知し再訓練をトリガーするため、MLPによる表現学習、コルモゴロフ-スミルノフ（KS）検定・集団安定性指数（PSI）検定、および新たな効用評価関数を統合した手法ALERTを提案する研究である。",
+    "whatEn": "This paper proposes ALERT, a feature-drift detection method for wireless networks combining MLP representation learning, Kolmogorov-Smirnov and Population Stability Index statistical tests, and a utility assessment function, evaluated on wireless fingerprinting and link anomaly detection.",
+    "novel": "著者らは、無線ネットワーク上の特徴分布変化を早期検知してモデル再訓練を適切に発動させるため、MLPベース表現学習・統計的検定（KSおよびPSI）・独自効用評価関数の3要素を組み合わせた統合フレームワークALERTを新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining MLP representation learning, KS and PSI statistical testing, and a novel utility assessment function inside ALERT to detect drift and trigger retraining in wireless AI deployments.",
+    "method": "多層パーセプトロン（MLP）を用いた表現学習コンポーネント、コルモゴロフ-スミルノフ（KS）検定および集団安定性指数（PSI）検定を用いる統計的検定コンポーネント、ならびに再訓練必要性を判定する新規効用評価コンポーネントの3部構成で特徴ドリフトを検知する（ALERT）。",
+    "methodEn": "ALERT integrates three components: an MLP-based representation learning module, statistical drift tests using Kolmogorov-Smirnov and Population Stability Index metrics, and a novel utility assessment function to trigger retraining.",
+    "validation": "無線フィンガープリンティングおよび無線リンク異常検知の2つのユースケースにおいて、文献上の標準的な10種類のドリフト検知手法と比較して優位性を示したと報告している。",
+    "validationEn": "Evaluated on wireless fingerprinting and link anomaly detection use cases, ALERT is reported to outperform ten standard drift detection methods from the literature.",
+    "discussion": "使用された具体的な無線データセット・評価数値（検知遅延や誤検知率、再訓練後の精度回復量）、および表現学習用MLPが概念ドリフト下で陳腐化する可能性についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific dataset names, numerical drift-detection latency/false-alarm figures, and robustness if the MLP representation itself degrades under drift are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "AIは次世代無線ネットワークにおけるユビキタス通信および新サービスを実現する中核技術になると予測されている。しかし、実展開においては特徴分布の変化がAIモデルの性能を劣化させ、望ましくない挙動につながる可能性がある。検知されないモデル劣化に対抗するため、我々は特徴分布の変化を検知してモデルの再訓練をトリガーできる手法ALERTを提案し、無線フィンガープリンティングおよびリンク異常検知という2つの無線ネットワークユースケースで良好に機能することを示す。ALERTには表現学習、統計的検定、および効用評価の3つのコンポーネントが含まれる。表現学習コンポーネントの設計にはMLPに依拠し、統計的検定の設計にはコルモゴロフ-スミルノフ（Kolmogorov-Smirnov）検定および集団安定性指数（Population Stability Index）検定を用い、さらに効用評価のための新しい関数を用いる。我々は2つの無線ネットワークユースケースにおいて、文献で利用可能な10の標準的ドリフト検知手法に対する提案手法の優位性を示している。",
+    "nextReads": [
+      {
+        "label": "Learning under Concept Drift: A Review (2019)",
+        "id": null
+      },
+      {
+        "label": "Towards Zero Touch Networks: Cross-Layer Automated Security Solutions for 6G Wireless Networks (2025)",
+        "id": "2502.20627v1"
+      },
+      {
+        "label": "Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2505.10297v3": {
+    "titleJa": "エッジの防御：連合学習におけるバックドア攻撃に対する代表注意防御",
+    "domain": "general",
+    "setting": null,
+    "task": "連合学習バックドア防御",
+    "taskEn": "FL Backdoor Defense",
+    "proposedMethod": "FeRA",
+    "datasets": [],
+    "what": "パラメータや勾配の統計量・ノルムを良性更新に似せて回避する連合学習（FL）の適応型バックドア攻撃に対抗するため、ラウンド間のバックドア持続性に起因する表現空間分散の抑制（一貫性）とノルム増幅を多次元行動解析で捉える防御手法FeRAを提案する研究である。",
+    "whatEn": "This paper proposes FeRA (Federated Representative Attention), a consistency-centric FL backdoor defense that combines spectral/spatial attention, directional alignment, mutual similarity, and norm inflation to isolate malicious clients.",
+    "novel": "著者らは、更新統計量を模倣する適応型攻撃に無力な従来のパラメータ・勾配異常検知（anomaly-centric）から、バックドア発動維持のために表現空間分散が抑えられるという一貫性（consistency-centric）解析へパラダイムを転換したFeRAを新規性として主張している。",
+    "novelEn": "The authors claim novelty in shifting from parameter/gradient anomaly detection to consistency-centric analysis via FeRA, exploiting suppressed representation-space variance required for backdoor persistence across FL rounds.",
+    "method": "スペクトル注意・空間注意、方向整列、相互類似度、ノルム膨張を組み合わせた多次元行動解析により、「一貫性解析」と「ノルム膨張検知」の2つの相補的検知機構を統合し、低分散な一貫性または大きさの増幅を示す悪意あるクライアントを分離する（FeRA）。",
+    "methodEn": "FeRA performs multi-dimensional behavioral analysis—fusing spectral/spatial attention, directional alignment, mutual similarity, and norm inflation—across consistency-analysis and norm-inflation mechanisms to isolate malicious clients.",
+    "validation": "IIDおよびnon-IID設定下の6データセット・9種類の攻撃・3モデルアーキテクチャで評価し、各種non-IID設定下で他の最先端防御より低い平均バックドア成功率（約1.67%）と高いクリーン精度維持を達成したと報告している。",
+    "validationEn": "Evaluated across six datasets, nine attacks, and three architectures under IID and non-IID splits, FeRA achieves ~1.67% average backdoor accuracy under non-IID settings while preserving high clean accuracy.",
+    "discussion": "使用された6つのデータセット・9攻撃の具体名やサーバー側で多ラウンド履歴を保持する計算・メモリコストについてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific names of the six datasets and nine attacks, along with server-side computation and multi-round state overhead, are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "連合学習（FL）は、良性な更新統計量を密接に模倣することでステルス性を維持する適応型バックドア攻撃に対して依然として極めて脆弱である。既存の防御は主にパラメータ空間または勾配空間における異常検知に依存しており、信頼性の高いトリガー発動を確保するためにバックドア攻撃が満たさなければならない行動的制約を見落としている。これらの異常中心型（anomaly-centric）手法は、バックドア機能を維持しながら更新の大きさを正規化し良性な統計パターンを模倣する適応型攻撃に対して失敗し、根本的な検知ギャップを生み出している。この限界に対処するため、本論文では検知パラダイムを異常中心から一貫性中心（consistency-centric）の解析へと転換する新規の注意駆動型防御、FeRA（Federated Representative Attention）を導入する。FeRAは訓練ラウンド全体にわたるバックドア持続性の本質的必要性を利用し、従来の大きさに基づく統計量とは直交する性質である、抑制された表現空間の分散を通じて悪意あるクライアントを特定する。このフレームワークは、スペクトル注意および空間注意、方向整列、相互類似度、ならびにノルム膨張を組み合わせた多次元行動解析を、一貫性解析とノルム膨張検知という2つの相補的検知機構にわたって実行する。この機構を通じて、FeRAは低分散の一貫性または大きさの増幅を示す悪意あるクライアントを隔離する。独立同分布（IID）および非IID（non-IID）双方の設定下における6つのデータセット、9つの攻撃、および3つのモデルアーキテクチャにわたる広範な評価により、FeRAが優れたバックドア緩和を達成することが確認された。異なるnon-IID設定の下で、FeRAは他の最先端防御と比較して高いクリーン精度を維持しつつ、最も低い平均バックドア精度（BA）約1.67%を達成した。コードは https://github.com/Peatech/FeRA_defense.git で公開されている。",
+    "nextReads": [
+      {
+        "label": "Identify Backdoored Model in Federated Learning via Individual Unlearning (2024)",
+        "id": "2411.01040v1"
+      },
+      {
+        "label": "Anomalous Client Detection in Federated Learning (2024)",
+        "id": "2411.01490v1"
+      },
+      {
+        "label": "FLAME: Taming Backdoors in Federated Learning (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2507.18449v1": {
+    "titleJa": "予知保全におけるデジタルツイン技術：Sim-to-RealおよびReal-to-Sim転移による転移可能性の実現",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全・デジタルツイン",
+    "taskEn": "Predictive Maintenance Digital Twin",
+    "proposedMethod": "RGA",
+    "datasets": [],
+    "what": "IoT・AIによる予知保全のデジタルツイン（DT）開発で課題となるシミュレーションと実運用間の乖離（リアリティギャップ）を較正するため、既存DT枠組みへ単一のリアリティギャップ解析（RGA）モジュールを統合してSim-to-RealおよびReal-to-Simの双方向知識転移を実現する研究である。",
+    "whatEn": "This paper integrates a Reality Gap Analysis (RGA) module into an existing Digital Twin predictive maintenance framework via data pipelines to enable bidirectional sim-to-real and real-to-sim transfer, demonstrated on a pedestrian bridge case study.",
+    "novel": "著者らは、資産間の転移に偏っていた従来のDT研究に対し、シミュレーションと実運用間の双方向転移（sim-to-realおよびreal-to-sim）を単一のRGAモジュールと歴史リポジトリ・シミュレーションモデルを結ぶデータパイプラインの統合で効率よく実現した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as addressing bidirectional sim-to-real and real-to-sim knowledge transfer by embedding a single Reality Gap Analysis (RGA) module connected to historical repositories and simulation models.",
+    "method": "既存のデジタルツインフレームワーク内の履歴データリポジトリおよびシミュレーションモデルをデータパイプラインで単一のリアリティギャップ解析（RGA）モジュールへ接続し、シミュレーション予測と実測結果の差異を較正して双方向の転移を行う。",
+    "methodEn": "Data pipelines connect an existing Digital Twin's historical repository and simulation model to a Reality Gap Analysis (RGA) module that calibrates sim-to-real discrepancies for bidirectional transfer.",
+    "validation": "カーネギーメロン大学の歩道橋を対象としたケーススタディで異なる統合水準を比較し、RGAモジュールと完全なデータパイプラインの統合により効率を損なわず双方向の知識転移が可能であることを示したと報告している。",
+    "validationEn": "A case study on a Carnegie Mellon University pedestrian bridge evaluates integration levels, showing bidirectional sim-to-real and real-to-sim transfer without compromising efficiency.",
+    "discussion": "歩道橋ケーススタディにおける具体的な誤差指標や異常検知・故障診断精度の定量数値、および構造物以外の産業機械への適用検証についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Quantitative calibration errors, fault-detection metrics on the pedestrian bridge case study, and validation on rotating industrial assets are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "モノのインターネット（IoT）および人工知能の進歩は、デジタルツイン（DT）を概念的なアイデアからより実装可能な現実へと進化させる触媒となってきた。しかし、標準化されたフレームワークが存在しないため、学術研究から産業界への移行は複雑である。本論文は、著者らが以前に確立した標準化DT開発を支える機能的および情報的要件を土台とし、極めて重要な側面である「転移可能性（transferability）」に焦点を当てる。既存のDT研究が主に資産間の転移を中心に扱っている一方で、シミュレーションと実世界運用の間で知識を転移する「sim-to-real転移」および「real-to-sim転移」の意義は、DTにおける包括的なライフサイクル管理にとって不可欠である。このプロセスにおける主要な課題は、シミュレーション予測と実際の結果の間の乖離である「リアリティギャップ（reality gap）」を較正することである。我々の研究は、sim-to-real転移とreal-to-sim転移の双方を効果的に管理するため、既存のDTフレームワークに単一のリアリティギャップ解析（Reality Gap Analysis: RGA）モジュールを統合することの影響を調査する。この統合は、履歴リポジトリやシミュレーションモデルを含むDTフレームワークの既存コンポーネントとRGAモジュールを接続するデータパイプラインによって促進される。カーネギーメロン大学の歩道橋におけるケーススタディにより、既存フレームワークに対する我々のアプローチの異なる統合レベルの性能を実証する。RGAモジュールおよび完全なデータパイプラインを全面実装することで、提案アプローチは効率性を損なうことなくシミュレーションと実世界運用の間で双方向の知識転移を行うことができる。",
+    "nextReads": [
+      {
+        "label": "Use Digital Twins to Support Fault Diagnosis From System-level Condition-monitoring Data (2024)",
+        "id": "2411.01360v1"
+      },
+      {
+        "label": "Digital Twin for Autonomous Surface Vessels: Enabler for Safe Maritime Navigation (2024)",
+        "id": "2411.03465v1"
+      },
+      {
+        "label": "Digital Twin-Driven Prognostics and Health Management: A Review (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2505.11551v1": {
+    "titleJa": "車載ネットワーク向け学習ベース侵入検知システムのサーベイ",
+    "domain": "structured",
+    "setting": null,
+    "task": "車載ネットワークIDSサーベイ",
+    "taskEn": "In-Vehicle IDS Survey",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "コネクテッド・自動運転車（CAV）のCANバス等を標的とするサイバー攻撃を防ぐため、機械学習（ML）、深層学習（DL）、および連合学習（FL）に基づく車載侵入検知システム（IDS）の最新研究を既知・未知・複合攻撃の観点から体系的に分類し、評価指標やFLベースIDSの課題を分析したサーベイ論文である。",
+    "whatEn": "This survey reviews learning-based in-vehicle Intrusion Detection Systems (IDSs) for CAN buses in Connected and Autonomous Vehicles across ML, DL, and Federated Learning (FL), categorizing approaches by known, unknown, and combined attacks and examining evaluation criteria.",
+    "novel": "著者らは、既知攻撃・未知攻撃・双方の複合攻撃という検知対象別分類に基づきML・DL・FLベース車載IDSの長所と限界を批判的に検証し、安全重要システムに必要な多面的評価指標とFL適用時の課題を整理した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as categorizing ML, DL, and FL in-vehicle IDS methods by attack novelty (known, unknown, combined), critiquing safety-critical evaluation metrics, and analyzing FL-specific limitations.",
+    "method": "ML、DL、およびFLに基づく車載IDS研究を「既知攻撃」「未知攻撃」「既知・未知複合攻撃」の検知能力別に体系分類し、安全重要システムに求められる複数評価指標および連合学習ベースIDSの制約を横断比較している。",
+    "methodEn": "The survey systematically classifies ML-, DL-, and FL-based CAN bus IDS papers by known, unknown, and combined attack coverage while reviewing safety-critical evaluation criteria and FL bottlenecks.",
+    "validation": "既存文献を網羅的に分析したサーベイ論文であり、アブストラクト内には新たな統一実験や定量数値の報告は記載されていない。",
+    "validationEn": "As a comprehensive literature survey, no new experimental benchmarks or numerical test results are reported in the abstract.",
+    "discussion": "個別の車載CANデータセット名やECUの厳しい計算リソース・リアルタイム応答制約に対する具体的ベンチマーク比較表はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific CAN bus dataset names and quantitative ECU latency comparisons are not detailed in the abstract, which does not explicitly state limitations.",
+    "abstractJa": "コネクテッド・自動運転車（CAV）は移動性を高める一方で、特に安全性の低いController Area Network（CAN）バスを通じたサイバーセキュリティ上の脅威に直面している。サイバー攻撃は重要システムの制御喪失を含めコネクテッドカーにおいて壊滅的な結果をもたらし得るため、堅牢なセキュリティソリューションが不可欠である。車載侵入検知システム（IDS）は悪意ある活動をリアルタイムで検知する有望なアプローチを提供する。本サーベイは、機械学習（ML）、深層学習（DL）、および連合学習（FL）のアプローチに焦点を当て、学習ベースの車載IDSに関する最先端研究の包括的レビューを提供する。レビューした研究に基づき、既知の攻撃、未知の攻撃、および既知・未知複合攻撃という検知対象となる攻撃の種類によって既存IDSアプローチを分類しながら批判的に検証し、それらの限界を特定する。また、安全性が極めて重要なシステムの要件を満たすために複数の基準を考慮する必要性を強調しつつ、研究で使用される評価指標もレビューする。さらに、FLベースIDSを分析しその限界を浮き彫りにする。これにより、本サーベイは効果的なセキュリティ対策を特定し、既存の限界に対処し、よりレジリエントで適応的な保護機構に向けた今後の研究を導いてCAVの安全性と信頼性を確保する一助となる。",
+    "nextReads": [
+      {
+        "label": "CANTXSec: A Deterministic Intrusion Detection and Prevention System for CAN Bus Monitoring ECU Activations (2025)",
+        "id": "2505.09384v1"
+      },
+      {
+        "label": "CAN Bus Intrusion Detection Systems: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "A Survey of Machine Learning-Based Intrusion Detection for Controller Area Networks (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2505.10192v1": {
+    "titleJa": "合成データで訓練された深層学習モデルを用いたフォトリソグラフィパターンの欠陥検出",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "半導体欠陥検出",
+    "taskEn": "Semiconductor Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "半導体EUV露光工程における微小欠陥のデータ不足に対処するため、既知欠陥分布を含むラインパターンの走査型電子顕微鏡（SEM）画像を自動アノテーション付きで人工生成し、ピッチ幅よりはるかに小さい欠陥のサイズ別検出性能をYOLOv8・EfficientNet・SSDで検証した研究である。",
+    "whatEn": "This paper generates synthetic scanning electron microscopy (SEM) images of EUV photolithographic line patterns with automated defect annotations to train object detectors, showing YOLOv8 achieves 96% mAP and detects 84.6% of Bridge and 78.3% of Break defects on real SEM images.",
+    "novel": "著者らは、微小欠陥のラベル付きデータが乏しいEUVリソグラフィ検査向けに欠陥分布を制御した合成SEM画像と自動アノテーションを活用し、ピッチ幅以下の極小欠陥サイズに対する物体検出器の検出限界と実SEM画像への転移有効性を実証した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as using synthetic, auto-annotated SEM line-pattern images to benchmark sub-pitch defect detectability across object detectors and demonstrating transfer to real Bridge and Break defects.",
+    "method": "既知の欠陥分布を持つラインパターンの走査型電子顕微鏡（SEM）画像を人工生成して自動アノテーションし、YOLOv8、EfficientNet、SSDなどの最先端物体検出モデルを訓練した上で、欠陥サイズの関数として検出性能を評価し実SEMデータへ適用する。",
+    "methodEn": "Synthetic SEM line-pattern images with controlled defect size distributions and automatic annotations are used to train YOLOv8, EfficientNet, and SSD detectors, which are evaluated across defect scales and tested on real SEM captures.",
+    "validation": "合成評価ではYOLOv8が最良のmAP 96%（EfficientNet 83%、SSD 77%）を達成してより微小な欠陥を検出でき、実SEMデータでの検証でも関連インスタンス全体のうちBridge欠陥の84.6%、Break欠陥の78.3%を正しく検出したと報告している。",
+    "validationEn": "YOLOv8 reaches 96% mAP (vs. 83% EfficientNet and 77% SSD) on synthetic SEM data and detects 84.6% of real Bridge defects and 78.3% of real Break defects on real SEM test images.",
+    "discussion": "実SEM画像上での偽陽性率（誤検知率）やBridge・Break以外の欠陥種別に対する評価、および合成・実画像間のドメインギャップ（ノイズやチャージアップ差）の影響についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "False-positive rates on real SEM wafers, evaluation on defect types beyond Bridge and Break, and sim-to-real SEM noise sensitivity are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "半導体製造に不可欠なフォトリソグラフィ工程において、EUVパターニング中に様々な種類の欠陥が発生する。パターンサイズの微細化が絶えず進むため、これらの欠陥は極めて小さく、検査時の誤検知や見逃しを引き起こす。具体的には、より小さな欠陥を十分に代表する欠陥アノテーション済み高品質データの欠如が、製造ラインにおける深層学習ベース欠陥検出モデルの展開を阻んできた。データ入手困難の問題を解決するため、我々は既知の欠陥分布を持つラインパターンの走査型電子顕微鏡（SEM）画像を人工的に生成し、自律的にアノテーションする。次に、ピッチ幅よりはるかに小さい欠陥サイズの関数として欠陥検出性能を調査するため、最先端の物体検出モデルを採用する。リアルタイム物体検出器YOLOv8が、より小さな欠陥を検知する能力を備えつつEfficientNetの83%、SSDの77%と比較して最良の平均適合率（mAP）96%を示すことを見出した。確実に検知できる最小の欠陥サイズを報告する。実際のSEMデータでテストしたところ、YOLOv8モデルは関連する全インスタンスのうちBridge欠陥の84.6%およびBreak欠陥の78.3%を正しく検出した。これらの有望な結果は、堅牢な機械学習モデルを開発するために合成データを実世界データの代替として使用できることを示唆している。",
+    "nextReads": [
+      {
+        "label": "Evaluating Modern Visual Anomaly Detection Approaches in Semiconductor Manufacturing: A Comparative Study (2025)",
+        "id": "2505.07576v1"
+      },
+      {
+        "label": "Fully-Synthetic Training for Visual Quality Inspection in Automotive Production (2025)",
+        "id": "2503.09354v1"
+      },
+      {
+        "label": "SYNOSIS: Image synthesis pipeline for machine vision in metal surface inspection (2024)",
+        "id": "2410.14844v1"
+      }
+    ]
+  },
+  "2505.10050v1": {
+    "titleJa": "説明可能AIとスタッキングアンサンブル手法を用いた金融不正検知",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "金融不正検知・XAI",
+    "taskEn": "Explainable Financial Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "IEEE-CIS Fraud Detection"
+    ],
+    "what": "規制遵守と透明性が求められる金融不正検知において高精度と説明可能性を両立するため、SHAPによる重要特徴選択、XGBoost・LightGBM・CatBoostのスタッキングアンサンブル、およびLIME・PDP・PFIによる予測説明を統合したフレームワークをIEEE-CIS Fraud Detectionデータセットで検証した研究である。",
+    "whatEn": "This study proposes a financial fraud detection framework combining SHAP feature selection, a stacking ensemble of XGBoost, LightGBM, and CatBoost, and LIME/PDP/PFI explanations, achieving 99% accuracy and 0.99 AUC-ROC on IEEE-CIS Fraud Detection.",
+    "novel": "著者らは、勾配ブースティング3種（XGBoost、LightGBM、CatBoost）のスタッキングアンサンブルによる高予測精度と、SHAP特徴選択およびLIME・PDP・PFIを用いた多角的な予測説明の統合により、高い精度と透明な解釈可能性の両立を59万件超の実取引で示した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as uniting a gradient-boosting stacking ensemble (XGBoost, LightGBM, CatBoost) with SHAP feature selection and LIME, PDP, and PFI interpretability on over 590,000 real transactions.",
+    "method": "SHAP（SHapley Additive Explanations）を用いて最も重要な特徴量を選択し、XGBoost、LightGBM、およびCatBoostを組み合わせたスタッキングアンサンブルモデルで不正を分類する。さらにLIME、Partial Dependence Plots（PDP）、Permutation Feature Importance（PFI）を用いてモデル判断の透明な説明を提供する。",
+    "methodEn": "SHAP selects the most informative features for a stacking ensemble of XGBoost, LightGBM, and CatBoost, while LIME, Partial Dependence Plots (PDP), and Permutation Feature Importance (PFI) explain individual and global predictions.",
+    "validation": "59万件以上の実取引記録を含むIEEE-CIS Fraud Detectionデータセットで評価し、正解率99%およびAUC-ROC 0.99を達成して関連する最近のアプローチを上回ったと報告している。",
+    "validationEn": "Evaluated on the IEEE-CIS Fraud Detection dataset (>590,000 real transactions), the framework is reported to achieve 99% accuracy and an AUC-ROC of 0.99, outperforming recent related approaches.",
+    "discussion": "不均衡データにおける精度（Accuracy）指標の偏りに対するPR-AUCやF1スコアの数値、および時間経過による不正コンセプトドリフトへの耐性・説明生成の計算時間はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Class-imbalance-sensitive metrics like PR-AUC or F1, robustness to temporal fraud concept drift, and explanation generation latency are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "従来の機械学習モデルは予測精度を優先することが多く、モデルの透明性や解釈可能性を犠牲にしがちである。透明性の欠如は、組織が規制要件を遵守しステークホルダーの信頼を得ることを困難にする。本研究では、よく知られた勾配ブースティングモデルであるXGBoost、LightGBM、およびCatBoostのスタッキングアンサンブルを組み合わせた不正検知フレームワークを提案する。さらに、モデルの意思決定の透明性と解釈可能性を高めるために説明可能人工知能（XAI）技術を用いる。最も重要な特徴量を特定するための特徴選択にはSHAP（SHapley Additive Explanations）を使用した。また、Local Interpretable Model-Agnostic Explanation（LIME）、部分依存プロット（PDP）、および順列特徴量重要度（PFI）を用いてモデルの予測を説明する取り組みを行った。提案モデルの評価には、59万件以上の実取引記録を含むIEEE-CIS Fraud Detectionデータセットを使用した。モデルは99%の正解率および0.99のAUC-ROCスコアという高い性能を達成し、最近の関連アプローチのいくつかを上回った。これらの結果は、高い予測精度と透明な解釈可能性の両立が可能であり、金融不正検知におけるより倫理的で信頼できるソリューションにつながり得ることを示唆している。",
+    "nextReads": [
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (SHAP) (2017)",
+        "id": null
+      },
+      {
+        "label": "xIDS-EnsembleGuard: An Explainable Ensemble Learning-based Intrusion Detection System (2025)",
+        "id": "2503.00615v1"
+      },
+      {
+        "label": "Integrating Fuzzy Logic into Deep Symbolic Regression (2024)",
+        "id": "2411.00431v1"
+      }
+    ]
+  }
+}

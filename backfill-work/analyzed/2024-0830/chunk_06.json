@@ -1,0 +1,288 @@
+{
+  "2408.13643v1": {
+    "titleJa": "階層型Transformerを用いた半教師あり映像における時間的分割統治による異常行動局在化",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "異常行動局在化・映像異常検知",
+    "taskEn": "Anomaly Action Localization & Video Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "UCF-Crime",
+      "ShanghaiTech"
+    ],
+    "what": "映像全体のクラスラベルのみが与えられ異常発生位置が未知である弱教師あり監視映像に対し、時間軸に沿った分割統治戦略と階層型Transformerにより異常行動を局在化する研究。",
+    "whatEn": "A paper proposing a hierarchical transformer with a temporal divide-and-conquer strategy to localize anomalous actions in surveillance videos given only video-level labels.",
+    "novel": "著者らは、セグメント単位のマルチインスタンス学習（MIL）や擬似ラベル生成が主流の同タスクにおいて、映像内の時間的関係を階層的分割統治で学習して子ノードの影響度から異常区間を特定するアプローチが有効であると主張している。",
+    "novelEn": "The authors claim to advance beyond segment-level MIL and pseudo-labeling by hierarchically splitting videos into temporal children and measuring each child's influence on parent video abnormality classification.",
+    "method": "親映像を時間軸に沿って複数の時間的子インスタンスへ階層的に分割し、親映像の異常分類に対する子ノードの影響度を階層型Transformerで評価することで異常行動区間を局在化する。",
+    "methodEn": "A hierarchical transformer recursively splits a parent video along the temporal axis into child segments and evaluates the influence of child nodes on parent video abnormality classification.",
+    "validation": "UCF-CrimeおよびShanghaiTechデータセットで評価し、従来のセグメント単位MIL手法を上回り、近年の擬似ラベルベース手法と比較しても有望な性能に達したと報告している。",
+    "validationEn": "Evaluations on UCF-Crime and ShanghaiTech report outperforming previous segment-level MIL methods and reaching promising performance relative to recent pseudo-labeling approaches.",
+    "discussion": "著者らはタイトルで「半教師あり（Semi-Supervised）」と表記しているが内容上は映像レベルラベルのみの弱教師あり設定であり、定量的スコア値や計算時間の詳細はアブストラクトに記載されていない。",
+    "discussionEn": "Although titled 'semi-supervised,' the task uses video-level class labels (weakly supervised); the abstract does not report specific quantitative scores or runtime overhead.",
+    "abstractJa": "異常行動の検知および局在化は、セキュリティや高度な監視システムにおいて不可欠な役割を果たしている。しかし、監視映像の膨大な量のために、このタスクで利用可能なデータのほとんどはラベルなし、あるいは映像クラスは既知であるものの異常事象の位置が未知である半ラベル付きとなっている。本研究では、半教師あり映像における異常局在化を対象とする。このタスクに取り組む主流の方向性がセグメント単位のマルチインスタンス学習と擬似ラベルの生成に焦点を当てている一方で、我々は異常事象を特定するために映像内の時間的関係を学習することで問題を解決する、有望でありながら未開拓の方向性を探究することを目指す。この目的のため、時間軸に沿った分割統治戦略を用いて異常映像内で観測された行動の重要度を評価する階層型Transformerモデルを提案する。提案アプローチは親映像を複数の時間的子インスタンスに階層的に分割し、親映像の異常性を分類する上での子ノードの影響度を測定する。2つの著名な異常検知データセットであるUCF-crimeおよびShanghaiTechで提案モデルを評価した結果、映像内で観測された行動を解釈して異常行動を局在化する能力が実証された。提案アプローチはセグメント単位のマルチインスタンス学習アプローチに依存する先行研究を上回るとともに、より最近の擬似ラベルベースのアプローチと比較しても有望な性能に到達している。",
+    "nextReads": [
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Weakly-Supervised Video Anomaly Detection via Temporal Feature Magnitude Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "Video Anomaly Detection via Hierarchical Transformer (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2408.13561v1": {
+    "titleJa": "異常検知のための変分オートエンコーダ：比較研究",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知・比較研究",
+    "taskEn": "Anomaly Detection & Comparative Study",
+    "proposedMethod": null,
+    "datasets": [
+      "MVTec",
+      "MiAD"
+    ],
+    "what": "異常検知に用いられる現代的な変分オートエンコーダ（VAE）アーキテクチャ（標準VAE、ガウス確率場事前分布付きVAE-GRF、Vision Transformer統合ViT-VAE）の性能と挙動を比較検証した研究。",
+    "whatEn": "A comparative study evaluating baseline VAE, Gaussian Random Field prior VAE (VAE-GRF), and Vision Transformer VAE (ViT-VAE) on visual anomaly detection benchmarks.",
+    "novel": "著者らは、広く使われるMVTecへの過度な依存と特化モデルによる評価の偏りを軽減するため、比較的新しい公開データセットMiADをベンチマークに組み込んでVAE系モデルの特性を解明した点が貢献であると主張している。",
+    "novelEn": "The authors claim to mitigate over-reliance on MVTec-tailored models by benchmarking modern VAE variants on the MiAD dataset as well, clarifying trade-offs across architectures.",
+    "method": "オリジナルVAE、ガウス確率場事前分布を持つVAE-GRF、Vision Transformerを組み込んだViT-VAEの3構成を対象に、産業外観検査ベンチマーク上で異常検知性能と調整容易性を比較分析した。",
+    "methodEn": "They compare the original VAE, VAE-GRF, and ViT-VAE across anomaly detection benchmarks to analyze detection accuracy and hyperparameter sensitivity.",
+    "validation": "MiADおよびMVTecデータセットを用いた比較により、ViT-VAEが多様なシナリオで優れた性能を示す一方、VAE-GRFは最適性能を得るためにより複雑なハイパーパラメータ調整を要することが明らかになったと報告している。",
+    "validationEn": "Benchmarking on MiAD and MVTec reports that ViT-VAE exhibits strong performance across scenarios while VAE-GRF requires more intricate hyperparameter tuning.",
+    "discussion": "アブストラクトには各VAE変種の具体的なAUROC数値や学習設定（正常データのみか等）、ViT-VAEの推論速度に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not report specific AUROC figures, explicit training-split assumptions, or inference latency comparisons.",
+    "abstractJa": "本論文は、異常検知に採用されている現代的な変分オートエンコーダ（VAE）アーキテクチャの比較分析を実施し、この特定タスクにおけるそれらの性能と挙動特性を解明することを目的とする。検討対象のアーキテクチャ構成には、オリジナルのVAEベースライン、ガウス確率場事前分布を持つVAE（VAE-GRF）、およびVision Transformerを組み込んだVAE（ViT-VAE）が含まれる。その結果、ViT-VAEはさまざまなシナリオにおいて模範的な性能を示す一方、VAE-GRFは最適な性能状態に到達するためにより複雑なハイパーパラメータ調整を必要とし得ることが明らかになった。さらに、広く用いられているMVTecデータセットから得られた結果への過度な依存を緩和するため、本論文ではベンチマーク評価に最近公開されたMiADデータセットを活用している。この意図的な採用は、MVTec専用に調整されたドメイン特化モデルの影響を軽減することで結果の競争力を高め、よりロバストな評価フレームワークに貢献することを目指すものである。コードは https://github.com/endtheme123/VAE-compare.git で公開されている。",
+    "nextReads": [
+      {
+        "label": "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "MiAD: A Comprehensive Multi-instance Industrial Anomaly Detection Benchmark (2023)",
+        "id": null
+      },
+      {
+        "label": "Towards Visually Explainable Variational Autoencoder for Anomaly Detection (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2408.13526v1": {
+    "titleJa": "故障検出のためのエンコーダオンリー構造による因子分解直交潜在空間の学習：アラーム管理の視点",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障検出・アラーム管理",
+    "taskEn": "Fault Detection & Alarm Management",
+    "proposedMethod": null,
+    "datasets": [
+      "Tennessee Eastman process"
+    ],
+    "what": "産業プロセスの不確実性に起因する誤警報・迷惑警報を抑制するため、デコーダを使わない2つのエンコーダでプロセス変数の決定的成分と確率的成分を直交分離する故障検出残差設計を提案する研究。",
+    "whatEn": "A paper proposing an encoder-only residual design that factorizes process variables into orthogonal deterministic and stochastic latent spaces for fault detection with minimal false alarms.",
+    "novel": "著者らは、検知遅延を課すことなく平滑性制約・標準ガウス制約・非相関項によって決定的空間と確率的空間を識別可能に分離し、決定的要因のみに基づく判定で誤警報と検知漏れをほぼゼロに抑えたと主張している。",
+    "novelEn": "The authors claim that training two encoders with smoothness, Gaussianity, and decorrelation constraints cleanly decouples deterministic and stochastic factors without detection delay, yielding near-zero false alarms and missed detections.",
+    "method": "2つの独立したエンコーダを用いて潜在空間を平滑性制約付きの決定的空間と標準ガウス雑音に近い確率的空間へ直交分解し、非相関項で独立性を強制した上で決定的要因のみに基づいて故障判定を行う。",
+    "methodEn": "Two separate encoders map process variables into orthogonal deterministic (smoothness-constrained) and stochastic (standard Gaussian-constrained) latent spaces enforced via a decorrelation term, basing fault decisions strictly on deterministic factors.",
+    "validation": "数値例およびTennessee Eastmanプロセスへの適用により、予測品質の大幅向上とほぼゼロの誤警報率・見逃し率を達成したと報告している。",
+    "validationEn": "Demonstrations on numerical examples and the Tennessee Eastman process report significantly improved prediction quality and nearly zero false alarms and missed detections.",
+    "discussion": "アブストラクトには、Tennessee Eastmanプロセスにおける具体的な故障ケース別の数値指標や学習データ（正常運転データのみか等）の条件は明記されていない。",
+    "discussionEn": "The abstract does not list per-fault quantitative metrics on the Tennessee Eastman process or explicitly state training data label assumptions.",
+    "abstractJa": "産業用故障検出システムにおける誤警報や迷惑警報は不確実性によって引き起こされることが多く、正常なプロセス変数の変動が誤って故障として識別されてしまう。本論文では、検知遅延を課すことなくプロセス変数の確率的成分と決定的成分を効果的に分離する、新たなエンコーダベースの残差設計を導入する。提案モデルは2つの異なるエンコーダを用いて、潜在空間を1つは決定的部分用、もう1つは確率的部分用の2つの直交空間へと因子分解する。所望の空間の識別可能性を保証するため、学習中に制約を適用する。決定的空間は決定性を保証するために平滑であるよう制約され、確率的空間は標準ガウス雑音に近づくよう要求される。さらに、非相関項によって学習された表現の独立性を強制する。このアプローチの有効性は数値例およびTennessee Eastmanプロセスへの適用を通じて実証されており、ロバストな故障検出への可能性が強調されている。決定ロジックを決定的要因のみに集中させることで、提案モデルは予測品質を大幅に向上させると同時に、誤警報と見逃し検出をほぼゼロに抑え、産業環境における運用上の安全性と健全性の向上への道を拓いている。",
+    "nextReads": [
+      {
+        "label": "A Plant-Wide Industrial Process Control Problem (Tennessee Eastman) (1993)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Industrial Fault Detection and Alarm Management (2022)",
+        "id": null
+      },
+      {
+        "label": "Disentangled Representation Learning for Process Monitoring (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2408.13516v2": {
+    "titleJa": "フューショット多クラス異常検知のためのスケール認識型学習を伴う双方向マルチモーダルプロンプト学習",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "フューショット異常検知",
+    "taskEn": "Few-Shot Anomaly Detection",
+    "proposedMethod": "AnoPLe",
+    "datasets": [
+      "MVTec-AD",
+      "VisA",
+      "Real-IAD"
+    ],
+    "what": "対象カテゴリごとに少数の正常サンプルのみが利用可能なフューショット多クラス外観検査において、クラス固有の異常説明文や外部モジュールなしで高精度に異常検知・局在化するAnoPLeを提案する研究。",
+    "whatEn": "A paper introducing AnoPLe, a lightweight bidirectional multimodal prompt learning framework for few-shot multi-class anomaly detection without anomaly descriptions or external modules.",
+    "novel": "著者らは、テキスト・視覚プロンプト間の双方向相互作用と、グローバル／ローカル双方の視点で学習するスケール認識プレフィックス、およびピクセル・画像間の一貫性を高めるアライメント損失により、記述文不要で従来手法を上回ったと主張している。",
+    "novelEn": "The authors claim AnoPLe eliminates hand-crafted anomaly descriptions and auxiliary modules via bidirectional text-vision prompt interaction, a scale-aware prefix, and local-to-global alignment loss.",
+    "method": "テキストプロンプトと視覚プロンプトを双方向に相互作用させてクラス条件付き正常表現を形成し、大域・局所ビューで学習するスケール認識プレフィックスと局所異常証拠を大域特徴へ伝播するアライメント損失で局在化と検知を強化する。",
+    "methodEn": "AnoPLe pairs bidirectional textual-visual prompt interaction to capture shared normal patterns with a scale-aware prefix trained on global and local views plus an alignment loss linking pixel- and image-level evidence.",
+    "validation": "フューショット多クラス設定のMVTec-AD、VisA、Real-IADで従来手法を上回る高い性能を示し、未知異常への汎化や医用領域への拡張も有効であったと報告している。",
+    "validationEn": "Evaluations under few-shot multi-class settings on MVTec-AD, VisA, and Real-IAD report surpassing prior methods, alongside strong generalization to unseen anomalies and medical images.",
+    "discussion": "アブストラクトには使用した具体的な視覚言語基盤モデル（CLIP等）、shot数（1-shot/4-shot等）ごとの定量スコア、医用領域データセットの名称は記載されていない。",
+    "discussionEn": "The abstract does not specify the backbone VLM, per-shot numerical metrics, or the names of the medical evaluation datasets.",
+    "abstractJa": "フューショット多クラス異常検知は、少数の正常サンプルしか利用できない一方で多数の物体種別を検査しなければならない実際の産業現場において極めて重要である。この設定は、正常サンプルが乏しいまま欠陥パターンがカテゴリ間で大きく異なるため困難である。既存の視覚言語モデルベースのアプローチは通常、クラス固有の異常記述文や補助モジュールに依存しており、スケーラビリティと計算効率の双方を制限している。本研究では、異常種別のテキスト記述への依存を排除し外部モジュールを一切回避する、軽量なマルチモーダルプロンプト学習フレームワークであるAnoPLeを提案する。AnoPLeはテキストプロンプトと視覚プロンプトの間の双方向相互作用を採用し、クラスの意味情報とインスタンスレベルの手がかりが互いに洗練し合うことで、カテゴリ間で共有される正常パターンを捉えるクラス条件付き表現を形成する。局在化を強化するため、グローバルビューとローカルビューの双方で学習するスケール認識プレフィックスを設計し、プロンプトが大域的文脈と微細な詳細の両方を捉えられるようにする。さらに、アライメント損失によって局所的な異常の証拠を大域特徴へ伝播させ、ピクセルレベル予測と画像レベル予測間の一貫性を強化する。そのシンプルさにもかかわらず、AnoPLeはフューショット多クラス設定下のMVTec-AD、VisA、およびReal-IADにおいて強力な性能を達成し、専門家が作成した異常記述文を必要とせず効率的でありながら先行アプローチを上回った。さらに、AnoPLeは未知の異常に対しても良好に汎化し、医用領域へも効果的に拡張できる。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "MaPLe: Multi-modal Prompt Learning (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2408.13509v3": {
+    "titleJa": "フューショット異常画像生成のための二重相互関連拡散モデル",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "異常画像生成・外観検査",
+    "taskEn": "Anomaly Image Generation & Visual Inspection",
+    "proposedMethod": "DualAnoDiff",
+    "datasets": [],
+    "what": "異常データの希少性を補うためのフューショット異常画像生成において、画像全体と異常箇所・マスクの位置ズレや境界不自然さを解消する二重相互関連拡散モデルDualAnoDiffを提案する研究。",
+    "whatEn": "A paper proposing DualAnoDiff, a dual-interrelated diffusion model for few-shot anomaly image generation that simultaneously synthesizes realistic defective images and well-aligned anomaly masks.",
+    "novel": "著者らは、画像全体を生成する拡散モデルと異常領域を生成する拡散モデルを相互関連させて同時に生成し、さらに背景・形状情報を抽出することで、多様性・リアリズム・マスク整合性を大幅に改善したと主張している。",
+    "novelEn": "The authors claim DualAnoDiff improves diversity, blending realism, and mask alignment by jointly generating the full image and anomaly part via dual-interrelated diffusion models with background and shape extraction.",
+    "method": "全体画像を生成する拡散モデルと異常部分を生成する拡散モデルの2つを相互関連させて同時生成し、背景情報および形状情報を抽出・活用することでフューショット生成時の歪みやぼやけを抑制する。",
+    "methodEn": "DualAnoDiff couples two interrelated diffusion models—one generating the overall image and the other generating the anomaly region—while extracting background and shape cues to prevent distortion and blurriness.",
+    "validation": "広範な実験で多様性・リアリズム・マスク精度においてSOTA手法を上回り、生成データの拡張により下流の異常検知・局在化・異常分類タスクの性能を大幅に向上させたと報告している。",
+    "validationEn": "Extensive experiments report outperforming SOTA methods in diversity, realism, and mask accuracy, substantially boosting downstream anomaly detection, localization, and classification.",
+    "discussion": "アブストラクトには評価に用いたデータセット名や具体的なFID・IS・AUROC数値、および1ショット・数ショット生成時の拡散モデル学習時間の記載はない。",
+    "discussionEn": "The abstract does not name the benchmark datasets, provide quantitative metrics, or report generation and training runtime.",
+    "abstractJa": "産業製造における異常検査の性能は、異常データの希少性によって制約を受けている。この課題を克服するため、研究者らは異常データセットを拡張する異常生成アプローチの採用を始めている。しかし、既存の異常生成手法は生成される異常の多様性に乏しく、元の画像と異常をシームレスに融合させることに苦戦している。さらに、生成されたマスクは通常、生成された異常と位置が整合していない。本論文では、全体画像と対応する異常部分のペアを同時に生成するという新たな視点からこれらの課題を克服する。我々は、一方が全体画像を生成し他方が異常部分を生成する二重相互関連拡散モデルを用いることで、多様でリアルな異常画像を生成可能な新規の拡散ベース・フューショット異常画像生成モデルであるDualAnoDiffを提案する。さらに、フューショット画像生成における歪みやぼやけ現象を緩和するために背景情報および形状情報を抽出する。広範な実験により、提案モデルは多様性、リアリズム、およびマスク精度の観点から最先端手法に対する優位性を実証した。総じて、提案アプローチは異常検知、異常箇所の局在化、および異常分類タスクを含む下流の異常検査タスクの性能を大幅に向上させる。",
+    "nextReads": [
+      {
+        "label": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model (2024)",
+        "id": null
+      },
+      {
+        "label": "DFMGAN: Defect Image Generation via Defect-Aware Feature Manipulation (2023)",
+        "id": null
+      },
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2408.13347v1": {
+    "titleJa": "ORCHID：バージョン管理された来歴グラフ上のストリーミング脅威検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "脅威検知・侵入検知",
+    "taskEn": "Threat Detection & Intrusion Detection",
+    "proposedMethod": "ORCHID",
+    "datasets": [
+      "DARPA TC"
+    ],
+    "what": "商用のEndpoint Detection and Response（EDR）に求められるリアルタイム・低メモリ要件を満たしつつ因果関係を捉えるため、バージョン管理された来歴グラフ上で動作するストリーミング脅威検知システムORCHIDを提案する研究。",
+    "whatEn": "A paper presenting ORCHID, a real-time streaming provenance-based intrusion detection system that iteratively embeds versioned provenance graphs in an RNN with drastically reduced memory cost.",
+    "novel": "著者らは、従来オフライン動作やグラフ簡略化を強いられていたDNNベース来歴侵入検知（Prov-IDS）に対し、バージョン管理グラフの不変性を活かした逐次RNN埋め込みにより検知遅延を解消しメモリを2桁削減したと主張している。",
+    "novelEn": "The authors claim ORCHID eliminates detection lag and cuts memory usage by two orders of magnitude compared to offline Prov-IDS by exploiting immutable properties of versioned provenance graphs in a sequential RNN.",
+    "method": "バージョン管理された来歴グラフが持つ不変性を利用し、リアルタイムのイベントストリーム上でグラフ全体を順次型のRNNモデルへ反復的に埋め込むことで、プロセスレベルの脅威を細粒度に検知する。",
+    "methodEn": "ORCHID exploits the immutability of versioned provenance graphs to iteratively embed the evolving graph within a sequential RNN model over real-time event streams for process-level threat detection.",
+    "validation": "DARPA TCを含む4つの公開データセットで評価し、競争力のある分類性能を維持しながら検知遅延を解消しメモリ消費量を2桁削減したと報告している。",
+    "validationEn": "Evaluated on four public datasets including DARPA TC, ORCHID reports competitive classification performance while eliminating detection lag and reducing memory consumption by two orders of magnitude.",
+    "discussion": "アブストラクトにはDARPA TC以外の3データセット名、スループット（イベント/秒）、および教師ラベル設定の詳細についての記載はない。",
+    "discussionEn": "The abstract does not list the other three datasets, exact event throughput numbers, or training label assumptions.",
+    "abstractJa": "Endpoint Detection and Response（EDR）は静的なルールをイベントストリームと比較することで効率的に脅威を監視できるものの、過去のシステム文脈を組み込めないため誤警報率が高くなる。近年の研究では、異常行動間の因果関係を検証して脅威分類を改善できる来歴ベース侵入検知システム（Prov-IDS）が実証されている。しかし、これらのProv-IDSを実環境で運用することは依然として困難である。すなわち、最先端のニューラルネットワークベースシステムは攻撃者の滞留時間を増大させる完全オフライン配備モデルでのみ高速であり、同時にメモリ消費を抑えるために簡略化され精度の低下した来歴グラフを使用している。そのため、今日のProv-IDSは商用EDRの実用化に必要なリアルタイム・ストリーミング設定では効果的に動作できない。本研究では、リアルタイムのイベントストリーム上でプロセスレベルの脅威を細粒度に検知する新規のProv-IDSであるORCHIDの設計と実装を提示する。ORCHIDはバージョン管理された来歴グラフの固有の不変特性を活用し、計算コストとメモリコストのほんの一部を消費するだけでグラフ全体を逐次RNNモデルに反復的に埋め込む。我々はDARPA TCを含む4つの公開データセットでORCHIDを評価し、ORCHIDが検知遅延を解消しつつメモリ消費を2桁削減しながら、競争力のある分類性能を提供できることを示す。",
+    "nextReads": [
+      {
+        "label": "UNICORN: Runtime Provenance-Based Detector for Advanced Persistent Threats (2020)",
+        "id": null
+      },
+      {
+        "label": "ThreaTrace: Detecting and Tracing Provenance Graph Anomalies (2022)",
+        "id": null
+      },
+      {
+        "label": "Kairos: Practical Intrusion Detection and Investigation using Whole-system Provenance (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2408.14499v1": {
+    "titleJa": "SHEDAD：都市部変電所向けSNN強化型地域冷暖房異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知・故障診断",
+    "taskEn": "Anomaly Detection & Fault Diagnosis",
+    "proposedMethod": "SHEDAD",
+    "datasets": [],
+    "what": "都市部の地域冷暖房（DH）ネットワークにおいて、変電所の位置などの機微情報を開示せずにトポロジを近似して性能不良・異常変電所を特定する手法SHEDADを提案する研究。",
+    "whatEn": "A paper introducing SHEDAD, an unsupervised Shared Nearest Neighbor graph and robust statistics method for detecting anomalous district heating substations without disclosing location data.",
+    "novel": "著者らは、多適応k-NNグラフとノイズ・不要エッジ除去マージ技術によりプライバシーを守りつつネットワーク構造を近似し、供給温度異常と変電所性能異常の2種類を分離特定できると主張している。",
+    "novelEn": "The authors claim SHEDAD approximates DH network topology privately via a multi-adaptive k-NN graph and noise-filtering merge step, effectively isolating supply temperature and substation performance anomalies.",
+    "method": "多適応k近傍（k-NN）グラフにより初期近傍を構築し、ノイズ低減と不要エッジ除去のマージ手法で共有近傍（SNN）表現を整えた上で、中央値絶対偏差（MAD）と修正zスコアを用いて異常な変電所を検出する。",
+    "methodEn": "SHEDAD builds a multi-adaptive k-NN graph, applies a merging step to remove noise and trivial edges, and uses Median Absolute Deviation (MAD) and modified z-scores to flag anomalous substations.",
+    "validation": "従来クラスタリング手法より低いクラスタ内分散・距離を示し、30箇所の異常変電所を特定して感度約65%、特異度約97%を達成したと報告している。",
+    "validationEn": "Results report lower intra-cluster variance and distance than traditional clustering, identifying 30 anomalous substations with approximately 65% sensitivity and 97% specificity.",
+    "discussion": "感度約65%は異常の見逃しが約35%残ることを示唆しており、アブストラクトには対象都市・変電所総数・使用変数の詳細は記載されていない。",
+    "discussionEn": "The reported ~65% sensitivity suggests missed anomalies remain a challenge, and the abstract does not state the total substation count or specific monitored features.",
+    "abstractJa": "地域冷暖房（DH）システムは、エネルギー効率の高い都市暖房に不可欠である。しかし、自動故障検出・診断（FDD）の進歩にもかかわらず、DHは依然として効率に影響を及ぼす運用上の故障という課題に直面している。本研究では、DHネットワークのトポロジを近似し、変電所の位置などの機微情報を開示することなく局所的な異常検知を可能にするよう設計されたShared Nearest Neighbor Enhanced District Heating Anomaly Detection（SHEDAD）アプローチを導入する。このアプローチは、初期近傍の生成を改善するために多適応k近傍（k-NN）グラフを活用する。さらに、ノイズを低減して些末なエッジを排除するマージ技術を導入する。異常な変電所にフラグを立てるために、中央値絶対偏差（MAD）および修正zスコアを使用する。その結果、SHEDADは従来のクラスタリング手法を上回り、クラスタ内分散および距離を大幅に低減した。さらに、SHEDADは供給温度と変電所性能という2つの異なるカテゴリの異常を効果的に分離・特定する。我々は30箇所の異常変電所を特定し、約65%の感度および約97%の特異度に到達した。ネットワーク内の性能不良な変電所のこのサブセットに焦点を当てることで、SHEDADはより的を絞った効果的な保守介入を可能にし、ネットワーク性能を最適化しつつエネルギー使用量を削減できる。",
+    "nextReads": [
+      {
+        "label": "Fault Detection and Diagnosis in District Heating Substations: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "Finding Clusters of Different Sizes, Shapes, and Densities in Noisy, High Dimensional Data (SNN) (2003)",
+        "id": null
+      },
+      {
+        "label": "Robust Statistics for Outlier Detection in Energy Systems (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2408.14498v2": {
+    "titleJa": "弱教師あり異常検知のための複数正常プロトタイプ学習",
+    "domain": "general",
+    "setting": "semi_supervised",
+    "task": "異常検知・半教師あり学習",
+    "taskEn": "Anomaly Detection & Semi-Supervised Learning",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "正常データが複数サブグループから構成される場合やラベルなしデータに異常が混入している状況に対応するため、複数の正常プロトタイプ学習と正常尤度推定を組み合わせた異常検知フレームワークを提案する研究。",
+    "whatEn": "A paper proposing a multi-normal prototype learning framework with normal likelihood estimation for unlabeled samples in scenarios with limited labeled anomalies (termed weakly supervised AD by the authors).",
+    "novel": "著者らは、正常データを単一中心プロトタイプと仮定し全ラベルなしデータを正常とみなす既存手法の限界に対し、深層埋め込みクラスタリング・対照学習による複数正常プロトタイプ学習と正常尤度重み付けを統合した点が新規であると主張している。",
+    "novelEn": "The authors claim to overcome single-prototype and clean-unlabeled assumptions by learning multi-normal prototypes via deep embedding clustering and contrastive learning while estimating unlabeled sample normality likelihoods.",
+    "method": "限られたラベル付き異常サンプルとラベルなしサンプルを用い、深層埋め込みクラスタリングと対照学習で複数サブグループを表す複数正常プロトタイプを学習しつつ、学習中に各ラベルなしサンプルの正常尤度を推定して汚染の影響を抑える。",
+    "methodEn": "Using limited labeled anomalies and unlabeled samples, the method learns multi-normal prototypes via deep embedding clustering and contrastive learning while estimating the normality likelihood of unlabeled instances during training.",
+    "validation": "多様なデータセットにわたる広範な実験により、既存の最先端手法と比較して優れた性能を示したと報告している。",
+    "validationEn": "Extensive experiments across various datasets are reported to demonstrate superior performance compared to state-of-the-art methods.",
+    "discussion": "著者らは題名で「弱教師あり（Weakly Supervised）」と呼称しているが少数の異常ラベルと汚染ありラベルなしデータを用いる半教師あり設定であり、使用データセット名や定量スコアはアブストラクトに記載がない。",
+    "discussionEn": "Although titled 'Weakly Supervised,' the setup uses limited labeled anomalies with contaminated unlabeled data (semi-supervised); the abstract omits dataset names and quantitative metrics.",
+    "abstractJa": "異常検知はさまざまな領域において極めて重要なタスクである。既存手法のほとんどは、正常サンプルデータが単一の中心プロトタイプ周囲にクラスタリングされると仮定しているが、実データは複数のカテゴリまたはサブグループから構成される場合がある。さらに、既存手法は常にすべてのラベルなしサンプルが正常であると仮定しているが、その一部が不可避的に異常である場合が存在する。これらの問題に対処するため、我々は限られたラベル付き異常データを用いて効率的に動作可能な新たな異常検知フレームワークを提案する。具体的には、正常サンプルデータが複数のサブグループから構成され得ると仮定し、深層埋め込みクラスタリングと対照学習を用いてそれらを表現する複数正常プロトタイプを学習することを提案する。さらに、モデル学習中に各ラベルなしサンプルが正常である尤度を推定する手法を提案し、これにより異常検知のためのより効率的なデータエンコーダおよび正常プロトタイプの学習を支援する。さまざまなデータセットにわたる広範な実験により、提案手法が最先端手法と比較して優れた性能を持つことが実証された。",
+    "nextReads": [
+      {
+        "label": "Deep Semi-Supervised Anomaly Detection (DeepSAD) (2020)",
+        "id": null
+      },
+      {
+        "label": "DevNet: Deviation Networks for Weakly-supervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Prototype-Oriented Contrastive Learning for Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  }
+}

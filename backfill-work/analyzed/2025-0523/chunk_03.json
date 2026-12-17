@@ -1,0 +1,277 @@
+{
+  "2505.15284v2": {
+    "titleJa": "分布外検知のためのカーネルPCA：非線形カーネル選択と近似",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "KPCA (Cosine-Gaussian)",
+    "datasets": [],
+    "what": "非線形特徴部分空間の再構成誤差を用いたKernel PCA（KPCA）ベースの分布外（OoD）検知において、InDとOoDの乖離を捉えるCosine-Gaussianカーネルの設計と、大規模InDデータへの適用を可能にする高速・高信頼度重み付きカーネル行列近似手法を提案する研究である。",
+    "whatEn": "This paper formulates Kernel PCA (KPCA) OOD detection via non-linear subspace reconstruction error, introducing a Cosine-Gaussian kernel tailored to InD-OoD disparities and two efficient InD-confidence-aware kernel approximation techniques.",
+    "novel": "著者らは、(i) InD-OoDの差異に密接に関連する2つの非線形パターンを解明してCosine-Gaussianカーネルを構築した点と、(ii) 大規模InDデータに対するカーネル行列計算の負荷を大幅に削減しつつInDデータの確信度を組み込んで識別的部分空間の学習を促す2種類の近似手法を新規性として主張している。",
+    "novelEn": "The authors claim novelty in designing a Cosine-Gaussian kernel grounded in two non-linear InD-OoD disparity patterns and developing two computationally cheap, InD-confidence-aware kernel approximation schemes.",
+    "method": "分布内（InD）特徴からCosine-Gaussianカーネルを用いたKernel PCA（KPCA）により識別的非線形部分空間を学習し、テストデータの部分空間への再構成誤差でOoDを判定する。大規模InDデータの計算負荷にはInD確信度を組み込んだ2種の高速カーネル近似を適用する。",
+    "methodEn": "KPCA with a Cosine-Gaussian kernel learns a discriminative non-linear InD subspace—scaled to large datasets via two InD-confidence-incorporated kernel approximations—and detects OoD inputs via subspace reconstruction error.",
+    "validation": "KPCA検知手法の有効性と計算効率が顕著に向上したことを示す研究結果を報告しているが、アブストラクト内には具体的な評価ベンチマーク名や数値（AUROC・FPR95等）は明記されていない。",
+    "validationEn": "The study reports distinctively improved efficacy and computational efficiency for KPCA-based OOD detection, though specific benchmark names and numerical metrics are omitted from the abstract.",
+    "discussion": "評価に用いた具体的なOODベンチマークデータセット名・バックボーンネットワークや定量的比較数値、およびカーネル近似による高精度とのトレードオフ詳細はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific OOD benchmarks, model backbones, numerical AUROC/FPR95 results, and exact approximation-versus-accuracy trade-offs are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "分布外（OoD）検知は深層ニューラルネットワークの信頼性にとって極めて重要であり、その鍵はOoDデータと分布内（InD）データの間の差異を効果的に特徴づけることにある。本研究では、非線形特徴部分空間という新たな視点を通じてそのような差異を活用する。すなわち、InD特徴から識別的な非線形部分空間を学習してInDの代表パターンを捉える一方で、OoD特徴の有益なパターンは分布の違いによりそのような部分空間では十分に捉えられない。この視点に基づき、効果的なOoD検知のためにこのような非線形部分空間におけるInD特徴とOoD特徴の逸脱を利用する。具体的には、カーネル主成分分析（KPCA）のフレームワークを活用して識別的非線形部分空間を獲得し、その部分空間上の再構成誤差を展開してInDデータとOoDデータを区別する。ここで2つの課題が生じる。(i) 効果的な非線形部分空間の学習、すなわちKPCAにおけるカーネル関数の選択、および (ii) 大規模なInDデータでのカーネル行列の計算である。前者に対しては、InDとOoDの差異に密接に関連する2つの重要な非線形パターンを明らかにし、部分空間構築のためのCosine-Gaussianカーネルの確立につなげた。後者に対しては、計算量を大幅に抑えつつCosine-Gaussianカーネルを近似する2つの技術を導入する。特に、提案する近似はInDデータの確信度（confidence）を組み込むことでさらに調整され、OoDデータに対する識別的部分空間の学習を促進することが実証されている。本研究はOoD検知のための非線形特徴部分空間に関する新たな洞察を提示し、関連するカーネル設計と効率的計算に関する実践的探求に貢献して、有効性と効率性を顕著に向上させたKPCA検知手法をもたらす。",
+    "nextReads": [
+      {
+        "label": "ViM: Out-Of-Distribution with Virtual-logit Matching (2022)",
+        "id": null
+      },
+      {
+        "label": "GradPCA: Leveraging NTK Alignment for Reliable Out-of-Distribution Detection (2025)",
+        "id": "2505.16017v2"
+      },
+      {
+        "label": "Kernel Principal Component Analysis (1998)",
+        "id": null
+      }
+    ]
+  },
+  "2505.15205v2": {
+    "titleJa": "Flashback：メモリ駆動型ゼロショット・リアルタイム映像異常検知",
+    "domain": "video",
+    "setting": "zero_shot",
+    "task": "ゼロショット映像異常検知",
+    "taskEn": "Zero-Shot Video Anomaly Detection",
+    "proposedMethod": "Flashback",
+    "datasets": [
+      "UCF-Crime",
+      "XD-Violence"
+    ],
+    "what": "ドメイン依存性とリアルタイム推論制約を克服するゼロショット映像異常検知（VAD）のため、オフラインのRecall段階で市販LLMにより正常・異常キャプションの擬似シーンメモリを構築し、オンラインのRespond段階ではLLM呼び出し一切なしで類似度検索により瞬時に異常判定する2段階枠組みFlashbackを提案する研究である。",
+    "whatEn": "This paper proposes Flashback, a two-stage zero-shot, real-time VAD paradigm: an offline Recall stage builds a pseudo-scene memory of normal and anomalous captions via an LLM without real anomaly data, while an online Respond stage matches video embeddings via similarity search with zero inference-time LLM calls.",
+    "novel": "著者らは、推論時に重いVLM/LLMを毎フレーム呼び出す既存ゼロショットVADと異なり、オフラインで生成した正常・異常キャプションの擬似シーンメモリ（Recall）とオンライン時の埋め込み類似度検索（Respond）に分離することで、コンシューマGPU上でのリアルタイム推論と大幅な高精度化を両立した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in separating LLM pseudo-scene memory construction (offline Recall) from embedding similarity search (online Respond), eliminating inference-time LLM calls to achieve real-time zero-shot VAD on consumer GPUs.",
+    "method": "オフラインのRecall段階では実異常データに一切依存せず市販LLMで正常・異常キャプションから構成される擬似シーンメモリを構築する。オンラインのRespond段階では入力映像セグメントを埋め込み空間へ写像し、このメモリと類似度検索で照合してLLM呼び出しなしで異常スコアを算出する（Flashback）。",
+    "methodEn": "In offline Recall, an off-the-shelf LLM generates a pseudo-scene memory of normal and anomalous captions without real anomaly data; in online Respond, video segment embeddings are matched against this memory via similarity search with no LLM calls.",
+    "validation": "大規模実世界監視ベンチマークUCF-CrimeおよびXD-Violenceで評価し、それぞれAUC 87.3（+7.0 pp）およびAP 75.1（+13.1 pp）を達成して既存のゼロショットVAD手法を大きく上回り、コンシューマGPUでのリアルタイム動作も実証したと報告している。",
+    "validationEn": "On UCF-Crime and XD-Violence, Flashback achieves 87.3 AUC (+7.0 pp) and 75.1 AP (+13.1 pp), respectively, substantially outperforming prior zero-shot VAD methods at real-time speed on a consumer-grade GPU.",
+    "discussion": "オフラインで構築する擬似シーンメモリの網羅性（未知の突発シナリオがLLM生成キャプション群に想定されていない場合）や使用した具体的な埋め込みモデル・LLM名およびFPS数値の詳細はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Coverage limits if novel anomalies fall outside offline LLM-generated pseudo-scene captions, specific embedding/LLM backbones, and exact FPS numbers are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "映像異常検知（VAD）は映像から異常イベントを自動的に特定し、大規模監視展開における人的オペレータの必要性を軽減する。しかし、ドメイン依存性と、到来する映像のほぼ瞬時の処理を要求するリアルタイム制約という2つの根本的な障壁が実世界での導入を阻んでいる。この目的に向けて、我々はゼロショットかつリアルタイムの映像異常検知パラダイムであるFlashbackを提案する。過去の経験に基づいて現在のシーンで異常を即座に判断し推論する人間の認知機構に着想を得て、FlashbackはRecall（想起）とRespond（応答）の2段階で動作する。オフラインのRecall段階では、市販のLLMが実異常データに一切依存することなく正常および異常キャプション双方の擬似シーンメモリ（pseudo-scene memory）を構築する。オンラインのRespond段階では、入力映像セグメントが埋め込まれ、類似度検索を介してこのメモリと照合される。推論時のLLM呼び出しをすべて排除することにより、Flashbackはコンシューマ向けGPU上であってもリアルタイムのVADを提供する。実世界監視シナリオの2つの大規模データセットUCF-CrimeおよびXD-Violenceにおいて、我々はそれぞれ87.3 AUC（+7.0 pp）および75.1 AP（+13.1 pp）を達成し、従来のゼロショットVAD手法を大きく上回っている。",
+    "nextReads": [
+      {
+        "label": "AnyAnomaly: Zero-Shot Customizable Video Anomaly Detection with LVLM (2025)",
+        "id": "2503.04504v4"
+      },
+      {
+        "label": "STEAD: Spatio-Temporal Efficient Anomaly Detection for Time and Compute Sensitive Applications (2025)",
+        "id": "2503.07942v1"
+      },
+      {
+        "label": "Video Anomaly Detection with Structured Keywords (2025)",
+        "id": "2503.10653v1"
+      }
+    ]
+  },
+  "2505.15177v2": {
+    "titleJa": "SpectralGap：ラプラシアン固有値ギャップを介したグラフレベル分布外検知",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "グラフ分布外検知",
+    "taskEn": "Graph OOD Detection",
+    "proposedMethod": "SpecGap",
+    "datasets": [],
+    "what": "グラフレベル分布外（OOD）検知において、OODグラフがIDグラフと異なりラプラシアン行列の最大固有値と第2固有値の差（スペクトルギャップ）に異常な値を示す発見に基づき、追加訓練やモデル変更不要のパラメータフリー事後補正手法SpecGapを提案する研究である。",
+    "whatEn": "This paper proposes SpecGap, a parameter-free, training-free post-hoc graph OOD detection method grounded in the finding that OOD graphs exhibit anomalous Laplacian spectral gaps (λ_n − λ_{n-1}), subtracting the second-largest-eigenvalue component scaled by the spectral gap from high-level GNN features.",
+    "novel": "著者らは、分布内（ID）グラフとOODグラフの間でグラフ・ラプラシアン行列の最大固有値λ_nと第2固有値λ_{n-1}の差（スペクトルギャップ）の関係が大きく異なることを発見し、高次特徴からスペクトルギャップでスケーリングした第2固有値成分を減算する訓練不要・パラメータフリーの事後手法SpecGapを新規性として主張している。",
+    "novelEn": "The authors claim novelty in discovering anomalous Laplacian eigenvalue gaps in OOD graphs and introducing SpecGap, a parameter-free post-hoc feature adjustment requiring zero retraining or architectural modifications.",
+    "method": "既存GNNの高レベル特徴表現Xから、グラフラプラシアンの最大固有値と第2固有値の差（スペクトルギャップ λ_n − λ_{n-1}）で重み付けした第2固有値対応成分を減算する調整（X − (λ_n − λ_{n-1}) u_{n-1} v_{n-1}^T）を適用してOOD識別力を高める（SpecGap）。",
+    "methodEn": "SpecGap adjusts high-level GNN features via X − (λ_n − λ_{n-1}) u_{n-1} v_{n-1}^T, subtracting the component tied to the second-largest Laplacian eigenvalue scaled by the spectral gap without retraining or extra parameters.",
+    "validation": "複数のベンチマークデータセット全体で最先端のOOD検知性能を達成し、広範なアブレーション研究および包括的な理論解析によって実証結果を裏付けたと報告している。",
+    "validationEn": "SpecGap is reported to achieve state-of-the-art performance across multiple graph OOD benchmarks, backed by extensive ablation studies and theoretical analysis.",
+    "discussion": "評価に使用された具体的なグラフデータセット名やAUROC数値、および非常に大規模なグラフにおける固有値計算（λ_n, λ_{n-1}）の計算コストについてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific graph benchmarks, numerical AUROC scores, and eigendecomposition overhead on very large graphs are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "グラフレベルの分布外（OOD）検知タスクは、実世界環境でグラフニューラルネットワークを展開する上で極めて重要である。本論文では、分布内（ID）およびOODグラフサンプルにおけるラプラシアン行列の最大固有値と2番目に大きい固有値の間の関係に顕著な違いがあることを観察した。すなわち、OODサンプルは異常なスペクトルギャップ（最大固有値と2番目に大きい固有値の差）を示すことが多い。この観察に動機づけられ、我々はグラフ上のOOD検知のための効果的な事後（post-hoc）アプローチであるSpecGapを提案する。SpecGapは、高レベル特徴からスペクトルギャップでスケーリングされた2番目に大きい固有値に関連する成分を減算することで特徴を調整する（すなわち X − (λ_n − λ_{n-1}) u_{n-1} v_{n-1}^T）。SpecGapは複数のベンチマークデータセットにわたって最先端性能を達成している。実証結果を裏付ける広範なアブレーション研究および包括的な理論的解析を提示する。パラメータフリーの事後手法として、SpecGapは追加の訓練やモデル修正を一切必要とせず既存のグラフニューラルネットワークモデルに容易に統合できる。",
+    "nextReads": [
+      {
+        "label": "Structural Entropy Guided Unsupervised Graph Out-Of-Distribution Detection (2025)",
+        "id": "2503.03241v2"
+      },
+      {
+        "label": "G-OSR: A Comprehensive Benchmark for Graph Open-Set Recognition (2025)",
+        "id": "2503.00476v1"
+      },
+      {
+        "label": "GDDA: Semantic OOD Detection on Graphs under Covariate Shift via Score-Based Diffusion Models (2024)",
+        "id": "2410.17526v1"
+      }
+    ]
+  },
+  "2505.17094v1": {
+    "titleJa": "脳着想計算を悪用した隠密サイバー侵入のためのニューロモーフィック模倣攻撃",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "ニューロモーフィック攻撃・異常検知",
+    "taskEn": "Neuromorphic Attack & Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "低消費電力・イベント駆動型のニューロモーフィックチップの確率的・非決定論的性質を悪用し、シナプス重み改ざんや感覚入力ポイズニング等で正規の神経活動を模倣して従来IDSを回避する新脅威「ニューロモーフィック模倣攻撃（NMA）」を提唱し、ニューラル固有の異常検知等の対策を提案する研究である。",
+    "whatEn": "This paper introduces Neuromorphic Mimicry Attacks (NMAs)—covert cyber intrusions exploiting stochastic neuromorphic hardware via synaptic weight tampering and sensory poisoning—evaluates them on a simulated neuromorphic chip dataset, and proposes neural-specific anomaly detection countermeasures.",
+    "novel": "著者らは、自動運転・医療インプラント・IoTに用いられる脳型（ニューロモーフィック）チップの確率的・非決定論的特性を突いて正当な神経発火活動を模倣する新攻撃クラスNMAの理論枠組みを初めて構築し、対策としてのニューラル固有異常検知および安全シナプス学習プロトコルを提示した点を貢献としている。",
+    "novelEn": "The authors claim novelty in pioneering the Neuromorphic Mimicry Attack (NMA) threat landscape against brain-inspired chips and proposing neural-specific anomaly detection and secure synaptic learning protocols.",
+    "method": "ニューロモーフィック模倣攻撃（NMA）の理論フレームワーク（シナプス重み改ざん、感覚入力ポイズニング等）を定式化してシミュレーションデータセット上で従来IDS回避への影響を評価し、防御策としてニューラル特有の異常検知およびセキュアなシナプス学習プロトコルを設計する。",
+    "methodEn": "The paper develops a theoretical NMA framework (synaptic tampering and sensory poisoning), evaluates impact on a simulated neuromorphic dataset, and proposes neural-specific anomaly detection and secure synaptic learning defenses.",
+    "validation": "シミュレートされたニューロモーフィックチップデータセットを用いてNMAの影響および提案対策を評価したと述べているが、アブストラクト内に具体的な攻撃成功率や提案異常検知器の定量検出数値は記載されていない。",
+    "validationEn": "Impact and countermeasures are evaluated on a simulated neuromorphic chip dataset, though specific numerical attack-evasion rates and anomaly detector accuracy figures are omitted from the abstract.",
+    "discussion": "検証がシミュレーションデータセットに限られ物理ニューロモーフィックハードウェア実機での検証を含まない点や、ニューラル固有異常検知アルゴリズムの具体的な実装構成はアブストラクトに記載されていない。",
+    "discussionEn": "Evaluation relies on a simulated neuromorphic dataset rather than physical neuromorphic hardware, and algorithmic details of the neural-specific anomaly detector are omitted.",
+    "abstractJa": "人間の脳の神経アーキテクチャに着想を得たニューロモーフィックコンピューティングは、その低消費電力、適応的、およびイベント駆動型の設計によって人工知能とエッジコンピューティングに革命をもたらしている。しかし、これらの独自の特性は新たなサイバーセキュリティリスクを導入する。本論文は、ニューロモーフィックチップの確率的かつ非決定論的な性質を悪用して隠密侵入を実行する画期的な脅威クラスであるニューロモーフィック模倣攻撃（Neuromorphic Mimicry Attacks: NMAs）を提案する。シナプス重みの改ざんや感覚入力ポイズニングなどの技術を通じて正当な神経活動を模倣することにより、NMAは従来の侵入検知システムを回避し、自律走行車、スマート医療インプラント、およびIoTネットワークなどの応用にリスクをもたらす。本研究はNMAのための理論的フレームワークを開発し、シミュレートされたニューロモーフィックチップデータセットを用いてその影響を評価し、ニューラル固有の異常検知および安全なシナプス学習プロトコルを含む対策を提案する。知見は、脳着想コンピューティングを保護するために特化したサイバーセキュリティ対策の緊急の必要性を裏付けており、この新興脅威状況に対する先駆的な探求を提供する。",
+    "nextReads": [
+      {
+        "label": "Neural Associative Skill Memories for safer robotics and modelling human sensorimotor repertoires (2025)",
+        "id": "2505.09760v1"
+      },
+      {
+        "label": "Detecting and Preventing Data Poisoning Attacks on AI Models (2025)",
+        "id": "2503.09302v1"
+      },
+      {
+        "label": "Security and Privacy in Neuromorphic Computing: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2505.14967v1": {
+    "titleJa": "深層ニューラルネットワークのためのクリティカルパスに基づく異常検知",
+    "domain": "general",
+    "setting": null,
+    "task": "DNN異常・敵対的入力検知",
+    "taskEn": "Critical-Path Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "外れ値や敵対的入力が正常入力と同じニューロン活性化パターンを誘起しないという知見に基づき、遺伝的進化と変異によりDNNから重要な活性化経路（クリティカルパス）を抽出し、ランダム部分空間サンプリングと投票機構で複数パスをアンサンブル化して異常検知を行う手法を提案する研究である。",
+    "whatEn": "This paper proposes extracting critical neuron activation paths from DNNs via genetic evolution and mutation, then ensembling multi-path detection outcomes using random subspace sampling and voting to detect outliers and adversarial inputs.",
+    "novel": "著者らは、ソフトウェア工学分野でブラックボックスDNNの解釈に用いられてきたクリティカルパス（ニューロン活性値と結合経路）抽出を異常検知タスクへ転用し、遺伝的進化・変異によるパス探索とランダム部分空間サンプリング・投票によるアンサンブル統合を新規性として主張している。",
+    "novelEn": "The authors claim novelty in adapting DNN critical-path extraction—identified via genetic evolution and mutation—to anomaly detection, ensembling diverse per-class paths via random subspace sampling and voting.",
+    "method": "遺伝的進化および変異アルゴリズムを用いてDNN内の特定標的クラスに対する代表活性化経路（クリティカルパス）を抽出し、ランダム部分空間サンプリングと投票機構を統合して複数パス上の活性化異常をアンサンブル判定する。",
+    "methodEn": "Genetic evolution and mutation identify critical neuron activation paths per target class, and random subspace sampling plus majority voting ensemble multiple paths to flag outliers and adversarial inputs.",
+    "validation": "最先端手法と比較した実験結果により、提案手法が既存手法を上回るだけでなく、広範な種類の異常（外れ値や敵対的入力）を高精度に検知できることを示唆したと報告している（具体的データセット名や数値は記載なし）。",
+    "validationEn": "Experimental comparisons against state-of-the-art methods suggest superior accuracy across broad anomaly types, though specific datasets and numerical metrics are omitted from the abstract.",
+    "discussion": "遺伝的進化によるパス探索の計算時間、評価に用いたデータセット・ネットワークアーキテクチャおよび対象異常種別（OOD対敵対的サンプル）の個別定量結果はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Genetic search overhead, specific benchmark datasets, DNN architectures tested, and quantitative metrics per anomaly category are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "深層ニューラルネットワーク（DNN）は理解が難しく防御も困難であることで知られている。ソフトウェア工学のアプローチを用いてDNNから代表的な経路（ニューロンの活性化値とニューロン間の結合を含む）を抽出することは、抽出された経路が本質的特徴を捕捉する上で効果的であることが多いため、ブラックボックスDNNの意思決定プロセスを解釈する上で有望なアプローチであることが近年示されている。これを念頭に置き、本研究では、外れ値や敵対的入力が通常（分布内）入力と同じ活性化パターンをそれらの経路上に通常引き起こさないという観察に基づき、DNNからクリティカルパス（critical paths）を抽出し、続いて抽出されたパスを異常検知タスクに適用する新規アプローチを調査する。提案アプローチでは、まず遺伝的進化（genetic evolution）と変異（mutation）を介して重要な検知パスを特定する。DNN内の異なるパスは同一の標的クラスに対して異なる特徴を捕捉することが多いため、ランダム部分空間サンプリングと投票機構を統合することで複数パスからの検知結果をアンサンブル化する。最先端手法と比較して、我々の実験結果は提案手法がそれらを上回るだけでなく、広範な種類の異常を高精度に検知するのに適していることを示唆している。",
+    "nextReads": [
+      {
+        "label": "Profiling Deep Learning Models via Critical Paths (2020)",
+        "id": null
+      },
+      {
+        "label": "AdaSCALE: Adaptive Scaling for OOD Detection (2025)",
+        "id": "2503.08023v3"
+      },
+      {
+        "label": "Learning from the Good Ones: Risk Profiling-Based Defenses Against Evasion Attacks on DNNs (2025)",
+        "id": "2505.06477v1"
+      }
+    ]
+  },
+  "2506.11032v2": {
+    "titleJa": "データ融合を介した軸受および誘導電動機の故障診断に対する深層学習アプローチ",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "軸受・電動機故障診断",
+    "taskEn": "Bearing & Motor Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "定速稼働下の軸受および誘導電動機の故障診断に向けて、加速度センサー（振動）データとマイクロホン（音響）データの双方を畳み込みニューラルネットワーク（CNN）で評価し、Long Short-Term Memory（LSTM）再帰型ニューラルネットワークでマルチセンサー情報を融合する手法を提案する研究である。",
+    "whatEn": "This paper combines Convolutional Neural Networks (CNNs) to process accelerometer and microphone measurements with an LSTM network to fuse multi-sensor features for bearing and induction motor fault diagnosis under constant-speed operation.",
+    "novel": "著者らは、加速度センサーとマイクロホンという異なる物理モダリティの情報をCNN特徴抽出とLSTMによる系列融合で統合するデータ融合枠組みを提示し、音響と振動を含むマルチセンサー故障データセット収集・研究の重要性を示した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as proposing a CNN+LSTM data-fusion pipeline uniting accelerometer and microphone measurements for constant-speed motor and bearing diagnosis.",
+    "method": "加速度センサーデータとマイクロホン音響データをそれぞれ畳み込みニューラルネットワーク（CNN）で特徴評価し、続いてLong Short-Term Memory（LSTM）再帰型ニューラルネットワークを用いて両センサー由来の特徴情報を効果的に融合して故障診断を行う。",
+    "methodEn": "CNNs extract features from accelerometer vibration and microphone acoustic signals, which are then integrated by an LSTM recurrent neural network for bearing and induction motor fault diagnosis.",
+    "validation": "アブストラクトはデータ融合アプローチの構想と提案に主眼を置いており、具体的な軸受・電動機データセット名、対象故障モード数、または定量的な診断精度数値は記載されていない。",
+    "validationEn": "The short abstract highlights the CNN+LSTM sensor-fusion architecture without reporting specific dataset names, fault classes, or quantitative accuracy metrics.",
+    "discussion": "定速条件（constant speed data collection）を対象としているため可変速度・変動負荷環境への汎化性や、訓練ラベル構成・検証結果の詳細がアブストラクトに記載されていない。",
+    "discussionEn": "The abstract focuses on constant-speed data collection and omits quantitative validation, dataset specifics, and variable-speed generalization details.",
+    "abstractJa": "畳み込みニューラルネットワーク（CNNs）を用いて、軸受および誘導電動機の診断のための加速度センサーデータおよびマイクロホンデータを評価する。センサー情報を効果的に結合するためにLong Short-Term Memory（LSTM）再帰型ニューラルネットワークを使用し、データ融合の利点を強調する。このアプローチは、深層学習とセンサー融合を用いる包括的な方法を提案することで研究者らが定速データ収集におけるマルチモデル診断へ注力することを促すとともに、データサイエンティストが音響および加速度データセットを含むより多くのマルチセンサーデータを収集することを奨励するものである。",
+    "nextReads": [
+      {
+        "label": "Unsupervised Anomaly Detection for Autonomous Robots via Mahalanobis SVDD with Audio-IMU Fusion (2025)",
+        "id": "2505.05811v1"
+      },
+      {
+        "label": "LLM-based Framework for Bearing Fault Diagnosis (2024)",
+        "id": "2411.02718v1"
+      },
+      {
+        "label": "Deep Learning-Based Bearing Fault Diagnosis: A Survey (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2505.14933v1": {
+    "titleJa": "未知認識型機械学習の基礎",
+    "domain": "general",
+    "setting": null,
+    "task": "未知認識学習・OOD検知",
+    "taskEn": "Unknown-Aware ML & OOD Detection",
+    "proposedMethod": "VOS / NPOS / DREAM-OOD / SAL / HaloScope",
+    "datasets": [],
+    "what": "標準ニューラルネットワークからLLMやマルチモーダル基盤モデルまでを対象に未知クラスや分布シフト下での信頼性を築くため、外れ値合成（VOS・NPOS・DREAM-OOD）、野生の未ラベルデータ活用（SAL）、LLMハルシネーション検知（HaloScope）とマルチモーダル防御（MLLMGuard）を統合的に体系化した博士論文である。",
+    "whatEn": "This thesis develops algorithmic and theoretical foundations for unknown-aware learning from standard networks to LLMs, uniting outlier synthesis (VOS, NPOS, DREAM-OOD), unlabeled wild-data adaptation (SAL), LLM hallucination detection (HaloScope), and MLLMGuard.",
+    "novel": "著者は、ラベル付きOODデータなしで未知入力を認識する「未知認識学習（unknown-aware learning）」をパラダイムとして提唱し、仮想外れ値合成（VOS・NPOS・DREAM-OOD）、理論保証付き未ラベルデータ活用（SAL）、さらにLLM幻覚検知（HaloScope）とMLLM防御（MLLMGuard）まで一貫した枠組みで展開した点を貢献としている。",
+    "novelEn": "The author frames the thesis contribution as establishing unknown-aware learning across outlier synthesis (VOS, NPOS, DREAM-OOD), formal-guarantee wild-data OOD learning (SAL), LLM hallucination detection (HaloScope), and multimodal alignment safety (MLLMGuard).",
+    "method": "訓練中に有益な未知サンプルを合成するVOS・NPOS・DREAM-OOD、展開環境の未ラベルデータを理論保証付きで取り込むSAL、および基盤モデル向けのLLMハルシネーション検知HaloScope・マルチモーダルモデル防御MLLMGuard・人間フィードバック浄化手法を体系化している。",
+    "methodEn": "The thesis develops outlier synthesis (VOS, NPOS, DREAM-OOD), unlabeled wild-data OOD learning (SAL), and foundation-model safety tools including HaloScope for LLM hallucination detection and MLLMGuard against malicious prompts.",
+    "validation": "複数の先駆的フレームワークを網羅した博士論文アブストラクトであり、個別の数値ベンチマーク結果ではなく全体としてのアルゴリズム的・理論的保証および基盤モデル安全性への展開成果を総括している。",
+    "validationEn": "As a doctoral thesis summary, it synthesizes algorithmic frameworks, formal reliability guarantees on unlabeled wild data, and safety extensions to LLMs and MLLMs rather than reporting single-benchmark numbers.",
+    "discussion": "個々の構成研究（VOS、NPOS、DREAM-OOD、SAL、HaloScope、MLLMGuard）ごとの詳細な実験条件やスケーリング制約の個別数値は本論文要旨内には記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Per-method dataset evaluations, quantitative AUROC/FPR95 metrics, and individual method limitations are omitted from the high-level thesis abstract.",
+    "abstractJa": "オープンワールド展開における機械学習モデルの信頼性と安全性を確保することは、AI安全性における中心的な課題である。本博士論文は、標準的なニューラルネットワークから大規模言語モデル（LLMs）などの現代的基盤モデルに至るまで、分布的不確実性および未知クラスから生じる主要な信頼性問題に対処するためのアルゴリズム的および理論的基礎の双方を構築する。経験的リスク最小化（ERM）などの従来の学習パラダイムは訓練と推論の間で分布シフトがないことを仮定しており、分布外（OOD）入力に対する過信した予測につながることが多い。本論文は、分布内精度と未知データに対する信頼性を共同最適化する新規フレームワークを導入する。核となる貢献は、モデルがラベル付きOODデータなしに新規入力を認識・処理できるようにする「未知認識学習（unknown-aware learning）」フレームワークの開発である。我々は訓練中に有益な未知データを生成するため、新しい外れ値合成手法VOS、NPOS、およびDREAM-OODを提案する。これを土台として、現実的な展開条件下でOOD検知を強化するために未ラベルの実環境（in-the-wild）データを活用する理論的・アルゴリズム的フレームワークであるSALを提示する。これらの手法は、豊富な未ラベルデータを活用して予期せぬ入力を認識・適応し、形式的な信頼性保証を提供できることを実証している。本論文はまた、信頼できる学習を基盤モデルへと拡張している。我々はLLMにおけるハルシネーション検知のためのHaloScope、マルチモーダルモデルにおける悪意あるプロンプトを防ぐためのMLLMGuard、およびより良いアライメントのために人間フィードバックのノイズを除去するデータクリーニング手法を開発する。これらのツールは展開時に大規模モデルの安全性を脅かす失敗モードを標的としている。総じて、これらの貢献は未知認識学習を新しいパラダイムとして推進するものであり、最小限の人的労力でAIシステムの信頼性を前進させることを期待している。",
+    "nextReads": [
+      {
+        "label": "VOS: Learning What You Don't Know by Virtual Outlier Synthesis (2022)",
+        "id": null
+      },
+      {
+        "label": "HaloScope: Harnessing Unlabeled LLM Generations for Hallucination Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "LoD: Loss-difference OOD Detection by Intentionally Label-Noisifying Unlabeled Wild Data (2025)",
+        "id": "2505.12952v1"
+      }
+    ]
+  },
+  "2505.14924v1": {
+    "titleJa": "SecCAN：組込み侵入検知を備えた拡張CANコントローラ",
+    "domain": "structured",
+    "setting": null,
+    "task": "組込みCAN侵入検知",
+    "taskEn": "Embedded CAN Intrusion Detection",
+    "proposedMethod": "SecCAN",
+    "datasets": [],
+    "what": "CANメッセージ受信後のデータ移動やECUソフトウェア負荷を生じていた従来車載IDSに対し、CANコントローラの受信データパス内部へカスタム量子化機械学習IDSエンジンを直接埋め込み、受信ウィンドウ内で推論を完全に隠蔽してゼロソフトウェア負荷・超低消費電力で侵入検知を行うハードウェア構造SecCANを提案する研究である。",
+    "whatEn": "This paper presents SecCAN, an extended CAN controller that embeds a custom-quantized ML intrusion-detection accelerator directly inside the CAN receive datapath, hiding IDS inference latency within the reception window with zero ECU software overhead and 73.7 uJ per message on an AMD XCZU7EV FPGA.",
+    "novel": "著者らは、専用ECUや後段アクセラレータがCANフレーム完全受信後の転送遅延を伴う従来設計と異なり、CANコントローラの受信データパスからバス上のメッセージを直接タップし、通信受信時間内に量子化ML推論を完全に重ね合わせて遅延を隠蔽するコントローラ統合型ハードウェア設計SecCANを新規性として主張している。",
+    "novelEn": "The authors claim novelty in embedding a custom-quantized ML IDS engine inside the CAN controller's receive datapath to overlap inference with the protocol reception window, eliminating ECU software and data-movement overheads.",
+    "method": "カスタム量子化機械学習アクセラレータをIDSエンジンとして開発し、CANコントローラの受信データパス内に埋め込んでバスからのメッセージ受信と同時に処理を重畳させるハードウェアアーキテクチャを設計・FPGA実装している（SecCAN）。",
+    "methodEn": "SecCAN embeds a custom-quantized ML IDS accelerator inside the CAN controller's receive datapath, tapping incoming bus frames and overlapping IDS inference with the CAN protocol reception window.",
+    "validation": "AMD XCZU7EV FPGA上に実装して複数攻撃データセットで評価し、あらゆるCANパケットサイズで受信ウィンドウ内にIDS遅延を完全隠蔽し、ECUソフトウェア負荷ゼロ・73.7 uJ/メッセージの低エネルギー消費と標準コントローラ比30%未満LUT・1%未満FFの資源増で最先端精度の攻撃検知を達成したと報告している。",
+    "validationEn": "Implemented on an AMD XCZU7EV FPGA across multiple attack datasets, SecCAN hides IDS latency inside the CAN reception window for all packet sizes, achieves SOTA accuracy with zero ECU software overhead, 73.7 uJ/message energy, and <30% LUT / <1% FF overhead.",
+    "discussion": "使用された複数攻撃データセットの具体名、内部量子化MLモデルの種類（決定木・MLP・量子化ビット幅等）と精度数値、および既存市販車両のCANトランシーバ・コントローラIPの置き換え導入ハードルについてはアブストラクトに記載されていない。",
+    "discussionEn": "Specific attack dataset names, quantized ML model architectures, numerical detection accuracy, and OEM silicon integration constraints are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "近年の研究は、Controller Area Network（CAN）などの車載ネットワークプロトコルの脆弱性を浮き彫りにし、効果的な緩和技術として機械学習ベースの侵入検知システム（IDS）を提案してきた。しかし、車両アーキテクチャへの効率的な統合は自明ではなく、既存手法は電子制御ユニット（ECU）結合型IDSアクセラレータまたはIDSアクセラレータとしての専用ECUに依存している。この場合、IDSを起動するにはコントローラからのCANメッセージの完全な受信が必要となり、データ移動とソフトウェアのオーバーヘッドが発生する。本論文では、コントローラのデータパス内にIDS機能を埋め込んだ新規CANコントローラアーキテクチャであるSecCANを提示する。この統合により、IDSがバスから受信されるCANコントローラ内のメッセージを直接タップできるようになり、既存のMLベースIDSが被っていたオーバーヘッドを排除できる。IDSエンジンとしてカスタム量子化機械学習アクセラレータが開発され、プロトコルの受信ウィンドウとIDS推論を重ね合わせる最適化とともにSecCANの受信データパスへ埋め込まれる。複数の攻撃データセットを用いてハードウェアでの性能と利点を定量化するため、AMD XCZU7EV FPGA上にSecCANを実装した。SecCANはすべてのCANパケットサイズにおいてCAN受信ウィンドウ内にIDS遅延を完全に隠蔽し、ECU上のソフトウェアオーバーヘッドゼロかつIDS推論1メッセージあたり73.7 uJの低エネルギーオーバーヘッドで最先端の精度により複数攻撃を検知できることを示す。また、SecCANは標準CANコントローラと比較して限定的なリソースオーバーヘッド（LUT 30%未満、FF 1%未満）しか生じず、車載展開に理想的に適している。",
+    "nextReads": [
+      {
+        "label": "CANTXSec: A Deterministic Intrusion Detection and Prevention System for CAN Bus Monitoring ECU Activations (2025)",
+        "id": "2505.09384v1"
+      },
+      {
+        "label": "A Survey of Learning-Based Intrusion Detection Systems for In-Vehicle Network (2025)",
+        "id": "2505.11551v1"
+      },
+      {
+        "label": "A Scalable Hierarchical Intrusion Detection System for Internet of Vehicles (2025)",
+        "id": "2505.16215v1"
+      }
+    ]
+  }
+}

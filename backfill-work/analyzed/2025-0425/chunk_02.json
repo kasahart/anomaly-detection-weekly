@@ -1,0 +1,274 @@
+{
+  "2504.16695v1": {
+    "titleJa": "CAIBA：反応的ビット反転によるCAN向けマルチキャスト送信元認証",
+    "domain": "structured",
+    "setting": null,
+    "task": "CANなりすまし防御",
+    "taskEn": "CAN Multicast Source Authentication",
+    "proposedMethod": "CAIBA",
+    "datasets": [],
+    "what": "車載Controller Area Network（CAN）における侵入検知やメッセージ認証コードだけでは防ぎきれないマスカレード攻撃（侵害されたECUが他機器になりすます攻撃）に対抗するため、オンザフライの反応的ビット上書きによるマルチキャスト送信元認証方式CAIBAを提案している。",
+    "whatEn": "Proposes CAIBA, a multicast source authentication scheme for CAN buses using special message authentication and reactive on-the-fly bit overwriting to defend AUTOSAR SecOC receivers against masquerading attacks with zero verification delay.",
+    "novel": "著者らは、従来のIDSやMACでは防げないなりすまし攻撃に対し、メッセージの完全性だけでなく送信元の正当性をも検証できた場合のみ受信機が有効なタグを読み取れるよう認証器がタグをリアルタイム上書きする反応的ビット上書き機構により、既存CAN機器との相互運用性を保ちつつ通信負荷・検証遅延ゼロでSecOC受信機を保護できる点を主張している。",
+    "novelEn": "The authors claim novelty in on-the-fly tag overwriting via reactive bit flipping so receivers accept messages only when both integrity and sender identity are verified, preserving legacy CAN compatibility with zero communication overhead or delay.",
+    "method": "CANバス向けに設計した専用メッセージ認証スキームと反応的ビット上書き機構（reactive bit overwriting）を組み合わせ、認証器が実行中に認証タグをオンザフライで上書きすることで、完全性と送信元双方を検証できた場合にのみAUTOSAR SecOC対応受信機へ有効なタグを届ける。",
+    "methodEn": "Combines a specialized CAN message authentication scheme with reactive bit overwriting where an authenticator overwrites tags on-the-fly unless both message integrity and source identity hold.",
+    "validation": "レガシーCANデバイスとの相互運用性を維持しつつ、通信オーバーヘッドや検証遅延なしにAUTOSAR SecOC規格を実装した受信機をマスカレード攻撃から保護できると報告しているが、実験テストベッドや具体的ベンチマーク数値はアブストラクトに記載されていない。",
+    "validationEn": "Reports achieving interoperability with legacy CAN devices and protecting AUTOSAR SecOC receivers against masquerading attacks without communication overhead or verification delays (testbed details and numerical measurements are omitted in the abstract).",
+    "discussion": "本論文は異常検知・IDSの限界を補うバスレベルの暗号・認証防御機構であり、実装プロトタイプやハードウェア遅延・耐改ざん性の実験評価詳細はアブストラクトからは確認できない。",
+    "discussionEn": "This is a bus-level authentication defense addressing IDS limits against masquerading; hardware prototype and empirical evaluation details are not described in the abstract.",
+    "abstractJa": "Controller Area Network（CAN）は、信頼性の高い車載通信のバックボーンである。しかし、近年のサイバー攻撃は、1980年代に一切のセキュリティ考慮なしに設計されたCANの弱点を露呈させている。侵入検知やメッセージ認証コードを通じてセキュリティを後付けする現在の取り組みは、侵害された通信デバイス（いわゆる電子制御ユニット：ECU）が別のデバイスになりすますマスカレード攻撃に対して十分に保護できないため、CANを完全に保護するには不十分である。この状況を改善するには、メッセージの送信元を確実に特定するためのマルチキャスト送信元認証が必要となる。本論文では、CANのような通信バスのために特別に設計された新たなマルチキャスト送信元認証方式CAIBAを提示する。CAIBAは認証器が認証タグをオンザフライで上書きすることに依拠しており、受信機はメッセージの完全性だけでなくその送信元をも検証できた場合にのみ有効なタグを読み取ることになる。CAIBAをCANに統合するため、特別なメッセージ認証スキームと反応的ビット上書き（reactive bit overwriting）機構を考案した。我々はレガシーCANデバイスとの相互運用性を達成しつつ、通信オーバーヘッドや検証遅延なしにAUTOSAR SecOC規格を実装する受信機をマスカレード攻撃から保護する。",
+    "nextReads": [
+      {
+        "label": "Evaluation of Lightweight Unsupervised Online IDS against Masquerade Attacks in CAN (2024)",
+        "id": "2406.13778"
+      },
+      {
+        "label": "AUTOSAR SecOC Specification and CAN Security Analysis (2020)",
+        "id": null
+      },
+      {
+        "label": "Physical-Layer Fingerprinting for CAN Intrusion Detection (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2504.16550v1": {
+    "titleJa": "Snort IDSノードを用いた協調型侵入検知システム",
+    "domain": "structured",
+    "setting": "training_free",
+    "task": "協調侵入検知",
+    "taskEn": "Collaborative Intrusion Detection",
+    "proposedMethod": "CIDS (Snort + LogScale SIEM)",
+    "datasets": [],
+    "what": "複雑化・大規模化するサイバー攻撃に対して単独配備のIDSでは見逃しやすい分散攻撃に対処するため、複数のSnort IDSノードを中央ノードおよびLogScale SIEMプラットフォームと連携させてリアルタイムにログ相関・分析を行う協調型侵入検知システム（CIDS）を提案している。",
+    "whatEn": "Proposes a Collaborative Intrusion Detection System (CIDS) connecting distributed Snort IDS nodes to a central log database and LogScale SIEM platform for real-time alert correlation against distributed attacks.",
+    "novel": "著者らは、オープンソースのSnortセンサ群・中央ログデータベース・LogScale SIEMをスケーラブルに統合し、複数ノードからの侵入データを集約・相関分析することで分散型・高度な攻撃パターンの検知精度を高め、アラート疲れ（alert fatigue）を低減する構成を提示している。",
+    "novelEn": "The authors integrate scalable Snort IDS nodes, a central log repository, and LogScale SIEM to correlate multi-node alerts, improving distributed-attack detection and reducing alert fatigue.",
+    "method": "複数のSnort IDSセンサノードを中央ノードへ接続し、中央ログストレージ用データベースおよび高度な分析・可視化を担うLogScale SIEMプラットフォームと統合して、各ノードで収集した侵入データをリアルタイム共有・相関分析している（機械学習統合は今後の拡張課題としている）。",
+    "methodEn": "Connects multiple Snort sensor nodes to a centralized log database and LogScale SIEM for real-time correlation and visualization without ML training in the current rule-based deployment.",
+    "validation": "NmapポートスキャンおよびICMPフラッド攻撃を含む模擬攻撃に対する性能評価により、提案CIDSが大規模ネットワークトラフィックを効率的に処理し、より高い精度で脅威を検知してアラート疲れを軽減できることを示したと報告している（定量スコア数値は記載なし）。",
+    "validationEn": "Evaluated against simulated Nmap port scans and ICMP flood attacks, reporting efficient large-scale traffic processing, higher threat detection accuracy, and reduced alert fatigue (numerical metrics are omitted in the abstract).",
+    "discussion": "現行実装はシグネチャ／ルールベースのSnortとSIEM相関に基づくものであり、高度な脅威検知に向けた機械学習の導入や公開データセット構築は今後の拡張課題（future enhancements）として明記されている。",
+    "discussionEn": "The current system relies on rule-based Snort sensors and SIEM correlation; machine learning integration and public dataset creation are explicitly listed as future work.",
+    "abstractJa": "侵入検知システム（IDS）は、悪意あるトラフィックや侵害されたデバイスからの脅威を検知・対応することによりネットワークを保護する上で不可欠である。しかし、スタンドアロン型のIDS配備は、現代のサイバー攻撃の複雑性と規模の増大に対処する際に不十分であることが多い。本論文では、検知精度を高め誤陽性を削減するためにオープンソースのネットワーク侵入検知システムであるSnortを活用した協調型侵入検知システム（CIDS）を提案する。提案アーキテクチャは複数のSnort IDSノードを集中ノードに接続し、リアルタイムのデータ共有、相関分析、および解析を促進するためにSecurity Information and Event Management（SIEM）プラットフォームと統合する。CIDS設計は、Snortセンサのスケーラブルな構成、ログ保存用の中央データベース、および高度な分析と可視化のためのLogScale SIEMを含む。複数ノードからの侵入データを集約・分析することにより、本システムはスタンドアロンIDSが見逃し得る分散型で洗練された攻撃パターンの検知向上を可能にする。NmapポートスキャンおよびICMPフラッド攻撃を含む模擬攻撃に対する性能評価は、我々のCIDSが大規模ネットワークトラフィックを効率的に処理し、より高い精度で脅威を検知し、アラート疲れ（alert fatigue）を軽減する能力を実証している。本論文は現代のネットワーク環境におけるCIDSの潜在力を強調するとともに、高度な脅威検知のための機械学習の統合や協調研究を支援する公開データセットの作成といった今後の拡張を探究する。提案するCIDSフレームワークは、より強靭で適応的なネットワークセキュリティシステムを構築するための有望な基盤を提供する。",
+    "nextReads": [
+      {
+        "label": "Collaborative Intrusion Detection Networks: A Survey (2018)",
+        "id": null
+      },
+      {
+        "label": "CAShift: Benchmarking Log-Based Cloud Attack Detection under Normality Shift (2025)",
+        "id": "2504.09115"
+      },
+      {
+        "label": "Snort: Lightweight Intrusion Detection for Networks (1999)",
+        "id": null
+      }
+    ]
+  },
+  "2504.16362v2": {
+    "titleJa": "ほぼ正しい：第1層カーネルをほぼ直交にすることでモデル汎化性能が向上する",
+    "domain": "image",
+    "setting": null,
+    "task": "オープンセット異常検知・汎化正則化",
+    "taskEn": "Open-Set Visual Generalization & Anomaly Detection",
+    "proposedMethod": "Pairwise-Orthogonal First-Layer Regularizer",
+    "datasets": [],
+    "what": "生体認証や医療分野などのオープンセット視覚タスクでCNNの汎化性が不足する問題に対し、初期視覚系における冗長性削減に着想を得て、第1層畳み込みフィルタの部分集合のみをペアワイズ直交に正則化する軽量な手法を提案している。",
+    "whatEn": "Proposes a lightweight CNN regularizer enforcing pairwise orthogonality on a subset of first-layer convolutional filters to reduce feature redundancy without over-constraining learning, boosting open-set chest X-ray anomaly detection, synthetic face detection, and iris attack detection.",
+    "novel": "著者らは、ネットワーク学習を過度に制約し損失計算負荷を増大させていた従来の行列射影・構造改変・全面直交初期化型手法と異なり、第1層畳み込みカーネルの部分集合だけをペアワイズ直交に正則化する柔軟かつ軽量なアプローチを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in regularizing only a subset of first-layer filters toward pairwise orthogonality—avoiding heavy matrix projections or rigid full-network constraints while improving open-set generalization.",
+    "method": "網膜・LGN・一次視覚野の効率的符号化仮説に基づき、CNNの第1層畳み込みフィルタ群の部分集合に対してペアワイズ直交性（pairwise-orthogonal）を促す軽量な正則化を課すことで、過度な学習制約を避けつつ抽出特徴の冗長性を低減している。",
+    "methodEn": "Applies a lightweight pairwise-orthogonality regularization term to a subset of first-layer CNN convolutional kernels to reduce feature redundancy without overly constraining deeper optimization.",
+    "validation": "胸部X線画像の異常検知、合成顔検出、および虹彩提示攻撃検出という3つのオープンセット視覚タスクで評価した結果、既存の最先端カーネル直交化手法と比較して学習モデルの汎化性能が向上したことを確認し、ソースコードも公開すると述べている（具体的データセット名・定量数値は記載なし）。",
+    "validationEn": "Evaluated on three open-set visual tasks—chest X-ray anomaly detection, synthetic face detection, and iris presentation attack detection—reporting superior generalization over state-of-the-art kernel orthogonalization methods (specific dataset names and numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した胸部X線・顔・虹彩データセット名や定量的AUROC・EER数値、第1層フィルタのうち直交化する割合の感度、および各タスクの教師信号設定についての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, dataset names, numerical AUROC/EER gains, sensitivity to the regularized filter subset fraction, or per-task supervision regimes.",
+    "abstractJa": "長年にわたる畳み込みニューラルネットワーク（CNN）の学習におけるいくつかのアルゴリズム上の進歩にもかかわらず、その汎化能力はいくつかの関連領域、とりわけ生体認証や医療の文脈でよく見られるオープンセットタスクにおいて依然として不十分である。対照的に、人間は未知の視覚刺激に対して驚異的な汎化能力を持っている。効率的符号化仮説（efficient coding hypothesis）は、初期の視覚構造（網膜、外側膝状体、および一次視覚野）が冗長性を減らし情報効率を最大化するように入力を変換すると仮定している。初期視覚におけるこの冗長性最小化のメカニズムは、畳み込みカーネルを直交に強制するCNN正則化技術の着想源となってきた。しかし、既存研究は行列射影、アーキテクチャ変更、または特定の重み初期化に依存しており、これらはネットワークの学習プロセスを過度に制約し、損失関数計算時の計算負荷を過度に増大させることが頻繁にある。本論文では、第1層の畳み込みフィルタの部分集合をペアワイズ直交（pairwise-orthogonal）にすることによって正則化する柔軟で軽量なアプローチを導入する。これにより、抽出される特徴の冗長性を低減すると同時に、ネットワークに過度な制約を課すことを防ぐ。提案手法を3つのオープンセット視覚タスク（胸部X線画像における異常検知、合成顔検出、および虹彩提示攻撃検出）で評価し、最先端のカーネル直交化アプローチと比較して提案正則化器で学習したモデルの汎化能力が向上することを観察した。本論文とあわせてソースコードを提供する。",
+    "nextReads": [
+      {
+        "label": "Can We Gain More from Orthogonality Regularizations in Training Deep CNNs? (2018)",
+        "id": "1810.09102"
+      },
+      {
+        "label": "AFiRe: Anatomy-Driven Self-Supervised Learning for Fine-Grained Representation in Radiographic Images (2025)",
+        "id": "2504.10972"
+      },
+      {
+        "label": "Orthogonal Convolutional Neural Networks (2019)",
+        "id": "1911.12207"
+      }
+    ]
+  },
+  "2504.16262v1": {
+    "titleJa": "ポテンシャル流によるエネルギーベース生成モデルの学習：確率密度ホモトピーマッチングへの変分原理アプローチ",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "エネルギーベース生成・OOD検知",
+    "taskEn": "Energy-Based Generative Modeling & OOD Detection",
+    "proposedMethod": "VPFB (Variational Potential Flow Bayes)",
+    "datasets": [],
+    "what": "高次元で不安定かつ高コストな暗黙的MCMCサンプリングに依存する従来のエネルギーベースモデル（EBM）の課題を解消するため、密度ホモトピー間のKLダイバージェンス最小化によりエネルギーパラメータ化ポテンシャル流を学習する枠組みVPFBを提案し、画像生成やOOD検知で検証している。",
+    "whatEn": "Proposes Variational Potential Flow Bayes (VPFB), an energy-based generative framework that avoids implicit MCMC sampling and auxiliary networks by matching flow-driven and marginal density homotopies via variational KL minimization, evaluated on image generation and OOD detection.",
+    "novel": "著者らは、暗黙的MCMCによる対比発散学習や補助ネットワーク・協調学習を一切必要とせず、ポテンシャル流と明示的EBMを結びつけて流駆動密度ホモトピーと周辺ホモトピー間のKLダイバージェンスを最小化する変分損失によりEBMの解釈性と安定・効率的学習を両立したVPFBを主張している。",
+    "novelEn": "The authors claim novelty in connecting potential flows to explicit EBMs via Variational Potential Flow Bayes (VPFB), removing MCMC sampling, auxiliary networks, and cooperative training through variational density homotopy matching.",
+    "method": "エネルギー関数でパラメータ化されたポテンシャル流（potential flow）を用い、流によって駆動される確率密度ホモトピー（flow-driven density homotopy）を構築した上で、周辺ホモトピーとの間のカルバック・ライブラー（KL）ダイバージェンスを最小化する変分損失を通じてデータ分布へ整合させる。",
+    "methodEn": "Learns an energy-parameterized potential flow by constructing a flow-driven density homotopy and minimizing its KL divergence against the marginal data homotopy via a variational objective.",
+    "validation": "画像生成、補間、分布外（OOD）検知、および合成的生成にわたる実験結果により、VPFBが多様な生成モデリングタスクでサンプル品質と汎用性の双方において既存アプローチと競争力のある性能を示すことを確認したと報告している（具体的データセット名・FID・AUROC数値は記載なし）。",
+    "validationEn": "Experiments on image generation, interpolation, OOD detection, and compositional generation confirm VPFB performs competitively in sample quality and versatility (specific benchmark names and numerical scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用した画像・OODデータセット名（CIFAR-10・SVHN等）、定量的なFID・AUROC数値、および高次元データでのODE/フロー計算コストについての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, benchmark names, numerical FID/AUROC scores, or computational cost of potential flow evaluation.",
+    "abstractJa": "エネルギーベースモデル（EBM）は、その柔軟性と解釈可能性により確率的生成モデルの強力なクラスである。しかし、ポテンシャル流（potential flows）と明示的EBMとの関係は依然として十分に探究されておらず、暗黙的マルコフ連鎖モンテカルロ（MCMC）サンプリングを介した対比発散（contrastive divergence）学習は高次元設定で不安定かつ高コストであることが多い。本論文では、暗黙的MCMCサンプリングの必要性を排除し、補助ネットワークや協調学習にも依存しない新たなエネルギーベース生成フレームワーク、Variational Potential Flow Bayes（VPFB）を提案する。VPFBは、流駆動型密度ホモトピー（flow-driven density homotopy）を構築し、流駆動ホモトピーと周辺ホモトピーの間のカルバック・ライブラー（KL）ダイバージェンスを最小化する変分損失を通じてデータ分布に整合させることにより、エネルギーでパラメータ化されたポテンシャル流を学習する。この原理的な定式化により、EBMの解釈可能性を保持しながら頑健で効率的な生成モデリングが可能になる。画像生成、補間、分布外（OOD）検知、および合成的生成（compositional generation）に関する実験結果はVPFBの有効性を裏付けており、多様な生成モデリングタスクにわたってサンプル品質と汎用性の面で既存アプローチと競争力のある性能を発揮することを示している。",
+    "nextReads": [
+      {
+        "label": "Your Classifier is Secretly an Energy Based Model and You Should Treat it Like One (JEM) (2019)",
+        "id": "1912.03263"
+      },
+      {
+        "label": "Implicit Generation and Modeling with Energy-Based Models (2019)",
+        "id": "1903.08689"
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": "2010.03759"
+      }
+    ]
+  },
+  "2504.16226v1": {
+    "titleJa": "ブロックチェーンと適応型ハニーポットの融合：次世代IoTセキュリティへの信頼認識型アプローチ",
+    "domain": "structured",
+    "setting": null,
+    "task": "IoT侵入検知・防御",
+    "taskEn": "IoT Intrusion Detection & Honeypot Defense",
+    "proposedMethod": "DAA + IRF/DCRNN + HBO + BLISS",
+    "datasets": [],
+    "what": "次世代無線IoTネットワーク（NGWN-IoT）に対する適応型サイバー脅威に対処するため、ブロックチェーン認証（DAA）、2段階IDS（IRFシグネチャ＋DCRNN異常検知）、ヒープベース最適化（HBO）サービス移行、およびBLISS保護付き高対話ハニーポットを統合した動的防御フレームワークを提案している。",
+    "whatEn": "Proposes an integrated NGWN-IoT security framework combining blockchain DAA authentication, a bi-stage IDS (Improved Random Forest signatures + DCRNN anomaly detection), HBO service migration, and BLISS-secured adaptive honeypots in NS3.",
+    "novel": "著者らは、静的IDSの限界を補うため、ブロックチェーン端末認証（DAA）、IRFと拡散畳み込みRNN（DCRNN）の2段階IDS、QoS/SLA維持用HBOサービス移行、そして攻撃パターンを抽出してBLISS格子署名で安全保存しシグネチャIDSを動的強化する仮想高対話ハニーポットを統合した点を主張している。",
+    "novelEn": "The authors integrate DAA blockchain authentication, bi-stage IRF+DCRNN intrusion detection, Heap-Based Optimization QoS migration, and virtual high-interaction honeypots storing attack patterns via BLISS lattice signatures.",
+    "method": "（1）データ送信前にDeoxys認証アルゴリズム（DAA）を用いたブロックチェーン認証でIoT端末正当性を検証し、（2）第1段階でImproved Random Forest（IRF）によるシグネチャ検知、第2段階で拡散畳み込み再帰NN（DCRNN）による特徴ベース異常検知を行う2段階IDSを適用し、（3）HBOによる信頼認識型サービス移行と、BLISSで保護された高対話型仮想ハニーポットによる攻撃パターン抽出・IDS更新を行う。",
+    "methodEn": "Verifies devices with blockchain DAA, runs a two-stage IDS combining IRF signature detection and DCRNN feature-based anomaly detection, migrates services via HBO, and extracts new attack signatures from virtual honeypots secured with BLISS.",
+    "validation": "NS3シミュレーション環境で実装し、正解率・攻撃検知率・偽陰性率・適合率・再現率・ROC曲線・メモリ/CPU使用量・実行時間など多面的指標で既存手法と比較評価し、従来アプローチを大幅に上回ったと報告している（具体的定量数値は記載なし）。",
+    "validationEn": "Implemented in NS3 and evaluated across accuracy, detection rate, FNR, precision, recall, ROC, memory, CPU usage, and execution time, reportedly outperforming existing approaches (exact numerical values are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、評価がNS3シミュレーション環境に基づく点以外の前提条件、DCRNN異常検知段階の学習ラベル設定、および構成要素ごとのアブレーションや数値スコアについての詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, DCRNN training label details, per-component ablations, or concrete numerical metrics beyond NS3 simulation claims.",
+    "abstractJa": "エッジコンピューティングに基づく次世代無線ネットワーク（NGWN）-IoTは、大規模サービス提供のための強化された帯域幅容量を提供する一方で、進化するサイバー脅威に対して脆弱なままである。既存の侵入検知・防止手法は、攻撃者が攻撃戦略を絶えず適応させるため限定的なセキュリティしか提供できない。我々はこの課題に対処するための動的な攻撃検知・防止アプローチを提案する。まず、ブロックチェーンベースの認証はデータ送信前にIoTデバイスの正当性を検証するためDeoxys認証アルゴリズム（DAA）を用いる。次に、2段階の侵入検知システムが導入される。第1段階はImproved Random Forest（IRF）アルゴリズムを介したシグネチャベース検知を使用する。対照的に、第2段階は拡散畳み込みリカレントニューラルネットワーク（DCRNN）を用いた特徴ベース異常検知を適用する。サービス品質（QoS）を確保しサービス水準合意（SLA）を維持するため、Heap-Based Optimization（HBO）を用いて信頼認識型のサービス移行を実行する。さらに、オンデマンドの仮想高対話型ハニーポットが攻撃者を欺き攻撃パターンを抽出し、それらはシグネチャベース侵入検知システム（IDS）を強化するためにBimodal Lattice Signature Scheme（BLISS）を用いて安全に保存される。提案フレームワークはNS3シミュレーション環境に実装され、正解率、攻撃検知率、偽陰性率、適合率、再現率、ROC曲線、メモリ使用量、CPU使用量、および実行時間を含む複数の性能指標にわたって既存手法と比較評価された。実験結果は、提案フレームワークが既存アプローチを大幅に上回り、NGWN対応IoTエコシステムのセキュリティを強化することを実証している。",
+    "nextReads": [
+      {
+        "label": "Diffusion Convolutional Recurrent Neural Network (DCRNN) (2017)",
+        "id": "1707.01926"
+      },
+      {
+        "label": "Blockchain and Machine Learning for IoT Intrusion Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "A Collaborative Intrusion Detection System Using Snort IDS Nodes (2025)",
+        "id": "2504.16550"
+      }
+    ]
+  },
+  "2504.16171v1": {
+    "titleJa": "疎ビュー心筋血流SPECT画像の画質を改善する検出タスク特化型深層学習手法",
+    "domain": "image",
+    "setting": null,
+    "task": "医用画像欠陥検出・再構成",
+    "taskEn": "SPECT Perfusion Defect Detection",
+    "proposedMethod": "Task-Specific Observer-Loss Sparse-View SPECT",
+    "datasets": [],
+    "what": "撮影時間短縮のため投影角度数を減らした疎ビュー心筋血流SPECT（MPI）画像で画質劣化により心筋血流欠損（異常）の検出性能が落ちる問題に対し、擬人化チャネル特徴の損失を罰するオブザーバ損失項を組み込んだ検出タスク特化型深層学習手法を提案している。",
+    "whatEn": "Proposes a detection-task-specific deep-learning method for sparse-view myocardial perfusion SPECT imaging incorporating an anthropomorphic-channel observer loss to boost perfusion defect detection AUC and restore left-ventricle wall structure.",
+    "novel": "著者らは、撮影時間短縮のための投影角削減（疎ビュー化）に伴う再構成品質低下に対処すべく、単なる画質指標ではなく下流の心筋血流欠損検出タスクの性能向上を目指して擬人化チャネル（anthropomorphic channel）特徴の損失にペナルティを課すオブザーバ損失項を統合した点を主張している。",
+    "novelEn": "The authors introduce a task-specific observer loss penalizing losses in anthropomorphic channel features to preserve clinically relevant perfusion-defect detectability under sparse-view SPECT acquisition.",
+    "method": "投影角度を減らした疎ビューMPI SPECT画像に対し、心筋血流欠損の検出タスク性能を高めることを目的として、擬人化チャネル特徴（anthropomorphic channel features）の損失をペナルティ化するオブザーバ損失項（observer loss term）を統合した深層学習手法を適用している。",
+    "methodEn": "Integrates an observer loss term penalizing distortions of anthropomorphic channel features into a deep-learning enhancement/reconstruction pipeline for sparse-view MPI SPECT images.",
+    "validation": "心筋血流欠損を検出するタスクにおいて、提案手法は疎ビュープロトコルよりも有意に高いROC曲線下面積（AUC）を達成し、さらに左心室壁の構造を復元して疎サンプリングアーティファクトを克服できることが観察されたと報告している（具体的AUC数値は記載なし）。",
+    "validationEn": "Reports significantly higher ROC AUC on myocardial perfusion defect detection compared to the sparse-view protocol, alongside restoration of left ventricle wall structure against sparse-sampling artifacts (numerical AUC values are omitted in the abstract).",
+    "discussion": "著者ら自身が「予備的結果（preliminary results）」として位置づけており、さらなる評価が必要である点を明記している。なお、学習データ構成・データセット規模や具体的AUC数値はアブストラクトに記載されていない。",
+    "discussionEn": "The authors explicitly characterize the findings as preliminary results requiring further evaluation; dataset details, model architecture, and exact AUC values are omitted in the abstract.",
+    "abstractJa": "単一光子放射断層撮影（SPECT）による心筋血流イメージング（MPI）は、冠動脈疾患のための広く用いられ費用対効果の高い診断ツールである。しかし、この撮像手順における長いスキャン時間は、患者の不快感、体動アーティファクト、および減弱補正のために取得されるCTスキャンとSPECTスキャン間の位置ずれに起因する不正確な診断を引き起こし得る。投影角度を削減することはスキャン時間を短縮する潜在的な方法であるが、再構成画像の品質に悪影響を及ぼす可能性がある。この問題に対処するため、我々は疎ビュー（sparse-view）MPI SPECT画像向けの検出タスク特化型深層学習手法を提案する。本手法は、血流欠損検出（perfusion defect-detection）タスクにおける性能向上を目的として、擬人化チャネル特徴（anthropomorphic channel features）の損失に対してペナルティを課すオブザーバ損失項（observer loss term）を統合している。心筋血流欠損を検出するタスクにおいて、提案手法は疎ビュープロトコルよりも有意に大きい受信者動作特性（ROC）曲線下面積（AUC）をもたらすことが観察された。さらに、提案手法は左心室壁の構造を復元でき、疎サンプリングアーティファクトを克服する能力を実証することが観察された。我々の予備的結果は、本手法のさらなる評価を動機づけるものである。",
+    "nextReads": [
+      {
+        "label": "Task-Based Image Quality Assessment in Medical Imaging with Anthropomorphic Channel Observers (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Sparse-View SPECT Image Reconstruction (2022)",
+        "id": null
+      },
+      {
+        "label": "Bayesian Autoencoder for Medical Anomaly Detection: Uncertainty-Aware Approach for Brain MRI Analysis (2025)",
+        "id": "2504.15562"
+      }
+    ]
+  },
+  "2504.16075v1": {
+    "titleJa": "ランダムフォレストを用いた説明可能な教師なし異常検知",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "説明可能異常検知",
+    "taskEn": "Explainable Unsupervised Anomaly Detection",
+    "proposedMethod": "Explainable Unsupervised Random Forest",
+    "datasets": [],
+    "what": "実データの境界上の一様分布からサンプリングした合成データと実データを識別するよう教師なしランダムフォレストを学習してデータ多様体境界での距離を非等方的に拡張する距離尺度を獲得し、精度向上・欠損値処理・局所特徴重要度による説明可能性を両立する手法を提案している。",
+    "whatEn": "Trains an unsupervised Random Forest to distinguish real data from uniform synthetic samples over real bounds, deriving an anisometric boundary-expanding distance metric for improved anomaly detection and local feature-importance explanations.",
+    "novel": "著者らは、一様合成データとの識別学習によってデータ多様体境界の距離を広げる教師なしランダムフォレスト距離変換により、前処理の最小化や欠損値のネイティブ対応・可視化を可能にするとともに、ランダムフォレストの分割構造と外れ値スコアを結びつけた局所的説明手法を開発した点を主張している。",
+    "novelEn": "The authors claim novelty in deriving a manifold-boundary-expanding similarity distance via unsupervised Random Forest real-vs-uniform discrimination, supporting native missing-value handling and local feature-importance explanations.",
+    "method": "実データの範囲上の一様分布から生成した合成データと実データとを区別するようランダムフォレストを学習してデータ多様体境界で距離を拡張する非等方的距離尺度を導出し、その変換距離で異常検知を行うとともに、ランダムフォレストの分割（partitions）を外れ値スコアに関連付けて特徴重要度に基づく局所説明を算出する。",
+    "methodEn": "Trains a Random Forest to separate real unlabeled data from uniformly sampled synthetic points within data bounds to extract an anisometric distance measure, then links tree partitions to outlier scores for local feature-importance explanations.",
+    "validation": "多数のベンチマークデータセットにわたる実験により、この変換距離を用いた手法が一般的に用いられる他の教師なし異常検知器と比較して検知精度を向上させることを実証したと報告している（具体的データセット名・比較手法名・数値スコアは記載なし）。",
+    "validationEn": "Demonstrates improved unsupervised anomaly detection accuracy over commonly used detectors across a large number of benchmark datasets (specific dataset names, baselines, and numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、評価したベンチマークデータセット名・特徴次元数（高次元での一様サンプリングによる空間被覆の希薄化への影響等）、および説明の忠実度評価や計算時間についての記載はない（一部推論）。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark names, numerical scores, or high-dimensional scaling behavior when sampling uniformly over high-dimensional feature bounds (inferred).",
+    "abstractJa": "我々は、類似度学習および改善された教師なし異常検知のための教師なしランダムフォレスト（unsupervised Random Forest）の活用について記述する。実データの範囲にわたる一様分布からサンプリングされた合成データと実データとを識別するようにランダムフォレストを学習することにより、データを非等方的（anisometrically）に変換してデータ多様体の境界における距離を拡張する距離尺度が得られる。我々は多数のベンチマークデータセットにわたって、この変換から回収された距離を使用することで、一般的に使用される他の検知器と比較して教師なし異常検知の精度が向上することを実証する。性能向上に加えて、本手法はデータ前処理の要件が最小限であること、欠損データのネイティブな取り扱い、および可視化の可能性を含む、他の教師なし異常検知手法に対する利点を有している。さらに、外れ値スコアをランダムフォレストの分割（partitions）と関連付けることにより、特徴重要度（feature importance）の観点から局所的に説明可能な異常予測手法を開発する。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Learning with Random Forest Predictors (Shi & Horvath, 2006)",
+        "id": null
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": "2206.09426"
+      }
+    ]
+  },
+  "2504.16037v1": {
+    "titleJa": "スラスタ故障を伴う水中ビークルの適応的耐故障制御",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "耐故障制御",
+    "taskEn": "Fault-Tolerant AUV Control",
+    "proposedMethod": "Bayesian Soft-Switching Fault-Tolerant Control",
+    "datasets": [],
+    "what": "自律型水中ビークル（AUV）のスラスタ故障による軌道追従性能低下に対処するため、複雑な故障別検知器を必要とせずベイズ推論で故障シナリオの事後確率を推定し、各故障シナリオ用LQT制御出力を重み付け統合して滑らかに切り替える適応的耐故障制御を提案している。",
+    "whatEn": "Proposes an adaptive Bayesian soft-switching linear quadratic tracking (LQT) fault-tolerant controller for autonomous underwater vehicles (AUVs) facing discrete thruster failures and failure transitions without needing separate complex fault detectors.",
+    "novel": "著者らは、故障タイプ切り替え時に制御性能が低下しがちなハードスイッチング制御に対し、故障状態をベイズ的アプローチで捉えて各故障シナリオの線形二次追従（LQT）制御出力をベイズ事後確率で重み付け統合するソフトスイッチング則により、個別故障向けの複雑な故障検知器なしで滑らかな制御移行を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in replacing hard-switching controllers with a Bayesian posterior-weighted soft-switching LQT law across mathematically defined thruster failure modes, avoiding complex fault-specific detectors.",
+    "method": "AUVスラスタ故障をミッション中の離散的スイッチング事象として数理定義し、ベイズ的アプローチによって現在の故障状態の事後確率を捕捉した上で、個々の故障シナリオに対応する線形二次追従（LQT）制御器の出力をベイズ事後確率で重み付け統合する適応的ソフトスイッチング制御則を導出している。",
+    "methodEn": "Mathematically models thruster failures as discrete switching scenarios, estimates scenario posterior probabilities via Bayesian inference, and blends per-scenario LQT control outputs weighted by their posterior probabilities.",
+    "validation": "多様なAUVスラスタ故障設定を用いた数値シミュレーションを実施し、提案制御が複数のスラスタ故障や故障モードの遷移にまたがって滑らかな移行を提供し、AUV軌道追従制御を効果的に維持できることを実証したと報告している。",
+    "validationEn": "Numerical simulations across diverse AUV thruster failure settings demonstrate smooth control transitions and sustained trajectory tracking across thruster failures and failure shifts (exact tracking error numbers are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、数値シミュレーションでの具体的な軌道誤差数値、実機AUV水槽・海域実験の有無、および未知の未定義故障モードが発生した場合のベイズ事後確率の挙動についての記載はない（一部推論）。",
+    "discussionEn": "The abstract does not specify limitations, quantitative tracking error numbers, physical AUV experiments, or behavior under unmodeled thruster failure modes outside the predefined Bayesian scenarios (inferred).",
+    "abstractJa": "本論文は、スラスタ故障に対する自律型水中ビークル（AUV）の軌道追従のための耐故障制御を提示する。我々はAUVスラスタにおける故障をミッション中の離散的なスイッチング事象として定式化し、故障シナリオ間での制御戦略の移行を円滑にするソフトスイッチング・アプローチを開発する。AUVスラスタの故障シナリオを数学的に定義し、ベイズ的アプローチを介して故障シナリオを捕捉する耐故障制御を開発する。特に、AUVの故障タイプがある状態から別の状態へ切り替わる際、開発された制御は故障状態を捕捉し、線形二次追従（LQT）制御器によって制御を維持する。ベイズ的アプローチで捕捉された故障状態を用いて、各故障シナリオに対する制御出力をそれらのベイズ事後確率で重み付けして統合することにより制御則を導出する。開発された耐故障制御は適応的に動作して故障シナリオ間のソフトスイッチングを保証し、異なる種類の故障ごとに特化した複雑な故障検知を必要としない。このソフトスイッチングにより、ハードスイッチング制御戦略の下では制御低下を招くような故障タイプ遷移時にも安定したAUV軌道追従が確保される。多様なAUVスラスタ故障設定を用いて数値シミュレーションを実施する。結果は、提案制御がスラスタ故障にわたる滑らかな移行を提供し、スラスタ故障および故障変化の発生時にもAUV軌道追従制御を効果的に維持できることを実証している。",
+    "nextReads": [
+      {
+        "label": "Fault-Tolerant Control for Autonomous Underwater Vehicles: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Multiple-Model Adaptive Estimation and Control for Fault-Tolerant Systems (2015)",
+        "id": null
+      },
+      {
+        "label": "Simultaneous Input and State Estimation under Output Quantization (2025)",
+        "id": "2504.09711"
+      }
+    ]
+  }
+}

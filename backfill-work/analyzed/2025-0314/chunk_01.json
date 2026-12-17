@@ -1,0 +1,282 @@
+{
+  "2503.10605v1": {
+    "titleJa": "OCCUQ：3次元占有予測のための効率的な不確実性定量化の探求",
+    "domain": "image",
+    "setting": null,
+    "task": "不確実性定量化・OOD検知",
+    "taskEn": "Uncertainty & OOD Detection",
+    "proposedMethod": "OCCUQ",
+    "datasets": [],
+    "what": "自動運転における悪天候（霧など）やカメラ欠損・故障時の信頼性を確保するため、3次元占有（3D occupancy）予測モデルの認識的不確実性を効率的に推定してモデル確信度を動的に較正し、シーン単位および領域単位のOOD検知を行う手法OCCUQを提案する研究である。",
+    "whatEn": "This paper proposes OCCUQ, an efficient epistemic uncertainty quantification adaptation for 3D occupancy prediction that dynamically calibrates confidence and enables scene-level and region-level OOD detection under camera corruptions.",
+    "novel": "著者らは、これまで見過ごされていた3D占有予測のセンサー破損や悪天候下での不確実性に対し、領域固有の破損（単一カメラのみの欠陥）を模擬した評価を導入しつつ、Deep EnsemblesやMC-Dropoutを上回る効率的な認識的不確実性推定とOOD検知性能を達成した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as adapting efficient epistemic uncertainty calibration to 3D occupancy prediction, introducing single-camera region-specific corruption evaluations and outperforming Deep Ensembles and MC-Dropout in OOD detection.",
+    "method": "3D占有予測ネットワークに対して効率的な認識的不確実性推定を組み込み、未知データに対して高い不確実性値を割り当ててモデル確信度を動的に較正することで、シーン全体および単一カメラ破損など局所領域のOOD検知を実現する（OCCUQ）。",
+    "methodEn": "OCCUQ adapts epistemic uncertainty estimation to 3D occupancy prediction, dynamically calibrating confidence so unseen weather or single-camera sensor corruptions receive elevated uncertainty at scene and region levels.",
+    "validation": "霧やカメラ欠損などの多様なカメラ破損シナリオ下におけるシーンレベルおよび領域レベル評価で、Deep EnsemblesやMC-Dropoutなどの一般ベースラインより優れたOOD検知および確信度較正性能を示したと報告している。",
+    "validationEn": "Evaluated across fog and missing-camera corruption scenarios at both scene and region levels, OCCUQ is reported to outperform Deep Ensembles and MC-Dropout in OOD detection and confidence calibration.",
+    "discussion": "ベースとなる3D占有予測データセット・モデル名や具体的なAUROC・ECE数値、および車載エッジ環境における追加推論時間についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific 3D occupancy datasets, backbone names, numerical AUROC/ECE metrics, and exact runtime latency overhead are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "自動運転は生産性を大幅に向上させ、数多くの社会的利益をもたらす可能性を秘めている。これらの安全性が極めて重要なシステムにおいて頑健性を確保することは、特に車両が訓練中に遭遇しなかった可能性のある悪天候やセンサー破損の中を走行しなければならない場合に不可欠である。現行手法は敵対的条件や分布シフトから生じる不確実性を見落とすことが多く、実世界での適用性を制限している。我々は、3次元占有（3D occupancy）予測のための効率的な不確実性推定技術の適応を提案する。提案手法は認識的不確実性（epistemic uncertainty）の推定値を用いてモデルの確信度を動的に較正する。霧やカメラ欠損など様々なカメラ破損シナリオ下での評価により、我々のアプローチが未知データにより高い不確実性値を割り当てることで認識的不確実性を効果的に定量化することが実証された。単一カメラのみに影響する欠陥を模擬するために領域固有の破損を導入し、シーンレベルおよび領域レベル双方の評価を通じて知見を検証した。結果は、Deep EnsemblesやMC-Dropoutなどの一般的なベースラインと比較して、分布外（OoD）検知および確信度較正において優れた性能を示している。我々のアプローチは一貫して信頼性の高い不確実性尺度を実証しており、実世界シナリオにおける自動運転システムの頑健性向上への可能性を示している。コードおよびデータセットは https://github.com/ika-rwth-aachen/OCCUQ で公開されている。",
+    "nextReads": [
+      {
+        "label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2017)",
+        "id": null
+      },
+      {
+        "label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2016)",
+        "id": null
+      },
+      {
+        "label": "XAI-based Feature Ensemble for Enhanced Anomaly Detection in Autonomous Driving Systems (2024)",
+        "id": "2410.15405v1"
+      }
+    ]
+  },
+  "2503.10468v1": {
+    "titleJa": "OODD：動的辞書を用いたテスト時分布外検知",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "テスト時分布外検知",
+    "taskEn": "Test-Time OOD Detection",
+    "proposedMethod": "OODD",
+    "datasets": [
+      "OpenOOD",
+      "CIFAR-100"
+    ],
+    "what": "訓練時の外れ値と異なるテスト時OODサンプルに対処するため、ファインチューニングなしでテスト中に代表的なOOD特徴を優先度付きキュー辞書へ動的に蓄積・更新し、分布内（ID）データ由来の外れ値安定化とサンプリングを組み合わせて判定する手法OODDを提案する研究である。",
+    "whatEn": "This paper proposes OODD, a tuning-free test-time OOD detection method that maintains a priority-queue dynamic OOD dictionary, pairs it with informative ID inlier sampling and dual OOD stabilization, and accelerates KNN-based OOD detection.",
+    "novel": "著者らは、ファインチューニング不要でテスト時に代表的なOOD特徴を蓄積する優先度付きキュー辞書、有益なIDサンプル選択戦略、テスト初期の安定性を確保するID由来外れ値による二重安定化機構、および3倍高速化されたKNNベースOOD検知を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining a tuning-free priority-queue dynamic OOD dictionary, informative ID inlier sampling, dual OOD stabilization using ID-derived outliers for early test-time stability, and a 3x faster KNN-based detector.",
+    "method": "ファインチューニングを行わず、テスト中に代表的なOOD特徴を優先度付きキューに基づく動的辞書へ蓄積・更新し、有益なIDインライアサンプリングとIDデータ由来の生成外れ値を用いた二重安定化機構を組み合わせ、さらに最適化したKNNフレームワークで高速にOOD判定を行う（OODD）。",
+    "methodEn": "Without fine-tuning, OODD updates a priority-queue OOD feature dictionary at test time alongside informative ID inlier sampling and dual stabilization from ID-derived synthetic outliers, coupled with a 3x faster KNN-based scoring variant.",
+    "validation": "OpenOODベンチマークでの広範な実験において、CIFAR-100 Far OOD検知で最先端手法比FPR95を26.0%改善し、さらに最適化版KNNベースOOD検知枠組みが性能を維持したまま3倍の高速化を達成したと報告している。",
+    "validationEn": "Extensive experiments on the OpenOOD benchmark are reported to improve CIFAR-100 Far-OOD FPR95 by 26.0% over state-of-the-art methods while the optimized KNN variant achieves a 3x speedup.",
+    "discussion": "テスト入力ストリームに初期段階から極端に高い割合でOODサンプルまたはIDサンプルが偏って到着した場合の辞書汚染リスクや、メモリ容量の上限についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Dictionary contamination risks under skewed test-stream class arrivals and dictionary memory bounds are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "分布外（OOD）検知は深層学習モデルにとって依然として困難であり、特にテスト時のOODサンプルが訓練時の外れ値と大きく異なる場合に顕著である。我々は、ファインチューニングなしにOOD辞書を動的に維持・更新する新規テスト時OOD検知手法であるOODDを提案する。我々のアプローチは、テスト中に代表的なOOD特徴を蓄積する優先度付きキューベースの辞書を活用し、分布内（ID）サンプルに対する有益なインライア（inlier）サンプリング戦略と組み合わせている。テスト初期段階での安定した性能を確保するため、IDデータから導出された戦略的生成外れ値を活用する二重OOD安定化メカニズムを提案する。我々の知る限り、OpenOODベンチマークにおける広範な実験は、OODDが既存手法を大幅に上回ることを実証しており、CIFAR-100のFar OOD検知において最先端アプローチと比較してFPR95で26.0%の改善を達成している。さらに、検知性能を維持しつつ3倍の高速化を達成する、KNNベースOOD検知フレームワークの最適化バリアントも提示する。",
+    "nextReads": [
+      {
+        "label": "Out-of-Distribution Detection with Deep Nearest Neighbors (KNN) (2022)",
+        "id": null
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "CADRef: Robust Out-of-Distribution Detection via Class-Aware Decoupled Relative Feature Leveraging (2025)",
+        "id": "2503.00325v2"
+      }
+    ]
+  },
+  "2503.10435v3": {
+    "titleJa": "異音検知におけるドメインシフトへの対処：DCASE関連研究のレビュー",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "異音検知サーベイ",
+    "taskEn": "Anomalous Sound Detection Survey",
+    "proposedMethod": null,
+    "datasets": [
+      "DCASE"
+    ],
+    "what": "音響による機械状態監視を扱うDCASEチャレンジの文脈において、マイク種別やセンサー配置の違いなど音響ドメインシフトが微細な異常音より信号に大きく影響する課題と、少数のターゲットドメイン正常サンプルのみでのドメイン汎化に取り組む近年の異音検知研究をレビューした論文である。",
+    "whatEn": "This paper reviews recent research on domain generalization for anomalous sound detection (ASD) within DCASE machine condition monitoring challenges, addressing acoustic domain shifts (microphone or sensor placement changes) with minimal target-domain samples.",
+    "novel": "著者らは、ソースドメインの豊富なデータで学習したモデルを、極めて少数のサンプルしか得られない未知ターゲットドメインへ汎化させるという実務的かつ困難なドメイン汎化問題に焦点を絞り、DCASE関連の最新文献を体系的に整理・議論した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as systematically reviewing and discussing recent DCASE-centered literature on acoustic domain generalization when only minimal target-domain data are available.",
+    "method": "DCASEチャレンジにおける音響機械状態監視タスクを対象に、ソースドメインデータのみでの学習から少数サンプルの未知ターゲットドメインへ適応・汎化するための近年の異音検知手法を分類・解説している。",
+    "methodEn": "Focusing on DCASE acoustic condition monitoring benchmarks, the review categorizes recent domain generalization approaches designed to preserve sensitivity to subtle anomalies despite sensor and environment shifts.",
+    "validation": "DCASE関連文献のレビュー論文であり、新たな単一アルゴリズムの実験評価や数値ベンチマーク表はアブストラクトに記載されていない。",
+    "validationEn": "As a literature review of DCASE-related work, no new algorithmic experiments or quantitative benchmark tables are reported in the abstract.",
+    "discussion": "個別のドメイン汎化手法間の具体的な精度比較や、実工場環境における非定常雑音下での制約詳細はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Detailed quantitative comparisons across individual methods and constraints under non-stationary factory background noise are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "複雑な環境下で異音を検知する際の主な困難の1つは、訓練されたモデルが監視対象信号の微細な差異に対して敏感でなければならない一方で、多くの実用的応用では音響ドメインの変化に対して鈍感であることも求められる点にある。そのようなドメインシフトの例には、マイクの種類の変更や音響センサーの位置の変更が含まれ、これらは微細な異常そのものよりも音響信号にはるかに強い影響を与え得る。さらに、ユーザーは通常、比較的大量に保有している可能性のあるソースドメインデータのみを用いてモデルを訓練することを目指し、そうして訓練されたモデルが、対象ドメインの音響信号を特徴づけるごく少数のサンプルのみを提供することで未知のターゲットドメインへ良好に汎化することを期待する。本研究では、音響による機械状態監視に関するDCASEチャレンジの文脈において、異音検知のためのこのドメイン汎化問題に焦点を当てた近年の出版物をレビューし議論する。",
+    "nextReads": [
+      {
+        "label": "Description and Discussion on DCASE 2023 Challenge Task 2: First-Shot Unsupervised Anomalous Sound Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "DCASE 2024 Challenge Task 2: First-Shot Unsupervised Anomalous Sound Detection for Machine Condition Monitoring (2024)",
+        "id": null
+      },
+      {
+        "label": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2503.10255v1": {
+    "titleJa": "無線アクセス異常を検知・緩和するためのOpen-RANテストベッド",
+    "domain": "structured",
+    "setting": null,
+    "task": "無線アクセス異常検知",
+    "taskEn": "Radio-Access Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "セキュアな無線アクセスを実現するOpen Radio Access Network（O-RAN）テストベッドを提示し、異常検知に基づく無線由来攻撃の検知・緩和手法をxAppsとして実装・適用した実世界シナリオでの結果を示す論文である。",
+    "whatEn": "This paper presents an Open-RAN (O-RAN) testbed for secure radio access, discussing anomaly-detection-based methods for detecting and mitigating radio-originating attacks implemented as xApps alongside real-world illustrative results.",
+    "novel": "著者らは、O-RANテストベッド上で異常検知に基づく無線由来攻撃の検知・緩和機能を専用アプリケーション（xApps）として実装・検証した実践的なアーキテクチャおよび実世界適用例を提示した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as building an O-RAN security testbed that implements anomaly-based radio attack detection and mitigation as modular xApps with real-world illustrative demonstrations.",
+    "method": "Open-RAN（O-RAN）テストベッドを構築し、異常検知アルゴリズムに基づく無線アクセス由来攻撃の検知および緩和メカニズムをO-RANの専用アプリケーション（xApps）として組み込んで運用する。",
+    "methodEn": "Within an Open-RAN (O-RAN) testbed, anomaly-detection-based radio attack detection and mitigation methods are deployed as specialized Near-RT RIC applications (xApps).",
+    "validation": "実世界シナリオおよび実装環境へ適用した例示的結果を提示したと述べているが、具体的な使用異常検知アルゴリズム名や攻撃種別・検知精度数値はアブストラクトに記載されていない。",
+    "validationEn": "The abstract states that illustrative results in real-world scenarios and implementations are presented, without detailing specific detector algorithms, attack types, or numerical metrics.",
+    "discussion": "異常検知モデルの学習データ要件やxAppsとしての推論遅延・帯域制約、および誤検知時の無線制御への影響はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Detector training details, xApp execution latency, and operational risks of false positives in radio control are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "本論文は、セキュアな無線アクセスのためのOpen Radio Access Network（O-RAN）テストベッドを提示する。異常検知に基づく無線由来攻撃の検知および緩和手法、ならびにそれらをこのテストベッドにおいて専用アプリケーション（xApps）としていかに実装できるかを議論する。また、実世界シナリオおよび実装環境において適用されたこれら手法の例示的結果も提示する。",
+    "nextReads": [
+      {
+        "label": "Robust Intrusion Detection System with Explainable Artificial Intelligence (O-RAN) (2025)",
+        "id": "2503.05303v1"
+      },
+      {
+        "label": "Security in Open RAN (O-RAN): Threats, Challenges, and Solutions (2023)",
+        "id": null
+      },
+      {
+        "label": "Towards Zero Touch Networks: Cross-Layer Automated Security Solutions for 6G Wireless Networks (2025)",
+        "id": "2502.20627v1"
+      }
+    ]
+  },
+  "2503.10091v2": {
+    "titleJa": "G2SF-MIAD：マルチモーダル産業異常検知のための幾何誘導型スコア融合",
+    "domain": "image",
+    "setting": null,
+    "task": "マルチモーダル外観検査",
+    "taskEn": "Multimodal Anomaly Detection",
+    "proposedMethod": "G2SF",
+    "datasets": [
+      "MVTec-3D AD",
+      "Eyecandies"
+    ],
+    "what": "2D RGB画像と3D点群を併用するマルチモーダル産業異常検知において、単一モダリティのメモリバンク異常スコアを局所特徴空間の等方性ユークリッド距離として再解釈した上で、局所特徴分布に沿う方向認識型異方性距離尺度へと漸進的に学習融合する枠組みG2SFを提案する研究である。",
+    "whatEn": "This paper proposes Geometry-Guided Score Fusion (G2SF) for multimodal (2D RGB + 3D) industrial anomaly detection, reinterpreting memory-bank scores as isotropic Euclidean distances and learning an anisotropic local distance metric via a Local Scale Prediction Network (LSPN).",
+    "novel": "著者らは、メモリバンク型異常スコアの等方性ユークリッド距離としての再解釈に基づき、幾何符号化演算子とLocal Scale Prediction Network（LSPN）により方向認識型スケーリング係数を予測して異方性局所距離を学習する融合枠組みG2SFと幾何事前分布由来損失を新規性として主張している。",
+    "novelEn": "The authors claim novelty in unifying multimodal scores through an anisotropic local distance metric learned by a Local Scale Prediction Network (LSPN) with a geometric encoding operator and geometry-prior loss functions.",
+    "method": "単一モダリティのメモリバンク異常スコアを等方性ユークリッド距離として再定式化した上で、幾何符号化演算子とLocal Scale Prediction Network（LSPN）により局所特徴分布の一階構造を表す方向認識型スケーリング係数を予測して異方性局所距離尺度を学習し、幾何事前分布に基づく損失とスコア集約戦略で統合する（G2SF）。",
+    "methodEn": "G2SF reinterprets unimodal memory-bank scores as isotropic Euclidean distances and uses a geometric encoding operator with a Local Scale Prediction Network (LSPN) to predict direction-aware scaling factors, training with geometry-prior losses and score aggregation.",
+    "validation": "MVTec-3D ADおよびEyecandiesデータセットでの包括的評価により最先端の検知性能を達成し、詳細なアブレーション解析で各構成要素の寄与を検証したと報告している。",
+    "validationEn": "Comprehensive evaluations on MVTec-3D AD and Eyecandies are reported to achieve state-of-the-art detection performance, with ablation studies confirming each component's contribution.",
+    "discussion": "LSPNおよび幾何符号化演算子の学習時に必要となるデータ構成の詳細や追加推論計算量、および正確な定量的AUROC/PRO数値はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Training-data details for LSPN, runtime latency overhead, and exact numerical AUROC/PRO metrics are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "産業用品質検査は製造過程における不良品の特定によって現代の製造業で重要な役割を果たしている。3D点群または2D RGB画像のいずれかを用いる単一モダリティのアプローチは情報の不完全性に悩まされる一方、マルチモーダル異常検知はクロスモーダルデータの相補的融合を通じて有望性を示す。しかし、既存手法は単一モダリティの結果を効果的に統合し識別力を向上させる上で課題に直面している。これらの制限に対処するため、まず単一モダリティにおけるメモリバンクベースの異常スコアを局所特徴空間における等方性ユークリッド距離として再解釈する。ユークリッド計量から動的に発展させ、融合タスクの統一スコアとして異方性局所距離計量を漸進的に学習する新規のGeometry-Guided Score Fusion（G2SF）フレームワークを提案する。幾何符号化演算子を通じて、局所特徴の一次分布を特徴づける方向認識型スケーリング係数を予測する新規のLocal Scale Prediction Network（LSPN）を提案し、それにより正常パターンと異常パターンの間の識別性を高める。さらに、計量の汎化性と有効性の双方を確保するため、幾何学的事前分布から導出した専用の損失関数とスコア集約戦略を開発する。MVTec-3D ADおよびEyecandiesデータセットにおける包括的評価は提案手法の最先端の検知性能を実証しており、詳細なアブレーション分析により各コンポーネントの寄与を検証した。コードは https://github.com/ctaoaa/G2SF で公開されている。",
+    "nextReads": [
+      {
+        "label": "Multimodal Industrial Anomaly Detection via Hybrid Fusion (M3DM) (2023)",
+        "id": null
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2022)",
+        "id": null
+      },
+      {
+        "label": "MVTec 3D-AD: The MVTec 3D Anomaly Detection Dataset (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2503.10080v3": {
+    "titleJa": "ゼロショット異常検知のためのベイズ的プロンプトフロー学習",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "ゼロショット異常検知",
+    "taskEn": "Zero-Shot Anomaly Detection",
+    "proposedMethod": "Bayes-PFL",
+    "datasets": [],
+    "what": "CLIP等の視覚言語モデルを用いたゼロショット異常検知（ZSAD）で手動設計や単一形式の学習可能プロンプトが未知カテゴリへの汎化を制限する課題に対し、プロンプト空間を学習可能な確率分布としてモデル化し多様なプロンプトを生成する手法Bayes-PFLを提案する研究である。",
+    "whatEn": "This paper proposes Bayesian Prompt Flow Learning (Bayes-PFL) for zero-shot anomaly detection (ZSAD), modeling the text prompt space as a learnable probability distribution combining image-specific and image-agnostic flows alongside residual cross-modal attention.",
+    "novel": "著者らは、手作業プロンプトや無制約・単一形式の学習可能プロンプトによる意味表現不足と汎化限界を解決するため、ベイズ的視点から画像固有・画像非依存の2分布を学ぶプロンプトフローモジュールと、動的テキスト埋め込みと細粒度画像特徴を整列するRCAモジュールを導入した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in framing prompt learning as Bayesian distribution modeling via image-specific and image-agnostic prompt flows to regularize and sample diverse prompts, paired with Residual Cross-Modal Attention (RCA).",
+    "method": "プロンプトフローモジュールで画像固有分布と画像非依存分布を学習してテキストプロンプト空間を正則化し、その分布からサンプリングして多様なテキストプロンプトを生成するとともに、残差クロスモーダル注意（RCA）モジュールで動的テキスト埋め込みと細粒度画像特徴を整列させてゼロショット異常検知を行う（Bayes-PFL）。",
+    "methodEn": "Bayes-PFL learns image-specific and image-agnostic probability distributions via a prompt flow module to sample diverse text prompts, and aligns dynamic text embeddings with fine-grained visual features via a Residual Cross-Model Attention (RCA) module.",
+    "validation": "15の産業および医用画像データセットにおける広範な実験で、提案手法の優れたゼロショット異常検知性能を実証したと報告している。",
+    "validationEn": "Extensive experiments across 15 industrial and medical datasets are reported to demonstrate superior zero-shot anomaly detection performance.",
+    "discussion": "15の産業・医用データセットの具体名や補助訓練データの設定、プロンプト分布からのサンプリング回数と推論速度のトレードオフ、および定量数値はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific names of the 15 datasets, auxiliary training-set assumptions, sampling-count runtime trade-offs, and numerical AUROC/PRO results are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "近年、視覚言語モデル（例：CLIP）はゼロショット異常検知（ZSAD）において顕著な性能を実証している。訓練中に補助データを活用することで、これらのモデルは産業製品表面の欠陥検出や臓器組織内の腫瘍特定など、対象データセット上で直接クロス・カテゴリ異常検知を実行できる。既存アプローチは典型的に、手動設計または学習可能プロンプトベクトルの最適化のいずれかを通じてテキストプロンプトを構築している。しかし、これらの手法はいくつかの課題に直面している。1) 手作りプロンプトは広範な専門知識と試行錯誤を必要とする、2) 単一形式の学習可能プロンプトは複雑な異常意味論を捉えることに苦戦する、3) 無制約なプロンプト空間は未知カテゴリへの汎化を制限する。これらの問題に対処するため、我々はベイズ的視点からプロンプト空間を学習可能な確率分布としてモデル化するBayesian Prompt Flow Learning（Bayes-PFL）を提案する。具体的には、画像固有分布および画像非依存分布の双方を学習するようプロンプトフローモジュールが設計され、これらを共同利用してテキストプロンプト空間を正則化し、未知カテゴリに対するモデルの汎化性を向上させる。その後、学習されたこれらの分布からサンプリングを行って多様なテキストプロンプトを生成し、プロンプト空間を効果的に網羅する。さらに、動的テキスト埋め込みと細粒度画像特徴をより良く整列させるため、残差クロスモデル注意（RCA）モジュールを導入する。15の産業および医用データセットにわたる広範な実験は、提案手法の優れた性能を実証している。コードは https://github.com/xiaozhen228/Bayes-PFL で公開されている。",
+    "nextReads": [
+      {
+        "label": "AnomalyCLIP: Object-Agnostic Prompt Learning for Zero-shot Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "PA-CLIP: Enhancing Zero-Shot Anomaly Detection through Pseudo-Anomaly Awareness (2025)",
+        "id": "2503.01292v1"
+      },
+      {
+        "label": "AA-CLIP: Enhancing Zero-shot Anomaly Detection via Anomaly-Aware CLIP (2025)",
+        "id": "2503.06661v1"
+      }
+    ]
+  },
+  "2503.10058v1": {
+    "titleJa": "モバイル取引におけるアンチマネーロンダリングのための深層学習アプローチ：レビュー、フレームワーク、および方向性",
+    "domain": "structured",
+    "setting": null,
+    "task": "マネーロンダリング検知",
+    "taskEn": "Anti-Money Laundering",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IoT決済端末やデジタル通貨を含む異種モバイル決済ネットワーク上のアンチマネーロンダリング（AML）に向けた深層学習技術の包括的レビューを行うとともに、データ規制下でも最小権限原則・AMLレッドフラッグ規定・口座プロファイリングを統合して不正検知を行う新フレームワークを提示する研究である。",
+    "whatEn": "This paper comprehensively reviews deep learning solutions and privacy/data-availability challenges for Anti-Money Laundering (AML) on mobile and FinTech IoT payment networks, and proposes a least-privilege framework integrating AML red flags and account profiling.",
+    "novel": "著者らは、既存のAMLサーベイでは手薄だった高度な深層学習技術とデータ規制・プライバシー制約の双方を深く掘り下げたレビューに加え、最小権限の原則・体系化したAMLレッドフラッグ・アカウントプロファイリングを機械学習と統合する新規AMLフレームワークを提案した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as filling the deep-learning gap in AML surveys and proposing a least-privilege framework combining ML with codified AML red flags and account profiling under data constraints.",
+    "method": "モバイル決済・FinTech IoT上のAMLに関する深層学習手法を網羅的にサーベイするとともに、最小権限原則のもとで機械学習、成文化したAMLレッドフラッグ、および予測に文脈を与える口座プロファイリングを統合して限定データ環境下の不正検知を行うフレームワークを設計している。",
+    "methodEn": "Alongside a comprehensive deep learning survey for AML, the proposed framework applies the least-privilege principle by integrating ML models, codified AML red flags, and account profiling for contextual predictions.",
+    "validation": "アブストラクトが末尾省略されている箇所もあるが、レビューおよび概念フレームワーク提示が主体であり、具体的なデータセット名や定量ベンチマーク数値はアブストラクトに明記されていない。",
+    "validationEn": "Primarily a review and framework proposal (with the abstract ending mid-description), no specific benchmark datasets or quantitative metrics are reported in the provided abstract.",
+    "discussion": "アブストラクト内で機微な金融データに伴うプライバシー懸念、データ規制による限定データ可用性、および複雑な取引パターンによる高い偽陽性率が課題として論じられており、提案フレームワークの定量評価は記載されていない。",
+    "discussionEn": "The abstract explicitly highlights challenges of financial data privacy, regulatory data scarcity, and elevated false positives across heterogeneous mobile networks, while omitting empirical evaluation details.",
+    "abstractJa": "マネーロンダリングは不正資金の出所を隠蔽する金融犯罪であり、政府や組織によるアンチマネーロンダリング（AML）方針の策定と施行を必要としている。モバイル決済プラットフォームおよびスマートIoTデバイスの普及は、AML調査を著しく複雑化させてきた。決済ネットワークがより相互接続されるにつれ、デジタル通貨、暗号資産、口座ベース決済など異なる事業者による異種決済システム上の大量の取引データを処理するための効率的なリアルタイム検知への需要が高まっている。これらモバイル決済ネットワークの多くは接続デバイスによって支えられており、その多くは常にデータを生成するFinTech領域のIoTデバイスとみなされる。さらに、これらネットワーク横断の取引パターンの複雑さと予測不能性の増大が、偽陽性の発生率上昇に寄与している。機械学習ソリューションは検知効率を高める可能性を秘めているものの、AMLへの適用は機微な金融データに結びつくプライバシー懸念への対処や、データ規制に起因する限られたデータ可用性という実世界制約の管理といった特有の課題に直面する。AML文献における既存のサーベイはマネーロンダリング検知のための機械学習アプローチを広く概観しているが、大きな可能性を持つ新興分野である高度な深層学習技術についての深い探求を欠いていることが多い。このギャップに対処するため、本論文では深層学習ソリューションおよびAMLでの利用に伴う課題について包括的なレビューを実施する。さらに、機械学習技術を統合し、AMLのレッドフラッグ（警戒指標）を成文化し、予測に文脈を与えるアカウントプロファイリングを採用することで最小権限の原則を適用し、限られたデータ可用性の下でも効果的な不正検知を可能にする新規フレームワークを提案する……。",
+    "nextReads": [
+      {
+        "label": "Graph Neural Networks for Financial Fraud Detection: A Review (2024)",
+        "id": "2411.05815v2"
+      },
+      {
+        "label": "Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics (2019)",
+        "id": null
+      },
+      {
+        "label": "Perseus: Tracing the Masterminds Behind Cryptocurrency Pump-and-Dump Schemes (2025)",
+        "id": "2503.01686v1"
+      }
+    ]
+  },
+  "2503.09370v1": {
+    "titleJa": "知識統合による医用画像検索の再検討",
+    "domain": "image",
+    "setting": null,
+    "task": "医用画像検索・OOD検知",
+    "taskEn": "Medical Image Retrieval & OOD",
+    "proposedMethod": "DaRF / SCH",
+    "datasets": [],
+    "what": "医用画像検索における外部OODクエリや敵対的攻撃への脆弱性を改善するため、浅層・深層表現を適応統合する深度認識表現融合（DaRF）と画像フィンガープリントを取り入れた構造認識対照ハッシング（SCH）による知識統合手法を提案する研究である。",
+    "whatEn": "This paper proposes knowledge consolidation for medical image retrieval and OOD detection via Depth-aware Representation Fusion (DaRF) and Structure-aware Contrastive Hashing (SCH), complemented by content-guided ranking.",
+    "novel": "著者らは、ボトルネック特徴や分類的対照ハッシングのみに依存する従来法に対し、浅層と深層の特徴を融合するDaRFおよび画像フィンガープリントで正負ペア適応性を高めるSCHを導入して、検索精度向上と同時に外部OODクエリ認識を強化した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating hierarchical features via Depth-aware Representation Fusion (DaRF) and image-fingerprint-aware Structure-aware Contrastive Hashing (SCH), plus content-guided ranking to simultaneously improve retrieval and OOD sample recognition.",
+    "method": "浅層表現と深層表現を融合特徴へと適応統合する深度認識表現融合（DaRF）と、画像フィンガープリントを組み込んで正負ペアの適応性を高める構造認識対照ハッシング（SCH）により生成した混合特徴を用いてOOD検知と内容ベース検索・順位付けを行う。",
+    "methodEn": "DaRF adaptively fuses shallow and deep features into blended representations, while SCH incorporates image fingerprints into contrastive hashing, supporting content-guided ranking and external OOD query recognition.",
+    "validation": "包括的評価によりOODサンプルを効果的に認識しつつ既存手法を有意（p<0.05）に上回り、特に解剖学的放射線データセットで平均適合率（mAP）を5.6〜38.9%向上させたと報告している。",
+    "validationEn": "Comprehensive assessments are reported to effectively recognize OOD samples and significantly outperform existing retrieval methods (p<0.05), achieving 5.6–38.9% mAP gains on an anatomical radiology dataset.",
+    "discussion": "使用された解剖学的放射線データセットの具体名、敵対的攻撃に対する詳細な定量耐性、およびOOD検知単体でのAUROC・FPR95数値はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific radiology dataset names, quantitative OOD AUROC/FPR95 figures, and adversarial attack evaluations are omitted from the abstract, which does not explicitly state limitations.",
+    "abstractJa": "人工知能とデジタル医療がヘルスケアシステムへますます浸透するにつれ、倫理的で安全かつ効果的な実装を確保するための堅牢なガバナンス枠組みが不可欠となっている。この文脈において、医用画像検索は臨床データ管理の重要な構成要素となり、意思決定や患者情報の保護において極めて重要な役割を果たしている。既存手法は通常、ボトルネック特徴を用いてハッシュ関数を学習するため、混合埋め込み（blended embeddings）から代表的なハッシュコードを生成できない。対照ハッシングは優れた性能を示してきたものの、現行アプローチは画像検索を分類タスクとして扱い、カテゴリラベルを用いて正例／負例ペアを作成することが多い。さらに、多くの手法はモデルが外部の分布外（OOD）クエリや敵対的攻撃に遭遇した際のOOD問題に対処できていない。本研究では、階層的特徴と最適化関数の知識を統合する新規手法を提案する。我々は深度認識表現融合（DaRF）および構造認識対照ハッシング（SCH）を導入することで知識統合を定式化する。DaRFは浅層表現と深層表現を混合特徴へと適応的に統合し、SCHは正例／負例ペアリングの適応性を高めるために画像フィンガープリントを組み込む。これらの混合特徴はOOD検知およびコンテンツベース推薦をさらに促進し、安全なAI駆動ヘルスケア環境に貢献する。さらに、検索結果の頑健性と再現性を向上させるためのコンテンツ誘導型ランキングを提示する。包括的評価により、提案手法はOODサンプルを効果的に認識でき、医用画像検索において既存アプローチを大幅に上回ることが実証された（p<0.05）。特に、解剖学的放射線学データセットにおいて平均適合率（mAP）で5.6〜38.9%の改善を達成している。",
+    "nextReads": [
+      {
+        "label": "Supervised Contrastive Learning (2020)",
+        "id": null
+      },
+      {
+        "label": "Delving into Out-of-Distribution Detection with Medical Vision-Language Models (2025)",
+        "id": "2503.01020v1"
+      },
+      {
+        "label": "Deep Hashing for Medical Image Retrieval: A Survey (2022)",
+        "id": null
+      }
+    ]
+  }
+}

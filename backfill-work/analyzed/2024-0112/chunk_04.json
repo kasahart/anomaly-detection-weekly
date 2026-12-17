@@ -1,0 +1,246 @@
+{
+  "2401.03322v1": {
+    "titleJa": "教師なしオンライン異常検知のためのアテンションとオートエンコーダのハイブリッドモデル",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "オンライン異常検知",
+    "taskEn": "Online Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "時系列の教師なしオンライン異常検知に向けて、局所構造パターンを捉えるオートエンコーダ（AE）と長期特徴を学習するアテンションモデルを統合したハイブリッドモデルを提案している。",
+    "whatEn": "This paper introduces a hybrid attention and autoencoder model for unsupervised online time series anomaly detection, capturing both local patterns and long-term temporal features.",
+    "novel": "著者らは、時系列異常検知においてアテンション機構とAEを初めて組み合わせた点、および検証データセットに依存せず誤差の1次統計モーメントを解析して精度を高める代替閾値手法を導入した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining attention and autoencoders for latent-window prediction in TSAD and proposing a validation-free thresholding alternative based on the first statistical moment of errors.",
+    "method": "AEが短い埋め込みで局所的構造パターンを捉える一方、位置符号化を備え並列計算可能なアテンションモデルがAEの潜在空間上で次時間ステップウィンドウを予測し、検証セット閾値または誤差の1次統計モーメント解析により異常判定する。",
+    "methodEn": "An autoencoder encodes local patterns into short embeddings while a modified Transformer-like attention model predicts the next time-step window in latent space, scored using either a validation threshold or first statistical moment error analysis.",
+    "validation": "多様な実世界ベンチマークデータセットでの評価と他の確立されたモデルとの比較により、異常検知における有効性が確認されたと報告されている。",
+    "validationEn": "Evaluations on diverse real-world benchmark datasets against well-established models are reported to confirm effectiveness in anomaly detection.",
+    "discussion": "アブストラクトには具体的な制約事項や個別ベンチマーク名の記載はないが、推論として計算時間・メモリ制約のあるエッジ機器でのオンライン推論レイテンシの詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark names, or quantitative metrics; inference latency under edge resource constraints is not specified.",
+    "abstractJa": "本論文は、時系列における教師なしオンライン異常検知のための、アテンションとオートエンコーダ（AE）のハイブリッドモデルを導入する。オートエンコーダが短い埋め込み表現の中で局所的な構造パターンを捉える一方で、アテンションモデルは位置符号化を用いた並列計算を容易にしながら長期的な特徴を学習する。そのアプローチにおいて独自である我々の提案ハイブリッドモデルは、時系列異常検知において初めてアテンションとオートエンコーダを組み合わせたものである。本モデルは、オートエンコーダの潜在空間において次のタイムステップウィンドウを予測するために主要なアーキテクチャ変更を施した、深層Transformerモデルに類似するアテンションベース機構を採用している。本モデルは異常検知のために検証データセットからの閾値を利用するとともに、誤差の1次統計モーメントの分析に基づく代替手法を導入し、検証データセットに依存することなく精度を向上させている。多様な実世界ベンチマークデータセット上での評価および他の確立されたモデルとの比較により、異常検知における提案モデルの有効性が確認されている。",
+    "nextReads": [
+      {
+        "label": "TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data (2022)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      },
+      {
+        "label": "METER: A Dynamic Concept Adaptation Framework for Online Anomaly Detection (2023)",
+        "id": "2312.16831v1"
+      }
+    ]
+  },
+  "2401.03246v1": {
+    "titleJa": "SeqNAS：イベント系列分類のためのニューラルアーキテクチャ探索",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "イベント分類",
+    "taskEn": "Event Classification",
+    "proposedMethod": "SeqNAS",
+    "datasets": [],
+    "what": "不正検知や故障診断など多くの産業応用で用いられる不規則タイムスタンプ付きイベント系列データの分類に向けて、専用のニューラルアーキテクチャ探索（NAS）アルゴリズムSeqNASを提案している。",
+    "whatEn": "This paper introduces SeqNAS, a Neural Architecture Search (NAS) algorithm tailored to event sequence classification for industrial tasks including fraud detection and fault diagnosis.",
+    "novel": "著者らは、従来のNASが画像・テキスト・等間隔時系列に限られていたのに対し、カテゴリ変数と実数値・不規則時刻を含むイベント系列向けにマルチヘッド自己注意・畳み込み・再帰セルを含む探索空間と知識蒸留付き逐次ベイズ最適化を導入した点を主張している。",
+    "novelEn": "The authors claim novelty in extending NAS beyond images, text, and regular time series to irregular categorical-and-numeric event sequences using sequential Bayesian Optimization with teacher-ensemble knowledge distillation.",
+    "method": "マルチヘッド自己注意、畳み込み、および再帰セルを組み合わせた表現力豊かな探索空間を構築し、逐次ベイズ最適化で探索を実行するとともに、過去に学習したモデル群を教師アンサンブルとして知識蒸留を強化する。",
+    "methodEn": "SeqNAS defines a search space over multi-head self-attention, convolutions, and recurrent cells, searching via sequential Bayesian Optimization augmented with knowledge distillation from ensembles of previously trained models.",
+    "validation": "最先端のNAS手法および系列分類に適した代表的なアーキテクチャを上回る性能を示したと報告されている。",
+    "validationEn": "SeqNAS is reported to surpass state-of-the-art NAS methods and popular sequence classification architectures.",
+    "discussion": "アブストラクトには具体的な制約事項や個別ベンチマーク名の記載はないが、推論としてNAS探索プロセス自体に相応の計算資源と探索時間を要する点が考えられる。",
+    "discussionEn": "The abstract does not explicitly state limitations or named datasets; by inference, architecture search itself incurs non-trivial search compute.",
+    "abstractJa": "ニューラルアーキテクチャ探索（NAS）手法は、最小限の人的介入で高品質なタスク特化型ソリューションを得るために様々な産業で広く利用されている。イベント系列は、解約予測、顧客セグメンテーション、不正検知、故障診断などを含む多様な産業アプリケーションで広く活用されている。このようなデータは不規則なタイムスタンプを伴うカテゴリ成分と実数値成分から構成される。NAS手法の有用性にもかかわらず、従来のアプローチは画像、テキスト、あるいは時系列といった他のドメインにのみ適用されてきた。本研究は、イベント系列分類のために特別に設計された新しいNASアルゴリズムSeqNASを導入することでこの制約に対処する。我々は、マルチヘッド自己注意、畳み込み、および再帰セルなどイベント系列分類で一般的に用いられる構成要素を活用した、シンプルでありながら表現力の高い探索空間を開発する。探索を実行するために逐次ベイズ最適化を採用し、知識蒸留を強化するために過去に学習したモデル群を教師のアンサンブルとして利用する。本研究の結果として、本手法が最先端のNAS手法および系列分類に適した一般的なアーキテクチャを上回り、様々な産業アプリケーションに対して大きな可能性を秘めていることを実証する。",
+    "nextReads": [
+      {
+        "label": "DARTS: Differentiable Architecture Search (2019)",
+        "id": null
+      },
+      {
+        "label": "Generative Pretraining at Scale: Transformer-Based Encoding of Transactional Behavior for Fraud Detection (2023)",
+        "id": "2312.14406v1"
+      },
+      {
+        "label": "Neural Architecture Search: A Survey (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2401.03152v1": {
+    "titleJa": "Stable Diffusionを用いた産業データの制御可能な画像合成",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "大規模なアノテーション付きデータ収集が困難な産業用外観検査・欠陥検出に向けて、汎用事前学習済み生成モデル（Stable Diffusion）を再利用し、指定した幾何形状と位置の欠陥を含む自己ラベル付き産業画像を生成する手法を提案している。",
+    "whatEn": "This paper proposes reusing pretrained Stable Diffusion on small industrial datasets to synthesize self-labeled defective images with specified defect geometry and location for defect detection and segmentation.",
+    "novel": "著者らは、少量の産業データしか存在しない環境でも汎用事前学習済み生成モデルに新概念を学習させたうえで条件付け生成を行わせ、所定のトポロジー特性と任意の位置・形状の欠陥を持つ自己ラベル付き画像を作成できる点を主張している。",
+    "novelEn": "The authors claim novelty in adapting general-purpose pretrained generative models to tiny industrial datasets and conditioning synthesis to generate self-labeled images satisfying topological constraints with controlled defect geometry and placement.",
+    "method": "第1段階で事前学習済み生成モデルに産業データの新概念（新規データ分布）を学習させ、第2段階で所定のトポロジー特性と指定された幾何形状・位置の欠陥を生成するように条件付けを学習させて自己ラベル付き欠陥画像を生成する。",
+    "methodEn": "First, a pretrained generative model learns the target industrial data concept; second, it is trained to condition generation on topological structure as well as desired defect geometry and location to produce self-labeled defective samples.",
+    "validation": "生成した合成データセットを用いて実産業ユースケース向けの亀裂セグメンテーションモデルを最適化し、利用可能な実データが少量の場合に複数の評価指標で大幅な性能向上を確認したと報告されている。",
+    "validationEn": "Optimizing a crack segmentor with the synthetic data in a real industrial use case is reported to yield considerable performance gains across multiple metrics when real data is scarce.",
+    "discussion": "アブストラクトには具体的な制約事項や数値指標の記載はないが、推論として対象欠陥のジオメトリやトポロジーの条件付け指定に一定のドメイン設計が必要になる点や、極めて微細な欠陥での再現精度が課題となり得る。",
+    "discussionEn": "The abstract does not explicitly state limitations or exact numerical scores; by inference, specifying topological and geometric conditioning for complex defect types requires domain-specific design.",
+    "abstractJa": "欠陥検出およびセグメンテーションを実行する教師あり深層ニューラルネットワークの学習には大規模な完全アノテーション付きデータセットが必要であるが、産業環境では入手が困難あるいは不可能なことさえある。生成AIは小規模な産業データセットを人工的に拡張する機会を提供し、それにより産業界における最先端の教師ありアプローチの利用を可能にする。残念ながら、優れた生成モデル自体も学習に大量のデータを必要とする一方、産業データセットは往々にして極めて小規模である。ここで我々は、汎用的な事前学習済み生成モデルを産業データ上で再利用し、最終的に自己ラベル付き欠陥画像の生成を可能にする新しいアプローチを提案する。第一に、新しいデータ分布を伴う新概念をモデルに学習させる。次に、生成プロセスを条件付けるよう強制的に学習させ、明確に定義されたトポロジー特性を満たし、かつ指定された幾何形状および位置に欠陥を示す産業画像を生成させる。我々のアプローチの利点を強調するため、合成データセットを用いて実産業ユースケース向けの亀裂セグメンタ（crack segmentor）を最適化する。利用可能なデータが少量の場合、複数の指標において大幅な性能向上が観察され、本番環境における本手法の可能性が示された。",
+    "nextReads": [
+      {
+        "label": "Adding Conditional Control to Text-to-Image Diffusion Models (2023)",
+        "id": null
+      },
+      {
+        "label": "DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation (2023)",
+        "id": null
+      },
+      {
+        "label": "Defect-GAN: High-Fidelity Defect Synthesis for Automated Defect Inspection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2401.03151v2": {
+    "titleJa": "ログ異常検知のためのDQNを用いた半教師あり学習",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "ログ異常検知",
+    "taskEn": "Log Anomaly Detection",
+    "proposedMethod": "DQNLog",
+    "datasets": [],
+    "what": "ログ異常検知におけるラベルなしデータの活用不足や正常・異常クラス不均衡、高い誤検知・見逃し率に対処するため、深層強化学習（DQN）を統合した半教師ありログ異常検知手法DQNLogを提案している。",
+    "whatEn": "This paper proposes DQNLog, a semi-supervised log anomaly detection method integrating Deep Q-Networks (DQN) to leverage scarce labeled logs alongside large-scale unlabeled log data.",
+    "novel": "著者らは、多数派クラスへの偏りを抑えて意味的に類似した異常を捉えるコサイン類似度ベースの異常指向状態遷移関数、ラベル付き・ラベルなし双方の異常探索を促す結合報酬関数、および事前知識保持のための正則化項を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a cosine-similarity-based anomaly-biased state transition function, a joint reward encouraging exploration of both labeled and unlabeled anomalies, and a loss regularization term preserving prior normal trajectory knowledge.",
+    "method": "少量のラベル付きデータと大規模ラベルなしデータを活用するDQN枠組みにおいて、コサイン類似度に基づく異常指向の状態遷移関数、ラベル付き異常の利用とラベルなし異常の探索を促す結合報酬関数、および正常軌道からの逸脱を防ぐ正則化項を導入する。",
+    "methodEn": "DQNLog uses an anomaly-biased cosine-similarity state transition function, a joint reward balancing labeled anomaly exploitation and unlabeled anomaly exploration, and a regularization term in the loss to prevent drifting from normal trajectories.",
+    "validation": "広く使われている3つのデータセットで評価し、大規模ラベルなしデータを効果的に活用して全実験データセットで有望な結果を達成したと報告されている。",
+    "validationEn": "Evaluated on three widely used datasets, DQNLog is reported to effectively utilize large-scale unlabeled data and achieve promising results across all datasets.",
+    "discussion": "アブストラクトには具体的な制約事項や個別データセット名・定量指標の記載はないが、推論として強化学習ベースの学習安定性や計算時間に関する詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, dataset names, or numerical scores; training stability and runtime overhead of RL updates are not detailed.",
+    "abstractJa": "ログ異常検知は現代のソフトウェアシステムのセキュリティと保守において極めて重要な要素であり、システム監視、運用、およびトラブルシューティングのための重要な支援と基盤として機能する。これにより運用担当者は問題のタイムリーな特定と解決が可能となる。しかし、現在のログ異常検知手法は、ラベルなしデータの活用不足、正常クラスと異常クラスのデータ間の不均衡、および高い偽陽性率と偽陰性率といった課題に依然として直面しており、異常認識における有効性が不十分となっている。本研究では、少量のラベル付きデータと大規模なラベルなしデータを活用することで異常検知性能を高めるため深層強化学習を統合した、DQNLogと名付けた半教師ありログ異常検知手法を提案する。不均衡データとラベリング不足の問題に対処するため、多数派クラスに偏るのではなく意味的に類似した異常を捉えることを目指し、コサイン類似度に基づいて異常側にバイアスをかけた状態遷移関数を設計する。モデルの異常学習能力を高めるため、モデルがラベル付き異常を利用しつつラベルなし異常を探索することを促し、それによって偽陽性と偽陰性を削減する結合報酬関数を考案する。さらに、誤推定によりモデルが正常な軌道から逸脱するのを防ぐため、更新中にモデルが事前知識を確実に保持できるよう損失関数に正則化項を導入する。広く使用されている3つのデータセット上でDQNLogを評価し、大規模なラベルなしデータを効果的に活用してすべての実験データセットで有望な結果を達成する能力を実証した。",
+    "nextReads": [
+      {
+        "label": "Deep Anomaly Detection with Deviation Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "LogFormer: A Pre-train and Tuning Pipeline for Log Anomaly Detection (2024)",
+        "id": "2401.04749v1"
+      },
+      {
+        "label": "Progressing from Anomaly Detection to Automated Log Labeling and Pioneering Root Cause Analysis (2023)",
+        "id": "2312.14748v1"
+      }
+    ]
+  },
+  "2401.03145v2": {
+    "titleJa": "3D産業異常検知のための自己教師あり特徴適応",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "LSFA",
+    "datasets": [
+      "MVTec-3D AD",
+      "Eyecandies"
+    ],
+    "what": "2D RGB画像のみでは捉えにくい幾何学的表面異常を検出するため、大規模視覚データで事前学習されたマルチモーダル特徴のドメインギャップを解消する局所・大域自己教師あり特徴適応手法（LSFA）を提案している。",
+    "whatEn": "This paper proposes Local-to-global Self-supervised Feature Adaptation (LSFA) for multi-modal 3D industrial anomaly detection to bridge the domain gap of pretrained ImageNet feature backbones.",
+    "novel": "著者らは、ImageNet等の事前学習モデルをそのまま特徴データベースに用いるとドメインギャップにより微細欠陥の見逃しや正常特徴の誤認が生じることを経験的に示し、局所から大域の視点でモーダル内適応とクロスモーダル整合を同時に最適化するアダプタ微調整法を新規性として主張している。",
+    "novelEn": "The authors show empirically that frozen ImageNet features suffer from domain gaps on 3D industrial data, and claim novelty in optimizing both intra-modal adaptation and cross-modal alignment from a local-to-global perspective via self-supervised adaptor fine-tuning.",
+    "method": "マルチモーダル特徴抽出器のアダプタに対し、局所から大域の視点でモーダル内適応（intra-modal adaptation）とクロスモーダル整合（cross-modal alignment）を自己教師あり学習によって最適化し、異常検知向けのタスク指向表現を獲得する。",
+    "methodEn": "LSFA fine-tunes adaptors using self-supervised learning to jointly optimize intra-modal adaptation and cross-modal alignment from local to global scales, yielding consistent task-oriented 2D/3D representations.",
+    "validation": "MVTec-3D ADおよびEyecandiesデータセットにおける広範な実験で既存SOTA手法を大きく上回り、MVTec-3DではI-AUROC 97.1%（従来SOTA比+3.4%）を達成したと報告されている。",
+    "validationEn": "Extensive experiments on MVTec-3D AD and Eyecandies are reported to outperform prior SOTA methods, achieving 97.1% I-AUROC on MVTec-3D (+3.4% over previous SOTA).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、推論として事前学習済み2Dバックボーンとマルチモーダル（RGB+3D点群/深度）入力を前提とするため、データ取得環境やアダプタ学習コストが適用条件となり得る。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, the method assumes availability of aligned RGB and 3D sensory data alongside pretrained backbones.",
+    "abstractJa": "産業異常検知は一般に、正常な学習サンプルのみを用いて欠陥を特定することを目的とした教師なしタスクとして扱われる。近年、数多くの2D異常検知手法が提案され有望な結果を収めているものの、入力として2D RGBデータのみを用いることは知覚しにくい幾何学的な表面異常を識別する上で十分ではない。そのため本研究では、マルチモーダル異常検知に焦点を当てる。具体的には、特徴データベースを構築するためにImageNetのような大規模視覚データセットで事前学習されたモデルを利用しようとした初期のマルチモーダルアプローチを調査する。そして、これらの事前学習済みモデルを直接使用することは最適ではなく、微細な欠陥の検出に失敗したり、異常特徴を正常特徴と誤認したりする可能性があることを経験的に見出した。これは、ターゲットの産業データとソースデータの間のドメインギャップに起因すると考えられる。この問題に対し、我々はアダプタをファインチューニングして異常検知に向けたタスク指向の表現を学習する、Local-to-global Self-supervised Feature Adaptation（LSFA）手法を提案する。推論段階での表現品質と一貫性を確保するため、LSFAではモーダル内適応およびクロスモーダル整合の双方が局所から大域への視点から最適化される。広範な実験により、本手法は特徴埋め込みベースのアプローチに大幅な性能向上をもたらすだけでなく、MVTec-3D ADおよびEyecandiesの両データセットにおいて従来の最先端（SoTA）手法を顕著に上回ることが実証された。例えば、LSFAはMVTec-3DにおいてI-AUROC 97.1%を達成し、従来のSoTAを+3.4%上回っている。",
+    "nextReads": [
+      {
+        "label": "Towards Multimodal 3D Industrial Anomaly Detection via Memory Banks (2023)",
+        "id": null
+      },
+      {
+        "label": "MVTec 3D-AD: A Comprehensive Real-World Dataset for Unsupervised 3D Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Eyecandies: A Dataset for Unsupervised Multimodal Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2401.02611v1": {
+    "titleJa": "MOODv2：分布外検知のためのマスク画像モデリング",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "MOODv2",
+    "datasets": [
+      "ImageNet",
+      "CIFAR-10"
+    ],
+    "what": "識別ベースの事前学習がショートカット学習を招きOOD検知性能を制約する問題に対し、マスク画像モデリング（MIM）を事前学習タスクとして活用するOOD検知フレームワークMOODv2を提案している。",
+    "whatEn": "This paper proposes MOODv2, an out-of-distribution (OOD) detection framework leveraging Masked Image Modeling (MIM) pretraining to acquire robust in-distribution representations free from recognition shortcut learning.",
+    "novel": "著者らは、異なる事前学習タスクと多様なOODスコア関数の包括的分析を通じて、再構成ベースの事前学習表現がスコア関数間の性能差を縮め、単純なスコア関数でも複雑な手法に匹敵する性能を引き出せることを見出した点を主張している。",
+    "novelEn": "The authors highlight their empirical finding that reconstruction-based pretraining (MIM) yields representations that significantly improve OOD detection and narrow the gap across OOD score functions, making even simple scorers competitive.",
+    "method": "分布内（ID）データ表現の獲得に認識ベース手法ではなくマスク画像モデリング（Masked Image Modeling）のプレテキストタスクを採用し、得られた再構成ベース表現上でOODスコア関数を適用する。",
+    "methodEn": "MOODv2 adopts Masked Image Modeling as a reconstruction-based pretraining pretext task to avoid shortcut learning, enabling simple and complex OOD score functions alike to separate ID from OOD samples.",
+    "validation": "ImageNetにおいてAUROCを14.30%向上させて95.68%を達成し、CIFAR-10では99.98%を達成したと報告されている。",
+    "validationEn": "MOODv2 is reported to boost ImageNet AUROC by 14.30% to 95.68% and achieve 99.98% AUROC on CIFAR-10.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、推論として大規模なマスク画像モデリング事前学習の計算コストや、ID分類精度との両立・ファインチューニング条件の詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; pretraining compute requirements and downstream ID classification trade-offs are not detailed in the abstract.",
+    "abstractJa": "効果的な分布外（OOD）検知の要諦は、OODサンプルとは明確に区別される頑健な分布内（ID）表現を獲得することにある。従来手法は主にこの目的のために認識ベースの技術に依存してきたが、それらはしばしばショートカット学習を招き、包括的な表現を欠いていた。我々の研究では、異なる事前学習タスクを探求し、様々なOODスコア関数を適用する包括的な分析を実施した。その結果、再構成を通じて事前学習された特徴表現が顕著な向上をもたらし、様々なスコア関数間の性能ギャップを縮小させることが明らかになった。これは、再構成ベースのプレテキストタスクを活用すれば、単純なスコア関数であっても複雑なスコア関数に匹敵し得ることを示唆している。再構成ベースのプレテキストタスクは様々なスコア関数によく適応する。そのため、さらなる拡張の有望な可能性を秘めている。我々のOOD検知フレームワークであるMOODv2は、マスク画像モデリング（masked image modeling）のプレテキストタスクを採用している。特別な工夫なしに、MOODv2はImageNetにおけるAUROCを14.30%印象的に向上させて95.68%を達成し、CIFAR-10では99.98%を達成している。",
+    "nextReads": [
+      {
+        "label": "Masked Autoencoders Are Scalable Vision Learners (2022)",
+        "id": null
+      },
+      {
+        "label": "GROOD: GRadient-Aware Out-of-Distribution Detection (2023)",
+        "id": "2312.14427v3"
+      },
+      {
+        "label": "How to Overcome Curse-of-Dimensionality for Out-of-Distribution Detection? (2023)",
+        "id": "2312.14452v1"
+      }
+    ]
+  },
+  "2401.02523v1": {
+    "titleJa": "スマートデジタルツインのための画像ベース深層学習：レビュー",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "物理システムの挙動を継続的なデータ同化で複製・予測し、予知保全や異常検知、最適化を実現する画像ベース・スマートデジタルツイン（SDT）における深層学習アプローチと課題をレビューしている。",
+    "whatEn": "This review surveys image-based deep learning approaches, challenges, and future directions for Smart Digital Twins (SDTs) applied to predictive maintenance, anomaly detection, and system optimization.",
+    "novel": "著者らは、医療・工学・教育などの多様な分野における画像ベースSDTの開発手法と、データ取得・処理・解釈の課題、さらには生成モデル、マルチモーダルDL、5G・エッジ・IoT統合の将来展望を体系的に整理している。",
+    "novelEn": "The authors organize approaches and challenges—spanning data acquisition, processing, and interpretation—for image-based SDTs alongside future directions involving generative augmentation, multimodal DL, 5G, edge computing, and IoT.",
+    "method": "物理システムから画像データを継続的に同化する画像ベース・スマートデジタルツインの設計・実装に関わる深層学習手法、課題、および生成AIやIoT等との統合可能性を文献レビューとして概観する。",
+    "methodEn": "As a literature review, the paper examines DL architectures, continual image assimilation pipelines, implementation challenges, and integration opportunities with generative models, multimodal learning, 5G, edge computing, and IoT.",
+    "validation": "レビュー論文であるため、アブストラクトには独自のベンチマーク実験や定量比較の記載はない。",
+    "validationEn": "As a review paper, the abstract does not report new empirical benchmarks or quantitative evaluation experiments.",
+    "discussion": "本論文自身がデータ取得・処理・解釈などの課題を論じるレビューであり、アブストラクトには個別手法の定量的優劣比較の記載はない。",
+    "discussionEn": "The paper is a survey highlighting challenges in data acquisition, processing, and interpretation; the abstract does not provide quantitative comparisons across individual methods.",
+    "abstractJa": "スマートデジタルツイン（SDT）は、継続的なデータ同化を通じて複雑な物理システムの振る舞いを仮想的に複製・予測し、システムの行動を制御することでこれらシステムの性能最適化を可能にするため、ますます多く利用されている。近年、深層学習（DL）モデルは特に予知保全、異常検知、および最適化といったタスクにおいてSDTの能力を大幅に高めている。医療、工学、教育を含む多くの分野において、SDTはシステムの振る舞いを観測・学習し制御するために画像データを利用している（画像ベースSDT）。本論文は、物理システムからの画像データを継続的に同化することによって画像ベースSDTを開発する際の様々なアプローチとそれに伴う課題に焦点を当てる。また、データ取得、処理、および解釈を含む、SDT向けDLモデルの設計・実装に関わる課題についても論じる。さらに、堅牢なSDTを構築するための新しい画像ベースDLアプローチの開発に向けた将来の方向性と機会に関する洞察を提供する。これには、データ拡張のための生成モデルの活用、マルチモーダルDLモデルの開発、および5G、エッジコンピューティング、IoTといった他技術とDLとの統合の探求が含まれる。本論文では、幅広い領域にわたるデジタルツイン（DT）パラダイムの広範な採用と、複雑システムの振る舞いを複製・予測・最適化するSDTの能力を向上させる新手法の開発を可能にする画像ベースSDTについて概説する。",
+    "nextReads": [
+      {
+        "label": "Digital Twin-Driven Predictive Maintenance: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Controllable Image Synthesis of Industrial Data Using Stable Diffusion (2024)",
+        "id": "2401.03152v1"
+      },
+      {
+        "label": "Self-supervised Feature Adaptation for 3D Industrial Anomaly Detection (2024)",
+        "id": "2401.03145v2"
+      }
+    ]
+  }
+}

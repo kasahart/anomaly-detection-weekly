@@ -1,0 +1,288 @@
+{
+  "2506.02574v2": {
+    "titleJa": "静的ラベルからの動的マッピング：時間-スペクトル埋め込みによるリモートセンシング動的サンプル生成",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Temporal-Spectral Anomaly Detection",
+    "proposedMethod": "TasGen",
+    "datasets": [],
+    "what": "急速な地表変化により静的ラベルが数ヶ月で陳腐化するリモートセンシング地理マッピングに対し、時間・スペクトルを一度分離してから結合する階層型HTS-VAEで時空間-スペクトル系列の異常（変化点）を検出し、安定サンプルで学習した分類器の再ラベリングとギブスサンプリングによる変化要因解釈まで行うTasGenを提案している。",
+    "whatEn": "Proposes TasGen, a two-stage automatic remote-sensing sample generator using a Hierarchical Temporal-Spectral VAE (HTS-VAE) to detect temporal-spectral anomalies, a stable-sample classifier to relabel change points across time, and Gibbs-sampling anomaly attribution.",
+    "novel": "著者らは、時間・スペクトル異常を素朴に混同する結合モデリングや別個独立モデリングの双方の欠点を避けるため、時間特徴とスペクトル特徴をまず分離（disentangle）した上で相乗的相互作用を結合埋め込みする階層型時間-スペクトルVAE（HTS-VAE）、安定サンプル分類器による動的再ラベリング、およびギブスサンプリングに基づく異常原因解釈法を主張している。",
+    "novelEn": "The authors claim novelty in disentangling and then jointly embedding temporal and spectral signals via HTS-VAE for anomaly detection, relabeling change points across time without human intervention, and explaining changes via Gibbs-sampling attribution.",
+    "method": "第1段階では時間特徴とスペクトル特徴を分離してから結合埋め込みする階層型時間-スペクトル変分オートエンコーダ（HTS-VAE）で正常サンプルの低次元潜在パターンを学習し、学習済み結合パターンからの逸脱として異常（地表変化）を検出する。第2段階では安定サンプルで学習した分類器が時間軸上の変化点を再ラベリングして動的サンプルを生成し、さらにギブスサンプリングで特定の時間・スペクトル次元へ変化要因を帰属させる。",
+    "methodEn": "Stage 1 learns joint normal temporal-spectral latent representations via HTS-VAE (disentangling then coupling features) to flag change anomalies; Stage 2 relabels temporal change points with a stable-sample classifier and attributes changes via Gibbs sampling.",
+    "validation": "アブストラクトにはHTS-VAE＋2段階動的サンプル生成（TasGen）とギブスサンプリング解釈の機構が説明されているが、評価に使用した衛星データセット名・地域・期間や異常検知精度・下流土地被覆分類精度の定量的実験結果は記載されていない。",
+    "validationEn": "Outlines the two-stage TasGen architecture and Gibbs-sampling explanation method, while specific remote-sensing benchmarks, anomaly-detection scores, and downstream mapping metrics are omitted from the abstract.",
+    "abstractJa": "正確なリモートセンシング地理マッピングには、適時かつ代表的なサンプルが必要である。しかし、急速な地表面の変化により静的なサンプルは数ヶ月以内に陳腐化することが多く、手作業でのサンプル更新は労働集約的で持続不可能である。この課題に対処するため、我々は人間の介入なしに単一時点の静的ラベルから動的な学習サンプルを生成する2段階の時間・スペクトル認識型自動サンプル生成手法TasGenを提案する。地表面の動態はしばしば時間-スペクトル系列における異常として現れる。これらの異常は多変量でありながら統一的である：時間的異常、スペクトル的異常、あるいは複合異常は異なるメカニズムから生じるため素朴に結合することはできず、変化の本質を覆い隠してしまう可能性がある。一方で、あらゆる地表面状態は一貫した時間-スペクトルシグネチャに対応しており、2つの次元が別個にモデル化されると失われてしまう。これらの動態を効果的に捉えるため、TasGenはまず時間特徴とスペクトル特徴を分離（disentangle）して個別の寄与を切り離し、次にそれらを結合（couple）して相乗的相互作用をモデル化する。第1段階では、まず時間情報とスペクトル情報を分離してから結合埋め込みすることで正常サンプルの低次元潜在パターンを学習する、デュアル次元埋め込みを備えた階層型時間-スペクトル変分オートエンコーダ（HTS-VAE）を導入する。この時間-スペクトル埋め込みにより、学習された結合パターンからの逸脱を特定することで頑健な異常検知が可能になる。第2段階では、安定サンプルで学習された分類器が時間軸全体にわたる変化点を再ラベリングして動的サンプルを生成する。地表面動態を検知するだけでなく説明も行うため、変化を特定のスペクトル-時間次元に帰属させるギブスサンプリングに基づく異常解釈手法をさらに提案する。",
+    "nextReads": [
+      {
+        "label": "Remote Sensing Change Detection and Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Auto-Encoding Variational Bayes (2013)",
+        "id": "1312.6114"
+      },
+      {
+        "label": "Time-Series Land Cover Mapping with Self-Supervised Representations (2023)",
+        "id": null
+      }
+    ],
+    "discussion": "アブストラクトには具体的な制約事項や計算コストの記載はないが、第2段階の再ラベリング品質が安定サンプル分類器の性能やギブスサンプリングの計算負荷に左右される可能性が推測される。",
+    "discussionEn": "The abstract does not explicitly state limitations or computational costs, though relabeling reliability may depend on the stable-sample classifier and Gibbs-sampling overhead (inferred)."
+  },
+  "2506.02535v4": {
+    "titleJa": "意味認識型情報ボトルネックを用いた動画異常検知",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "SIB-VAD",
+    "datasets": [],
+    "what": "正常データのみを用いる動画異常検知（VAD）において、強い過汎化による正常・異常境界の曖昧化（従来メモリモジュールの硬直的プロトタイプ照合の限界）と低水準外観・動き特徴だけでは高次意味異常を捉えにくい課題に対し、適応型情報ボトルネックフィルタリング（SFFM）と外観・動き・意味のマルチモーダル予測を統合したSIB-VADを提案している。",
+    "whatEn": "Proposes SIB-VAD for normal-only video anomaly detection, replacing rigid memory banks with a Sparse Feature Filtering Module (SFFM) grounded in the information bottleneck principle plus a multimodal appearance-motion-semantics prediction framework.",
+    "novel": "著者らは、硬直的なプロトタイプ照合メモリモジュールに代わる手法として、情報ボトルネック原理に基づき正常特徴のみを低次元多様体へ直接圧縮し適応的ルーティングで最適正常部分空間を選択して異常情報を直接除去するSparse Feature Filtering Module（SFFM）と、外観・動き・意味論を統合するマルチモーダル一貫性予測枠組みを主張している。",
+    "novelEn": "The authors claim novelty in replacing rigid memory modules with an information-bottleneck Sparse Feature Filtering Module (SFFM) equipped with adaptive routing to strip abnormal features, paired with multimodal appearance-motion-semantic consistency prediction.",
+    "method": "正常データのみで学習されるSparse Feature Filtering Module（SFFM）により、情報ボトルネック原理に従って正常特徴を低次元多様体へ直接圧縮しつつ適応的ルーティング機構で最適な正常ボトルネック部分空間を選択して異常特徴をフィルタリング除去する。さらに外観・動き・意味を同時モデル化するマルチモーダル予測枠組みと一貫性制約・結合誤差計算で最終異常スコアを算出する。",
+    "methodEn": "Trains Sparse Feature Filtering Modules (SFFM) solely on normal videos using an information bottleneck and adaptive routing to compress normal manifolds and filter anomalous features, combined with multimodal prediction over appearance, motion, and semantics.",
+    "validation": "実験結果により、意味認識型情報ボトルネックに基づく特徴フィルタリングパラダイム（SIB-VAD）の有効性が検証されたと報告している。",
+    "validationEn": "Experimental results reportedly validate the effectiveness of SIB-VAD's semantics-aware information bottleneck filtering paradigm.",
+    "discussion": "アブストラクトには評価に使用した具体的なVADベンチマークデータセット名（Ped2、Avenue、ShanghaiTech、UBnormal等）、AUROC等の定量数値、ならびに意味特徴抽出に用いた事前学習モデルや計算負荷に関する記載はない。",
+    "discussionEn": "The abstract does not name the evaluated VAD benchmarks, report numerical AUROC scores, or specify the semantic feature extractor and runtime cost.",
+    "abstractJa": "半教師あり動画異常検知（正常データのみを用いる設定）手法は2つの重大な課題に直面している：(1) 強い汎化能力が正常パターンと異常パターンの境界を曖昧にする。既存アプローチはメモリモジュールを用いてこの問題を緩和しようと試みているものの、その硬直的なプロトタイプ照合プロセスは多様なシナリオへの適応性を制限している。(2) 低水準の外観および動きの手がかりのみに依存することは、複雑なシーンにおける高水準の意味的異常（semantic anomalies）の知覚を困難にする。これらの制約に対処するため、我々は適応的情報ボトルネックフィルタリングと意味認識型強化に基づく新しいフレームワークSIB-VADを提案する。従来のメモリモジュールを置き換えるSparse Feature Filtering Module（SFFM）を提案する。これは情報ボトルネック原理に基づいて正常特徴を低次元多様体へ直接圧縮し、適応的ルーティング機構を用いて最適な正常ボトルネック部分空間を動的に選択する。正常データのみで学習されたSFFMsは正常の低次元多様体のみを学習し、異常特徴は逸脱して効果的にフィルタリングされる。メモリモジュールとは異なり、SFFMは異常情報を直接除去し、シーンの変動に適応的に対処する。意味的認識を向上させるため、外観、動き、および意味論を共同でモデル化するマルチモーダル予測フレームワークをさらに設計する。マルチモーダル一貫性制約と結合誤差計算を通じて、より頑健なVAD性能を達成する。実験結果は、意味認識型情報ボトルネックに基づく我々の特徴フィルタリングパラダイムの有効性を検証している。プロジェクトページ：https://qzfm.github.io/sib_vad_project_page/",
+    "nextReads": [
+      {
+        "label": "Memory-guided Normality for Anomaly Detection (MNAD) (2020)",
+        "id": "2003.13228"
+      },
+      {
+        "label": "Deep Variational Information Bottleneck (2016)",
+        "id": "1612.00410"
+      },
+      {
+        "label": "Deep Learning for Video Anomaly Detection: A Review (2024)",
+        "id": "2409.05383v1"
+      }
+    ]
+  },
+  "2506.02438v1": {
+    "titleJa": "機械学習アルゴリズムベース侵入検知システム向け各種データセットのレビュー：進展と課題",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知（サーベイ）",
+    "taskEn": "IDS Datasets (Survey)",
+    "proposedMethod": null,
+    "datasets": [
+      "KDDCUP'99",
+      "NSL-KDD",
+      "UNSW-NB15",
+      "CICIDS-2017",
+      "CSE-CIC-IDS2018"
+    ],
+    "what": "ネットワーク侵入検知システム（IDS）向けに過去10年間で広く使われてきた主要ベンチマークデータセット（KDDCUP'99、NSL-KDD、UNSW-NB15、CICIDS-2017、CSE-CIC-IDS2018）と9種類のML/DL分類手法（SVM、KNN、DT、LR、NB、RF、XGBoost、AdaBoost、ANN）を詳細表形式で整理したレビュー論文である。",
+    "whatEn": "Reviews ten years of ML/DL intrusion detection studies across major benchmark datasets (KDDCUP'99, NSL-KDD, UNSW-NB15, CICIDS-2017, CSE-CIC-IDS2018) and nine classifier families (SVM, KNN, DT, LR, NB, RF, XGBoost, AdaBoost, ANN), summarizing datasets, attacks, and metrics.",
+    "novel": "著者らは、過去10年間のIDS研究で多用された5大ベンチマークデータセットとSVM・KNN・決定木・ロジスティック回帰・ナイーブベイズ・RF・XGBoost・AdaBoost・ANNの役割を体系的に整理し、データセット・分類器・検知攻撃種別・評価指標・結論を対照する詳細な表形式分析とデータセット課題をまとめた点を提示している。",
+    "novelEn": "The authors present a structured tabular synthesis mapping five benchmark IDS datasets, nine classical/deep classifier families, detected attack types, evaluation metrics, and dataset challenges over the past decade.",
+    "method": "KDDCUP'99、NSL-KDD、UNSW-NB15、CICIDS-2017、およびCSE-CIC-IDS2018等のサイバーセキュリティデータセット上で過去10年間に実施されたML/DLベースIDS研究を網羅調査し、各分類器（SVM、KNN、DT、LR、NB、RF、XGBoost、AdaBoost、ANN）の役割、データセット課題、攻撃カバレッジ、および評価指標を詳細表で比較する文献レビューである。",
+    "methodEn": "Conducts a 10-year literature review organizing IDS research across five major datasets and nine ML/DL algorithms, evaluating dataset limitations and tabular metric comparisons.",
+    "validation": "サーベイ・レビュー論文であり、新たな実験的ベンチマークではなく既存研究の網羅的表形式比較とデータセット課題の分析を提供している。",
+    "validationEn": "As a literature survey, it compiles comparative tabular analyses of existing studies rather than reporting new experimental runs.",
+    "discussion": "対象が2018年頃までの古典的ベンチマーク（KDDCUP'99〜CSE-CIC-IDS2018）中心であり、2023〜2025年の最新Web/IoT/車載データセット（WEB-IDS23、Gotham 2025、ROAD等）がアブストラクトに含まれていない点に留意が必要である。",
+    "discussionEn": "Note that the reviewed benchmarks in the abstract span up to CSE-CIC-IDS2018 without covering newer 2023-2025 Web/IoT/CAN IDS datasets.",
+    "abstractJa": "IDSは、不正アクセスを防ぎ機密情報を保護するためにセキュリティ脅威を検知し、通知し、適切な措置を講じることでコンピュータネットワークを守ることを目的としている。世界がテクノロジーと自動化プロセスにますます依存するにつれ、安全なシステム、アプリケーション、およびネットワークを確保することは現代の最重要課題の1つとなっている。グローバルWebとデジタル技術は現代世界の進化を大幅に加速させ、電気通信およびデータ転送プラットフォームの利用を不可欠にしている。研究者は人気のあるデータセットを機械学習アルゴリズムに組み込むことでIDSの有効性を高めている。機械学習分類器を備えたIDSは、正常または異常なネットワークトラフィックを識別することでセキュリティ攻撃検知精度を向上させる。本論文は、侵入検知システム（IDS）の把握とレビュー手法を探究し、既存データセットが直面する課題を評価する。過去10年間、KDDCUP'99、NSL-KDD、UNSW-NB15、CICIDS-2017、およびCSE-CIC-IDS2018を含む様々なサイバーセキュリティデータセット上で、機械学習（ML）および深層学習（DL）アーキテクチャに基づくIDS技術に関する膨大な研究が行われてきた。我々は文献レビューを実施し、SVM、KNN、DT、LR、NB、RF、XGBOOST、Adaboost、およびANNを用いる様々な侵入検知手法の詳細な分析を提示した。各技術の概要を示し、使用された分類器とアルゴリズムの役割を説明している。詳細な表形式分析により、使用されたデータセット、採用された分類器、検知された攻撃、評価指標、および導かれた結論が強調される。本稿は今後のIDS研究のための徹底的なレビューを提供する。",
+    "nextReads": [
+      {
+        "label": "Technical Report: Generating the WEB-IDS23 Dataset (2025)",
+        "id": "2502.03909v1"
+      },
+      {
+        "label": "Gotham Dataset 2025: A Reproducible Large-Scale IoT Network Dataset for Intrusion Detection (2025)",
+        "id": "2502.03134v1"
+      },
+      {
+        "label": "Deep Learning Approaches for Network Intrusion Detection: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2506.15718v1": {
+    "titleJa": "BuildingBRep-11K：豊富なレイアウトメタデータを備えた精密な多層階B-Rep建築ソリッド",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出（データセット）",
+    "taskEn": "3D Defect Dataset",
+    "proposedMethod": "BuildingBRep-11K",
+    "datasets": [
+      "BuildingBRep-11K"
+    ],
+    "what": "建築スケール3Dオブジェクト生成とトポロジ品質評価に向け、形状文法ベースパイプラインで生成した2〜10階建ての幾何的に厳密なB-Rep建築ソリッド11,978件と詳細レイアウトメタデータからなるデータセットBuildingBRep-11Kを構築し、PointNetで幾何回帰とGOOD対DEFECT欠陥検出のパイロット評価を行っている。",
+    "whatEn": "Introduces BuildingBRep-11K, a 11,978-sample dataset of multi-storey (2-10 floors) B-Rep building solids with layout metadata, benchmarking lightweight PointNet baselines on multi-attribute regression and GOOD-vs-DEFECT topological defect detection (54% accuracy, 82% recall).",
+    "novel": "著者らは、空間スケール・採光最適化・内部レイアウト制約とブール演算失敗等の多段階フィルタを組み込んだ形状文法パイプラインにより11,978件の厳密B-Rep多層建築データセットを構築し、さらに軽量PointNetベースラインで幾何属性回帰と非自明なGOOD対DEFECT欠陥検出課題を検証した点を示している。",
+    "novelEn": "The authors introduce a 11,978-model shape-grammar B-Rep architectural solid dataset filtered for geometric validity and verify via PointNet pilots that topological GOOD-vs-DEFECT detection remains a non-trivial benchmark.",
+    "method": "建築設計原則を符号化した形状文法パイプラインにより床・壁・スラブ・規則ベース開口部を含む厳密B-Repソリッドおよび階別メタデータを生成し、多段階フィルタで精製した上で、4,000点群を入力とする軽量PointNetベースライン2種（多属性回帰およびGOOD対DEFECTの2値欠陥分類）を学習・評価する。",
+    "methodEn": "Generates 11,978 exact multi-storey B-Rep building solids with metadata via shape grammars and validity filters, then trains two lightweight 4,000-point PointNet baselines for attribute regression and GOOD-vs-DEFECT binary classification.",
+    "validation": "100棟の未知建物で多属性回帰が階数MAE 0.37・部屋数MAE 5.7・平均面積MAE 3.2 m^2を達成する一方、均衡100モデルセットでの欠陥検出では精度54%（真欠陥の再現率82%、適合率53%；TP 41、FN 9、FP 37、TN 13）となり、本データセットが幾何回帰・トポロジ品質評価双方にとり学習可能かつ非自明な課題であることを示したと報告している。",
+    "validationEn": "On 100 unseen buildings, PointNet attains 0.37-storey MAE in regression and 54% accuracy (82% recall, 53% precision) on balanced GOOD-vs-DEFECT defect detection, showing the task is learnable yet challenging.",
+    "discussion": "パイロット評価が4,000点群の単一PointNetベースラインのみであり（B-Repの境界表現・トポロジ構造を直接扱うUV-NetやBRepNet等の評価は未報告）、欠陥検出精度も54%と低水準にとどまっている点に留意が必要である。",
+    "discussionEn": "Only a single 4,000-point PointNet baseline is evaluated (reaching 54% defect accuracy), without testing native B-Rep graph/surface architectures in the abstract.",
+    "abstractJa": "人工知能の台頭に伴い、建築スケールの3次元オブジェクトの自動生成は活発な研究トピックとなっているが、そのようなモデルの学習には依然として大規模でクリーンかつ豊富なアノテーション付きデータセットが求められる。我々は、確立された建築設計原則を符号化する形状文法（shape-grammar）駆動パイプラインによって生成された11,978棟の多層階（2〜10階）建築物のコレクション（約10 GB）であるBuildingBRep-11Kを導入する。各サンプルは、床、壁、スラブ、および規則ベース開口部を網羅する幾何的に厳密なB-Repソリッドと、各階の詳細なパラメータを記録した高速読み込み可能な.npyメタデータファイルとから構成される。生成器は空間スケール、昼光（daylight）最適化、および内部レイアウトに関する制約を組み込んでおり、得られたオブジェクトはブール演算の失敗、過小な部屋、および極端なアスペクト比を除去する多段階フィルタを通過し、建築基準への準拠が保証されている。データセットの学習可能性を検証するため、2つの軽量PointNetベースラインを学習した。(i) 多属性回帰：単一のエンコーダが4,000点の点群から階数、総部屋数、階別ベクトル、および平均部屋面積を予測する。100棟の未知建物において、階数MAE 0.37（±1以内に87%）、部屋数MAE 5.7、平均面積MAE 3.2 m$^2$を達成した。(ii) 欠陥検出：同一のバックボーンを用いてGOOD対DEFECTを分類する。均衡のとれた100モデルセット上でネットワークは精度54%に達し、真の欠陥の82%を適合率53%で再現した（41 TP、9 FN、37 FP、13 TN）。これらのパイロット実験は、BuildingBRep-11Kが幾何回帰およびトポロジ品質評価の双方に対して学習可能でありながら非自明なベンチマークであることを示している。",
+    "nextReads": [
+      {
+        "label": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation (2017)",
+        "id": "1612.00593"
+      },
+      {
+        "label": "UV-Net: Learning from Boundary Representations (2021)",
+        "id": "2006.10211"
+      },
+      {
+        "label": "Real3D-AD: A Dataset of Point Cloud Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2506.01780v1": {
+    "titleJa": "連合ガウス混合モデル",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Federated Unsupervised AD",
+    "proposedMethod": "FedGenGMM",
+    "datasets": [],
+    "what": "統計的異質性・高通信コスト・プライバシー懸念に直面する教師なし連合学習（FL）向けに、各クライアントで独立学習されたガウス混合モデル（GMM）をわずか1通信ラウンドで集約し、GMMの生成性を活かしてサーバ側で合成データセットを作成し大域モデルを効率学習するFedGenGMMを提案している。",
+    "whatEn": "Introduces FedGenGMM, a one-shot federated learning framework for Gaussian Mixture Models (GMMs) that aggregates client GMMs in a single communication round and leverages GMM generation on the server to train a global model across image, tabular, and time-series anomaly detection tasks.",
+    "novel": "著者らは、反復通信を要する従来のFLと異なり、各分散デバイスで独立に学習したローカルGMMを単一通信ラウンド（one-shot）で集約し、GMM自体が持つ生成能力を用いてサーバ側で合成データセットを生成して大域モデルを学習するFedGenGMMにより、高いデータ異質性下でも非連合・反復FL並みの異常検知性能と大幅な通信削減を両立した点を主張している。",
+    "novelEn": "The authors claim novelty in one-shot federated aggregation of local GMMs (FedGenGMM), using GMM generative sampling at the server to train a global model in a single communication round despite severe heterogeneity.",
+    "method": "各クライアントデバイス上でローカルなガウス混合モデル（GMM）を独立に学習し、わずか1回の通信ラウンドでサーバへ集約する。サーバ側では集約したローカルGMMの生成的性質を活用して合成データセットを生成し、それを用いて大域モデルを効率的に学習した上で画像・表形式・時系列の異常検知等に適用する。",
+    "methodEn": "Trains local GMMs independently on decentralized clients, sends them in one communication round to the server, samples synthetic data from the received GMMs to train a global model, and supports flexible local complexities.",
+    "validation": "画像、表形式、および時系列データを含む多様なデータセットでの評価により、顕著なデータ異質性の下でも非連合手法および反復的連合手法と同等の性能を一貫して達成し、通信オーバーヘッドを大幅に削減しつつ異常検知タスクで頑健な性能を維持したと報告している。",
+    "validationEn": "Evaluated across image, tabular, and time-series datasets, reportedly matching non-federated and iterative FL baselines even under strong heterogeneity while slashing communication overhead and preserving robust anomaly detection.",
+    "discussion": "アブストラクトには評価に使用した具体的な画像・表形式・時系列ベンチマーク名やAUROC・F1・通信バイト数数値、ならびにローカルGMMの統計パラメータ送信に伴うプライバシー漏えい（メンバーシップ推論等）評価や高次元画像への適用法に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the evaluated image/tabular/time-series benchmarks, report numerical AD scores or communication savings, or analyze privacy leakage from sharing local GMM parameters.",
+    "abstractJa": "本論文は、教師なし学習シナリオ向けに調整されたガウス混合モデル（GMM）のための新しいワンショット（one-shot）連合学習アプローチであるFedGenGMMを導入する。複数の分散クライアントが生データを共有せずに協調してモデルを学習する連合学習（FL）では、統計的異質性、高い通信コスト、およびプライバシー懸念が重大な課題となる。FedGenGMMは、クライアントデバイス上で独立に学習されたローカルGMMモデルを単一の通信ラウンドを通じて集約可能にすることでこれらの問題に対処する。このアプローチはGMMの生成的性質を活用し、サーバ側で合成データセットを作成して大域モデルを効率的に学習できるようにする。画像、表形式、および時系列データを網羅する多様なデータセットでの評価は、顕著なデータ異質性の下でもFedGenGMMが非連合手法および反復的連合手法と同等の性能を一貫して達成することを実証している。加えて、FedGenGMMは通信オーバーヘッドを大幅に削減し、異常検知タスクにおける頑健な性能を維持し、ローカルモデルの複雑度に対する柔軟性を提供するため、エッジコンピューティング環境にとりわけ適している。",
+    "nextReads": [
+      {
+        "label": "Federated Isolation Forest for Efficient Anomaly Detection on Edge IoT Systems (FLiForest) (2025)",
+        "id": "2506.05138v2"
+      },
+      {
+        "label": "One-Shot Federated Learning: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2506.02090v1": {
+    "titleJa": "量子最適化と機械学習の融合がソフトウェアテストに与える影響",
+    "domain": "structured",
+    "setting": null,
+    "task": "欠陥検出効率向上",
+    "taskEn": "CI/CD Test Prioritization",
+    "proposedMethod": null,
+    "datasets": [
+      "Defects4J"
+    ],
+    "what": "大規模テストスイートに対する従来MLの限界を補うため、量子アニーリング（Quantum Annealing）と機械学習を統合したハイブリッド枠組みによりCI/CDパイプライン内のテストケース優先順位付けを最適化し、Defects4Jデータセット上で欠陥検出効率25%向上・テスト実行時間30%削減を達成している。",
+    "whatEn": "Presents a hybrid Quantum Annealing and ML framework optimizing CI/CD test-case prioritization, achieving a 25% increase in defect detection efficiency and 30% test-execution time reduction on Defects4J.",
+    "novel": "著者らは、量子アニーリングと機械学習を統合したハイブリッド最適化フレームワークをCI/CDパイプラインのテストケース優先順位付けへ適用し、欠陥ヒートマップ等の可視化による解釈性向上や量子ハードウェア制約・スケーラビリティへの対処を含めて古典ML比で欠陥検出効率25%向上・実行時間30%短縮を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in integrating Quantum Annealing with ML for CI/CD test prioritization and defect heatmaps, boosting defect detection efficiency by 25% and cutting test runtime by 30% over classical ML on Defects4J.",
+    "method": "量子アニーリングと機械学習を統合したハイブリッド最適化フレームワークにより、CI/CDパイプライン内のテストケース優先順位付けを最適化し、欠陥ヒートマップや性能グラフなどの可視化によって結果の解釈性を高める。",
+    "methodEn": "Combines Quantum Annealing optimization with ML predictions to prioritize CI/CD test cases, paired with defect heatmaps and performance graphs for interpretability.",
+    "validation": "Defects4Jデータセットおよび模擬CI/CD環境で検証し、古典的機械学習と比較して欠陥検出効率（defect detection efficiency）の25%向上とテスト実行時間の30%削減を達成したと報告している。",
+    "validationEn": "Validated on Defects4J and a simulated CI/CD pipeline, reportedly achieving a 25% gain in defect detection efficiency and a 30% reduction in test execution time compared to classical ML.",
+    "discussion": "本論文は異常検知アルゴリズムではなくソフトウェアテスト優先順位付けにおけるバグ検出効率化の研究である点に留意が必要であり、アブストラクトには使用した量子ハードウェア／シミュレータの別やAPFD数値の詳細は未記載である。",
+    "discussionEn": "Note that defect detection here refers to CI/CD software regression test prioritization rather than anomaly detection; the abstract does not specify whether real QPU hardware or simulators were used.",
+    "abstractJa": "現代のソフトウェアシステムの複雑性は効率的なテストに課題を突きつけており、従来の機械学習（ML）は大規模なテストスイートに苦戦している。本研究は、CI/CDパイプラインにおけるテストケースの優先順位付けを最適化するために量子アニーリング（Quantum Annealing）とMLを統合したハイブリッドフレームワークを提示する。量子最適化を活用することで、Defects4Jデータセット上で検証された通り、古典的MLと比較して欠陥検出効率の25%向上およびテスト実行時間の30%削減を達成している。シミュレートされたCI/CD環境は、進化するコードベース全体にわたるロバスト性を実証している。欠陥ヒートマップや性能グラフを含む可視化が解釈性を高めている。本フレームワークは2025年のハイブリッド量子・古典エコシステムにおける量子ハードウェア制約、CI/CD統合、およびスケーラビリティに対処し、ソフトウェア品質保証に対する変革的アプローチを提供している。",
+    "nextReads": [
+      {
+        "label": "Defects4J: A Database of Existing Faults to Enable Controlled Testing Studies for Java Programs (2014)",
+        "id": null
+      },
+      {
+        "label": "Machine Learning for Test Case Prioritization: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Implementing Large Quantum Boltzmann Machines as Generative AI Models for Dataset Balancing (2025)",
+        "id": "2502.03086v2"
+      }
+    ]
+  },
+  "2506.02081v1": {
+    "titleJa": "RATFM：異常検知のための検索拡張型時系列基盤モデル",
+    "domain": "timeseries",
+    "setting": "few_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RATFM",
+    "datasets": [
+      "UCR Anomaly Archive"
+    ],
+    "what": "ドメインごとのファインチューニング高コストを回避したい時系列基盤モデルがLLMのように例示プロンプトからテスト時適応できない制約を解消するため、対象ドメインの正常例を検索・組み込んでテスト時適応を可能にする検索拡張型時系列基盤モデルRATFMを提案し、UCR Anomaly Archiveで検証している。",
+    "whatEn": "Proposes RATFM (Retrieval-augmented Time Series Foundation Model) to enable test-time adaptation of pretrained time-series foundation models using retrieved target-domain normal examples, matching in-domain fine-tuning on the 9-domain UCR Anomaly Archive without domain-specific fine-tuning.",
+    "novel": "著者らは、数値時系列の事前学習だけでは例示や指示を解釈するインコンテキスト適応能力を自然には獲得できない時系列基盤モデルに対し、テスト時に対象ドメインの正常例を検索拡張（retrieval augmentation）として取り込めるようにしたRATFMにより、ドメイン固有のファインチューニングを回避しつつドメイン内ファインチューニングと同等性能を達成した点を主張している。",
+    "novelEn": "The authors claim novelty in enabling test-time normal-example conditioning for time-series foundation models via retrieval augmentation (RATFM), matching in-domain fine-tuning performance on UCR Anomaly Archive without per-domain retraining.",
+    "method": "事前学習済み時系列基盤モデルが対象ドメインの正常サンプル例を検索・参照してテスト時適応（test-time adaptation）を行えるよう検索拡張機構を組み込んだRetrieval-Augmented Time Series Foundation Model（RATFM）を構築し、対象ドメインごとのファインチューニングなしに異常を検知する。",
+    "methodEn": "Equips a pretrained time-series foundation model with retrieval augmentation (RATFM) so it conditions on retrieved normal target-domain examples at test time without domain-dependent fine-tuning.",
+    "validation": "9つのドメインを包含するマルチドメインデータセットUCR Anomaly Archive上での実験により、ドメイン固有のファインチューニングを回避しながらドメイン内ファインチューニングに匹敵する性能を達成し、提案アプローチの有効性を確認したと報告している。",
+    "validationEn": "Experiments across all nine domains of the UCR Anomaly Archive confirm RATFM achieves performance comparable to in-domain fine-tuning without domain-specific retraining.",
+    "discussion": "アブストラクトにはベースとした時系列基盤モデル名、検索に用いる正常参照例の数・ウィンドウ設定、UCR Anomaly Archive上の正確なスコア数値、および検索に伴う推論計算オーバーヘッドに関する記載はない。",
+    "discussionEn": "The abstract does not identify the underlying time-series foundation model, specify retrieved-example counts, report exact UCR Anomaly Archive scores, or quantify retrieval latency.",
+    "abstractJa": "自然言語処理における大規模言語モデル（LLM）の成功に触発され、近年の研究では時系列基盤モデルの構築を探究し、予測、分類、および異常検知などのタスクへ適用している。しかし、それらの性能は異なるドメインやタスク間でばらつきがある。LLMベースのアプローチでは、再学習の高コストを背景に、例示ベースのプロンプティングを用いたテスト時適応（test-time adaptation）が一般的となっている。本研究の焦点である異常検知の文脈においても、対象ドメインから正常例を提供することは効果的であり得る。しかし、時系列基盤モデルは学習時に用いられる時系列データの性質上そのような能力が促進されないため、例示や指示を解釈・活用する能力を自然には獲得しない。この限界に対処するため、我々は事前学習済み時系列基盤モデルがテスト時適応の例示を組み込めるようにする検索拡張型時系列基盤モデル（Retrieval-augmented Time Series Foundation Model：RATFM）を提案する。RATFMがドメイン依存のファインチューニングを回避しながらドメイン内ファインチューニングに匹敵する性能を達成することを示す。9つのドメインを含むマルチドメインデータセットであるUCR Anomaly Archiveでの実験により、提案アプローチの有効性が確認されている。",
+    "nextReads": [
+      {
+        "label": "MOMENT: A Family of Open Time-series Foundation Models (2024)",
+        "id": "2402.03885"
+      },
+      {
+        "label": "Current Time Series Anomaly Detection Benchmarks are Flawed and are Creating the Illusion of Progress (UCR Anomaly Archive) (2021)",
+        "id": "2009.13807"
+      },
+      {
+        "label": "TRACE: Time SeRies PArameter EffiCient FinE-tuning (2025)",
+        "id": "2503.16991v3"
+      }
+    ]
+  },
+  "2506.01466v1": {
+    "titleJa": "スケーラブルな動画異常検索に向けて：合成動画-テキストベンチマーク",
+    "domain": "video",
+    "setting": null,
+    "task": "動画異常検索（データセット）",
+    "taskEn": "Video Anomaly Retrieval (Benchmark)",
+    "proposedMethod": "SVTA",
+    "datasets": [
+      "SVTA"
+    ],
+    "what": "自然言語クエリで動画内の異常イベントを特定する動画異常検索においてロングテール事象のデータ希少性と実撮影のプライバシー制約を同時に解決するため、LLM生成テキスト記述を動画生成モデルへ誘導入力して30正常・68異常カテゴリ計41,315本（136万フレーム）のキャプション付き動画データセットSVTAを構築している。",
+    "whatEn": "Introduces SVTA (Synthetic Video-Text Anomaly benchmark), the first large-scale synthetic cross-modal video anomaly retrieval dataset—comprising 41,315 videos (1.36M frames) across 30 normal and 68 long-tail anomalous event categories generated via LLM descriptions and video diffusion models.",
+    "novel": "著者らは、実世界異常のロングテール希少性とプライバシー問題を一挙に解消するため、既製LLMで生成した68種異常カテゴリのテキスト記述で動画生成モデルを導くパイプラインにより初のプライバシーリスクフリー・大規模クロスモーダル異常検索データセットSVTA（41,315本）を構築し、3種の動画-テキスト検索ベースラインで難易度を検証した点を主張している。",
+    "novelEn": "The authors claim SVTA is the first large-scale cross-modal anomaly retrieval dataset eliminating real-world collection privacy risks while covering 68 long-tail anomalies across 41,315 generated videos (1.36M frames).",
+    "method": "既製の大規模言語モデル（LLM）を用いて投擲・窃盗・発砲等のロングテール異常68カテゴリおよび正常活動30カテゴリの動画テキスト記述を生成し、それらを動画生成モデルへ入力して多様な高品質動画とペアキャプション計41,315本（136万フレーム）を合成してSVTAを構築した上で、広く使われる3つの動画-テキスト検索ベースラインで評価する。",
+    "methodEn": "Prompts an off-the-shelf LLM to generate descriptions for 68 anomalous and 30 normal categories, guides a video generation model to synthesize 41,315 captioned videos (1.36M frames), and benchmarks three cross-modal video-text retrieval baselines.",
+    "validation": "3つの広く使われる動画-テキスト検索ベースラインでSVTAを包括テストし、堅牢なクロスモーダル検索手法を評価する上での挑戦的性質と有効性を確認したと報告している。",
+    "validationEn": "Benchmarks three popular video-text retrieval baselines on SVTA, confirming both its challenging difficulty and utility for evaluating cross-modal anomaly retrieval.",
+    "discussion": "アブストラクトには使用した具体的なLLM・動画生成モデル名、3つの検索ベースライン名とRecall@K数値、および生成動画（合成データ）で学習した検索モデルの実世界監視映像へのゼロショット転移性能に関する記載はない。",
+    "discussionEn": "The abstract does not name the generator models or three retrieval baselines, report numerical Recall@K scores, or measure sim-to-real transfer from synthetic SVTA videos to real surveillance footage.",
+    "abstractJa": "動画異常検索（video anomaly retrieval）は、公共の安全を促進するために自然言語クエリを用いて動画内の異常事象を局在化することを目指す。しかし、既存のデータセットは深刻な限界に苦しんでいる：(1) 実世界異常のロングテールな性質によるデータ希少性、および (2) 大規模収集を阻害するプライバシー制約である。前述の問題に一度に対処するため、データ入手性の課題を克服すべく生成モデルを活用した、クロスモーダル異常検索向け初の大規模データセットであるSVTA（Synthetic Video-Text Anomaly benchmark）を導入する。具体的には、投擲、窃盗、発砲などの68個の異常カテゴリを網羅する動画記述を既製（off-the-shelf）LLMを介して収集・生成する。これらの記述は一般的なロングテール事象を包含している。これらのテキストを採用して動画生成モデルを導き、多様かつ高品質な動画を生成する。最終的に、我々のSVTAはペアとなるキャプション付きの41,315本の動画（136万フレーム）を含み、立つ・歩く・スポーツなどの30の正常活動と、転倒・乱闘・窃盗・爆発・自然災害などの68の異常イベントを網羅している。広く使われている3つの動画-テキスト検索ベースラインを採用してSVTAを包括的にテストし、堅牢なクロスモーダル検索手法を評価する上でのSVTAの挑戦的な性質とその有効性を明らかにした。SVTAは現実的なシナリオを維持しつつ、実世界の異常収集に伴うプライバシーリスクを排除する。データセットのデモは [https://svta-mm.github.io/SVTA.github.io/] で公開されている。",
+    "nextReads": [
+      {
+        "label": "Language-guided Open-world Video Anomaly Detection under Weak Supervision (LaGoVAD / PreVAD) (2025)",
+        "id": "2503.13160v3"
+      },
+      {
+        "label": "Real-world Anomaly Detection in Surveillance Videos (UCF-Crime) (2018)",
+        "id": null
+      },
+      {
+        "label": "CLIP4Clip: An Empirical Study of CLIP for End to End Video Clip Retrieval (2021)",
+        "id": "2104.08860"
+      }
+    ]
+  }
+}

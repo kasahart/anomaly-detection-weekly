@@ -1,0 +1,287 @@
+{
+  "2504.04422v1": {
+    "titleJa": "LeakGuard：メモリリークの高精度かつスケーラブルな検出",
+    "domain": "structured",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Memory Leak Detection",
+    "proposedMethod": "LeakGuard",
+    "datasets": [],
+    "what": "大規模・複雑なソフトウェアにおけるメモリリーク検出の精度とスケーラビリティの低さを克服するため、ボトムアップの関数要約、ポインタエスケープ解析、および非制約記号実行（under-constrained symbolic execution）を統合した静的解析ツールLeakGuardを提案した研究。",
+    "whatEn": "This paper presents LeakGuard, a scalable static memory-leak detector combining path-sensitive bottom-up function summaries, pointer escape analysis, and under-constrained symbolic execution.",
+    "novel": "著者らは、経路感応的なボトムアップ関数要約とポインタ所有権移転を捉えるポインタエスケープ解析によって精度を高めつつ、関数単位の非制約記号実行で経路爆発を抑制して大規模コードへのスケーラビリティを両立した点を新規性としている。",
+    "novelEn": "The authors claim novelty in pairing path-sensitive bottom-up allocation/deallocation summaries and pointer escape analysis with independent per-function under-constrained symbolic execution to mitigate path explosion.",
+    "method": "ライブラリおよび開発者定義のメモリ確保・解放関数の挙動を経路感応的に解析してボトムアップで関数要約を生成し、ポインタエスケープ解析で所有権移転をモデル化した上で、対象関数ごとに関数要約と非制約記号実行を用いて独立に検査し経路爆発を回避する。",
+    "methodEn": "LeakGuard summarizes allocation and deallocation functions bottom-up with path sensitivity, tracks pointer ownership via escape analysis, and independently checks target functions using summaries and under-constrained symbolic execution.",
+    "validation": "18の実世界ソフトウェアプロジェクトおよび標準ベンチマークで評価し、Goshawkを上回るMAD関数識別能力、5つのSOTA手法を上回る欠陥検出精度、および開発チームにより独立検証・確認された129件の未発見メモリリークバグの発見を報告している。",
+    "validationEn": "Evaluated on 18 real-world software projects and standard benchmarks, LeakGuard surpasses Goshawk in MAD function identification, outperforms five SOTA detectors, and uncovers 129 previously unknown, developer-confirmed memory leaks.",
+    "discussion": "アブストラクトには評価に用いた18プロジェクト・ベンチマークの具体名、適合率・再現率・誤検知率や解析実行時間の定量数値、および動的メモリ割当や並行処理に対する制約は記載されていない。",
+    "discussionEn": "The abstract does not name the 18 software projects or benchmarks, report quantitative false-positive/recall rates or analysis runtimes, or discuss concurrency limitations.",
+    "abstractJa": "メモリリークは様々な実世界ソフトウェアプロジェクトに蔓延しており、それによってサービス拒否（DoS）などの深刻な攻撃につながる。メモリリークを検出する従来手法は大きな進歩を遂げてきたものの、大規模で複雑なプログラムをテストする際には低い精度と弱いスケーラビリティに悩まされることが多い。本論文では、精度とスケーラビリティの満足のいくバランスを提供するメモリリーク検出ツールLeakGuardを提示する。精度面では、LeakGuardはライブラリおよび開発者定義のメモリ確保・解放関数の挙動を経路感応的（path-sensitive）に解析し、ボトムアップのアプローチでそれらの関数要約を生成する。さらに、ポインタ所有権の移転をモデル化するためのポインタエスケープ解析技術を開発した。スケーラビリティ面では、LeakGuardは関数要約と非制約記号実行（under-constrained symbolic execution）技術を用いて関心対象の各関数を独立して検査し、経路爆発問題を効果的に緩和している。18の実世界ソフトウェアプロジェクトおよび標準ベンチマークデータセットにおける広範な評価により、LeakGuardが複数の側面で顕著な進歩を達成していることが実証された：Goshawkと比較して優れたMAD関数識別能力を示し、欠陥検出精度において5つの最先端手法を上回り、これまで未発見であった129件のメモリリークバグを成功裏に特定し、そのすべてが各開発チームによって独立して検証・確認されている。",
+    "nextReads": [
+      {
+        "label": "Goshawk: Detecting Memory Leaks via Structure-Aware Allocation Summary (2022)",
+        "id": null
+      },
+      {
+        "label": "Under-Constrained Symbolic Execution: Correctness Checking for Real Code (2015)",
+        "id": null
+      },
+      {
+        "label": "Semantic-Preserving Transformations as Mutation Operators: A Study on Their Effectiveness in Defect Detection (2025)",
+        "id": "2503.23448v1"
+      }
+    ]
+  },
+  "2504.04374v1": {
+    "titleJa": "iADCPS：インクリメンタル・メタ学習による進化するサイバーフィジカルシステム向け時系列異常検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "iADCPS",
+    "datasets": [
+      "PUMP",
+      "SWaT",
+      "WADI"
+    ],
+    "what": "経時変化するサイバーフィジカルシステム（CPS）の時空間分布シフトに適応するため、限られた最新正常サンプルによる時間的ミックスアップ、1クラス・メタ学習、および異常教師信号不要のノンパラメトリック動的閾値処理を統合したiADCPSを提案した研究。",
+    "whatEn": "This paper proposes iADCPS, an incremental meta-learning time-series anomaly detector for evolving cyber-physical systems combining temporal mixup, one-class meta-learning, and probability-density dynamic thresholding without anomaly supervision.",
+    "novel": "著者らは、進化するCPSにおける時間・空間双方の分布ギャップを埋めるため、データレベル汎化のための時間的ミックスアップとモデルレベル汎化のための1クラス・メタ学習を統合し、さらに異常スコアの確率密度から異常ラベルなしで適応調整するノンパラメトリック動的閾値を開発した点を新規性としている。",
+    "novelEn": "The authors claim novelty in uniting temporal mixup for data-level generalization, one-class meta-learning for model-level adaptation from limited evolving normal samples, and unsupervised nonparametric dynamic thresholding.",
+    "method": "進化する限定的な正常サンプルを用いて時間的ミックスアップ（temporal mixup）によりデータレベルで分布整列を行い、1クラス・メタ学習と組み合わせてモデルを継続更新する。さらに、異常教師なしに異常スコアの確率密度に基づいて閾値を自動調整するノンパラメトリック動的閾値処理を導入する。",
+    "methodEn": "iADCPS aligns historical and evolving normal time series via temporal mixup, updates a one-class meta-learning detector incrementally on limited normal samples, and sets thresholds dynamically from anomaly-score probability densities.",
+    "validation": "3つの公開データセットPUMP、SWaT、WADIで評価し、それぞれF1スコア99.0%、93.1%、78.7%を達成して進化するCPSの文脈でSOTA手法を上回ったと報告している。",
+    "validationEn": "Evaluated on PUMP, SWaT, and WADI, iADCPS achieves F1-scores of 99.0%, 93.1%, and 78.7%, respectively, outperforming SOTA ADCPS methods particularly on evolving CPS shifts.",
+    "discussion": "アブストラクトには、継続更新に要した正常サンプル数や計算時間、非定常環境で誤って正常データ中に異常が混入した場合の耐性、およびWADIで78.7%にとどまる要因の分析詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify the exact count of evolving normal samples used per update, analyze robustness if anomalies contaminate the update buffer, or detail why WADI scores 78.7% F1.",
+    "abstractJa": "サイバーフィジカルシステムのための異常検知（ADCPS）は、センサー測定値およびアクチュエータ状態の時系列を解析することで故障や潜在的攻撃を特定する上で極めて重要である。しかし、現在の手法はサイバーフィジカルシステムが進化するにつれて生じる時間的・空間的双方のデータ分布シフトへの適応性を欠いている。この問題に取り組むため、限られた進化中の正常サンプルを通じてモデルを継続的に更新し、進化する時系列と過去の時系列の間の分布ギャップを解消できるインクリメンタル・メタ学習ベースのアプローチであるiADCPSを提案する。具体的には、まずデータレベルの汎化のためにデータを整列させる時間的ミックスアップ（temporal mixup）戦略を導入し、それをモデルレベルの汎化のための1クラス・メタ学習（one-class meta-learning）アプローチと組み合わせる。さらに、異常に関する教師信号（supervision）を一切用いずに異常スコアの確率密度に基づいて閾値を適応的に調整するノンパラメトリック動的閾値を開発した。3つの公開データセット（PUMP、SWaT、およびWADI）を用いてiADCPSの有効性を実証的に評価した。実験結果は、本手法がそれぞれ99.0%、93.1%、および78.7%のF1スコアを達成し、特に進化するCPSの文脈において最先端（SOTA）のADCPS手法を上回ることを実証している。",
+    "nextReads": [
+      {
+        "label": "SWaT: A Water Treatment Testbed Dataset for Cyber-Physical Security (2016)",
+        "id": null
+      },
+      {
+        "label": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "Hybrid Temporal Differential Consistency Autoencoder for Efficient and Sustainable Anomaly Detection in Cyber-Physical Systems (2025)",
+        "id": "2504.06320v2"
+      }
+    ]
+  },
+  "2504.04367v2": {
+    "titleJa": "WeiDetect：ネットワーク侵入検知システム向け連合学習におけるポイズニング攻撃に対するワイブル分布ベース防御",
+    "domain": "structured",
+    "setting": null,
+    "task": "ポイズニング防御",
+    "taskEn": "Poisoning Defense",
+    "proposedMethod": "WeiDetect",
+    "datasets": [
+      "CIC-Darknet2020",
+      "CSE-CIC-IDS2018"
+    ],
+    "what": "非IIDデータ分布下の連合学習（FL）ベースネットワーク侵入検知システム（NIDS）に対する敵対的ポイズニング攻撃を防御するため、サーバ側で検証スコアをワイブル（Weibull）分布で統計解析し悪意ある参加クライアントを除去する2段階防御WeiDetectを提案した研究。",
+    "whatEn": "This paper proposes WeiDetect, a two-phase server-side defense for federated network intrusion detection that scores local client models on a validation set and applies Weibull distribution modeling to filter out malicious poisoning participants.",
+    "novel": "著者らは、クライアント間データが非IIDで不均質なFL環境下のNIDSにおいて、第1段階で検証データセットにより各ローカルモデルのスコアを算出し、第2段階でそのスコアにワイブル分布を当てはめて悪意あるモデルを統計的に識別・排除する2段階サーバ防御を新規性としている。",
+    "novelEn": "The authors claim novelty in a two-phase server defense that evaluates local NIDS models on a validation dataset and models validation score tails with a Weibull distribution to isolate poisoning attackers under non-IID heterogeneity.",
+    "method": "第1段階でサーバ上の検証データセットを用いて各ローカルNIDSモデルの検証スコアを生成し、第2段階でそれらのスコア群をワイブル分布（Weibull distribution）で解析して正常クライアント分布から逸脱する悪意あるモデルを特定・除去する。",
+    "methodEn": "In phase one, WeiDetect computes validation scores for each local client model; in phase two, it fits a Weibull distribution to those scores to detect and exclude malicious models before aggregation.",
+    "validation": "非IIDデータ分布下のCIC-Darknet2020およびCSE-CIC-IDS2018データセットで多様な攻撃設定を評価し、既存最先端防御比で標的クラス再現率を最大70%改善し、グローバルモデルのF1スコアを1%〜14%向上させたと報告している。",
+    "validationEn": "Evaluated on CIC-Darknet2020 and CSE-CIC-IDS2018 under non-IID splits and diverse poisoning attacks, WeiDetect boosts target-class recall by up to 70% and raises global F1-score by 1% to 14% over SOTA defenses.",
+    "discussion": "アブストラクトには、サーバ側に清浄な検証データセットを保持する前提の実運用上の制約や、悪意クライアント比率が高い場合・ステルス性の高い極小ポイズニング攻撃に対する限界の詳細は記載されていない。",
+    "discussionEn": "The abstract does not discuss the operational assumption of holding a clean server-side validation dataset or evaluate resilience under high malicious client fractions and adaptive stealthy attacks.",
+    "abstractJa": "データ拡大の時代において、データプライバシーの確保はますます重要になっており、従来のAIベースアプリケーションに大きな課題を突きつけている。加えて、IoTデバイスの採用拡大は重大なサイバーセキュリティ課題をもたらしており、従来のネットワーク侵入検知システム（NIDS）を進化する脅威に対して効果の薄いものにし、プライバシー上の懸念や規制上の制限がその展開を妨げている。連合学習（FL）は、これらの問題を解決するためにデータプライバシーを維持しながら分散型モデル訓練を可能にする有望なソリューションとして浮上している。しかし、プライバシー保護技術を実装してもなお、FLシステムは敵対的攻撃に対して脆弱である。さらに、FLシナリオではクライアント間のデータ分布が不均質（non-IID）である。我々はこれらの課題に対処するため、悪意ある参加者を検知するFLベースNIDS向けの2段階サーバ側防御メカニズムWeiDetectを提案する。第1段階では、検証データセットを用いてローカルモデルを評価し検証スコアを生成する。次に、これらのスコアをワイブル分布（Weibull distribution）を用いて解析し、悪意あるモデルを特定して除去する。多様な攻撃設定における本アプローチの有効性を評価する実験を実施した。評価には2つの著名なデータセット（CIC-Darknet2020およびCSE-CIC-IDS2018）を含め、非IIDデータ分布の下でテストを行った。得られた知見は、WeiDetectが最先端の防御アプローチを上回り、標的クラスの再現率を最大70%改善し、グローバルモデルのF1スコアを1%〜14%向上させることを強調している。",
+    "nextReads": [
+      {
+        "label": "FLTrust: Byzantine-robust Federated Learning via Trust Bootstrapping (2021)",
+        "id": null
+      },
+      {
+        "label": "Towards Resilient Federated Learning in CyberEdge Networks: Recent Advances and Future Trends (2025)",
+        "id": "2504.01240v1"
+      },
+      {
+        "label": "Weibull-Based Extreme Value Modeling for Anomaly Detection (2014)",
+        "id": null
+      }
+    ]
+  },
+  "2504.04340v1": {
+    "titleJa": "AnomalyHybrid：汎用異常検知のためのドメイン非依存な生成フレームワーク",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AnomalyHybrid",
+    "datasets": [
+      "HeliconiusButterfly",
+      "MVTecAD",
+      "MVTec3D"
+    ],
+    "what": "産業分野に特化しがちな異常生成の限界を克服し、参照画像の外観をターゲット画像の深度・エッジ構造へ統合するデュアルデコーダGANによってアノテーションなしで多様な異常を合成するドメイン非依存枠組みAnomalyHybridを提案した研究。",
+    "whatEn": "This paper presents AnomalyHybrid, a domain-agnostic GAN anomaly-generation framework trained without annotations using color, depth, and edge augmentations to blend a reference image's appearance into a target image's depth and edge structures.",
+    "novel": "著者らは、アノテーション不要で同一画像の色・深度・エッジの拡張セットのみで訓練でき、深度デコーダにより突起や凹みなど深度変化を伴う異常のリアリティを高めつつエッジデコーダの細粒度制御を緩和して生成多様性を引き出した点を新規性としている。",
+    "novelEn": "The authors claim novelty in an annotation-free dual-decoder GAN integrating appearance into target depth and edge structures, generating authentic 3D-like depth changes (e.g., protrusions and dents) and diverse anomalies across domains.",
+    "method": "ターゲット画像の深度構造とエッジ構造のそれぞれに参照画像の外観を統合する2つのデコーダを備えたGANベースフレームワークAnomalyHybridを構築し、アノテーションなしで同一画像の色・深度・エッジの異なる拡張セットを用いて自己教師あり訓練し、生成データで下流の異常分類・検知・セグメンテーションモデルを学習する。",
+    "methodEn": "Trained without annotations on augmented color, depth, and edge sets of the same images, AnomalyHybrid uses dual decoders to fuse reference appearance into target depth and edge maps, synthesizing training anomalies for downstream detectors.",
+    "validation": "HeliconiusButterfly、MVTecAD、MVTec3Dでの実験でGANベースSOTAを上回り、MVTecADでは異常生成でIS 2.06 / LPIPS 0.32、ResNet34による異常分類で精度52.6%、単純なUNetによる画像／ピクセルレベル異常検知でAP 97.3% / 72.9%を達成したと報告している。",
+    "validationEn": "Across HeliconiusButterfly, MVTecAD, and MVTec3D, AnomalyHybrid surpasses GAN-based SOTA, achieving 2.06 IS / 0.32 LPIPS for generation, 52.6% anomaly classification accuracy (ResNet34), and 97.3% / 72.9% image/pixel AP (UNet) on MVTecAD.",
+    "discussion": "アブストラクトにはHeliconiusButterflyやMVTec3D上での具体的な定量数値、拡散モデル系異常生成手法との比較結果、および深度情報が欠如する純2Dデータへの適用時の挙動に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not report quantitative results on HeliconiusButterfly or MVTec3D, compare against diffusion-based anomaly generators, or examine behavior when ground-truth depth maps are unavailable.",
+    "abstractJa": "異常生成（anomaly generation）は、異常検知タスクにおけるデータ不足を緩和する有効な手段である。既存研究のほとんどは複数の専門家や大規模生成モデルを用いた産業用異常生成で優れているが、他の応用における異常へ汎化することは稀である。本論文では、参照画像とターゲット画像を組み合わせるだけで本物らしく多様な異常を生成するよう設計されたドメイン非依存のフレームワークAnomalyHybridを提示する。AnomalyHybridは2つのデコーダを持つ敵対的生成ネットワーク（GAN）ベースのフレームワークであり、参照画像の外観をそれぞれターゲット画像の深度構造とエッジ構造に統合する。深度デコーダの助けにより、AnomalyHybridは特に突起や凹みといった深度値の変化を伴う異常に対して本物らしい生成を達成する。さらに、エッジデコーダの細粒度な構造制御を緩和してより高い多様性をもたらす。アノテーションを使用することなく、AnomalyHybridは異なる拡張を施した同一画像の色・深度・エッジのセットを用いて容易に訓練される。HeliconiusButterfly、MVTecAD、およびMVTec3Dデータセットで実施した広範な実験により、AnomalyHybridが異常生成およびその下流の異常分類・検知・セグメンテーションタスクにおいてGANベースの最先端手法を凌駕することが実証された。MVTecADデータセットにおいて、AnomalyHybridは異常生成でIS/LPIPS 2.06/0.32、ResNet34を用いた異常分類で精度52.6、単純なUNetを用いた画像レベル／ピクセルレベル異常検知でAP 97.3/72.9を達成している。",
+    "nextReads": [
+      {
+        "label": "DRAEM - A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model (2024)",
+        "id": null
+      },
+      {
+        "label": "MVTec 3D-AD: An Industrial 3D Anomaly Detection Dataset (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2504.04187v1": {
+    "titleJa": "AttackLLM：産業用制御システムのためのLLMベース攻撃パターン生成",
+    "domain": "structured",
+    "setting": null,
+    "task": "攻撃パターン生成",
+    "taskEn": "Attack Pattern Generation",
+    "proposedMethod": "AttackLLM",
+    "datasets": [],
+    "what": "産業用制御システム（ICS）におけるロバストな異常検知開発の障壁となっている攻撃データ不足を解消するため、データ中心・設計中心の方法論とマルチエージェントLLMでICS攻撃パターンを自動生成するAttackLLMを提案した研究。",
+    "whatEn": "This paper proposes AttackLLM, a multi-agent LLM approach combining data-centric and design-centric methodologies to synthesize realistic cyberattack patterns for Industrial Control Systems without expensive testbeds or prior attack examples.",
+    "novel": "著者らは、高価なテストベッドや希少な専門家に頼らずに、データ中心・設計中心の方法論を統合したマルチエージェント型LLMにより、人間専門家が作成したものより高品質かつ大量のICS攻撃パターンをスケーラブルに生成できる点を新規性としている。",
+    "novelEn": "The authors claim novelty in a multi-agent LLM framework blending data-centric and design-centric methodologies to generate ICS attack patterns exceeding human-crafted quality and quantity without testbeds.",
+    "method": "産業用制御システム（ICS）を対象に、データ中心および設計中心の方法論を組み合わせたマルチエージェント型大規模言語モデル（LLM）を用いて多様な攻撃パターンを自動生成し、異常検知のロバスト性評価や訓練に供する。",
+    "methodEn": "AttackLLM coordinates multiple LLM agents under joint data-centric and design-centric methodologies to synthesize ICS attack patterns without pre-existing attack examples.",
+    "validation": "LLMによって生成された攻撃パターンが、人間の専門家によって作成されたものよりも品質と量の双方で優れており、高価なテストベッドや既存の攻撃例に依存しないスケーラブルな解決策を提供することを示したと報告している。",
+    "validationEn": "Results reportedly show that AttackLLM-generated attack patterns surpass human-expert patterns in both quality and quantity without relying on costly physical testbeds.",
+    "discussion": "アブストラクトには対象とした具体的ICSプロセスやデータセット名、使用したLLMモデル名、生成攻撃パターンによる異常検知器の改善効果、および生成された攻撃の物理的一貫性・妥当性評価の定量指標は記載されていない。",
+    "discussionEn": "The abstract does not name the target ICS environment or LLM backbone, report quantitative metrics on pattern realism/physical validity, or evaluate downstream anomaly detector gains.",
+    "abstractJa": "悪意あるサンプルは、特に産業用制御システム（ICS）において攻撃下の機械学習アルゴリズムのロバスト性を評価するために極めて重要である。しかし、テストベッドの希少性と人的専門知識の高コストのため、ICS環境で正常データと攻撃データを収集することは困難である。既存のデータセットは実務家のドメイン専門知識によって制限されることが多く、プロセスを高コストかつ非効率にしている。包括的な攻撃パターンデータの欠如は、ロバストな異常検知手法を開発する上で重大な問題となっている。本論文では、大規模言語モデル（LLM）を用いて攻撃パターンを生成するために、データ中心および設計中心の方法論を組み合わせた新規アプローチを提案する。我々の結果は、LLMによって生成された攻撃パターンが人間の専門家によって作成されたものの品質と量を上回るだけでなく、高価なテストベッドや既存の攻撃サンプルに依存しないスケーラブルなソリューションを提供することを実証している。このマルチエージェントベースのアプローチは、ICS環境のセキュリティとレジリエンスを強化するための有望な道筋を提示する。",
+    "nextReads": [
+      {
+        "label": "SWaT: A Water Treatment Testbed Dataset for Cyber-Physical Security (2016)",
+        "id": null
+      },
+      {
+        "label": "Sherlock: A Dataset for Process-aware Intrusion Detection Research on Power Grid Networks (2025)",
+        "id": "2504.06102v1"
+      },
+      {
+        "label": "Large Language Models for Cyber-Physical Systems Security: A Survey (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2504.04115v1": {
+    "titleJa": "自己教師ありハイパースペクトル異常検知における恒等写像問題の克服",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "自己教師ありハイパースペクトル異常検知（HAD）でネットワークが画像全体を過剰適合して異常ピクセルまで再構成してしまう恒等写像問題（IMP）に対し、摂動・再構成・正則化の3側面から統一記述枠組みを提示し3種の対策手法を提案した研究。",
+    "whatEn": "This paper establishes a unified optimization-oriented framework characterizing the Identity Mapping Problem (IMP) in self-supervised hyperspectral anomaly detection across perturbation, reconstruction, and regularization, introducing three targeted solutions.",
+    "novel": "著者らは、ネットワーク最適化の観点からIMPを摂動・再構成・正則化の3軸で定式化する統一記述フレームワークを構築し、それぞれに対応して超ピクセルプーリング／アッププーリング、誤差適応畳み込み、オンライン背景ピクセルマイニングを提案した点を新規性としている。",
+    "novelEn": "The authors claim novelty in systematically framing IMP in self-supervised HAD across perturbation, reconstruction, and regularization, proposing superpixel pooling/unpooling, error-adaptive convolution, and online background pixel mining.",
+    "method": "恒等写像問題（IMP）を最適化の観点から摂動・再構成・正則化の3側面に整理した上で、(1) 摂動のためのスーパーピクセルプーリングおよびアッププーリング、(2) 再構成のための誤差適応型畳み込み（error-adaptive convolution）、(3) 正則化のためのオンライン背景ピクセルマイニングの3手法を導入する。",
+    "methodEn": "Addressing IMP across three optimization axes, the framework introduces superpixel pooling and unpooling for perturbation, error-adaptive convolution for reconstruction, and online background pixel mining for regularization.",
+    "validation": "広範な実験を実施して3つの解決策と統一フレームワークの有効性を検証し、コード（Super-AD）を公開したと報告している。",
+    "validationEn": "Extensive experiments validate the effectiveness of the three IMP-mitigation techniques, with code publicly released at Super-AD.",
+    "discussion": "アブストラクトには評価に使用した具体的なハイパースペクトルデータセット名（San Diego、HYDICE等）、AUC等の定量スコア、および計算複雑度やスーパーピクセル数に対する感度の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the hyperspectral benchmark datasets, report quantitative AUC scores, or analyze computational overhead and superpixel granularity sensitivity.",
+    "abstractJa": "深層学習の台頭は、自己教師ありハイパースペクトル異常検知（HAD）における目覚ましい進歩を触媒してきた。自己教師ありHADの中核的前提は、異常ピクセルは本質的に再構成がより困難であり、背景と比較して大きな誤差を生じるという点にある。しかし、ニューラルネットワークの強力な非線形フィッティング能力により、自己教師ありモデルはしばしば恒等写像問題（Identity Mapping Problem: IMP）に悩まされる。IMPは、特にネットワークの複雑さが増したり訓練イテレーションが長引いたりする際に、モデルが画像全体に過学習する傾向として現れる。その結果、画像全体が精密に再構成されてしまい、異常ピクセルでさえ知覚できないほどの誤差しか示さず、検知が困難になる。IMP関連の問題に対処することを目的とした複数のモデルが提案されているにもかかわらず、IMPに対する統一的な記述フレームワークと解決策の検証は依然として欠如している。本論文では、IMPに対する深い探求を行い、摂動（perturbation）、再構成（reconstruction）、および正則化（regularization）の3つの側面を包含するネットワーク最適化の観点からIMPを記述する統一フレームワークを要約する。これに対応して、摂動のためのスーパーピクセルプーリングとアッププーリング（superpixel pooling and uppooling）、再構成のための誤差適応型畳み込み（error-adaptive convolution）、および正則化のためのオンライン背景ピクセルマイニング（online background pixel mining）という3つの解決策を導入する。有効性を検証するための広範な実験を実施しており、本研究が貴重な洞察を提供し自己教師ありHADのさらなる研究を触発することを期待する。コード：https://github.com/yc-cui/Super-AD。",
+    "nextReads": [
+      {
+        "label": "Provably Convergent Plug-and-play Proximal Block Coordinate Descent Method for Hyperspectral Anomaly Detection (2024)",
+        "id": "2412.14824v3"
+      },
+      {
+        "label": "Autonomous Hyperspectral Anomaly Detection Using Deep Autoencoders (2020)",
+        "id": null
+      },
+      {
+        "label": "Superpixel-Guided Hyperspectral Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2504.04011v1": {
+    "titleJa": "時系列のための基盤モデル：サーベイ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "サーベイ",
+    "taskEn": "Survey",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "予測・異常検知・分類・トレンド分析など多様な時系列タスクを担うTransformerベース時系列基盤モデルの最新動向を、アーキテクチャ設計（パッチ対生系列）、確率／決定論的予測、単変量／多変量対応、モデル規模、訓練目的関数の観点で分類整理したサーベイ論文。",
+    "whatEn": "This survey reviews Transformer-based time series foundation models across forecasting, anomaly detection, classification, and trend analysis, proposing a taxonomy covering patching vs. raw inputs, probabilistic vs. deterministic outputs, variate support, scale, and training objectives.",
+    "novel": "著者らは、既存の事前学習済み時系列基盤モデル群をパッチ表現対生系列、確率的対決定論的、単変量対多変量対応、モデル規模、および訓練時の目的関数という多次元的分類軸で体系化し、研究動向と将来方向を提示した点を特徴としている。",
+    "novelEn": "The authors propose a multi-dimensional taxonomy for pretrained time series foundation models—highlighting training objective functions alongside architecture, stochasticity, variate capacity, and scale.",
+    "method": "最新の事前学習済みTransformer時系列基盤モデルを収集し、(1) パッチベース表現か生系列直接処理か、(2) 確率的か決定論的か、(3) 単変量か多変量そのまま対応か、(4) 軽量か大規模か、(5) 訓練段階の目的関数、の5観点から体系的に分類する。",
+    "methodEn": "The survey categorizes pretrained time-series foundation models across five dimensions: patch vs. raw design, probabilistic vs. deterministic predictions, univariate vs. multivariate support, model scale, and training objectives.",
+    "validation": "サーベイ論文であるため新規の定量実験は報告されておらず、既存基盤モデルの分類体系と研究トレンド・将来課題の整理を行っている。",
+    "validationEn": "As a survey, it synthesizes existing foundation models into a structured taxonomy rather than reporting new benchmark experiments.",
+    "discussion": "アブストラクトには対象とした具体的モデル名・論文数、および異常検知を含む各タスク別の定量ベンチマーク比較数値は記載されていない。",
+    "discussionEn": "The abstract does not list specific surveyed model names, paper counts, or quantitative benchmark comparisons on time series anomaly detection.",
+    "abstractJa": "Transformerベースの時系列基盤モデルは、時系列解析における支配的なパラダイムとして台頭しており、予測、異常検知、分類、トレンド分析、その他多くの時系列解析タスクにおいて前例のない能力を提供している。本サーベイは現在の最先端事前学習済み基盤モデルの包括的概要を提供し、いくつかの次元にわたってそれらを分類する新たなタクソノミーを導入する。具体的には、アーキテクチャ設計によってモデルを分類し、パッチベース表現を活用するモデルと生系列上で直接動作するモデルを区別する。タクソノミーにはさらに、モデルが確率的予測と決定論的予測のどちらを提供するか、および単変量時系列向けに設計されているか多変量時系列をそのまま（out of the box）扱えるかも含まれる。加えて、タクソノミーはモデルの規模と複雑さを網羅し、軽量アーキテクチャと大規模基盤モデルとの違いを強調している。本サーベイの独自の側面は、訓練フェーズで採用される目的関数の種類による分類である。これらの視点を統合することにより、本サーベイは研究者と実務者の双方にとってのリソースとして機能し、現在のトレンドに関する洞察を提供するとともに、Transformerベースの時系列モデリングにおける今後の研究に向けた有望な方向性を特定する。",
+    "nextReads": [
+      {
+        "label": "MOMENT: A Family of Open Time-Series Foundation Models (2024)",
+        "id": null
+      },
+      {
+        "label": "TimesFM: A Decoder-Only Foundation Model for Time-Series Forecasting (2024)",
+        "id": null
+      },
+      {
+        "label": "Chronos: Learning the Language of Time Series (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2504.03442v1": {
+    "titleJa": "ピラミッド型Mambaによる多クラス教師なし異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Pyramidal Scanning Strategy (PSS)",
+    "datasets": [
+      "MVTec"
+    ],
+    "what": "長距離依存捕捉に課題のあるCNNと計算負荷の高いTransformerの双方を補うため、状態空間モデル（SSM）に基づくピラミッド型スキャン戦略（PSS）を事前学習済みエンコーダおよび特徴レベル合成異常生成器と統合した多クラス教師なし異常検知・局在化手法を提案した研究。",
+    "whatEn": "This paper introduces a state-space-model Pyramidal Scanning Strategy (PSS) paired with a pretrained multi-scale encoder and feature-level synthetic anomaly generator for multi-class unsupervised anomaly detection and localization on MVTec.",
+    "novel": "著者らは、小さな異常の精密な局在化と多クラス統一検知における計算効率の課題に対し、SSMベースのピラミッド型スキャン戦略（PSS）によって複数スケールの細粒度特徴を効率的に走査・捕捉する点を新規性としている。",
+    "novelEn": "The authors claim novelty in a state-space-model Pyramidal Scanning Strategy (PSS) capturing fine-grained multi-scale dependencies without quadratic transformer overhead for small-anomaly localization.",
+    "method": "事前学習済みエンコーダによるマルチスケール特徴抽出および特徴レベルの合成異常生成器に対し、状態空間モデル（SSM/Mamba）に基づくPyramidal Scanning Strategy（PSS）を統合して多スケールで微細な詳細を捉え、多クラス異常検知・異常箇所の局在化を行う。",
+    "methodEn": "PSS integrates a state-space-model pyramidal scanning strategy with a pretrained multi-scale feature extractor and a feature-level synthetic anomaly generator to localize small defects across multiple classes.",
+    "validation": "MVTecベンチマークにおいて、多クラス異常箇所局在化のAPで+1%、AU-PROで+1%の向上を達成し、多様な産業シナリオでの精密な異常箇所局在化における優位性を示したと報告している。",
+    "validationEn": "Evaluated on the MVTec benchmark, the method achieves +1% AP and +1% AU-PRO improvements in multi-class anomaly localization.",
+    "discussion": "アブストラクトには絶対値としての画像レベルAUROCやピクセルレベルAP/AU-PROの数値、MVTec以外のデータセット（VisA等）での検証結果、およびTransformer系SOTA手法に対する推論速度・FLOPsの定量比較は記載されていない。",
+    "discussionEn": "The abstract does not report absolute AP/AU-PRO/AUROC numbers, evaluate datasets beyond MVTec, or provide quantitative FLOPs/latency comparisons against Transformer baselines.",
+    "abstractJa": "畳み込みニューラルネットワーク（CNN）およびTransformerベース手法の近年の進歩は異常検知および異常箇所の局在化を改善してきたが、小さな異常を精密に局在化する点では依然として課題が残っている。CNNは長距離依存関係の捕捉に限界を抱える一方、Transformerアーキテクチャはしばしば莫大な計算オーバーヘッドに苦しんでいる。我々は、小さな異常の局在化という課題に対処するために設計された新規アプローチである、多クラス異常検知・局在化のための状態空間モデル（SSM）ベース・ピラミッド型スキャン戦略（Pyramidal Scanning Strategy: PSS）を導入する。本手法は、マルチスケール特徴抽出用の事前学習済みエンコーダおよび特徴レベルの合成異常生成器とPSSを統合することにより、複数のスケールで細粒度な詳細を捉える。MVTecベンチマークにおける多クラス異常箇所局在化のAPでの+1%向上およびAU-PROでの+1%増加は、多様な産業シナリオにわたる精密な異常箇所局在化における本手法の優位性を実証している。コードは https://github.com/iqbalmlpuniud/Pyramid Mamba で公開されている。",
+    "nextReads": [
+      {
+        "label": "MambaAD: Exploring State Space Models for Multi-class Unsupervised Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "UniAD: A Unified Model for Multi-class Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "SimpleNet: A Simple Network for Image Anomaly Detection and Localization (2023)",
+        "id": null
+      }
+    ]
+  }
+}

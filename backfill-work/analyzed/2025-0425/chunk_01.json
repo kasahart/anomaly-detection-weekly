@@ -1,0 +1,279 @@
+{
+  "2504.17721v1": {
+    "titleJa": "統計的保証を備えた産業表面欠陥検出における共形セグメンテーション",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "共形欠陥セグメンテーション",
+    "taskEn": "Conformal Defect Segmentation",
+    "proposedMethod": "Conformal Defect Segmentation",
+    "datasets": [],
+    "what": "Mask R-CNNなどのCNNベース表面欠陥検出モデルにおけるアノテーション不確実性や過学習による誤検出リスクを抑えるため、i.i.d.な較正データ上で損失関数と統計的閾値を導出し、期待テスト誤り率を指定リスク水準以下に厳密制御する共形セグメンテーション手法を提案している。",
+    "whatEn": "Proposes a conformal segmentation approach for industrial steel surface defect detection that derives statistically rigorous pixel thresholds from i.i.d. calibration data to strictly bound expected test error rates under a user-defined risk level.",
+    "novel": "著者らは、深層欠陥検出モデルの予測に対する統計的保証と不確実性定量化をもたらすため、再現率の補数や偽発見率などの損失関数を較正サンプルごとに定義してユーザ指定リスク水準に基づく厳密な閾値と予測集合（欠陥領域）を構成し、平均予測集合サイズとリスク水準の負の相関をモデル不確実性指標として確立した点を主張している。",
+    "novelEn": "The authors claim novelty in applying conformal risk control via per-sample recall-complement and FDR losses to industrial surface defect segmentation, establishing negative correlation between prediction set size and risk level as an uncertainty metric.",
+    "method": "テストデータと独立同分布（i.i.d.）条件を満たす較正データを用いて、再現率の補数や偽発見率といった検出誤り率を定量化する損失関数を各較正サンプルに定義し、ユーザ指定のリスク水準に基づいて統計的に厳密な閾値を導出してテスト画像内の高確率欠陥ピクセルからなる予測集合（欠陥領域）を構築する。",
+    "methodEn": "Defines sample-level detection error losses (such as recall complement and false discovery rate) on i.i.d. calibration data to compute a statistically valid pixel threshold yielding defect prediction sets bounded by a target risk level.",
+    "validation": "様々な較正データ対テストデータの分割比率にわたって期待テストセット誤り率を頑健かつ効率的に事前定義リスク水準以下に制御できること、および平均予測集合サイズとリスク水準の間に負の相関があることを確認したと報告している（具体的鋼板データセット名・数値は記載なし）。",
+    "validationEn": "Validates strict error-rate control across varying calibration-to-test split ratios and demonstrates negative correlation between mean prediction set size and target risk level (specific steel dataset names and numerical scores are omitted in the abstract).",
+    "discussion": "本手法は較正データとテストデータが「独立同分布（i.i.d.）」であることを前提としており、工場ラインでの照明・鋼種変化などの分布シフト下における保証の維持や具体的データセット名・定量指標はアブストラクトに記載されていない（一部推論）。",
+    "discussionEn": "The guarantees rely on an explicit i.i.d. assumption between calibration and test samples; dataset names, base CNN model details, and behavior under distribution shift are omitted in the abstract (inferred).",
+    "abstractJa": "産業現場において、鋼材の表面欠陥はその耐用年数を大きく損ない、潜在的な安全リスクを高める可能性がある。従来の欠陥検出手法は主に目視検査に依存しており、低効率かつ高コストに悩まされている。畳み込みニューラルネットワーク（例：Mask R-CNN）に基づく自動欠陥検出アプローチが急速に進歩しているものの、深層モデル学習時のデータアノテーションの不確実性や過学習の問題により、その信頼性は依然として課題を抱えている。これらの制約は、未知の新規テストサンプルを処理する際に検出の逸脱を引き起こし、自動検出プロセスを信頼できないものにする恐れがある。この課題に対処するため、我々はまずテストデータと独立同分布（i.i.d.）条件を満たす較正データを通じて検出モデルの実用性能を評価する。具体的には、再現率の補数（complement of recall rate）や偽発見率（false discovery rate）といった検出誤り率を定量化するために各較正サンプルに対する損失関数を定義する。続いて、ユーザが定義したリスク水準に基づいて統計的に厳密な閾値を導出してテスト画像内の高確率な欠陥ピクセルを特定し、それによって予測集合（すなわち欠陥領域）を構築する。この方法論により、テストセット上の期待誤り率（平均誤り率）が事前定義されたリスク水準によって厳密に上界付けられることが保証される。さらに、テストセット上での平均予測集合サイズとリスク水準の間に負の相関があることを観察し、検出モデルの不確実性を評価するための統計的に厳密な指標を確立している。加えて、本研究はさまざまな較正対テスト分割比率にわたる期待テストセット誤り率の頑健かつ効率的な制御を実証し、本手法の適応性と運用上の有効性を検証している。",
+    "nextReads": [
+      {
+        "label": "Conformal Risk Control (2022)",
+        "id": "2208.02814"
+      },
+      {
+        "label": "Distribution-Free Uncertainty Quantification for Object Detection and Segmentation (2022)",
+        "id": null
+      },
+      {
+        "label": "DefFiller: Mask-Conditioned Diffusion for Salient Steel Surface Defect Generation (2024)",
+        "id": "2412.15570"
+      }
+    ]
+  },
+  "2504.17709v2": {
+    "titleJa": "生成的転移学習を用いた限定データ下の新設風力タービンにおける故障検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "故障検知・転移学習",
+    "taskEn": "Wind Turbine Fault Detection",
+    "proposedMethod": "CycleGAN NBM Domain Mapping",
+    "datasets": [],
+    "what": "学習データが乏しい新設風力タービンで正常挙動モデル（NBM）の信頼性が低下する課題に対し、CycleGANによる生成的ドメインマッピングで新設機のSCADAデータを豊富な学習データを持つ既存タービンの分布へ変換し、既存NBMを転用可能にする手法を提案している。",
+    "whatEn": "Uses CycleGAN-based generative domain mapping to transform SCADA data from newly installed, data-scarce wind turbines to resemble data-rich turbines, enabling reuse of established Normal Behavior Models (NBMs).",
+    "novel": "著者らは、パラメータを微調整する従来型ファインチューニングと異なり、CycleGANで新設タービンのSCADAサンプルをデータ豊富な既存タービンのSCADA空間へドメイン写像することで、1〜8週間のあらゆるデータ希少水準で従来ファインチューニングを上回る早期故障検知を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in using CycleGAN SCADA domain mapping instead of model fine-tuning, outperforming fine-tuning across 1 to 8 weeks of scarce target data and closely matching abundant-data NBM anomaly scores.",
+    "method": "CycleGANに基づく生成的深層転移学習（ドメインマッピング）を用いて、学習データが乏しい風力タービンのSCADAサンプルを代表的な学習データが豊富な既存風力タービンのSCADAデータ分布へと変換し、既存タービン上で学習済みの正常挙動モデル（NBM）を直接適用して異常スコアを算出・故障検知する。",
+    "methodEn": "Applies CycleGAN domain mapping to translate scarce SCADA operational samples from a new turbine into the distribution of a data-rich reference turbine, allowing direct application of the reference NBM.",
+    "validation": "互いに大きく異なる7基の風力タービン間の実測フィールドSCADAデータで検証した結果、データ希少NBMと比較して学習データ1か月分でF1スコア+10.3%、2週間分で+16.8%の向上を達成し、1〜8週間のすべてのデータ希少度で従来のファインチューニングを上回ったと報告している。",
+    "validationEn": "Validated on field SCADA data across seven substantially different wind turbines, improving F1-score over scarce-data NBMs by +10.3% (1 month of data) and +16.8% (2 weeks), while outperforming conventional fine-tuning across 1–8 weeks.",
+    "discussion": "アブストラクトには具体的な制約事項、対象とした風力タービンの故障モードの内訳、絶対F1スコア値、およびCycleGANの学習安定性や対象タービン間に共通物理センサ構成が必要かについての詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify limitations, exact turbine fault types, absolute F1 values, CycleGAN training stability, or sensor-schema alignment requirements across turbines.",
+    "abstractJa": "風力タービンの知的状態監視はダウンタイムの削減に不可欠である。風力タービンの運転データ上で学習された機械学習モデルは、異常や最終的な運転故障を検知するために広く用いられている。しかし、データ駆動型の正常挙動モデル（NBM）は膨大な学習データを必要とし、乏しいデータで学習されたNBMは信頼性の低い故障検知を招く恐れがある。この制約を克服するため、我々は学習データが不足している風力タービンのSCADAサンプルを、代表的な学習データを有する風力タービンのSCADAデータに類似させる新たな生成的深層転移学習アプローチを提示する。CycleGANに基づくドメインマッピングを通じて、本手法は既存の風力タービン上で学習されたNBMを、データが著しく限られた新設タービンへ適用することを可能にする。我々は大幅に異なる7基の風力タービン間でSCADAサンプルをマッピングするフィールドデータ上でアプローチを実証した。我々の知見は、データが乏しい風力タービンにおける故障検知の大幅な改善を示している。本手法は潤沢なデータで学習されたNBMに最も近い異常スコアを達成し、乏しい学習データで学習されたNBMと比較して、学習データが1か月分利用可能な場合にF1スコアで+10.3%、2週間分の場合に+16.8%の改善を達成して上回った。このドメインマッピングアプローチは、1週間から8週間の学習データにわたる検討したすべてのデータ希少度において従来のファインチューニングを上回っている。提案技術は新設ウインドファームにおけるより早期かつ信頼性の高い故障検知を可能にし、学習データの不足に直面した際に異常検知を改善する新しく有望な研究方向性を示している。",
+    "nextReads": [
+      {
+        "label": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks (CycleGAN) (2017)",
+        "id": "1703.10593"
+      },
+      {
+        "label": "SCADA-Based Wind Turbine Fault Detection Using Normal Behavior Models: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "Leveraging Large Self-Supervised Time-Series Models for Transferable Diagnosis in Cross-Aircraft Type Bleed Air System (2025)",
+        "id": "2504.09090"
+      }
+    ]
+  },
+  "2504.17641v2": {
+    "titleJa": "PTCL：ラベル限定動的グラフのための疑似ラベル時間的カリキュラム学習",
+    "domain": "structured",
+    "setting": "weakly_supervised",
+    "task": "動的グラフ分類・不正検知基盤",
+    "taskEn": "Label-Limited Dynamic Graph Classification",
+    "proposedMethod": "PTCL / FLiD",
+    "datasets": [
+      "CoOAG"
+    ],
+    "what": "金融取引の不正検知等で全タイムスタンプの動的ラベル取得が高コスト・遅延する問題に対し、最終タイムスタンプのラベルのみが与えられる動的ノード分類向けに時間的分離構造と指数減衰重み付け疑似ラベルカリキュラム学習を行うPTCLおよび統一枠組みFLiDを提案している。",
+    "whatEn": "Proposes PTCL (Pseudo-label Temporal Curriculum Learning) and the unified FLiD framework for dynamic graph node classification when only final-timestamp labels are available, addressing label delays in tasks like fraud detection.",
+    "novel": "著者らは、全時点ラベルではなく最終時点の集約ラベルのみが入手可能である現実的シナリオを定式化し、（1）時間認識表現バックボーンと最終ラベル整合デコーダの時間的分離構造、および（2）最終時点に近い疑似ラベルへ指数減衰関数で高重みを与える時間的カリキュラム学習戦略と新規データセットCoOAG・統合フレームワークFLiDを主張している。",
+    "novelEn": "The authors address final-timestamp-only dynamic graph supervision via temporal decoupling of backbone and decoder, exponentially decayed temporal curriculum pseudo-label weighting, a new CoOAG dataset, and the FLiD framework.",
+    "method": "（1）時間認識表現を学習するバックボーンと最終ラベルに厳密整合させて疑似ラベルを生成するデコーダを分離する時間的デカップリングアーキテクチャを採用し、（2）指数減衰関数を用いて最終タイムスタンプに近い疑似ラベルほど高い重みを割り当てる時間的カリキュラム学習戦略（PTCL）を適用している。",
+    "methodEn": "Decouples a time-aware representation backbone from a final-label-aligned decoder that generates pseudo-labels, then weights pseudo-labels closer to the final timestamp more heavily via an exponentially decaying temporal curriculum.",
+    "validation": "新規構築した長期動的学術グラフデータセットCoOAGを含む実世界シナリオでの実験により、このタスク向けに適合させた既存手法に対するPTCLの一貫した優位性を実証したと報告している（具体的精度数値・他ベンチマーク名は記載なし）。",
+    "validationEn": "Experiments across real-world scenarios including the newly introduced CoOAG dataset demonstrate PTCL's consistent superiority over adapted baselines (numerical scores and additional dataset names are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、金融取引・不正検知データセット自体での実験結果の有無や数値スコア、およびラベルが極端に遅延・変動する場合の疑似ラベル誤差伝播についての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, whether financial fraud datasets were included alongside CoOAG, numerical accuracy/AUC metrics, or pseudo-label error propagation under extreme label shifts.",
+    "abstractJa": "動的ノード分類は、金融取引や学術コラボレーションなどの進化するシステムをモデリングする上で極めて重要である。このようなシステムではノード情報の変化を動的に捉えることが動的ノード分類にとって不可欠であり、通常はすべてのタイムスタンプにおけるすべてのラベルを必要とする。しかし、アノテーションコストの高さやラベルの不確実性（例：不正検知における曖昧または遅延したラベル）のため、実世界シナリオですべての動的ラベルを収集することは困難である。対照的に、最終タイムスタンプのラベルは完全な時間的パターンに依存し、履歴データを追跡することなく多くのオープンプラットフォームで各ユーザ固有のラベルとして維持されるため入手がより容易である。このギャップを埋めるため、我々は最終ラベルのみが利用可能なラベル限定動的ノード分類に取り組む先駆的手法、PTCL（Pseudo-label Temporal Curriculum Learning）を提案する。PTCLは（1）時間認識表現を学習するバックボーンと、最終ラベルに厳密に整合して疑似ラベルを生成するデコーダとを分離する時間的デカップリングアーキテクチャ、および（2）指数減衰関数を用いて最終タイムスタンプに近い疑似ラベルにより高い重みを割り当てて優先する時間的カリキュラム学習戦略を導入する。我々は動的グラフにおける長期的な研究関心を捉えた新たな学術データセット（CoOAG）を貢献として提供する。実世界シナリオにわたる実験により、このタスクに適応させた他の手法に対するPTCLの一貫した優位性が実証された。方法論を超えて、完全な準備ワークフロー、学習パイプライン、および評価基準から構成され多様なモデルとデータセットをサポートする統一フレームワークFLiD（Framework for Label-Limited Dynamic Node Classification）も提案する。コードは https://github.com/3205914485/FLiD で公開されている。",
+    "nextReads": [
+      {
+        "label": "Temporal Graph Networks for Deep Learning on Dynamic Graphs (2020)",
+        "id": "2006.10637"
+      },
+      {
+        "label": "Curriculum Learning (2009)",
+        "id": null
+      },
+      {
+        "label": "Semi-supervised Credit Card Fraud Detection via Attribute-Driven Graph Representation (2024)",
+        "id": "2412.18287"
+      }
+    ]
+  },
+  "2504.17548v2": {
+    "titleJa": "多変量時系列異常検知のための量子オートエンコーダ",
+    "domain": "timeseries",
+    "setting": "semi_supervised",
+    "task": "量子時系列異常検知",
+    "taskEn": "Quantum MTS Anomaly Detection",
+    "proposedMethod": "MTS Quantum Autoencoder (QAE)",
+    "datasets": [],
+    "what": "SAP HANA Cloud等の企業システム監視で生じる高次元多変量時系列（MTS）の異常検知に向け、従来1変量に限られていた量子オートエンコーダ（QAE）を企業規模のMTS異常検知へと拡張した理論・実験枠組みを提案している。",
+    "whatEn": "Extends Quantum Autoencoders (QAEs) from univariate data to enterprise-scale multivariate time series (MTS) anomaly detection, matching neural autoencoders with fewer trainable parameters on SAP-like system telemetry.",
+    "novel": "著者らは、これまで1変量データに限定されていた時系列向け量子オートエンコーダ（QAE）を初めて企業規模の高次元多変量時系列（MTS）異常検知へ設計・理論定式化し、より少ない学習可能パラメータでニューラルネットワークベース・オートエンコーダに匹敵する性能を示した点を主張している。",
+    "novelEn": "The authors claim novelty in extending QAEs beyond univariate signals to enterprise-scale MTS telemetry anomaly detection with fewer trainable parameters than classical neural autoencoders.",
+    "method": "高次元潜在空間での効率的計算が可能な量子機械学習に基づく量子オートエンコーダ（QAE）アーキテクチャを多変量時系列（MTS）向けに理論構築し、テレメトリおよびログデータから導出されたMTSの半教師あり異常検知に適用している。",
+    "methodEn": "Formulates and validates a Quantum Autoencoder (QAE) architecture specifically adapted for high-dimensional multivariate time series derived from enterprise telemetry and logs.",
+    "validation": "SAPシステムテレメトリを忠実に反映したデータセット上で評価した結果、提案QAEはニューラルネットワークベースのオートエンコーダと比較してより少ない学習可能パラメータ数でありながら競争力のある性能を達成し、半教師ありADの実行可能な代替手段であることを実証したと報告している（具体的数値・量子ハードウェア使用有無は記載なし）。",
+    "validationEn": "Evaluated on datasets closely reflecting SAP system telemetry, showing competitive detection performance against neural-network autoencoders with fewer trainable parameters (numerical scores and simulator vs. quantum hardware details are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、量子シミュレータか実量子機かの実行環境詳細、入力次元圧縮（スライディングウィンドウ・エンコーディング）の方法、および定量的AUC/F1数値は記載されていない。なお著者らは半教師あり（semisupervised）ADと表現しているが、学習時の異常ラベル有無の詳細は本文確認を要する（推論）。",
+    "discussionEn": "The abstract does not specify limitations, simulator vs. quantum hardware execution, qubit counts, or exact AUROC/F1 numbers; note that the authors term the setup semisupervised without detailing whether labeled anomalies were used.",
+    "abstractJa": "異常検知（AD）は典型的な――すなわち正常な――パターンから逸脱する観測や事象を特定するタスクを定義しており、設定ミス、マルウェア感染、あるいはサイバー攻撃といったインシデントを認識するためのITセキュリティにおける重要機能である。SAP HANA Cloudシステムなどの企業環境では、このタスクはテレメトリおよびログデータから導出された高次元の多変量時系列（MTS）の監視を伴うことが多い。高次元潜在空間での効率的な計算を提供する量子機械学習の登場により、そのような複雑データを扱うための多くの道が開かれている。その一つのアプローチが量子オートエンコーダ（QAE）であり、データ圧縮およびADの双方に応用可能性を持つ新興の有望手法である。しかし、時系列ADへのQAEの先行応用は1変量データに限定されており、実世界の企業システムに対する関連性を制限していた。本研究では、企業規模に向けたMTS ADのために特別に設計された新たなQAEベースフレームワークを導入する。我々はこのアーキテクチャを理論的に発展させ実験的に検証し、提案するQAEがより少ない学習可能パラメータ数を必要としながらニューラルネットワークベースのオートエンコーダと競争力のある性能を達成することを実証する。SAPシステムテレメトリを忠実に反映したデータセット上でモデルを評価し、提案QAEが実世界の企業設定における半教師ありADのための実行可能かつ効率的な代替手段であることを示す。",
+    "nextReads": [
+      {
+        "label": "Quorum: Zero-Training Unsupervised Anomaly Detection using Quantum Autoencoders (2025)",
+        "id": "2504.13113"
+      },
+      {
+        "label": "Quantum Autoencoders for Efficient Compression of Quantum Data (2017)",
+        "id": "1612.02806"
+      },
+      {
+        "label": "A Parameter-Efficient Quantum Anomaly Detection Method on a Superconducting Quantum Processor (2024)",
+        "id": "2412.16867"
+      }
+    ]
+  },
+  "2504.17305v1": {
+    "titleJa": "現代の電動ドライブにおけるパワートレインの機械学習ベース状態監視",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "状態監視・熱推定",
+    "taskEn": "Electric Drive Condition Monitoring",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "現代の電動ドライブ制御用にすでに蓄積されている電流・周波数・温度などの信号を活用してパワーモジュールのデータ駆動型熱デジタルツインを開発し、テストベンチでの静的・動的運転プロファイル下で線形モデルから深層NNまでのケース温度推定性能を比較評価している。",
+    "whatEn": "Develops a data-driven thermal digital twin for electric drive power modules using existing current, frequency, and temperature signals, benchmarking linear models to deep neural networks on a dedicated test bench.",
+    "novel": "著者らは、追加センサを新設せず既存の電動ドライブ制御信号（電流・周波数・温度等）のみからパワーモジュールのケース温度推移を予測するデータ駆動型熱デジタルツインを構築し、組込み産業システム実装も視野に複数MLモデルを体系比較した点を提示している。",
+    "novelEn": "The authors leverage existing drive control signals to construct a data-driven thermal digital twin estimating power-module case temperature across static and dynamic profiles while evaluating embedded industrial deployment.",
+    "method": "静的・動的運転プロファイル下での学習・検証用テストベンチを構築し、電流・周波数・温度などドライブ内に蓄積されたデータを用いて従来の線形モデルから深層ニューラルネットワーク（DNN）まで複数のMLモデルを実装し、パワーモジュールのケース温度を推定・比較している。",
+    "methodEn": "Collects data under static and dynamic operating profiles on a custom test bench and compares linear models through deep neural networks in estimating power-module case temperature from existing drive signals.",
+    "validation": "複数の評価指標を用いて調査したML手法の性能および産業組込みシステムへの実装適性を評価したと報告しているが、具体的な最良モデル名、誤差数値（MAE/RMSE）、および組込みハードウェア指標はアブストラクトに記載されていない。",
+    "validationEn": "Evaluates investigated ML models across multiple metrics and industrial embedded implementation criteria, though specific winning model names and numerical error/latency scores are omitted in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項、検証対象ドライブの定格・試験プロファイル詳細、および温度推定誤差の定量値や具体的な異常検知閾値設計についての記載はない（異常検知そのものではなく状態監視のための熱デジタルツイン予測研究である）。",
+    "discussionEn": "The abstract does not explicitly state limitations, test-bench drive specifications, or numerical temperature prediction errors; the focus is thermal digital-twin estimation for condition monitoring rather than direct fault detection.",
+    "abstractJa": "デジタル化における近年の技術進歩は産業セクタに革命をもたらしている。データ分析を活用することで、資産の性能に関する深い洞察の収集、そしてその結果としての最適化が可能になった。例えば産業用ドライブは、電気機械を制御するために必要なすべての情報をすでに蓄積している。これらの信号には電流、周波数、および温度などが含まれるがこれらに限定されない。これらの直接収集された、あるいは暗黙的に導出されたパラメータの推移を予測する機械学習（ML）モデルを統合することで、産業システムのスマート化がさらに強化される。本論文では、パワーモジュールのデータ駆動型熱デジタルツインを開発するために、ほとんどの現代の電動ドライブにすでに存在するデータを使用した。さまざまな静的および動的な運転プロファイルを経る熱デジタルツインを学習および検証するために専用のテストベンチが設計・使用された。パワーモジュールのケース温度を推定する最良のMLモデルを導き出すため、従来の線形モデルから深層ニューラルネットワークに至るまで異なるアプローチが実装された。その後、調査した手法の性能および産業用組込みシステムへの実装を評価するために複数の評価指標が用いられた。",
+    "nextReads": [
+      {
+        "label": "Current Trends Review: Leveraging Digital Twins for AI-Guided Predictive Maintenance (2024)",
+        "id": "2406.13117"
+      },
+      {
+        "label": "Machine Learning for Thermal Modeling of Power Electronics (2022)",
+        "id": null
+      },
+      {
+        "label": "Condition Monitoring of Electric Drives Using Data-Driven Digital Twins (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2504.17211v1": {
+    "titleJa": "流れと銀行を破る：上水道ネットワーク水理に対するステルス型サイバー攻撃",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "ステルス攻撃分析",
+    "taskEn": "Stealthy WDN Sensor Attack Analysis",
+    "proposedMethod": null,
+    "datasets": [
+      "Net1",
+      "Net3"
+    ],
+    "what": "上水道配水網（WDN）において監視システムによる検知を回避しつつ運用コスト増大や流量改変を引き起こすステルス型偽データ注入攻撃（SFDIA）について、攻撃の巧妙さ・システム知識要件・影響の関連を体系分析し、局所知識のみで実行可能な攻撃手法群を提案・検証している。",
+    "whatEn": "Systematically analyzes Stealthy False Data Injection Attacks (SFDIAs) against Water Distribution Networks (WDNs), formulating scalable local attacks that evade monitoring systems while persistently altering flows and costs on Net1 and Net3.",
+    "novel": "著者らは、検知手法か特定攻撃定式化のいずれかに偏っていた従来研究の空白に対し、物理制約・状態監視要件・侵入検知回避条件の組合せごとに攻撃の巧妙さ・システム知識要件・達成可能影響の関係を体系化し、標的センサとその水理接続のみの局所知識で長期未検知を達成するスケーラブルな攻撃を提示した点を主張している。",
+    "novelEn": "The authors map the trade-off between attack sophistication, local system knowledge, and impact under physical and detection constraints, showing local sensor attacks can persist undetected on Net1 and Net3.",
+    "method": "物理制約、状態監視要件、および侵入検知回避条件の異なる組合せを調査し、物理的・検知的制約双方を満たす精密な戦略から標的センサとその水理的接続のみの局所知識で済む単純な計測値操作まで、複数のステルス型偽データ注入攻撃（SFDIA）定式化を構築してNet1・Net3ベンチマークで検証している。",
+    "methodEn": "Formulates multiple SFDIA strategies—from fully constrained to localized sensor manipulations needing only target sensor and hydraulic connectivity knowledge—and tests evasion against WDN monitoring systems.",
+    "validation": "Net1およびNet3ベンチマーク上水道ネットワークでのケーススタディにより、提案攻撃が長期にわたり監視システムに検知されないまま運用コストを持続的に増加させ、水流量を改変できることを実証したと報告している（具体的コスト増加率や検知回避期間数値は記載なし）。",
+    "validationEn": "Case studies on Net1 and Net3 benchmark networks demonstrate persistent operational cost increases and altered water flows remaining undetected by monitoring systems for extended periods (numerical costs and durations are omitted in the abstract).",
+    "discussion": "本論文は上水道異常検知・状態監視に対する攻撃側脆弱性解析であり、検知回避の克服策となる物理的・統計的セキュリティ機構統合型の防御策設計は今後の課題として動機づけられている。",
+    "discussionEn": "This work analyzes adversarial sensor attacks rather than proposing a detector, motivating future defenses combining physical and statistical security mechanisms.",
+    "abstractJa": "上水道配水網（WDN）がデジタルインフラストラクチャとますます接続されるにつれ、運用の完全性を脅かすサイバー攻撃への曝露が高まっている。ステルス型偽データ注入攻撃（Stealthy False Data Injection Attacks: SFDIAs）は、検知を回避しながらシステム運用を侵害するためにセンサデータを改ざんするため、とりわけ懸念される。既存研究は検知手法または特定の攻撃定式化のいずれかに焦点を当ててきたものの、攻撃の巧妙さ、システム知識の要件、および達成可能な影響の間の関係は未探求のままである。本論文は、物理的制約、状態監視要件、および侵入検知回避条件の異なる組合せを調査し、WDNに対するセンサ攻撃の体系的分析を提示する。物理的制約および検知制約の双方を満たす調整された戦略から、より単純な計測値操作に至るまで、いくつかの攻撃定式化を提案する。提案攻撃は単純かつ局所的――標的センサとその水理的接続に関する知識のみを必要とする――であり、スケーラブルかつ実用的である。Net1およびNet3ベンチマークネットワーク上のケーススタディを通じて、これらの攻撃が長期間にわたって監視システムに検知されないまま、いかにして持続的に運用コストを増加させ水流量を変化させ得るかを実証する。本分析は水道事業者に脆弱性評価のための洞察を提供し、物理的セキュリティ機構と統計的セキュリティ機構を組み合わせた防御戦略の開発を動機づけるものである。",
+    "nextReads": [
+      {
+        "label": "Real-Time Anomaly Tracking in Cyber-Physical Systems via Dynamic Behavior Analysis (2024)",
+        "id": "2406.12438"
+      },
+      {
+        "label": "BATADAL: Battle of the Attack Detection Algorithms in Water Distribution Systems (2018)",
+        "id": null
+      },
+      {
+        "label": "False Data Injection Attacks in Cyber-Physical Systems: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2504.17187v1": {
+    "titleJa": "DualAttWaveNet：衛星干渉検知のためのマルチスケールアテンションネットワーク",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "衛星干渉異常検知",
+    "taskEn": "Satellite Interference Anomaly Detection",
+    "proposedMethod": "DualAttWaveNet",
+    "datasets": [],
+    "what": "非静止軌道（NGSO）と静止軌道（GSO）衛星間の周波数重複拡大に伴う干渉検知において、計算負荷が大きく時間・周波数分離学習だった従来TrIDの課題を解決するため、双方向クロスアテンション融合層とウェーブレット正則化再構成損失を備えたDualAttWaveNetを提案している。",
+    "whatEn": "Proposes DualAttWaveNet for satellite interference detection, combining a parameter-efficient bidirectional cross-attention fusion layer with a wavelet-regularized reconstruction loss to surpass TrID in AUC and halve inference time.",
+    "novel": "著者らは、マルチヘッド注意の高い計算負荷と時間・周波数モデルの分離学習による領域間依存性の見落としを克服するため、パラメータ効率的クロスアテンションルーティングで時間領域サンプルを動的相関させる双方向注意融合層と、マルチスケール一貫性を強制するウェーブレット正則化再構成損失を導入した点を主張している。",
+    "novelEn": "The authors claim novelty in replacing TrID's expensive multi-head attention and decoupled time-frequency training with bidirectional cross-attention routing and a wavelet-regularized reconstruction loss.",
+    "method": "パラメータ効率的なクロスアテンションルーティングを用いて時間領域サンプルを動的に相関付ける双方向注意融合層（bidirectional attention fusion layer）を構築するとともに、ウェーブレット正則化再構成損失（wavelet-regularized reconstruction loss）でマルチスケールの一貫性を強制しながらエンコーダ・デコーダ型の入出力差分閾値処理で干渉を検知する。",
+    "methodEn": "Uses a bidirectional cross-attention fusion layer to correlate time-domain samples efficiently and optimizes an encoder-decoder reconstruction detector with a wavelet-regularized reconstruction loss.",
+    "validation": "48時間分の衛星信号からなる公開データセットで学習・評価した結果、最先端のTransformerベースモデルTrID（AUC: 0.8318、F1: 0.8321）と比較してF1スコアを維持しつつAUCを12%向上させ、バッチ当たり推論時間を50%削減して540ミリ秒にしたと報告している。",
+    "validationEn": "Trained on a public 48-hour satellite signal dataset, DualAttWaveNet improves AUC by 12% over TrID (AUC 0.8318, F1 0.8321) and halves batch inference time to 540 ms while maintaining F1-score.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した48時間公開衛星信号データセットの具体名、およびTrID以外の他比較手法との比較や多様な干渉強度・SNR条件下での詳細内訳についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the name of the public 48-hour satellite signal dataset, or performance across varying signal-to-noise and interference regimes.",
+    "abstractJa": "非静止軌道（NGSO）と静止軌道（GSO）の衛星周波数割り当て間の重複拡大は、2つの極めて重要な技術的ギャップ――リアルタイム運用のための計算効率的な信号解析、および変動する干渉パターン下での頑健な異常識別――に対処する正確な干渉検知手法を必要としている。既存の深層学習アプローチは、頑健性のためにモデルの入出力乖離に閾値処理を行うエンコーダ・デコーダ型の異常検知器を採用している。TransformerベースのTrIDモデルは最先端の性能（AUC: 0.8318、F1: 0.8321）を達成しているものの、そのマルチヘッドアテンションは法外な計算時間を要し、時間・周波数モデルの分離された学習は領域間（cross-domain）依存関係を見落としている。これらの問題を克服するため、我々はDualAttWaveNetを提案する。双方向アテンション融合層がパラメータ効率的なクロスアテンションルーティングを用いて時間領域サンプルを動的に相関付ける。ウェーブレット正則化再構成損失（wavelet-regularized reconstruction loss）がマルチスケールの一貫性を強制する。我々は48時間の衛星信号からなる公開データセット上でモデルを学習した。実験は、TrIDと比較してDualAttWaveNetがF1スコアを維持しながらAUCを12%向上させ、推論時間を50%削減して1バッチあたり540ミリ秒にすることを示している。",
+    "nextReads": [
+      {
+        "label": "Detection of Aerial Spoofing Attacks to LEO Satellite Systems via Deep Learning (2024)",
+        "id": "2412.16008"
+      },
+      {
+        "label": "TrID: Transformer-Based Satellite Interference Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for RF Spectrum Anomaly Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2504.16972v2": {
+    "titleJa": "オートエンコーダとVision Transformerを用いた教師なし時系列信号解析：アーキテクチャと応用のレビュー",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "時系列異常検知（レビュー）",
+    "taskEn": "Unsupervised Signal Analysis Review",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "無線通信・レーダー・生体医工学・IoTで増大するラベルなし時系列信号の解析に向け、オートエンコーダおよびVision Transformer（ViT）を用いた教師なし信号解析（特徴抽出・異常検知・分類）の最新アーキテクチャ・応用・課題を総括したレビュー論文である。",
+    "whatEn": "Reviews recent advances in applying autoencoders and Vision Transformers (ViTs) to unsupervised time-series signal analysis—covering feature extraction, anomaly detection, and classification across ECG, radar, and IoT data.",
+    "novel": "著者らは、心電図・レーダー波形・IoTセンサデータなど多様な信号モダリティにわたるオートエンコーダとViTの教師なし学習動向を横断整理し、ハイブリッド構造と自己教師あり学習の強み、および解釈性・スケーラビリティ・ドメイン汎化の未解決課題をロードマップとして提示した点を貢献としている。",
+    "novelEn": "The authors synthesize autoencoder and ViT architectures for unsupervised signal intelligence across biomedical, radar, and IoT signals, outlining hybrid/self-supervised trends and open challenges in interpretability, scalability, and generalization.",
+    "method": "心電図（ECG）、レーダー波形、およびIoTセンサデータを含む多様な時系列信号領域を対象に、オートエンコーダ、Vision Transformer（ViT）、ハイブリッドアーキテクチャ、および自己教師あり学習による特徴抽出・異常検知・分類手法の文献をレビューしている。",
+    "methodEn": "Synthesizes recent literature on autoencoders, Vision Transformers, hybrid architectures, and self-supervised learning for unsupervised feature extraction, anomaly detection, and classification on ECG, radar, and IoT time series.",
+    "validation": "レビュー論文であるため、特定のベンチマーク上での新たな実験結果や定量評価数値はアブストラクトには含まれていない。",
+    "validationEn": "As a literature review, no new empirical benchmarks or quantitative evaluation metrics are reported in the abstract.",
+    "discussion": "レビュー論文であり、アブストラクト自体が既存研究全体における「解釈可能性、スケーラビリティ、およびドメイン汎化」の課題を今後の課題として挙げている。",
+    "discussionEn": "As a review, the abstract explicitly highlights open field-wide challenges in interpretability, scalability, and domain generalization.",
+    "abstractJa": "無線通信、レーダー、生体医工学、およびモノのインターネット（IoT）などの領域におけるラベルなし時系列データの急速な増加は、教師なし学習の進歩を牽引してきた。本レビューは、教師なし信号解析に向けたオートエンコーダおよびVision Transformer（ViT）の適用における近年の進展を統合し、それらのアーキテクチャ、応用、および新興トレンドに焦点を当てる。我々はこれらのモデルが心電図、レーダー波形、およびIoTセンサデータを含む多様な信号タイプにわたって、いかにして特徴抽出、異常検知、および分類を可能にするかを探究する。本レビューはハイブリッドアーキテクチャおよび自己教師あり学習の強みを強調するとともに、解釈可能性、スケーラビリティ、およびドメイン汎化における課題を特定している。方法論的革新と実用的応用の橋渡しをすることにより、本研究は信号インテリジェンスのための頑健で適応的なモデルを開発するためのロードマップを提供する。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2022)",
+        "id": "2211.05244"
+      },
+      {
+        "label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT) (2020)",
+        "id": "2010.11929"
+      },
+      {
+        "label": "An Empirical Investigation of Reconstruction-Based Models for Seizure Prediction from ECG Signals (2025)",
+        "id": "2504.08381"
+      }
+    ]
+  }
+}

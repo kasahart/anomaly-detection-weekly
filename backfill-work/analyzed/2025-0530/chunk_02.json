@@ -1,0 +1,276 @@
+{
+  "2505.22805v1": {
+    "titleJa": "合成による異常検知：オフロードナビゲーションのための生成拡散モデルを用いた異常検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "非構造化オフロード環境で走行するロボットがOOD異常を仮定なしで画素単位に検出するため、再学習不要のテスト時誘導拡散モデル編集により正常画像へ変換した上で視覚言語基盤モデル（VLM）の特徴空間で意味的編集領域を比較するanalysis-by-synthesis手法を提案している。",
+    "whatEn": "Presents a training-free test-time analysis-by-synthesis approach for off-road navigation pixel-wise anomaly detection: a guided diffusion model removes anomalies while preserving the rest of the scene, and vision-language foundation models detect semantically meaningful edits.",
+    "novel": "著者らは、OODデータの性質に関する仮定や再学習・ファインチューニングを一切行わない純粋なテスト時編集手法として、理想的な誘導勾配を解析して拡散モデル自身をブートストラップし誘導勾配を予測する新推論手法と、視覚言語基盤モデルによる特徴空間比較を組み合わせた点を主張している。",
+    "novelEn": "The authors claim novelty in a purely test-time guided-diffusion editing strategy—bootstrapping the diffusion model to approximate ideal guidance gradients without retraining—paired with VLM feature-space comparison to isolate semantically meaningful edits.",
+    "method": "入力画像に対し、他の領域を保持したまま異常のみを取り除いた編集画像を生成拡散モデルで合成する。この際、理想的な誘導勾配（guidance gradient）を解析して拡散モデル自体をブートストラップし誘導勾配を予測するテスト時推論手法を導入する。最後に、視覚言語基盤モデル（VLM）の組み合わせで元画像と編集画像の学習済み特徴空間における画素比較を行い、意味のある編集（すなわち異常）を検出する。",
+    "methodEn": "Uses a test-time guided-diffusion inference scheme—bootstrapping the diffusion model to predict guidance gradients—to synthesize an anomaly-removed counterpart of the input image, then compares pixels in vision-language foundation model feature space to identify semantic edits.",
+    "validation": "プロジェクトサイトを伴いオフロードナビゲーションにおける正確な異常検知を可能にすることを示していると述べられているが、アブストラクト内には具体的なテストデータセット名・サンプル数・AUROCやIoU等の定量評価結果は記載されていない。",
+    "validationEn": "Reports enabling accurate anomaly detection for off-road navigation without retraining, though specific benchmark datasets, baseline comparisons, and numerical AUROC/IoU scores are omitted from the abstract.",
+    "discussion": "アブストラクトには定量的な評価指標やベースライン比較数値、およびテスト時反復拡散サンプリングとVLM比較に伴う計算レイテンシ（実ロボットオフロード走行時のリアルタイム性）の制約に関する記載はない。",
+    "discussionEn": "The abstract does not report quantitative benchmarks or discuss the test-time inference latency of iterative diffusion editing and VLM comparison for real-time off-road navigation.",
+    "abstractJa": "オフロードの非構造化環境において安全かつ確実に航行するためには、ロボットは学習データに関して分布外（OOD）である異常を検知しなければならない。我々は、OODデータの性質についていかなる仮定も置かない画素単位の異常検知に向けたanalysis-by-synthesisアプローチを提示する。入力画像が与えられると、生成拡散モデルを用いて残りの画像を変化させずに異常を除去した編集画像を合成する。次に、異常検知を拡散モデルによってどの画像セグメントが変更されたかを解析する問題として定式化する。理想的な誘導勾配（guidance gradient）を解析し、拡散モデルをブートストラップして誘導勾配を予測する原理的近似を導出することで、誘導拡散のための新しい推論アプローチを提案する。この編集技術は純粋にテスト時のみ（test-time）のものであり、再学習やファインチューニングを必要とせずに既存ワークフローへ統合できる。最後に、視覚言語基盤モデルの組み合わせを用いて学習済み特徴空間内で画素を比較し、意味的に有意義な編集を検知することで、オフロードナビゲーション向けの正確な異常検知を実現する。プロジェクトウェブサイト：https://siddancha.github.io/anomalies-by-diffusion-synthesis/",
+    "nextReads": [
+      {
+        "label": "Diffusion Models Beat GANs on Image Synthesis (Classifier Guidance) (2021)",
+        "id": "2105.05233"
+      },
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models using Simplex Noise (2022)",
+        "id": "2204.11127"
+      },
+      {
+        "label": "SegmentMeIfYouCan: A Benchmark for Anomaly Segmentation in Road Scenes (2021)",
+        "id": "2104.14812"
+      }
+    ]
+  },
+  "2505.22762v1": {
+    "titleJa": "MIAS-SAM：閾値設定不要な医用画像異常セグメンテーション",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": "MIAS-SAM",
+    "datasets": [],
+    "what": "医用画像の異常領域セグメンテーションにおいて異常マップからマスクを得るための人手閾値設定を不要にするため、正常データからSAMエンコーダで構築したパッチメモリバンクとの照合で異常マップを得て、その重心をSAMデコーダへのプロンプトとして直接セグメンテーションを行うMIAS-SAMを提案している。",
+    "whatEn": "Proposes MIAS-SAM for threshold-free medical image anomaly segmentation, building a patch memory bank from normal data via the SAM encoder, computing an anomaly map by patch matching, and prompting the SAM decoder with the anomaly map's center of gravity.",
+    "novel": "著者らは、異常マップの二値化のために経験的な閾値設定を必要としていた従来手法の制約を解消すべく、SAMエンコーダによる正常パッチメモリバンク照合から得た異常マップの重心（center of gravity）をSAMデコーダへのプロンプトとして自動入力することで閾値不要の異常セグメンテーションを実現した点を主張している。",
+    "novelEn": "The authors claim novelty in eliminating manual anomaly-map thresholding by prompting the SAM decoder with the center of gravity of a SAM-encoder patch memory-bank anomaly map.",
+    "method": "正常画像データからSegment Anything Model（SAM）エンコーダで抽出したパッチ特徴をメモリバンクへ格納する。推論時はテスト画像のSAMエンコーダ埋め込みパッチをメモリバンクと比較して異常マップを生成し、その異常マップの重心（center of gravity）をプロンプトとしてSAMデコーダへ与えることで閾値処理なしに異常領域セグメンテーションを出力する。",
+    "methodEn": "Stores normal patch features extracted by the SAM encoder in a memory bank; at inference, matches test patches to obtain an anomaly map and prompts the SAM decoder with the map's center of gravity without defining a threshold.",
+    "validation": "異なる医用画像モダリティ（脳MRI、肝臓CT、網膜OCT）を含む3つの公開データセット上で実験を行い、Diceスコアによる評価で高精度な異常セグメンテーション能力を示したと報告している。",
+    "validationEn": "Experimental results across three public datasets spanning Brain MRI, Liver CT, and Retina OCT demonstrate accurate anomaly segmentation measured by DICE score.",
+    "discussion": "アブストラクトには使用した3つの公開データセット名や具体的なDice数値、ベースライン比較対象、ならびに1枚の画像内に離れた複数の異常領域が存在する場合における単一重心プロンプトの制約に関する記載はない。",
+    "discussionEn": "The abstract does not name the three datasets, report numerical DICE scores or baseline comparisons, or address limitations when multiple spatially separated lesions exist under a single center-of-gravity prompt.",
+    "abstractJa": "本論文では、医用画像における異常領域セグメンテーションのための新しいアプローチMIAS-SAMを提示する。MIAS-SAMは、SAMエンコーダを用いて正常データから抽出された関連画像特徴を格納するためにパッチベースのメモリバンクを使用する。推論時には、SAMエンコーダから抽出された埋め込みパッチをメモリバンク内のパッチと比較して異常マップを取得する。最後に、MIAS-SAMは異常マップの重心（center of gravity）を計算してSAMデコーダへプロンプトを与え、先に抽出された特徴から正確なセグメンテーションを得る。先行研究とは異なり、MIAS-SAMは異常マップからセグメンテーションを得るために閾値を定義する必要がない。それぞれ異なる撮像モダリティ（脳MRI、肝臓CT、および網膜OCT）を有する3つの公開データセットで実施した実験結果は、DICEスコアで測定された正確な異常セグメンテーション能力を示している。コードは https://github.com/warpcut/MIAS-SAM で公開されている。",
+    "nextReads": [
+      {
+        "label": "Segment Anything (2023)",
+        "id": "2304.02643"
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "BMAD: Benchmarks for Medical Anomaly Detection (2024)",
+        "id": "2306.11876"
+      }
+    ]
+  },
+  "2505.22538v1": {
+    "titleJa": "プロパースコアリングルールによる不確実性定量化：予測タスクへの指標の調整",
+    "domain": "general",
+    "setting": null,
+    "task": "不確実性推定",
+    "taskEn": "Uncertainty Quantification",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "総不確実性・偶然的不確実性・認識的不確実性を予測タスクに応じた損失関数（狭義プロパースコアリングルール）のダイバージェンス成分とエントロピー成分への分解に基づいて定義する柔軟な不確実性定量化枠組みを提案し、選択的予測・OOD検知・能動学習で検証している。",
+    "whatEn": "Proposes an uncertainty quantification framework decomposing strictly proper scoring rules into divergence and entropy components for total, aleatoric, and epistemic uncertainty, evaluated on selective prediction, OOD detection, and active learning.",
+    "novel": "著者らは、狭義プロパースコアリングルール（strictly proper scoring rules）のダイバージェンス成分とエントロピー成分への分解に基づき、用いる損失に応じて指標を柔軟に調整できる不確実性定量化枠組みを提示し、選択的予測ではタスク損失と一致させるべきである一方、OOD検知では相互情報量が最良、能動学習では0-1損失ベースの認識的不確実性が一貫して優れることを示した点を主張している。",
+    "novelEn": "The authors claim novelty in tailoring total, aleatoric, and epistemic uncertainty measures to the task via decompositions of strictly proper scoring rules, confirming mutual information leads in OOD detection while zero-one-loss epistemic uncertainty excels in active learning.",
+    "method": "狭義プロパースコアリングルール（損失関数）をダイバージェンス成分とエントロピー成分へ分解する理論に基づいて総不確実性・偶然的不確実性・認識的不確実性を定式化し、予測タスクに応じて多様なスコアリングルール（対数損失・0-1損失等）でインスタンス化して比較する。",
+    "methodEn": "Instantiates total, aleatoric, and epistemic uncertainty measures from the divergence-and-entropy decomposition of customizable strictly proper scoring rules, aligning scoring rules to downstream prediction tasks.",
+    "validation": "選択的予測の解析に加え2つの一般タスクで実験した結果、分布外（OOD）検知では広く使われる認識的不確実性指標である相互情報量（mutual information）が最良性能を示し、能動学習では0-1損失に基づく認識的不確実性指標が他指標を一貫して上回ったと報告している。",
+    "validationEn": "Demonstrates that scoring rules should match task loss in selective prediction, confirms mutual information achieves the best OOD detection performance, and shows zero-one-loss epistemic uncertainty consistently beats alternatives in active learning.",
+    "discussion": "アブストラクトには実験に使用したデータセットやモデル構造の具体名、AUROC・精度等の定量数値、ならびに多様なスコアリングルールに対する不確実性近似（アンサンブル等）の計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not name the evaluation datasets or model families, report numerical AUROC/accuracy scores, or discuss ensemble/sampling approximations required at inference.",
+    "abstractJa": "我々は不確実性定量化の問題に取り組み、特定の種類の損失関数である（狭義）プロパースコアリングルール（strictly proper scoring rules）のダイバージェンス成分とエントロピー成分への既知の分解に基づいて、総不確実性（total uncertainty）、偶然的不確実性（aleatoric uncertainty）、および認識的不確実性（epistemic uncertainty）の尺度を提案する。これにより、異なる損失（スコアリングルール）でインスタンス化できる柔軟な不確実性定量化フレームワークが導かれ、目の前のユースケースに合わせて不確実性定量化を調整することが可能となる。この柔軟性が実際に有利であることを示す。特に、選択的予測（selective prediction）のタスクを解析し、スコアリングルールは理想的にはタスク損失と一致すべきであることを示す。加えて、他の2つの一般的なタスクで実験を実施する。分布外検知においては、広く使われている認識的不確実性の尺度である相互情報量（mutual information）が最も優れた性能を発揮することを我々の結果は確認している。さらに、能動学習の設定においては、0-1損失に基づく我々の認識的不確実性尺度が他の不確実性尺度を一貫して上回っている。",
+    "nextReads": [
+      {
+        "label": "Strictly Proper Scoring Rules, Prediction, and Estimation (2007)",
+        "id": null
+      },
+      {
+        "label": "Aleatoric and Epistemic Uncertainty in Machine Learning: An Introduction to Concepts and Methods (2021)",
+        "id": "1910.09457"
+      },
+      {
+        "label": "Deep Bayes / Bayesian Active Learning by Disagreement (BALD) (2011)",
+        "id": "1112.5745"
+      }
+    ]
+  },
+  "2505.22521v2": {
+    "titleJa": "不正検知のための教師あり学習モデルの評価：不均衡取引データにおける古典的および深層アーキテクチャの比較研究",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "大規模かつ高度に不均衡なオンライン取引データセット上で、ロジスティック回帰・ランダムフォレスト・LightGBM・GRUネットワークの4つの教師あり学習モデルを、加重平均だけでなくクラス別の適合率・再現率・F1スコアを含めて体系的に比較評価している。",
+    "whatEn": "Systematically compares four supervised learning models—Logistic Regression, Random Forest, LightGBM, and a Gated Recurrent Unit (GRU)—on a large-scale highly imbalanced online transaction fraud dataset, reporting overall and per-class precision, recall, and F1 trade-offs.",
+    "novel": "著者らは、全体指標だけでなく希少な不正クラスのクラス別適合率・再現率・F1スコアに着目した体系的比較により、Random ForestとLightGBMが全体・クラス別双方で優れる一方、GRUは少数不正クラスの再現率が高い代わりに適合率を犠牲にする実務上のトレードオフを明示した点を示している。",
+    "novelEn": "The authors evaluate classical, ensemble, and recurrent architectures on large-scale imbalanced transactions using per-class precision, recall, and F1, exposing the precision-recall trade-off between tree ensembles (RF, LightGBM) and GRU.",
+    "method": "大規模かつ極めて不均衡なオンライン取引データセットを対象に、ロジスティック回帰、Random Forest、Light Gradient Boosting Machine（LightGBM）、およびGated Recurrent Unit（GRU）ネットワークの4種類の教師ありモデルを学習し、加重平均およびクラス別Precision・Recall・F1スコアで比較する。",
+    "methodEn": "Trains and benchmarks Logistic Regression, Random Forest, LightGBM, and GRU on a large imbalanced online transaction dataset using weighted averages alongside per-class precision, recall, and F1 scores.",
+    "validation": "Random ForestおよびLightGBMが全体指標・クラス別指標の双方で優れた性能を示し、ロジスティック回帰は解釈可能な信頼できるベースラインとなり、GRUは少数不正クラスの高い再現率を示したものの適合率の低下というトレードオフを伴ったと報告している。",
+    "validationEn": "Reports that Random Forest and LightGBM led in both overall and per-class metrics, Logistic Regression formed an interpretable baseline, and GRU achieved high fraud recall at the expense of lower precision.",
+    "discussion": "アブストラクトには使用した大規模取引データセットの名称・サンプル数・不正率、ならびに各4モデルの定量的なPrecision・Recall・F1・AUC数値に関する記載はない。",
+    "discussionEn": "The abstract does not name the online transaction dataset, state its size and fraud ratio, or report exact numerical precision, recall, and F1 figures.",
+    "abstractJa": "不正検知は、検知されない不正取引が多大な経済的損失につながり得る金融やEコマースなどの高リスクドメインにおいて、依然として極めて重要なタスクである。本研究では、大規模かつ高度に不均衡なオンライン取引データセット上で、4つの教師あり学習モデル——ロジスティック回帰、Random Forest、Light Gradient Boosting Machine（LightGBM）、およびGated Recurrent Unit（GRU）ネットワーク——の性能を体系的に比較する。Random ForestおよびLightGBMといったアンサンブル手法が全体指標およびクラス別指標の双方で優れた性能を実証した一方、ロジスティック回帰は信頼でき解釈可能なベースラインを提供した。GRUモデルは少数の不正クラスに対して高い再現率（recall）を示したものの、適合率（precision）を犠牲にしており、実世界への展開に関連するトレードオフを浮き彫りにした。我々の評価は加重平均だけでなくクラス別の適合率、再現率、およびF1スコアも重視しており、希少でありながら影響の大きい不正活動の検知における各モデルの有効性についてニュアンス豊かな見解を提供している。これらの知見は、不正検知システムの具体的なリスク許容度と運用ニーズに基づいてモデルを選択することの重要性を強調している。",
+    "nextReads": [
+      {
+        "label": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree (2017)",
+        "id": null
+      },
+      {
+        "label": "Year-over-Year Developments in Financial Fraud Detection via Deep Learning: A Systematic Literature Review (2025)",
+        "id": "2502.00201v2"
+      },
+      {
+        "label": "Ultra-imbalanced classification guided by statistical information (2024)",
+        "id": "2409.04101v1"
+      }
+    ]
+  },
+  "2505.22435v1": {
+    "titleJa": "ジョニーはメッセージを受け取れるか？一般ユーザー向けサイバーセキュリティ通知の評価",
+    "domain": "structured",
+    "setting": null,
+    "task": "アラート説明評価",
+    "taskEn": "Security Alert Evaluation",
+    "proposedMethod": "HCSAEF",
+    "datasets": [],
+    "what": "侵入検知システム等の技術的セキュリティアラートをLLMで一般ユーザー向けの分かりやすい通知・対策提案へ書き換える際のハルシネーションや誤解リスクに対処するため、プロンプト設計・モデル選択・出力一貫性の影響を直観性・緊急性・正確性の軸で定量評価する枠組みHCSAEFを提案している。",
+    "whatEn": "Introduces the Human-Centered Security Alert Evaluation Framework (HCSAEF) to evaluate LLM-rewritten cybersecurity notifications from firewalls, vulnerability scanners, and IDS along intuitiveness, urgency, and correctness.",
+    "novel": "著者らは、IDS等の技術的警告をLLMで日常言語へ翻訳する手法が普及しつつある一方でハルシネーション・不整合・誤解の危険がある点に着目し、一般ユーザー向けセキュリティ通知の品質（直観性・緊急性・正確性）を比較・分析できる初の体系的評価枠組みHCSAEFを構築した点を主張している。",
+    "novelEn": "The authors claim novelty in building HCSAEF to systematically assess LLM-generated cybersecurity notifications for everyday users, quantifying prompt-design, model-selection, and output-consistency effects across intuitiveness, urgency, and correctness.",
+    "method": "Human-Centered Security Alert Evaluation Framework（HCSAEF）を構築し、ファイアウォール・脆弱性スキャナ・侵入検知システムなどの警告をLLMで書き換えた一般ユーザー向け通知を対象に、3つのユースケースを通じてプロンプト設計・LLM選択・出力一貫性が直観性・緊急性・正確性に与える影響を定量評価する。",
+    "methodEn": "Uses HCSAEF across three cybersecurity alert-rewriting use cases to quantify how prompt design, LLM choice, and output consistency affect intuitiveness, urgency, and correctness.",
+    "validation": "3つのユースケースによる検証を通じて、HCSAEFが生成通知の直観性・緊急性・正確性の違いを効果的に識別し、異なるLLMやプロンプト設計の比較分析に有効であることを示したと報告している。",
+    "validationEn": "Demonstrates across three use cases that HCSAEF effectively differentiates LLM-generated security notifications along intuitiveness, urgency, and correctness.",
+    "discussion": "本論文はIDSなどのアラート検知自体ではなくアラート通知の人間中心LLM説明品質評価を扱う研究であり、アブストラクトには評価対象LLM名や実験スコア数値の詳細は未記載である。",
+    "discussionEn": "Note that HCSAEF evaluates user-facing alert explanations rather than intrusion detection accuracy; evaluated LLM models and numerical scores are omitted from the abstract.",
+    "abstractJa": "日常生活におけるネットワーク接続デバイスの普及に伴い、サイバーセキュリティの専門家だけでなくエンドユーザーもファイアウォール、脆弱性スキャナ、侵入検知システムなどのセキュリティアプリケーションの恩恵を受けている。近年のアプローチは、大規模言語モデル（LLM）を用いて簡潔で技術的なセキュリティアラートを直観的な言語に書き換え、実行可能な対策を提案することで、一般ユーザーがセキュリティリスクを理解し適切に対応できるよう支援している。しかし、そのようなアラートがユーザーにどれほど適切に説明されているかは依然として未解決の問いである。また、LLMの出力にはハルシネーション、不整合、あるいは誤解を招く表現が含まれる可能性もある。本研究では、Human-Centered Security Alert Evaluation Framework（HCSAEF）を導入する。HCSAEFは、一般ユーザー向けに生成された通知を比較し、改善し、あるいはサイバーセキュリティ問題の解説における異なるLLMの能力を分析したい研究者を支援するために、LLMが生成したサイバーセキュリティ通知を評価する。3つのユースケースを通じてHCSAEFを実証し、プロンプト設計、モデル選択、および出力の一貫性が与える影響を定量化できるようにする。我々の知見は、HCSAEFが直観性、緊急性、および正確性といった次元に沿って生成された通知を効果的に識別できることを示している。",
+    "nextReads": [
+      {
+        "label": "SHIELD: APT Detection and Intelligent Explanation Using LLM (2025)",
+        "id": "2502.02342v1"
+      },
+      {
+        "label": "Large Language Models for Cybersecurity: A Survey (2024)",
+        "id": null
+      },
+      {
+        "label": "Usable Security and Privacy for End-User Alerting (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2506.04241v1": {
+    "titleJa": "マルコフ論理ネットワークによる分布外検知の改善",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "深層ニューラルネットワークの潜在表現上の統計モデルに偏り説明性に乏しい既存のOOD検知器を補強するため、一階述語論理と確率推論を結び人間が理解可能な概念上の重み付き論理制約で確率を割り当てるマルコフ論理ネットワーク（MLN）とデータからの論理制約学習アルゴリズムを提案している。",
+    "whatEn": "Augments statistical latent-space OOD detectors with Markov Logic Networks (MLNs) to assign probabilities over weighted first-order logical constraints on human-understandable concepts, alongside an algorithm to learn OOD logical constraints from data.",
+    "novel": "著者らは、統計的潜在空間手法が主流だったOOD検知へ一階述語論理と確率推論を結ぶマルコフ論理ネットワーク（MLN）を導入することで幅広い既存OOD検知器の性能を説明性を高めつつ計算効率よく向上させ、さらにデータセットからOOD検知用論理制約を学習する簡便なアルゴリズムを提示した点を主張している。",
+    "novelEn": "The authors claim novelty in integrating Markov Logic Networks (MLNs) with existing OOD detectors for explainable neuro-symbolic probabilistic reasoning and providing a simple algorithm to induce OOD logical constraints from data.",
+    "method": "人間が理解可能な概念（human-understandable concepts）上で定義された重み付き論理制約に基づいて入力に確率を割り当てるマルコフ論理ネットワーク（MLN）を既存のOOD検知器へ統合し、さらにデータセットからOOD検知向けの論理制約を自動学習するシンプルかつ計算効率の高いアルゴリズムを適用する。",
+    "methodEn": "Augments existing OOD detectors with a Markov Logic Network defining weighted first-order logical constraints over human-understandable concepts, learned via a lightweight constraint-induction algorithm.",
+    "validation": "複数のデータセットにわたる広範な実験により、マルコフ論理ネットワーク（MLN）が計算効率を維持しながら広範な既存OOD検知器の性能を大幅に向上させることを実証したと報告している。",
+    "validationEn": "Extensive experiments across multiple datasets reportedly show MLNs significantly enhance diverse existing OOD detectors while preserving computational efficiency.",
+    "discussion": "アブストラクトには評価に使用した具体的なデータセット名（概念注釈が必要なデータセット等）、併用したベースOOD検知器、AUROC・FPR95の定量数値、および事前定義された概念語彙の入手可能性に関する制約事項の記載はない。",
+    "discussionEn": "The abstract does not name the evaluated benchmarks or base OOD detectors, report numerical AUROC/FPR95 improvements, or discuss reliance on human-understandable concept annotations.",
+    "abstractJa": "分布外（OOD）検知は、オープンワールドシナリオで動作する深層学習モデルの信頼性を確保するために不可欠である。現在のOOD検知器は、主に深層ニューラルネットワークの潜在表現における異常なパターンを特定するために統計モデルに依存している。本研究は、マルコフ論理ネットワーク（MLN）を用いて既存のOOD検知器を確率的推論で補強することを提案する。MLNは一階述語論理と確率的推論を結び付け、人間が理解可能な概念上で定義された重み付き論理制約に基づいて入力に確率を割り当てることで、より高い説明可能性を提供する。複数のデータセットにわたる広範な実験を通じて、MLNが計算効率を維持しながら幅広い既存OOD検知器の性能を大幅に向上させ得ることを実証している。さらに、データセットからOOD検知用の論理制約を学習するためのシンプルなアルゴリズムを導入し、その有効性を示す。",
+    "nextReads": [
+      {
+        "label": "Markov Logic Networks (2006)",
+        "id": null
+      },
+      {
+        "label": "Concept Bottleneck Models (2020)",
+        "id": "2007.04612"
+      },
+      {
+        "label": "Generalized Out-of-Distribution Detection: A Survey (2021)",
+        "id": "2110.11334"
+      }
+    ]
+  },
+  "2505.22259v2": {
+    "titleJa": "ゼロショット異常検知のためのアテンションヘッドのドメイン適応",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "HeadCLIP",
+    "datasets": [],
+    "what": "対象カテゴリの正常サンプルなしで動作するゼロショット異常検知（ZSAD）において、テキスト側・画像側双方の適応が不十分だった既存CLIPベース手法に対し、テキスト側の学習可能プロンプトと画像エンコーダ内の学習可能アテンションヘッド重みを併用するHead-adaptive CLIP（HeadCLIP）を提案している。",
+    "whatEn": "Proposes HeadCLIP (Head-adaptive CLIP) for zero-shot anomaly detection, adapting both text encoders (via learnable normality/abnormality prompts) and image encoders (via learnable attention head weights), paired with a joint pixel-to-image anomaly score across 17 industrial and medical datasets.",
+    "novel": "著者らは、視覚言語モデルの片側あるいは不十分な適応にとどまっていた従来ZSAD手法に対し、テキストエンコーダでの正常・異常概念の学習可能プロンプト適応と、画像エンコーダ内の各アテンションヘッド特徴をタスク特化に動的調整する学習可能ヘッド重みの両方を統合し、さらに適応済み画素情報を活かす統合異常スコアを導入した点を主張している。",
+    "novelEn": "The authors claim novelty in jointly adapting CLIP's text encoder via learnable normality/abnormality prompts and its image encoder via learnable per-head attention weights, coupled with a pixel-informed joint image-level anomaly score.",
+    "method": "テキストエンコーダでは正常性と異常性の概念を一般化する学習可能なプロンプト（learnable prompts）を採用し、画像エンコーダではタスク固有の適応に向けてアテンションヘッド特徴を動的に調整する学習可能なヘッド重み（learnable head weights）を導入する。さらに、適応された画素レベル情報を活用して画像レベルの検知を高める統合異常スコア（joint anomaly score）を算出する。",
+    "methodEn": "Adapts CLIP's text encoder with learnable normality/abnormality prompts and dynamically reweights visual attention heads in the image encoder, combining pixel-level cues into a joint image-level anomaly score.",
+    "validation": "産業ドメインおよび医療ドメインにまたがる17個のデータセットでの実験で既存のZSAD手法を画素レベル・画像レベルの双方で上回り、産業ドメインで画素mAD最大+4.9%p・画像mAD +3.7%p、医療ドメインでも同様に+3.2%p・+3.2%pの改善を達成したと報告している。",
+    "validationEn": "Evaluated on 17 industrial and medical datasets, reportedly beating existing ZSAD baselines with gains up to +4.9%p pixel-level mAD and +3.7%p image-level mAD in industrial domains (+3.2%p and +3.2%p in medical domains).",
+    "discussion": "アブストラクトには使用した17データセット名、プロンプトおよびヘッド重みの学習に使用した補助データセットの仕様、ならびにHeadCLIP単体の推論速度・パラメータ増加量に関する記載はない。",
+    "discussionEn": "The abstract does not list all 17 datasets, specify the auxiliary dataset used to tune prompts and head weights, or report inference speed.",
+    "abstractJa": "ゼロショット異常検知（ZSAD）は、対象カテゴリの正常サンプルなしで異常検知を可能にし、タスク固有の学習データが利用できないシナリオに対処する。しかし、既存のZSAD手法は視覚言語モデルの異常検知への適応を怠っているか、部分的な適応しか実装していない。本論文は、テキストエンコーダと画像エンコーダの双方を効果的に適応させるHead-adaptive CLIP（HeadCLIP）を提案する。HeadCLIPは、テキストエンコーダにおいて正常性および異常性の概念を一般化するために学習可能なプロンプトを採用し、画像エンコーダにおいてはタスク固有の適応に向けてアテンションヘッドの特徴を動的に調整する学習可能なヘッド重み（learnable head weights）を導入する。さらに、画像レベルの検知を強化するために適応された画素レベル情報を活用する統合異常スコア（joint anomaly score）を提案する。産業および医療ドメインにわたる17個のデータセットでの実験により、HeadCLIPは画素レベルおよび画像レベルの双方で既存ZSAD手法を上回り、産業ドメインにおいて画素レベル平均異常検知スコア（mAD）で最大4.9%p、画像レベルmADで3.7%pの向上を達成し、医療ドメインでも同等の向上（3.2%p、3.2%p）を得たことが実証された。コードおよび事前学習済み重みは https://github.com/kiyoonjeong0305/HeadCLIP で公開されている。",
+    "nextReads": [
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": "2310.18961"
+      },
+      {
+        "label": "CLIP Surgery for Better Explainability with Enhancement in Open-Vocabulary Tasks (2023)",
+        "id": "2304.05653"
+      },
+      {
+        "label": "AFR-CLIP: Enhancing Zero-Shot Industrial Anomaly Detection with Stateless-to-Stateful Anomaly Feature Rectification (2025)",
+        "id": "2503.12910v3"
+      }
+    ]
+  },
+  "2505.22039v3": {
+    "titleJa": "OmniAD：意味的異常符号化を介した内在的異常検知および推論",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "OmniAD",
+    "datasets": [
+      "MMAD"
+    ],
+    "what": "外部の異常検知器に頼り閾値感度やノイズ・広域文脈推論の抑制を招いていた既存MLLM産業異常分析に対し、Semantic Anomaly Encodingにより異常領域を閾値不要なコンパクトなテキスト表現へ符号化してVisual Guided Textual Reasoningへ繋ぎ、SFTとGRPOで結合事後学習するエンドツーエンド枠組みOmniADを提案している。",
+    "whatEn": "Proposes OmniAD, an end-to-end MLLM framework coupling Semantic Anomaly Encoding (converting anomalous regions into compact textual evidence without thresholded heatmaps) and Visual Guided Textual Reasoning, post-trained with SFT and GRPO to reach 79.9% average accuracy on MMAD.",
+    "novel": "著者らは、外部IADモデルのヒートマップに依存する「expert-aid」パラダイムの脆さに対し、MLLM内部で異常検知と異常理解を単一のマルチモーダル推論過程へ内在的に結合するSemantic Anomaly Encoding（閾値不要テキスト符号化）＋Visual Guided Textual Reasoningと、限定産業データ下で形式・検知・回答報酬を用いたSFT＋GRPO結合事後学習を主張している。",
+    "novelEn": "The authors claim novelty in replacing brittle external-detector expert-aid pipelines with intrinsic end-to-end Semantic Anomaly Encoding plus Visual Guided Textual Reasoning, jointly post-trained via SFT and Group Relative Policy Optimization (GRPO) with format, detection, and answer rewards.",
+    "method": "まずSemantic Anomaly Encodingにより視覚的推論を実行して異常領域を閾値処理されたヒートマップ不要のコンパクトなテキスト表現へ変換し、続いて外部の注意バイアスを持ち込まずに内部生成された異常証拠で高次分析を導くVisual Guided Textual Reasoningを行う。限られた産業データでの学習強化には、教師ありファインチューニング（SFT）と、形式・検知・回答の各報酬を用いたGroup Relative Policy Optimization（GRPO）による結合事後学習（joint post-training）を適用する。",
+    "methodEn": "Performs visual reasoning via Semantic Anomaly Encoding to turn defect regions into compact threshold-free textual representations, followed by Visual Guided Textual Reasoning, post-trained jointly with Supervised Fine-Tuning (SFT) and GRPO using format, detection, and answer rewards.",
+    "validation": "MMADベンチマークにおいて平均精度79.9%を達成して有力なオープンソース・商用MLLMベースラインを上回ったほか、4つの産業用異常検知ベンチマークでも頑健な閾値不要性能を示したと報告している。",
+    "validationEn": "Achieves 79.9% average accuracy on MMAD—surpassing strong open-source and proprietary MLLM baselines—and delivers robust threshold-free performance across four industrial anomaly detection benchmarks.",
+    "discussion": "アブストラクトには使用したベースMLLMモデル名、4つの産業ADベンチマークの具体名とAUROC/F1数値、ならびにSFT＋GRPO事後学習およびマルチモーダル推論の計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not identify the base MLLM, name the four industrial AD benchmarks or report their AUROC/F1 metrics, or quantify GRPO training and inference costs.",
+    "abstractJa": "産業用異常分析には、異常の有無の予測以上のものが求められる：モデルは微細な欠陥を局在化し、その原因と影響を説明できなければならない。既存のMLLMベースソリューションは視覚的手がかりを提供するために外部の異常検知器に依存することが多いが、このエキスパート支援（expert-aid）パラダイムは、手がかりが閾値に敏感でノイズを含み得ることやより広範な文脈推論を抑制し得ることから脆弱である。我々は、単一のマルチモーダル推論プロセス内で異常検知と異常理解を内在的に結合するエンドツーエンドフレームワークOmniADを提案する。OmniADはまず、異常領域をコンパクトなテキスト表現へ変換し閾値処理されたヒートマップの必要性を排除するSemantic Anomaly Encodingを通じて視覚的推論を実行する。次にVisual Guided Textual Reasoningを実行し、内部生成された異常証拠が外部の注意バイアスを導入することなく高次の分析を導く。限られた産業データの下での学習を改善するため、形式（format）、検知（detection）、および回答（answer）の報酬を用いた教師ありファインチューニング（Supervised Fine-Tuning）とGroup Relative Policy Optimization（GRPO）による結合事後学習を採用している。OmniADはMMADにおいて平均精度79.9%を達成して有力なオープンソースおよび商用プロプライエタリMLLMベースラインを上回り、さらに4つの産業用異常検知ベンチマーク上でも頑健な閾値不要性能を発揮している。これらの結果は、MLLM内部の内在的知覚を強化することが正確で解釈可能な産業異常推論に向けた実用的な道筋であることを示唆している。",
+    "nextReads": [
+      {
+        "label": "MMAD: The First-Ever Comprehensive Benchmark for Multimodal Large Language Models in Industrial Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (GRPO) (2024)",
+        "id": "2402.03300"
+      },
+      {
+        "label": "EIAD: Explainable Industrial Anomaly Detection Via Multi-Modal Large Language Models (2025)",
+        "id": "2503.14162v2"
+      }
+    ]
+  }
+}

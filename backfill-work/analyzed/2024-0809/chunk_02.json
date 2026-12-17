@@ -1,0 +1,282 @@
+{
+  "2408.04254v1": {
+    "titleJa": "予測と異常検知のための気象時系列データにおける細粒度因果性の生成",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TacSas",
+    "datasets": [
+      "Lorenz-96",
+      "ERA5",
+      "NOAA"
+    ],
+    "what": "時空間センサーネットワークなどの複雑な気象時系列データにおいて、細粒度の因果関係を捉えて時系列予測と異常検知を行う深層生成モデルTacSasを提案する。",
+    "whatEn": "Proposes TacSas, an end-to-end deep generative model that captures fine-grained causal interactions in spatial-temporal climate time series for forecasting and anomaly detection.",
+    "novel": "著者らは、時間遅れニューラルグレンジャー因果性に時間順序を尊重するベイジアンネットワーク（TBN Granger Causality）を加えて瞬時効果を相殺し、生成的手法で因果発見と予測時異常検知を統合した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining time-respecting Bayesian Networks with time-lagged Neural Granger Causality (TBN Granger Causality) to handle instantaneous effects, and discovering it generatively via TacSas for joint forecasting and anomaly detection.",
+    "method": "概念モデルTBN Granger Causalityで瞬時効果と時間遅れ因果を定式化し、end-to-endの深層生成モデルTacSasによってこれを生成的に発見しながら時系列予測と予測中の異常検知を実行する。",
+    "methodEn": "Defines TBN Granger Causality by augmenting time-lagged Neural Granger Causality with time-respecting Bayesian Networks, and trains the generative model TacSas end-to-end to discover causal links for forecasting and anomaly detection.",
+    "validation": "因果発見ベンチマークLorenz-96、気象予測ベンチマークERA5、異常気象警報ベンチマークNOAAで評価を実施したことがアブストラクトで報告されている（具体的数値は未記載）。",
+    "validationEn": "Evaluated on the Lorenz-96 causality discovery benchmark, ERA5 for climate forecasting, and the NOAA extreme weather benchmark for alerts, though specific quantitative metrics are not reported in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項や定量比較結果の記載がなく、比較ベースラインや異常検知の具体的な評価指標は本文の確認を要する（アブストラクトからの推論）。",
+    "discussionEn": "The abstract does not explicitly state limitations or quantitative metrics; by inference, baseline comparisons and exact anomaly detection scores require reading the full paper.",
+    "abstractJa": "時系列変数の因果的相互作用を理解することは、気候予測や異常気象警報など、多くの実世界応用における時系列データ解析に貢献し得る。しかし、配備されたセンサーネットワークから得られる時空間データのような実世界の複雑な設定では、因果関係を完全に観測することは困難である。したがって、より正確で信頼性の高い時系列解析のために時空間変数間の細粒度な因果関係を捉えるべく、我々はまず、瞬時効果を相殺するために従来の時間遅れNeural Granger Causalityに時間順序を尊重するベイジアンネットワーク（time-respecting Bayesian Networks）を追加した、TBN Granger Causalityという概念的な細粒度因果モデルを設計する。次に、時系列データの予測と予測中の可能な異常の検知を支援するために、TBN Granger Causalityを生成的アプローチで発見するend-to-endの深層生成モデルTacSasを提案する。評価のため、因果発見ベンチマークであるLorenz-96に加え、気候予測用の気候ベンチマークERA5および異常気象警報用のNOAAの異常気象ベンチマークでもTacSasをテストする。",
+    "nextReads": [
+      {
+        "label": "Neural Granger Causality for Nonlinear Time Series (2021)",
+        "id": null
+      },
+      {
+        "label": "DYNOTEARS: Structure Learning from Time-Series Data (2020)",
+        "id": "2002.00498"
+      },
+      {
+        "label": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2408.04236v1": {
+    "titleJa": "クラウドシステムにおけるクラスタ全体のタスク遅延検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SORN",
+    "datasets": [],
+    "what": "大規模クラウドクラスタにおいて個別タスクではなくクラスタ全体のタスク処理時間分布を監視し、複合周期性や学習データ中の異常混入に対処してクラスタ全体の遅延を検知する手法SORNを提案する。",
+    "whatEn": "Proposes SORN to detect cluster-wide task slowdowns in large-scale cloud systems by modeling task duration distributions rather than individual tasks, handling compound periodicity and noisy training data.",
+    "novel": "著者らは、標準Attentionが複合周期中の低振幅サブ周期の再構成に失敗する欠陥を理論・実験的に解明し、Skimming Attention、Neural Optimal Transport、および信頼できる時間帯を重み付けするpicky損失関数を提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in identifying standard attention's flaw on low-amplitude subperiods in compound periodicity, and introducing Skimming Attention, a Neural Optimal Transport module, and a picky loss function for contaminated training sets.",
+    "method": "タスク数の規模に計算量が依存しないクラスタ全体の処理時間分布を用い、降順振幅でサブ周期を再構成するSkimming Attentionと、クラスタ全体遅延と他の局所変動を区別するNeural Optimal Transport、および学習セット内の異常混入に頑健なpicky損失関数を組み合わせる。",
+    "methodEn": "Uses cluster-wide task duration distributions with Skimming Attention to reconstruct subperiods in descending amplitude order, Neural Optimal Transport to isolate cluster-wide slowdowns from other fluctuations, and a picky loss weighting reliable training slots.",
+    "validation": "複数の実世界産業データセットでの広範な実験により、SORNが既存の最先端手法を上回る性能を示したことが報告されている。",
+    "validationEn": "Extensive experiments on multiple real-world industrial datasets are reported to show that SORN outperforms state-of-the-art methods.",
+    "discussion": "アブストラクトでは学習データへの異常混入を現実的課題として明示的に考慮している一方、具体的な制約事項やデータセット名・定量指標値は記載されていない。",
+    "discussionEn": "The abstract explicitly addresses training-set anomaly contamination as a practical challenge, while omitting specific limitations, dataset names, and numerical metrics.",
+    "abstractJa": "スロータスク検知は、ユーザー体験に直結し多額の損害賠償につながる可能性があるため、クラウドの運用保守において極めて重要な問題である。ほとんどの異常検知手法は単一タスクの観点からこれを検知している。しかし、大規模クラウドコンピューティングクラスタにおける数百万の同時実行タスクを考慮すると、それは非実用的かつ非効率である。さらに、仮想環境における激しい変動の性質上、単一タスクの遅延は非常に一般的であり、必ずしもクラスタの故障を示すものではない。そこで我々は、計算量がタスク数に依存しないように、クラスタ全体のタスク処理時間分布を利用することで、クラスタ全体のタスク遅延に焦点を移す。タスク処理時間分布はしばしば複合周期性と局所的な例外的変動を示す。Transformerベース手法はこれらの時系列の正常変動パターンを捉える最も強力な手法の一つであるが、我々は複合周期性を扱う際に、標準的なAttention機構が低振幅のサブ周期を再構成する上で欠陥を持つことを経験的に見出し、理論的に説明した。これらの課題に取り組むため、我々はSORN（Skimming Off subperiods in descending amplitude order and Reconstructing Non-slowing fluctuation）を提案する。これは、複合周期性を再構成するSkimming Attention機構と、クラスタ全体の遅延を他の例外的変動から区別するNeural Optimal Transportモジュールから構成される。さらに、実運用シナリオでは学習セット内の異常が避けられないため、学習セット内の信頼できる時間帯に適応的に高い重みを割り当てるpicky損失関数を提案する。広範な実験により、SORNは複数の実世界産業データセットにおいて最先端手法を上回ることが実証された。",
+    "nextReads": [
+      {
+        "label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis (2022)",
+        "id": "2210.02186"
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": null
+      },
+      {
+        "label": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting (2021)",
+        "id": "2106.13008"
+      }
+    ]
+  },
+  "2408.05244v1": {
+    "titleJa": "ゼロデイ攻撃およびランサムウェア検知",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "UGRansome"
+    ],
+    "what": "UGRansomeデータセットを用いて複数の機械学習モデルを学習・比較し、ゼロデイ攻撃およびランサムウェア攻撃の検知性能を評価した研究。",
+    "whatEn": "Evaluates multiple machine learning models trained on the UGRansome dataset for detecting zero-day and ransomware attacks in network intrusion detection.",
+    "novel": "著者らは、UGRansomeデータセットにおいてランダムフォレスト・XGBoost・アンサンブル手法が高精度な検知を達成し、先行研究の決定木やアンサンブル手法に対する改善を示したと主張している。",
+    "novelEn": "The authors report that Random Forest, XGBoost, and ensemble methods achieve perfect scores on UGRansome and improve upon prior Decision Tree and ensemble studies.",
+    "method": "UGRansomeデータセット上でRandom Forest Classifier（RFC）、XGBoost、アンサンブル手法、SVM、ナイーブベイズ（NB）を学習し、正解率・適合率・再現率・F1スコアで比較する。",
+    "methodEn": "Trains and compares Random Forest Classifier (RFC), XGBoost, Ensemble Methods, Support Vector Machine (SVM), and Naive Bayes (NB) on UGRansome using accuracy, precision, recall, and F1-score.",
+    "validation": "RFC、XGBoost、アンサンブル手法が正解率・適合率・再現率・F1スコアで満点のスコアを示し、他研究との比較では決定木（約99.4%）やアンサンブル（約97.7%）を上回ったと報告されている一方、SVMとNBは低性能であった。",
+    "validationEn": "RFC, XGBoost, and Ensemble Methods reportedly achieved perfect scores on accuracy, precision, recall, and F1-score, improving over prior studies (around 99.4% and 97.7%), whereas SVM and NB performed poorly.",
+    "discussion": "著者ら自身が将来課題としてSMOTEや多様・汎用的なデータセットを用いたリアルタイム認識の検討を挙げており、単一データセットでの完全スコアに対する過学習や汎化性の懸念が推論される。",
+    "discussionEn": "The authors note future exploration of SMOTE and more diverse datasets for real-time recognition; by inference, perfect scores on a single dataset raise questions about class imbalance and out-of-distribution generalization.",
+    "abstractJa": "ゼロデイ攻撃やランサムウェア攻撃は従来のネットワーク侵入検知システム（NIDS）にとって依然として課題であり、迅速な脅威分類における限界を露呈している。誤検知や見逃しを減らす取り組みにもかかわらず重大な攻撃が続いており、高度なソリューションの必要性が浮き彫りになっている。機械学習（ML）モデルはNIDSの強化に有望性を示している。本研究では、ゼロデイ攻撃およびランサムウェア攻撃の検知のために様々なMLモデルを学習すべく、UGRansomeデータセットを使用する。その結果、ランダムフォレスト分類器（RFC）、XGBoost、およびアンサンブル手法が正解率、適合率、再現率、F1スコアにおいて完全なスコアを達成したことが示された。対照的に、サポートベクターマシン（SVM）およびナイーブベイズ（NB）モデルは低い性能にとどまった。他の研究との比較では、決定木およびアンサンブル手法でそれぞれ約99.4%および97.7%の正解率となり、改善が示された。今後の研究では、ゼロデイ攻撃およびランサムウェア攻撃のリアルタイム認識を向上させるため、合成少数オーバーサンプリング技術（SMOTE）や多様で汎用的なデータセットの活用を探求すべきである。",
+    "nextReads": [
+      {
+        "label": "UGRansome: A Novel Dataset for Anomaly and Zero-Day Attack Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)",
+        "id": null
+      },
+      {
+        "label": "A Survey of Machine Learning Approaches for Ransomware Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2408.03888v2": {
+    "titleJa": "教師なし異常検知のための二重モデリング分離蒸留",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "DMDD",
+    "datasets": [
+      "MVTec AD"
+    ],
+    "what": "知識蒸留に基づく教師なし画像異常検知において、生徒ネットワークの過汎化や学習不足による異常中心・境界の検知劣化を解消するDual-Modeling Decouple Distillation（DMDD）を提案する。",
+    "whatEn": "Proposes Dual-Modeling Decouple Distillation (DMDD) for unsupervised image anomaly detection to mitigate student over-generalization and underfitting at anomaly centers and edges.",
+    "novel": "著者らは、生徒特徴を正常特徴と異常特徴に分離（Decouple）し、正常-異常画像ペアに基づく二重モデリング蒸留で異常中心とエッジの双方に着目しつつマルチ注意融合セグメンテーションを行う点が新規であると主張している。",
+    "novelEn": "The authors claim novelty in decoupling student features into normality and abnormality branches, applying dual-modeling distillation on normal-anomaly image pairs to capture both anomaly centers and edges, and fusing maps via multi-attention segmentation.",
+    "method": "Decouple Student-Teacher Networkにより初期の生徒特徴を正常特徴と異常特徴に分離し、正常特徴は対応する正常画像の教師特徴に適合させ、異常特徴は異常領域で教師特徴から遠ざける二重モデリング蒸留を行い、Multi-perception Segmentation Networkで異常マップを統合する。",
+    "methodEn": "Decouples student features into normality and abnormality components, aligns normality features with normal-image teacher features while widening abnormality-teacher distance on anomalous regions, and fuses outputs via a Multi-perception Segmentation Network.",
+    "validation": "MVTec ADデータセットでの実験により、従来の知識蒸留ベースSOTAを上回るピクセルレベルAUC 98.85%、PRO 96.13%を達成したことが報告されている。",
+    "validationEn": "Experiments on MVTec AD are reported to surpass prior knowledge distillation SOTA, achieving 98.85% pixel-level AUC and 96.13% PRO.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、MVTec AD以外のベンチマークでの結果や正常-異常ペア生成の詳細は本文の確認が必要である（アブストラクトからの推論）。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, results on additional datasets beyond MVTec AD and details on how normal-anomaly pairs are constructed are not specified.",
+    "abstractJa": "生徒-教師ネットワークに基づく知識蒸留は、困難な教師なし異常検知タスクにおける主流の解決パラダイムの一つであり、教師ネットワークと生徒ネットワークの表現能力の差を利用して異常箇所の局在化を実現している。しかし、教師ネットワークに対する生徒ネットワークの過汎化により、異常の表現能力の差が無視できるほど小さくなり、検知効果に影響を与える可能性がある。既存手法は、構造的な観点から差別化された生徒と教師を用いたり、内容的観点から蒸留情報を明示的に拡張したりすることで過汎化に対処しようとしているが、必然的に生徒ネットワークの学習不足の可能性を高め、異常の中心部または境界部における異常検知能力の低下を招く。本論文では、教師なし異常検知のためのDual-Modeling Decouple Distillation（DMDD）を提案する。DMDDでは、初期の生徒特徴を正常特徴と異常特徴に分離するDecouple Student-Teacher Networkを提案する。さらに、正常-異常画像ペアに基づくDual-Modeling Distillationを導入し、異常画像の正常特徴を対応する正常画像の教師特徴に適合させるとともに、異常領域における異常特徴と教師特徴との距離を広げる。これら2つの蒸留アイデアを統合することで、異常の境界と中心の双方に焦点を当てた異常検知を実現する。最後に、複数のAttentionに基づく集中的な異常マップ融合を実現するため、Multi-perception Segmentation Networkを提案する。MVTec ADにおける実験結果は、DMDDが従来の知識蒸留ベース手法の最先端（SOTA）の異常箇所の局在化性能を上回り、ピクセルレベルAUCで98.85%、PROで96.13%に達することを示している。",
+    "nextReads": [
+      {
+        "label": "Student-Teacher Feature Pyramid Matching for Anomaly Detection (2021)",
+        "id": "2103.04257"
+      },
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": "2201.10703"
+      },
+      {
+        "label": "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2408.03747v3": {
+    "titleJa": "多変量時系列におけるオンラインモデルベース異常検知：分類体系、サーベイ、研究課題と今後の方向性",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "多変量時系列データに対するモデルベースのオンライン半教師あり・教師なし異常検知手法を網羅的に整理し、新しい分類体系と研究課題を提示するサーベイ論文。",
+    "whatEn": "A survey introducing a taxonomy and reviewing state-of-the-art model-based online semi-supervised and unsupervised anomaly detection methods for multivariate time series.",
+    "novel": "著者らは、学習・推論とオンライン・オフラインを明確に区別する新しい分類体系（taxonomy）を導入し、公開データセットや評価指標・しきい値設定に関する構造的欠陥を批判的に分析した点を特徴としている。",
+    "novelEn": "The authors highlight a new taxonomy distinguishing online/offline and training/inference phases, alongside a critical analysis of benchmark datasets, evaluation metrics, and thresholding flaws.",
+    "method": "オンラインとオフライン、学習と推論を区別する分類体系の下でモデルベースの半教師あり・教師なし多変量時系列異常検知手法をモデルファミリー等で分類し、代表的な公開データセットと評価指標を詳細に分析する。",
+    "methodEn": "Categorizes model-based online semi- and unsupervised multivariate time-series anomaly detection methods into model families under an online/offline and training/inference taxonomy, and analyzes common datasets and metrics.",
+    "validation": "サーベイ論文のため新規モデルの実験的検証はなく、文献全体のデータセット・評価指標・しきい値設定手法の分析結果を示している。",
+    "validationEn": "As a survey paper, it provides a comparative literature analysis of datasets, metrics, and thresholding practices rather than new model experiments.",
+    "discussion": "最大の課題として、公開データセットの根本的欠陥、直感的で代表的な評価指標の欠如、および実運用条件を無視した検知しきい値設定により信頼できる手法間比較ができていない点を挙げている。",
+    "discussionEn": "Identifies major field limitations: fundamental flaws in public datasets, lack of intuitive and representative evaluation metrics, and unrealistic threshold selection that hinders real-world deployment.",
+    "abstractJa": "時系列異常検知は、開発、製造、その他動的システムを伴う運用などのエンジニアリングプロセスにおいて重要な役割を果たしている。これらのプロセスは、例えば高次元データを扱う場合などに最先端アプローチの恩恵を大きく受けることができる。読者に用語の理解を提供するため、本サーベイではオンラインとオフライン、および学習と推論を区別する新しい分類体系（taxonomy）を導入する。さらに、文献で最も一般的に用いられるデータセットと評価指標、および詳細な分析を提示する。加えて、本サーベイは多変量時系列データに対する最先端のモデルベースオンライン半教師あり・教師なし異常検知アプローチの広範な概要を提供し、それらを異なるモデルファミリーやその他の特性へと分類する。最大の研究課題はベンチマーキングに関するものであり、現在、異なるアプローチ同士を互いに比較する信頼できる方法が存在しない。この問題は二面的であり、一方では公開データセットが少なくとも1つの根本的な欠陥を抱えており、他方ではこの分野において直感的かつ代表的な評価指標が欠如している。さらに、ほとんどの論文で検知しきい値を選択する方法は実世界の条件を無視しており、実世界への適用を妨げている。この分野で目に見える進歩を可能にするためには、今後の研究でこれらの問題に対処しなければならない。",
+    "nextReads": [
+      {
+        "label": "Current Time Series Anomaly Detection Benchmarks are Flawed and are Creating the Illusion of Progress (2021)",
+        "id": "2009.13807"
+      },
+      {
+        "label": "Towards a Rigorous Evaluation of Time-Series Anomaly Detection (2022)",
+        "id": "2109.05257"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection in Time-Series Data: Review, Analysis, and Guidelines (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2408.03746v1": {
+    "titleJa": "暗黙の事前分布と拡散事後サンプリングを用いた柔軟なベイジアン最終層モデル",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ニューラルネットワークの最終層重みにガウス事前分布を仮定する従来BLL（Bayesian Last Layer）モデルの表現力限界を克服するため、暗黙の事前分布と拡散サンプラーによる変分学習手法を提案する。",
+    "whatEn": "Proposes variational learning for Bayesian Last Layer (BLL) models combining implicit weight priors and diffusion posterior sampling to improve uncertainty quantification, calibration, and out-of-distribution detection.",
+    "novel": "著者らは、暗黙的分布による柔軟な重み事前分布のモデル化と拡散サンプラーによる真の事後予測近似を組み合わせ、計算効率の高い明示的変分下界（ELBO）を導出した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in coupling implicit weight prior distributions with diffusion samplers for posterior prediction while providing an explicit, computationally efficient variational lower bound.",
+    "method": "最終層重みの事前分布に暗黙的分布を採用して非ガウス・外れ値含有・高次元データへの表現力を高め、拡散技術を用いて事後分布からのサンプリングと変分学習を行う。",
+    "methodEn": "Uses implicit distributions to model BLL weight priors and diffusion samplers to approximate posterior predictions under an explicit variational lower bound.",
+    "validation": "実験的検証を通じて、計算効率を保ちながら予測精度、キャリブレーション、分布外検知（OOD検知）および不確実性定量化の向上の可能性を示したと報告している（具体的なデータセットや数値は未記載）。",
+    "validationEn": "Experimental validation is reported to show potential for improving predictive accuracy, calibration, out-of-distribution detection, and uncertainty quantification efficiently, though datasets and scores are not listed in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。また、実験で使用したベンチマークや定量的評価結果は本文の参照が必要である（アブストラクトからの推論）。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, specific benchmark datasets and quantitative OOD metrics are not detailed in the abstract.",
+    "abstractJa": "ベイジアン最終層（BLL）モデルはニューラルネットワークの出力層の不確実性のみに焦点を当てており、より複雑なベイズモデルに匹敵する性能を示している。しかし、BLLモデルにおいて最終層の重みにガウス事前分布を使用すると、非ガウス分布、外れ値の多いデータ、または高次元データセットに直面した際にその表現能力が制限される。この不足に対処するため、我々はBLL重みの変分学習のために拡散技術と暗黙の事前分布（implicit priors）を組み合わせた新しいアプローチを導入する。この手法は、BLLにおける重みの事前分布のモデル化に暗黙的分布を活用し、真の事後予測を近似するための拡散サンプラーと組み合わせることで、包括的なベイズ事前分布・事後分布推定戦略を確立する。明示的かつ計算効率の高い変分下界を提供することにより、本手法はBLLモデルの表現能力を拡張し、モデルの精度、キャリブレーション、および分布外検知（OOD検知）の能力を向上させることを目指している。詳細な探求と実験的検証を通じて、計算効率を確保しながら予測精度と不確実性定量化を改善する本手法の可能性を示す。",
+    "nextReads": [
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2016)",
+        "id": "1610.02136"
+      },
+      {
+        "label": "Neural Linear Models for Bayesian Optimization and Uncertainty Quantification (2018)",
+        "id": null
+      },
+      {
+        "label": "Score-Based Generative Modeling through Stochastic Differential Equations (2020)",
+        "id": "2011.13456"
+      }
+    ]
+  },
+  "2408.03654v1": {
+    "titleJa": "デノイジング拡散モデルを用いた胎児脳異常の教師なし検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Noise Agnostic Anomaly Detection",
+    "datasets": [],
+    "what": "正常な胎児脳超音波画像のみを用いてデノイジング拡散モデルを学習し、複数ノイズレベルからのインペインティング再構成によって胎児脳異常を教師なしで検知する研究。",
+    "whatEn": "Frames fetal brain anomaly detection in ultrasound images as an unsupervised task trained only on normal images using a denoising diffusion model with multi-noise-level inpainting reconstruction.",
+    "novel": "著者らは、手動アノテーションや希少異常の網羅漏れが課題だった従来の教師あり超音波画像検知に対し、正常データのみを必要とするインペインティングベースのNoise Agnostic Anomaly Detectionと異なるノイズ種別の影響評価を適用した点を主張している。",
+    "novelEn": "The authors highlight applying an inpainting-based Noise Agnostic Anomaly Detection diffusion approach trained solely on normal ultrasound images and systematically analyzing how different noise types affect fetal anomaly detection.",
+    "method": "正常な胎児脳超音波画像のみで拡散モデルを学習し、インペインティングに基づくNoise Agnostic Anomaly Detectionアプローチにより複数のノイズレベルから胎児脳画像を再構成して異常を特定する。",
+    "methodEn": "Trains a denoising diffusion model exclusively on normal fetal brain ultrasound scans and applies an inpainting-based Noise Agnostic Anomaly Detection method across multiple noise levels to reconstruct images and detect anomalies.",
+    "validation": "実世界の臨床データセットでの実験により胎児脳異常検知における教師なし手法の有効性を示し、さらに複数のノイズタイプが拡散モデルに与える影響を包括的に評価したと報告している。",
+    "validationEn": "Experiments on a real-world clinical dataset reportedly demonstrate the potential of the unsupervised diffusion approach and evaluate the impact of different noise types.",
+    "discussion": "アブストラクトには具体的な制約事項や定量的スコアの記載はないが、臨床データの規模や対象となる脳異常の種類・検出精度の詳細は本文で確認する必要がある（アブストラクトからの推論）。",
+    "discussionEn": "The abstract does not explicitly state limitations or numerical metrics; by inference, clinical dataset size and per-anomaly detection performance require checking the full text.",
+    "abstractJa": "脳の先天性奇形は、胎児の発育に影響を及ぼす最も一般的な胎児異常の一つである。超音波画像における従来の異常検知手法は教師あり学習に基づいており、手動アノテーションに依存し、出現頻度の低いカテゴリを見逃すリスクがある。本研究では、拡散モデルを用いて胎児脳異常検知を教師なしタスクとして定式化する。この目的のため、複数のノイズレベルから拡散再構成された胎児脳画像を用いて異常を特定する、インペインティングに基づくNoise Agnostic Anomaly Detectionアプローチを採用する。本アプローチは学習に正常な胎児脳超音波画像のみを必要とするため、異常データの入手が限られている問題に対処できる。実世界の臨床データセットでの実験は、胎児脳異常検知に教師なし手法を用いる可能性を示している。さらに、胎児異常検知ドメインにおいて異なるノイズタイプが拡散モデルにどのような影響を与えるかを包括的に評価する。",
+    "nextReads": [
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models using Simplex Noise (2022)",
+        "id": "2204.12921"
+      },
+      {
+        "label": "Diffusion Models for Medical Anomaly Detection (2022)",
+        "id": "2203.04306"
+      },
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": "2006.11239"
+      }
+    ]
+  },
+  "2408.03647v2": {
+    "titleJa": "知識蒸留とハードウェアアクセラレーションによる長距離分布型振動センシングのリアルタイム事象認識",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "振動事象認識",
+    "taskEn": "Vibration Event Recognition",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "産業安全監視や侵入検知に用いられる長距離光ファイバ分布型振動センシング（DVS）の大量データ処理を高速化するため、知識蒸留による軽量CNNとFPGAハードウェア実装を提案する。",
+    "whatEn": "Proposes a knowledge-distilled 4-layer CNN and FPGA hardware accelerator for real-time vibration event recognition in long-distance distributed optical fiber vibration sensing (DVS) used in safety monitoring and intrusion detection.",
+    "novel": "著者らは、ResNetを教師とした知識蒸留により未学習環境での精度を大幅に向上させるとともに、乗算を二進シフト演算に置き換え重み量子化を施したFPGA設計でGTX 4090 GPU比約2.14倍の処理能力を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in distilling ResNet into a 4-layer CNN to boost accuracy in untrained environments from 83.41% to 95.39%, paired with a quantized, shift-based FPGA architecture outperforming an RTX 4090 GPU by ~2.14x.",
+    "method": "ResNetを教師モデルとして4層CNNに知識蒸留を適用し、さらにFPGA上で重み量子化と乗算の二進シフト演算置換を行って高並列・低遅延の推論を実現する。",
+    "methodEn": "Distills a ResNet teacher into a four-layer CNN and accelerates inference on an FPGA by quantizing weights and replacing multiplications with binary shift operations.",
+    "validation": "未学習環境のデータで精度が83.41%から95.39%へ向上し、12.5m・0.256秒のサンプルを0.083msで推論することで約38.55kmのリアルタイム処理（GTX 4090の約2.14倍）を達成したと報告されている。",
+    "validationEn": "Reports accuracy improving from 83.41% to 95.39% on data from previously untrained environments, and 0.083 ms inference latency enabling real-time processing over ~38.55 km of fiber (~2.14x an Nvidia GTX 4090).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、対象とする振動事象クラス数や教師モデルの学習条件の詳細は本文を参照する必要がある（アブストラクトからの推論）。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, the number of vibration event classes and training label details require consulting the full paper.",
+    "abstractJa": "光ファイバセンシング、特に分布型光ファイバ振動（DVS）センシングは、産業安全監視や侵入検知といったIoTアプリケーションにおいて重要性を増している。幅広い応用にもかかわらず、DVSシステムにおける事象認識のための深層学習モデルに依存した既存の後処理手法は、特に長距離応用において大量のサンプルデータのリアルタイム処理という課題に直面している。この問題に対処するため、我々はResNetを教師モデルとした知識蒸留のために4層畳み込みニューラルネットワーク（CNN）を使用することを提案する。これにより、未学習環境からのデータにおける精度が83.41%から95.39%へと大幅に向上する。さらに、モデルの推論をさらに高速化するために、フィールドプログラマブルゲートアレイ（FPGA）に基づく新しいハードウェア設計を提案する。この設計では、乗算を二進シフト演算に置き換えてモデルの重みを量子化することで、高い並列性と低遅延を実現している。我々の実装は、12.5mのファイバ長と0.256秒の時間枠をカバーする時空間サンプルに対して0.083msの推論時間を達成した。この性能により、約38.55kmのファイバにわたるリアルタイム信号処理が可能となり、これはNvidia GTX 4090 GPUの約2.14倍の処理能力に相当する。提案手法は振動パターン認識の効率を大幅に高め、スマートIoTシステムとしてのDVSの活用を促進する。データおよびコードは https://github.com/HUST-IOF/Efficient-DVS で公開されている。",
+    "nextReads": [
+      {
+        "label": "Distilling the Knowledge in a Neural Network (2015)",
+        "id": "1503.02531"
+      },
+      {
+        "label": "Deep Learning for Distributed Fiber Optic Sensing: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Residual Learning for Image Recognition (2015)",
+        "id": "1512.03385"
+      }
+    ]
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "2411.01490v1": {
+    "titleJa": "連合学習における異常クライアント検知",
+    "domain": "general",
+    "setting": null,
+    "task": "異常クライアント検知",
+    "taskEn": "Anomalous Client Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MNIST"
+    ],
+    "what": "IoTやエッジ環境での連合学習（FL）において、機器の故障や悪意ある攻撃による異常クライアントを検知・除外し、セキュリティと収束効率を高めるクライアント選択アルゴリズムを提案する研究である。",
+    "whatEn": "This paper proposes an anomalous client detection algorithm for Federated Learning (FL) to identify and remove malfunctioning or malicious clients, enhancing both system security and global convergence efficiency.",
+    "novel": "著者らは、ランダムなクライアント選択が任意のパラメータ共有や収束遅延を招く問題に対し、異常クライアント検知を組み込んでクライアントを除外することでセキュリティと学習効率を同時に改善する点を貢献としている。",
+    "novelEn": "The authors frame their contribution as addressing both malicious client attacks and client drift in FL by replacing random client selection with anomaly-based client removal, a problem they note is understudied.",
+    "method": "ランダムなクライアント選択に代えて異常クライアント検知アルゴリズムを用いて故障・悪意あるクライアントを特定し、連合学習フレームワークから除外してグローバルモデルを更新する。",
+    "methodEn": "Instead of random client selection, the proposed algorithm detects anomalous clients exhibiting flawed or malicious parameter updates and removes them from the FL framework.",
+    "validation": "MNISTデータセットを用いた実験において、広く使われるランダムクライアント選択と比較して、グローバルモデルの収束に必要な通信ラウンド数を約50%削減したと報告している。",
+    "validationEn": "Using the MNIST dataset, the proposed method is reported to achieve global model convergence in nearly 50% fewer communication rounds than widely used random client selection.",
+    "discussion": "異常クライアントの判定基準や具体的な攻撃モデルの種類、MNIST以外の実環境IoTデータでの検証結果はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "The specific anomaly scoring criterion, attack types tested, and evaluations beyond MNIST are not detailed in the abstract, which does not explicitly state limitations.",
+    "abstractJa": "IoTおよびエッジコンピューティングの拡大に伴い、連合学習（FL）は遅延やプライバシーに配慮したアプリケーション向けの有望な解決策とみなされている。しかし、多くのクライアントにデータが広範に分散しているため、機器の故障や予期せぬ事象に起因するクライアントの異常を監視することは困難である。現在使用されているFLソリューションの大半は分類問題に集中しており、異常検知においてもプライバシー保護と有効性が求められ得る状況を見落としている。連合学習のシステムは、クライアントの潜在的な欠陥挙動を完全に管理することができない。これらの挙動には、任意のパラメータ値の共有や、クライアントの故障挙動を知らないままランダムに選択されることによる収束の遅延が含まれる。クライアント選択は連合学習フレームワークの効率性の観点から極めて重要である。クライアントドリフトや計算能力の低い低速クライアントの扱いといった課題はFLにおいて十分に研究されている。しかし、セキュリティあるいはFLフレームワーク全体の性能のための異常クライアント検知は、文献においてほとんど研究されていない。本論文では、FLフレームワークにおける悪意あるクライアント攻撃およびクライアントドリフトを克服するための異常クライアント検知アルゴリズムを提案する。ランダムなクライアント選択の代わりに、我々の提案手法は異常クライアント検知を利用してFLフレームワークからクライアントを除外し、それによりシステム全体のセキュリティと効率性を向上させる。この提案手法は、MNISTデータセットを用いた場合、広く使用されているランダムクライアント選択と比較して、ほぼ50%少ない通信ラウンドでグローバルモデルの収束を改善する。",
+    "nextReads": [
+      {
+        "label": "How To Backdoor Federated Learning (2020)",
+        "id": null
+      },
+      {
+        "label": "Krum: Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent (2017)",
+        "id": null
+      },
+      {
+        "label": "FLAME: Taming Backdoors in Federated Learning (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2411.01487v1": {
+    "titleJa": "DSDE：分布外検知のモデル選択を改善するための割合推定の活用",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "DSDE",
+    "datasets": [
+      "CIFAR10",
+      "CIFAR100"
+    ],
+    "what": "モデルライブラリを用いた分布外（OOD）検知のモデル選択・アンサンブルにおいて、選択結果の不確実性定量化と偽陽性率（FPR）制御を可能にする割合推定手法DSDEを提案する研究である。",
+    "whatEn": "This paper proposes DOS-Storey-based Detector Ensemble (DSDE), a proportion estimation framework for OOD detector libraries that enables uncertainty quantification and false positive rate control in model selection.",
+    "novel": "著者らは、テストサンプルをOODと判定するライブラリ内モデルの割合が誤差率に直接影響する点に着目し、従来の逐次p値戦略を反転させて棄却域を先に定義した上で変化点検出の観点から自動ハイパーパラメータ選択付きの割合推定を行う点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in inverting sequential p-value strategies—defining the rejection region first and estimating the error rate—and introducing a change-point detection perspective for proportion estimation with automatic hyperparameter selection.",
+    "method": "まず棄却域を定義した上で、モデルライブラリ内で対象サンプルをOODと識別するモデルの割合を変化点検出の枠組みとStorey推定量に基づき自動ハイパーパラメータ選択付きで推定し、誤差率（FPR）を制御したアンサンブル判定を行う（DSDE）。",
+    "methodEn": "DSDE defines the rejection region first, applies change-point-based proportion estimation with automatic hyperparameter selection over the detector library's OOD votes, and estimates the error rate to control FPR.",
+    "validation": "CIFAR10およびCIFAR100での実験によりOOD検知性能を検証し、特にCIFAR10において最上位単一モデル検知器と比べてFPRを11.07%から3.31%へ低減したと報告している。",
+    "validationEn": "Experiments on CIFAR10 and CIFAR100 validate DSDE, with CIFAR10 results reported to reduce FPR from 11.07% to 3.31% compared to the top-performing single-model detector.",
+    "discussion": "モデルライブラリを構成するベース検知器の独立性や数に関する前提、および非画像領域への適用結果はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Assumptions on detector independence or library size and evaluations outside CIFAR10/CIFAR100 are not described, and the abstract does not explicitly state limitations.",
+    "abstractJa": "モデルライブラリは、主にモデル選択や検知器融合を通じて単一モデルの分布外（OoD）検知器の性能を向上させる効果的なツールである。しかし、文献における既存手法はモデル選択結果に対する不確実性定量化を提供していない。さらに、モデルアンサンブルのプロセスは主に真陽性率（TPR）の制御に焦点を当てており、偽陽性率（FPR）を軽視している。本論文では、ライブラリ内でテストサンプルをOoDサンプルとして識別するモデルの割合の重要性を強調する。この割合は重要な情報を保持しており、OoD検知の誤差率に直接影響を与える。これに対処するため、我々は一般的に使用される逐次p値戦略を反転させることを提案する。最初に棄却域を定義し、その後で誤差率を推定する。さらに、変化点検出からの新たな視点を導入し、自動ハイパーパラメータ選択を備えた割合推定アプローチを提案する。我々はこの提案アプローチをDOS-Storey-based Detector Ensemble（DSDE）と命名する。CIFAR10およびCIFAR100での実験結果は、OoD検知の課題に取り組む上での提案アプローチの有効性を実証している。具体的には、CIFAR10の実験において、DSDEは最良の単一モデル検知器と比較してFPRを11.07%から3.31%へと低減することを示している。",
+    "nextReads": [
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Multiple Hypothesis Testing with Storey's FDR Procedure (2002)",
+        "id": null
+      }
+    ]
+  },
+  "2411.01360v1": {
+    "titleJa": "システムレベルの状態監視データからの故障診断を支援するデジタルツインの活用",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ラベル付き故障データの大量収集が困難なシステムにおいて、デジタルツインを用いて深層学習ベースの故障診断モデルを訓練し、システムレベルの状態監視データからコンポーネント単位の故障箇所・モードを診断する枠組みを提案する研究である。",
+    "whatEn": "This paper proposes using a digital twin to train data-driven deep learning fault diagnosis models with reduced real failure data, enabling component-level fault localization and mode classification from system-level condition-monitoring data.",
+    "novel": "著者らは、実機の故障データ収集量を削減するためにデジタルツインでデータ駆動型故障診断モデルを構築し、システム全体の状態監視データから個別モーターの故障箇所と故障モードを診断できる点を貢献としている。",
+    "novelEn": "The authors frame their contribution as leveraging a digital twin to reduce labeled real-world failure data requirements while diagnosing component-level fault locations and modes from system-level condition-monitoring signals.",
+    "method": "デジタルツインを用いて故障状態のシミュレーションデータを生成して深層学習ベースの故障診断モデルを訓練し、実システムのシステムレベル状態監視データから各コンポーネントの故障位置とモードを識別する。",
+    "methodEn": "A digital twin generates training data for a deep learning fault diagnosis model, which then maps system-level condition-monitoring measurements to component-level fault locations and modes.",
+    "validation": "実世界のロボットシステムを用いて評価し、デジタルツインで訓練した深層学習モデルが4つの異なるモーターにおける9種類の故障の位置とモードを診断できることを示したと報告している。",
+    "validationEn": "Evaluated on a real-world robot system, the digital-twin-trained model is reported to diagnose the locations and modes of 9 faults across 4 different motors.",
+    "discussion": "デジタルツインモデルと実システムとの間に乖離（Sim-to-Realギャップ）が存在する場合に診断性能の改善余地が残る点がアブストラクトで明記されている。",
+    "discussionEn": "The abstract explicitly notes that model performance can still suffer and needs improvement when discrepancies exist between the digital twin model and the real physical system.",
+    "abstractJa": "深層学習モデルはデータ駆動型故障診断に大きな機会をもたらしたが、訓練のために大量のラベル付き故障データを必要とする。本論文では、訓練プロセスで使用される故障データの量を削減するために、データ駆動型故障診断モデルの開発を支援するデジタルツインの利用を提案する。開発された故障診断モデルは、システムレベルの状態監視データに基づいてコンポーネントレベルの故障を診断することも可能である。提案フレームワークは実世界のロボットシステム上で評価された。その結果、デジタルツインによって訓練された深層学習モデルは、4つの異なるモーターから発生する9つの故障／障害の位置とモードを診断できることが示された。しかし、デジタルツインモデルと実システムとの間にいくらかの乖離がある場合など、デジタルツインによって訓練されたモデルの性能には依然として改善の余地がある。",
+    "nextReads": [
+      {
+        "label": "Digital Twin-Driven Fault Diagnosis for Rotating Machinery (2020)",
+        "id": null
+      },
+      {
+        "label": "Sim-to-Real Transfer Learning for Industrial Fault Diagnosis (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Condition Monitoring and Fault Diagnosis of Industrial Robots (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2411.02444v1": {
+    "titleJa": "MADOD：G不変性メタ学習による未知ドメインへの分布外検知の汎化",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "分布外検知・ドメイン汎化",
+    "taskEn": "Cross-Domain OOD Detection",
+    "proposedMethod": "MADOD",
+    "datasets": [],
+    "what": "共変量シフト（ドメイン変化）と意味的シフト（未知クラス）が同時に生じる実環境向けに、G不変性に基づくメタ学習とエネルギー正則化によって未知ドメインでも意味的OOD検知を可能にする枠組みMADODを提案する研究である。",
+    "whatEn": "This paper introduces MADOD (Meta-learned Across Domain Out-of-distribution Detection), a meta-learning and G-invariance framework that addresses simultaneous covariate and semantic shifts without requiring test-time domain adaptation.",
+    "novel": "著者らは、各メタ学習タスク内で分布内（ID）クラスの一部をランダムに擬似OODとして割り当てるタスク構築と、G不変性・エネルギーベース正則化の統合により、テスト時の適応なしに未知ドメインでのOOD決定境界を較正する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in constructing meta-learning tasks by designating ID classes as pseudo-OODs alongside G-invariance and energy-based regularization, enabling test-domain-agnostic OOD boundary calibration.",
+    "method": "各メタ学習タスク内で既存のIDクラスをランダムに擬似OODとして扱い、G不変性学習とエネルギーベース正則化を組み合わせてドメイン不変特徴の獲得とOOD検知境界の較正を行う（MADOD）。",
+    "methodEn": "MADOD designates random ID classes as pseudo-OODs per meta-learning task and combines G-invariance with energy-based regularization to learn domain-invariant features and calibrate OOD boundaries.",
+    "validation": "実世界および合成データセットでの実験において、競争力のあるID分類精度を維持したまま、未知ドメインにおける意味的OOD検知でAUPRを8.48%から20.81%向上させたと報告している。",
+    "validationEn": "Extensive experiments on real-world and synthetic datasets are reported to improve semantic OOD AUPR across unseen domains by 8.48% to 20.81% while maintaining competitive ID classification accuracy.",
+    "discussion": "使用された実世界・合成データセットの具体名やG不変性に用いる群変換の定義、タスク分割による計算負荷はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific dataset names, transformation groups for G-invariance, and meta-learning overhead are not listed, and the abstract does not explicitly state limitations.",
+    "abstractJa": "実世界の機械学習アプリケーションは共変量シフトと意味的シフトの双方に同時に直面することが多く、従来のドメイン汎化および分布外（OOD）検知手法にとって課題となっている。我々は、双方のシフトに同時に対処するよう設計された新規フレームワークであるMeta-learned Across Domain Out-of-distribution Detection（MADOD）を導入する。MADODはメタ学習とG不変性を活用して、未知ドメインにおけるモデルの汎化性とOOD検知を強化する。我々の主要な革新はタスク構築にある。すなわち、各メタ学習タスク内で分布内クラスをランダムに擬似OODとして指定し、既存データを用いてOODシナリオを模擬する。このアプローチとエネルギーベース正則化の組み合わせにより、頑健でドメイン不変な特徴の学習が可能になると同時に、効果的なOOD検知のために決定境界を較正できる。テストドメイン非依存の設定で動作するため、MADODは推論時の適応を不要とし、テストデータが利用できないシナリオに適している。実世界および合成データセットでの広範な実験は、未知ドメインにわたる意味的OOD検知においてMADODが優れた性能を発揮することを実証しており、競争力のある分布内分類精度を維持しつつ8.48%から20.81%のAUPR向上を達成し、共変量シフトと意味的シフトの双方への対応における大きな前進を示している。",
+    "nextReads": [
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "SCONE: A Margin-Based Framework for Out-of-Distribution Detection under Covariate Shift (2023)",
+        "id": null
+      },
+      {
+        "label": "Learning Invariant Representations via G-Invariance for Domain Generalization (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2411.01040v1": {
+    "titleJa": "個別アンラーニングによる連合学習内のバックドアモデルの特定",
+    "domain": "general",
+    "setting": null,
+    "task": "バックドア検知",
+    "taskEn": "Backdoor Model Detection",
+    "proposedMethod": "MASA",
+    "datasets": [],
+    "what": "連合学習（FL）において通常の集計防御をすり抜けるステルス性の高いバックドアモデルを検出するため、各ローカルモデルに対してクリーン入力で機械アンラーニングを適用し、損失挙動の差異から悪意あるモデルを特定する手法MASAを提案する研究である。",
+    "whatEn": "This paper proposes MASA, a defense that applies individual machine unlearning on clean inputs to local Federated Learning models to expose stealthy backdoored models via anomalously large unlearning empirical losses.",
+    "novel": "著者らは、バックドアモデル内の悪意あるパラメータが主タスク上で非活性なためクリーンデータでのアンラーニング時に大きな経験損失を示すという知見に基づき、非IID環境向けの事前融合と最小限ハイパーパラメータの異常検知指標を組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim to be the first to leverage machine unlearning to detect malicious FL models, introducing pre-unlearning model fusion for non-IID robustness and a low-hyperparameter anomaly detection metric.",
+    "method": "他データセット由来の知識を統合する事前アンラーニングモデル融合で非IID分布による挙動差を抑えた上で、各ローカルモデルにクリーン入力で個別アンラーニングを施し、経験損失に基づく異常検知指標でバックドアモデルをフィルタリングする（MASA）。",
+    "methodEn": "MASA performs pre-unlearning model fusion to mitigate non-IID divergence, applies individual unlearning on clean inputs per local model, and filters out malicious models using a minimal-hyperparameter anomaly metric.",
+    "validation": "IIDおよび非IIDデータセット上の6種類のバックドア攻撃を対象とした広範な実験により、MASAの有効性を検証したと報告している。",
+    "validationEn": "Extensive experiments on IID and non-IID datasets across six different backdoor attacks are reported to validate the effectiveness of MASA.",
+    "discussion": "クリーン入力セットのサーバー側での確保要件や各ラウンドでの個別アンラーニングによる計算コスト、具体的な評価データセット・指標数値はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Server-side clean data requirements, per-client unlearning overhead, and specific dataset names or metrics are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "バックドア攻撃は、そのステルス性と有効性ゆえに連合学習（FL）の頑健性に対する重大な脅威となっている。これらはFLシステムの主タスクとバックドアタスクの双方を同時に維持するため、悪意あるモデルが良性モデルと統計的に類似して見え、既存の防御手法による検知を回避できる。我々は、バックドアモデル内の悪意あるパラメータが主タスク上では非活性であり、クリーン入力に対する機械アンラーニング過程において著しく大きな経験損失をもたらすことを発見した。これに着想を得て、FLにおいてローカルモデルに対する個別アンラーニングを利用して悪意あるモデルを特定する手法MASAを提案する。困難な非独立同分布（non-IID）設定におけるMASAの性能を向上させるため、他のデータセットから学習した知識とローカルモデルを統合し、クライアントのnon-IIDデータ分布によって引き起こされるアンラーニング挙動の乖離を緩和する事前アンラーニングモデル融合を設計した。さらに、最小限のハイパーパラメータで悪意あるモデルを効率的にフィルタリングする新たな異常検知指標を提案する。6種類の異なる攻撃にわたるIIDおよびnon-IIDデータセットでの広範な実験がMASAの有効性を検証している。我々の知る限り、これはFLにおいて悪意あるモデルを特定するために機械アンラーニングを活用した最初の研究である。コードは https://github.com/JiiahaoXU/MASA で公開されている。",
+    "nextReads": [
+      {
+        "label": "FLAME: Taming Backdoors in Federated Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "Neural Cleanse: Identifying and Mitigating Backdoor Attacks in Neural Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Machine Unlearning in Federated Learning: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2411.00960v1": {
+    "titleJa": "金属積層造形における欠陥検出のためのスケーラブルなAIフレームワーク",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "CLADMA",
+    "datasets": [],
+    "what": "レーザー粉末床溶融結合方式の金属積層造形（AM）における機械的特性劣化を防ぐため、積層熱画像をCNNで解析して欠陥を自動検出し、GANによる合成データ生成やノイズ除去と組み合わせてクラウド環境（CLADMA）へ統合する研究である。",
+    "whatEn": "This work develops a scalable defect detection framework for metal Additive Manufacturing (AM) using CNNs on thermal layer images, GAN-based synthetic data augmentation, image denoising, and integration into the CLADMA cloud interface.",
+    "novel": "著者らは、データ不足と不均衡に対処するGANベースの自動合成データ生成、画像品質を高めるノイズ除去、およびCNN欠陥検出モデルをクラウド型ユーザーインターフェース（CLADMA）へ統合して実用性を高めた点を貢献としている。",
+    "novelEn": "The authors frame their contribution as combining CNN thermal-image defect detection, automated GAN synthetic dataset generation, and denoising within the practical CLADMA cloud interface.",
+    "method": "ノイズ除去で熱画像の品質を向上させるとともにGANを用いて追加の欠陥学習用合成データを生成し、拡張されたデータセットでCNNを訓練して異常領域を識別し、CLADMAモジュールとしてクラウド統合する。",
+    "methodEn": "Thermal layer images undergo denoising and GAN-based synthetic data expansion to train CNN defect detectors, which are integrated into the CLoud ADditive MAnufacturing (CLADMA) module.",
+    "validation": "レーザー粉末床溶融結合AM装置で造形したニッケル合金718の熱画像およびノイズ有無の合成データセットで評価し、合成データとノイズ除去による検出精度の大幅な向上を示したと報告している。",
+    "validationEn": "Evaluated on thermal images of laser powder bed fusion Nickel alloy 718 layers and synthetic datasets with and without noise, synthetic data and denoising are reported to yield significant accuracy improvements.",
+    "discussion": "使用したCNNアーキテクチャや具体的な精度・F1数値、他合金や異なる造形条件への汎化性についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific CNN backbones, quantitative accuracy figures, and cross-alloy generalization are not reported, and the abstract does not explicitly state limitations.",
+    "abstractJa": "積層造形（AM）は、精巧に設計された製品や小ロット部品の効率的な生産を可能にすることで製造分野を変革している。しかし、AMで製造された金属部品には、疲労応答、降伏強度、破壊靭性の低下など機械的特性の劣化を引き起こす欠陥が含まれることがある。この問題に対処するため、我々は畳み込みニューラルネットワーク（CNN）を活用して造形層の熱画像を解析し、これらの特性に影響を与える異常を自動的に特定する。また、限定的かつ不均衡なAM訓練データに対処するため、様々な合成データ生成手法を調査する。提案モデルの欠陥検出能力は、レーザー粉末床溶融結合AM装置で製造されたニッケル合金718の層の画像、およびノイズを付加したものと付加しないものの合成データセットを用いて評価された。我々の結果は、合成データによる大幅な精度向上を示しており、信頼性の高い欠陥検出のために訓練セットを拡張する重要性を強調している。具体的には、敵対的生成ネットワーク（GAN）で生成されたデータセットは、高い性能を維持しながら人的介入を排除してデータ準備を効率化し、それによって欠陥検出能力を高めた。さらに、我々のノイズ除去アプローチは画像品質を効果的に改善し、信頼性の高い欠陥検出を保証する。最後に、本研究はこれらのモデルをユーザーフレンドリーなインターフェースであるCLoud ADditive MAnufacturing（CLADMA）モジュールに統合し、AMアプリケーションにおけるアクセシビリティと実用性を向上させる。この統合は、AMプロセスにおける高度な欠陥検出のより広範な採用と実用的な実装を支援する。",
+    "nextReads": [
+      {
+        "label": "In-Situ Defect Detection in Laser Powder Bed Fusion Using Deep Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "GAN-based Data Augmentation for Defect Detection in Additive Manufacturing (2022)",
+        "id": null
+      },
+      {
+        "label": "Monitoring and Defect Detection in Metal Additive Manufacturing: A Review (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2411.00718v1": {
+    "titleJa": "PedSleepMAE：マルチモーダル小児睡眠信号のための生成モデル",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "異常イベント・外れ値検出",
+    "taskEn": "Anomaly & Outlier Detection",
+    "proposedMethod": "PedSleepMAE",
+    "datasets": [],
+    "what": "多チャンネル脳波（EEG）、呼吸信号、眼電図（EOG）、筋電図（EMG）を含む小児のマルチモーダル睡眠時系列信号を対象に、無呼吸・低呼吸・覚醒反応の検出や外れ値検出、欠損チャネル補完が可能なマスク化オートエンコーダ型生成モデルPedSleepMAEを提案する研究である。",
+    "whatEn": "This paper presents PedSleepMAE, a masked autoencoder generative model for multimodal pediatric sleep signals (EEG, respiratory, EOG, EMG) supporting sleep scoring, respiratory/arousal event detection, outlier detection, and missing-channel imputation.",
+    "novel": "著者らは、複数種類の小児睡眠信号にわたり事前学習された初の汎用生成モデルであり、教師あり学習に匹敵する異常イベント検出性能と、希少遺伝性疾患由来の微細な信号差異を捉える表現獲得を両立した点を主張している。",
+    "novelEn": "The authors claim PedSleepMAE is the first general-purpose generative model trained across multiple pediatric sleep signal modalities, achieving supervised-level event detection while capturing subtle rare-disorder embeddings and enabling outlier detection.",
+    "method": "多チャンネルEEG、呼吸信号、EOG、EMGからなるマルチモーダル睡眠信号をマスク化オートエンコーダ（MAE）アーキテクチャで学習し、信号再構成・生成と下流のイベント検出・外れ値検出に用いる表現を獲得する（PedSleepMAE）。",
+    "methodEn": "PedSleepMAE trains a masked autoencoder across multichannel EEG, respiratory, EOG, and EMG recordings to generate realistic signals and extract embeddings for sleep event detection, outlier detection, and channel imputation.",
+    "validation": "睡眠段階判定および無呼吸、低呼吸、EEG覚醒、酸素飽和度低下の検出で教師あり学習モデルに匹敵する性能を示し、さらに希少遺伝性疾患の差異捕捉、区間検索、外れ値検出、欠損補完での有用性を実証したと報告している。",
+    "validationEn": "PedSleepMAE is reported to perform comparably to supervised models on sleep scoring and detection of apnea, hypopnea, EEG arousal, and oxygen desaturation, while supporting rare-disorder discrimination, retrieval, outlier detection, and imputation.",
+    "discussion": "学習・評価に使用した小児睡眠データセットの規模や名称、外れ値検出の定量評価指標はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Dataset names, cohort sizes, and quantitative outlier detection metrics are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "小児睡眠は健康情報学において重要でありながらしばしば見過ごされている領域である。我々は、多チャンネルEEG、呼吸信号、EOG、EMGを含むマルチモーダル小児睡眠信号を最大限に活用する生成モデルであるPedSleepMAEを提示する。このマスク化オートエンコーダに基づくモデルは、睡眠段階判定、ならびに無呼吸、低呼吸、EEG覚醒、および酸素飽和度低下の検出において、教師あり学習モデルに匹敵する性能を発揮する。また、その埋め込み表現は希少な遺伝性疾患に由来する睡眠信号の微細な差異を捕捉することも示されている。さらに、PedSleepMAEは睡眠区間の検索、外れ値検出、および欠損チャネル補完に利用できる現実的な信号を生成する。これは、複数種類の小児睡眠信号で訓練された初の汎用生成モデルである。",
+    "nextReads": [
+      {
+        "label": "Masked Autoencoders Are Scalable Vision Learners (2022)",
+        "id": null
+      },
+      {
+        "label": "SleepFM: Multi-modal Foundation Models for Sleep Analysis (2024)",
+        "id": null
+      },
+      {
+        "label": "Self-Supervised Learning for Physiological Time Series: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2411.00914v1": {
+    "titleJa": "AAD-LLM：大規模言語モデルを用いた適応型異常検知",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "AAD-LLM",
+    "datasets": [],
+    "what": "データ制約のある動的な産業製造環境において、対象データセットでの追加学習やファインチューニングを行わずにマルチモーダルな入力時系列へ意味情報を付与し、コンセプトドリフトに適応しながら異常検知を行うLLMベース枠組みAAD-LLMを提案する研究である。",
+    "whatEn": "This paper introduces AAD-LLM, a training-free, multimodal Large Language Model framework for industrial anomaly detection that enriches time-series inputs with semantics and incorporates an adaptability mechanism to handle concept drift.",
+    "novel": "著者らは、適用先データセットでの学習・ファインチューニングを一切要さず、入力系列への意味情報付与による運用者との協働的意思決定と、動的製造環境でのコンセプトドリフトに対処する適応機構を統合して異常検知を「言語」タスクに変換した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in converting multimodal industrial anomaly detection into a training-free language task that enriches series with semantic context for operator collaboration and adapts to concept drift.",
+    "method": "入力の産業時系列データに意味情報を付与して言語タスク形式へ変換し、事前の訓練やファインチューニングなしでLLMを適用するとともに、動的な環境変化（コンセプトドリフト）に対処する適応機構を組み込む（AAD-LLM）。",
+    "methodEn": "AAD-LLM converts multimodal industrial series enriched with semantic context into a language task processed by an LLM without dataset-specific training or fine-tuning, coupled with an adaptability mechanism for concept drift.",
+    "validation": "アブストラクトでは提案枠組みの有効性とデータ制約下での文脈認識型検知の可能性を示唆する結果に言及しているが、具体的なベンチマークデータセット名や定量数値は記載されていない。",
+    "validationEn": "The abstract states that results suggest anomaly detection can be converted into a language task for effective context-aware detection in data-constrained industrial settings, without reporting specific datasets or metrics.",
+    "discussion": "使用したLLMモデル名、推論レイテンシ、数値時系列のトークン化コストや定量的比較ベースラインがアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific LLM backbones, inference latency, numeric tokenization limits, and quantitative baseline comparisons are absent, and the abstract does not explicitly state limitations.",
+    "abstractJa": "データ制約があり複雑かつ動的な産業環境では、異常検知を強化してシステム故障に伴うコストを防ぐための、転移可能でマルチモーダルな方法論が極めて重要となっている。典型的に、従来の予知保全（PdM）アプローチは転移可能でもマルチモーダルでもない。本研究では、複雑かつ動的な製造システムにおける異常検知への大規模言語モデル（LLM）の利用を検証する。本研究は、LLMを活用して異常検知モデルの転移可能性を向上させることを目指し、データスパースな産業応用における提案アプローチの強化された有効性を検証しようとしている。また、入力系列データに意味情報を付与できるようにすることで、モデルとプラント運用者の間のより協働的な意思決定を可能にすることも目指す。さらに、適応メカニズムを統合することで、動的な産業環境におけるコンセプトドリフトの問題に対処することも目的とする。文献レビューでは、提案アーキテクチャの堅牢な理論的枠組みを確立するため、LLMの時系列タスクに関する最新動向と関連する適応型異常検知手法を検討する。本論文は、適用先のデータセットに対する訓練やファインチューニングを一切必要とせず、マルチモーダルである新規モデルフレームワーク（AAD-LLM）を提示する。結果は、データ制約のある産業応用において効果的で文脈を認識した検知を実現するために、異常検知を「言語」タスクに変換できることを示唆している。したがって、本研究は異常検知方法論の進展に大きく貢献するものである。",
+    "nextReads": [
+      {
+        "label": "AnomalyLLM: Few-shot Anomaly Detection with Large Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models Are Zero-Shot Time Series Forecasters (2023)",
+        "id": null
+      },
+      {
+        "label": "LLMAD: Large Language Models for Time Series Anomaly Detection (2024)",
+        "id": null
+      }
+    ]
+  }
+}

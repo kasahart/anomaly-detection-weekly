@@ -1,0 +1,278 @@
+{
+  "2502.01800v2": {
+    "titleJa": "ロボットスキルの学習と順序付けのためのフローベースドメインランダム化",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "シミュレーションで学習するロボット制御方策の頑健性を高めるため、人手設計ではなく正規化フローに基づくサンプリング分布をエントロピー正則化報酬最大化で自動獲得し、さらに特権的価値関数と組み合わせて多段階操作計画での分布外（OOD）検知に活用している。",
+    "whatEn": "Automatically discovers domain-randomization sampling distributions using normalizing flows and entropy-regularized reward maximization, and combines them with a privileged value function for OOD detection in multi-step robotic manipulation planning.",
+    "novel": "著者らは、人手で設定されていたドメインランダム化の環境分布を正規化フローベース神経サンプリング分布のエントロピー正則化報酬最大化で自動発見する点と、その学習済みサンプリング分布と特権的価値関数を不確実性考慮型多段階操作計画のOOD検知へ転用する点を主張している。",
+    "novelEn": "The authors claim novelty in learning domain-randomization distributions via entropy-regularized reward maximization over normalizing flows and repurposing the learned sampling distributions with a privileged value function for OOD detection in manipulation planning.",
+    "method": "正規化フローに基づくニューラルサンプリング分布をエントロピー正則化付き報酬最大化によって学習して環境パラメータのドメインランダム化分布を自動生成し、さらにその学習済み分布と特権的価値関数（privileged value function）を組み合わせて不確実性を考慮した多段階マニピュレーション計画器におけるOOD検知を実現する。",
+    "methodEn": "Optimizes a normalizing-flow-based neural sampling distribution via entropy-regularized reward maximization for domain randomization, then pairs the learned distribution with a privileged value function to flag OOD states during multi-step manipulation planning.",
+    "validation": "6つのシミュレーションロボットドメインと1つの実世界ロボットドメインで検証し、従来の単純なパラメータ化サンプリング分布学習手法よりも高い柔軟性と頑健性を実証したと報告している。",
+    "validationEn": "Demonstrated across six simulated and one real-world robotics domain, reportedly providing greater flexibility and robustness than simpler parameterized sampling-distribution approaches.",
+    "discussion": "アブストラクトには具体的なタスク成功率やOOD検知単体の定量AUROC・偽陽性率、ならびに実ロボットにおけるシミュレーション・リアルギャップとフロー学習の計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not report quantitative task success or standalone OOD detection metrics, nor discuss sim-to-real transfer limitations and normalizing-flow training cost.",
+    "abstractJa": "強化学習におけるドメインランダム化は、シミュレーションで学習された制御方策のロバスト性を高めるための確立された技術である。学習中に環境特性をランダム化することで、学習された方策はランダム化された次元に沿った不確実性に対してロバストになることができる。環境分布は通常手作業で指定されるが、本論文では正規化フローベースのニューラルサンプリング分布のエントロピー正則化付き報酬最大化を通じてサンプリング分布を自動的に発見することを調査する。6つのシミュレーションおよび1つの実世界ロボティクスドメインで実証される通り、このアーキテクチャはより単純なパラメータ化サンプリング分布を学習する既存アプローチよりも柔軟であり、より高いロバスト性を提供することを示す。最後に、これらの学習されたサンプリング分布を特権的価値関数（privileged value function）と組み合わせて、不確実性を考慮した多段階マニピュレーション計画器における分布外（out-of-distribution）検知にどのように利用できるかを探究する。",
+    "nextReads": [
+      {
+        "label": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World (2017)",
+        "id": "1703.06907"
+      },
+      {
+        "label": "Density estimation using Real NVP (2016)",
+        "id": "1605.08803"
+      },
+      {
+        "label": "Task and Motion Planning with Uncertainty and Out-of-Distribution Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.01627v2": {
+    "titleJa": "X線天体のためのポアソン過程オートデコーダ",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PPAD",
+    "datasets": [
+      "Chandra Source Catalog"
+    ],
+    "what": "数桁に及ぶ光子到来率の変動とポアソン過程に従うX線天体観測データにおいて、エネルギー帯域と時間にわたる連続的なポアソンレート関数を教師なし学習で再構成しつつ下流の異常検知等に使える潜在表現を同時獲得するニューラルフィールドデコーダPPADを提案している。",
+    "whatEn": "Presents Poisson Process AutoDecoder (PPAD), an unsupervised neural field decoder mapping fixed-length latent features to continuous Poisson rate functions across energy bands and time for X-ray astronomical source representation and anomaly detection.",
+    "novel": "著者らは、データのポアソン性を直接捉えられない、またはレート関数再構成のみにとどまっていた従来手法に対し、固定長潜在表現からエネルギー帯域・時間上の連続ポアソンレート関数へ写像することで再構成と下流タスク向け表現獲得を同時実現する教師なしニューラルフィールドデコーダPPADを主張している。",
+    "novelEn": "The authors claim novelty in PPAD, an unsupervised neural field decoder that directly models continuous Poisson rate functions over energy and time while simultaneously yielding fixed-length latent representations for classification, regression, and anomaly detection.",
+    "method": "教師なし学習によって固定長の潜在特徴からエネルギー帯域および時間にわたる連続ポアソンレート関数へ写像するニューラルフィールドデコーダ（Poisson Process AutoDecoder：PPAD）を構築し、レート関数の再構成と下流タスク用の潜在表現抽出を同時に行う。",
+    "methodEn": "Trains an unsupervised neural field autodecoder (PPAD) that maps fixed-length latent codes to continuous Poisson rate functions over energy band and time, jointly providing rate reconstruction and compact representations.",
+    "validation": "Chandra Source Catalogを用いた再構成、回帰、分類、および異常検知の実験を通じてPPADの有効性を実証したと報告している。",
+    "validationEn": "Demonstrates PPAD's efficacy across reconstruction, regression, classification, and anomaly detection experiments on the Chandra Source Catalog.",
+    "discussion": "アブストラクトには異常検知タスクにおける具体的な発見天体数・AUROC等の定量指標やベースライン比較対象、ならびに極めて稀な光子イベントしかない超微弱天体への制約に関する記載はない。",
+    "discussionEn": "The abstract does not report quantitative anomaly-detection scores or baseline comparisons on the Chandra Source Catalog, nor discuss performance on ultra-faint photon-starved sources.",
+    "abstractJa": "Chandra X線観測衛星やeROSITAなどのX線観測施設は、高エネルギー現象に関連する数百万もの天体源を検出してきた。時間の関数としての光子到来はポアソン過程に従い、数桁にわたって変動し得るため、天体源分類、物理特性導出、および異常検知といった一般的なタスクにとって障壁となっている。先行研究はデータのポアソン的性質を直接捉えることに失敗しているか、ポアソンレート関数の再構成のみに焦点を当ててきた。本研究では、Poisson Process AutoDecoder（PPAD）を提示する。PPADは、教師なし学習を通じて固定長の潜在特徴をエネルギー帯域および時間にわたる連続ポアソンレート関数へとマッピングするニューラルフィールドデコーダである。PPADはレート関数を再構成すると同時に表現を生成する。我々は、Chandra Source Catalogを用いた再構成、回帰、分類、および異常検知の実験を通じてPPADの有効性を実証する。",
+    "nextReads": [
+      {
+        "label": "DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation (2019)",
+        "id": "1901.05103"
+      },
+      {
+        "label": "Anomaly Detection in X-Ray Astronomy / Chandra Source Catalog (2022)",
+        "id": null
+      },
+      {
+        "label": "Neural Fields in Visual Computing and Beyond (2022)",
+        "id": "2111.11426"
+      }
+    ]
+  },
+  "2502.01569v2": {
+    "titleJa": "Open Charge Point Protocol 1.6サイバー攻撃の連合型検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "電気自動車（EV）充電ステーションで広く使われる脆弱な通信プロトコルOCPP 1.6を標的としたサイバー攻撃に対し、複数拠点のIoTデータの機密性を保ちながら侵入検知性能を高める連合学習（FL）ベースの侵入検知システム（IDS）を提案している。",
+    "whatEn": "Proposes a Federated Learning (FL)-based intrusion detection system leveraging OCPP 1.6 network flows across multiple EV charging stations to detect OCPP 1.6 cyberattacks while preserving data privacy.",
+    "novel": "著者らは、EV充電インフラにおけるOCPP 1.6プロトコルの脆弱性に起因するサイバー物理・プライバシーリスクに対し、複数のIoTデータ源の機密性を保持したままOCPP 1.6ネットワークフローからサイバー攻撃を検知する連合学習型IDSの適用を提示している。",
+    "novelEn": "The authors present an FL-based intrusion detection system tailored to OCPP 1.6 network flows to protect distributed EV charging stations without centralizing sensitive operational data.",
+    "method": "複数の電気自動車充電ステーションから得られるOCPP 1.6ネットワークフローを用い、プライベート情報の機密性を保護する連合学習（FL）パラダイムの下でサイバー攻撃を検知する侵入検知システムを学習する。",
+    "methodEn": "Trains a federated learning intrusion detection system over OCPP 1.6 network flows distributed across multiple EV charging sites without sharing raw flow data centrally.",
+    "validation": "評価結果により、提案する連合学習ベースソリューションが高い検知性能を発揮したことが示されたと報告している。",
+    "validationEn": "States that evaluation results showcase high detection performance for the proposed FL-based solution.",
+    "discussion": "アブストラクトには使用したモデルアーキテクチャ、具体的なOCPP攻撃種別とデータセット詳細、精度・F1数値、学習時のラベル要否、および集中学習との比較に関する記載はない。",
+    "discussionEn": "The abstract does not specify the classifier architecture, OCPP attack types, dataset details, quantitative metrics, or training-label assumptions.",
+    "abstractJa": "進行中の運輸部門の電化には、複数の場所にわたり多数の電気自動車（EV）充電ステーションを展開することが求められている。しかし、EV充電ステーションはOpen Charge Point Protocol（OCPP）のような脆弱な通信プロトコルの存在により、重大なサイバー物理およびプライバシー上のリスクをもたらす。一方で、連合学習（FL）パラダイムは、プライベート情報の機密性を尊重しながら複数のモノのインターネット（IoT）データ源を活用して侵入検知結果を改善するための新たなアプローチを示している。本論文は、OCPP 1.6サイバー攻撃を検知するためにOCPP 1.6ネットワークフローを活用するFLベース侵入検知システムを提案する。評価結果は、提案するFLベースソリューションの高い検知性能を示している。",
+    "nextReads": [
+      {
+        "label": "Cybersecurity of Electric Vehicle Charging Infrastructure: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Federated Learning for Intrusion Detection in IoT (2021)",
+        "id": null
+      },
+      {
+        "label": "Security Analysis of OCPP 1.6 for Electric Vehicle Charging (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2502.01543v1": {
+    "titleJa": "大規模河口域音響テレメトリデータにおける教師なし異常検知",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "NN-AE",
+    "datasets": [],
+    "what": "南アフリカ・ブリード河口で16基の音響受信機により5年間収集された50個体の標識魚（dusky kob）の300万点超の音響テレメトリ移動データに対し、前処理から閾値探索アルゴリズム付きニューラルネットワーク・オートエンコーダ（NN-AE）による異常移動検知までの指針を構築・評価している。",
+    "whatEn": "Develops a preprocessing, feature engineering, and unsupervised Neural Network Autoencoder (NN-AE) pipeline with a custom threshold-finding algorithm to detect anomalous fish movements across >3 million estuarine acoustic telemetry records.",
+    "novel": "著者らは、手作業や単純統計では見落としが多かった数百万点規模の音響テレメトリデータ向けに、前処理・リサンプリング・特徴設計から閾値探索アルゴリズムを組み合わせたNN-AEによる完全な解析指針を提示し、他モデルが90%以上の異常を見逃す中で偽正常（false normal）ゼロを達成した点を報告している。",
+    "novelEn": "The authors present end-to-end guidelines and a threshold-finding algorithm for NN-AE on >3M aquatic acoustic telemetry records, achieving zero false normals whereas competing models missed over 90% of true anomalies.",
+    "method": "16基の音響受信機から得た300万点超の音響テレメトリデータに対して前処理・リサンプリング・ラベリング・特徴量エンジニアリング・データ分割指針を整備した上で、独自の閾値決定アルゴリズムを組み合わせたニューラルネットワーク・オートエンコーダ（NN-AE）で異常移動パターンを検知する。",
+    "methodEn": "Applies structured preprocessing, resampling, feature engineering, and data splitting to >3M acoustic detections, then scores movement anomalies using a Neural Network Autoencoder (NN-AE) paired with a custom threshold-finding algorithm.",
+    "validation": "評価モデル中でNN-AEが最良性能を示し、他モデルの偽正常率（false normal fraction）が0.9超（真の異常の大半を見逃す）であったのに対し、NN-AEは偽正常ゼロ（真の異常の見逃しなし）で高い再現率を達成したと報告している。",
+    "validationEn": "NN-AE achieved high recall with zero false normals (no missed anomalies), whereas competing models exhibited false normal fractions exceeding 0.9.",
+    "discussion": "アブストラクト自体が、正常な移動パターンが異常パターンから徐々に乖離していく（緩やかな分布変化）場合にNN-AEが正常パターンを正確に学習する上で課題を抱えたと制約を明記している。",
+    "discussionEn": "The abstract explicitly notes a limitation: NN-AE struggled to accurately learn normal movement patterns when those normal patterns gradually drifted away from anomalous ones.",
+    "abstractJa": "音響テレメトリデータは、水生動物の行動および移動を理解する上で極めて重要な役割を果たしている。しかし、しばしば数百万もの個別データ点から構成されるこれらのデータセットには、重大な課題をもたらす異常な移動が含まれていることが多い。従来、異常な移動は手作業または基本的な統計手法によって特定されてきたが、これらは時間を要し、大規模データセットでは未特定異常の割合が高くなりがちである。本研究は、南アフリカのブリード河口（Breede Estuary）で監視された音響タグ付き50個体のオオニベ（dusky kob）からの検知データを含む大規模テレメトリデータセット向けの自動分類器の開発に焦点を当てる。2016年から2021年にかけて河口全体に配備された16基の音響受信機アレイを用いて、300万点以上の個別データ点を収集した。我々は、データ前処理、リサンプリング戦略、ラベリング手順、特徴量エンジニアリング、データ分割手法、および異常検知のための機械学習・深層学習モデルの選択と解釈に関する詳細な指針を提示する。評価したモデルの中で、我々が提案した閾値探索アルゴリズムに支えられたニューラルネットワーク・オートエンコーダ（NN-AE）が優れた性能を示した。NN-AEは偽正常（すなわち異常な移動を正常パターンとして誤分類すること）をゼロにして高い再現率を達成しており、これは真の異常が見落とされないことを保証する上で決定的に重要な要素である。対照的に、他のモデルは偽正常率（false normal fraction）が0.9を超えており、真の異常の大多数を検出できていなかった。これは、未検知の異常が移動パターンの解釈を歪め得るテレメトリ研究において重大な制約となる。NN-AEの性能は異常検知における信頼性と頑健性を際立たせる一方で、正常な移動パターンが異常パターンから徐々に逸脱していく場合には、正常パターンを正確に学習する上で課題に直面した。",
+    "nextReads": [
+      {
+        "label": "Autoencoders for Anomaly Detection in Telemetry Data (2020)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection in Time Series: A Survey (2022)",
+        "id": "2211.05244"
+      },
+      {
+        "label": "Acoustic Telemetry in Marine Ecology: Methods and Analysis (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2502.01445v3": {
+    "titleJa": "SPFFNet：布地欠陥検出のためのストリップ知覚および特徴融合空間ピラミッドプーリング",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "SPFFNet",
+    "datasets": [
+      "Tianchi"
+    ],
+    "what": "複雑な背景と細長い形状特有の欠陥に苦戦しがちな布地欠陥検出を改善するため、YOLOv11を基盤にStrip Perception Module（SPM）、SE-SPPFモジュール、および適応重み付きFECIoU損失を導入したSPFFNetを提案している。",
+    "whatEn": "Proposes SPFFNet, an enhanced YOLOv11 fabric defect detector incorporating a Strip Perception Module (SPM), a Squeeze-and-Excitation SPPF module (SE-SPPF), and an adaptive Focal Enhanced CIoU (FECIoU) metric.",
+    "novel": "著者らは、マルチスケール畳み込みで帯状欠陥の捕捉を高めるSPM、SPPFにSqueeze-and-Excitationを統合して空間・チャネル情報を融合するSE-SPPF、およびFocal Lossで検出困難例に重み付けしてスケール差とクラス不均衡に対処する新指標FECIoUの3点を主張している。",
+    "novelEn": "The authors claim novelty in three components built onto YOLOv11: SPM for strip-shaped defect perception, SE-SPPF combining SPPF with squeeze-and-excitation channel-spatial fusion, and FECIoU for scale/imbalance weighting.",
+    "method": "YOLOv11を基盤として、マルチスケール畳み込みにより帯状欠陥の特徴捕捉を高めるStrip Perception Module（SPM）、Spatial Pyramid Pooling Fast（SPPF）にSqueeze-and-Excitation機構を統合したSE-SPPFモジュール、およびFocal Lossで検出困難インスタンスの重みを調整する適応重み付きFocal Enhanced CIoU（FECIoU）を組み合わせる。",
+    "methodEn": "Extends YOLOv11 with a multi-scale Strip Perception Module (SPM), an SE-SPPF block fusing spatial and channel cues, and an adaptive Focal Enhanced CIoU (FECIoU) loss addressing scale disparity and class imbalance.",
+    "validation": "TianchiデータセットでmAP 0.8〜8.1%向上、独自データセットで1.6〜13.2%向上を達成し、他の最先端手法を上回ったと報告している。",
+    "validationEn": "Reports a 0.8-8.1% mAP improvement on the Tianchi fabric dataset and 1.6-13.2% improvement on a custom dataset, outperforming state-of-the-art competitors.",
+    "discussion": "アブストラクトにはmAPの絶対値や推論FPS・パラメータ数、学習時のアノテーション詳細、および独自データセットの規模・公開可否に関する記載はない。",
+    "discussionEn": "The abstract does not report absolute mAP scores, inference FPS or model size, training supervision details, or custom dataset specifications.",
+    "abstractJa": "布地の欠陥検出は品質管理において極めて重要であるが、既存手法は複雑な背景や形状特有の欠陥に苦戦することが多い。本論文では、YOLOv11に基づく改良型布地欠陥検出モデルを提案する。帯状欠陥（strip defects）の検出を強化するため、マルチスケール畳み込みにより特徴捕捉を改善するStrip Perception Module（SPM）を導入する。さらに、より効果的な欠陥特徴抽出のために空間情報とチャネル情報を統合すべく、Squeeze-and-Excitation機構を統合してSpatial Pyramid Pooling Fast（SPPF）を強化したSE-SPPFモジュールを構築する。加えて、Focal Lossを通じて検出困難なインスタンスの重みを調整することでスケール差とクラス不均衡に対処する、適応的重み付きの新しいFocal Enhanced Complete Intersection over Union（FECIoU）指標を提案する。実験結果は、提案モデルがTianchiデータセットにおいて平均適合率（mAP）で0.8〜8.1%の向上、独自データセットにおいて1.6〜13.2%の向上を達成し、他の最先端手法を上回ることを実証している。",
+    "nextReads": [
+      {
+        "label": "Squeeze-and-Excitation Networks (2018)",
+        "id": "1709.01507"
+      },
+      {
+        "label": "Fab-ASLKS: High-Precision Fabric Defect Detection via Adaptive Shape Convolutions (2025)",
+        "id": "2501.14190v1"
+      },
+      {
+        "label": "Focal Loss for Dense Object Detection (2017)",
+        "id": "1708.02002"
+      }
+    ]
+  },
+  "2502.01335v1": {
+    "titleJa": "ConceptVAE：2D心エコー図からの自己教師あり細粒度概念分離",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "表現学習",
+    "taskEn": "Representation Learning",
+    "proposedMethod": "ConceptVAE",
+    "datasets": [],
+    "what": "単一ベクトル埋め込みでは解剖学的構造や臓器などの細粒度概念を捉えられない従来自己教師あり学習の限界に対し、2D心エコー画像から事前設定した数の概念とその局所スタイルを自己教師ありで分離獲得し、セグメンテーションやOOD検知等に活用できる事前学習枠組みConceptVAEを提案している。",
+    "whatEn": "Introduces ConceptVAE, a self-supervised pre-training framework that disentangles fine-grained anatomical concepts from local styles in 2D echocardiographies, improving downstream segmentation, retrieval, object detection, and OOD detection.",
+    "novel": "著者らは、教師なしで入力データを所定の概念数と局所スタイルへ離散化する一連の損失項およびモデル構造プリミティブを設計した点に加え、学習データと同じ概念を保ったまま異なるスタイルを持つ分布内合成画像の生成による較正データ生成の可能性を示した点を主張している。",
+    "novelEn": "The authors claim novelty in designing loss terms and architectural primitives that self-supervisedly discretize medical images into fine-grained concepts and local styles, enabling interpretable downstream tasks and concept-preserving style-varied generation.",
+    "method": "入力データを事前設定された数の細粒度概念とそれらの局所スタイルへ離散化・分離するよう設計されたアーキテクチャプリミティブと一連の損失項を用いて自己教師あり事前学習を行い、2D心エコー図から血液プールや中隔壁などの解剖学的構造を教師なしで同定する。",
+    "methodEn": "Applies specialized architectural primitives and disentanglement loss terms to self-supervisedly discretize 2D cardiac echocardiograms into discrete anatomical concepts and local style embeddings.",
+    "validation": "2D心エコー図で定性的に血液プールや中隔壁などの構造捕捉を示したほか、定量的には領域ベースインスタンス検索・セマンティックセグメンテーション・分布外（OOD）検知・物体検出で従来の自己教師あり手法を上回り、概念保持型スタイル変換生成の可能性も確認したと報告している。",
+    "validationEn": "Demonstrated qualitatively on cardiac structures (blood pools, septum walls) and quantitatively by outperforming traditional SSL methods across region-based retrieval, semantic segmentation, OOD detection, and object detection.",
+    "discussion": "アブストラクトには評価に用いた心エコーデータセット名・症例数、OOD検知等の具体的な定量スコア、事前設定する概念数の選定感度、ならびに他医用画像モダリティへの汎化性に関する記載はない。",
+    "discussionEn": "The abstract does not name the echocardiography datasets, report numerical scores across tasks, or analyze sensitivity to the preset concept count and transfer to non-cardiac modalities.",
+    "abstractJa": "従来の自己教師あり学習手法は様々な医用タスクにおける性能とロバスト性を向上させる一方で、解剖学的構造や臓器といった細粒度の概念を捉えられない可能性のある単一ベクトル埋め込みに依存している。教師なしでそのような概念とその特性を特定できる能力は、事前学習手法を改善し、細粒度画像検索や概念ベースの外れ値検出などの新たな応用を可能にする潜在力を有する。本論文では、自己教師あり方式で細粒度の概念をそのスタイル特性から検出・分離する新しい事前学習枠組みConceptVAEを導入する。入力データを事前に設定した数の概念とその局所スタイルへと離散化するよう設計された一連の損失項およびモデルアーキテクチャのプリミティブを提示する。ConceptVAEを定性的および定量的に検証し、2D心エコー図から血液プールや中隔壁などの細粒度解剖学的構造を検出する能力を実証する。定量的には、ConceptVAEは領域ベースのインスタンス検索、セマンティックセグメンテーション、分布外検知、および物体検出といったタスクにおいて従来の自己教師あり手法を上回っている。さらに、学習データと同一の概念を維持しつつ異なるスタイルを持つ分布内合成データの生成を探究し、より較正されたデータ生成に向けた可能性を浮き彫りにしている。全体として、本研究は概念・スタイル分離に基づく有望な新事前学習技術を導入・検証し、ブラックボックス的アプローチよりも解釈可能で説明可能な医用画像解析モデルを開発するための複数の道筋を拓くものである。",
+    "nextReads": [
+      {
+        "label": "beta-VAE: Learning Basic Visual Concepts with a Constrained Variational Framework (2017)",
+        "id": null
+      },
+      {
+        "label": "Emerging Properties in Self-Supervised Vision Transformers (DINO) (2021)",
+        "id": "2104.14294"
+      },
+      {
+        "label": "Medical Out-of-Distribution Analysis Challenge (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2502.01216v2": {
+    "titleJa": "計量学習と視覚基盤モデルを用いた一般産業シナリオにおけるフューショット欠陥セグメンテーションの探究",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "欠陥検出",
+    "taskEn": "Defect Segmentation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "単純なテクスチャ欠陥に偏っていた従来のフューショット欠陥セグメンテーション（FDS）を多様な欠陥種を含む一般産業製品へ拡張するため、新規実世界データセットと既存データ再編による包括的FDSベンチマークを構築し、メタ学習ベース・特徴マッチング型視覚基盤モデル（VFM）・SAM系モデルの比較と効率的な特徴マッチング型FDS手法を提案している。",
+    "whatEn": "Builds a comprehensive few-shot defect segmentation (FDS) benchmark across diverse industrial products and systematically investigates metric-learning meta-methods, feature-matching VFMs, and SAM models—proposing an efficient feature-matching FDS method and finding SAM2 highly effective via video track mode.",
+    "novel": "著者らは、単純テクスチャを超えた多様な一般産業製品向けFDSベンチマークの構築に加え、既存メタ学習ベースFSS手法のFDSへの不適合性と視覚基盤モデル（VFM）の有望性を体系的に解明し、効率的な新特徴マッチング型FDS手法の提案とSAM2動画追跡モードの高い有効性を示した点を主張している。",
+    "novelEn": "The authors claim novelty in establishing a diverse industrial FDS benchmark, revealing that meta-learning FSS lags behind VFMs, proposing an efficient feature-matching FDS method, and discovering SAM2's strong efficacy via video track mode.",
+    "method": "新規実世界データと既存データセットを再構成した包括的FDSベンチマーク上で、メタ学習ベース計量学習手法と視覚基盤モデル（特徴マッチングパラダイムおよびSegment Anything系モデル）を体系的に比較評価し、特徴マッチングに基づく新たな高効率FDS手法を構築するとともに、SAM2の動画追跡（video track）モードを少数ショットサポート画像とクエリ画像の対応付けに活用する。",
+    "methodEn": "Evaluates meta-learning metric FSS versus Vision Foundation Models (feature matching and SAM variants) on a new multi-product industrial FDS benchmark, introducing an efficient feature-matching FDS method and leveraging SAM2's video track mode.",
+    "validation": "構築したベンチマークでの体系的評価により、既存メタ学習ベース手法は一般産業FDSに不向きである一方VFMが高い潜在力を持ち、提案特徴マッチング手法の効率性とSAM2の動画追跡モード経由での高い有効性を確認したと報告している。",
+    "validationEn": "Systematic evaluation on the benchmark shows meta-learning FSS struggles while VFMs excel, confirming the efficiency of the proposed feature-matching method and the strong performance of SAM2 in video track mode.",
+    "discussion": "アブストラクトにはデータセットの具体的な製品数・画像枚数、IoU・F1等の定量数値、ならびに特徴マッチング手法とSAM2の推論速度・メモリ消費の差異に関する記載はない。",
+    "discussionEn": "The abstract does not report dataset image/category counts, numerical IoU/F1 scores, or runtime/memory trade-offs between the feature-matching method and SAM2.",
+    "abstractJa": "産業用欠陥セグメンテーションは製造業の品質管理にとって極めて重要である。学習用欠陥サンプルの希少性から、フューショットセマンティックセグメンテーション（FSS）はこの分野で大きな価値を有する。しかし、既存研究の多くは単純なテクスチャ上の欠陥に対処するためにFSSを適用しており、より多様なシナリオを考慮していない。本論文は、多様な欠陥タイプを有するより広範な産業製品においてFSSを探究することでこのギャップに対処することを目的とする。この目的のため、新たな実世界データセットを提供し既存データセットを再編成することで、より包括的なフューショット欠陥セグメンテーション（FDS）ベンチマークを構築する。このベンチマーク上で、メタ学習に基づくものおよび視覚基盤モデル（VFM）に基づくものを含む計量学習ベースのFSS手法を徹底的に調査する。既存のメタ学習ベース手法は概してこのタスクに適していない一方、VFMが大きな潜在力を秘めていることを観察した。さらに、特徴マッチングとSegment Anything（SAM）モデルの利用という2つのパラダイムを含む様々なVFMの本タスクへの適用可能性を体系的に研究する。特徴マッチングに基づく新しい効率的なFDS手法を提案する。同時に、SAM2がその動画追跡（video track）モードを通じてFDSに対処する上で特に効果的であることを見出した。提供されるデータセットおよびコードは https://github.com/liutongkun/GFDS で公開予定である。",
+    "nextReads": [
+      {
+        "label": "SAM 2: Segment Anything in Images and Videos (2024)",
+        "id": null
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2502.01201v1": {
+    "titleJa": "One-to-Normal：フューショット異常検知のための異常パーソナライゼーション",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "One-to-Normal",
+    "datasets": [],
+    "what": "視覚言語モデルを用いる従来のフューショット異常検知がクエリ画像と少数正常画像の特徴を直接比較することによる精度限界を抱える問題に対し、クエリ画像を異常なし生成モデルで個別正常化する異常パーソナライゼーションとトリプレット対照異常推論戦略を組み合わせたOne-to-Normalを提案している。",
+    "whatEn": "Introduces One-to-Normal for few-shot anomaly detection, using an anomaly-free customized generative model to transform query images onto the normal manifold alongside a triplet contrastive anomaly inference strategy.",
+    "novel": "著者らは、少数の正常画像とクエリ画像を直接特徴比較する既存フューショットAD手法が精度低下と複雑ドメインへの拡張困難を招く点に対し、クエリごとの個別正常化変換（one-to-normal transformation）と、クエリ・生成正常データプール・プロンプト情報を統合比較するトリプレット対照推論戦略を主張している。",
+    "novelEn": "The authors claim novelty in replacing direct query-to-support feature comparison with a personalized one-to-normal generative transformation plus a triplet contrastive inference strategy comparing the query, generated anomaly-free pool, and prompt cues.",
+    "method": "異常を含まないカスタマイズ生成モデルを用いてクエリ画像のパーソナライズされたone-to-normal変換を行い正常多様体へ密接に整列させ、さらに予測の安定性とロバスト性を高めるため、クエリ・生成された正常データプール・プロンプト情報の包括的比較を行うトリプレット対照異常推論（triplet contrastive anomaly inference）戦略を適用する。",
+    "methodEn": "Applies a customized anomaly-free generative model to convert query images into personalized normal counterparts aligned with the normal manifold, then performs triplet contrastive inference across the query, generated normal pool, and prompts.",
+    "validation": "3つのドメインにわたる11個のデータセットで広範な評価を行い最新AD手法に対する有効性を示したほか、生成した正常画像データが他のAD手法の性能向上にも柔軟に転用できることを実証したと報告している。",
+    "validationEn": "Evaluated across 11 datasets in three domains, reportedly outperforming recent AD methods while also demonstrating that its generated anomaly-free images boost other AD detectors.",
+    "discussion": "アブストラクトには使用した11個のデータセットや3ドメインの具体名、ショット数（1/2/4-shot等）、AUROC等の定量数値、ならびにクエリごとのパーソナライズ生成に伴う推論遅延と計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not list the 11 datasets or three domains, specify shot counts or numerical AUROC scores, or discuss per-query generative inference latency.",
+    "abstractJa": "従来の異常検知（AD）手法は、主として膨大な正常データからの教師なし学習に依存してきた。近年のAD手法は大型の事前学習済み視覚言語モデルの登場によって進化し、フューショット異常検知能力を高めてきた。しかし、これらの最新AD手法は依然として精度向上に限界を示している。その一因は、クエリ画像の特徴量とフューショット正常画像の特徴量との直接比較にある。この直接比較はしばしば精度の損失を招き、より複雑なドメインへのこれら技術の拡張を複雑にしている——この領域はより精緻かつ包括的な形で十分に探究されていないままである。これらの限界に対処するため、我々は異常のないカスタマイズ済み生成モデルを用いてクエリ画像のパーソナライズされたone-to-normal変換を実行し、正常多様体との緊密な整列を保証する異常パーソナライゼーション手法を導入する。さらに、予測結果の安定性とロバスト性を一層高めるため、クエリ、生成された正常データプール、およびプロンプト情報の間の包括的な比較を組み込むトリプレット対照異常推論（triplet contrastive anomaly inference）戦略を提案する。3つのドメインにわたる11個のデータセットでの広範な評価により、最新のAD手法と比較した本モデルの有効性が実証された。さらに、本手法は他のAD手法へ柔軟に転用可能であり、生成された画像データが他のAD手法の性能を効果的に向上させることも証明された。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation (2022)",
+        "id": "2208.12242"
+      },
+      {
+        "label": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model (2024)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "2409.01317v1": {
+    "titleJa": "LoGex：誘導型拡散モデルによる極めて稀な病理組織クラスのテール検出改善",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "LoGex",
+    "datasets": [],
+    "what": "医用データ特有のロングテール分布において、サンプルが極端に少ない希少な病理組織クラスを直接分類する代わりに分布外（OOD）として確実に検知するため、LoRAと誘導型拡散モデルで合成データを生成するLoGexを提案する研究。",
+    "whatEn": "A paper proposing LoGex, which uses LoRA and guided diffusion to synthesize targeted data so extremely rare histopathology tail classes can be reliably detected as out-of-distribution samples.",
+    "novel": "著者らは、少数サンプルの希少クラスを無理に分類するのではなくOOD検知問題として捉え直し、LoRAと拡散ガイダンスで標的合成データを生成することで、ヘッドクラスの分類精度を損なわずにテールクラス検知を大幅に改善したと主張している。",
+    "novelEn": "The authors claim that reframing rare tail-class recognition as OOD detection and generating targeted synthetic samples via LoRA and diffusion guidance significantly boosts tail detection from just 10 samples per class without hurting head accuracy.",
+    "method": "低ランク適応（LoRA）と拡散モデルのガイダンスを組み合わせて希少クラス向けの標的合成データを生成し、ヘッドクラスの分類性能を維持したまま希少な病理クラスをOODとして検知する。",
+    "methodEn": "LoGex combines Low-Rank Adaptation (LoRA) with diffusion guidance to generate targeted synthetic samples for tail classes, improving OOD detection while preserving head-class classification accuracy.",
+    "validation": "困難な病理組織学タスクにおいて、各テールクラスわずか10サンプルのみでヘッドクラスの分類精度を損なうことなくOOD検知性能を大幅に向上させたと報告している。",
+    "validationEn": "Experiments on a challenging histopathology task with only 10 samples per tail class report significantly improved OOD detection without degrading head-class accuracy.",
+    "discussion": "アブストラクトには使用した病理画像データセット名や具体的なAUROC・AUPR数値、および10サンプル未満（1〜5ショット等）での性能挙動に関する記載はない。",
+    "discussionEn": "The abstract does not name the histopathology dataset, report numerical AUROC/AUPR gains, or examine settings with fewer than 10 tail samples.",
+    "abstractJa": "現実の医療現場において、データは本質的にロングテール分布をとることが多く、大多数のサンプルが少数のクラスに集中する一方で、通常数サンプルしか含まない希少クラスの長いテールが存在する。希少疾患は検知が極めて重要であるにもかかわらずデータが限られているため分類が困難であり、この分布は大きな課題となる。本論文では、希少クラスを分類しようと試みるのではなく、それらを分布外（OOD）データとして確実に検知することを目指す。低ランク適応（LoRA）と拡散ガイダンスを活用し、検知問題向けの標的合成データを生成する。困難な病理組織学タスクにおいて、ヘッドクラスの分類精度を損なうことなく、各テールクラスわずか10サンプルのみでOOD検知性能を大幅に向上させた。",
+    "nextReads": [
+      {
+        "label": "LoRA: Low-Rank Adaptation of Large Language Models (2022)",
+        "id": null
+      },
+      {
+        "label": "Long-Tailed Out-of-Distribution Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Diffusion Models Beat GANs on Image Synthesis (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2409.01175v2": {
+    "titleJa": "分布外検知のためのロジットスケーリング",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "LTS",
+    "datasets": [
+      "CIFAR-10",
+      "CIFAR-100",
+      "ImageNet",
+      "OpenOOD"
+    ],
+    "what": "学習済みモデルの再学習や学習データ分布へのアクセスを一切必要とせず、出力ロジットを単純にスケーリングするだけで多様なアーキテクチャ間で安定した分布外検知（OOD検知）を実現する事後手法Logit Scaling（LTS）を提案する研究。",
+    "whatEn": "A paper introducing Logit Scaling (LTS), a simple post-hoc OOD detection method that scales network logits without retraining or accessing training data statistics across diverse model architectures.",
+    "novel": "著者らは、学習データ統計の参照や再学習が不要かつモデルに一切手を加えないシンプルな事後スケーリングでありながら、9種類の多様なモデルアーキテクチャ間で高い互換性と最先端性能を発揮すると主張している。",
+    "novelEn": "The authors claim LTS uniquely preserves the trained network intact without training-data access while delivering state-of-the-art performance and strong cross-architecture adaptability across nine architectures.",
+    "method": "学習済みネットワークを変更したり学習データ分布の統計を参照したりすることなく、分布内（ID）サンプルと分布外（OOD）サンプルを効果的に識別できるようにネットワーク出力のロジットをスケーリングする事後手法LTSを適用する。",
+    "methodEn": "LTS operates post-hoc on trained classifiers by scaling output logits to sharpen separability between in-distribution and OOD samples without accessing training data or altering weights.",
+    "validation": "CIFAR-10、CIFAR-100、ImageNet、OpenOODを含む3つのIDデータセット、14のOODデータセット、9種類のモデルアーキテクチャで検証し、SOTA性能・ロバスト性・適応性を示したと報告している。",
+    "validationEn": "Benchmarked across 3 ID datasets (including CIFAR-10, CIFAR-100, ImageNet, OpenOOD), 14 OOD datasets, and 9 architectures, LTS reports state-of-the-art OOD detection and cross-architecture robustness.",
+    "discussion": "アブストラクトには具体的なAUROC／FPR95数値や、ロジットスケーリング関数の数理的詳細、およびNear-OODとFar-OODでの性能差に関する記載はない。",
+    "discussionEn": "The abstract omits the exact mathematical scaling rule, numerical AUROC/FPR95 results, and breakdown between near-OOD and far-OOD benchmarks.",
+    "abstractJa": "オープンワールド環境における機械学習およびAIモデルの安全な配備は、モデルが学習したデータと大きく対照的なデータサンプルである分布外（OOD）データを正確に検知する能力に大きく依存している。現在のOOD検知アプローチは、モデルの追加学習や、もはやアクセス不可能な場合がある学習データに関する統計量を必要とすることが多い。さらに、多くの既存OOD検知手法は異なるアーキテクチャへ転用した際に性能を維持することに苦戦している。我々の研究は、学習データ分布へのアクセスを必要とせず、学習済みネットワークをそのまま保持し、多様なアーキテクチャにわたって強力な性能を維持するシンプルな事後（post-hoc）手法を提案することで、これらの課題に取り組む。我々の手法であるLogit Scaling（LTS）は、その名が示す通り、分布内（ID）サンプルとOODサンプルを効果的に区別する形でロジットを単純にスケーリングする。CIFAR-10、CIFAR-100、ImageNet、およびOpenOODを含むさまざまなスケールのベンチマークで本手法を検証した。実験は3つのIDデータセット、14のOODデータセット、および9種類のモデルアーキテクチャを網羅している。全体として、最先端の性能、ロバスト性、および異なるアーキテクチャ間の適応性を実証し、高度なOOD検知のための普遍的に適用可能なソリューションへの道を拓いている。",
+    "nextReads": [
+      {
+        "label": "Enhancing The Reliability of Out-of-distribution Image Detection in Neural Networks (ODIN) (2018)",
+        "id": null
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2409.01109v1": {
+    "titleJa": "SOOD-ImageNet：意味的分布外画像分類およびセマンティックセグメンテーションのための大規模データセット",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知データセット",
+    "taskEn": "Out-of-Distribution Detection Dataset",
+    "proposedMethod": null,
+    "datasets": [
+      "SOOD-ImageNet"
+    ],
+    "what": "意味的シフトの軽視と規模不足という既存OODベンチマークの課題に対処するため、視覚言語モデルと人手検証を活用したデータエンジンにより56クラス約160万枚で構成された大規模データセットSOOD-ImageNetを構築・公開する研究。",
+    "whatEn": "A dataset paper introducing SOOD-ImageNet, a ~1.6M-image benchmark across 56 classes for semantic out-of-distribution image classification and semantic segmentation.",
+    "novel": "著者らは、現代の大規模モデルに見合う約160万枚規模と意味的シフトへの明確な焦点を兼ね備え、画像分類とセマンティックセグメンテーション双方のOOD評価を可能にした大規模データセットを構築したと主張している。",
+    "novelEn": "The authors claim SOOD-ImageNet fills key gaps in existing OOD benchmarks by scaling to ~1.6M images across 56 classes and targeting semantic shift for both classification and segmentation using a VLM-assisted, human-verified pipeline.",
+    "method": "現代の視覚言語モデルの能力と人手による精密なチェックを組み合わせたデータエンジンを構築し、意味的シフト下の画像分類・セマンティックセグメンテーション向け大規模データセットSOOD-ImageNetを生成・検証した。",
+    "methodEn": "They developed a data engine combining modern vision-language models with human verification to curate ~1.6M images across 56 classes, followed by training and evaluation of diverse models.",
+    "validation": "SOOD-ImageNet上で多様なモデルを広範に学習・評価し、コンピュータビジョンにおけるOOD研究を前進させるデータセットとしての有効性を示したと報告している。",
+    "validationEn": "Extensive training and evaluation of various models on SOOD-ImageNet showcase its utility as a large-scale benchmark for semantic OOD classification and segmentation.",
+    "discussion": "アブストラクトには56クラスの具体的構成（IDクラスとOODクラスの分割）や、評価に用いた具体的ベースラインモデル・定量指標の記載はない。",
+    "discussionEn": "The abstract does not detail the ID/OOD class split among the 56 classes or report quantitative baseline scores on SOOD-ImageNet.",
+    "abstractJa": "コンピュータビジョンにおける分布外（OOD）検知は重要な研究領域であり、関連ベンチマークはモデルの汎化性能と実世界シナリオへの適用可能性を評価する上で不可欠な役割を果たしている。しかし、文献上の既存OODベンチマークは2つの主な限界を抱えている。(1) 潜在的な課題として意味的シフトを見落としがちであること、(2) 現代モデルの学習に用いられる大規模データセットと比較して規模が限られていること、である。これらのギャップに対処するため、特に意味的シフトの問題に焦点を当て、OOD条件下での画像分類やセマンティックセグメンテーションといった一般的なコンピュータビジョンタスク向けに設計された、56クラス約160万枚の画像から成る新規データセットSOOD-ImageNetを導入する。現代の視覚言語モデルの能力を活用し、正確な人間によるチェックで補完した革新的なデータエンジンを開発することで、必要なスケーラビリティと品質を確保した。SOOD-ImageNet上での多様なモデルの広範な学習と評価を通じて、コンピュータビジョンにおけるOOD研究を大きく前進させる可能性を示している。プロジェクトページは https://github.com/bach05/SOODImageNet.git で公開されている。",
+    "nextReads": [
+      {
+        "label": "Scaling Out-of-Distribution Detection for Real-World Settings (2022)",
+        "id": null
+      },
+      {
+        "label": "SegmentMeIfYouCan: A Benchmark for Anomaly Segmentation (2021)",
+        "id": null
+      },
+      {
+        "label": "OpenOOD v1.5: Enhanced Benchmark for Generalized Out-of-Distribution Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2409.00980v2": {
+    "titleJa": "DNN-GDITD：不均衡テーブルデータ向けの深層ニューラルネットワークベース・ガウス記述子による分布外検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "DNN-GDITD",
+    "datasets": [
+      "Gas Sensor",
+      "Drive Diagnosis",
+      "MNIST"
+    ],
+    "what": "クラス不均衡や分布変化のあるテーブルデータを対象に、任意のDNN上部に球面決定境界と複合損失を組み込んで既知クラス分類とOOD検知を同時に行うアルゴリズムDNN-GDITDを提案する研究。",
+    "whatEn": "A paper introducing DNN-GDITD, a Gaussian-descriptor layer with spherical decision boundaries and combined losses placed atop any DNN for OOD detection on imbalanced tabular data.",
+    "novel": "著者らは、不均衡なテーブルデータにおいてPush損失・スコアベース損失・Focal損失を組み合わせた球面決定境界により、既存クラスの分類改善とOODサンプルの高精度識別を両立したと主張している。",
+    "novelEn": "The authors claim DNN-GDITD integrates Push, Score-based, and focal losses with spherical decision boundaries on top of any DNN to handle class imbalance and OOD detection on tabular data.",
+    "method": "任意のDNNの上層にガウス記述子に基づく球面決定境界を配置し、Push損失・Score-based損失・Focal損失を組み合わせて学習することで、テストデータに信頼度スコアを付与し既知クラスとOODを判定する。",
+    "methodEn": "Placed atop any DNN, DNN-GDITD learns spherical decision boundaries using Push, Score-based, and focal losses to output confidence scores distinguishing known classes from OOD samples.",
+    "validation": "合成金融紛争データセットやGas Sensor、Drive Diagnosis、MNISTを含む多様な不均衡・均衡テーブルデータセットで3つの比較OODアルゴリズムに対して実験し、汎用性と有効性を示したと報告している。",
+    "validationEn": "Experiments against three OOD baselines across synthetic financial dispute, Gas Sensor, Drive Diagnosis, and MNIST datasets under balanced and imbalanced settings report strong versatility and effectiveness.",
+    "discussion": "アブストラクトには比較した3つのOODベースライン名や具体的なAUROC／F1スコア数値、ならびに極端な少数派クラスにおける不均衡耐性の限界に関する記載はない。",
+    "discussionEn": "The abstract does not name the three baseline OOD algorithms, report exact numerical metrics, or analyze extreme minority-class failure cases.",
+    "abstractJa": "分類タスクは、クラス不均衡および進化するデータ分布による課題を伴う。これらの問題に対処するには、学習時に遭遇しなかった分布外（OOD）サンプルを効果的に検知しつつ、不均衡を扱うためのロバストな手法が求められる。本研究では、テーブルデータセット向けに設計された新たなOOD検知アルゴリズムであるDeep Neural Network-based Gaussian Descriptor for Imbalanced Tabular Data（DNN-GDITD）を導入する。DNN-GDITDアルゴリズムは任意のDNNの上部に配置でき、球面決定境界を用いて不均衡データのより良い分類とOOD検知を促進する。Push損失、Scoreベース損失、およびFocal損失の組み合わせを用いることで、DNN-GDITDはテストデータ点に信頼度スコアを割り当て、既知クラスまたはOODサンプルとして分類する。テーブルデータセットでの広範な実験により、3つのOODアルゴリズムと比較したDNN-GDITDの有効性が実証された。評価は合成金融紛争データセットや、Gas Sensor、Drive Diagnosis、MNISTといった公開テーブルデータセットを含む多様なテーブルデータセット上の不均衡および均衡シナリオを網羅しており、DNN-GDITDの汎用性を示している。",
+    "nextReads": [
+      {
+        "label": "Deep One-Class Classification (Deep SVDD) (2018)",
+        "id": null
+      },
+      {
+        "label": "Focal Loss for Dense Object Detection (2017)",
+        "id": null
+      },
+      {
+        "label": "Out-of-Distribution Detection for Tabular Data: A Benchmark (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2409.00942v1": {
+    "titleJa": "VQ-Flow：階層的ベクトル量子化による多クラス異常検知のための正規化フローの制御",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "多クラス異常検知・局在化",
+    "taskEn": "Multi-Class Anomaly Detection & Localization",
+    "proposedMethod": "VQ-Flow",
+    "datasets": [
+      "MVTec AD"
+    ],
+    "what": "クラスラベルなしで複数クラスの正常データが混在する統合型の教師なし多クラス異常検知において、階層的ベクトル量子化（VQ）で概念を識別・条件付けする正規化フロー手法VQ-Flowを提案する研究。",
+    "whatEn": "A paper proposing VQ-Flow, a unified unsupervised multi-class anomaly detection method that integrates hierarchical vector quantization with normalizing flows.",
+    "novel": "著者らは、階層的ベクトル量子化により概念識別用のConceptual Prototype Codebook（CPC）と概念固有パターン用のCSPCの2つのコードブックを教師なしで推定し、混合ガウス分布への再パラメータ化とフロー条件付けを行う点が新規であると主張している。",
+    "novelEn": "The authors claim VQ-Flow advances multi-class AD by learning two hierarchical codebooks (CPC and CSPC) without class labels to condition normalizing flows and model concept-aware mixture Gaussian priors.",
+    "method": "概念識別用のCPCと概念固有の正常パターンを捉えるCSPCの2階層コードブックを教師なしで学習し、CSPCで条件付けた正規化フローとCPC上で再パラメータ化した混合ガウス分布により複雑な多クラス正常分布をモデル化する。",
+    "methodEn": "VQ-Flow estimates a Conceptual Prototype Codebook (CPC) and a Concept-Specific Pattern Codebook (CSPC) via hierarchical vector quantization, conditioning normalizing flows on CSPC and reparametrizing a mixture Gaussian distribution over CPC.",
+    "validation": "MVTec ADの統合型多クラス異常検知設定において、検知AUROC 99.5%、局在化AUROC 98.3%を達成し、最先端性能を更新したと報告している。",
+    "validationEn": "On MVTec AD under the unified multi-class anomaly detection setting, VQ-Flow reportedly achieves 99.5% detection AUROC and 98.3% localization AUROC, advancing the state of the art.",
+    "discussion": "アブストラクトにはVisAなどMVTec AD以外のベンチマーク結果や、クラス数の増加に伴うコードブックサイズ・推論速度への影響についての記載はない。",
+    "discussionEn": "The abstract does not report evaluations on datasets beyond MVTec AD (such as VisA) or discuss sensitivity to codebook size and inference latency as class counts scale.",
+    "abstractJa": "複雑なデータ分布をモデル化する能力で知られる確率モデルの一種である正規化フローは、教師なし異常検知において顕著な有効性を示してきた。本論文では、クラスラベルを提供することなく正常データが複数クラスで複合されている多クラス異常検知における正規化フローの可能性を探究する。ベクトル量子化（VQ）を統合することで、フローモデルが教師なし方式で多クラス正常データの異なる概念を識別できるようになり、VQ-Flowと名付けた新たなフローベース統合手法を実現した。具体的には、VQ-Flowは階層的ベクトル量子化を活用して2つの関連コードブックを推定する。すなわち、概念識別のためのConceptual Prototype Codebook（CPC）と、それに伴う概念固有の正常パターンを捉えるためのConcept-Specific Pattern Codebook（CSPC）である。VQ-Flow内のフローモデルはCSPCに捉えられた概念固有パターンに条件付けられており、異なる概念に関連する特定の正常パターンをモデル化できる。さらに、CPCはVQ-Flowによる概念認識型分布モデリングを可能にし、概念プロトタイプ上で再パラメータ化された混合ガウス分布を通じて複雑な多クラス正常分布を忠実に模倣する。ベクトル量子化の導入により、提案するVQ-Flowは統合学習スキームにおける多クラス異常検知の最先端性能を進展させ、MVTec ADにおいて検知AUROC 99.5%／局在化AUROC 98.3%を達成した。コードベースは https://github.com/cool-xuan/vqflow で公開されている。",
+    "nextReads": [
+      {
+        "label": "UniAD: A Unified Model for Multi-class Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "FastFlow: Unsupervised Anomaly Detection and Localization via 2D Normalizing Flows (2021)",
+        "id": null
+      },
+      {
+        "label": "Neural Discrete Representation Learning (VQ-VAE) (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2409.00880v1": {
+    "titleJa": "組込み環境への配備に向けたVAEベース分布外検知器の圧縮",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知・モデル圧縮",
+    "taskEn": "Out-of-Distribution Detection & Model Compression",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "組込みサイバーフィジカルシステムの安全監視に使われる潜在空間VAEベース分布外（OOD）検知器に対し、量子化・枝刈り・知識蒸留の3圧縮手法を組み合わせてリアルタイム推論を実現する設計手法を提案する研究。",
+    "whatEn": "A design methodology combining quantization, pruning, and knowledge distillation to compress latent-space VAE-based OOD detectors for real-time embedded deployment.",
+    "novel": "著者らは、これまで単独・他モデル向けに行われていた量子化・枝刈り・知識蒸留を潜在空間OOD検知用VAEに複合適用し、圧縮でVAEのテスト損失が増加してもOOD検知AUROCには比例した低下が生じない特性を活かした点が新規であると主張している。",
+    "novelEn": "The authors claim to be the first to combine quantization, pruning, and knowledge distillation for latent-space VAE OOD detectors, exploiting the finding that higher VAE reconstruction loss need not proportionally degrade OOD AUROC.",
+    "method": "潜在空間でOOD判定を行う変分オートエンコーダ（VAE）検知器を対象に、量子化、枝刈り、および知識蒸留の3つのモデル圧縮技術を統合した設計手法を適用し、メモリ使用量と推論時間を削減する。",
+    "methodEn": "They apply an integrated compression pipeline combining quantization, pruning, and knowledge distillation to latent-space VAE OOD detectors to meet embedded memory and latency limits.",
+    "validation": "Jetson Nano上で2つの既存OOD検知器を用いて検証し、ベースラインからAUROCの低下を5%以内に抑えつつ、GPU推論時間を20%、CPU推論時間を28%削減したと報告している。",
+    "validationEn": "Demonstrated with two existing OOD detectors on a Jetson Nano, the methodology reportedly cuts GPU and CPU inference time by 20% and 28% while keeping AUROC within 5% of baseline.",
+    "discussion": "AUROCが最大5%程度低下するトレードオフが存在し、アブストラクトには対象とした2つのOOD検知器およびデータセットの具体名やメモリ削減量の数値は記載されていない。",
+    "discussionEn": "Compression incurs up to a 5% AUROC trade-off, and the abstract does not name the two OOD detectors, evaluation datasets, or exact memory footprint reductions.",
+    "abstractJa": "分布外（OOD）検知器は、機械学習モデルの学習分布から外れたサンプルを特定して潜在的に安全でない動作を防ぐことで、組込みサイバーフィジカルシステムにおける安全監視器として機能し得る。しかし、OOD検知器は深層ニューラルネットワークを用いて実装されることが多く、メモリと消費電力に制約のある組込みシステム上でリアルタイムのデッドラインを満たすことが困難である。我々は潜在空間でOOD検知を行う変分オートエンコーダ（VAE）ベースのOOD検知器のクラスを対象とし、量子化、枝刈り、および知識蒸留を適用する。これらの技術は他の深層モデルでは探究されてきたが、潜在空間OOD検知に対するそれらの複合効果を考察した研究はなかった。これらの技術はVAEのテスト損失を増加させるものの、それはOOD検知性能の比例的な低下には対応しないため、我々はこの性質を活用して組込みCPUおよびGPU上でリアルタイム推論が可能な軽量OOD検知器を開発する。我々は3つの圧縮技術すべてを組み合わせる設計手法を提案し、所定のOOD検知器に対してAUROCを維持しつつメモリと実行時間を大幅に削減する。Jetson Nano上で2つの既存OOD検知器を用いてこの手法を実証し、AUROCをベースラインの5%以内に保ちながら、GPUおよびCPUの推論時間をそれぞれ20%および28%短縮した。",
+    "nextReads": [
+      {
+        "label": "Real-Time Out-of-Distribution Detection for Autonomous Systems (2022)",
+        "id": null
+      },
+      {
+        "label": "Distilling the Knowledge in a Neural Network (2015)",
+        "id": null
+      },
+      {
+        "label": "Quantization and Pruning for Edge AI: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2409.00589v1": {
+    "titleJa": "複雑背景下の表面欠陥セグメンテーションのための変化認識型シャムネットワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥セグメンテーション",
+    "taskEn": "Defect Segmentation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "多様な欠陥外観とデータ不足に対処するため、表面欠陥セグメンテーションを欠陥画像と正常画像間の変化検知として定式化し、多クラス均衡対照損失を備えた変化認識型シャムネットワークを提案する研究。",
+    "whatEn": "A paper formulating surface defect segmentation under complex backgrounds as change detection using a Transformer-based change-aware Siamese network with a multi-class balanced contrastive loss.",
+    "novel": "著者らは、欠陥の外観そのものへの過度な依存を避け、多クラス均衡対照損失で多様な欠陥をクラス非依存の差分マップとして符号化してデコーダへスキップ接続する点、および複雑背景のLCD合成データセット構築が貢献であると主張している。",
+    "novelEn": "The authors claim novelty in reframing defect segmentation as class-agnostic change detection via a multi-class balanced contrastive loss and distance-map skip connections, plus introducing a synthetic complex-background LCD defect dataset.",
+    "method": "Transformerベースエンコーダを多クラス均衡対照損失で導いて欠陥画像と正常画像間のクラス非依存の差分（距離マップ）を符号化し、変化認識デコーダへスキップ接続してクラス内・クラス外のピクセル単位欠陥位置を特定する。",
+    "methodEn": "A Transformer-based Siamese encoder trained with a multi-class balanced contrastive loss produces a class-agnostic difference distance map skip-connected to a change-aware decoder for pixel-wise defect localization.",
+    "validation": "新規の合成LCD欠陥データセットおよび2つの公開データセット上で、比較的小さなモデルサイズを保ちつつ主要セマンティックセグメンテーション手法を上回り、多様な教師設定の半教師あり手法に対してもSOTAを達成したと報告している。",
+    "validationEn": "Evaluations on the new synthetic LCD dataset and two public datasets report outperforming leading semantic segmentation models with a compact size and achieving SOTA against semi-supervised baselines across supervision levels.",
+    "discussion": "アブストラクトには2つの公開データセットの具体名やIoU・F1等の定量数値、ならびに推論時に正常リファレンス画像とのペア位置合わせ精度にどの程度依存するかの記載はない。",
+    "discussionEn": "The abstract does not name the two public datasets, report numerical IoU/F1 scores, or discuss sensitivity to image registration between defect and reference images.",
+    "abstractJa": "領域レベルの表面欠陥検知において深層視覚ネットワークが目覚ましいブレークスルーを達成しているにもかかわらず、多様な欠陥外観とデータ不足のため、高品質なピクセル単位の欠陥検出という課題は依然として残っている。欠陥外観への過度な依存を避けて正確な欠陥セグメンテーションを達成するため、我々は変化検知の枠組みで欠陥セグメンテーションを解く変化認識型シャムネットワーク（change-aware Siamese network）を提案した。Transformerベースエンコーダを導くために新たな多クラス均衡対照損失を導入し、多様なカテゴリの欠陥を欠陥画像と無欠陥画像の間の統一されたクラス非依存の差異として符号化することを可能にした。距離マップによって表されるこの差異は変化認識デコーダへスキップ接続され、クラス内およびクラス外のピクセル単位の欠陥双方の位置特定を支援する。さらに、外観ベースモデリングに対する変化ベースモデリングの利点を実証するため、複雑かつ不連続な背景文脈下の多クラス液晶ディスプレイ（LCD）欠陥を含む合成データセットを提案した。提案データセットおよび2つの公開データセットにおいて、提案モデルは比較的小さなモデルサイズを維持しながら主要なセマンティックセグメンテーション手法を上回る性能を達成した。さらに、多様な教師あり設定における半教師ありアプローチと比較して新たな最先端性能を達成した。",
+    "nextReads": [
+      {
+        "label": "A Change Detection Approach to Visual Anomaly Localization (2022)",
+        "id": null
+      },
+      {
+        "label": "Dimensionality Reduction by Learning an Invariant Mapping (Contrastive Loss) (2006)",
+        "id": null
+      },
+      {
+        "label": "Segmenting Surface Defects on Complex Industrial Textures (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2409.00556v1": {
+    "titleJa": "FADE：大規模視覚言語モデルを用いたフューショット／ゼロショット異常検知エンジン",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "ゼロショット／フューショット異常検知",
+    "taskEn": "Zero-/Few-Shot Anomaly Detection",
+    "proposedMethod": "FADE",
+    "datasets": [
+      "MVTec-AD",
+      "VisA"
+    ],
+    "what": "正常サンプルがゼロまたは数枚しか利用できない産業外観検査向けに、視覚言語モデルCLIPをマルチスケールパッチ特徴と産業用プロンプトアンサンブル、視覚ガイダンスで適応させた異常検知エンジンFADEを提案する研究。",
+    "whatEn": "A paper proposing FADE (Few-shot/zero-shot Anomaly Detection Engine), adapting CLIP with multi-scale patch embeddings, industrial prompt ensembles, and vision-based guidance.",
+    "novel": "著者らは、異常検知向けに特化していないCLIPに対して、(1) 言語整合したマルチスケール画像パッチ埋め込み、(2) 自動生成産業用プロンプトアンサンブル、(3) クエリ・参照画像間の視覚ガイダンスを組み合わせ、ゼロショット・フューショット双方でSOTAを更新したと主張している。",
+    "novelEn": "The authors claim FADE tailors CLIP to industrial AD by extracting language-aligned multi-scale patch embeddings, auto-generating anomaly prompt ensembles, and adding vision-based query/reference guidance.",
+    "method": "1) 言語とより良く整合するマルチスケール画像パッチ埋め込み抽出へのCLIP適応、2) 産業異常検知向けテキストプロンプトアンサンブルの自動生成、3) クエリ画像と参照画像からの追加視覚ガイダンスを統合してゼロショットおよびフューショット検知・セグメンテーションを行う。",
+    "methodEn": "FADE adapts CLIP to extract language-aligned multi-scale patch embeddings, automatically constructs an industrial anomaly prompt ensemble, and incorporates query/reference visual guidance for zero- and few-shot segmentation.",
+    "validation": "MVTec-AD（およびVisA）において異常セグメンテーションのピクセルAUROCでゼロショット89.6%（91.5%）、1正常ショット95.4%（97.5%）を達成し、他のSOTA手法を上回ったと報告している。",
+    "validationEn": "On MVTec-AD (and VisA), FADE reportedly outperforms prior SOTA methods in anomaly segmentation with pixel-AUROC of 89.6% (91.5%) in zero-shot and 95.4% (97.5%) in 1-normal-shot settings.",
+    "discussion": "アブストラクトには画像単位の検知AUROCやPROスコア、推論速度、ならびに大規模CLIP適応に伴う計算コストに関する詳細は記載されていない。",
+    "discussionEn": "The abstract reports pixel-AUROC for segmentation but omits image-level detection AUROC, PRO scores, and inference latency metrics.",
+    "abstractJa": "自動画像異常検知は、製造業における品質検査にとって重要である。通常の教師なし異常検知アプローチは、正常サンプルのデータセットを用いて物体クラスごとにモデルを学習する。しかし、より現実的な問題は正常サンプルがゼロまたは数枚しか利用できないゼロショット／フューショット異常検知である。これにより、物体特化型モデルの学習が困難となる。近年、大規模基盤視覚言語モデルはさまざまな下流タスクで強力なゼロショット性能を示している。これらのモデルは視覚と言語の間の複雑な関係を学習しているものの、異常検知タスク向けに特化して設計されているわけではない。本論文では、視覚言語モデルCLIPを活用し、産業用異常検知の目的に合わせて調整したFew-shot/zero-shot Anomaly Detection Engine（FADE）を提案する。具体的には、1) 言語とより良く整合するマルチスケール画像パッチ埋め込みを抽出するようにCLIPを適応させること、2) 産業用異常検知に関連するテキストプロンプトのアンサンブルを自動生成すること、によって言語誘導型異常セグメンテーションを改善する。3) さらに、クエリ画像および参照画像からの追加的な視覚ベースガイダンスを用いて、ゼロショット異常検知とフューショット異常検知の双方をさらに向上させる。MVTec-AD（およびVisA）データセットにおいて、FADEはゼロショットでピクセルAUROC 89.6%（91.5%）、1正常ショットで95.4%（97.5%）を達成し、異常セグメンテーションにおいて他の最先端手法を上回った。コードは https://github.com/BMVC-FADE/BMVC-FADE で公開されている。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "APRIL-GAN: A Zero-/Few-Shot Anomaly Classification and Segmentation Method (2023)",
+        "id": null
+      }
+    ]
+  }
+}

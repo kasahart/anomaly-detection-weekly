@@ -1,0 +1,279 @@
+{
+  "2409.09792v1": {
+    "titleJa": "不均衡な金融リスクデータにおける自己学習を通じたデータ品質向上",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "金融リスク予測",
+    "taskEn": "Risk Prediction",
+    "proposedMethod": "TriEnhance",
+    "datasets": [],
+    "what": "与信デフォルト予測や不正検知など少数クラスのサンプル不足・高いラベル付けコスト・極端なクラス不均衡を抱える金融リスクデータセットを前処理で強化する3段階手法TriEnhanceを提案している。",
+    "whatEn": "Proposes TriEnhance, a three-step data preprocessing technique combining minority-class sample synthesis, binary-feedback filtering, and pseudo-label self-learning for imbalanced financial risk datasets.",
+    "novel": "著者らは、少数クラス特化の合成サンプル生成、二値フィードバックによるサンプル精選フィルタリング、および擬似ラベルを用いた自己学習を組み合わせたシンプルかつ汎用的な枠組みにより、特に少数クラスの確率校正（calibration）を大きく改善した点を主張している。",
+    "novelEn": "The authors claim novelty in a straightforward three-part pipeline—minority-tailored synthesis, binary-feedback sample filtering, and pseudo-label self-learning—that notably improves minority-class calibration in financial risk prediction.",
+    "method": "既存の金融リスクデータセットに対し、（1）少数クラスに特化した合成サンプルを生成し、（2）二値フィードバックを用いて生成サンプルをフィルタリング・精製した上で、（3）擬似ラベルを用いた自己学習を行う3段階の前処理パイプラインTriEnhanceを適用する。",
+    "methodEn": "Enhances financial risk datasets through (1) synthesizing minority-class samples, (2) refining generated samples via binary-feedback filtering, and (3) self-learning with pseudo-labels.",
+    "validation": "6つのベンチマークデータセットを用いた実験により、特にロバストな金融リスク予測システムの構築に不可欠な少数クラスの確率校正（minority class calibration）の向上を中心にTriEnhanceの有効性を確認したと報告している。",
+    "validationEn": "Experiments across six benchmark datasets reportedly demonstrate the effectiveness of TriEnhance, with notable improvements in minority-class calibration.",
+    "discussion": "アブストラクトには使用した6つのベンチマークデータセット名や定量指標の数値、計算負荷・制約事項の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the six benchmark datasets, report quantitative scores, or explicitly state limitations.",
+    "abstractJa": "金融リスク領域、特に与信デフォルト予測や不正検知においては、重大な経済的影響を及ぼし得る高リスククラスの事例を正確に特定することが極めて重要である。機械学習モデルはリスク予測に広く採用されているものの、その性能は高品質なデータの希少性と多様性の欠如によって妨げられることが多い。この限界は、リスクサンプル数の少なさ、高いラベリングコスト、深刻なクラス不均衡といったデータセットの要因に起因し、モデルが効果的に学習し重要事象を正確に予測する能力を阻害している。本研究では、TriEnhanceを導入することで既存の金融リスクデータセットを強化するデータ前処理手法を調査する。TriEnhanceは以下の3点からなる簡潔な手法である：（1）少数クラスに特化した合成サンプルの生成、（2）サンプルを精製するための二値フィードバックを用いたフィルタリング、（3）擬似ラベルを用いた自己学習。6つのベンチマークデータセットにおける実験はTriEnhanceの有効性を明らかにしており、よりロバストな金融リスク予測システムを開発する上で鍵となる少数クラスのキャリブレーション向上に顕著な焦点が当てられている。",
+    "nextReads": [
+      {
+        "label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)",
+        "id": null
+      },
+      {
+        "label": "A Survey on Credit Risk Assessment and Fraud Detection Using Machine Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "Pseudo-Label: The Simple and Efficient Semi-Supervised Learning Method for Deep Neural Networks (2013)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09770v2": {
+    "titleJa": "クラスタ認識型グラフ異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "CARE",
+    "datasets": [
+      "Amazon",
+      "YelpChi"
+    ],
+    "what": "ラベル欠如とマルチビュー異種性という課題を抱える教師なしマルチビューグラフ異常検知に対し、ソフトな所属クラスタ擬似ラベルで隣接行列を拡張し類似度誘導損失でバイアスを抑えるCAREを提案している。",
+    "whatEn": "Proposes CARE, a cluster-aware unsupervised multi-view graph anomaly detection method that augments the adjacency matrix with soft cluster membership pseudo-labels and mitigates bias via a similarity-guided loss.",
+    "novel": "著者らは、グラフ構造に対する強い仮定を置かずに擬似ラベル（ソフト所属度割り当て）で隣接行列を拡張して局所・大域のノード親和性を捉える点、および擬似ラベルのバイアスを軽減する類似度誘導損失が対照学習損失の変種でありグラフスペクトルクラスタリングと結びつくことを理論的に示した点を主張している。",
+    "novelEn": "The authors claim novelty in augmenting adjacency matrices with soft cluster pseudo-labels without strong structural assumptions and introducing a similarity-guided loss theoretically linked to contrastive learning and spectral clustering to curb pseudo-label bias.",
+    "method": "ソフトなクラスタ所属割り当て（擬似ラベル）を用いてグラフの隣接行列を拡張することで局所的および大域的なノード間の親和性を同時に捉え、擬似ラベルに起因するバイアスを緩和するためグラフスペクトルクラスタリングと関係づけられた類似度誘導損失で学習する。",
+    "methodEn": "Augments the multi-view graph adjacency matrix using soft cluster-membership pseudo-labels to capture local and global node affinities, trained with a similarity-guided contrastive loss to counter pseudo-label bias.",
+    "validation": "複数のデータセットで有効性と効率性を実証し、AmazonデータセットのAUPRCで2位手法を39%以上、YelpChiデータセットのAUROCで18.7%上回ったと報告している。",
+    "validationEn": "Experimental results across datasets reportedly show CARE outperforming the second-best competitors by over 39% in AUPRC on Amazon and 18.7% in AUROC on YelpChi.",
+    "discussion": "アブストラクトには具体的な制約事項や全評価データセットのリスト、ソフトクラスタ数の選定感度の詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, list all evaluated datasets beyond Amazon and YelpChi, or examine sensitivity to cluster-count hyperparameters.",
+    "abstractJa": "グラフ異常検知はさまざまな分野で大きな注目を集めており、特にeコマースプラットフォームにおける不正検知やサイバーセキュリティにおける内部脅威検知などの重要アプリケーションで注目されている。通常、これらのデータは複数のタイプ（例えば、金融データにおけるユーザー情報と取引記録）で構成されており、ビューの異種性を示す。しかし、ビッグデータ時代においては、ビューの異種性とラベル情報の欠如が従来手法に対して重大な課題をもたらす。既存の教師なしグラフ異常検知手法は、高次元性の問題に苦慮したり、グラフ構造に関する強い仮定に依存したり、複雑なマルチビューグラフを扱えなかったりすることが多い。これらの課題に対処するため、我々はCAREと呼ばれるクラスタ認識型マルチビューグラフ異常検知手法を提案する。本アプローチは、グラフに関する強い仮定を一切置くことなく、擬似ラベル（すなわちソフトな所属割り当て）でグラフの隣接行列を拡張することにより、局所的および大域的なノード親和性の両方を捉える。擬似ラベルから生じ得るバイアスを緩和するため、類似度誘導損失（similarity-guided loss）を導入する。理論的に、提案する類似度誘導損失は対照学習損失の一変種であることを示し、グラフスペクトルクラスタリングとの関連のもとでこの損失が擬似ラベルによって導入されるバイアスをどのように軽減するかを提示する。複数のデータセットにおける実験結果は、提案フレームワークの有効性と効率性を実証している。具体的には、CAREはAmazonデータセットにおいてAUPRCで2位の競合手法を39%以上上回り、YelpChiデータセットにおいてAUROCで18.7%上回った。本手法のコードはGitHubリンク https://github.com/zhenglecheng/CARE-demo で公開されている。",
+    "nextReads": [
+      {
+        "label": "CARE-GNN: Camouflage-Resistant Graph Neural Network for Fraud Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "CoLA: Anomaly Detection on Attributed Networks via Contrastive Self-Supervised Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "Multi-View Graph Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09742v1": {
+    "titleJa": "OML-AD：時系列データにおける異常検知のためのオンライン機械学習",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Time-Series Anomaly Detection",
+    "proposedMethod": "OML-AD",
+    "datasets": [],
+    "what": "独立同分布や定常性を仮定できない非定常時系列データのストリーミング環境において、非定常性に適応しながら同時に異常を検出するオンライン機械学習に基づく異常検知手法OML-ADを提案している。",
+    "whatEn": "Proposes OML-AD, an online machine learning (OML) approach for detecting anomalies in non-stationary time-series data streams, implemented within the Python River library.",
+    "novel": "著者らは、従来の定常時系列や独立データ向け異常検知手法が適用できない非定常時系列に対し、オンライン機械学習（OML）を基盤として非定常変化への追従と異常検知を両立させたOML-ADを設計し、PythonライブラリRiverで実装・公開した点を主張している。",
+    "novelEn": "The authors claim novelty in developing an online machine learning anomaly detector (OML-AD) that accommodates non-stationary time series where stationary assumptions fail, released inside the River Python library.",
+    "method": "オンライン機械学習（OML）の枠組みを用いて、逐次到着する非定常時系列の分布変化に適応しつつ平常挙動から逸脱する異常観測をフィルタリング・検出する。",
+    "methodEn": "Uses online machine learning within the River framework to adapt incrementally to non-stationary time series while flagging observations deviating from normal behavior.",
+    "validation": "PythonライブラリRiver上の実装を用いて評価し、精度および計算効率の両面で最先端のベースライン手法を上回ったと報告している。",
+    "validationEn": "Evaluated via its River implementation, reportedly outperforming state-of-the-art baseline methods in both accuracy and computational efficiency.",
+    "discussion": "アブストラクトには使用データセット名・定量数値・教師ラベルの有無（完全教師なしかラベルフィードバック使用か）および制約事項の詳細は記載されていない。",
+    "discussionEn": "The abstract does not report dataset names, quantitative metrics, whether feedback labels are used during online updates, or explicit limitations.",
+    "abstractJa": "時系列は遍在しており、製造プロセスにおけるセンサで記録されたデータから、金融データストリーム、気候データに至るまで、さまざまな応用で自然に発生する。時系列の回帰、分類、またはセグメンテーションなど多様なタスクが生じる。しかし、これらの課題を信頼性高く解決するためには、時系列の通常の振る舞いから逸脱する異常な観測値を除外することが重要である。独立データや定常時系列向けの異常検知手法は数多く存在するが、それらの手法は非定常時系列には適用できない。データの非定常性を許容しながら同時に異常を検知するため、我々はオンライン機械学習（OML）に基づく異常検知（AD）の新しいアプローチであるOML-ADを提案する。我々はPythonライブラリRiver内にOML-ADの実装を提供し、精度および計算効率の観点で最先端のベースライン手法を上回ることを示す。",
+    "nextReads": [
+      {
+        "label": "River: Machine Learning for Streaming Data in Python (2021)",
+        "id": null
+      },
+      {
+        "label": "Half-Space Trees for Streaming Anomaly Detection (2011)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Real-Time Anomaly Detection for Streaming Data (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09555v1": {
+    "titleJa": "アンサンブル学習によるプリント基板欠陥検出の強化",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "プリント基板（PCB）の品質管理において単一物体検出モデルの限界を克服するため、EfficientDet、MobileNet SSDv2、Faster RCNN、YOLOv5の4つの検出器を統合したアンサンブル学習フレームワークを提案している。",
+    "whatEn": "Proposes an ensemble learning inspection framework integrating EfficientDet, MobileNet SSDv2, Faster RCNN, and YOLOv5 to improve printed circuit board (PCB) defect detection.",
+    "novel": "著者らは、特定の欠陥タイプ向けに個別モデルを最適化する従来のPCB検査研究に対し、アーキテクチャの異なる4種類の最新物体検出モデルをアンサンブル統合してモデル間の相乗効果を引き出した点を主張している。",
+    "novelEn": "The authors claim novelty in combining four diverse modern detectors (EfficientDet, MobileNet SSDv2, Faster RCNN, YOLOv5) into a unified ensemble framework to exploit cross-model synergies across diverse PCB defect types.",
+    "method": "それぞれ独立してPCB欠陥を検出できるEfficientDet、MobileNet SSDv2、Faster RCNN、YOLOv5の4モデルを構築し、それらの予測結果をアンサンブル学習フレームワークに統合して最終的な欠陥検出を行う。",
+    "methodEn": "Trains four independent PCB defect detectors—EfficientDet, MobileNet SSDv2, Faster RCNN, and YOLOv5—and integrates their outputs within an ensemble learning framework.",
+    "validation": "比較分析により、提案するアンサンブル学習フレームワークが個別の単体モデルを大幅に上回り、多様なPCB欠陥の検出において95%の精度を達成したと報告している。",
+    "validationEn": "Comparative analysis reportedly shows the ensemble framework significantly outperforms each individual detector, achieving 95% accuracy in detecting diverse PCB defects.",
+    "discussion": "アブストラクトには使用したPCBデータセット名、4モデルの統合ルール（NMSや重み付け等）、および4モデル同時推論に伴う計算時間・制約事項の記載はない。",
+    "discussionEn": "The abstract does not state the PCB dataset name, exact ensemble fusion rule, or inference-latency overhead from running four detectors.",
+    "abstractJa": "プリント基板（PCB）の品質管理は、電子機器技術を発展させる上で極めて重要である。欠陥検出の効率と精度を高めるために数多くの機械学習手法が利用されてきたが、先行研究は主に特定の欠陥タイプに対して個別モデルを最適化することに焦点を当てており、異なるアプローチ間の潜在的な相乗効果を見落とすことが多かった。本論文では、このギャップに対処するためアンサンブル学習戦略を活用した包括的な検査フレームワークを紹介する。最初に、EfficientDet、MobileNet SSDv2、Faster RCNN、およびYOLOv5という最先端手法を用いた4つの異なるPCB欠陥検出モデルを利用する。各手法は独立してPCB欠陥を識別することができる。続いて、検出性能を向上させるためにこれらのモデルをアンサンブル学習フレームワークに統合する。比較分析により、我々のアンサンブル学習フレームワークは個別手法を大幅に上回り、多様なPCB欠陥の検出において95%の精度を達成することが明らかになった。これらの知見は、PCB品質管理プロセスの強化における提案アンサンブル学習フレームワークの有効性を強調している。",
+    "nextReads": [
+      {
+        "label": "A PCB Dataset for Defects Detection and Classification (2019)",
+        "id": null
+      },
+      {
+        "label": "YOLOv5 for Surface Defect Detection on Printed Circuit Boards (2022)",
+        "id": null
+      },
+      {
+        "label": "Ensemble Object Detection for Industrial Visual Inspection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09332v1": {
+    "titleJa": "ラベルなし条件下における異音検知のための識別的特徴空間学習の改善",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "正常音のメタ情報ラベルが欠落したラベルなし条件下での異音検知において性能が劣化する問題に対し、マルチ解像度スペクトログラム特徴抽出器の強化と擬似ラベリング手法を導入して識別的特徴空間学習を改善している。",
+    "whatEn": "Improves discriminative feature space training for anomalous sound detection when machine meta-information labels are missing, by enhancing the feature extractor with multi-resolution spectrograms and introducing pseudo-labeling methods.",
+    "novel": "著者らは、メタ情報ラベル分類によって正常音の特徴空間を構築する識別的異音検知手法のラベルなし条件下での弱点に対し、新学習戦略を伴うマルチ解像度スペクトログラム特徴抽出器と複数の擬似ラベリング手法を組み合わせて大幅に性能を改善した点を主張している。",
+    "novelEn": "The authors claim novelty in addressing the performance drop of discriminative anomalous sound detection under missing meta-information labels via a multi-resolution spectrogram feature extractor with a new training strategy and pseudo-labeling techniques.",
+    "method": "第1に、新しい学習戦略を備えたマルチ解像度スペクトログラム（multi-resolution spectrograms）を活用して特徴抽出器の表現力を強化する。第2に、メタ情報ラベルがない状態で特徴抽出器を効果的に学習させるための各種擬似ラベリング手法を適用する。",
+    "methodEn": "Enhances the feature extractor using multi-resolution spectrograms with a new training strategy, and applies pseudo-labeling methods to train the discriminative feature space without ground-truth meta-information labels.",
+    "validation": "実験的評価により、提案する特徴抽出器および擬似ラベリング手法の双方が、ラベルなし条件下での異音検知性能を大幅に向上させることを確認したと報告している。",
+    "validationEn": "Experimental evaluations reportedly confirm that both the enhanced feature extractor and the proposed pseudo-labeling methods significantly improve anomalous sound detection under unlabeled conditions.",
+    "discussion": "アブストラクトには評価に用いたデータセット名（DCASE等）や具体的なAUC数値、擬似ラベル生成の詳細アルゴリズム・制約事項の記載はない。",
+    "discussionEn": "The abstract does not report dataset names, quantitative AUC/pAUC scores, or specific details and limitations of the pseudo-labeling algorithms.",
+    "abstractJa": "異音検知において、識別的手法（discriminative method）は優れた性能を実証してきた。このアプローチは、正常音に対するメタ情報ラベルの分類を通じて識別的な特徴空間を構築する。この特徴空間は機械音の違いを反映し、異音を効果的に捉える。しかし、メタ情報ラベルが欠落している場合、その性能は大幅に低下する。本論文では、2つのアプローチによってラベルなし条件下における識別的手法の性能を改善する。第1に、ラベルなし条件下でより良い性能を発揮するよう特徴抽出器を強化する。我々の強化された特徴抽出器は、新しい学習戦略とともにマルチ解像度スペクトログラムを利用する。第2に、特徴抽出器を効果的に学習させるためのさまざまな擬似ラベリング手法を提案する。実験的評価は、提案する特徴抽出器と擬似ラベリング手法がラベルなし条件下での性能を大幅に向上させることを示している。",
+    "nextReads": [
+      {
+        "label": "Description and Discussion on DCASE 2023 Challenge Task 2: First-Shot Unsupervised Anomalous Sound Detection for Machine Condition Monitoring (2023)",
+        "id": null
+      },
+      {
+        "label": "Anomalous Sound Detection Based on Interpolation Deep Neural Network (2020)",
+        "id": null
+      },
+      {
+        "label": "Outlier Exposure and Discriminative Feature Learning for Anomalous Sound Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09298v2": {
+    "titleJa": "多次元時系列における異常検知のためのMatrix Profile",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Time-Series Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "TSB-AD"
+    ],
+    "what": "多次元時系列異常検知（TSAD）に向けてMatrix Profile（MP）の距離テンソル集約戦略と効率的なk近傍探索への拡張を分析し、教師なし・教師あり・半教師ありの3設定で119データセット（およびTSB-AD）に対する包括的ベンチマークを実施している。",
+    "whatEn": "Analyzes tensor condensation strategies and k-nearest-neighbor extensions for multidimensional Matrix Profile (MP) anomaly detection, benchmarking against 19 baselines across 119 multidimensional datasets and TSB-AD.",
+    "novel": "著者らは、d次元時系列で生じるn×n×d距離テンソルをプロファイルベクトルへ凝縮する戦略の体系的分析とk近傍探索への拡張に加え、教師なし・教師あり・半教師ありの全3学習設定を網羅した119データセット上でMPのみが一貫して高性能を示した点を主張している。",
+    "novelEn": "The authors claim contributions in systematically analyzing strategies to condense the n x n x d distance tensor into profile vectors, extending MP to efficient k-NN anomaly detection, and showing across 119 datasets and three learning setups that MP is uniquely consistent.",
+    "method": "多次元時系列の部分系列ペア距離を格納するn×n×dテンソルを単一のプロファイルベクトルに集約する異なる戦略を解析し、さらに異常検知に向けて効率的にk近傍（k-NN）を探索できるようMatrix Profileを拡張する。",
+    "methodEn": "Examines strategies for condensing the n x n x d pairwise subsequence distance tensor into a profile vector and extends Matrix Profile to compute k-nearest-neighbor anomaly scores efficiently.",
+    "validation": "119個の多次元TSADデータセット上で教師なし・教師あり・半教師ありの3学習設定にわたり19のベースライン手法と比較し（さらにTSB-ADベンチマークでの評価も追加）、MPのみが全設定で一貫して高い性能を示したと報告している。",
+    "validationEn": "Benchmarked against 19 baselines across 119 multidimensional TSAD datasets under unsupervised, supervised, and semi-supervised setups (plus TSB-AD evaluations), reportedly showing MP is the only method consistently delivering high performance across all setups.",
+    "discussion": "アブストラクトには具体的な定量順位や集計スコアの数値、非常に長大な系列長n・高次元dにおける計算時間やウィンドウ長設定への感度などの制約事項の記載はない。",
+    "discussionEn": "The abstract does not report exact numerical benchmark scores or discuss limitations such as sensitivity to subsequence window length or scaling at very large n and d.",
+    "abstractJa": "時系列データマイニングの汎用的なツールであるMatrix Profile（MP）は、時系列異常検知（TSAD）において有効であることが示されている。本論文は、実世界アプリケーションで一般的に見られる多次元時系列における異常検知の問題を深掘りする。例えば製造工場では、現場全体に設置された複数のセンサが分析用の時変データを収集している。1次元時系列の部分系列間のペアワイズ距離を格納する行列をプロファイリングする役割にちなんで名付けられたMatrix Profileは、多次元シナリオでは複雑になる。入力の1次元時系列がn個の部分系列を持つ場合、ペアワイズ距離行列はn×n行列である。d次元の多次元時系列では、ペアワイズ距離情報をn×n×dテンソルに格納する必要がある。本論文では、まずこのテンソルをプロファイルベクトルへ凝縮するためのさまざまな戦略を分析する。次に、異常検知のために効率的にk近傍を探索するようMPを拡張する可能性を調査する。最後に、119個の多次元TSADデータセット上で、多次元MPを19のベースライン手法に対してベンチマークする。実験は、教師なし、教師あり、および半教師ありの3つの学習設定をカバーしている。MPはすべての設定において一貫して高い性能を発揮する唯一の手法である。完全な透明性を確保し今後の研究を促進するため、TSB-ADベンチマークに対する新たに追加された評価を含む我々の完全なMatrix Profileベース実装は https://github.com/mcyeh/mmpad_tsb で公開されている。",
+    "nextReads": [
+      {
+        "label": "Matrix Profile I: All Pairs Similarity Joins for Time Series (2016)",
+        "id": null
+      },
+      {
+        "label": "mSTAMP: Multidimensional Motif Discovery with Matrix Profile (2018)",
+        "id": null
+      },
+      {
+        "label": "TSB-UAD: An End-to-End Benchmark Suite for Univariate Time-Series Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09130v1": {
+    "titleJa": "FAST：特徴選択によるニューラルネットワーク向け不確実性ベーステスト優先度付け手法の強化",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "誤予測検知",
+    "taskEn": "Test Prioritization",
+    "proposedMethod": "FAST",
+    "datasets": [],
+    "what": "深層ニューラルネットワーク（DNN）が誤予測サンプルに対しても高い確信度を出してしまう過信（over-confidence）問題に対処するため、推論時にノイズ特徴を動的に枝刈りして不確実性に基づくテストケース優先度付けを強化するFASTを提案している。",
+    "whatEn": "Proposes FAST, an inference-time feature selection method that prunes noisy features dynamically to mitigate DNN over-confidence and boost uncertainty-based test case prioritization.",
+    "novel": "著者らは、特定のノイズ特徴がモデルの出力確信度を歪めて高確信度エラーを引き起こすという洞察に基づき、正答予測に対する特徴重要度を定量化して推論時に動的枝刈りを行い、不確実性推定用の新たな確率ベクトルを導出するFASTを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in observing that noisy features induce high-confidence errors and proposing FAST to quantify per-feature importance for correct predictions and prune noisy features at inference time to improve uncertainty estimation.",
+    "method": "モデルの正しい予測に対する各特徴量の重要度を定量化し、推論時にノイズの多い特徴からの情報を動的に枝刈り（prune）して不確実性推定用の新たな確率ベクトルを再計算することで、高確信度エラーと正答サンプルを分離しやすくする。",
+    "methodEn": "Quantifies feature importance toward correct model predictions and dynamically prunes noisy features during inference to recompute probability vectors for uncertainty estimation, separating high-confidence errors from correctly classified examples.",
+    "validation": "多様なモデル構造と複数のベンチマークデータセットを用いた広範な実験で、既存の最先端テスト優先度付け手法と比較して高いAPFD（Average Percentage of Fault Detection）およびモデル強化のための高い汎化能力・効率性・スケーラビリティを確認したと報告している。",
+    "validationEn": "Extensive experiments across diverse model architectures and multiple benchmark datasets reportedly validate FAST's superiority over state-of-the-art prioritization techniques in APFD, model enhancement generalization, efficiency, and scalability.",
+    "discussion": "アブストラクトには具体的なモデル構造名・データセット名・APFD数値や、特徴重要度算出の前処理コスト・制約事項に関する記載はない。",
+    "discussionEn": "The abstract does not list specific model architectures, dataset names, exact APFD numbers, or limitations regarding feature-importance computation overhead.",
+    "abstractJa": "広大なテスト空間のため、深層ニューラルネットワーク（DNN）の効果的かつ効率的なテストに対する需要の高まりは、さまざまなDNNテストケース優先度付け手法の開発につながってきた。しかし、DNNが誤って予測したサンプルに対しても高い確信度の予測を出力し得るという事実、すなわち過信（over-confidence）問題により、これらの手法は高確信度エラーを発見できない。この限界に対処するため、本研究では誘導型特徴選択（guided FeAture SelecTion）を通じて既存の優先度付け手法を強化する手法FASTを提案する。FASTは、特定の特徴量がモデルの出力確信度に影響を与えるノイズを導入し、それによって高確信度エラーに寄与するという洞察に基づいている。FASTはモデルの正しい予測に対する各特徴の重要度を定量化し、推論時にノイズ特徴からの情報を動的に枝刈りして、不確実性推定のための新たな確率ベクトルを導出する。FASTの助けにより、高確信度エラーと正しく分類されたサンプルがより識別しやすくなり、テスト優先度付けにおけるより高いAPFD（Average Percentage of Fault Detection）値と、モデル強化に向けたより高い汎化能力が得られる。多様なモデル構造と複数のベンチマークデータセットにわたってFASTを評価する広範な実験を実施し、最先端の優先度付け手法と比較したFASTの有効性、効率性、およびスケーラビリティを検証した。",
+    "nextReads": [
+      {
+        "label": "DeepGini: Prioritizing Massive Tests to Enhance the Robustness of Deep Neural Networks (2020)",
+        "id": null
+      },
+      {
+        "label": "On Calibration of Modern Neural Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "ReAct: Out-of-distribution Detection With Rectified Activations (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2409.08754v1": {
+    "titleJa": "密度認識エビデンシャル深層学習による不確実性推定",
+    "domain": "general",
+    "setting": "supervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "DAEDL",
+    "datasets": [],
+    "what": "エビデンシャル深層学習（EDL）の分布外（OOD）検知と分類性能の限界を克服するため、予測時に特徴空間密度を統合し集中度パラメータの新たなパラメータ化を導入した密度認識エビデンシャル深層学習（DAEDL）を提案している。",
+    "whatEn": "Proposes Density Aware Evidential Deep Learning (DAEDL), integrating feature-space density at prediction time and re-parameterizing concentration parameters to improve OOD detection and classification.",
+    "novel": "著者らは、従来のEDLがテストサンプルと学習データの距離を不確実性に反映できない点と集中度パラメータの表現に課題があった点を指摘し、特徴空間密度の統合と新パラメータ化を備えたDAEDLを提案して良好な理論的性質を証明した点を主張している。",
+    "novelEn": "The authors claim novelty in addressing EDL's lack of distance-to-training-data awareness and flawed concentration parameterization via feature-space density integration and a new parameterization backed by theoretical proofs.",
+    "method": "集中度（concentration）パラメータの従来設計の問題を解消する新しいパラメータ化を採用するとともに、予測段階においてテストサンプルの特徴空間密度（feature space density）をEDLの出力へ統合して不確実性を定量化する。",
+    "methodEn": "Introduces a revised parameterization for Dirichlet concentration parameters and integrates feature-space density of test samples with Evidential Deep Learning outputs during prediction.",
+    "validation": "複数の望ましい理論的性質を証明するとともに、不確実性推定および分類に関連する多様な下流タスクにおいて最先端の性能を実証したと報告している。",
+    "validationEn": "Proves favorable theoretical properties and reportedly demonstrates state-of-the-art performance across diverse downstream uncertainty estimation and classification tasks.",
+    "discussion": "アブストラクトには使用データセット名、定量数値、特徴空間密度推定器の種類や高次元・計算コスト上の制約事項に関する記載はない。",
+    "discussionEn": "The abstract does not specify benchmark dataset names, numerical metrics, the density estimation method used, or computational limitations.",
+    "abstractJa": "エビデンシャル深層学習（EDL）は、不確実性推定において顕著な成功を収めてきた。しかし、特に分布外（OOD）検知および分類タスクにおいては、依然として改善の余地がある。EDLのOOD検知性能の限界は、不確実性を定量化する際にテストサンプルと学習データの間の距離を反映できないことに起因しており、一方その分類性能の限界は、集中度パラメータのパラメータ化に起因している。これらの限界に対処するため、我々はDensity Aware Evidential Deep Learning（DAEDL）と呼ばれる新しい手法を提案する。DAEDLは、従来のパラメータ化における問題を解消する新しいパラメータ化を用いながら、予測段階でテストサンプルの特徴空間密度をEDLの出力と統合する。我々はDAEDLがいくつかの望ましい理論的性質を備えていることを証明する。DAEDLは、不確実性推定および分類に関連する多様な下流タスクにおいて最先端の性能を実証している。",
+    "nextReads": [
+      {
+        "label": "Evidential Deep Learning to Quantify Classification Uncertainty (2018)",
+        "id": null
+      },
+      {
+        "label": "Posterior Network: Uncertainty Estimation without OOD Samples via Density-Based Pseudo-Counts (2020)",
+        "id": null
+      },
+      {
+        "label": "Simple and Principled Uncertainty Estimation with Deterministic Deep Learning via Distance Awareness (2020)",
+        "id": null
+      }
+    ]
+  }
+}

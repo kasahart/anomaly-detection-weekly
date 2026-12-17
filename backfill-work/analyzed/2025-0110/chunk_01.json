@@ -1,0 +1,209 @@
+{
+  "2501.06264v1": {
+    "titleJa": "HPAC-IDS：侵入検知システムのための階層的パケットアテンション畳み込み",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "HPAC-IDS",
+    "datasets": [
+      "CIC-IDS2017"
+    ],
+    "what": "悪意あるネットワークトラフィックの検知と敵対的攻撃への耐性を両立するため、パケットセグメンタと階層的自己注意機構・CNNを組み合わせた侵入検知システムHPAC-IDSを提案した研究。",
+    "whatEn": "Proposes HPAC-IDS, an intrusion detection system combining a Packet Segmenter, hierarchical self-attention, and CNNs to achieve high detection accuracy and robustness against adversarial attacks.",
+    "novel": "著者らは、生のネットワークパケットを固定長セグメントに分割して階層的アテンション機構とCNNを融合することで、FGSM、PGD、WGANといった多様な敵対的摂動に対する高い耐性を実現した点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in fusing a Packet Segmenter with hierarchical attention and CNNs to withstand diverse adversarial attacks such as FGSM, PGD, and WGAN.",
+    "method": "Packet Segmenterにより生パケットを固定長セグメントへ分割し、階層構造と自己注意機構、畳み込みニューラルネットワークを統合したHPAC-IDSへ入力して悪性トラフィックを検知する。",
+    "methodEn": "Splits raw network packets into fixed-size segments via a Packet Segmenter and processes them through hierarchical attention and convolutional layers in HPAC-IDS.",
+    "validation": "CIC-IDS2017データセットでの実験により、高い正解率と低い誤検知率を達成しつつ、FGSM・PGD・WGAN攻撃下で異なるセグメントサイズにおける攻撃影響度を0%〜10%に抑え最先端手法を上回ったと報告している。",
+    "validationEn": "Evaluated on CIC-IDS2017, achieving high accuracy and low false positive rates while limiting adversarial attack severity to 0%–10% across FGSM, PGD, and WGAN attacks and outperforming the state-of-the-art.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、単一データセット（CIC-IDS2017）のみでの検証であるため最新のトラフィック分布への汎化性や、学習時のデータ・ラベル構成の詳細は本編の確認が必要である（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations; generalization beyond CIC-IDS2017 and exact training label configurations are not detailed in the abstract (inferred).",
+    "abstractJa": "本研究は、階層構造と自己注意機構を活用して悪意あるネットワークトラフィックに対抗する堅牢な検知システムを導入する。提案システムには、与えられた生のネットワークパケットを固定サイズのセグメントに分割してHPAC-IDSへ入力するPacket Segmenterが含まれる。CIC-IDS2017データセットで実施した実験により、本システムは高い精度と低い誤検知率を示すと同時に、Fast Gradient Sign Method（FGSM）、Projected Gradient Descent（PGD）、Wasserstein GAN（WGAN）といった多様な敵対的手法に対する耐性を実証した。敵対的摂動に耐えるモデルの能力は階層的アテンション機構と畳み込みニューラルネットワークの融合に起因しており、異なるセグメントサイズでテストされた敵対的攻撃下における敵対的攻撃の深刻度を0%〜10%に抑え、検知性能および敵対的攻撃耐性の双方において最先端モデルを上回った。",
+    "nextReads": [
+      {"label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (CIC-IDS2017) (2018)", "id": null},
+      {"label": "Explaining and Harnessing Adversarial Examples (FGSM) (2015)", "id": "1412.6572"},
+      {"label": "Towards Deep Learning Models Resistant to Adversarial Attacks (PGD) (2018)", "id": "1706.06083"}
+    ]
+  },
+  "2501.05228v1": {
+    "titleJa": "堅牢な分布外検知（OOD検知）のための大規模言語モデルと視覚言語モデルの活用",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "LLM + VLM Zero-Shot / Prompt-Tuned OOD Detection",
+    "datasets": [],
+    "what": "視覚言語モデル（VLM）を用いたゼロショット分布外検知（OOD検知）において、Far-OODだけでなくNear-OODでも高性能を発揮させるため、大規模言語モデル（LLM）の知識と背景特徴の減算を活用した手法を提案した研究。",
+    "whatEn": "Proposes an LLM- and VLM-assisted out-of-distribution detection method that improves both Far-OOD and Near-OOD zero-shot performance by isolating core semantic features and selecting better negative labels from WordNet.",
+    "novel": "著者らは、LLMで生成したIDクラスの上位クラスと背景記述からCLIP特徴を抽出し、背景特徴を差し引いて純化した意味特徴からWordNetの負例ラベルを選定する手法と、目標分布へ適応するフューショット・ビジュアルプロンプトチューニングに新規性があると主張している。",
+    "novelEn": "The authors claim novelty in subtracting LLM-generated background features from superclass CLIP representations to select stronger negative labels from WordNet for both Far- and Near-OOD, plus few-shot and visual prompt tuning.",
+    "method": "LLMを用いて分布内（ID）ラベルの上位クラスと対応する背景記述を生成し、CLIPで特徴抽出した上で上位クラス特徴から背景特徴を差し引き、WordNetの候補集合から適切なOOD用負例ラベルを選択する。さらにフューショットプロンプトチューニングおよびビジュアルプロンプトチューニングで適応を図る。",
+    "methodEn": "Prompts an LLM for ID superclasses and background descriptions, extracts CLIP features, subtracts background embeddings to refine core ID semantics for WordNet negative label selection, and adapts via few-shot and visual prompt tuning.",
+    "validation": "複数ベンチマークでの実験により、最先端手法に対してAUROCを最大2.9%向上させ、FPR95を最大12.6%削減し、異なるドメイン間の共変量シフトに対しても優れた堅牢性を示したと報告している。",
+    "validationEn": "Outperforms state-of-the-art methods across multiple benchmarks by up to 2.9% in AUROC and up to 12.6% reduction in FPR95, while demonstrating robustness to covariate shift.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、使用した具体的ベンチマーク名やLLMによる記述生成・WordNet候補選定に伴う推論時の計算コストは本編で確認する必要がある（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations; specific benchmark names and runtime costs of LLM/WordNet processing are not detailed in the abstract (inferred).",
+    "abstractJa": "分布外（OOD）検知は、CLIPなどの強力な視覚言語モデル（VLM）を活用するゼロショットアプローチによって大きな進展を遂げてきた。しかし、先行研究は主にFar-OOD性能の向上に焦点を当てており、我々の予備調査で観測された通りNear-OODの有効性を損なう可能性があった。この問題に対処するため、我々は革新的に大規模言語モデル（LLM）とVLMを活用することで、Far-OODおよびNear-OODの双方のシナリオにおいてゼロショットOOD検知性能を向上させる新たな戦略を提案する。我々のアプローチでは、まずLLMを利用してIDラベルの上位クラスおよび対応する背景記述を生成し、続いてCLIPによる特徴抽出を行う。次に、上位クラス特徴から背景特徴を差し引くことでIDデータの中核的な意味特徴を分離する。この洗練された表現により、WordNetの包括的な候補ラベル集合からOODデータに対してより適切な負例ラベルを選択することが容易になり、両シナリオにおけるゼロショットOOD検知の性能が向上する。さらに、目標分布とより良く整合するように提案フレームワークを適応させる新たなフューショットプロンプトチューニングおよびビジュアルプロンプトチューニングを導入する。実験結果は、提案アプローチが複数のベンチマークにわたり現在の最先端手法を一貫して上回り、AUROCで最大2.9%の向上、FPR95で最大12.6%の削減を達成することを示している。加えて、本手法は異なるドメイン間の共変量シフトに対する優れた堅牢性を示し、実世界シナリオにおける有効性をさらに裏付けている。",
+    "nextReads": [
+      {"label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (MCM) (2022)", "id": "2211.13445"},
+      {"label": "CLIPN for Zero-Shot OOD Detection: Teaching CLIP to Say No (2023)", "id": "2308.12213"},
+      {"label": "Learning Concept Credible Models for Mitigating Shortcuts / NegLabel (2024)", "id": "2403.18224"}
+    ]
+  },
+  "2501.05223v3": {
+    "titleJa": "EVA-S2PLoR：繊細なアダマール積プロトコルを備えた分散型セキュア2者間ロジスティック回帰（完全版）",
+    "domain": "general",
+    "setting": "supervised",
+    "task": "プライバシー保護学習・異常検知",
+    "taskEn": "Privacy-Preserving Learning & Anomaly Detection",
+    "proposedMethod": "EVA-S2PLoR",
+    "datasets": [],
+    "what": "異種データセット上でのプライバシー保護機械学習（PPML）において、シグモイド等の非線形演算を高精度かつ高速に実行し、次元変換とモンテカルロ法で堅牢な異常検知も担保する分散型セキュア2者間ロジスティック回帰枠組みEVA-S2PLoRを提案した研究。",
+    "whatEn": "Proposes EVA-S2PLoR, an efficient and verifiable decentralized secure 2-party logistic regression framework featuring accurate nonlinear sigmoid computation and dimension-transformation/Monte Carlo support for robust anomaly detection.",
+    "novel": "著者らは、従来の線形近似による精度低下や通信負荷を回避するため、浮動小数点非同期計算と固定少数通信ラウンドのセキュア・アダマール積プロトコルを設計し、シグモイド精度を約10桁向上させた点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in a secure Hadamard product protocol using asynchronous floating-point computation and few fixed communication rounds, improving sigmoid precision by roughly 10 orders of magnitude over linear approximations.",
+    "method": "半正直（semi-honest）セキュリティモデル下でセキュア・アダマール積プロトコルおよび派生プロトコルを構築し、正確な非線形関数計算を行うとともに、次元変換とモンテカルロ法によって堅牢な異常検知を実現する。",
+    "methodEn": "Builds a secure Hadamard product protocol under a semi-honest model with asynchronous floating-point flow for nonlinear operators, integrating dimension transformation and Monte Carlo methods for robust anomaly detection.",
+    "validation": "セキュアロジスティック回帰実験において、既存枠組み比でシグモイド性能を約10桁改善し、WAN環境での学習時間を47.6%以上削減しつつ、平文モデルとの分類精度差を約0.5%に抑えたと報告している。",
+    "validationEn": "Reports ~10 orders of magnitude improvement in sigmoid precision, over 47.6% training-time reduction under WAN settings, and within ~0.5% classification accuracy of plaintext logistic regression.",
+    "discussion": "半正直モデルを仮定しているため悪意ある（malicious）攻撃者モデルへの耐性は対象外である可能性があり、異常検知単体でのベンチマーク数値もアブストラクトには明記されていない（推測）。",
+    "discussionEn": "Relies on a semi-honest security model rather than malicious adversaries, and standalone anomaly detection benchmark scores are not separately reported in the abstract (inferred).",
+    "abstractJa": "異種データセット上での正確な非線形演算子（シグモイド関数など）の実装は、プライバシー保護機械学習（PPML）における重要な課題である。既存フレームワークの多くはそれを線形演算で近似しているため、大幅な精度低下を招くだけでなく多大な計算オーバーヘッドも発生する。本論文では、繊細なセキュア・アダマール積プロトコルおよびその派生プロトコルを通じて正確な非線形関数計算を実現する、効率的で検証可能かつ正確なセキュア2者間ロジスティック回帰フレームワーク（EVA-S2PLoR）を提案する。すべてのプロトコルは、効率性、精度、安全性のバランスをとる分散型プライバシー保護応用シナリオ向けに設計された実用的な半正直（semi-honest）セキュリティモデルに基づいている。高い効率と精度は、浮動小数点数上の非同期計算フローとアダマール積プロトコルにおける少数の固定通信ラウンドによって保証され、そこでは次元変換とモンテカルロ法によって堅牢な異常検知が約束される。EVA-S2PLoRは精度面で多くの先端フレームワークを上回り、ほとんどのフレームワークと比較してシグモイド関数の性能を約10桁向上させている。さらに、EVA-S2PLoRはセキュアロジスティック回帰実験において最高の総合性能を達成し、WAN設定下での学習時間を47.6%以上削減しつつ、平文モデルと比較した分類精度の差をわずか約0.5%に抑えている。",
+    "nextReads": [
+      {"label": "SecureML: A System for Scalable Privacy-Preserving Machine Learning (2017)", "id": null},
+      {"label": "ABY3: A Mixed Protocol Framework for Machine Learning (2018)", "id": null},
+      {"label": "SIRNN: A Math Library for Secure RNN Inference (2021)", "id": null}
+    ]
+  },
+  "2501.05130v5": {
+    "titleJa": "異常検知のための対照表現モデリング",
+    "domain": "general",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Structured Contrastive Representation Modeling",
+    "datasets": [],
+    "what": "距離ベース異常検知向けに、明示的な異常ラベルを用いず、正常データの密な集積・異常との分離・合成外れ値の多様性保持の3特性を満たす構造化対照学習目的関数とパッチベース学習戦略を提案した研究。",
+    "whatEn": "Proposes a structured contrastive learning objective and patch-based extension for distance-based anomaly detection without explicit anomaly labels, enforcing compact inlier clustering, separation from outliers, and synthetic outlier diversity.",
+    "novel": "著者らは、異常検知向け事前タスクに不可欠な3つの性質を特定し、正例・負例の関係性を再定義した構造化対照目的関数により、通常の対照学習の課題を克服して収束を大幅に高速化した点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in identifying three essential pretext-task properties for AD and redefining positive/negative pairs in a structured contrastive objective that converges faster and outperforms standard contrastive approaches.",
+    "method": "（1）正常点の密なクラスタリング、（2）正常点と異常の強い分離、（3）合成外れ値間の多様性保持を促す構造化対照学習損失を定義し、さらに産業用途の局所異常向けにパッチベース学習・評価戦略へ拡張する。",
+    "methodEn": "Redefines positive and negative relationships in a structured contrastive objective promoting compact inliers, strong separation, and diverse synthetic outliers, extended with patch-based learning for localized industrial anomalies.",
+    "validation": "セマンティックおよび産業用ベンチマークの双方で評価し、標準的な対照学習手法より高速な収束と高い性能を示し、識別学習や明示的異常ラベルを用いる手法と同等以上の性能を達成したと報告している。",
+    "validationEn": "Evaluated on both semantic and industrial benchmarks, showing faster convergence and matching or surpassing methods that rely on discriminative training or explicit anomaly labels.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、使用された具体的なベンチマーク名や合成外れ値生成手法の詳細は本編で確認する必要がある（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations; exact benchmark names and synthetic outlier generation mechanisms are omitted from the abstract (inferred).",
+    "abstractJa": "距離ベースの異常検知手法は、異常から十分に分離されたコンパクトな分布内（ID）埋め込みに依存している。しかし、従来の対照学習戦略は正常点間の過度な分散を助長するか、外れ値の多様性の保持に失敗するかのいずれかとなり、このバランスを達成するのにしばしば苦労している。我々はまず異常検知のための表現学習の課題を分析し、事前学習タスクに不可欠な3つの性質を特定する：（1）正常点のコンパクトなクラスタリング、（2）正常点と異常との間の強い分離、および（3）合成外れ値間の多様性の保持である。これを踏まえ、学習中の正例と負例の関係性を再定義し、明示的な異常ラベルを必要とせずにこれら3つの性質を促進する構造化された対照目的関数を提案する。さらに、産業環境における局所異常の検知を改善するために特別に設計されたパッチベース学習および評価戦略によって本枠組みを拡張する。我々のアプローチは、標準的な対照学習手法と比較して著しく高速な収束と改善された性能を実証した。さらに、識別的学習や明示的な異常ラベルに依存する手法を含め、セマンティックベンチマークおよび産業ベンチマークの双方において既存異常検知手法と同等以上の性能を達成している。",
+    "nextReads": [
+      {"label": "CSI: Novelty Detection via Contrastive Learning on Distributionally Shifted Instances (2020)", "id": "2007.08176"},
+      {"label": "Mean-Shifted Contrastive Loss for Anomaly Detection (2023)", "id": "2106.03844"},
+      {"label": "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization (2021)", "id": "2104.04015"}
+    ]
+  },
+  "2501.05108v1": {
+    "titleJa": "予測的行動ガイダンスによるマルチタスク産業プロセスの最適化",
+    "domain": "video",
+    "setting": null,
+    "task": "作業逸脱検知",
+    "taskEn": "Process Deviation & Anomaly Detection",
+    "proposedMethod": "MMTF-RU + OAMU",
+    "datasets": [
+      "Meccano",
+      "EPIC-Kitchens-55"
+    ],
+    "what": "複雑な組立作業における人的行動のばらつきに対応するため、一人称視点映像からのマルチモーダル行動予測モデルMMTF-RUと、作業手順逸脱の異常スコア算出および次手順ガイダンスを行うOAMUを提案した研究。",
+    "whatEn": "Introduces the Multi-Modal Transformer Fusion and Recurrent Units (MMTF-RU) network and Operator Action Monitoring Unit (OAMU) for egocentric action anticipation, proactive guidance, and assembly sequence deviation anomaly detection.",
+    "novel": "著者らは、参照グラフと行動辞書を用いたTop-5予測による次工程推奨と、エントロピーに基づく信頼度機構を用いたTop-1予測＋参照グラフによる手順逸脱検知・異常スコア予測を統合し、新指標TWSAを提案した点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in pairing MMTF-RU with OAMU—combining Top-5 reference-graph recommendations, Top-1 entropy-informed sequence deviation anomaly scoring, and the Time-Weighted Sequence Accuracy (TWSA) metric.",
+    "method": "マルチモーダル融合を行うMMTF-RUで一人称視点行動を予測し、OAMUがTop-5予測と参照グラフ・行動辞書で次手順を提案する一方、Top-1予測と参照グラフをエントロピー信頼度機構で統合して手順逸脱を検知し異常スコアを予測する。",
+    "methodEn": "Uses MMTF-RU for multimodal egocentric activity anticipation, while OAMU combines Top-5 predictions with a reference graph/dictionary for guidance and Top-1 predictions with an entropy-informed confidence mechanism to score sequence deviations.",
+    "validation": "産業用Meccanoデータセットおよび大規模EPIC-Kitchens-55データセットで検証し、動的環境における有効性を実証したと報告しているが、具体的な数値スコアはアブストラクトに記載されていない。",
+    "validationEn": "Validated on the industrial Meccano dataset and EPIC-Kitchens-55, demonstrating effectiveness in dynamic environments, though specific quantitative scores are not reported in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、異常検知は事前の作業標準参照グラフの存在を前提としており、未定義の正規作業バリエーションへの柔軟性は本編で確認する必要がある（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations; reliance on predefined reference graphs and action dictionaries may constrain handling of unmodeled valid workflow variations (inferred).",
+    "abstractJa": "複雑な組立プロセスの監視は、生産性の維持および組立基準の遵守を確保する上で極めて重要である。しかし、人間の行動のばらつきや主観的な作業嗜好が正確なタスク予測とガイダンスを複雑にしている。これらの課題に対処するため、我々は予測精度を向上させるためにマルチモーダル融合を活用した一人称視点活動予測のためのMulti-Modal Transformer Fusion and Recurrent Units（MMTFRU）ネットワークを導入する。Operator Action Monitoring Unit（OAMU）と統合することで、本システムは積極的な作業者ガイダンスを提供し、組立プロセスにおける逸脱を防止する。OAMUは2つの戦略を採用する：（1）次ステップ推奨のための、参照グラフおよび行動辞書と組み合わせたTop-5 MMTF-RU予測、および（2）エントロピーに基づく信頼度機構を介して手順逸脱を検知し異常スコアを予測するための、参照グラフと統合されたTop-1 MMTF-RU予測である。また、作業者の効率を評価しタイムリーなタスク完了を保証するためにTime-Weighted Sequence Accuracy（TWSA）を導入する。我々のアプローチは産業用Meccanoデータセットおよび大規模なEPIC-Kitchens-55データセットで検証され、動的環境における有効性が実証された。",
+    "nextReads": [
+      {"label": "MECCANO: A Multimodal Egocentric Dataset for Humans Behavior Understanding in the Industrial-like Domain (2021)", "id": "2010.05654"},
+      {"label": "Rescaling Egocentric Vision (EPIC-Kitchens-100) (2020)", "id": "2006.13256"},
+      {"label": "Rolling-Unrolling LSTMs for Action Anticipation from First-Person Video (RULSTM) (2020)", "id": "1905.09035"}
+    ]
+  },
+  "2501.05087v1": {
+    "titleJa": "長期システム健全性予後予測のためのスパイキングニューラルネットワークを備えた拡張分位点回帰",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全・故障予測",
+    "taskEn": "Predictive Maintenance & Failure Prediction",
+    "proposedMethod": "EQRNN + SNN",
+    "datasets": [],
+    "what": "産業用ロボットの長期システム健全性予測（予知保全）のために、振動・熱・電力などのマルチセンサーデータを処理する拡張分位点回帰ニューラルネットワーク（EQRNN）と高速応答のスパイキングニューラルネットワーク（SNN）を統合した枠組みを提案した研究。",
+    "whatEn": "Proposes a hybrid predictive maintenance framework combining Enhanced Quantile Regression Neural Networks (EQRNNs) for multi-sensor streams with a Spiking Neural Network (SNN) layer for microsecond-level failure anticipation in industrial robotics.",
+    "novel": "著者らは、マルチセンサー時系列向けEQRNNとマイクロ秒応答のSNN層という2段階ハイブリッド計算構造により、90時間前の事前警告で高い部品故障予測精度を実現した点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in a two-stage hybrid architecture pairing EQRNN multi-sensor processing with an SNN layer enabling microsecond response and 90-hour advance failure warning.",
+    "method": "まずEQRNNで振動・熱・電力などのマルチセンサーデータストリームを処理し、続いて統合されたSNN層によってマイクロ秒レベルの応答時間で長期的な部品故障の早期予測を行う。",
+    "methodEn": "Processes multi-sensor streams (vibration, thermal, power) through an EQRNN stage followed by an integrated SNN layer for rapid component failure anticipation.",
+    "validation": "90時間前の事前警告ウィンドウで部品故障予測精度92.3%を達成し、50台の産業用ロボットシステムでのフィールドテストにおいて予期せぬシステム故障の94%減少および保守関連ダウンタイムの76%削減を報告している。",
+    "validationEn": "Reports 92.3% component failure prediction accuracy with a 90-hour advance warning window, and field tests across 50 industrial robotic systems showing a 94% decrease in unexpected failures and 76% downtime reduction.",
+    "discussion": "アブストラクトには具体的な制約事項、対象ロボット機種・故障モードの内訳、および学習時のラベル有無の詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, robot types, failure modes, or training label details.",
+    "abstractJa": "本論文は、産業用ロボットにおけるシステム故障を予見するための拡張分位点回帰ニューラルネットワーク（EQRNN）を中心とした新たな予知保全フレームワークを提示する。我々は、先進的なニューラルアーキテクチャを組み合わせたハイブリッドアプローチを通じて早期故障検知の課題に取り組む。本システムは2段階の計算ステージを活用する：まず振動、熱、電力シグネチャを含むマルチセンサーデータストリームの処理に最適化されたEQRNNを実装し、続いてマイクロ秒レベルの応答時間を可能にする統合型スパイキングニューラルネットワーク（SNN）層を配置する。このアーキテクチャは、90時間の事前警告ウィンドウにおいて92.3%という顕著な部品故障予測精度を達成する。50台のロボットシステムを用いた産業規模でのフィールドテストでは大幅な運用改善が実証され、予期せぬシステム故障が94%減少し、保守関連のダウンタイムが76%削減された。計算効率を維持しながら複雑なマルチモーダルセンサーデータを処理する本フレームワークの有効性は、Industry 4.0製造環境への適用可能性を裏付けている。",
+    "nextReads": [
+      {"label": "Quantile Regression Neural Networks for Remaining Useful Life Prediction (2020)", "id": null},
+      {"label": "Spiking Neural Networks for Predictive Maintenance: A Survey (2023)", "id": null},
+      {"label": "Deep Learning for Prognostics and Health Management: A Review (2020)", "id": null}
+    ]
+  },
+  "2501.04831v1": {
+    "titleJa": "高齢者のストレス検知のための量子ハイブリッドサポートベクターマシン",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "異常検知・ストレス検知",
+    "taskEn": "Stress & Anomaly Detection",
+    "proposedMethod": "Quantum Hybrid Support Vector Machine",
+    "datasets": [],
+    "what": "高齢者のストレス検知を異常検知問題として定式化し、ウェアラブルスマートウォッチのセンサーデータとコルチゾール濃度を正解ラベルに用いて量子ハイブリッドSVMで検知する手法を提案した研究。",
+    "whatEn": "Formulates stress detection in older adults as an anomaly detection problem using wearable smartwatch sensor readings, cortisol ground truth, and quantum hybrid support vector machines.",
+    "novel": "著者らは、限られた特徴量数において量子カーネル前処理により複雑な特徴空間を探索し、古典的手法より高い正解率および再現率（Recall）を達成した点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in using quantum kernel preprocessing to explore complex feature spaces on limited smartwatch features, achieving higher accuracy and recall than classical methods.",
+    "method": "コルチゾール濃度を正解基準としてスマートウォッチの基準時センサー値を正常データ、ストレス時センサー値を異常データに対応づけ、量子コンピューティングのカーネルベース前処理を用いた量子ハイブリッドSVMで分類・検知する。",
+    "methodEn": "Maps baseline smartwatch readings as normal and stressed readings as anomalies using cortisol levels as ground truth, then applies quantum kernel preprocessing with a hybrid SVM.",
+    "validation": "TSSTプロトコルを用いた40名の高齢者での実験検証において、限られた特徴量数のもとで量子機械学習が古典手法を上回る正解率および高い再現率（Recall）を示したと報告している。",
+    "validationEn": "Experimentally validated on 40 older adults under the TSST protocol, showing improved accuracy and higher recall compared to classical methods with limited features.",
+    "discussion": "被験者40名・少数特徴量での検証であるため大規模集団への一般化や、実験が量子シミュレータ・実機のどちらで実施されたか、および具体的な精度・再現率数値は本編で確認する必要がある（推測）。",
+    "discussionEn": "Evaluated on 40 participants with limited features; exact metric values, classical baselines compared, and simulator vs. quantum hardware details are not reported in the abstract (inferred).",
+    "abstractJa": "ストレスは認知機能障害の可能性を高め、高齢者の生活の質を低下させる可能性がある。スマートヘルスケアは量子機械学習を展開することで予防的および診断的支援を可能にできる。本研究は、量子ハイブリッドサポートベクターマシンを用いてストレス検知を異常検知問題として扱う独自の技術を導入する。ウェアラブルスマートウォッチの助けを借りて、コルチゾール濃度を正解ラベル（グランドトゥルース）として用い、基準となるセンサー読み取り値を正常データ、ストレス時のセンサー読み取り値を異常データに対応づけた。我々は量子コンピューティング技術を用いて、カーネルベースの前処理により複雑な特徴空間を探索した。TSSTプロトコルを用いた40名の高齢者に対する実験的検証を行うことで、本手法の有用性を示す。我々の知見は、限られた数の特徴量を使用する場合において、量子機械学習が古典的手法と比較して向上した精度を提供することを強調している。また、量子機械学習を用いた場合の再現率（Recall）の値は古典的手法と比較してより高いことが観察された。異常の見逃しは診断や治療の遅延につながり得るため、このより高い再現率はヘルスケアにおける量子機械学習の潜在力を示している。",
+    "nextReads": [
+      {"label": "Supervised Learning with Quantum-Enhanced Feature Spaces (2019)", "id": "1804.11326"},
+      {"label": "Wearable Stress Monitoring Using Machine Learning: A Review (2022)", "id": null},
+      {"label": "Quantum Support Vector Machine for Big Data Classification (2014)", "id": "1307.0471"}
+    ]
+  },
+  "2501.04819v1": {
+    "titleJa": "耳で削る：産業用木材プレーナーにおける音響異常検知のための畳み込みニューラルネットワーク",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "異音検知",
+    "taskEn": "Anomalous Sound Detection",
+    "proposedMethod": "Skip-CAE / Skip-CAE Transformer",
+    "datasets": [
+      "Real-factory wood planer dataset"
+    ],
+    "what": "製材所の木材加工機械（木材プレーナー）における熟練工不足や突発故障に対処するため、実工場音響データセット上でスキップ接続付き畳み込みオートエンコーダ（Skip-CAE）およびTransformerエンコーダ・デコーダ統合モデルによる異音検知を検証した研究。",
+    "whatEn": "Explores acoustic anomaly detection for industrial wood planers on a new real-factory sound dataset using a skip-connected convolutional autoencoder (Skip-CAE) and a Skip-CAE transformer.",
+    "novel": "著者らは、厳しい騒音環境下の実工場木材プレーナー音響データセットを新たに用い、畳み込みオートエンコーダへスキップ接続とTransformer型アテンション機構を組み込むことで異音検知性能を向上させた点に貢献があると述べている。",
+    "novelEn": "The authors highlight evaluating acoustic monitoring on a new real-factory wood planer dataset and demonstrating that adding skip connections and a transformer encoder-decoder attention mechanism improves detection over standard baselines.",
+    "method": "スキップ接続を備えた深層畳み込みオートエンコーダ（Skip-CAE）、およびさらにTransformerエンコーダ・デコーダのアテンション機構を組み合わせたSkip-CAE Transformerを用いて産業用木材プレーナーの音響データを再構成し異常を検知する。",
+    "methodEn": "Applies a convolutional autoencoder with skip connections (Skip-CAE) and a Skip-CAE transformer encoder-decoder with attention to model factory wood planer acoustics for anomaly detection.",
+    "validation": "実工場プレーナー音響データセットにおいて、DCASEオートエンコーダベースライン、1クラスSVM、Isolation Forest、既発表CAEを上回り、Skip-CAEでROC-AUC 0.846、Skip-CAE Transformerで0.875を達成したと報告している。",
+    "validationEn": "Outperformed the DCASE autoencoder baseline, one-class SVM, isolation forest, and a published CAE on a real-factory planer dataset, obtaining ROC-AUC scores of 0.846 (Skip-CAE) and 0.875 (Skip-CAE Transformer).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、スキップ接続は一般に異常音の再構成過剰を招く場合があるためどのような正則化・ボトルネック設計をとったかや、学習時の正常データ純度の詳細は本編の確認を要する（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations; details on preventing identity shortcut reconstruction through skip connections and training data label purity require consulting the full paper (inferred).",
+    "abstractJa": "近年、木製品産業は熟練労働者不足に直面している。その結果、突発的な故障がより頻繁に発生し、すでに競争の激しい市場で事業を展開しているこれらの企業に追加のコストをもたらしている。さらに、製材所は機械やセンサーにとって過酷な環境である。熟練した機械オペレータが欠陥や誤動作を診断できることを踏まえると、初心者オペレータを支援する一つの有望な方法は音響モニタリングである。木材加工装置の自動化および機械オペレータ向け意思決定支援システムへの一歩として、本論文では新たな実生活データセットを用いて、木材プレーナーの音響異常検知に深層畳み込みオートエンコーダを使用する試みを探求する。具体的には、スキップ接続を備えた我々の畳み込みオートエンコーダ（Skip-CAE）およびSkip-CAE Transformerは、DCASEオートエンコーダベースライン、1クラスSVM、Isolation Forest、および既発表の畳み込みオートエンコーダアーキテクチャを上回り、実工場プレーナー音のデータセット上でそれぞれ0.846および0.875のROC曲線下面積（AUC）を達成した。さらに、スキップ接続およびTransformerエンコーダ・デコーダ形式のアテンション機構を追加することが、異常検知能力のさらなる向上に寄与することを示した。",
+    "nextReads": [
+      {"label": "DCASE 2020 Task 2: Unsupervised Detection of Anomalous Sounds for Machine Condition Monitoring (2020)", "id": "2006.05822"},
+      {"label": "Convolutional Autoencoder for Anomalous Sound Detection in Industrial Machinery (2021)", "id": null},
+      {"label": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection (2019)", "id": "1909.09347"}
+    ]
+  }
+}

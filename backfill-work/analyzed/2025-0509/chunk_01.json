@@ -1,0 +1,277 @@
+{
+  "2505.05292v1": {
+    "titleJa": "QUIC-Exfil：データ窃取攻撃を実行するためのQUICのServer Preferred Address機能の悪用",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "QUIC-Exfil",
+    "datasets": [],
+    "what": "IPアドレス・ポート変更が正常挙動に組み込まれファイアウォール管理が困難なQUICプロトコルにおいて、Server Preferred Address機能を悪用したデータ窃取攻撃QUIC-Exfilを実証し、5種の異常検知分類器と商用ファイアウォールがこれを検知できない限界を明らかにしている。",
+    "whatEn": "This paper introduces QUIC-Exfil, a proof-of-concept data exfiltration attack exploiting QUIC's server preferred address feature disguised as connection migration, and shows that five ML anomaly classifiers and major firewalls fail to detect it.",
+    "novel": "著者は、TLSやDNSと異なり接続マイグレーションを装って機密データを外部サーバへ窃取するQUIC特有の攻撃手法QUIC-ExfilをRustで実装した点、ならびに70万超のパケットを用いた5種異常検知器の評価および主要5ベンダーへの聞き取りで検知不能性を実証した点を主張している。",
+    "novelEn": "The authors claim novelty in implementing QUIC-Exfil in Rust to disguise exfiltration as server-side connection migration, and empirically showing that five anomaly detectors and five firewall vendors cannot distinguish benign from malicious QUIC migrations.",
+    "method": "QUICプロトコルのServer Preferred Address機能を悪用しサーバ側接続マイグレーションに偽装してデータを窃取する攻撃ツールをRustで概念実証実装した上で、3つのトラフィックシナリオから収集した70万超パケット・786件の接続マイグレーション事象上でRandom Forest・MLP・SVM・Autoencoder・Isolation Forestの5分類器と事後トラフィック解析を評価する。",
+    "methodEn": "A Rust proof-of-concept tool executes QUIC-Exfil over server-preferred-address migrations, evaluated against five anomaly classifiers (Random Forest, MLP, SVM, Autoencoder, Isolation Forest) trained on >700K packets and 786 migration events across three network scenarios.",
+    "validation": "70万超の正常・悪性QUICパケットで学習した5種の異常検知分類器はいずれもデータ窃取の試みを検知できず、事後トラフィック解析でも識別可能なフィンガープリントは見つからず、さらに主要ファイアウォールベンダー5社への調査でも良性と悪性のQUIC接続マイグレーションを区別できる製品が存在しないことを確認したと報告している。",
+    "validationEn": "All five trained anomaly classifiers fail to detect the exfiltration attempts, post-capture analysis reveals no identifiable fingerprint, and interviews with five leading firewall vendors confirm none currently distinguish benign from malicious QUIC connection migrations.",
+    "discussion": "アブストラクト自身が既存の5種類の異常検知分類器および主要ファイアウォール製品がQUIC-Exfilを検知できないという深刻な限界を実証しており、この攻撃を検知するための新たな防御機構や特徴設計の具体的提案はまだ示されていない。",
+    "discussionEn": "The abstract documents the severe detection gap—both the five ML classifiers and commercial firewalls fail to flag QUIC-Exfil—without proposing a working mitigation or detection defense.",
+    "abstractJa": "QUICプロトコルは現在主要なテック企業によって広く採用されており、今日のインターネットトラフィックの相当な割合を占めている。QUICの多重化機能、暗号化されたヘッダ、動的なIPアドレス変更、および暗号化されたパラメータネゴシエーションは、このプロトコルをより効率的、安全、かつ検閲耐性の高いものにする一方で、ファイアウォールによる管理を事実上不可能にしている。これは、データ窃取（data exfiltration）攻撃などの標的型攻撃を実行するためにQUICプロトコルの特定の特性を悪用し得る攻撃者に扉を開くことになる。TLSやDNSベースのデータ窃取などの既存手法がファイアウォールレベルで検知可能であるのに対し、IPアドレスやポートの変更がプロトコルの正常挙動に内在しているため、QUICベースのデータ窃取は検知がより困難である。QUICベースのデータ窃取攻撃の実現可能性を示すため、我々はQUICプロトコルのServer Preferred Address機能を悪用し、感染マシンから悪意あるサーバへの機密データ窃取をサーバ側の接続マイグレーション（connection migration）に偽装して可能にする新規手法を導入する。本攻撃はRustで概念実証ツールとして実装された。我々は、3つのネットワークトラフィックシナリオから収集したデータセット上で学習させた5つの異常検知分類器（Random Forest、Multi-Layer Perceptron、Support Vector Machine、Autoencoder、およびIsolation Forest）の性能を評価した。これら分類器は70万超の良性および悪性QUICパケットと786件の接続マイグレーションイベントで学習されたが、データ窃取の試みを検知することができなかった。さらに、トラフィックキャプチャの事後解析でも識別可能なフィンガープリントは一切明らかにならなかった。評価の一環として、主要なファイアウォールベンダー5社へのインタビューも実施し、現時点で良性と悪性のQUIC接続マイグレーションを区別できる機能を実装している大手ファイアウォールベンダーは存在しないことを確認した。",
+    "nextReads": [
+      {
+        "label": "QUIC Security and Privacy: A Comprehensive Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Encrypted Network Traffic Anomaly Detection: Challenges and Opportunities (2023)",
+        "id": null
+      },
+      {
+        "label": "Overlapping data in network protocols: bridging OS and NIDS reassembly gap (2025)",
+        "id": "2504.21618"
+      }
+    ]
+  },
+  "2505.05137v1": {
+    "titleJa": "拡散モデルに基づく異常検知手法の研究",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MVTec AD",
+      "UrbanSound8K"
+    ],
+    "what": "高次元かつ複雑なデータ分布を持つ画像データと音響データの双方で異常を効果的に検知するため、拡散確率モデル（DPM）にマルチスケール特徴抽出・アテンション機構・ウェーブレット領域表現を組み込んだ異常検知フレームワークを提案している。",
+    "whatEn": "This study proposes a diffusion probabilistic model (DPM) anomaly detection framework for both image and audio data, combining multi-scale feature extraction, attention mechanisms, and wavelet-domain representations with reconstruction and semantic discrepancy scoring.",
+    "novel": "著者は、拡散過程で正常データ分布をモデル化し逆拡散による再構成誤差と意味的乖離を統合した異常指標を用いる枠組みに対し、きめ細かい構造と大域依存関係を同時に捉えるマルチスケール特徴抽出・アテンション機構・ウェーブレット領域表現を導入した点を主張している。",
+    "novelEn": "The authors claim novelty in enhancing diffusion-based anomaly detection (scoring both reconstruction error and semantic discrepancy) with multi-scale feature extraction, attention mechanisms, and wavelet-domain representations across image and audio modalities.",
+    "method": "拡散プロセスにより正常データの分布をモデル化し、逆拡散によって入力を再構成した上で再構成誤差と意味的乖離（semantic discrepancies）を組み合わせて異常指標を算出し、さらにマルチスケール特徴抽出・アテンション機構・ウェーブレット領域表現を統合して細部構造と大域依存性を捉える。",
+    "methodEn": "A diffusion probabilistic model learns normal data distributions and reconstructs inputs via reverse diffusion, combining reconstruction errors and semantic discrepancies as anomaly scores alongside multi-scale features, attention, and wavelet representations.",
+    "validation": "MVTec ADおよびUrbanSound8Kを含むベンチマークデータセットでの広範な実験により、多様なモダリティにわたって優れた精度と頑健性を達成し最先端手法を上回ったと報告している。",
+    "validationEn": "Extensive experiments on benchmarks including MVTec AD and UrbanSound8K report superior accuracy and robustness over state-of-the-art anomaly detection techniques across diverse modalities.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した全データセット名やAUROC・F1等の定量数値、アブレーション研究の詳細、および逆拡散推論ステップ数に伴う計算遅延についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, full benchmark lists, quantitative AUROC/F1 numbers, ablation results, or reverse-diffusion inference latency.",
+    "abstractJa": "異常検知は機械学習およびデータマイニングにおける基本タスクであり、サイバーセキュリティ、産業故障診断、臨床疾患監視において重要な応用を持つ。統計モデリングや従来の機械学習ベースアプローチなどの従来手法は、複雑で高次元なデータ分布の扱いに課題を抱えることが多い。本研究では、異常検知における拡散モデルの可能性を探求し、拡散確率モデル（DPM）の強みを活用して画像データおよび音響データの双方において異常を効果的に特定する新規フレームワークを提案する。提案手法は拡散プロセスを通じて正常データの分布をモデル化し、逆拡散を介して入力データを再構成し、再構成誤差と意味的乖離（semantic discrepancies）の双方の組み合わせを異常指標として用いる。フレームワークの性能を高めるため、マルチスケール特徴抽出、アテンション機構、およびウェーブレット領域表現を導入し、モデルがデータ内のきめ細かい構造と大域的依存関係の双方を捉えられるようにした。MVTec ADおよびUrbanSound8Kを含むベンチマークデータセットにおける広範な実験は、提案手法が最先端の異常検知技術を上回り、多様なデータモダリティにわたって優れた精度と頑健性を達成することを実証している。本研究は異常検知における拡散モデルの有効性を強調し、実世界応用のための頑健で効率的なソリューションを提供する。",
+    "nextReads": [
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models Using Simplex Noise (2022)",
+        "id": "2204.10035"
+      },
+      {
+        "label": "DiffusionAD: Norm-guided One-step Denoising Diffusion for Anomaly Detection (2023)",
+        "id": "2303.08730"
+      },
+      {
+        "label": "From Vision to Sound: Advancing Audio Anomaly Detection with Vision-Based Algorithms (2025)",
+        "id": "2502.18328"
+      }
+    ]
+  },
+  "2505.04986v1": {
+    "titleJa": "セル単位外れ値を含む共形予測：検知後補完アプローチ",
+    "domain": "general",
+    "setting": null,
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "テスト特徴量の一部の要素（セル）が汚染されたセル単位外れ値（cellwise outliers）によって交換可能性が損なわれる共形予測（conformal prediction）に対し、外れ値検知と補完を校正集合へも適応適用して有効カバレッジ保証を回復する検知後補完フレームワーク（PDI-CP・JDI-CP）を提案している。",
+    "whatEn": "This paper proposes a detect-then-impute conformal prediction framework (PDI-CP and JDI-CP) that detects cellwise outliers in test features, imputes them, and adaptively mirrors detection and imputation on calibration data to retain distribution-free coverage guarantees.",
+    "novel": "著者は、セル単位外れ値により交換可能性（exchangeability）が破綻する問題に対し、テスト特徴量への外れ値検知・補完処理を校正集合にも適応適用して交換可能な特徴量を再構成するPDI-CPとJDI-CPを提案し、特にJDI-CPで有限標本での$1-2\\alpha$分布フリーカバレッジ保証を与えた点を主張している。",
+    "novelEn": "The authors claim novelty in adaptively applying outlier detection and imputation to the calibration set to restore exchangeability under cellwise outliers, proving distribution-free finite-sample coverage guarantees including a $1-2\\alpha$ guarantee for JDI-CP.",
+    "method": "テスト特徴量に対してまずセル単位の外れ値検知手順を適用し、外れ値と特定されたセルを補完手法で埋めた上で、処理後テスト特徴量の不確実性を定量化するために校正集合にも同じ検知・補完手順を適応適用して交換可能な特徴量を構成する2つのアルゴリズム（PDI-CPおよびJDI-CP）を設計する。",
+    "methodEn": "After running an outlier detection procedure on test feature cells and imputing flagged entries, PDI-CP and JDI-CP adaptively apply the detection and imputation pipeline to the calibration set to build exchangeable features for conformal prediction intervals.",
+    "validation": "合成データセットおよび実データセットでの数値実験により、提案アルゴリズムが頑健なカバレッジ特性を示し、オラクルベースラインに匹敵する効率（区間幅）を達成することを実証したと報告している。",
+    "validationEn": "Numerical experiments on synthetic and real datasets show robust coverage properties and prediction-interval efficiency comparable to an oracle baseline.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した実データセット名・セル単位外れ値検知器・補完手法の具体名、ならびに外れ値汚染率が非常に高い場合やJDI-CPの$1-2\\alpha$保証に伴う区間幅保守性の数値比較についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific real datasets, outlier detectors, or imputers tested, or numerical interval-width trade-offs under high cellwise contamination.",
+    "abstractJa": "共形予測（conformal prediction）はブラックボックスモデルの予測区間を構築するための強力なツールであり、交換可能な（exchangeable）データに対して有限標本でのカバレッジ保証を提供する。しかし、セル単位の外れ値（cellwise outliers）の場合のように、テスト特徴量の一部の成分が汚染されると、この交換可能性は損なわれる。この問題に対処するため、本論文は検知後補完型共形予測（detect-then-impute conformal prediction）と呼ばれる新規フレームワークを導入する。このフレームワークはまずテスト特徴量に対して外れ値検出手順を適用し、次に外れ値として特定されたセルを埋めるために補完手法を利用する。処理されたテスト特徴量における不確実性を定量化するため、検知および補完手順を校正集合（calibration set）にも適応的に適用し、それによってテストラベルの共形予測区間のための交換可能な特徴量を構築する。我々はPDI-CPおよびJDI-CPという2つの実用的なアルゴリズムを開発し、一般的に用いられるいくつかの検知および補完手順の下で分布フリーのカバレッジ解析を提供する。特に、JDI-CPは有限標本で$1-2\\alpha$のカバレッジ保証を達成する。合成データセットおよび実データセットの双方における数値実験は、提案アルゴリズムが頑健なカバレッジ特性とオラクルベースラインに匹敵する効率性を示すことを実証している。",
+    "nextReads": [
+      {
+        "label": "Testing for Outliers with Conformal p-values (2022)",
+        "id": "2104.08279"
+      },
+      {
+        "label": "Detecting Deviating Data Cells (2018)",
+        "id": null
+      },
+      {
+        "label": "Conformal Prediction Under Covariate Shift (2019)",
+        "id": "1904.06019"
+      }
+    ]
+  },
+  "2505.04845v1": {
+    "titleJa": "医療機器の故障早期検知に向けた生成モデルの比較研究",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "マイクロチップやFPGA等の複雑な電子機器を搭載した外科用ステープラ（クラス2医療機器）のセンサデータを用い、従来手法で検知困難な電気機械故障を早期検知するための3種類の生成型機械学習アプローチの性能と必要データ量を比較評価している。",
+    "whatEn": "This study evaluates three generative machine learning approaches for early fault detection using sensor telemetry from surgical staplers (class 2 medical devices), comparing detection performance and data requirements.",
+    "novel": "著者は、従来は低リスクとみなされながら負傷や死亡事例の増加が報告されている外科用ステープラ等の高度電子化医療機器を対象に、複雑な電気機械的故障モードの早期検知における3種の生成型ML手法の性能とデータ要件を実機センサデータで比較検証した点を示している。",
+    "novelEn": "The authors evaluate the performance and data requirements of three generative ML approaches on sensor data from surgical staplers—class 2 medical devices with growing injury/fatality reports—to address complex electromechanical failure modes.",
+    "method": "クラス2医療機器である外科用ステープラから取得されたセンサデータに対し、3種類の生成型機械学習アプローチを適用して故障早期検知の性能および学習データ要件を比較評価する。",
+    "methodEn": "Three generative machine learning models are applied to sensor streams from surgical staplers and compared across fault detection performance and training data requirements.",
+    "validation": "外科用ステープラのセンサデータ上で3つの生成MLアプローチの性能とデータ要件を評価し、医療機器の安全性向上における潜在力を示したと報告しているが、具体的モデル名・比較数値はアブストラクトには記載されていない。",
+    "validationEn": "Evaluated on surgical stapler sensor data, the study compares performance and data requirements across the three generative ML approaches, without reporting specific model names or numerical scores in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項、比較した3種類の生成モデル名（VAE・GAN・拡散モデル等）、学習データのラベル条件、データセット規模、および検知精度・早期検知時間の定量数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the identities of the three generative models compared, training supervision assumptions, dataset size, or quantitative detection metrics.",
+    "abstractJa": "医療機器産業は、救命装置の安全性と使いやすさを向上させるために、マイクロチップやフィールドプログラマブルゲートアレイ（FPGA）などの高度な電子機器を統合することで大きく進歩してきた。しかし、これらの複雑な電気機械システムは、従来手法では容易に検知できない困難な故障モードをもたらす。このような電子機器への依存が高まるにつれ、効果的な故障検知と緩和が不可欠となっている。本論文は、クラス2医療機器である外科用ステープラからのセンサデータを活用し、医療機器における故障検知のための3つの生成型機械学習ベースアプローチを探求する。歴史的に低リスクとみなされていたこれらの機器は、近年負傷や死亡事例の増加と関連付けられている。本研究はこれらの機械学習アプローチの性能およびデータ要件を評価し、機器の安全性を高める上での可能性を強調している。",
+    "nextReads": [
+      {
+        "label": "Generative Models for Time Series Fault Detection in Medical Devices (2023)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Electromechanical Actuators Using Generative Models (2022)",
+        "id": null
+      },
+      {
+        "label": "Prognostics and Health Management for Safety-Critical Medical Equipment (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2505.07852v2": {
+    "titleJa": "LLM支援判定によるオンライン会話における詐欺とコンセプトドリフトの共同検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "無害なスパムや通常の話題遷移（コンセプトドリフト）を詐欺と誤認しやすい静的な会話異常検知の課題を解決するため、アンサンブル分類器・1クラスドリフト検知器（OCDD）・LLMによる悪意操作判定を組み合わせた2段階詐欺検知枠組みを提案している。",
+    "whatEn": "This paper proposes a two-stage online conversation fraud detection framework combining a tailored ensemble classifier, a One-Class Drift Detector (OCDD) to isolate conversational shifts, and LLM-assisted judgment to distinguish fraudulent manipulation from benign topic drift.",
+    "novel": "著者は、良性の話題変化（コンセプトドリフト）を詐欺と誤認して誤警報や見逃しを招く従来手法に対し、フラグ付けされた対話内でOCDDにより会話シフトを検出し、ドリフトありの場合はLLMで詐欺的操作か正当な話題変更かを判定し、ドリフトなしの場合はスパム的挙動と推論する段階的統合手法を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in separating benign topic transitions from social-engineering manipulation by coupling an ensemble detector with One-Class Drift Detection (OCDD) and selective LLM reasoning only on drift-flagged dialogues.",
+    "method": "第1段階で専用アンサンブル分類モデルにより不審な会話を特定し、第2段階でOne Class Drift Detector（OCDD）によるコンセプトドリフト解析を行って対話内シフトを分離した上で、ドリフト検知時には大規模言語モデル（LLM）が詐欺的操作か正当な話題転換かを判定し、ドリフト未検知時はスパム様挙動と推定する。",
+    "methodEn": "An ensemble classifier first flags suspicious dialogues; OCDD checks flagged conversations for concept drift, invoking an LLM to judge whether detected shifts reflect fraudulent manipulation or legitimate topic changes while classifying drift-free cases as spam-like.",
+    "validation": "ソーシャルエンジニアリング・チャットシナリオのデータセット上で検証し、2つの異なるLLMで検知と判定を行うDual LLMベースラインと比較してリアルタイム詐欺検知の精度・解釈可能性およびトレードオフにおける実用的優位性を示したと報告している。",
+    "validationEn": "Validated on a social engineering chat dataset against a Dual-LLM baseline, the modular framework demonstrates practical improvements in accuracy, interpretability, and compute trade-offs.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したチャットデータセットの件数・言語・アンサンブルおよびLLMの具体的モデル名、正解率・F1・偽陽性率・LLM推論遅延の定量数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, dataset size, the specific ensemble or LLM models used, or quantitative detection accuracy and latency figures.",
+    "abstractJa": "デジタルコミュニケーションプラットフォームにおける偽のインタラクションの検知は、依然として困難であり十分に解決されていない問題である。これらのインタラクションは無害なスパムのように見えたり、洗練された詐欺の試みへとエスカレートしたりするため、悪意ある意図を早期にフラグ付けすることが難しい。従来の検知手法は、動的な会話のシフトに適応できない静的な異常検知技術に依存することが多い。主要な限界の1つは、コンセプトドリフトと呼ばれる良性の話題遷移を詐欺的挙動と誤認し、誤警報または脅威の見逃しにつながることである。我々は、まず特注のアンサンブル分類モデルを用いて不審な会話を特定する2段階検知フレームワークを提案する。検知の信頼性を高めるため、One Class Drift Detector（OCDD）を用いてフラグ付けされた対話内の会話シフトを分離するコンセプトドリフト解析ステップを組み込む。ドリフトが検知された場合、大規模言語モデル（LLM）がそのシフトが詐欺的操作を示すのか正当な話題変更なのかを評価する。ドリフトが見つからない場合、その挙動はスパム様のものと推論される。我々はソーシャルエンジニアリング・チャットシナリオのデータセットを用いてフレームワークを検証し、リアルタイム詐欺検知の正確度および解釈可能性の双方を向上させる上での実用上の利点を実証する。トレードオフを文脈化するため、異なる言語モデルを用いて検知と判定を行うDual LLMベースラインと我々のモジュラーアプローチを比較する。",
+    "nextReads": [
+      {
+        "label": "One-Class Drift Detector (OCDD) for Concept Drift Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models for Social Engineering and Phishing Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "Using Machine Learning to Detect Fraudulent SMSs in Chichewa (2025)",
+        "id": "2502.16947"
+      }
+    ]
+  },
+  "2505.04713v1": {
+    "titleJa": "ランニングの生体力学解析のための視覚的トラッカーの比較",
+    "domain": "video",
+    "setting": null,
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "プロスプリンターの走行映像における生体力学解析に向けて、2種の点トラッカーと4種の関節トラッカーの計6種の視覚姿勢トラッカーを専門家の手動アノテーション（5,870フレーム超）と比較し、関節角度の外れ値検出と融合予測を行う後処理モジュールを提案している。",
+    "whatEn": "This paper benchmarks six visual pose trackers (two point trackers and four joint trackers) against expert manual annotations across 5,870+ sprint frames and proposes a post-processing module for joint-angle outlier detection and fusion prediction.",
+    "novel": "著者は、プロランナー5名・40本のスプリント映像（5,870フレーム超）で体幹前傾・股関節屈伸・膝関節屈伸の3角度について6種の点・関節トラッカーを系統比較し、外れ値検出と予測融合を組み合わせた後処理モジュールにより角度推定RMSEを大幅に低減した点を示している。",
+    "novelEn": "The authors evaluate six point and joint pose trackers across 40 sprints (>5,870 frames) on three sprint biomechanical angles and introduce an outlier-detection and fusion post-processing module that substantially cuts RMSE.",
+    "method": "5名のプロランナーによる40本のスプリント映像（5,870フレーム超）を対象に6種類の視覚姿勢トラッカーで体幹傾斜・股関節屈曲伸展・膝関節屈曲伸展角度を推定し、それらに対して外れ値検出と融合予測を行う後処理モジュールを適用してバイオメカニクス専門家の手動アノテーションと比較する。",
+    "methodEn": "Six pose trackers estimate trunk inclination, hip flex-extension, and knee flex-extension angles across 40 sprints (>5,870 frames), followed by a post-processing module performing outlier detection and prediction fusion.",
+    "validation": "実験の結果、関節ベースモデル単体ではRMSEが11.41°〜4.37°であったのに対し、外れ値検出・融合予測の後処理モジュールを統合することでRMSEを6.99°および3.88°まで低減できたと報告している。",
+    "validationEn": "Experimental results show joint-based models yield RMSE between 11.41° and 4.37°, which drops to 6.99° and 3.88° when integrated with the outlier-detection and fusion post-processing modules.",
+    "discussion": "アブストラクト自身が「高い精度が要求される応用においては依然として改善の余地がある」と述べており、使用した6種トラッカーの名称や外れ値検出アルゴリズムの具体的手法はアブストラクトには記載されていない。",
+    "discussionEn": "The abstract explicitly notes that room for improvement remains for high-accuracy applications, and does not list the specific names of the six trackers or the exact outlier-detection algorithm used in post-processing.",
+    "abstractJa": "人間の姿勢推定は近年、深層学習モデルの統合、膨大なデータの利用可能性、および大規模な計算資源により大きな進展を遂げている。これらの発展は極めて高精度な身体トラッキングシステムへとつながり、スポーツ解析およびパフォーマンス評価に直接的な応用を持っている。本研究は、スプリントにおける生体力学解析のために、2つの点トラッカー（point trackers）と4つの関節トラッカー（joint trackers）の計6つのトラッカーの性能を分析する。提案されたフレームワークは、5,870フレーム以上にわたる生体力学専門家の手動アノテーションとこれらの姿勢トラッカーから得られた結果を比較する。実験枠組みでは5名のプロランナーによる40本のスプリントを用い、スプリント生体力学における3つの主要角度、すなわち体幹傾斜（trunk inclination）、股関節屈曲伸展（hip flex extension）、および膝関節屈曲伸展（knee flex extension）に焦点を当てている。我々は、関節角度における外れ値検出および融合予測のための後処理モジュールを提案する。実験結果は、関節ベースモデルの使用により11.41°から4.37°の範囲の二乗平均平方根誤差（RMSE）が得られることを示している。後処理モジュールと統合すると、これらの誤差はそれぞれ6.99°および3.88°へと低減できる。実験知見は、人間の姿勢トラッキングアプローチがランニングの生体力学解析にとって貴重な資源となり得ることを示唆している。しかしながら、高い精度が求められる応用においては依然として改善の余地が残されている。",
+    "nextReads": [
+      {
+        "label": "Markerless Motion Capture for Sprint Biomechanics: A Review (2023)",
+        "id": null
+      },
+      {
+        "label": "Outlier Detection and Sensor Fusion in Human Pose Estimation Time Series (2022)",
+        "id": null
+      },
+      {
+        "label": "Shopformer: Transformer-Based Framework for Detecting Shoplifting via Human Pose (2025)",
+        "id": "2504.19970"
+      }
+    ]
+  },
+  "2505.04565v1": {
+    "titleJa": "実行監視およびエラー回復のための階層的タスク分解：タスクデモンストレーションの根拠の理解",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "環境と接触し適切な力を加える多段階ロボット操作タスクにおいて、実機上でのユーザー実演から低・高レベルのタスク表現を学習し、教師なしタスク分割で抽出したスキル特徴を用いて意図したタスク実行からの逸脱を検知する教師なし異常検知・回復枠組みを提案している。",
+    "whatEn": "This paper proposes an incremental learning framework for contact-rich robotic manipulation that combines unsupervised task segmentation (intention recognition + feature clustering) with a skill-conditioned unsupervised anomaly detection method for execution monitoring and error recovery.",
+    "novel": "著者は、シミュレーションが困難な接触型ロボット作業の実機実演データから、意図認識と特徴クラスタリングを融合した教師なしタスク分割でスキルを推定し、各スキルの特性特徴を新規の教師なし異常検知手法に活用することで、少ない学習データと低計算量でエラー検知と回復行動の増分学習を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in pairing unsupervised task segmentation (intention recognition plus feature clustering) with skill-characteristic unsupervised anomaly detection and incremental recovery learning directly from real robot demonstrations.",
+    "method": "実システム上のユーザーデモンストレーションから手先姿勢と印加力の協調を学習するため、意図認識と特徴クラスタリングを組み合わせた教師なしタスク分割アルゴリズムでタスクのスキルを推定し、各スキルの抽出された特性特徴を新規の教師なし異常検知アプローチに入力して実行逸脱を特定するとともに新たな状況に応じた回復戦略を増分学習する。",
+    "methodEn": "From real-system demonstrations, an unsupervised task segmentation algorithm combines intention recognition and feature clustering to infer manipulation skills, whose characteristic features feed an unsupervised anomaly detector to monitor pose/force deviations and incrementally learn recovery strategies.",
+    "validation": "2種類の異なるロボットシステム上で力制御タスク（force-based tasks）を評価し、提案したタスク分割および異常検知アプローチの双方で最先端手法を上回り、必要学習データ量と計算複雑性も大幅に削減したと報告している。",
+    "validationEn": "Evaluated on force-based tasks across two distinct robotic systems, both the task segmentation and anomaly detection modules outperform state-of-the-art baselines while reducing training data and computational complexity.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に用いた2台のロボット機種と具体的作業タスク、異常検知のF1・AUC・検知遅延などの定量数値、および新規回復戦略の学習に必要な人間デモ回数についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific robotic platforms and task suites tested, quantitative anomaly detection and recovery-rate metrics, or how many human demonstrations incremental recovery requires.",
+    "abstractJa": "ロボットが環境と相互作用し知覚された状況に基づいて加工力を加えなければならない多段階マニピュレーションタスクは、学習が依然として困難であり、実行エラーが生じやすい。これらのタスクを正確にシミュレートすることも難しい。したがって、頑健なタスク遂行のためには、エンドエフェクタの姿勢と加える力を協調させる方法、実行を監視する方法、および逸脱に反応する方法を学習することが極めて重要である。これらの課題に対処するため、我々は実システム上のユーザー実演（demonstrations）から低レベルおよび高レベルのタスク表現の双方を直接推論する学習アプローチを提案する。我々は、タスクのスキルを推論するために意図認識と特徴クラスタリングを組み合わせた教師なしタスク分割アルゴリズムを開発した。さらに、意図されたタスク実行からの逸脱を特定するための新規の教師なし異常検知アプローチにおいて、各スキルの推論された特性特徴を活用する。これらの構成要素は一体となって、新たな状況が発生した際にタスクの意思決定や新しい挙動を増分的に学習できる包括的フレームワークを形成する。最先端の学習技術と比較して、我々のアプローチは必要な学習データ量および計算複雑性を大幅に削減しつつ、複雑な接触を伴う挙動および回復戦略を効率的に学習する。提案したタスク分割および異常検知アプローチは、2つの異なるロボットシステム上で評価された力ベースタスクにおいて最先端手法を上回っている。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection in Robot Execution Using Multimodal Time Series (2022)",
+        "id": null
+      },
+      {
+        "label": "Learning from Demonstration and Skill Segmentation for Robotic Manipulation: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Discovering Antagonists in Networks of Systems: Robot Deployment (2025)",
+        "id": "2502.20125"
+      }
+    ]
+  },
+  "2505.06295v1": {
+    "titleJa": "電力変圧器における故障検知のための従来型機械学習および深層学習モデルのベンチマーク評価",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "電力系統の安全性に直結する電力変圧器の故障分類に向け、10か月間にわたる状態監視データセットのガス濃度特徴量を用いて従来型機械学習5手法と深層学習4手法の性能を比較評価している。",
+    "whatEn": "This study benchmarks five conventional machine learning classifiers (SVM, KNN, RF, XGBoost, ANN) and four deep learning models (LSTM, GRU, 1D-CNN, TabNet) on a 10-month dissolved-gas condition-monitoring dataset for power transformer fault classification.",
+    "novel": "著者は、10か月間の状態監視データセットで正規化した各種ガス濃度特徴量を用い、従来型ML5種（SVM、KNN、RF、XGBoost、ANN）と深層学習4種（LSTM、GRU、1D-CNN、TabNet）を同一条件下で体系的に比較し、両者が同等の精度であることを示した点を報告している。",
+    "novelEn": "The authors present a direct head-to-head comparison of five traditional ML classifiers and four DL architectures on 10 months of normalized power transformer gas-concentration monitoring data.",
+    "method": "10か月間にわたり状態監視された電力変圧器データセットの各種ガス濃度特徴量を正規化した上で、5つの従来MLモデル（SVM、KNN、Random Forest、XGBoost、ANN）と4つの深層学習モデル（LSTM、GRU、1D-CNN、TabNet）を学習・評価して故障分類性能を比較する。",
+    "methodEn": "Normalized gas-concentration features from a 10-month transformer condition-monitoring dataset are used to train and evaluate SVM, KNN, RF, XGBoost, ANN, LSTM, GRU, 1D-CNN, and TabNet for fault classification.",
+    "validation": "実験の結果、MLアプローチとDLアプローチは同等の性能を示し、MLモデルではRandom Forest（RF）が最高正解率86.82%、DLモデルでは1D-CNNが僅差の86.30%を達成したと報告している。",
+    "validationEn": "Results show comparable performance between ML and DL approaches, with Random Forest achieving the top ML accuracy at 86.82% and 1D-CNN closely following at 86.30%.",
+    "discussion": "アブストラクトには具体的な制約事項、10か月監視データのサンプル数・故障クラス数・クラス不均衡度、適合率・再現率・F1スコア、および他の9モデル中残り7モデルの個別スコアについての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, sample counts, fault class definitions or class imbalance, precision/recall/F1 metrics, or exact scores for the remaining seven benchmarked models.",
+    "abstractJa": "電力変圧器の故障の正確な診断は、電力システムの安定性と安全性を確保する上で不可欠である。本研究は、電力変圧器の故障分類における従来の機械学習（ML）アルゴリズムおよび深層学習（DL）アルゴリズムの比較分析を提示する。10か月間にわたる状態監視データセットを用いてさまざまなガス濃度特徴量を正規化し、5つのML分類器（Support Vector Machine（SVM）、k-Nearest Neighbors（KNN）、Random Forest（RF）、XGBoost、およびArtificial Neural Network（ANN））を学習させた。さらに、4つのDLモデル（Long Short-Term Memory（LSTM）、Gated Recurrent Unit（GRU）、One-Dimensional Convolutional Neural Network（1D-CNN）、およびTabNet）を評価した。実験結果は、MLおよびDLアプローチの双方が同等の性能を示したことを明らかにした。RFモデルが86.82%という最高のML正解率を達成した一方、1D-CNNモデルはそれに僅差で迫る86.30%を達成した。",
+    "nextReads": [
+      {
+        "label": "Dissolved Gas Analysis for Power Transformer Fault Diagnosis Using Machine Learning: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Tabular Data: Deep Learning is Not All You Need (2021)",
+        "id": "2106.03253"
+      },
+      {
+        "label": "TabNet: Attentive Interpretable Tabular Learning (2019)",
+        "id": "1908.07442"
+      }
+    ]
+  }
+}

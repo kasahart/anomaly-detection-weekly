@@ -1,0 +1,244 @@
+{
+  "2502.21245v1": {
+    "titleJa": "TimesBERT：時系列理解のためのBERTスタイル基盤モデル",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "時系列基盤モデル・異常検知",
+    "taskEn": "Time Series Foundation Model",
+    "proposedMethod": "TimesBERT",
+    "datasets": [],
+    "what": "予測以外の分類・補完・異常検知といった「時系列理解」タスクに向けて、多変量時系列と複数文文書の共通した多粒度構造に着想を得て、マスク化モデリングと関数トークン予測の並列タスクで2,600億データ点を事前学習したBERT型基盤モデルTimesBERTを提案する研究である。",
+    "whatEn": "This paper introduces TimesBERT, a BERT-style time-series foundation model pre-trained on 260 billion time points using masked modeling and functional token prediction to learn multi-granularity representations for classification, imputation, and anomaly detection.",
+    "novel": "著者らは、時系列予測向けに偏っていたGPT型基盤モデルに対し、多変量時系列と複数文文書の多粒度構造の共通性に基づいてマスク化モデリングと関数トークン予測の並列事前学習タスクを設計し、BERT型時系列理解基盤モデルを実現した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in unlocking BERT-style architectures for time-series understanding via a parallel functional-token prediction task alongside masked modeling, pre-trained at 260B-point scale.",
+    "method": "時間パターンと変数中心特性の双方を捉える汎用表現を学ぶため、マスク化モデリングに加えて多粒度構造を体現する関数トークン予測（functional token prediction）を並列事前学習タスクとして設計し、多様な領域の2,600億時点データで事前学習を行う（TimesBERT）。",
+    "methodEn": "TimesBERT pairs masked modeling with a parallel functional token prediction task across 260 billion multi-domain time points to capture both temporal patterns and variate-centric multi-granularity features.",
+    "validation": "異常検知を含む4つの代表的な下流の時系列理解タスクにおいて最先端性能を達成し、タスク特化型モデルおよび言語事前学習済みバックボーンの双方を上回ったと報告している。",
+    "validationEn": "Leveraging multi-granularity representations, TimesBERT is reported to achieve state-of-the-art performance across four downstream understanding tasks (including anomaly detection), outperforming task-specific and language-pretrained models.",
+    "discussion": "異常検知タスクにおける具体的な評価ベンチマーク名・数値、モデル規模や推論遅延、およびゼロショット適用時の挙動についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific downstream benchmark names, numerical anomaly detection scores, model parameter counts, and inference latency are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "時系列解析は多様なシナリオにおいて極めて重要である。予測を超えて、数多くの実世界タスクは分類、補完、および異常検知へと分類され、本論文で「時系列理解（time series understanding）」と呼ぶ異なる能力を浮き彫りにしている。GPTスタイルのモデルが時系列予測のための基盤モデルとして位置づけられてきた一方で、自然言語理解において大きな進展をもたらしたBERTスタイルのアーキテクチャは、BERTの本質的要素が望ましくない形で脱落していることに起因してか、時系列理解に向けて十分に解き放たれてこなかった。本論文では、多変量時系列と複数文からなる文書との間で共有される多粒度構造に着想を得て、時間パターンおよび変数中心（variate-centric）の特性を含む時系列の汎用表現を学習するTimesBERTを設計する。マスク化モデリングの自然な適応に加えて、重要な多粒度構造を具現化するための関数トークン予測（functional token prediction）という並列タスクを提案する。我々のモデルは多様な領域にわたる2,600億の時間点で事前学習されている。多粒度表現を活用することで、TimesBERTは4つの代表的な下流理解タスクにわたって最先端の性能を達成し、タスク特化型モデルおよび言語事前学習済みバックボーンを上回っており、時系列理解のための汎用基盤モデルとしての地位を確立している。",
+    "nextReads": [
+      {
+        "label": "MOMENT: A Family of Open Time-series Foundation Models (2024)",
+        "id": null
+      },
+      {
+        "label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis (2023)",
+        "id": null
+      },
+      {
+        "label": "One Fits All: Power General Time Series Analysis by Pretrained LM (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.21146v1": {
+    "titleJa": "電力網の非線形DAEモデルに対するステルス攻撃の解明",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "電力網サイバー攻撃解析",
+    "taskEn": "Power Grid FDIA & IDS Evasion",
+    "proposedMethod": null,
+    "datasets": [
+      "IEEE 39-bus"
+    ],
+    "what": "動的挙動と定常挙動を結合する電力網の非線形微分代数方程式（NDAE）モデルに対し、動的および静的双方の侵入検知システム（IDS）を同時に回避するステルス型虚偽データ注入攻撃（FDIA）戦略を初めて設計・評価し、簡易モデルに基づく防御の見落としを明らかにする研究である。",
+    "whatEn": "This paper designs and evaluates stealthy False Data Injection Attacks (FDIAs) against nonlinear differential-algebraic equation (NDAE) power grid models that evade both dynamic and static intrusion detection systems while satisfying physical power-flow constraints.",
+    "novel": "著者らは、簡略化モデルではなく産業界で重視されるNDAEモデルに対して動的・静的IDS双方を回避するFDIA戦略を初めて定式化した点、および動的・代数状態の結合が攻撃者の状態推定改ざん能力を大きく制約する機序を解明した点を新規性として主張している。",
+    "novelEn": "The authors claim to be the first to formulate stealthy FDIA strategies against NDAE power-grid models that simultaneously bypass dynamic and static IDSs while revealing how dynamic-algebraic coupling constrains attacker manipulation.",
+    "method": "電力系統の動的状態と代数状態を結合する非線形微分代数方程式（NDAE）モデルの潮流・運用制約を満たしたまま、動的および静的侵入検知システムを同時にすり抜けるステルス型FDIA攻撃ベクトルを構築・解析する。",
+    "methodEn": "Novel FDIA vectors are formulated respecting NDAE algebraic power-flow and operational constraints so that state manipulations simultaneously evade both dynamic and static intrusion detection systems.",
+    "validation": "IEEE 39-bus系統を用いたシミュレーションにより提案攻撃戦略を検証し、動的・代数状態の結合がステルス性を保ったまま状態推定を操作する攻撃者の自由度を大きく制限する一方、簡略モデルでは見過ごされる脆弱性を明らかにしたと報告している。",
+    "validationEn": "Simulations on the IEEE 39-bus system validate the attack strategies, showing that dynamic-algebraic coupling restricts attacker stealthy manipulation while exposing vulnerabilities missed by simplified models.",
+    "discussion": "実系統データではなくIEEE 39-busシミュレーションに基づく評価である点、およびこうしたステルスFDIAを検知するための具体的な新型IDS対策手法の実装はアブストラクトに記載されていない。",
+    "discussionEn": "Evaluation relies on IEEE 39-bus simulations rather than field telemetry, and designing concrete new NDAE-aware defense detectors is not reported in the abstract.",
+    "abstractJa": "スマートグリッドは、最近の文献で報告されている様々な種類の悪意あるサイバー攻撃に対して本質的に脆弱である。電力システムに関する従来のサイバーセキュリティ研究は、動的挙動と定常挙動の間の相互作用を捉えられない簡略化されたモデルを利用することが多く、サイバー脅威の影響を過小評価する可能性がある。本論文は、電力ネットワークの非線形微分代数方程式（NDAE）モデルに対するステルス型虚偽データ注入攻撃（FDIAs）を設計および評価する初の試みを提示する。動的挙動と定常挙動の双方を正確に捉える能力から産業界で好まれるNDAEモデルは、動的状態と代数状態を結合することによって電力システム挙動のより正確な表現を提供する。我々は、NDAEモデルに内在する代数的潮流制約および運用制約を遵守しながら、動的および静的侵入検知システムの双方を同時に回避する新規FDIA戦略を提案する。我々は、NDAEモデルにおける動的状態と代数状態の間の結合が、ステルス性を維持しつつ状態推定を操作する攻撃者の能力をいかに大きく制限するかを実証する。これはサイバーセキュリティ解析においてより包括的な電力システムモデルを用いる重要性を強調し、簡略化された表現では見過ごされ得る潜在的脆弱性を明らかにする。提案された攻撃戦略は、IEEE 39-bus系統上でのシミュレーションを通じて検証されている。",
+    "nextReads": [
+      {
+        "label": "CRUPL: A Semi-Supervised Cyber Attack Detection with Consistency Regularization in Smart Grid (2025)",
+        "id": "2503.00358v1"
+      },
+      {
+        "label": "Advancing Cyber-Attack Detection in Power Systems: A Comparative Study of ML and GNN Approaches (2024)",
+        "id": "2411.02248v1"
+      },
+      {
+        "label": "False Data Injection Attacks Against State Estimation in Electric Power Grids (2011)",
+        "id": null
+      }
+    ]
+  },
+  "2502.21051v1": {
+    "titleJa": "ウェーブレット変換ベース特徴量を用いた乳牛の活動量異常検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "活動量時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "精密畜産において乳牛の疾病や発情を飼育者の目視より早期に検知するため、24時間周期の活動量時系列データからウェーブレット変換によるノイズ除去および平均時系列との比較特徴を抽出し、Isolation Forestで早期異常検知を行う研究である。",
+    "whatEn": "This study investigates wavelet-transform-based denoising and deviation features from 24-hour cow activity time series fed into Isolation Forest to detect disease or oestrus earlier than caretaker visual annotation.",
+    "novel": "著者らは、生体データ特有の強いノイズを含む周期的活動時系列に対し、平均時系列のウェーブレット変換と個別インスタンスのウェーブレット変換の比較に基づく特徴量を構築し、飼育者が異常を記録する日より前段階での早期検知に寄与することを示した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as designing features comparing wavelet transforms of individual 24h cow-activity series against the mean series, enabling Isolation Forest to flag physiological or pathological anomalies prior to caretaker annotation.",
+    "method": "24時間の牛の活動量時系列に対し、ウェーブレット変換によるノイズ除去と平均時系列のウェーブレット変換および各個体のウェーブレット変換の比較特徴量・統計特徴量を抽出し、Isolation Forestアルゴリズムに入力して異常日を検知する。",
+    "methodEn": "Wavelet-transform denoising and features comparing individual 24h activity series against the mean series in the wavelet domain are combined with statistical features and fed into an Isolation Forest detector.",
+    "validation": "2つの牛活動量データセットで飼育者の異常アノテーション日とアルゴリズム予測日の距離を評価し、ウェーブレット特徴量が検知に最も寄与すること、および検知がアノテーション日に近く多くの場合それより先行する早期検知が可能であることを示したと報告している。",
+    "validationEn": "Tested on two cow activity datasets measuring lead distance to caretaker-annotated abnormal days, wavelet features rank among the top contributors and frequently trigger detections prior to visual annotation.",
+    "discussion": "誤警報率（偽陽性頻度）や具体的な2データセットの個体数・観測期間・F1/AUC数値、および他の時系列異常検知手法との比較はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "False-alarm rates, dataset herd sizes, quantitative precision/F1 scores, and comparisons with other anomaly detectors are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "精密畜産（Precision Livestock Farming）において、最適値やベースライン値からの逸脱、すなわち時系列における異常を検知することは、迅速な是正措置を講じるために不可欠である。本研究では、疾病や発情の事例を検知することを目的として、牛の活動量の24時間時系列における異常検知を目指す。逸脱は生体データの場合に非常に高くなり得るノイズと区別されなければならない。また、例えば飼育者が視覚的に気づく前など、異常を早期に検知することも重要である。ここでは、データのノイズを除去するためにウェーブレット変換を用いる利点を調査し、検知のタイミングを考慮して異常検知アルゴリズムの性能を評価する。我々は、時系列の平均のウェーブレット変換と個々の時系列インスタンスのウェーブレット変換との比較に基づいた特徴量を開発した。我々は、これらの特徴量が特徴量ベースアルゴリズムを用いた周期的時系列の異常検知に寄与するという仮説を立てた。通常は日次パターンに従うものの特定の生理的または病理的状態により逸脱し得る牛の活動量を表す2つのデータセットでこの仮説を検証した。ウェーブレット変換から導出された特徴量と統計的特徴量をIsolation Forestアルゴリズムに適用した。動物飼育者によって異常とアノテーションされた日と、アルゴリズムによって異常と予測された日との間の距離を測定した。結果は、ウェーブレットベースの特徴量が異常検知に最も寄与する特徴量の1つであることを示している。また、検知はアノテーションされた日に近く、多くの場合それに先行することも示している。結論として、牛の活動量データの時系列にウェーブレット変換を用いることは、牛の特定の状態に関連する異常の検知に役立つ。検知は多くの場合、飼育者によってアノテーションされた日より前の日に得られ、早期段階で是正措置を取る可能性を提供する。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Time Series Anomaly Detection in Precision Livestock Farming: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Wavelet-Based Denoising and Feature Extraction for Sensor Anomaly Detection (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2502.21022v3": {
+    "titleJa": "教師なしドメイン適応が一クラス異常検知と出会うとき：異常の希少性を活用した二重の教師なし呪いの克服",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "ドメイン適応異常検知",
+    "taskEn": "Unsupervised Domain Adaptation AD",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ドメイン適応と異常検知の双方が教師なしであるために生じる「二重の教師なしの呪い（two-fold unsupervised curse）」を初めて定式化し、ターゲット領域における異常の希少性を仮定して支配的正常クラスタをソース正常特徴へ整列させる完全教師なしドメイン適応型異常検知（UDA-UAD）枠組みを提案する研究である。",
+    "whatEn": "This paper formulates the first fully unsupervised domain adaptation framework for one-class unsupervised anomaly detection (UAD), addressing the 'two-fold unsupervised curse' by clustering the target space to align its dominant normal cluster with source normal features.",
+    "novel": "著者らは、ソースが一クラス正常データのみ、ターゲットが少数の異常を含む未ラベルデータである設定を「二重の教師なしの呪い」として初めて定式化し、異常の希少性を仮定したクラスタリングによる支配的正常クラスタ抽出とソース超球特徴空間への同時整列を解決策として提示した点を新規性としている。",
+    "novelEn": "The authors claim novelty in formulating the 'two-fold unsupervised curse' of fully unsupervised DA for one-class UAD and resolving it by leveraging anomaly scarcity to identify and align the target's dominant cluster with a hyperspherical source normal representation.",
+    "method": "一クラスのソース正常集合と主に正常データ＋少数の異常を含むラベルなしターゲット集合が与えられた際、ターゲット特徴空間でクラスタリングにより支配的クラスタ（正常クラスタ）を特定し、ソース特徴を超球面内にフィッティングしつつターゲット支配的クラスタの特徴と同時整列させる。",
+    "methodEn": "Given a one-class source set and an unlabeled target set containing mostly normal data, the method fits source normal features inside a hypersphere while jointly aligning them with the target's dominant cluster extracted via clustering.",
+    "validation": "異常検知向けの一般的なドメイン適応ベンチマークにおける広範な実験と解析により、提案パラダイムと手法の妥当性および有効性を実証したと報告している。",
+    "validationEn": "Extensive experiments and analyses on standard adaptation benchmarks for anomaly detection are reported to validate both the newly introduced paradigm and the proposed alignment approach.",
+    "discussion": "異常の希少性仮定（ターゲット内の多数派が正常であること）に依存するため、ターゲット領域で異常率が高い場合やドメインシフトにより正常データが複数クラスタへ分裂した場合の挙動、および具体的なベンチマーク名・数値はアブストラクトに記載されていない。",
+    "discussionEn": "The method relies on anomaly scarcity so that normal samples form the dominant target cluster; behavior under high contamination or multi-modal normal clusters, along with specific benchmark names and metrics, are omitted from the abstract.",
+    "abstractJa": "本論文は、教師なし異常検知（UAD）のための初の完全教師なしドメイン適応（UDA）フレームワークを導入する。実世界環境では回避困難なドメインシフトの存在下で、UAD技術の性能は著しく低下する。UDAは二値および多クラス分類においてこの問題の解決に貢献してきたが、そのような戦略はUADでは不良設定（ill-posed）である。これは2つのタスク、すなわちドメイン適応と異常検知の双方が教師なしであるという性質によって説明され得る。本稿では、まず我々が「二重の教師なしの呪い（two-fold unsupervised curse）」と呼ぶこの問題を定式化する。次に、異常が稀であると仮定することで、これまで扱い困難と考えられてきたこの呪いに対する先駆的な解決策を提案する。具体的には、クラスタリング技術を活用してターゲット特徴空間内の支配的なクラスタを特定する。これを正常クラスタとみなし、ソースの正常特徴と整列させる。具体的には、一クラスのソース集合と主に正常データおよび少数の異常から成るラベルなしターゲット集合が与えられたとき、ソース特徴を超球面内にフィッティングさせると同時に、ターゲット集合の支配的クラスタの特徴と整列させる。本論文は、異常検知向けの一般的な適応ベンチマークに関する広範な実験と分析を提供し、新たに導入されたパラダイムと提案アプローチの双方の妥当性を実証している。コードは公開される予定である。",
+    "nextReads": [
+      {
+        "label": "Deep One-Class Classification (Deep SVDD) (2018)",
+        "id": null
+      },
+      {
+        "label": "Domain-Adversarial Training of Neural Networks (2016)",
+        "id": null
+      },
+      {
+        "label": "MADOD: Generalizing OOD Detection to Unseen Domains via G-Invariance Meta-Learning (2024)",
+        "id": "2411.02444v1"
+      }
+    ]
+  },
+  "2502.21012v3": {
+    "titleJa": "FedDyMem：教師なし画像異常検知のための動的メモリおよびメモリ削減を備えた効率的連合学習",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "連合画像異常検知",
+    "taskEn": "Federated Image Anomaly Detection",
+    "proposedMethod": "FedDyMem",
+    "datasets": [],
+    "what": "正常画像のみを持つクライアント間でプライバシー保護・通信効率・特徴分布の不均一性克服を両立する連合教師なし画像異常検知（UAD）のため、モデルパラメータの代わりに重み付き平均で圧縮した動的メモリバンクをやり取りする手法FedDyMemを提案する研究である。",
+    "whatEn": "This paper proposes FedDyMem for federated unsupervised image anomaly detection (UAD), exchanging compressed dynamic memory banks via weighted-average memory reduction and server k-means aggregation instead of full model parameters.",
+    "novel": "著者らは、全モデルパラメータの交換を避けて動的メモリバンクで知識共有を行い、クライアント側のメモリ生成器と距離損失による特徴一貫性向上、プライバシー保護と通信削減を両立する重み付き平均メモリ削減法、およびサーバーでのk-means集約を統合した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in replacing full parameter exchange with reduced dynamic memory banks using local memory generators with metric loss, weighted-average memory reduction against inversion attacks, and k-means server aggregation.",
+    "method": "各クライアントではメモリ生成器と距離損失を用いて正常特徴分布の一貫性を高めつつ動的メモリバンクを更新し、重み付き平均に基づくメモリ削減でサイズ圧縮・再構成攻撃耐性を付与してサーバーへ送信する。サーバーではk-means集約によりグローバルメモリを構築して各クライアントへ配布する（FedDyMem）。",
+    "methodEn": "Local clients update dynamic memory banks using a memory generator and metric loss, compress them via weighted-average memory reduction to lower communication and inversion risks, and synchronize through k-means global memory aggregation on the server.",
+    "validation": "11の公開産業・医用画像データセットから構築した6つの連合UADタスクで評価し、通信コストを削減しながら異常検知および異常局在化性能を一貫して向上させたと報告している。",
+    "validationEn": "Experiments on six federated UAD tasks built from eleven public industrial and medical datasets are reported to consistently improve anomaly detection and localization while reducing communication cost.",
+    "discussion": "11の公開産業・医用データセットの具体名や定量スコア（AUROC等）、および非IID環境でクライアント間の製品・撮影条件が大きく異なる場合のグローバルメモリ適合性についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific dataset names, numerical detection/localization scores, and sensitivity under extreme cross-client modality mismatch are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "教師なし画像異常検知（UAD）は産業および医療分野のアプリケーションにおいて不可欠なプロセスとなっており、そこではモデルはラベル付き異常を必要とせず正常サンプル上で訓練される。しかし、正常画像であっても機微な製品設計、製造情報、あるいは機関固有の母集団特性を含み得るため、実際の展開では中央集権的なデータ収集が困難である。連合UADは有望な分散型ソリューションを提供するが、クライアントが正常な訓練サンプルのみを使用すること、同一タスク内でもクライアント間の特徴分布が高度に不均一であること、そして機微なクライアント情報の露出を抑えつつ通信が効率的でなければならないことから依然として困難である。これらの課題に対処するため、我々は教師なし画像異常検知のための動的メモリとメモリ削減を備えた効率的連合学習手法であるFedDyMemを提案する。モデルパラメータ全体を取り交わす代わりに、FedDyMemは削減された動的メモリバンクを通じてクライアントとサーバー間の知識共有を促進する。ローカルクライアントでは、ローカルモデルを活用してメモリバンクを動的に更新しながら正常サンプルの特徴分布の一貫性を改善するため、メモリ生成器と距離（メトリック）損失が採用される。効率的な通信とデータプライバシーのため、メモリバンクの規模を大幅に縮小する重み付き平均に基づくメモリ削減手法を提案する。この表現は通信オーバーヘッドを削減し、反転攻撃下での再構成忠実度を実証的に低下させる。サーバー上では、k-means集約を通じてグローバルメモリが構築され個々のクライアントへ配布される。11の公開産業および医用データセットから構築された6つの連合UADタスクにおける実験は、FedDyMemが通信コストを削減しながら異常検知と局在化を一貫して改善することを示している。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2022)",
+        "id": null
+      },
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (FedAvg) (2017)",
+        "id": null
+      },
+      {
+        "label": "FedMSE: Semi-supervised federated learning approach for IoT network intrusion detection (2024)",
+        "id": "2410.14121v2"
+      }
+    ]
+  },
+  "2502.20981v3": {
+    "titleJa": "オープンセット教師あり異常検知のための分布プロトタイプ拡散学習",
+    "domain": "general",
+    "setting": "semi_supervised",
+    "task": "オープンセット異常検知",
+    "taskEn": "Open-Set Anomaly Detection",
+    "proposedMethod": "DPDL",
+    "datasets": [],
+    "what": "一部の既知異常サンプルと豊富な正常サンプルから未知の異常も検知するオープンセット教師あり異常検知（OSAD）において、擬似異常生成に偏り正常事前分布を軽視する従来法に対し、学習可能な複数のガウスプロトタイプとシュレーディンガー橋拡散遷移で正常サンプルを緻密に囲い込む手法DPDLを提案する研究である。",
+    "whatEn": "This paper proposes Distribution Prototype Diffusion Learning (DPDL) for Open-set Supervised Anomaly Detection (OSAD), modeling normal priors via learnable Gaussian prototypes, a Schrödinger bridge diffusive transition, and hyperspherical dispersion feature learning.",
+    "novel": "著者らは、擬似異常生成に頼り正常分布の事前構造を見落としていた既存OSAD法に対し、多様な正常サンプルのための複数ガウスプロトタイプ、正常をプロトタイプへ引き寄せ異常を遠ざけるシュレーディンガー橋拡散遷移、および超球面空間での分散特徴学習を統合した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in capturing rich normal priors via learnable multi-Gaussian prototypes, a Schrödinger bridge steering normal samples toward prototypes while repelling anomalies, and hyperspherical dispersion feature learning.",
+    "method": "多様で豊富な正常サンプルのために複数の学習可能ガウスプロトタイプで潜在空間を構築し、正常サンプルをプロトタイプへ拡散遷移させつつ異常サンプルを遠ざけるシュレーディンガー橋を学習するとともに、超球面空間での分散特徴学習でサンプル間分離を強化する（DPDL）。",
+    "methodEn": "DPDL learns multiple Gaussian prototypes for normal priors, trains a Schrödinger bridge to diffuse normal samples toward these prototypes while pushing anomaly samples away, and applies hyperspherical dispersion learning to separate OOD anomalies.",
+    "validation": "9つの公開データセットでの実験により有効性と優位性を実証し、最先端性能を達成したと報告している（データセット名や数値は記載なし）。",
+    "validationEn": "Experiments across 9 public datasets are reported to demonstrate the effectiveness of DPDL and achieve state-of-the-art performance, though dataset names and exact metrics are omitted.",
+    "discussion": "使用された9つの公開データセットの具体名や既知異常サンプル数の設定、およびシュレーディンガー橋に基づく拡散学習の訓練・推論コストはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific dataset names, seen-anomaly shot budgets, and training/inference overhead of Schrödinger bridge diffusion are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "オープンセット教師あり異常検知（OSAD）において、既存手法は観測された異常サンプルの希少性を補うために擬似異常を生成することが多い一方、正常サンプルの重要な事前分布を見落としており、識別境界の有効性が低下している。この問題に対処するため、正常サンプルをコンパクトで識別的な分布空間内に囲い込むことを目指すDistribution Prototype Diffusion Learning（DPDL）手法を提案する。具体的には、豊富で多様な正常サンプルのための潜在表現空間を作成すべく複数の学習可能ガウスプロトタイプを構築し、正常サンプルに対してはこれらのプロトタイプへの拡散的遷移を促進する一方で異常サンプルを遠ざけるシュレーディンガー橋（Schrödinger bridge）を学習する。さらに、サンプル間の分離を強化するため、超球面空間における分散（dispersion）特徴学習法を設計し、これが分布外異常の識別に寄与する。実験結果は提案したDPDLの有効性と優位性を実証しており、9つの公開データセットにおいて最先端性能を達成している。",
+    "nextReads": [
+      {
+        "label": "Deep Weakly-supervised Anomaly Detection (DevNet) (2021)",
+        "id": null
+      },
+      {
+        "label": "Open-Set Supervised Anomaly Detection with One-Class Embedding (2023)",
+        "id": null
+      },
+      {
+        "label": "Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2502.20627v1": {
+    "titleJa": "ゼロタッチネットワークに向けて：6G無線ネットワークのためのクロスレイヤー自動セキュリティソリューション",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "クロスレイヤー侵入検知",
+    "taskEn": "Cross-Layer Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICIDS2017"
+    ],
+    "what": "5Gから6Gへ移行する自律型ゼロタッチネットワーク（ZTN）において、物理層認証（PLA）とクロスレイヤー侵入検知システム（CLIDS）の双方を自動化するため、ドリフト適応型オンライン学習と拡張Successive Halving（SH）ベースAutoMLを用いた自律セキュリティ枠組みを提案する研究である。",
+    "whatEn": "This paper proposes an automated security framework for 5G/6G Zero-Touch Networks targeting Physical Layer Authentication (PLA) and Cross-Layer Intrusion Detection Systems (CLIDS) via drift-adaptive online learning and enhanced Successive Halving AutoML.",
+    "novel": "著者らは、専門知識への依存やモデルドリフトに直面するZTNセキュリティに対し、ドリフト適応型オンライン学習と新規の拡張Successive HalvingベースAutoMLを組み合わせて、複数プロトコル層を横断する最適化されたMLモデルを自動生成できる点を貢献としている。",
+    "novelEn": "The authors frame their contribution as combining drift-adaptive online learning with an enhanced Successive Halving AutoML algorithm to automatically build and update ML models for both PLA and CLIDS under dynamic 6G environments.",
+    "method": "複数のインターネットプロトコル層にわたる物理層認証（PLA）およびクロスレイヤー侵入検知（CLIDS）に対し、動的ネットワーク環境でのモデルドリフトに適応するオンライン学習技術と、改良型Successive Halving（SH）ベースのAutoML手法を用いて最適MLモデルを自動生成・更新する。",
+    "methodEn": "Targeting PLA and CLIDS across protocol layers, the framework uses drift-adaptive online learning and an enhanced Successive Halving AutoML strategy to automatically optimize and update ML security models.",
+    "validation": "公開の無線周波数（RF）フィンガープリンティングデータセットおよびCICIDS2017データセットで実験し、動的で複雑なネットワーク環境下のPLAおよびCLIDSタスクにおいて高い性能を達成したと報告している。",
+    "validationEn": "Experimental results on a public RF fingerprinting dataset and CICIDS2017 are reported to demonstrate high performance on both PLA and CLIDS tasks in dynamic environments.",
+    "discussion": "具体的な評価数値（精度・F1・遅延）やオンライン再最適化時の計算オーバーヘッド、およびAutoMLモデル自体への敵対的攻撃耐性についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific accuracy/F1 metrics, AutoML re-tuning latency overhead, and empirical evaluation of adversarial ML defenses are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "5Gから6Gモバイルネットワークへの移行は、高データレート、超低遅延、および統合技術に対する増大する需要を満たすためにネットワークの自動化を必要としている。近年、人工知能（AI）と機械学習（ML）によって駆動されるゼロタッチネットワーク（ZTN）は、最小限の人的介入でネットワーク運用のライフサイクル全体を自動化するよう設計されており、5G/6Gネットワークの自動化を強化する有望な解決策を提示している。しかし、ZTNは自動化に大きく依存しているため、ZTNの実装は自律的で頑健なサイバーセキュリティソリューションの必要性を生じさせている。AI/MLアルゴリズムはサイバーセキュリティ機構の開発に広く使われているが、多大な専門知識を必要とし、モデルドリフト問題に直面するため、自律的なサイバーセキュリティ対策を開発する上で大きな課題となっている。そこで本論文では、複数のインターネットプロトコル層におけるセキュリティ懸念に対処するため、物理層認証（PLA）およびクロスレイヤー侵入検知システム（CLIDS）を標的とした自動セキュリティフレームワークを提案する。提案フレームワークは、動的ネットワーキング環境向けに最適化されたMLモデルを自動生成すべく、ドリフト適応型オンライン学習技術と新規の拡張Successive Halving（SH）ベース自動ML（AutoML）手法を採用する。実験結果は、提案フレームワークが公開の無線周波数（RF）フィンガープリンティングデータセットおよびカナダサイバーセキュリティ研究所のCICIDS2017データセットにおいて高い性能を達成することを示しており、動的で複雑なネットワーキング環境におけるPLAおよびCLIDSタスクへの対処における有効性を実証している。さらに本論文は、5G/6Gサイバーセキュリティ領域における未解決課題と研究方向性を探求する。このフレームワークは完全自律型で安全な6Gネットワークに向けた大きな前進を示しており、ネットワーク自動化とサイバーセキュリティにおける将来のイノベーションへの道を開くものである。",
+    "nextReads": [
+      {
+        "label": "Enabling AutoML for Zero-Touch Network Security: Use-Case Driven Analysis (2025)",
+        "id": "2502.21286v1"
+      },
+      {
+        "label": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization (CICIDS2017) (2018)",
+        "id": null
+      },
+      {
+        "label": "Concept Drift Adaptation in Network Intrusion Detection: A Survey (2022)",
+        "id": null
+      }
+    ]
+  }
+}

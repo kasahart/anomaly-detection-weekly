@@ -1,0 +1,280 @@
+{
+  "2501.15563v2": {
+    "titleJa": "PCAP-Backdoor：CPS/IoT環境におけるネットワークトラフィック向けバックドアポイズニング生成器",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知の脆弱性評価",
+    "taskEn": "Backdoor Attack Evaluation",
+    "proposedMethod": "PCAP-Backdoor",
+    "datasets": [],
+    "what": "CPSやIoT環境のネットワークトラフィックを監視する深層学習ベース侵入検知システム（IDS）の脆弱性を検証するため、PCAPデータセットに対するバックドアポイズニング攻撃を実現する手法PCAP-Backdoorを提案した研究。",
+    "whatEn": "This paper introduces PCAP-Backdoor, a backdoor poisoning generator for PCAP network traffic datasets to investigate the vulnerability of deep learning-based Intrusion Detection Systems (IDS) in CPS/IoT environments.",
+    "novel": "学習データの1%以下を汚染するだけでモデルにバックドアを埋め込め、さらに学習時には良性トラフィックにトリガーを挿入しながら、推論時にトリガーが存在する悪意あるトラフィックを誤分類させ、既存のバックドア防御手法でも検知が困難であることを示した点を主張している。",
+    "novelEn": "The authors show that poisoning 1% or less of the training set embeds an effective backdoor—even inserting triggers only into benign training traffic to misclassify triggered malicious traffic—and remains difficult to detect with existing defenses.",
+    "method": "生のネットワークパケットキャプチャ（PCAP）データセットに対してバックドアトリガーを注入するPCAP-Backdoorを開発し、深層学習ベースIDSモデルの学習データに少量のトリガー付き良性トラフィックを混入させて攻撃効果を検証する。",
+    "methodEn": "PCAP-Backdoor injects triggers into PCAP network traffic datasets, poisoning a small fraction of benign training samples so that triggered malicious traffic is misclassified by DL-based IDS models at test time.",
+    "validation": "実世界のCPSおよびIoTネットワークトラフィックデータセットでの実験により、学習データ全体の1%以下の汚染で効果的なバックドア埋め込みが可能であり、既存バックドア防御技術を用いても検知が困難であることが示されたと報告されている（具体のデータセット名やASR数値は記載なし）。",
+    "validationEn": "Experiments on real-world CPS and IoT network traffic datasets demonstrate effective backdoor poisoning at <=1% poisoning rates and show that existing backdoor defenses struggle to detect the trigger, though dataset names and numeric metrics are omitted.",
+    "discussion": "アブストラクトには使用した具体的なCPS/IoTデータセット名、対象としたIDSモデル構造および防御手法名、ならびに本研究の攻撃手法に対する新たな対策案の詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify the exact CPS/IoT datasets, target IDS architectures, evaluated backdoor defenses, or proposed countermeasures.",
+    "abstractJa": "接続デバイスの急速な拡大により、それらはサイバー攻撃の主要な標的となっている。これらの脅威に対処するため、深層学習ベースのデータ駆動型侵入検知システム（IDS）は、そのような攻撃を検知・軽減するための強力なツールとして台頭している。これらのIDSはネットワークトラフィックを分析し、潜在的なセキュリティ侵害を示唆し得る異常なパターンや異常を特定する。しかし先行研究により、深層学習モデルは攻撃者がモデルにトリガーを注入してその挙動を操作し、ネットワークトラフィックの誤分類を引き起こすバックドア攻撃に対して脆弱であることが示されている。本論文では、ネットワークトラフィック解析の文脈において、深層学習ベースIDSシステムのバックドア攻撃に対する脆弱性を探究する。我々は、PCAPデータセットに対するバックドアポイズニング攻撃を容易にする新しい技術であるPCAP-Backdoorを導入する。実世界のサイバーフィジカルシステム（CPS）およびモノのインターネット（IoT）ネットワークトラフィックデータセットを用いた実験により、攻撃者は学習データセット全体の1%以下を汚染するだけでモデルに効果的にバックドアを仕掛けられることが実証された。さらに、攻撃者はモデルの学習中に良性トラフィックへトリガーを導入しながら、トリガーが存在するときにバックドア付きモデルに悪意あるトラフィックを誤分類させられることを示す。最後に、既存のバックドア防御技術を用いた場合でも、このトリガーベースのバックドアを検知することが困難であることを強調する。",
+    "nextReads": [
+      {
+        "label": "BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain (2017)",
+        "id": null
+      },
+      {
+        "label": "Backdoor Attacks and Defenses in Deep Learning: A Survey (2020)",
+        "id": null
+      },
+      {
+        "label": "Adversarial Attacks on Deep Learning-Based Network Intrusion Detection Systems (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2501.15434v1": {
+    "titleJa": "頑健な産業用異常検知のための偽陰性ペアの緩和",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "COBRA",
+    "datasets": [],
+    "what": "ラベルなし正常サンプルのみで学習する設定ゆえに敵対的攻撃に脆弱となりやすい異常検知に対し、疑似異常グループと偽陰性ペア（spurious negative pairs）の緩和を組み込んだ対照的敵対的学習手法COBRAを提案した研究。",
+    "whatEn": "This paper proposes COBRA to improve adversarial robustness in unsupervised anomaly detection by generating pseudo-anomalies from normal data and mitigating spurious negative pairs in contrastive adversarial training.",
+    "novel": "ラベルなしで対照損失を用いた敵対的学習を行う際、本来近づけるべきサンプル同士を引き離してしまう「偽陰性ペア」がグループ間敵対的摂動の方向を誤らせることを指摘し、反対ペア（opposite pairs）を定義して引き離すことでグループ間摂動を強化した点を主張している。",
+    "novelEn": "The authors identify that spurious negative pairs misguide inter-group adversarial perturbations in contrastive AD training, and claim novelty in defining opposite pairs to pull apart while crafting pseudo-anomalies from normal samples.",
+    "method": "正常グループのサンプルから疑似異常グループを作成したうえで対照損失による敵対的学習を行い、さらに偽陰性ペアの影響を抑えるために対照とすべき「反対ペア」を定義して敵対的に引き離すことで正常分布と異常分布のマージンを最大化する。",
+    "methodEn": "COBRA constructs a pseudo-anomaly group from normal samples, performs adversarial training with a contrastive objective, and defines opposite pairs to adversarially separate while suppressing spurious negative pairs.",
+    "validation": "複数の困難なベンチマークデータセットにおいてクリーン環境および敵対的環境の双方で優れた性能を示し、敵対的環境下の頑健検知性能を26.1%改善したと報告されている（具体のデータセット名は記載なし）。",
+    "validationEn": "Experiments across challenging benchmark datasets report superior performance in both clean and adversarial settings, achieving a 26.1% improvement in robust detection, though specific dataset names are not stated in the abstract.",
+    "discussion": "アブストラクトには評価対象となった具体的なデータセット名や攻撃条件（摂動半径・攻撃手法）、および疑似異常生成の設計詳細・計算コストの制約は記載されていない。",
+    "discussionEn": "The abstract does not list specific benchmark datasets, adversarial attack threat models (e.g., perturbation budget), or computational overhead of adversarial contrastive training.",
+    "abstractJa": "異常検知（AD）における顕著な進歩にもかかわらず、敵対的攻撃に対する既存検知手法の頑健性は依然として課題であり、自動運転などの重要な実世界応用における信頼性を損なっている。この問題は主に、学習データがラベルなし正常サンプルのグループに限定されるというADの設定に起因しており、テスト時の敵対的異常サンプルに対して検知器が脆弱になる。さらに、防御策としての敵対的学習を実装する際には、ラベルにアクセスせずに効果的な目的関数を定式化することなどの困難が伴う。ADにおける敵対的学習の理想的な目的関数は、正常分布と異常分布の間のマージンを最大化するため、正常グループと異常グループの内部および双方の間で強い摂動を促進すべきである。これらの問題に対処するため、まず正常グループのサンプルから派生した疑似異常グループを作成することを提案する。次に、対照損失を用いた敵対的学習がグループ間およびグループ内の双方の摂動を生み出すため理想的な目的関数となり得ることを示す。しかし、偽陰性ペア（spurious negative pairs）が頑健なADの達成において従来の対照損失を損なうことに気づいた。偽陰性ペアとは、近くにマッピングされるべきであるにもかかわらず誤って引き離されてしまうペアである。これらのペアはノイズを導入し、グループ間敵対的摂動の方向を誤らせる。偽陰性ペアの影響を克服するため、反対ペア（opposite pairs）を定義し、それらを敵対的に引き離すことでグループ間摂動を強化する。実験結果から、クリーンシナリオおよび敵対的シナリオの双方において我々の優れた性能が実証され、様々な困難なベンチマークデータセットにわたって頑健な検知で26.1%の改善を達成した。本研究の実装は https://github.com/rohban-lab/COBRA で公開されている。",
+    "nextReads": [
+      {
+        "label": "Adversarially Robust Out-of-Distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "CSI: Novelty Detection via Contrastive Learning on Distributionally Shifted Instances (2020)",
+        "id": null
+      },
+      {
+        "label": "Supervised Contrastive Learning (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2501.15365v1": {
+    "titleJa": "多変量IoTトラフィックデータにおける異常検知のための転移学習フレームワーク",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Unsupervised Source- and Target-Unlabeled Transfer Learning Framework",
+    "datasets": [],
+    "what": "ネットワークトラフィックや多変量時系列データにおけるラベル付きデータの不足に対処するため、ソースドメイン・ターゲットドメインの双方でラベルなしデータのみを用いる転移学習ベースの異常検知フレームワークを提案した研究。",
+    "whatEn": "This paper proposes a transfer learning framework for anomaly detection in multivariate IoT network traffic time-series data that requires no labeled data in either the source or target domain.",
+    "novel": "従来の教師なし転移学習手法が依然としてターゲットドメインの少量のラベル付きデータに依存していた点に対し、ソース・ターゲットのどちらにもラベルデータを一切必要とせずにターゲットドメインの異常を特定できる点を主張している。",
+    "novelEn": "Unlike existing unsupervised transfer learning methods that still rely on small amounts of labeled target-domain data, the authors claim novelty in requiring zero labeled data in both source and target domains.",
+    "method": "ソースドメインのラベルなし多変量時系列データから獲得した知識を、完全にラベルなしのターゲットドメインへ転移させることで、IoTトラフィック内の異常パターンを検知する転移学習ベースモデルを構築する。",
+    "methodEn": "The framework transfers representations learned from unlabeled multivariate time-series data in a source domain to detect anomalies in a completely unlabeled target domain.",
+    "validation": "新しい侵入検知データセットを用いた実証評価により、完全にラベルなしのターゲットドメインにおける異常の正確な特定において既存手法を上回る性能を示したと報告されている（具体のデータセット名や定量数値は記載なし）。",
+    "validationEn": "Empirical evaluations on novel intrusion detection datasets reportedly show the model outperforms existing techniques in an entirely unlabeled target domain, though specific dataset names and metrics are omitted.",
+    "discussion": "アブストラクトには使用した具体的な転移元・転移先アーキテクチャや損失関数、評価データセット名、およびソースとターゲット間のドメインギャップが大きい場合の制約については記載されていない。",
+    "discussionEn": "The abstract does not detail the neural architecture, domain adaptation mechanism, dataset names, or limitations under large source-to-target distribution shifts.",
+    "abstractJa": "近年、急速な技術進歩とインターネットアクセスの拡大により、ネットワークトラフィックおよび時系列データ内の異常が大幅に増加している。これらの不規則性を迅速に検知することは、サービス品質の確保、金銭的損失の防止、および堅牢なセキュリティ基準の維持において極めて重要である。機械学習アルゴリズムは異常検知で高い精度を達成する有望性を示しているものの、その性能は学習データの特定条件によって制約されることが多い。この分野における根強い課題は、時系列データセットにおける異常検知用ラベル付きデータの不足である。この制約は、従来の機械学習モデルと高度な深層学習モデルの双方の学習効率を妨げている。これに対処するため、ソースドメインからのラベルなしデータを活用してラベルなしのターゲットドメイン内の異常を特定する教師なし転移学習が実行可能な解決策として浮上している。しかし、多くの既存アプローチは依然としてターゲットドメインの少量のラベル付きデータに依存している。これらの制約を克服するため、我々は多変量時系列データセットにおける異常検知のための転移学習ベースモデルを提案する。従来手法とは異なり、我々のアプローチはソースドメインおよびターゲットドメインのいずれにおいてもラベル付きデータを必要としない。新しい侵入検知データセットにおける実証評価により、完全にラベルなしのターゲットドメイン内の異常を正確に特定する上で、我々のモデルが既存技術を上回ることが実証された。",
+    "nextReads": [
+      {
+        "label": "Unsupervised Domain Adaptation for Time Series Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Time Series Domain Adaptation via Sparse Associative Structure Alignment (2021)",
+        "id": null
+      },
+      {
+        "label": "Deep Anomaly Detection for Network Traffic: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2501.15290v1": {
+    "titleJa": "RAGベースLLMを用いた高度なリアルタイム詐欺検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "RAG-Based Real-Time Fraud Detection System",
+    "datasets": [
+      "Synthetic Call Recordings (100 calls)"
+    ],
+    "what": "詐欺電話やなりすましを防ぐため、通話のリアルタイム文字起こしに対して検索拡張生成（RAG）ベースのLLMで継続更新可能なポリシーチェックと2段階本人確認を行うリアルタイム詐欺検知機構を提案した研究。",
+    "whatEn": "This paper introduces a real-time fraud detection mechanism for phone scams and user impersonation using Retrieval-Augmented Generation (RAG) LLMs for live transcript policy checking and two-step caller verification.",
+    "novel": "モデル全体を再学習せずに継続的にポリシーを更新できるRAGベースのリアルタイム個人情報要求チェック機能と、2段階認証によるリアルタイムなりすましチェックの2側面を統合した点を主張している。",
+    "novelEn": "The authors highlight combining continuously updatable, retraining-free RAG policy verification over live call transcriptions with a two-step real-time user impersonation check.",
+    "method": "電話通話をリアルタイムで文字起こししてRAGベースモデルで発信者が個人情報を要求していないか照合する継続更新型ポリシーチェックと、発信者の身元を確認する2段階認証によるリアルタイムなりすましチェックを組み合わせる。",
+    "methodEn": "The system transcribes phone calls in real time, queries a RAG-based LLM against updatable policies to detect solicitation of private information, and runs a two-step verification workflow to catch user impersonation.",
+    "validation": "100件の合成通話録音を用いた検証で精度97.98%、F1スコア97.44%を達成し、最先端手法を上回ったと報告されている。",
+    "validationEn": "Validated on 100 synthetic call recordings, the RAG-based approach reportedly achieves 97.98% accuracy and 97.44% F1-score, outperforming state-of-the-art methods.",
+    "discussion": "検証データが100件の合成通話録音に限られており、実世界の多様な通話雑音・方言・リアルタイム文字起こし誤りに対する頑健性や、LLM・RAG呼び出しのエンドツーエンド遅延の詳細はアブストラクトに記載されていない（推測含む）。",
+    "discussionEn": "Evaluation is limited to 100 synthetic call recordings; robustness to real-world speech recognition noise, diverse scam tactics, and end-to-end streaming latency are not reported in the abstract (partly inferred).",
+    "abstractJa": "人工知能は現代社会において諸刃の剣となっており、恩恵であると同時に災いともなっている。AIは個人に力を与える一方で、悪意ある行為者が詐欺電話やユーザーなりすましなどの詐欺を実行することも可能にする。この増大する脅威は、個人を保護するための頑健なシステムを必要としている。本論文では、この課題に2つの側面から対処するため、検索拡張生成（RAG）技術を用いた新しいリアルタイム詐欺検知機構を導入する。第1に、我々のシステムは電話通話をリアルタイムで文字起こしし、RAGベースモデルを用いて発信者が個人情報を要求していないかを検証する継続的に更新可能なポリシーチェック機能を組み込んでおり、これにより会話の透明性と真正性を確保する。第2に、発信者の身元を確認するための2段階認証プロセスを備えたリアルタイムのユーザーなりすましチェックを実装し、説明責任を保証する。我々のシステムの重要な革新は、モデル全体を再学習することなくポリシーを更新できる能力にあり、これにより適応性が向上する。合成通話録音を用いてRAGベースアプローチを検証した結果、100件の通話で精度97.98%、F1スコア97.44%を達成し、最先端手法を上回った。この頑健で柔軟な詐欺検知システムは、実世界へのデプロイに十分適している。",
+    "nextReads": [
+      {
+        "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models for Fraud Detection: A Survey (2024)",
+        "id": null
+      },
+      {
+        "label": "Real-Time Voice Scam and Vishing Detection Using NLP (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2501.15271v1": {
+    "titleJa": "ゼロショットで圧倒する：敵対的に頑健な新規性検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "新規性検知",
+    "taskEn": "Novelty Detection",
+    "proposedMethod": "ZARND",
+    "datasets": [],
+    "what": "敵対的攻撃下で性能が低下しやすい既存の新規性検知（ND）手法の弱点を克服するため、ImageNetで事前学習された頑健なモデルの特徴表現と最近傍法（k-NN）を組み合わせた学習不要（論文ではゼロショットと呼称）の新規性検知手法ZARNDを提案した研究。",
+    "whatEn": "This paper proposes ZARND, an adversarially robust novelty detection method that combines k-nearest-neighbor (k-NN) scoring with robust feature representations from models pretrained on ImageNet.",
+    "novel": "対象データセットでの追加学習を行わず（ゼロショット／学習不要）、ImageNet事前学習済みモデル由来の頑健な特徴量とk-NNアルゴリズムを組み合わせるだけで、標準条件および敵対的条件下の双方で既存最先端手法を大きく上回る性能・頑健性を達成できる点を主張している。",
+    "novelEn": "The authors claim that pairing k-NN with robust pretrained ImageNet features without target-domain fine-tuning sets a new standard for novelty detection performance and robustness, particularly under adversarial attacks.",
+    "method": "ImageNet上で事前学習された（敵対的に頑健な）モデルから特徴量を抽出し、追加学習やファインチューニングを行わずに最近傍探索（k-NN）アルゴリズムを用いて新規性検知を行う。",
+    "methodEn": "ZARND extracts robust features from models pretrained on ImageNet and applies a k-nearest-neighbors (k-NN) algorithm for novelty scoring without additional training.",
+    "validation": "各種ベンチマークを用いた実験により、特に敵対的条件下において現在の最先端手法を大きく上回る性能を示したと報告されている（具体のデータセット名やAUROC等の数値は記載なし）。",
+    "validationEn": "Experimental results across benchmarks show ZARND significantly outperforms state-of-the-art methods, especially under adversarial conditions, though specific dataset names and numeric scores are not listed in the abstract.",
+    "discussion": "アブストラクトには、使用した事前学習済み頑健モデルの具体名、評価したベンチマークおよび敵対的攻撃手法の名称、ならびにk-NN探索のメモリ・推論計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not identify the exact pretrained ImageNet models, benchmark datasets, adversarial attack configurations, or memory/runtime costs of k-NN retrieval.",
+    "abstractJa": "新規性検知（ND）は、モデルの推論時に新しいデータや未知のデータを特定することで機械学習において重要な役割を果たしている。この能力は、自動化システムの安全で信頼性の高い運用にとって特に重要である。この分野の進歩にもかかわらず、既存技術は敵対的攻撃を受けた際にその性能を維持できないことが多い。我々の研究は、最近傍アルゴリズムの長所とImageNetで事前学習されたモデルから得られる頑健な特徴量とを結び付けることでこのギャップに対処する。我々はNDアルゴリズムの頑健性と性能を向上させることに焦点を当てる。実験結果は、特に敵対的条件下において、我々のアプローチが様々なベンチマークで現在の最先端手法を大幅に上回ることを実証している。頑健な事前学習済み特徴量をk-NNアルゴリズムに組み込むことで、頑健なNDの分野における性能と頑健性の新たな基準を打ち立てる。本研究は、機械学習システムを敵対的脆弱性に対して強化することを目指す新たな研究の道を開くものである。実装は https://github.com/rohban-lab/ZARND で公開されている。",
+    "nextReads": [
+      {
+        "label": "Out-of-Distribution Detection with Deep Nearest Neighbors (2022)",
+        "id": null
+      },
+      {
+        "label": "Adversarially Robust ImageNet Models Transfer Better (2020)",
+        "id": null
+      },
+      {
+        "label": "Adversarial Robustness in Novelty and Out-of-Distribution Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2501.15266v1": {
+    "titleJa": "IIoTネットワークにおける強化型侵入検知：オートエンコーダベース特徴学習を用いた軽量アプローチ",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "Autoencoder Feature Reduction + Decision Tree IDS",
+    "datasets": [
+      "Edge-IIoTset"
+    ],
+    "what": "クラス不均衡と多クラス分類が課題となる産業用IoT（IIoT）ネットワークの侵入検知において、オートエンコーダによる次元削減と軽量な決定木モデルを組み合わせ、Jetson Nano上での高速推論を実現した研究。",
+    "whatEn": "This study combines autoencoder-based dimensionality reduction with a lightweight Decision Tree classifier to address class imbalance and multi-class intrusion detection in IIoT networks, deploying the model on a Jetson Nano.",
+    "novel": "オートエンコーダによる特徴次元削減を含む6つの工夫で不均衡・多クラスIIoTデータでの検知精度を高めつつ、Jetson Nano実機へのデプロイとサブミリ秒推論を初めて実証した点を主張している。",
+    "novelEn": "The authors claim novelty in applying six enhancements including autoencoder feature reduction for imbalanced multi-class IIoT data and being the first to deploy the resulting lightweight model on a Jetson Nano with sub-millisecond inference.",
+    "method": "オートエンコーダを用いてIIoTトラフィックの特徴量を次元削減し特徴学習を強化したうえで、リソース制約のあるエッジデバイス向けに軽量な決定木（Decision Tree）モデルで2値分類および多クラス分類を行う。",
+    "methodEn": "An autoencoder performs dimensionality reduction to enhance feature representations, followed by a lightweight Decision Tree model for binary and multi-class intrusion classification on edge hardware.",
+    "validation": "Edge-IIoTsetデータセットでF1スコアおよび精度99.94%を達成し、Jetson Nano上で2値分類0.185 ms、多クラス分類0.187 msという極めて高速な推論時間を記録したと報告されている。",
+    "validationEn": "The Decision Tree model achieves 99.94% F1-score and accuracy on Edge-IIoTset and runs on a Jetson Nano with inference times of 0.185 ms (binary) and 0.187 ms (multi-class).",
+    "discussion": "教師あり多クラス分類モデル（決定木）による既知攻撃の分類評価が中心であり、未知攻撃（ゼロデイ攻撃）への汎化性やオートエンコーダ以外の6つのアプローチの詳細はアブストラクトに記載されていない。",
+    "discussionEn": "The abstract evaluates supervised classification on Edge-IIoTset without detailing all six enhancement techniques or testing generalization to unseen zero-day attacks.",
+    "abstractJa": "産業用モノのインターネット（IIoT）の急速な拡大は、デジタル技術と相互接続された産業システムを大幅に発展させ、成長の大きな機会を生み出している。しかし、この成長はサイバー攻撃のリスクも高めており、IIoTネットワークを保護するための堅牢なセキュリティ対策が求められている。侵入検知システム（IDS）は、異常なネットワーク挙動や悪意ある活動を特定・防止するために不可欠である。機械学習（ML）ベースIDSソリューションの可能性にもかかわらず、既存モデルはクラス不均衡および多クラスIIoTデータセットに課題を抱えることが多く、検知精度の低下を招いている。本研究は、特徴学習と全体的な検知精度を向上させるための次元削減用オートエンコーダの活用を含む6つの革新的なアプローチを実装することで、これらの課題に直接対処する。提案した決定木モデルは、Edge-IIoTsetデータセットにおいて99.94%という卓越したF1スコアと精度を達成した。さらに、リソースに制約のあるエッジデバイスでのデプロイ可能性を確保するため、軽量なモデル設計を優先した。特筆すべきことに、我々は初めてモデルをJetson Nanoにデプロイし、2値分類で0.185 ms、多クラス分類で0.187 msの推論時間を達成した。これらの結果は、我々のアプローチの新規性と堅牢性を強調しており、不均衡かつ多クラスのIIoTデータセットがもたらす課題に対する実践的で効率的な解決策を提供し、ネットワーク侵入の検知と防止を強化するものである。",
+    "nextReads": [
+      {
+        "label": "Edge-IIoTset: A New Comprehensive Realistic Cyber Security Dataset of IoT and IIoT Applications (2022)",
+        "id": null
+      },
+      {
+        "label": "Lightweight Intrusion Detection Systems for Edge and IoT Devices: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Autoencoder-Based Feature Extraction for Network Intrusion Detection (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2501.15265v1": {
+    "titleJa": "一般化双曲過程を用いたカーネルベース異常検知",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Generalized Hyperbolic (GH) Kernel for KDE and OCSVM",
+    "datasets": [],
+    "what": "ガウス分布の仮定から逸脱する非対称性・裾の重さ（heavy tails）・尖度を持つデータに対応するため、一般化双曲（GH）過程に基づくカーネル関数を定式化し、カーネル密度推定（KDE）および1クラスSVM（OCSVM）に統合した異常検知手法を提案した研究。",
+    "whatEn": "This paper proposes a Generalized Hyperbolic (GH)-based kernel function and integrates it into Kernel Density Estimation (KDE) and One-Class Support Vector Machines (OCSVM) to detect anomalies in skewed, heavy-tailed, or non-Gaussian data.",
+    "novel": "歪度・裾の重さ・尖度を柔軟にモデル化できる一般化双曲（GH）分布をカーネルベース手法に組み込み、そのGHベースカーネルの正定値性（positive semi-definiteness）と一致性を理論的に証明した点を主張している。",
+    "novelEn": "The authors claim novelty in deriving a GH-based kernel function for KDE and OCSVM to capture skewness, heavy tails, and kurtosis, and proving its positive semi-definiteness and consistency.",
+    "method": "一般化双曲（GH）過程から導出した正定値カーネル関数を構築し、非パラメトリックなカーネル密度推定（KDE）および1クラスサポートベクターマシン（OCSVM）の異常検知フレームワークに組み込む。",
+    "methodEn": "A GH-based kernel function with proven positive semi-definiteness and consistency is formulated and embedded within KDE and OCSVM anomaly detection frameworks.",
+    "validation": "合成データセットおよび実世界データセットでの実証評価により、裾が重い分布や非対称・不均衡な分布を含むシナリオで検知性能が向上することが示されたと報告されている（具体のデータセット名や数値は記載なし）。",
+    "validationEn": "Empirical evaluation on synthetic and real-world datasets shows improved anomaly detection performance on heavy-tailed, asymmetric, and imbalanced distributions, though dataset names and numeric scores are not reported.",
+    "discussion": "アブストラクトには評価に用いた具体的なデータセットや比較カーネル（RBFカーネル等）との数値比較、およびGH分布パラメータ推定の計算負荷や高次元データでの制約は記載されていない。",
+    "discussionEn": "The abstract does not name the evaluated datasets, provide quantitative gains over standard kernels (e.g., RBF), or discuss parameter-tuning complexity in high dimensions.",
+    "abstractJa": "一般化双曲（GH）過程をカーネルベース手法に統合することにより、異常検知への新しいアプローチを提示する。歪度、裾の重さ（heavy tails）、および尖度をモデル化する柔軟性で知られるGH分布は、ガウス分布の仮定から逸脱するデータ中の複雑なパターンを捉えるのに役立つ。我々はGHベースのカーネル関数を提案し、それをカーネル密度推定（KDE）および1クラスサポートベクターマシン（OCSVM）内で活用して異常検知フレームワークを構築した。理論的解析により、GHベースカーネルの半正定値性および一致性が確認され、機械学習応用への適合性が保証された。合成データセットおよび実世界データセットにおける実証評価により、裾の重い分布や非対称または不均衡な分布を含むシナリオにおいて、提案手法が検知性能を向上させることが示された。https://github.com/paulinebourigault/GHKernelAnomalyDetect",
+    "nextReads": [
+      {
+        "label": "Estimating the Support of a High-Dimensional Distribution (OCSVM) (2001)",
+        "id": null
+      },
+      {
+        "label": "Robust Kernel Density Estimation for Anomaly Detection (2014)",
+        "id": null
+      },
+      {
+        "label": "The Generalized Hyperbolic Distribution and Its Applications (1977)",
+        "id": null
+      }
+    ]
+  },
+  "2501.15211v2": {
+    "titleJa": "「他山の石、以て玉を攻むべし」：クロスドメイン異常注入によるゼロショット異常画像合成",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常画像合成",
+    "taskEn": "Anomaly Image Synthesis",
+    "proposedMethod": "Cross-domain Anomaly Injection (CAI) / CAI-guided Diffusion",
+    "datasets": [
+      "Domain-agnostic Anomaly Dataset"
+    ],
+    "what": "対象ドメインの実異常が極めて希少な産業用画像異常検知（IAD）において、他ドメインの豊富な実異常パターンを直接注入して学習不要かつリアルな疑似異常画像を生成するゼロショット異常合成（ZSAS）パラダイムを提案した研究。",
+    "whatEn": "This paper proposes a training-free zero-shot anomaly image synthesis (ZSAS) paradigm for industrial anomaly detection based on Cross-domain Anomaly Injection (CAI), a Domain-agnostic Anomaly Dataset, and a CAI-guided Diffusion Mechanism.",
+    "novel": "特定ドメインの異常は希少でも他ドメインの実異常は豊富で直接利用可能であるという点に着目し、学習不要なCross-domain Anomaly Injection（CAI）、初のドメイン非依存異常データセットの構築、および無限の合成を可能にするCAIガイド付き拡散機構の3点を主張している。",
+    "novelEn": "Exploiting abundant real anomalies from external domains, the authors claim three contributions: training-free Cross-domain Anomaly Injection (CAI), the first Domain-agnostic Anomaly Dataset, and a CAI-guided Diffusion Mechanism for unlimited synthesis.",
+    "method": "構築したドメイン非依存異常データセットから取得した他ドメインの実異常を対象画像へ学習不要で直接注入するCAIを行い、さらにリアルな異常の数上限を突破するためCAIガイド付き拡散モデルによって無制限の異常画像合成を行う。",
+    "methodEn": "CAI injects real anomaly patterns from a newly curated Domain-agnostic Anomaly Dataset directly into target images without training, and a CAI-guided Diffusion Mechanism further enables unlimited synthetic anomaly generation.",
+    "validation": "既存のゼロショット異常合成（ZSAS）手法との直接比較（head-to-head comparison）により、産業用異常検知における優れた性能と実用性が実証されたと報告されている（具体的な下流IADベンチマーク名や数値は記載なし）。",
+    "validationEn": "Head-to-head comparisons against existing ZSAS solutions reportedly demonstrate superior industrial anomaly detection performance, though specific downstream benchmark names and numeric scores are omitted from the abstract.",
+    "discussion": "アブストラクトには、他ドメイン異常の転用が困難な特殊検査対象（例：微細な論理欠陥や特定材質特有の欠陥）に対する制約、下流IADデータセット名、および拡散モデル利用時の生成コストは記載されていない。",
+    "discussionEn": "The abstract does not specify downstream IAD benchmark scores, diffusion generation cost, or limitations when target defects are logical/structural rather than transferable cross-domain textures.",
+    "abstractJa": "産業用画像異常検知（IAD）は大きな価値を持つ極めて重要なトピックである。異常の性質上、特定の現代産業ドメインにおける実際の異常（すなわちドメイン固有異常）は通常、収集が困難なほど希少であり、これがIADを大きく阻害している。そのため、ドメイン固有の異常を一切用いずに疑似異常画像を合成するゼロショット異常合成（ZSAS）が、IADにとって不可欠な技術として台頭している。しかし、既存の解決策は本物らしい疑似異常を合成できないか、あるいは煩雑な学習を必要とするかのいずれかである。そこで我々はZSASに焦点を当て、本物らしさと学習不要（training-free）の双方を実現できるまったく新しいパラダイムを提案する。これは、ドメイン固有の異常は希少であるものの、他のドメインからの実際の異常（すなわちクロスドメイン異常）は実際には豊富でありZSASに直接適用可能であるという、長らく無視されてきた事実に基づいている。具体的には、我々の新しいZSASパラダイムは3つの側面から貢献を行う。第1に、クロスドメイン異常を直接活用して学習不要な形で極めて本物らしいZSASを可能にするCross-domain Anomaly Injection（CAI）という新規手法を提案する。第2に、CAIに十分なクロスドメイン異常を供給するため、我々の知る限り初のDomain-agnostic Anomaly Datasetを構築し、ZSASに豊富な実異常パターンを提供する。第3に、実異常の数量制限をさらに打ち破り無制限の異常合成を可能にするCAIガイド付き拡散機構を提案する。既存のZSASソリューションとの直接比較により、IADに対する我々のパラダイムの優れた性能が裏付けられ、効果的かつ実用的なZSASソリューションであることが実証された。",
+    "nextReads": [
+      {
+        "label": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model (2024)",
+        "id": null
+      },
+      {
+        "label": "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization (2021)",
+        "id": null
+      },
+      {
+        "label": "DRAEM — A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      }
+    ]
+  }
+}

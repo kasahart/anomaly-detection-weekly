@@ -1,0 +1,283 @@
+{
+  "2406.07487v3": {
+    "titleJa": "GLAD：教師なし異常検知のための大域的・局所的適応型拡散モデルによる再構成の改善",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "外観検査・異常検知",
+    "taskEn": "Unsupervised Anomaly Detection",
+    "proposedMethod": "GLAD (Global and Local Adaptive Diffusion Model)",
+    "datasets": [
+      "MVTec-AD",
+      "MPDD",
+      "VisA",
+      "PCB-Bank"
+    ],
+    "what": "拡散モデルによる教師なし画像異常検知において、サンプルごとの異常規模に応じた適応的なデノイジングステップ予測と、異常領域の標準ガウス仮定からの逸脱を扱う合成異常学習・空間適応特徴融合を組み合わせた手法GLADを提案している。",
+    "whatEn": "Proposes GLAD, a global and local adaptive diffusion model for unsupervised image anomaly detection that predicts per-sample denoising steps and combines synthetic anomaly training with spatial-adaptive feature fusion.",
+    "novel": "著者らは、すべてのテスト画像に同一のステップ数と標準ガウス雑音仮定を適用していた従来手法の限界に対し、画像内容と拡散モデルの事前知識の差からサンプル固有のデノイジングステップを予測する大域的適応、および合成異常学習と推論時の空間適応特徴融合による局所的適応を新規性として主張している。",
+    "novelEn": "The authors claim novelty in global adaptation (predicting per-sample denoising steps from image-prior discrepancies) and local adaptation (training with synthetic anomalies to relax the standard Gaussian noise limit plus spatial-adaptive feature fusion at inference).",
+    "method": "大域的視点では、入力画像と拡散モデルから抽出した事前知識の差を評価して各サンプルに最適なデノイジングステップを予測する。局所的視点では、学習時に合成異常サンプルを導入して異常領域の予測ノイズが標準ガウス分布を超える制約を打破し、推論時に空間適応型特徴融合スキームで正常情報を保持したまま異常を除去・再構成する。",
+    "methodEn": "Globally predicts a sample-specific denoising step based on the discrepancy between image content and diffusion priors; locally incorporates synthetic abnormal samples during training and spatial-adaptive feature fusion during inference to achieve anomaly-free reconstruction while preserving normal details.",
+    "validation": "MVTec-AD、MPDD、VisAの3つの主要ベンチマークに加え、統合構築したプリント基板データセットPCB-Bankで広範な実験を行い、提案手法の有効性を実証したと報告している（具体的な数値指標はアブストラクトに記載なし）。",
+    "validationEn": "Conducts extensive experiments on MVTec-AD, MPDD, VisA, and an integrated printed circuit board dataset (PCB-Bank), demonstrating effectiveness (specific numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。合成異常の生成方法に対する感度や、サンプルごとのステップ予測・拡散サンプリングに伴う推論計算時間についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, sensitivity to synthetic anomaly generation design, or inference latency overhead.",
+    "abstractJa": "拡散モデルは教師なし異常検知タスクにおいて優れた性能を示している。正常データのみで学習されるため、拡散モデルは一定のノイズを加えたテスト画像に対してその正常な対照画像を再構成する傾向がある。しかし、これらの手法はすべての潜在的な異常を等しく扱っており、2つの主要な問題を引き起こす可能性がある。大域的な視点からは、異なる異常を持つ画像を再構成する難易度は均一ではない。したがって、すべてのサンプルに同じ設定を利用する代わりに、画像の内容と拡散モデルから抽出された事前知識との差を評価することで、各サンプルに対して特定のデノイジングステップを予測することを提案する。局所的な視点からは、同じ画像内であっても異常領域の再構成は正常領域とは異なる。理論的に拡散モデルは各ステップで通常標準ガウス分布に従うノイズを予測する。しかし、異常とその潜在的な正常対照との違いにより、異常領域で予測されるノイズは必然的に標準ガウス分布から逸脱する。この目的のため、拡散モデルが標準ガウス分布の限界を突破することを促すべく学習時に合成異常サンプルを導入することを提案し、推論時には空間適応型特徴融合（spatial-adaptive feature fusion）スキームを利用する。上記の改良により、我々は教師なし異常検知のための大域的・局所的適応型拡散モデル（GLADと略称）を提案する。これは魅力的な柔軟性を導入し、可能な限り多くの正常情報を保持しながら異常のない再構成を達成する。広く使用されている3つの異常検知データセット（MVTec-AD、MPDD、およびVisA）と我々が統合したプリント基板データセット（PCB-Bank）において広範な実験を実施し、提案手法の有効性を示した。",
+    "nextReads": [
+      {
+        "label": "DiffusionAD: Norm-guided One-step Denoising Diffusion for Anomaly Detection (2023)",
+        "id": "2303.08730"
+      },
+      {
+        "label": "DiAD: A Diffusion-based Framework for Multi-class Anomaly Detection (2023)",
+        "id": "2312.06607"
+      },
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": "2108.07610"
+      }
+    ]
+  },
+  "2406.07333v1": {
+    "titleJa": "効率的なゼロショットテクスチャ異常検知のための大域正則化近傍回帰",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "外観検査・ゼロショット異常検知",
+    "taskEn": "Zero-Shot Texture Anomaly Detection",
+    "proposedMethod": "GRNR (Global-Regularized Neighborhood Regression)",
+    "datasets": [],
+    "what": "学習データや学習コストを一切必要とせず、テスト対象のテクスチャ画像自身から抽出した局所近傍事前知識と大域正常性事前知識に基づく自己再構成回帰によって、任意のテクスチャ表面でゼロショット異常検知を行う手法GRNRを提案している。",
+    "whatEn": "Proposes Global-Regularized Neighborhood Regression (GRNR), a zero-shot texture anomaly detection method that requires zero training data by performing self-reconstructive regression using local neighborhood and global normality priors extracted directly from the test image.",
+    "novel": "著者らは、人間の視覚認知に着想を得て学習データを一切使わずにテスト画像単体から局所近傍事前知識と大域正常性事前知識を抽出し、大域正常性で正則化された局所近傍自己再構成回帰を行う点、および多くの学習を要する既存バニラ手法さえ上回る開集合テクスチャ欠陥検出能力を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a training-free zero-shot method that extracts both local neighborhood and global normality priors directly from a test image for self-reconstructive regression, even surpassing trained vanilla approaches on open-set texture defect detection.",
+    "method": "テスト対象テクスチャ画像から直接、類似した局所領域に基づく「局所近傍事前知識」と典型的正常パターンを反映する「大域正常性事前知識」の2つの内在サポートを抽出し、大域正常性事前知識で正則化しながら局所近傍変換によってクエリ領域を自己再構成回帰して正常性を保持した再構成誤差から異常を検知する。",
+    "methodEn": "Extracts local neighborhood priors and global normality priors directly from the query texture image, then performs self-reconstructive regression via local neighbor transformation regularized by global normality priors to detect deviations.",
+    "validation": "多様な産業シナリオにわたる8つのベンチマークデータセットで検証し、学習データなしで優れた検知性能を発揮し、開集合テクスチャ欠陥検出において大量の学習を要する既存バニラ手法を上回ることさえあると報告している（具体的なデータセット名や数値は記載なし）。",
+    "validationEn": "Validated across eight industrial benchmark datasets, demonstrating superior zero-shot open-set texture defect detection performance that can surpass trained vanilla baselines (specific dataset names and metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。ただし推測として、テスト画像内の自己類似性・大域正常性事前知識に依存する設計上、画像の大半を異常が占める場合や非テクスチャ系（構造物体）への適用性はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, relying on intra-image local and global normality priors assumes normal patterns dominate the test texture image and focuses on textured surfaces rather than structural objects.",
+    "abstractJa": "テクスチャ表面の異常検知は産業現場において幅広い応用が見られる。しかし、既存手法の多くはモデル学習のために大量のサンプルを収集する必要がある。さらに、それらは主に閉集合（close-set）検知枠組みの中で動作するため、学習データセットを超えた異常を特定する能力が制限される。これらの課題に取り組むため、本論文ではGlobal-Regularized Neighborhood Regression（GRNR）と名付けた新しいゼロショットテクスチャ異常検知手法を導入する。従来のアプローチとは異なり、GRNRは学習データや学習コストを一切必要とせず、任意のテクスチャ表面上の異常を検知できる。人間の視覚認知から着想を得て、GRNRはテストテクスチャ画像から直接2つの内在的事前サポート、すなわち一貫した類似性で特徴づけられる局所近傍事前知識（local neighborhood priors）と典型的な正常パターンを特徴とする大域正常性事前知識（global normality priors）を導出する。GRNRの基本原理は、抽出された2つの内在的サポート事前知識をクエリサンプルの自己再構成回帰（self-reconstructive regression）に利用することである。このプロセスは、大域正常性サポートによる正則化を受けながら局所近傍サポートによって促進される変換を採用し、視覚的に一貫した再構成結果を達成するだけでなく正常性の特性も保持することを目指している。8つのベンチマークデータセットを用いて様々な産業シナリオにわたってGRNRの有効性を検証し、学習データを必要とせずに優れた検知性能を発揮することを実証した。注目すべきことに、我々の手法は開集合（open-set）テクスチャ欠陥検出に適用可能であり、広範な学習を必要とする既存のバニラ手法を凌駕することさえできる。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "SAA / Segment Any Anomaly without Training via Hybrid Prompt Regularization (2023)",
+        "id": "2305.10724"
+      },
+      {
+        "label": "AnomalyGPT: Detecting Industrial Anomalies Using Large Vision-Language Models (2023)",
+        "id": "2308.15366"
+      }
+    ]
+  },
+  "2406.07250v1": {
+    "titleJa": "DCASE 2024 Challenge Task 2の解説と議論：機械状態監視のためのファーストショット教師なし異音検知",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "異音検知・状態監視ベンチマーク",
+    "taskEn": "Anomalous Sound Detection & Condition Monitoring",
+    "proposedMethod": "DCASE 2024 Task 2 Challenge Framework",
+    "datasets": [
+      "DCASE 2024 Challenge Task 2"
+    ],
+    "what": "機械状態監視向け異音検知（ASD）の国際競技会「DCASE 2024 Challenge Task 2」のタスク設計を解説しており、未知の新機種に対して機械固有のハイパーパラメータ調整なしに迅速展開するドメイン汎化・ファーストショット（first-shot）教師なし異音検知の問題設定とデータセット仕様を提示している。",
+    "whatEn": "Describes DCASE 2024 Challenge Task 2 on first-shot unsupervised anomalous sound detection (ASD) for machine condition monitoring under domain generalization, featuring brand-new unseen machine types and concealed operation attributes.",
+    "novel": "著者らは、前年のDCASE 2023 Task 2から継続し、開発セットと評価セットで機械種別を完全に分離し各機械種別あたり1セクションのみを提供するファーストショット設定に加え、完全新規機械種別のデータ収集と一部機械における稼働条件等の属性情報の秘匿（現実の属性欠損状況の模倣）を導入した点を特徴として挙げている。",
+    "novelEn": "The authors highlight extending the domain-generalized first-shot ASD setting with newly collected completely unseen machine types and concealed machine operation attributes for several machines to mirror real-world unavailable metadata.",
+    "method": "各機械種別に1セクションのみを割り当て、かつ開発用と評価用で機械種別を完全に異ならせることで、機械固有のハイパーパラメータ調整を排した迅速展開（first-shot）およびドメイン汎化が必須となる教師なし異音検知タスクとデータセットを構築している。",
+    "methodEn": "Structures the benchmark with one section per machine type and disjoint machine types between development and evaluation datasets, requiring domain generalization without machine-specific tuning, plus concealed operation attributes on select machines.",
+    "validation": "本稿はチャレンジのタスク記述論文であり、参加チームの提出結果および分析は提出締切後に追記予定であると述べられているため、実験比較結果の数値はアブストラクトには含まれていない。",
+    "validationEn": "As a challenge task description paper, submission results and comparative analyses will be added after the challenge deadline; no quantitative system benchmarks are reported in the abstract.",
+    "discussion": "アブストラクトでは、稼働条件などの属性情報が利用できない実運用状況を模倣するために複数機種の属性情報を意図的に秘匿したことを述べており、メタデータに依存しない異音検知の難しさが示唆されている。",
+    "discussionEn": "The abstract notes that operation condition attributes were concealed for several machine types to reflect real-world scenarios where such metadata is unavailable; challenge results are pending post-deadline.",
+    "abstractJa": "我々はDetection and Classification of Acoustic Scenes and Events（DCASE）2024 Challenge Task 2、すなわち機械状態監視のためのファーストショット教師なし異音検知（ASD）のタスク記述を提示する。昨年のDCASE 2023 Challenge Task 2から継続して、本タスクをドメイン汎化が必須となる設定の下でのファーストショット問題として編成している。ファーストショット問題の主な目標は、機械固有のハイパーパラメータ調整を必要とせずに、新しい種類の機械に対してASDシステムを迅速に展開できるようにすることである。この問題設定は、(1) 各機械種別に対して1つのセクションのみを与えること、および (2) 開発データセットと評価データセットで完全に異なる機械種別を用いることによって実現された。DCASE 2024 Challenge Task 2では、全く新しい機械種別のデータが新たに収集され、評価データセットとして提供された。さらに、機械の稼働条件などの属性情報が利用できない状況を模倣するため、いくつかの機械種別については属性情報が秘匿されている。チャレンジの結果および提出物の分析については、チャレンジの提出締切後に追記する予定である。",
+    "nextReads": [
+      {
+        "label": "Description and Discussion on DCASE 2023 Challenge Task 2: First-Shot Unsupervised Anomalous Sound Detection (2023)",
+        "id": "2305.07828"
+      },
+      {
+        "label": "MIMII DG: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection for Domain Generalization (2022)",
+        "id": "2205.13879"
+      },
+      {
+        "label": "ToyADMOS2: Another Dataset of Miniature-Machine Operating Sounds for Anomalous Sound Detection under Domain Shift Conditions (2021)",
+        "id": "2106.02369"
+      }
+    ]
+  },
+  "2406.08516v1": {
+    "titleJa": "SAAD（統計的集約異常検知）を用いた自動車システムにおける異常検知の強化",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知・車載センサ監視",
+    "taskEn": "Automotive Sensor Anomaly Detection",
+    "proposedMethod": "SAAD (Statistical Aggregated Anomaly Detection)",
+    "datasets": [],
+    "what": "自動車のHardware-in-the-Loop（HIL）環境で取得された実センサデータに対し、高度な統計的手法とドロップアウト層付き全結合ネットワーク（FCN）を統合して精度と頑健性を大幅に向上させる異常検知手法SAADを提案している。",
+    "whatEn": "Proposes Statistical Aggregated Anomaly Detection (SAAD), integrating statistical techniques with dropout-augmented Fully Connected Networks (FCNs) to improve accuracy and robustness on automotive HIL sensor data.",
+    "novel": "著者らは、単独では精度が約72%にとどまる統計的手法と深層学習（FCN）を統計的集約フレームワークSAADで組み合わせることで、精度88.3%・F1スコア0.921へと大幅に性能を引き上げた点を主要な革新として主張している。",
+    "novelEn": "The authors claim novelty in aggregating statistical methods with dropout-augmented FCNs via SAAD, boosting accuracy from ~72% individually to 88.3% with an F1 score of 0.921 on automotive HIL sensor data.",
+    "method": "統計的異常検知手法とドロップアウト層を備えた全結合ニューラルネットワーク（FCN）を組み合わせ、両者の出力をSAADとして統合集約することで自動車センサデータの異常を検知する。",
+    "methodEn": "Combines statistical anomaly detection techniques with dropout-augmented Fully Connected Networks (FCNs) and aggregates them within the SAAD framework.",
+    "validation": "自動車ドメインのHardware-in-the-Loop（HIL）環境からの実センサデータで評価し、統計手法単体の正解率72.1%、深層学習単体の71.5%に対し、統合手法SAADが正解率88.3%・F1スコア0.921を達成したと報告している。",
+    "validationEn": "Evaluated on real sensor data from an automotive HIL environment, where SAAD achieves 88.3% accuracy and an F1 score of 0.921 compared to 72.1% for the standalone statistical method and 71.5% for the standalone deep model.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。使用された具体的な統計手法・集約ルール、センサチャネル数、HILデータの学習ラベル構成や異常の種別はアブストラクトには明記されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, nor does it specify the underlying statistical detector, aggregation rule, or training label setup for the HIL sensor data.",
+    "abstractJa": "本論文は、Statistical Aggregated Anomaly Detection（SAAD）と名付けた新しい異常検知手法を提示する。SAADアプローチは高度な統計的技術と機械学習を統合しており、その有効性は自動車ドメイン内のHardware-in-the-Loop（HIL）環境から得られた実センサデータでの検証を通じて実証されている。SAADの主要な革新性は、ドロップアウト層によって拡張された全結合ネットワーク（FCN）と組み合わせた際に、異常検知の精度および頑健性を大幅に向上させる能力にある。包括的な実験評価によれば、統計的手法単独では正解率72.1%、深層学習モデル単独では正解率71.5%にとどまる。これに対し、集約された手法は88.3%という優れた正解率と0.921のF1スコアを達成し、個々のモデルを上回っている。これらの結果はSAADの有効性を裏付けており、自動車システムを含む様々な分野での幅広い応用可能性を示している。",
+    "nextReads": [
+      {
+        "label": "A Survey on Anomaly Detection in Automotive Systems and Connected Vehicles (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Time Series Anomaly Detection: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning (2015)",
+        "id": "1506.02142"
+      }
+    ]
+  },
+  "2406.07176v2": {
+    "titleJa": "RAD：画像異常検知の頑健性をベンチマーク評価するための包括的データセット",
+    "domain": "image",
+    "setting": null,
+    "task": "外観検査・頑健性ベンチマーク",
+    "taskEn": "Image Anomaly Detection Robustness Benchmark",
+    "proposedMethod": "RAD (Robust Anomaly Detection Dataset)",
+    "datasets": [
+      "RAD"
+    ],
+    "what": "自由視点・不均一照明・ピンボケ（ブラー）といった実世界の撮影ノイズを含む画像異常検知頑健性ベンチマークデータセットRADを構築し、11種類の最先端教師なし・ゼロショット手法の耐ノイズ性を体系的に評価している。",
+    "whatEn": "Introduces the Robust Anomaly Detection (RAD) dataset featuring free viewpoints, uneven illumination, and blurry acquisitions for foreign-object inspection, and benchmarks 11 state-of-the-art unsupervised and zero-shot methods.",
+    "novel": "著者らは、クリーンで制御された撮影条件に偏っていた既存ベンチマークに対し、実検査環境を模した視点変動・不均一照明・ブラーを含むRADデータセットを構築し、11のSOTA手法を横断分析してメモリバンク＋合成異常および基盤モデル活用の有効性を明らかにした点を貢献として主張している。",
+    "novelEn": "The authors claim contribution in introducing the noisy real-world RAD dataset (varying viewpoints, illumination, and blur) and analyzing 11 unsupervised and zero-shot SOTA methods to reveal robustness patterns.",
+    "method": "作業プラットフォーム上の異物を異常対象とし、自由視点・不均一照明・ピンボケ等の撮影ノイズを取り込んだRADデータセットを収集した上で、11種類の教師なし異常検知およびゼロショット異常検知手法の頑健性を系統的に比較・分析している。",
+    "methodEn": "Collects the RAD dataset with viewpoint shifts, uneven lighting, and motion/focus blur for foreign-object detection on working platforms, and systematically evaluates 11 unsupervised and zero-shot anomaly detection methods.",
+    "validation": "11手法の評価結果から、(1)視点・照明・ブラーが手法ごとに異なる影響を与えること、(2)メモリバンクと合成異常を併用する手法が強い頑健性を示すこと、(3)基盤モデルの一般知識活用が頑健性向上に有望であることを実証したと報告している（データセットはGitHubで公開）。",
+    "validationEn": "Benchmarks 11 methods on RAD, finding that viewpoint/lighting/blur affect models unevenly, memory-bank methods with synthetic anomalies exhibit stronger robustness, and foundation model knowledge is promising (released on GitHub).",
+    "discussion": "アブストラクトでは、視点変動・不均一照明・ブラーが現行異常検知手法に様々な程度で性能低下をもたらすことが分析結果として指摘されている。具体的な数値テーブルや対象11手法の個別名はアブストラクトには記載されていない。",
+    "discussionEn": "The abstract notes that variations in viewpoint, uneven lighting, and blur degrade existing anomaly detectors to varying degrees; exact per-method scores are omitted in the abstract.",
+    "abstractJa": "ノイズを含む撮像に対する頑健性は、実用的な画像異常検知システムにとって極めて重要である。本研究では、自由視点、不均一な照明、およびブレのある撮像を含むRobust Anomaly Detection（RAD）データセットを導入し、現在の異常検知手法の頑健性を系統的に評価する。具体的には、RADは作業プラットフォーム上の異物を異常として特定することを目的としている。データ収集プロセスには、実世界の検査シナリオを再現するために、視点の変化、不均一な照明、ブレのある撮像など、様々な撮像ノイズ源が組み込まれている。続いて、RAD上で11の最先端の教師なし手法およびゼロショット手法を評価・分析する。我々の知見は以下のことを示している。1) 視点、照明、およびブレの変動は異常検知手法に様々な程度で影響を与える、2) メモリバンクに依存し合成異常によって支援される手法はより強い頑健性を示す、3) 基盤モデルの一般知識を効果的に活用することは異常検知手法の頑健性を高める有望な道筋である。データセットは https://github.com/hustCYQ/RAD-dataset で公開されている。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2021)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2406.07125v1": {
+    "titleJa": "CARACAS：詳細なCAN攻撃シミュレーションのための車両アーキテクチャ",
+    "domain": "structured",
+    "setting": null,
+    "task": "車載ネットワーク攻撃シミュレーション・侵入検知支援",
+    "taskEn": "CAN Attack Simulation & IDS Data Generation",
+    "proposedMethod": "CARACAS",
+    "datasets": [],
+    "what": "車載CANネットワーク向け侵入検知システム（IDS）の学習・評価に必要な大規模データセットの不足を補うため、Simulink等のシミュレーション基盤上でコンポーネント制御と攻撃注入を再現して合成CANデータセットを生成する車両モデルCARACASを提案している。",
+    "whatEn": "Presents CARACAS, a Simulink-based vehicular modeling and CAN attack simulation architecture that includes component control via CAN messages and attack injection to generate synthetic datasets for CAN IDS development.",
+    "novel": "著者らは、バッテリー電気自動車（BEV）モデルを含めCANメッセージによるコンポーネント制御と攻撃注入機能を統合した詳細な車両シミュレーションアーキテクチャCARACASにより、合成CAN攻撃データセットを柔軟に生成できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in building CARACAS, a detailed vehicle simulation framework (including a Battery Electric Vehicle model) combining CAN-based component control and attack injection to produce synthetic IDS datasets.",
+    "method": "Simulinkなどのシミュレーションフレームワークのモデリング能力と攻撃モデルの表現を統合し、CANメッセージを介したコンポーネント制御および任意の攻撃注入が可能な車両アーキテクチャCARACASを構築して合成CANメッセージデータセットを生成する。",
+    "methodEn": "Couples Simulink vehicle modeling (including a BEV model) with CAN message-based component control and configurable attack injection modules to synthesize CAN traffic datasets.",
+    "validation": "バッテリー電気自動車（BEV）モデルを用いて、2つの異なるシナリオにおけるトルク制御を標的とした攻撃シミュレーションを通じて提案手法の有効性を示したと報告している（下流IDSでの検知精度評価は記載なし）。",
+    "validationEn": "Demonstrates efficacy using a Battery Electric Vehicle (BEV) model across two distinct attack scenarios targeting torque control (downstream IDS detection benchmarks are not reported in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。合成されたCANデータと実車CANバスデータとのドメインギャップや、具体的なIDSモデルを用いた検証結果はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, sim-to-real fidelity gaps relative to physical vehicles, or downstream IDS evaluation metrics.",
+    "abstractJa": "現代の車両は、ネットワークインフラ、特にController Area Network（CAN）ネットワークを悪用する攻撃に対してますます脆弱になっている。データ分析や分類に基づく侵入検知システム（IDS）のような現代的ツールを用いてこのような脅威に効果的に対抗するには、CANメッセージの大規模なデータセットが不可欠となる。本論文では、Simulinkなどのシミュレーションフレームワークのモデリング能力と攻撃モデルの頑健な表現を組み合わせることで合成データセットを生成する実現可能性を掘り下げ、CANメッセージを介したコンポーネント制御および攻撃注入機能を含む車両モデルであるCARACASを提示する。CARACASは、バッテリー電気自動車（BEV）モデルを含めてこの手法の有効性を実証し、2つの異なるシナリオにおけるトルク制御を標的とした攻撃に焦点を当てている。",
+    "nextReads": [
+      {
+        "label": "A Survey on Intrusion Detection Systems for Controller Area Networks (2021)",
+        "id": null
+      },
+      {
+        "label": "ROAD: The Real ORNL Automotive Dynamometer Controller Area Network Intrusion Detection Dataset (2020)",
+        "id": "2012.14600"
+      },
+      {
+        "label": "CAN-D: A Benchmark Dataset for Controller Area Network Intrusion Detection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2406.06423v3": {
+    "titleJa": "自動運転における異常シナリオのためのハイブリッド映像異常検知",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "映像異常検知・自動運転",
+    "taskEn": "Video Anomaly Detection for Autonomous Driving",
+    "proposedMethod": "HF²-VAD_AD",
+    "datasets": [],
+    "what": "自動運転における監視映像中心や交通事故特化にとどまらない時間的文脈依存の希少・危険シナリオを検知するため、監視映像異常検知手法HF²-VADを車両の一人称視点（ego perspective）向けに適応させたHF²-VAD_ADを提案している。",
+    "whatEn": "Presents HF²-VAD_AD, adapting the HF²-VAD surveillance video anomaly detection method to ego-perspective autonomous driving videos to learn normality representations and detect pixel-wise anomalies in rare, critical temporal scenarios.",
+    "novel": "著者らは、監視カメラ映像や交通事故サブセットに限られがちだった既存映像異常検知を、自動運転車両の一人称視点における時間的文脈を要する異常シナリオへ展開したHF²-VAD_ADの適用を新規性として主張している。",
+    "novelEn": "The authors claim novelty in adapting the hybrid flow/frame surveillance VAD method HF²-VAD to ego-perspective autonomous driving scenarios requiring temporal context.",
+    "method": "監視映像異常検知手法であるHF²-VADの変種としてHF²-VAD_ADを構築し、車両の一人称視点映像から正常性表現（representation of normality）を学習して、希少かつ重大なシナリオにおけるピクセル単位の異常検知を行う。",
+    "methodEn": "Adapts HF²-VAD to learn a representation of normality from ego-vehicle driving footage and produce pixel-wise anomaly detections for temporally contextual critical events.",
+    "validation": "希少かつ重大な自動運転シナリオにおいてピクセル単位の異常検知を評価したと述べているが、具体的なデータセット名やAUROC等の評価数値はアブストラクトに記載されていない。",
+    "validationEn": "Evaluates pixel-wise anomaly detections in rare and critical autonomous driving scenarios, though specific dataset names and numerical metrics are omitted in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、自動運転では静的視点の監視カメラとは異なり車両移動に伴う背景変化が大きい点や、具体的な定量性能がアブストラクトからは不明である点が挙げられる。",
+    "discussionEn": "The abstract does not explicitly state limitations, ego-motion challenges relative to static surveillance cameras, or numerical benchmark scores.",
+    "abstractJa": "自動運転において、最も困難なシナリオはその時間的文脈の中でしか検知することができない。ほとんどの映像異常検知アプローチは監視映像または交通事故のいずれかに焦点を当てているが、それらは自動運転の一部分野に過ぎない。我々は、自動運転向けのHF$^2$-VAD監視映像異常検知手法の変種であるHF$^2$-VAD$_{AD}$を提示する。車両の一人称視点（ego perspective）から正常性の表現を学習し、希少で重大なシナリオにおけるピクセル単位の異常検知を評価する。",
+    "nextReads": [
+      {
+        "label": "A Hybrid Video Anomaly Detection Framework via Memory-Augmented Flow Reconstruction and Flow-Guided Frame Prediction (HF²-VAD) (2021)",
+        "id": "2108.06852"
+      },
+      {
+        "label": "AnoVox: A Benchmark for Multimodal Anomaly Detection in Autonomous Driving (2024)",
+        "id": null
+      },
+      {
+        "label": "RoadAnomaly / SegmentMeIfYouCan: A Benchmark for Anomaly Segmentation (2021)",
+        "id": "2104.14812"
+      }
+    ]
+  },
+  "2406.06370v2": {
+    "titleJa": "UMAD：自動運転のための教師なしマスクレベル異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知・異常領域セグメンテーション",
+    "taskEn": "Unsupervised Mask-Level Anomaly Detection",
+    "proposedMethod": "UMAD (Unsupervised Mask-Level Anomaly Detection)",
+    "datasets": [],
+    "what": "外れ値曝露データや教師ありセマンティックセグメンテーションへの依存を排除し、生のセンサデータからのスケール可能な学習を可能にするため、生成型ワールドモデルと教師なし画像セグメンテーションを組み合わせた自動運転向けマスクレベル異常検知手法UMADを提案している。",
+    "whatEn": "Proposes UMAD, an unsupervised mask-level anomaly detection framework for autonomous driving that combines generative world models with unsupervised image segmentation, eliminating the need for outlier exposure or supervised segmentation labels.",
+    "novel": "著者らは、異常データへの曝露や教師ありセマンティックセグメンテーションモデルに依存しラベル付きデータへのスケーリングが困難だった従来法に対し、生成ワールドモデルと教師なし画像セグメンテーションを活用して純粋な教師なし異常検知を再構築した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in revisiting purely unsupervised mask-level anomaly detection for autonomous driving by coupling generative world models with unsupervised image segmentation, removing dependence on outlier exposure and supervised semantic labels.",
+    "method": "ラベル付きセマンティックセグメンテーションや外れ値曝露（outlier exposure）を用いず、生成型ワールドモデルと教師なし画像セグメンテーションを組み合わせてマスクレベルの異常領域を検知する。",
+    "methodEn": "Integrates generative world models with unsupervised image segmentation to detect mask-level anomalies directly without supervised segmentation models or outlier exposure.",
+    "validation": "最先端の教師なし異常検知手法を上回る性能を示したと報告しているが、使用した自動運転データセット名や評価指標（AuPRC、FPR95など）の具体的数値はアブストラクトに記載されていない。",
+    "validationEn": "Reports outperforming state-of-the-art unsupervised anomaly detection methods, though specific autonomous driving benchmark names and numerical scores are not reported in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。ワールドモデルの計算コストや、外れ値曝露を用いる教師あり系アプローチとの性能差についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, compute requirements of generative world models, or comparisons against outlier-exposure-supervised methods.",
+    "abstractJa": "非典型的な交通シナリオへの対処は、自動運転において依然として困難な課題である。しかし、ほとんどの異常検知アプローチは生のセンサデータ上で直接学習することができず、外れ値データへの曝露や教師あり様式で学習された強力なセマンティックセグメンテーションモデルを必要とする。これは正常性の表現をラベル付きデータに制限してしまい、スケール性が低い。本研究では、教師なし異常検知を再考し、生成型ワールドモデルと教師なし画像セグメンテーションを活用したUMADを提示する。我々の手法は最先端の教師なし異常検知を上回る性能を発揮する。",
+    "nextReads": [
+      {
+        "label": "SegmentMeIfYouCan: A Benchmark for Anomaly Segmentation (2021)",
+        "id": "2104.14812"
+      },
+      {
+        "label": "Unsupervised Image Segmentation / MaskCut / STEGO (2022)",
+        "id": "2203.08414"
+      },
+      {
+        "label": "World Models (2018)",
+        "id": "1803.10122"
+      }
+    ]
+  }
+}

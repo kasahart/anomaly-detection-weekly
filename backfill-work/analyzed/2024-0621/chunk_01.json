@@ -1,0 +1,283 @@
+{
+  "2406.14486v1": {
+    "titleJa": "AI生成解剖学的セグメンテーションのルールベース外れ値検出",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "外れ値検出・品質評価",
+    "taskEn": "Outlier Detection & Segmentation QA",
+    "proposedMethod": "Rule-based Segmentation Quality Heuristics",
+    "datasets": [
+      "National Lung Screening Trial (NLST)"
+    ],
+    "what": "National Lung Screening Trialデータセットに対してTotalSegmentatorで自動生成された最大104臓器のセグメンテーションアノテーションおよび特徴量に対し、専門家の正解ラベルがない状況でアノテーションの品質と一貫性を評価するルールベース（ヒューリスティック）外れ値検出手法を提案している。",
+    "whatEn": "Proposes rule-based heuristics to detect outliers and assess quality and consistency in AI-generated (TotalSegmentator) 104-organ annotations for the National Lung Screening Trial without expert ground truth.",
+    "novel": "著者らは、専門家アノテーションや真値が存在しない大規模公開医療画像セグメンテーションデータセットの有用性を高めるため、文献との比較やアノテーションの一貫性計測を可能にするルールベース品質評価ヒューリスティックとインタラクティブツールを公開した点を貢献として主張している。",
+    "novelEn": "The authors claim contribution in developing rule-based quality-assessment heuristics, consistency checks, and open interactive tools to validate large-scale AI-generated organ segmentations lacking expert ground truth.",
+    "method": "TotalSegmentator法を用いて構築された最大104臓器のセグメンテーションおよび抽出特徴量に対して、専門家の正解マスクに依存せずアノテーションの一貫性計測と文献値比較を行うルールベースのヒューリスティック群を構築・適用している。",
+    "methodEn": "Applies rule-based heuristics over TotalSegmentator organ segmentations and extracted features to measure annotation consistency and compare statistics against published clinical literature.",
+    "validation": "National Lung Screening Trial（NLST）向けの公開104臓器データセットに適用し、関連コード（GitHub）およびインタラクティブツール（Hugging Face Spaces）を公開したと報告しているが、具体的な検出率などの数値はアブストラクトに記載されていない。",
+    "validationEn": "Applied to the public NLST 104-organ TotalSegmentator dataset with open-source code and interactive Hugging Face tools released, though numerical detection metrics are not reported in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、専門家の正解データ（ground truth）が存在しない前提でのヒューリスティック評価であるため、未知の解剖学的変異や稀な異常病変を誤って外れ値とみなす可能性についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, heuristic consistency checks without ground truth may face edge cases with rare anatomical anomalies or pathologies.",
+    "abstractJa": "下流の患者解析を行うために、アノテーションが付与された医療画像データセットが切実に必要とされている。しかし、時間のかかる作業であることや臨床慣行のばらつきのため、これらのアノテーションを手動で生成することは困難である。これらの大規模データセットにアノテーションを付与する潜在的手法として人工知能（AI）が採用されているものの、専門家のアノテーションや正解データ（ground truth）の欠如がこれらのアノテーションの採用を阻害する可能性がある。我々は最近、TotalSegmentator法を用いてNational Lung Screening Trialにおける最大104臓器のアノテーションおよび抽出特徴量を含むデータセットを公開した。しかし、公開されたデータセットには専門家由来のアノテーションやセグメンテーション精度の評価が含まれておらず、その有用性が制限されている。我々は、セグメンテーションの品質を評価するためのヒューリスティックの開発を提案し、アノテーションの一貫性を測定する手法および文献との結果比較を提供する。コードおよび関連資料は https://github.com/ImagingDataCommons/CloudSegmentatorResults で公開し、インタラクティブツールは https://huggingface.co/spaces/ImagingDataCommons/CloudSegmentatorResults で公開している。",
+    "nextReads": [
+      {
+        "label": "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images (2022)",
+        "id": "2208.05868"
+      },
+      {
+        "label": "Quality Control in Automated Medical Image Segmentation: A Review (2023)",
+        "id": null
+      },
+      {
+        "label": "Automated Quality Assessment of Cardiac MRI Segmentations Using Reverse Classification Accuracy (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2406.14398v1": {
+    "titleJa": "ATAC-Net：拡大ビューが異常検知を向上させる",
+    "domain": "image",
+    "setting": "semi_supervised",
+    "task": "外観検査・異常検知",
+    "taskEn": "Visual Anomaly Detection",
+    "proposedMethod": "ATAC-Net",
+    "datasets": [],
+    "what": "製造や品質管理向けの視覚的異常検知において、正常データのみに頼る従来の教師なし手法ではなく、事前に既知の少数の異常サンプルを活用し、アテンション誘導クロッピング（拡大ビュー）を組み合わせて高精度化するフレームワークATAC-Netを提案している。",
+    "whatEn": "Proposes ATAC-Net for visual anomaly detection, leveraging a minimal set of known prior anomaly samples alongside attention-guided cropping to zoom in on suspect regions during training.",
+    "novel": "著者らは、少数の既知異常サンプルを組み込んだ学習枠組みに加え、学習フェーズにおいて疑わしい領域の拡大ビュー（zoomed view）を提供するアテンション誘導クロッピングを導入し、高い信頼性と分かりやすさを両立した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in training on a minimal set of prior anomalies paired with attention-guided cropping that focuses on suspect regions at higher resolution during training.",
+    "method": "最小限の既知異常サンプルセットを用いてモデルを学習するとともに、学習時にアテンション誘導クロッピング（attention-guided cropping）を適用することで、異常が疑われる局所領域を拡大して詳細に捉える。",
+    "methodEn": "Trains on normal data plus a minimal set of known prior anomalies, using attention-guided cropping during training to provide a zoomed view of suspect regions.",
+    "validation": "同等の設定下における複数の現行最先端手法と比較し、ATAC-Netの優位性を実証したと報告しているが、具体的なベンチマークデータセット名や評価数値はアブストラクトに記載されていない。",
+    "validationEn": "Substantiates superiority over several state-of-the-art techniques under a comparable setting, though specific dataset names and numerical metrics are omitted in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。事前に少数の異常サンプルの種類が既知であることを前提としているため、全く未知の異常種別への汎化性についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, reliance on a minimal set of known prior anomalies leaves generalization to entirely unseen defect types unspecified.",
+    "abstractJa": "視覚的異常検知における深層学習の応用は、品質管理や製造分野での活用可能性から広く人気を集めている。現在の標準的な手法は教師なし（Unsupervised）であり、クリーンなデータセットを利用して逸脱を検知し、テスト時に異常をフラグ付けする。しかし、異常の種類が事前にわかっている場合に少数のサンプルを組み込むことで、性能を大幅に向上させることができる。そこで我々は、最小限の既知の事前異常セットから異常を検知するように学習するフレームワークであるATAC-Netを提案する。さらに、学習フェーズにおいて疑わしい領域のより詳細な拡大ビュー（closer view）を提供するアテンション誘導クロッピング（attention-guided cropping）を導入する。我々のフレームワークは異常を検知するための信頼性が高く理解しやすいシステムであり、同等の設定における現在の最先端技術のいくつかに対する優位性を実証する。",
+    "nextReads": [
+      {
+        "label": "BGAD: Explicit Boundary Guided Semi-Push-Pull Contrastive Learning for Supervised Anomaly Detection (2023)",
+        "id": "2307.01431"
+      },
+      {
+        "label": "DRA: Learning Disentangled Representations for Open-Set Anomaly Detection (2022)",
+        "id": "2203.10835"
+      },
+      {
+        "label": "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2406.14231v1": {
+    "titleJa": "aeon：時系列データからの学習のためのPythonツールキット",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列機械学習ツールキット・異常検知",
+    "taskEn": "Time Series ML Toolkit & Anomaly Detection",
+    "proposedMethod": "aeon",
+    "datasets": [],
+    "what": "時系列予測、分類、回帰、クラスタリングに加え、異常検知、類似検索、セグメンテーションなどの実験的モジュールをscikit-learn互換APIで統一的に提供するPython 3ライブラリ「aeon」を紹介している。",
+    "whatEn": "Presents aeon, a unified Python 3 toolkit following the scikit-learn API for time series forecasting, classification, regression, clustering, and experimental tasks including anomaly detection, similarity search, and segmentation.",
+    "novel": "著者らは、最小限のコア依存関係を保ちつつオプション依存関係によって幅広い時系列アルゴリズムや最新研究の効率的実装を単一のscikit-learn互換インターフェースに統合した設計を特徴・貢献として提示している。",
+    "novelEn": "The authors highlight aeon's unified scikit-learn-compatible interface integrating up-to-date time series algorithms and utilities under minimal core dependencies with optional extension packages.",
+    "method": "scikit-learn APIに準拠した統一インターフェースの下で、各種変換・距離尺度・パイプライン・モデル選択と連携可能なモジュール群を提供し、異常検知やセグメンテーションを含む時系列学習タスクを支援する。",
+    "methodEn": "Provides scikit-learn-compatible estimators, transformations, distance measures, pipelines, and optional dependency wrappers in Python 3 for time series learning including anomaly detection.",
+    "validation": "ソフトウェアライブラリ論文（JMLR提出版v0.5.0、プレプリント時点ではv0.9.0公開）であるため、特定のベンチマーク数値評価はアブストラクトには含まれていない（GitHubにて3-Clause BSDライセンスで公開）。",
+    "validationEn": "As a software toolkit paper (v0.5.0 submitted to JMLR; v0.9.0 released at preprint time), no benchmark experiment numbers are reported in the abstract.",
+    "discussion": "アブストラクトでは、異常検知・類似検索・セグメンテーション等のモジュールが「実験的モジュール（experimental modules）」として位置づけられている点、およびv0.5.0からv0.9.0にかけて大幅な変更が加わっている点が明記されている。",
+    "discussionEn": "The abstract explicitly notes that modules for anomaly detection, similarity search, and segmentation are experimental, and that substantial changes occurred between v0.5.0 and v0.9.0.",
+    "abstractJa": "aeonは、時系列を含むすべての機械学習タスクのための統一的なPython 3ライブラリである。このパッケージには、時系列予測、分類、外因性回帰（extrinsic regression）、およびクラスタリングのモジュールに加え、時系列データ向けに設計された多様なユーティリティ、変換、距離尺度が含まれている。aeonはまた、異常検知、類似検索、セグメンテーションなどのタスクのための多数の実験的モジュールも備えている。aeonは新規ユーザーを支援し、aeonの推定器をモデル選択やパイプラインなどの有用なツールと容易に統合できるよう、可能な限りscikit-learn APIに準拠している。研究における最新鋭の進展の効率的な実装を含む、幅広い時系列アルゴリズムのライブラリを提供する。オプション依存関係のシステムを用いることで、aeonはコアフレームワークの依存関係を最小限に保ちながら多様なパッケージを単一のインターフェースへと統合している。本パッケージは3-Clause BSDライセンスの下で配布されており、https://github.com/aeon-toolkit/aeon で利用可能である。このバージョンはaeon v0.5.0として2023年11月2日にJMLRジャーナルへ投稿されたものである。このプレプリントの時点でaeonはv0.9.0をリリースしており、大幅な変更が加えられている。",
+    "nextReads": [
+      {
+        "label": "sktime: A Unified Interface for Machine Learning with Time Series (2019)",
+        "id": "1909.07872"
+      },
+      {
+        "label": "tslearn, A Machine Learning Toolkit for Time Series Data (2020)",
+        "id": null
+      },
+      {
+        "label": "TSB-UAD: An End-to-End Benchmark Suite for Univariate Time-Series Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2406.13987v3": {
+    "titleJa": "SSA最適化ResNet50-BiGRUモデルに基づく画像異常検知および予測スキーム",
+    "domain": "video",
+    "setting": null,
+    "task": "映像姿勢異常検知・傷害予測",
+    "taskEn": "Posture Anomaly Detection & Injury Prediction",
+    "proposedMethod": "SSA-optimized ResNet50-BiGRU",
+    "datasets": [],
+    "what": "アスリートの姿勢や動作を捉えた映像画像から筋肉や骨格姿勢の変化を解析して潜在的な傷害タイプ予測と早期警告を行うため、スズメ探索アルゴリズム（SSA）で最適化したResNet50-BiGRUモデルを提案している。",
+    "whatEn": "Proposes a Sparrow Search Algorithm (SSA)-optimized ResNet50-BiGRU model to analyze muscle and bone pose changes in video images of athletes for anomaly detection and early injury prediction.",
+    "novel": "著者らは、無関係な画素情報に引きずられやすい従来CNNの課題に対し、ResNet50と双方向GRU（BiGRU）を統合して時空間的な姿勢変化を捉え、さらにモデルの高計算複雑性をスズメ探索アルゴリズム（SSA）で最適化した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining ResNet50 with BiGRU to model muscle and skeletal pose changes across video images while optimizing the complex network via the Sparrow Search Algorithm (SSA).",
+    "method": "空間特徴抽出のためのResNet50と時間方向の双方向依存関係を捉えるBiGRUを組み合わせたネットワークを構築し、ハイパーパラメータや最適化負荷の問題に対処するためにスズメ探索アルゴリズム（SSA）を用いて最適化を行う。",
+    "methodEn": "Combines a ResNet50 backbone with a Bidirectional Gated Recurrent Unit (BiGRU) to analyze posture transitions over video frames, tuned using the Sparrow Search Algorithm (SSA).",
+    "validation": "4つのデータセットで実験を実施し、他の比較モデルと比べて画像異常検知の誤差が最小となり、高い適応性を示したと報告している（具体的なデータセット名や数値指標はアブストラクトに記載なし）。",
+    "validationEn": "Experiments on four datasets report the smallest image anomaly detection error compared to baseline models (specific dataset names and numerical scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。使用した4データセットの内訳、学習時の異常ラベル有無、および実環境での推論速度についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the identity of the four datasets, training label setup, or real-time inference speed.",
+    "abstractJa": "画像異常検知は人気の高い研究方向であり、計算機の急速な進歩に伴い近年多くの手法が登場している。画像異常検知への人工知能の利用は広く研究されている。アスリートの姿勢や動きの画像を分析することで、傷害の状態を予測し必要な調整を提案することが可能となる。既存手法のほとんどは畳み込みネットワークに依存して無関係な画素データから情報を抽出しているため、モデル精度が制限されている。本論文では、残差ネットワーク（ResNet）と双方向ゲート付き回帰型ユニット（BiGRU）を組み合わせたネットワークを紹介する。これは、ビデオ画像から筋肉や骨格の姿勢変化を分析することにより、潜在的な傷害タイプを予測し早期警告を提供することができる。このネットワークの高い複雑性に対処するため、最適化にスズメ探索アルゴリズム（Sparrow search algorithm）を用いた。4つのデータセットで実施した実験により、我々のモデルは他のモデルと比較して画像異常検知において最小の誤差を示し、強い適応性を発揮することが実証された。これは、画像における異常検知および予測分析のための新しいアプローチを提供し、人間の健康とパフォーマンスの持続可能な発展に貢献するものである。",
+    "nextReads": [
+      {
+        "label": "Deep Residual Learning for Image Recognition (ResNet) (2015)",
+        "id": "1512.03385"
+      },
+      {
+        "label": "Sparrow Search Algorithm: A Novel Swarm Intelligence Optimization Approach (2020)",
+        "id": null
+      },
+      {
+        "label": "Skeleton-Based Action and Posture Anomaly Detection: A Review (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2406.13778v3": {
+    "titleJa": "CANにおけるマスカレード攻撃に対する軽量・教師なしオンラインIDSの評価",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "車載ネットワーク侵入検知",
+    "taskEn": "In-Vehicle Network Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ROAD"
+    ],
+    "what": "車載CANバスで最も検知が困難なマスカレード攻撃に対し、オフラインログ評価ではなくスライディングウィンドウによるリアルタイム・ストリーミング条件下で、4種類の非深層学習型・軽量教師なしオンライン侵入検知システム（IDS）を比較評価している。",
+    "whatEn": "Conducts a streaming sliding-window comparative evaluation of four lightweight non-deep-learning unsupervised online IDS methods against realistic CAN masquerade attacks replayed from the ROAD dataset.",
+    "novel": "著者らは、実時間制約を満たさないオフライン一括評価が中心だった従来研究に対し、ROADデータセットから現実的なマスカレード攻撃を再生しつつスライディングウィンドウ設定のストリーミングデータ条件を制御して非DL型オンライン教師なしIDSの性能と計算コストのトレードオフを検証した点を貢献として主張している。",
+    "novelEn": "The authors claim contribution in evaluating non-deep-learning unsupervised online IDS under realistic sliding-window streaming constraints using replayed masquerade attacks from the ROAD dataset.",
+    "method": "ROADデータセットから現実的なマスカレード攻撃（正規IDを沈黙させ正規タイミングに偽造フレームを送信）をストリーミング再生し、スライディングウィンドウ条件下で4種類の非深層学習ベース教師なしオンラインIDSの検知性能と計算負荷を比較分析している。",
+    "methodEn": "Replays realistic masquerade attacks from the ROAD dataset under controlled sliding-window streaming conditions to benchmark four non-deep-learning unsupervised online IDS approaches.",
+    "validation": "実験の結果、いずれの手法もすべての攻撃タイプに有効ではないものの、時系列クラスタの階層構造の変化を検知する手法が計算オーバーヘッド増の代償と引き換えに最良の検知結果を示したと報告している。",
+    "validationEn": "Shows that while none of the evaluated IDS methods detects every attack type effectively, monitoring changes in the hierarchical structure of time series clusters achieves the best results at higher computational cost.",
+    "discussion": "アブストラクト自体が「評価したIDSはいずれもすべての攻撃タイプを効果的に検知できるわけではない」という限界、および最良手法がより高い計算オーバーヘッドを伴うトレードオフと未解決課題を明記している。",
+    "discussionEn": "The abstract explicitly highlights the limitation that none of the evaluated unsupervised online IDS methods is effective across all masquerade attack types, and notes the higher computational overhead of the best-performing hierarchical clustering method.",
+    "abstractJa": "車両のController Area Network（CAN）は、悪意ある攻撃者によるマスカレード攻撃に対して脆弱である。マスカレード攻撃では、攻撃者は標的のIDを沈黙させた後、正常フレームの期待されるタイミングに合わせて偽造された内容の悪意あるフレームを送信する。マスカレード攻撃は車両機能に深刻な害を及ぼす可能性があり、CANにおいて検知が最もステルス性の高い攻撃であるため、近年の研究ではCANにおけるマスカレード攻撃を検知するためのフレームワークの比較に注力している。しかし、既存研究のほとんどは、このドメインのリアルタイム制約に準拠していないシミュレーションで既に収集されたCANログを用いたオフライン評価を報告している。本稿では、CANにおけるマスカレード攻撃に対する4種類の異なる非深層学習（DL）ベースの教師なしオンライン侵入検知システム（IDS）の比較評価を提示することで、最先端の進展に貢献する。我々のアプローチは、スライディングウィンドウ設定におけるストリーミングデータ条件を制御する効果を分析する点で既存の比較評価とは異なる。その際、ROADデータセットから再生された現実的なマスカレード攻撃を使用する。評価されたIDSはすべての攻撃タイプの検知に有効であるわけではないものの、時系列クラスタの階層構造の変化を検知することに依拠する手法が、より高い計算オーバーヘッドと引き換えに最良の結果を生み出すことを示す。我々は、制約事項、未解決課題、および評価された手法がマスカレード攻撃に対する実用的な教師なしオンラインCAN IDSにどのように活用できるかを議論する。",
+    "nextReads": [
+      {
+        "label": "ROAD: The Real ORNL Automotive Dynamometer Controller Area Network Intrusion Detection Dataset (2020)",
+        "id": "2012.14600"
+      },
+      {
+        "label": "Detecting Masquerade Attacks in Controller Area Networks Using Time-Series Clustering (2022)",
+        "id": null
+      },
+      {
+        "label": "A Survey on Intrusion Detection Systems for Controller Area Networks (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2406.13664v1": {
+    "titleJa": "Root-KGD：知識グラフと産業データに基づく根本原因診断のための新しいフレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "根本原因診断・故障診断",
+    "taskEn": "Industrial Fault Root Cause Diagnosis",
+    "proposedMethod": "Root-KGD",
+    "datasets": [
+      "Tennessee Eastman Process (TEP)",
+      "Multiphase Flow Facility (MFF)"
+    ],
+    "what": "産業プロセスのオンライン故障根本原因診断において、知識グラフによるドメイン知識表現と産業データからのデータ駆動型故障特徴抽出を融合し、物理エンティティ単位での解釈可能な原因特定を実現する軽量フレームワークRoot-KGDを提案している。",
+    "whatEn": "Proposes Root-KGD, a lightweight online fault root cause diagnosis framework combining domain knowledge graphs with data-driven fault feature extraction and knowledge graph reasoning, validated on TEP and MFF.",
+    "novel": "著者らは、ドメイン知識と産業計測データを効果的に統合できていなかった従来手法に対し、知識グラフとデータ特徴を結合して知識グラフ推論を行うことで、装置やストリームなどの物理エンティティに故障箇所を紐づけて高精度かつ解釈可能に診断できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in fusing a domain knowledge graph with data-driven fault features via knowledge graph reasoning to localize faults to physical entities (devices, streams) accurately and lightly.",
+    "method": "知識グラフを用いて工場設備やプロセス関係のドメイン知識を表現する一方、データ駆動型モデリングによって産業データから故障特徴を抽出し、両者を結合して知識グラフ推論を実行することで根本原因変数および該当物理エンティティを特定する。",
+    "methodEn": "Represents domain knowledge in a knowledge graph, extracts fault features from industrial process data via data-driven modeling, and performs knowledge graph reasoning over both to identify root cause variables and physical devices/streams.",
+    "validation": "Tennessee Eastman Process（TEP）およびMultiphase Flow Facility（MFF）の2つの産業プロセス事例で検証し、既存手法を上回る根本原因変数の診断精度と物理エンティティ特定による高い解釈性・軽量性を示したと報告している（具体的な数値指標は記載なし）。",
+    "validationEn": "Validated on two industrial process benchmarks—Tennessee Eastman Process (TEP) and Multiphase Flow Facility (MFF)—reporting superior root cause variable accuracy, entity-level interpretability, and lightweight online suitability (numerical scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。ただし推測として、ドメイン知識グラフの事前構築・保守コストや、知識グラフに未登録の機器・故障モードへの追従性についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, upfront construction and maintenance of the domain knowledge graph for evolving plants are not detailed.",
+    "abstractJa": "スマートマニュファクチャリングの発展と産業生産の複雑化に伴い、根本原因診断（root cause diagnosis）は産業故障診断の分野において次第に重要な研究方向となっている。しかし、既存の研究手法はドメイン知識と産業データを効果的に組み合わせることに苦戦しており、産業プロセスに対して正確でオンラインかつ信頼性の高い根本原因診断結果を提供できていない。これらの問題に対処するため、知識グラフと産業データに基づく新しい故障根本原因診断フレームワークであるRoot-KGDを提案する。Root-KGDはドメイン知識を表現するために知識グラフを用い、産業データから故障特徴を抽出するためにデータ駆動型モデリングを採用する。そして知識グラフとデータ特徴を組み合わせて知識グラフ推論を実行し、根本原因を特定する。提案手法の性能は、Tennessee Eastman Process（TEP）およびMultiphase Flow Facility（MFF）という2つの産業プロセス事例を用いて検証された。既存手法と比較して、Root-KGDはより正確な根本原因変数の診断結果を与えるだけでなく、知識グラフ内の対応する物理エンティティ（装置やストリームなど）に故障を特定することで解釈可能な故障関連情報を提供する。さらに、その軽量な性質と相まって、Root-KGDはオンラインの産業応用においてより効果的である。",
+    "nextReads": [
+      {
+        "label": "A Review on Fault Diagnosis and Root Cause Analysis in Industrial Processes (2022)",
+        "id": null
+      },
+      {
+        "label": "Knowledge Graph-Driven Fault Diagnosis for Complex Industrial Systems (2023)",
+        "id": null
+      },
+      {
+        "label": "Tennessee Eastman Process Benchmark for Fault Detection and Diagnosis (1993)",
+        "id": null
+      }
+    ]
+  },
+  "2406.13365v1": {
+    "titleJa": "PPT-GNN：ネットワークセキュリティのための実用的な事前学習済み時空間グラフニューラルネットワーク",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "ネットワーク侵入検知",
+    "taskEn": "Network Intrusion Detection",
+    "proposedMethod": "PPT-GNN (PPTGNN)",
+    "datasets": [],
+    "what": "数時間分の巨大なトラフィックグラフによる検知遅延や未知ネットワークへの汎化不足を解消するため、自己教師あり事前学習を用いてほぼリアルタイムの予測と異種ネットワークへの少数ラベル適応を可能にする実用的な時空間GNN「PPTGNN」を提案している。",
+    "whatEn": "Introduces PPTGNN, a practical spatio-temporal Graph Neural Network using self-supervised pre-training for near real-time network intrusion detection and fast fine-tuning to unseen networks with minimal labeled examples.",
+    "novel": "著者らは、数時間分の大規模グラフを前提としていた従来GNNの非現実的な遅延と汎化性不足に対し、時空間ダイナミクスを捉えて準リアルタイム予測を実現する構造と、自己教師あり事前学習によって未知ネットワークへ最小限のラベルで適応できる汎用モデルとしての設計を新規性として主張している。",
+    "novelEn": "The authors claim novelty in enabling near real-time spatio-temporal GNN intrusion detection and leveraging self-supervised pre-training to reduce label dependence and transfer easily to unseen networks.",
+    "method": "ネットワーク攻撃の時空間的ダイナミクスを捉える時空間GNNアーキテクチャに対して自己教師あり事前学習（self-supervised pre-training）を施すことでラベル付きデータへの依存を低減し、未知のネットワーク環境へ少数のラベル付き事例のみで迅速にファインチューニングできるようにしている。",
+    "methodEn": "Combines a spatio-temporal GNN architecture with self-supervised pre-training to capture network attack dynamics and reduce label dependency, enabling lightweight fine-tuning on unseen target networks.",
+    "validation": "3つの公開データセットで評価し、E-ResGATやE-GraphSAGEなどの最先端モデルを平均正解率で10.38%上回る大幅な性能向上を示し、未知ネットワークへの少数ラベル適応も確認したと報告している（具体的なデータセット名はアブストラクトに記載なし）。",
+    "validationEn": "Evaluated on three public datasets, outperforming state-of-the-art baselines such as E-ResGAT and E-GraphSAGE by an average accuracy improvement of 10.38%, and demonstrating transferability with minimal target labels (dataset names omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。事前学習用データの規模・多様性や、準リアルタイム推論における具体的なスループット・レイテンシ数値はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, pre-training corpus details, or quantitative latency/throughput measurements.",
+    "abstractJa": "近年の研究により、ネットワーク侵入検知におけるグラフニューラルネットワーク（GNN）の可能性が実証されている。しかし、その利点にもかかわらず、検知速度が重要となる実世界シナリオと、数時間分のトラフィックを表す大規模グラフ上で動作する既存提案との間には大きなギャップが残っている。このギャップは、非現実的な運用条件と実用性のない検知遅延をもたらしている。さらに、既存モデルは異なるネットワーク間で良好に汎化せず、本番環境への展開を妨げている。これらの問題に対処するため、我々は侵入検知のための実用的な時空間GNNであるPPTGNNを導入する。PPTGNNは、ネットワーク攻撃の時空間ダイナミクスをより良く捉えながら、ほぼリアルタイム（near real-time）の予測を可能にする。PPTGNNは性能向上とラベル付きデータへの依存低減のために自己教師あり事前学習（self-supervised pre-training）を採用している。3つの公開データセットでPPTGNNを評価し、E-ResGATやE-GraphSAGEなどの最先端モデルを平均正解率で10.38%上回る顕著な性能向上を示した。最後に、事前学習済みPPTGNNが最小限のラベル付き事例のみで未知のネットワークに容易にファインチューニングできることを示す。これは、多様なネットワーク環境で効果的に動作し得る汎用的かつ大規模な事前学習モデルとしてのPPTGNNの潜在力を強調している。",
+    "nextReads": [
+      {
+        "label": "E-GraphSAGE: A Graph Neural Network based Intrusion Detection System for IoT (2022)",
+        "id": "2103.16329"
+      },
+      {
+        "label": "E-ResGAT: Residual Graph Attention Networks for Network Intrusion Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Networks for Network Intrusion Detection: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2406.14583v1": {
+    "titleJa": "鋼板表面欠陥の分類における畳み込みニューラルネットワークのモデル化と性能評価",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "外観検査・表面欠陥分類",
+    "taskEn": "Steel Surface Defect Classification",
+    "proposedMethod": null,
+    "datasets": [
+      "NEU"
+    ],
+    "what": "自動車・建材等で重要な鋼板表面の欠陥検査を自動化するため、代表的な事前学習済みCNNモデルの転移学習（ファインチューニング）による分類性能を比較評価し、NEUデータセット上でDenseNet201が最も高い98.37%の検出率を達成することを示している。",
+    "whatEn": "Evaluates and compares popular fine-tuned CNN architectures via transfer learning for RGB steel surface defect classification on the NEU dataset, finding that DenseNet201 achieves the highest detection rate of 98.37%.",
+    "novel": "著者らは、手作業検査や従来の画像処理を上回るCNNモデルの選定において、モデル複雑性・計算リソース・精度の比較負担を軽減するための転移学習ベースの体系的性能比較知見を提供した点を貢献として主張している。",
+    "novelEn": "The authors claim contribution in providing a systematic transfer-learning comparison of popular CNN architectures on RGB steel surface defects to guide model selection.",
+    "method": "RGBカメラで撮影された金属表面欠陥画像データセットに対し、コンピュータビジョン分野で普及している複数のCNNモデルに転移学習（ファインチューニング）を適用して比較評価している。",
+    "methodEn": "Fine-tunes multiple popular pre-trained CNN architectures via transfer learning on RGB metal surface defect images and compares their classification performance.",
+    "validation": "NEUベンチマークデータセットにおいて、評価したCNNモデルの中でDenseNet201が他のモデルを上回り、最高の98.37%の検出率を達成したと報告している。",
+    "validationEn": "Evaluated on the NEU steel surface defect dataset, where DenseNet201 outperformed the other evaluated CNN models with a detection rate of 98.37%.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、ファインチューニングに伴う計算コスト・時間負荷の問題に触れている。比較対象とした他のCNNモデル群の個別名称や推論速度・パラメータ数比較の数値はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract notes that fine-tuning multiple CNNs can be computationally expensive and time-consuming, while omitting the full list of compared CNN models and their inference latency metrics.",
+    "abstractJa": "近年、画像分類タスクにおいて畳み込みニューラルネットワーク（CNN）によって卓越した識別率が達成されている。そのような能力を活用するため、RGBカメラで撮影されたよく知られた金属表面欠陥画像のデータセット上で選択されたCNNが学習された。生産上の懸念から、適時の是正措置を講じるために欠陥を早期に検出しなければならない。これまでの画像分類では、欠陥のない表面と比較した表面欠陥の予測反射特性を示すモデルベース手法が利用されてきた。鋼板表面欠陥を検出する問題は、自動車、家庭用品、建設など最終製品分野における鉄鋼の広範な応用により重要性が高まっている。手作業による検出プロセスは時間と労力がかかり、高コストである。手動プロセスを自動化するために様々な戦略が用いられてきたが、画像処理や従来型機械学習技術よりもCNNモデルが最も効果的であることが証明されている。ファインチューニングを伴う異なるCNNモデルを用いることで、それらの性能を容易に比較し、同種のタスクに対して最良の性能を持つモデルを選択できる。しかし、ファインチューニングから異なるCNNモデルを使用することは計算コストが高く時間がかかる可能性がある点に留意する必要がある。したがって、本研究は今後の研究者がモデルの複雑性、性能、計算リソースの問題に煩わされることなくCNNを選択する助けとなる。本論文では、転移学習技術を用いた様々なCNNモデルの性能を評価した。これらのモデルは、コンピュータビジョン研究分野における人気と影響力、ならびにベンチマークデータセットでの性能に基づいて選定された。結果によれば、DenseNet201が他のCNNモデルを上回り、NEUデータセットにおいて98.37%という最高の検出率を達成した。",
+    "nextReads": [
+      {
+        "label": "Densely Connected Convolutional Networks (DenseNet) (2016)",
+        "id": "1608.06993"
+      },
+      {
+        "label": "A Comprehensive Survey on Deep Learning for Surface Defect Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "An End-to-End Steel Surface Defect Detection Approach via Fusing Multiple Hierarchical Features (NEU-DET) (2019)",
+        "id": null
+      }
+    ]
+  }
+}

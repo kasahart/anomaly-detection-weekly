@@ -1,0 +1,72 @@
+{
+  "2406.04573v1": {
+    "titleJa": "マルチライティング画像異常検知のためのアテンション融合逆蒸留",
+    "domain": "image",
+    "setting": null,
+    "task": "外観検査・マルチ照明異常検知",
+    "taskEn": "Multi-Lighting Image Anomaly Detection",
+    "proposedMethod": "AFRD (Attention Fusion Reverse Distillation)",
+    "datasets": [
+      "Eyecandies"
+    ],
+    "what": "単一サンプルに対して複数照明条件の画像を撮影して検査精度を高めるマルチライティング画像異常検知（MLIAD）において、複数入力特徴をアテンションで融合し逆蒸留で回帰するAFRDを提案している。",
+    "whatEn": "Proposes Attention Fusion Reverse Distillation (AFRD) for Multi-Lighting Image Anomaly Detection (MLIAD), aggregating teacher features across multiple illumination images via an attention module for student regression.",
+    "novel": "著者らは、従来の単一画像向け異常検知手法では扱えなかった1サンプル複数入力のマルチ照明条件画像（MLIAD）に対し、事前学習済み教師ネットワークから抽出した複数入力特徴をアテンションモジュールで統合し、生徒ネットワークで逆蒸留回帰するAFRDを新規性として主張している。",
+    "novelEn": "The authors claim novelty in adapting reverse distillation to multi-lighting image inputs (MLIAD) by fusing multi-image teacher representations with an attention module prior to student regression.",
+    "method": "事前学習済みの教師ネットワークを用いて同一サンプルの複数照明画像から特徴を抽出し、それらをアテンションモジュールで単一の融合特徴へと集約した上で、対応する生徒ネットワークでその融合特徴を回帰（逆蒸留）し、推論時の回帰誤差を異常スコアとする。",
+    "methodEn": "Extracts features from multiple lighting conditions using a pre-trained teacher network, aggregates them via an attention fusion module, and trains a student network to regress the fused features, using regression errors as anomaly scores.",
+    "validation": "Eyecandiesデータセットでの実験により、AFRDが他のMLIAD代替手法を上回る優れた性能を示すとともに、複数照明条件の活用が異常検知に有益であることを実証したと報告している（具体的な数値指標は記載なし）。",
+    "validationEn": "Experiments on the Eyecandies dataset show AFRD outperforms competing MLIAD alternatives and confirm the benefit of multi-lighting inputs (exact numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。複数照明撮影による推論・データ取得コストや、照明条件の数が変化した場合の柔軟性についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, acquisition overhead of multi-lighting setups, or flexibility when the number of lighting conditions varies.",
+    "abstractJa": "本研究は、撮像品質と異常検知性能を高めるために複数の照明条件を利用するマルチライティング画像異常検知（Multi-Lighting Image Anomaly Detection：MLIAD）を対象としている。数多くの画像異常検知手法が提案されているものの、それらはMLIADにおける複数照明画像のように、単一のサンプルに対して複数の入力を扱う能力を欠いている。そこで本研究では、MLIADにおいて複数の入力を扱うためにAttention Fusion Reverse Distillation（AFRD）を提案する。この目的のため、AFRDは事前学習済み教師ネットワークを利用して複数の入力から特徴を抽出する。次に、これらの特徴はアテンションモジュールを通じて融合特徴へと集約される。続いて、対応する生徒ネットワークを用いて、アテンション融合された特徴を回帰する。推論時にはこの回帰誤差が異常スコアとして扱われる。Eyecandiesにおける実験により、AFRDが他のMLIAD代替手法よりも優れたMLIAD性能を達成することが実証され、異常検知において複数照明条件を用いる利点も明らかとなった。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (RD4AD) (2022)",
+        "id": "2201.10703"
+      },
+      {
+        "label": "Eyecandies: A Synthetic Dataset for Unsupervised Anomaly Detection under Multi-Lighting and Depth (2022)",
+        "id": "2207.11607"
+      },
+      {
+        "label": "Revisiting Reverse Distillation for Anomaly Detection (2023)",
+        "id": "2301.07089"
+      }
+    ]
+  },
+  "2406.04546v1": {
+    "titleJa": "FOOD：短距離FMCWレーダーを用いた顔認証および分布外検知",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "顔認証・分布外検知",
+    "taskEn": "Facial Authentication & OOD Detection",
+    "proposedMethod": "FOOD (Multi-Decoder Reconstruction-based OOD Framework)",
+    "datasets": [],
+    "what": "60 GHz短距離FMCWレーダーを用いた顔認証において、分布内（ID）の人物クラス分類と分布外（OOD）の未登録顔・非顔サンプル検知を同時に行い誤認証を防ぐ再構成ベースフレームワークFOODを提案している。",
+    "whatEn": "Proposes FOOD, a 60 GHz short-range FMCW radar facial authentication and OOD detection framework using a one-encoder multi-decoder convolutional reconstruction architecture to jointly classify ID faces and reject OOD inputs.",
+    "novel": "著者らは、短距離FMCWレーダー向けの顔認証とOOD検知を統合し、1つのエンコーダと複数デコーダを持つ主要畳み込みブロックと中間線形エンコーダ・デコーダ部を組み合わせた再構成ベースパイプラインを新規性として主張している。",
+    "novelEn": "The authors claim novelty in a joint FMCW-radar facial authentication and OOD detection pipeline combining a one-encoder multi-decoder convolutional backbone with intermediate linear encoder-decoder blocks.",
+    "method": "1つのエンコーダとマルチデコーダ構成を持つ主要畳み込みブロックと中間の線形エンコーダ・デコーダ部からなる再構成ベースアーキテクチャを構築し、分布内（ID）人物クラスの正確な分類と分布外（OOD）サンプルの堅牢な検知を同時に実行する。",
+    "methodEn": "Uses a reconstruction-based architecture featuring a convolutional one-encoder multi-decoder backbone and intermediate linear encoder-decoder components to jointly predict ID human face identities and detect OOD inputs.",
+    "validation": "60 GHz短距離FMCWレーダーで収集した独自データセットにおいて、ID顔識別で平均正解率98.07%、OOD検知で平均AUROC 98.50%・FPR95 6.20%を達成し、一般的なOOD検知指標で従来手法を上回ったと報告している。",
+    "validationEn": "Evaluated on a 60 GHz short-range FMCW radar dataset, achieving 98.07% average ID face classification accuracy, 98.50% average AUROC, and 6.20% FPR95 for OOD detection, outperforming prior OOD detectors.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。被験者数・収集環境条件や、レーダーの姿勢・距離変動に対する頑健性の詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, dataset subject count, or robustness across variations in radar angle and distance.",
+    "abstractJa": "本論文は、短距離FMCWレーダーに基づく顔認証および分布外（OOD）検知フレームワークを提案する。提案パイプラインは、分布内（ID）サンプルの正しいクラスを推定するとともに、不正確な予測を防ぐためにOODサンプルを検知する処理を同時に行う。再構成ベースのアーキテクチャは、1つのエンコーダとマルチデコーダ構成を持つ主要な畳み込みブロックと、中間の線形エンコーダ・デコーダ部で構成されている。これらの要素が一体となって、高精度な人物顔分類器および頑健なOOD検出器を形成する。60 GHz短距離FMCWレーダーを用いて収集した我々のデータセットにおいて、提案ネットワークは分布内の人物顔の識別で平均正解率98.07%を達成した。OOD検出器としては、受信者動作特性曲線下面積（AUROC）平均98.50%、真陽性率95%時の偽陽性率（FPR95）平均6.20%を達成した。また、広範な実験により、提案アプローチが一般的なOOD検知指標において従来のOOD検出器を上回ることが示された。",
+    "nextReads": [
+      {
+        "label": "Short-Range Radar-Based Human Face Recognition and Anti-Spoofing (2022)",
+        "id": null
+      },
+      {
+        "label": "Multi-Decoder Autoencoders for Open-Set / Out-of-Distribution Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": "2210.07242"
+      }
+    ]
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "2412.02474v1": {
+    "titleJa": "F-SE-LSTM：周波数領域情報を用いた時系列異常検知手法",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "F-SE-LSTM",
+    "datasets": [
+      "Yahoo Webscope S5",
+      "Numenta Anomaly Benchmark"
+    ],
+    "what": "時間領域のみの解析では判別が難しい隠れた時系列異常を捉えるため、二重スライディングウィンドウと高速フーリエ変換（FFT）による周波数行列およびSENet・LSTMを組み合わせた時系列異常検知手法F-SE-LSTMを提案した研究。",
+    "whatEn": "This paper proposes F-SE-LSTM, a time series anomaly detection method that constructs a frequency matrix via dual sliding windows and FFT and extracts intra- and inter-period features using SENet and LSTM.",
+    "novel": "著者らは、時間領域データへの直接適用では見落とされがちな異常に対し、2つのスライディングウィンドウとFFTで構築した周波数行列と、周期内・周期間の周波数関連特徴を抽出するSENetおよびLSTMの統合を新規性としている。",
+    "novelEn": "The authors claim novelty in building a discriminative frequency matrix from dual sliding windows and FFT, paired with Squeeze-and-Excitation Networks (SENet) and LSTM to model intra- and inter-period frequency patterns.",
+    "method": "2つのスライディングウィンドウと高速フーリエ変換（FFT）を用いて周波数行列を構築し、同時にSqueeze-and-Excitation Networks（SENet）と長短期記憶（LSTM）を用いて周期内および周期間の周波数関連特徴を抽出して異常を検知する。",
+    "methodEn": "F-SE-LSTM applies dual sliding windows and FFT to form a frequency matrix, then jointly employs SENet and LSTM to capture intra-period and inter-period frequency features for anomaly detection.",
+    "validation": "Yahoo Webscope S5やNumenta Anomaly Benchmarkなどの複数データセットでの比較実験により、構築した周波数行列が通常の時間領域・周波数領域データより高い識別能力を示し、検知能力と実行効率の双方で既存SOTA深層学習手法を上回ったと報告している。",
+    "validationEn": "Comparative experiments on datasets including Yahoo Webscope S5 and Numenta Anomaly Benchmark show F-SE-LSTM's frequency matrix offers stronger discriminability and outperforms state-of-the-art deep learning anomaly detectors in detection capability and execution efficiency.",
+    "discussion": "アブストラクトにはF1スコア・適合率・再現率などの具体的な定量値、ウィンドウ幅やFFTパラメータの感度、および非定常な周期変動に対する制約の記載はない。",
+    "discussionEn": "The abstract does not report quantitative F1/precision/recall metrics, hyperparameter sensitivity for window sizes, or limitations under non-stationary periodicity.",
+    "abstractJa": "社会の発展に伴い、時系列異常検知はネットワークやIoTサービスにおいて重要な役割を果たしている。しかし、既存の異常検知手法の多くは時間領域で直接時系列を解析しており、比較的隠れた異常シーケンスを区別することができない。我々は周波数領域の観点から時系列に対する周波数の影響を分析することを試み、F-SE-LSTMと呼ばれる新たな時系列異常検知手法を提案する。本手法は2つのスライディングウィンドウと高速フーリエ変換（FFT）を利用して周波数行列を構築する。同時に、Squeeze-and-Excitation Networks（SENet）と長短期記憶（LSTM）を採用して周期内および周期間の周波数関連特徴を抽出する。Yahoo Webscope S5およびNumenta Anomaly Benchmarkなどの複数データセットにおける比較実験を通じて、F-SE-LSTMによって構築された周波数行列が通常の時間領域データおよび周波数領域データよりも優れた識別能力を示すことが実証された。さらに、F-SE-LSTMは異常検知能力および実行効率の双方において、既存の最先端深層学習異常検知手法を上回っている。",
+    "nextReads": [
+      {
+        "label": "Squeeze-and-Excitation Networks (2018)",
+        "id": null
+      },
+      {
+        "label": "Time-Series Anomaly Detection Service at Microsoft (2019)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2412.02408v3": {
+    "titleJa": "Ethereum DeFi取引における不正アカウント検知のためのアンサンブルベース半教師あり学習の活用",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "不正検知",
+    "taskEn": "Illicit Account Detection",
+    "proposedMethod": "SLEID",
+    "datasets": [],
+    "what": "ラベル付きデータの不足や不正手口の変化が課題となるEthereum DeFi取引において、Isolation Forestによる初期外れ値検出と自己訓練（self-training）による反復的擬似ラベリングを組み合わせた半教師あり不正アカウント検知枠組みSLEIDを提案した研究。",
+    "whatEn": "This paper proposes SLEID, a self-learning ensemble semi-supervised framework combining Isolation Forest outlier detection and iterative pseudo-labeling to detect illicit accounts in Ethereum DeFi transactions.",
+    "novel": "著者らは、ラベルデータの希少性と進化する悪意ある挙動に対処するため、Isolation Forestによる初期外れ値検出と、ラベルなしアカウントへ反復的に擬似ラベルを生成する自己訓練機構を統合し、少数派である不正クラスの検知性能を高めた点を新規性としている。",
+    "novelEn": "The authors claim novelty in integrating Isolation Forest outlier detection with iterative self-training pseudo-labeling to boost minority illicit-class detection while sharply reducing labeled data requirements.",
+    "method": "初期の外れ値検出にIsolation Forestモデルを適用し、さらに自己訓練メカニズムによってラベルなしアカウントに対して反復的に擬似ラベルを生成することで、限られたラベル情報からアンサンブル型の半教師あり検知精度を段階的に向上させる。",
+    "methodEn": "SLEID applies an Isolation Forest for initial outlier detection and iteratively generates pseudo-labels for unlabeled accounts via a self-training ensemble mechanism.",
+    "validation": "DeFi相互作用を網羅する6,903,860件のEthereum取引データでの実験により、教師あり・半教師ありベースライン比で適合率+2.56ポイント、F1 +0.90ポイント、精度+3.74ポイント、およびPR-AUCの向上を示しつつラベル依存を大幅に削減したと報告している。",
+    "validationEn": "Experiments on 6,903,860 Ethereum DeFi transactions report +2.56 percentage-point precision, comparable recall, +0.90 percentage-point F1 (especially on minority illicit accounts), +3.74 percentage-point accuracy, and higher PR-AUC over supervised and semi-supervised baselines.",
+    "discussion": "アブストラクトには使用データセットの公開有無や正確な初期ラベル比率、自己訓練における擬似ラベル誤り蓄積（confirmation bias）への対策、およびベースライン手法の具体名は記載されていない。",
+    "discussionEn": "The abstract does not specify the exact initial labeled fraction, baseline model names, or safeguards against pseudo-label error accumulation during self-training.",
+    "abstractJa": "スマートコントラクトの登場によりEthereumブロックチェーン上で分散型金融（DeFi）が急速に台頭し、金融革新と包摂性において大きな恩恵をもたらしている。しかしこの成長には、詐欺に関与する不正アカウントなどの重大なセキュリティリスクも伴っている。効果的な検知は、ラベル付きデータの不足および悪意あるアカウントの進化する戦術によってさらに制限されている。DeFiエコシステムを保護する堅牢なソリューションでこれらの課題に対処するため、我々はSelf-Learning Ensemble-based Illicit account DetectionフレームワークであるSLEIDを提案する。SLEIDは、初期の外れ値検出のためにIsolation Forestモデルを使用し、ラベルなしアカウントに対して反復的に擬似ラベルを生成するための自己訓練メカニズムを用いて検知精度を高める。広範なDeFi相互作用を網羅した6,903,860件のEthereum取引に関する実験により、SLEIDは教師ありおよび半教師ありベースラインを大幅に上回り、特に少数派の不正クラスにおいて適合率+2.56パーセントポイント、同等の再現率、F1スコア+0.90パーセントポイントを達成するとともに、精度で+3.74パーセントポイントの改善およびPR-AUCの向上を示し、ラベル付きデータへの依存を大幅に削減することが実証された。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Illicit Account Detection in Ethereum Blockchain via Graph Neural Networks (2022)",
+        "id": null
+      },
+      {
+        "label": "DeFi Security and Fraud Detection: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2412.02211v1": {
+    "titleJa": "特徴抽出および次元削減のためのオートエンコーダを用いた自動データマイニングフレームワーク",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "次元削減",
+    "taskEn": "Dimensionality Reduction",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "エンコーダ・デコーダ構造のオートエンコーダによりデータの潜在特徴を捉え、ノイズ除去・異常検知・特徴抽出・次元削減を自動化するデータマイニングフレームワークを提案・検証した研究。",
+    "whatEn": "This study proposes an automated autoencoder-based data mining framework for feature extraction, dimensionality reduction, noise reduction, and anomaly detection, comparing it against PCA, FA, t-SNE, and UMAP.",
+    "novel": "著者らは、手作業の介入を削減しつつデータの構造保持と汎化能力を高めるオートエンコーダ中心の自動データマイニング枠組みを構築し、従来の次元削減手法との比較を通じてその優位性を示した点を貢献としている。",
+    "novelEn": "The authors evaluate an automated autoencoder framework that preserves data structure and improves generalization while reducing manual intervention compared to classical dimensionality reduction methods.",
+    "method": "エンコーディング・デコーディング構造を持つオートエンコーダにより入力データの潜在特性を学習し、ノイズ除去、異常検知、および低次元表現への自動特徴抽出を一貫して実行する。",
+    "methodEn": "Using an encoder-decoder autoencoder architecture, the framework learns latent representations to perform automated dimensionality reduction, denoising, and anomaly detection.",
+    "validation": "実験でPCA、因子分析（FA）、t-SNE、UMAPなどの従来型次元削減手法と比較した結果、オートエンコーダが再構成誤差および二乗平均平方根誤差（RMSE）において最良の性能を示し、データ構造の保持と汎化能力を向上させたと報告している。",
+    "validationEn": "Experimental comparisons against PCA, FA, t-SNE, and UMAP show the autoencoder achieving the best reconstruction error and RMSE while preserving data structure.",
+    "discussion": "アブストラクトには実験に使用したデータセット名やサンプル数、異常検知タスク単体での定量結果（AUCやF1等）、およびRMSE等の具体的数値は記載されていない。",
+    "discussionEn": "The abstract does not name the evaluation datasets, report standalone anomaly detection metrics, or list quantitative reconstruction error and RMSE numbers.",
+    "abstractJa": "本研究では、オートエンコーダに基づく自動データマイニングフレームワークを提案し、特徴抽出およびデータ次元削減におけるその有効性を実験的に検証する。エンコーディング・デコーディング構造を通じて、オートエンコーダはデータの潜在的特性を捉え、ノイズ除去と異常検知を達成することができ、データマイニングプロセスに対して効率的で安定したソリューションを提供する。実験では、オートエンコーダの性能を従来の次元削減手法（PCA、FA、T-SNE、UMAPなど）と比較した。その結果、オートエンコーダは再構成誤差および二乗平均平方根誤差（RMSE）の観点から最良の性能を示し、データ構造をより良く保持してモデルの汎化能力を高めることができると示された。オートエンコーダベースのフレームワークは手動介入を削減するだけでなく、データ処理の自動化を大幅に向上させる。今後、深層学習とビッグデータ技術の発展に伴い、敵対的生成ネットワーク（GAN）やグラフニューラルネットワーク（GNN）と組み合わせたオートエンコーダ手法が、複雑データ処理、リアルタイムデータ分析、知的資産意思決定の分野でさらに広く活用されることが期待される。",
+    "nextReads": [
+      {
+        "label": "Reducing the Dimensionality of Data with Neural Networks (2006)",
+        "id": null
+      },
+      {
+        "label": "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction (2018)",
+        "id": null
+      },
+      {
+        "label": "Autoencoders for Anomaly Detection in Industrial Data Mining (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2412.02187v1": {
+    "titleJa": "深層学習と機械学習によるビッグデータ分析・管理の進展",
+    "domain": "general",
+    "setting": null,
+    "task": "ビッグデータ解析",
+    "taskEn": "Big Data Analytics",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "大規模・高次元データにおける前処理、分類・クラスタリング・回帰・異常検知などの解析手法、分散計算（クラウド・エッジ）、プライバシー倫理、およびヘルスケア・金融等への応用とPython実装例を体系的に解説した研究。",
+    "whatEn": "This work systematically reviews big data preprocessing, core ML/DL analytics methodologies including anomaly detection, distributed cloud/edge computing, data privacy, and cross-industry Python case studies.",
+    "novel": "著者らは、前処理からニューラルネットワーク・SVM・アンサンブル学習、クラウド／エッジ分散基盤、さらにグローバル基準準拠の倫理・プライバシー配慮までをPython実装例とともに統合し、理論と実務の橋渡しを図る包括的構成を特徴としている。",
+    "novelEn": "The authors present an end-to-end synthesis bridging theory and practice across big data preprocessing, scalable analytics (including anomaly detection), distributed paradigms, privacy ethics, and Python implementations.",
+    "method": "データクリーニング・正規化・統合・次元削減といった前処理技術から、分類・クラスタリング・回帰・異常検知アルゴリズム、さらにクラウド・エッジ分散環境でのスケーラブル処理までを体系的に整理しケーススタディで示す。",
+    "methodEn": "The paper organizes data preprocessing pipelines, core ML/DL algorithms (neural networks, SVMs, ensembles) for tasks including anomaly detection, and cloud/edge computing integration supported by case studies.",
+    "validation": "特定のベンチマーク実験や新アルゴリズムの比較検証ではなく、包括的なケーススタディとPythonベースの実装を通じて実践的応用を示す構成となっている。",
+    "validationEn": "Rather than presenting controlled benchmark experiments on a new algorithm, the work illustrates practical applications via comprehensive case studies and Python implementations.",
+    "discussion": "サーベイ／解説的性質の論文であり、アブストラクトには異常検知に関する個別のデータセット名や定量的性能評価の数値は記載されていない。",
+    "discussionEn": "As an overview/tutorial work, the abstract does not report specific anomaly detection benchmarks or quantitative experimental results.",
+    "abstractJa": "人工知能、機械学習、深層学習の進歩は、ビッグデータの分析および管理を研究と応用の双方における中核領域へと変革させた。本研究では、大規模かつ高次元のデータセットから実用的な洞察を引き出す上での役割に焦点を当て、これら技術の理論的基盤、方法論的進歩、および実践的実装を探求する。生データを分析に備えるためのデータクリーニング、正規化、統合、次元削減を含むデータ前処理技術の体系的な概要を提示する。分類、クラスタリング、回帰、異常検知といった中核的な分析手法について、アルゴリズムの革新性とスケーラビリティに重点を置いて検証する。さらに、複雑な分析課題に取り組む上でニューラルネットワーク、サポートベクターマシン、アンサンブル手法が果たす役割を強調しつつ、データマイニングおよび予測モデリングの最先端フレームワークを掘り下げる。ストレージ、計算、リアルタイム分析における課題に対処するため、クラウドやエッジコンピューティングを含む分散コンピューティングパラダイムとビッグデータの融合に特に重点を置く。データプライバシーおよびグローバル基準への準拠を含む倫理的配慮の統合により、データ管理に関する包括的視点が確保される。ヘルスケア、金融、マーケティング、政策立案にわたる実務応用は、これら技術の実世界における影響を示している。包括的なケーススタディとPythonベースの実装を通じて、本研究は研究者、実務者、データ愛好家に対し、現代のデータ分析の複雑さを乗り切るためのツールを提供する。理論と実践のギャップを埋め、人工知能時代におけるデータの管理と活用に向けた革新的ソリューションの開発を促進するものである。",
+    "nextReads": [
+      {
+        "label": "A Survey on Deep Learning for Big Data Analytics (2021)",
+        "id": null
+      },
+      {
+        "label": "Outlier Analysis (2017)",
+        "id": null
+      },
+      {
+        "label": "Distributed Machine Learning for Big Data: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2412.01596v1": {
+    "titleJa": "FEVER-OOD：ロバストな分布外検知のための自由エネルギー脆弱性排除",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "FEVER-OOD",
+    "datasets": [
+      "ImageNet-100"
+    ],
+    "what": "自由エネルギー（free energy）スコアに基づく分布外（OOD）検知において、IDサンプルとOODサンプルの特徴差が分類器最終線形層の零空間に落ちると両者の自由エネルギースコアが一致してしまう理論的脆弱性を解明し、それを軽減するFEVER-OODを提案した研究。",
+    "whatEn": "This paper uncovers a null-space vulnerability in free-energy out-of-distribution (OOD) scoring—where distinct ID and OOD features yield identical free energy—and proposes FEVER-OOD to mitigate it.",
+    "novel": "著者らは、IDとOODの特徴空間差ベクトルがニューラル分類器最終層の零空間（null space）に属する場合に自由エネルギースコアが同一になる脆弱性を理論的に発見した点と、低次元特徴空間の採用および最終線形層の最小特異値を最大化する正則化（FEVER-OOD）を新規性としている。",
+    "novelEn": "The authors claim novelty in theoretically proving that ID/OOD differences lying in the final linear layer's null space produce identical free-energy scores, and proposing lower-dimensional feature spaces plus least-singular-value maximization regularization (FEVER-OOD).",
+    "method": "最終線形層の零空間が占める領域を縮小するためにより低次元の特徴空間を採用するとともに、最終線形層の最小特異値を最大化する新規な正則化を導入してサンプル間の自由エネルギー分離性を高める。",
+    "methodEn": "FEVER-OOD reduces the null-space footprint via lower-dimensional feature spaces and introduces a regularizer that maximizes the minimum singular value of the final linear layer to amplify free-energy separation.",
+    "validation": "ImageNet-100において、ベースラインのDream-OODモデルと組み合わせた際に平均OOD偽陽性率（FPR@95%TPR）35.83%を達成し、最先端のOOD検知性能を示したと報告している。",
+    "validationEn": "Experiments on ImageNet-100 show FEVER-OOD achieves state-of-the-art OOD detection, reaching a 35.83% average FPR at 95% TPR when paired with the Dream-OOD baseline.",
+    "discussion": "アブストラクトにはImageNet-100以外の大規模ベンチマーク（ImageNet-1K等）での評価、AUROC値、および最小特異値最大化正則化が主タスクの分布内（ID）分類精度に与える影響の詳細は記載されていない。",
+    "discussionEn": "The abstract does not report AUROC metrics, evaluations on larger benchmarks like ImageNet-1K, or potential trade-offs on in-distribution classification accuracy.",
+    "abstractJa": "分類や物体検出などのコンピュータビジョンタスクで優れた性能を発揮する現代の機械学習モデルは、分布外（OOD）サンプルに対する予測において過剰な確信度を示すことが多く、オープンセット環境での予測不能な挙動を引き起こす。近年の研究は、データ分布との密接な関係性から、自由エネルギー（free energy）スコアがOOD検知における不確実性の有効な尺度であることを実証している。しかし、自由エネルギーベースの手法がOOD検知において顕著な実証的進歩を示しているにもかかわらず、我々の理論解析は自由エネルギースコアの定式化にこれまで探求されていなかった固有の脆弱性が存在することを明らかにした。すなわち、分布内（ID）インスタンスとOODインスタンスが異なる特徴表現を持ちながら、同一の自由エネルギースコアを持ち得るという現象である。この現象は、IDサンプルとOODサンプルの間の特徴空間差分を表すベクトルが、ニューラルベース分類器の最終層の零空間（null space）内に位置する場合に発生する。これらの問題を緩和するため、零空間の占有範囲を縮小するより低次元の特徴空間を探求するとともに、最終線形層の最小特異値を最大化する新規の正則化を導入してサンプル間の自由エネルギー分離性を強化する。我々はこれらの技術をFree Energy Vulnerability Elimination for Robust Out-of-Distribution Detection（FEVER-OOD）と呼ぶ。実験の結果、FEVER-OOD技術はImageNet-100において最先端のOOD検知を達成し、ベースラインのDream-OODモデルと併用した場合に平均OOD偽陽性率（真陽性率95%時点）35.83%を達成することが示された。",
+    "nextReads": [
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Dream-OOD: Learning Visual Representation from Text-Conditioned Latent Diffusion for Out-of-Distribution Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "ViM: Out-Of-Distribution with Virtual-logit Matching (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2412.01590v1": {
+    "titleJa": "NCDD：消化管内視鏡視覚における分布外検知のための最近接重心距離欠損",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "NCDD",
+    "datasets": [
+      "Kvasir2",
+      "Gastrovision"
+    ],
+    "what": "IDとOODの特徴表現が重複しやすい消化管内視鏡画像において、未知・新興疾患に対する過信予測を防ぐため、特徴空間内のクラス重心との距離差に着目したNearest Centroid Distance Deficit（NCDD）スコアを提案した研究。",
+    "whatEn": "This paper addresses overconfident predictions on unseen diseases in gastrointestinal imaging by proposing the Nearest Centroid Distance Deficit (NCDD) feature-space score, evaluated on Kvasir2 and Gastrovision.",
+    "novel": "著者らは、自然画像向けに開発された従来OOD手法が見落としがちなID・OOD特徴の重複が多い消化管画像において、ID例は正解クラス重心に近くOOD例は全クラス重心から等距離にとどまるという仮説に基づきNCDDスコアを提案した点を新規性としている。",
+    "novelEn": "The authors claim novelty in addressing feature-space overlap in gastrointestinal vision by introducing the NCDD score, exploiting the hypothesis that ID features lie closer to their ground-truth class centroid while OOD samples remain equidistant from all class centroids.",
+    "method": "特徴空間において、分布内（ID）サンプルが自身の正解クラス重心へ近づき最近接重心までの距離が短くなる一方、OODサンプルは全クラス重心に対して均等な距離を保つという性質を利用し、最近接重心距離欠損（Nearest Centroid Distance Deficit）スコアを算出してOODを検知する。",
+    "methodEn": "In feature space, the method computes the Nearest Centroid Distance Deficit score capturing how much closer an input lies to its nearest ID class centroid compared to other class centroids.",
+    "validation": "複数の深層学習アーキテクチャと2つの公開ベンチマーク（Kvasir2およびGastrovision）上で評価し、複数の最先端OOD検知手法と比較して有効性を実証したと報告している。",
+    "validationEn": "Evaluated across multiple deep learning architectures on the public Kvasir2 and Gastrovision benchmarks, NCDD demonstrates strong OOD detection effectiveness compared to state-of-the-art methods.",
+    "discussion": "アブストラクトにはAUROC・FPR95等の具体的な定量スコア、評価に使用したネットワークバックボーン名、および医療施設間の撮影機器差（共変量シフト）への影響に関する記載はない。",
+    "discussionEn": "The abstract does not report quantitative AUROC or FPR95 metrics, list the specific backbone architectures tested, or evaluate robustness to cross-hospital domain shifts.",
+    "abstractJa": "消化管視覚（gastrointestinal vision）における深層学習ツールの統合は、診断、治療、および患者ケア全体の大幅な進歩をもたらす可能性を秘めている。しかし大きな課題として、未知あるいは新たに出現した疾患パターンに遭遇した際にもこれらツールが過剰な確信度で予測を行ってしまい、信頼性を損なう傾向が挙げられる。我々は、これまで見られなかった新興疾患を分布外（OOD）サンプルとして識別するOOD検知問題として定式化することで、この重大な信頼性の課題に取り組む。ただし、消化管画像は分布内（ID）サンプルとOODサンプルの間で特徴表現が重複しているため特有の難しさを伴う。既存のアプローチは主に特徴の差異がより明確な自然画像データセット向けに開発されているため、この特性を見落としがちである。この重複があるにもかかわらず、我々はIDサンプルの特徴は正解クラスの重心（centroids）の近くにより密にクラスタリングされ、最近接重心までの距離が短くなる一方で、OODサンプルはすべてのクラス重心から等距離を保つという仮説を立てた。この観察に基づき、消化管OOD検知のための特徴空間における新規なNearest Centroid Distance Deficit（NCCD）スコアを提案する。複数の深層学習アーキテクチャおよび2つの公開ベンチマーク（Kvasir2およびGastrovision）にわたる評価により、複数の最先端手法と比較した本アプローチの有効性が実証された。コードおよび実装詳細は https://github.com/bhattarailab/NCDD で公開されている。",
+    "nextReads": [
+      {
+        "label": "Gastrovision: A Multi-Class Endoscopy Image Dataset for Computer Aided Gastrointestinal Disease Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": null
+      },
+      {
+        "label": "Kvasir: A Multi-Class Image Dataset for Computer Aided Gastrointestinal Disease Detection (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2412.01496v2": {
+    "titleJa": "Fréchet Radiomic Distance（FRD）：医用画像データセットを比較するための汎用指標",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "FRD",
+    "datasets": [],
+    "what": "自然画像由来のFIDでは解剖学的特徴を十分に捉えられない医用画像データセット間の分布比較に対し、標準化され臨床的に解釈可能なラジオミクス特徴を用いる汎用指標Fréchet Radiomic Distance（FRD）を提案した研究。",
+    "whatEn": "This paper introduces Fréchet Radiomic Distance (FRD), an interpretable distribution metric built on standardized radiomic features for medical imaging OOD detection and generative model evaluation.",
+    "novel": "著者らは、解剖学的特徴を十分反映しない自然画像用FIDに代わり、臨床的意義と解釈可能性を備えた標準化ラジオミクス特徴に基づくFRDを提示し、医用画像変換の大規模比較研究を含む多面的評価枠組みを構築した点を新規性としている。",
+    "novelEn": "The authors claim novelty in proposing FRD using standardized, clinically interpretable radiomic features rather than natural-image FID, alongside a comprehensive evaluation framework for medical image similarity metrics.",
+    "method": "医用画像から標準化された臨床的・解釈可能なラジオミクス特徴量を抽出し、2つの画像集合間の分布距離をFréchet距離（FRD）として算出することで、ドメイン外（OOD）検知、画像間変換評価、無条件画像生成評価などに適用する。",
+    "methodEn": "FRD computes the Fréchet distance between distributions of standardized, clinically meaningful radiomic image features extracted from two medical image sets.",
+    "validation": "多様なデータセット・モダリティ・下流タスクでの実験により、OOD検知・画像間変換・画像生成において他の画像分布指標より優れ、少サンプル時の安定性と計算効率、破損・敵対的攻撃への感度、放射線科医の知覚品質との相関を備えることを示したと報告している。",
+    "validationEn": "Thorough experiments across varied datasets, modalities, and tasks demonstrate FRD's superiority over prior metrics for OOD detection and generative evaluation, offering low-sample stability, efficiency, corruption sensitivity, and correlation with radiologist quality.",
+    "discussion": "アブストラクトには評価に用いた具体的医療データセット名やモダリティ内訳、OOD検知における具体的なAUROC等の定量結果、およびラジオミクス特徴抽出時のROI・前処理要件の詳細は記載されていない。",
+    "discussionEn": "The abstract does not list the specific medical datasets or modalities tested, report quantitative OOD detection metrics, or detail segmentation/ROI preprocessing requirements for radiomic extraction.",
+    "abstractJa": "2つの画像セットが同一の分布・ドメインに属するか異なる分布・ドメインに属するかを判定することは、現代の医用画像解析および深層学習において重要なタスクであり、例えば画像生成モデルの出力品質を評価する際などに用いられる。現在このタスクで使用される指標は、セグメンテーションなど下流タスクの（バイアスを含み得る）選択に依存するか、あるいは自然画像由来のタスク非依存な知覚指標（例：Fréchet Inception Distance / FID）を採用しているが、これらは解剖学的特徴を十分に捉えていないことを我々は示す。この課題に対処するため、医用画像向けに特化した新たな知覚指標FRD（Fréchet Radiomic Distance）を導入する。FRDは標準化され、臨床的に意義があり、解釈可能な画像特徴を利用する。ドメイン外（OOD）検知、画像間変換の評価（下流タスク性能および解剖学的一貫性・リアリズムとのより高い相関）、無条件画像生成の評価を含む一連の医用画像応用において、FRDが他の画像分布指標よりも優れていることを示す。さらにFRDは、少ないサンプル数での安定性と計算効率、画像の破損や敵対的攻撃に対する感度、特徴の解釈可能性、放射線科医が知覚する画質との相関といった追加の利点を提供する。加えて、医用画像における画像類似度指標の多面的評価のための広範なフレームワーク（医用画像変換のための生成モデルの初の大規模比較研究を含む）を提示し、今後の研究を促進するためにアクセス可能なコードベースを公開することで、文献上の重要なギャップに対処する。我々の結果は、多様なデータセット、モダリティ、および下流タスクにわたる徹底的な実験によって裏付けられており、医用画像解析におけるFRDの幅広い可能性を強調している。",
+    "nextReads": [
+      {
+        "label": "GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium (2017)",
+        "id": null
+      },
+      {
+        "label": "Computational Radiomics System to Decode the Radiographic Phenotype (2017)",
+        "id": null
+      },
+      {
+        "label": "Evaluating Generative Models for Medical Imaging: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2412.01424v3": {
+    "titleJa": "状態雑音同定のためのランダム有限集合理論を用いた時変カーネル密度デコンボリューション",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "状態雑音同定",
+    "taskEn": "State Noise Identification",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "線形時変システムの状態空間モデルにおいて、最適状態推定器や故障検知器・制御器の設計に不可欠な状態雑音密度を、分布族の事前知識なしに推定する時変カーネル密度デコンボリューション手法を提案した研究。",
+    "whatEn": "This paper proposes a non-parametric time-varying kernel density deconvolution method based on random finite set theory to identify state noise densities in linear time-varying state-space models for state estimation and fault detection.",
+    "novel": "著者らは、状態に依存せず状態雑音・観測雑音に対して線形な観測予測残差の算出法と、ランダム有限集合（RFS）理論に基づく非定常プロセス向けカーネル密度デコンボリューションを導出し、分布族の事前仮定なしに一致推定量を得る点を新規性としている。",
+    "novelEn": "The authors claim novelty in deriving state-independent linear measurement prediction residues paired with random finite set (RFS)-based kernel density deconvolution for non-stationary noise without prior distribution family assumptions.",
+    "method": "(i) 状態に独立で状態雑音と観測雑音に線形な観測予測残差を計算するアルゴリズムと、(ii) ランダム有限集合（RFS）理論に基づく非定常統計特性プロセス向けのカーネル密度デコンボリューションを組み合わせ、ユーザ定義パラメータの自動選択も組み込んで状態雑音密度を推定する。",
+    "methodEn": "The method computes state-independent measurement prediction residues linear in state and measurement noises, applies RFS-based kernel density deconvolution for non-stationary statistics, and automatically selects tuning parameters.",
+    "validation": "UWB（超広帯域）着想のトラッキングシナリオを含む数値例で評価し、精度とロバスト性の面で優れた性能を示すとともに、正確な状態雑音密度同定が最適な状態推定および故障検知にとって重要であることを実証したと報告している。",
+    "validationEn": "Numerical examples including an ultra-wide-band-inspired tracking scenario demonstrate high accuracy and robustness, highlighting the importance of accurate state noise identification for optimal state estimation and fault detection.",
+    "discussion": "アブストラクトには非線形システムへの拡張性、数値例における具体的な誤差指標値、および実機センサーデータや実際の故障検知タスク単体での定量評価の詳細は記載されていない。",
+    "discussionEn": "The abstract does not evaluate real-world sensor logs or standalone fault-detection benchmarks, report quantitative error numbers, or address nonlinear state-space extensions.",
+    "abstractJa": "本論文は、線形時変システムの状態空間モデルにおける雑音密度同定（noise density identification）に焦点を当てる。雑音密度の知識は、あらゆる現代的な状態推定器、故障検知器、または制御器の最適設計に不可欠である。提案手法は、(i) 状態に依存せず状態雑音および観測雑音に関して線形である観測予測残差の計算、および (ii) ランダム有限集合（random finite set）理論に基づく非定常統計特性を持つプロセス向けのカーネル密度デコンボリューション、に関する新たに導出されたアルゴリズムに基づいている。提案手法は、分布族に関する事前知識を一切必要とせずに状態雑音密度の一致推定量を提供するものであり、これは雑音同定の最先端技術において独自の特性である。さらに、ユーザ定義パラメータの自動選択機能によって強化されており、数値例において評価される。これらの数値例は、とりわけ超広帯域（UWB）に着想を得たトラッキングシナリオにおける精度とロバスト性の面での提案手法の優れた性能を示すだけでなく、最適な状態推定および故障検知における正確な状態雑音密度同定の重要性も実証している。本論文にはMATLAB実装が付属している。",
+    "nextReads": [
+      {
+        "label": "Statistical Multisource-Multitarget Information Fusion (2007)",
+        "id": null
+      },
+      {
+        "label": "Noise Covariance Estimation for Kalman Filter: A Survey (2017)",
+        "id": null
+      },
+      {
+        "label": "Fault Detection and Diagnosis for Linear Time-Varying State-Space Systems (2020)",
+        "id": null
+      }
+    ]
+  }
+}

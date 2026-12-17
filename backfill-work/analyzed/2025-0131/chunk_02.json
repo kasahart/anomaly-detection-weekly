@@ -1,0 +1,279 @@
+{
+  "2501.17787v1": {
+    "titleJa": "回転分離フォレスト（Rotated Isolation Forest）を用いた異常検知",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Rotated Isolation Forest (RIF)",
+    "datasets": [],
+    "what": "教師なし異常検知で広く使われるIsolation Forest（iForest）およびExtended Isolation Forest（EIF）の双方に生じるゴーストクラスタ問題を解消するアルゴリズムRotated Isolation Forest（RIF）を提案した研究。",
+    "whatEn": "This paper introduces Rotated Isolation Forest (RIF), an unsupervised anomaly detection algorithm that eliminates both axis-aligned ghost clusters in Isolation Forest (iForest) and ghost inter-clusters in Extended Isolation Forest (EIF).",
+    "novel": "従来のEIFがiForestの軸平行なゴーストクラスタを解消した一方で、正常クラスタ間に「ゴースト間クラスタ（ghost inter-clusters）」が生じる見落とされていた問題を発見し、ランダム回転行列とQR分解を用いた入力のランダム回転で両者を解消する点を主張している。",
+    "novelEn": "The authors reveal an overlooked vulnerability of EIF to ghost inter-clusters between normal clusters, and claim novelty in randomly rotating the dataset via random rotation matrices and QR decomposition before iForest construction.",
+    "method": "ランダム回転行列とQR分解を用いてデータセットをランダムに回転させたうえでIsolation Forestを構築することで、データの多様性を高めて軸平行ゴーストクラスタおよびゴースト間クラスタの双方を除去する。",
+    "methodEn": "RIF applies random rotation matrices with QR decomposition to randomly rotate the dataset prior to constructing Isolation Forest trees, eliminating ghost clusters and ghost inter-clusters.",
+    "validation": "合成データセットおよび実世界データセットの双方を用いた実験により、RIFがiForestおよびEIFを上回る性能を示すことが実証されたと報告されている（具体的なデータセット名や数値スコアは記載なし）。",
+    "validationEn": "Experiments on both synthetic and real-world datasets reportedly show that RIF outperforms iForest and EIF, though specific dataset names and quantitative metrics are not stated in the abstract.",
+    "discussion": "アブストラクトには使用した実世界データセットの名称、高次元データにおけるQR分解の計算コスト、および回転回数・木の本数に対する感度に関する記載はない。",
+    "discussionEn": "The abstract does not specify the real-world benchmark datasets used, the computational overhead of QR decomposition in high dimensions, or sensitivity to ensemble hyperparameters.",
+    "abstractJa": "Liu、Ting、およびZhouによってTKDE 2012で提案されたIsolation Forest（iForest）は、教師なし異常検知における代表的な手法となっている。しかし、Hariri、Kind、およびBrunnerによるTKDE 2021の近年の研究は、iForestに関する問題を明らかにした。彼らは正常クラスタとして誤認され得る軸平行なゴーストクラスタの存在を特定し、それがバイアスのかかった異常スコアと不正確な予測につながることを示した。これに対し、彼らはiForestによって導入されるゴーストクラスタを除去することでこれらの問題を効果的に解決するExtended Isolation Forest（EIF）を開発した。この強化により異常スコアの一貫性が向上し、優れた性能が得られた。我々はExtended Isolation Forest（EIF）におけるこれまで見落とされていた問題を明らかにし、データ点の正常クラスタ間のゴースト間クラスタに対して脆弱であることを示す。本論文では、iForestで観察される軸平行なゴーストクラスタとEIFで見られるゴースト間クラスタの双方に効果的に対処するRotated Isolation Forest（RIF）アルゴリズムを導入する。RIFは、iForest構築に先立って（ランダム回転行列とQR分解を用いて）データセットをランダムに回転させることでこれを達成し、それによってデータセットの多様性を高めてゴーストクラスタを排除する。我々の実験は、合成データセットおよび実世界データセットの双方から得られた結果によって裏付けられる通り、RIFアルゴリズムがiForestおよびEIFを上回ることを決定的に実証している。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Extended Isolation Forest (2021)",
+        "id": null
+      },
+      {
+        "label": "SCiForest: Anomaly Detection with Split-Selection Criterion (2010)",
+        "id": null
+      }
+    ]
+  },
+  "2501.17906v1": {
+    "titleJa": "医用画像における細粒度新規性検知のためのターゲットパッチランキング付き教師なしPatch-GAN",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "新規性検知",
+    "taskEn": "Novelty Detection",
+    "proposedMethod": "Unsupervised Patch-GAN with Targeted Patch Ranking",
+    "datasets": [
+      "ISIC 2016",
+      "BraTS 2019"
+    ],
+    "what": "ラベル付き異常データが乏しく広範な正常領域に微細な異常が埋め込まれがちな医用画像において、局所詳細と大域構造を同時に捉えて新規異常を検知・局在化する教師なしPatch-GANフレームワークを提案した研究。",
+    "whatEn": "This paper proposes an unsupervised Patch-GAN framework with targeted patch ranking to detect and localize subtle, fine-grained anomalies embedded in larger normal regions of medical images.",
+    "novel": "マスク画像の再構成による細粒度な正常特徴の学習とパッチ単位の真偽判定に加え、異常スコアが高い領域を優先するパッチランキング機構を導入して局所パッチの乖離と画像全体の文脈を整合させた点を主張している。",
+    "novelEn": "The authors claim novelty in combining masked-image reconstruction, patch-level authenticity assessment, and a targeted patch-ranking mechanism that aligns local patch discrepancies with global image context.",
+    "method": "まずマスク付き画像を再構成することで正常固有の細粒度特徴を学習し、再構成画像をパッチに分割して各パッチの真正性を評価したうえで、異常スコアが高い領域を優先するパッチランキング機構により局所乖離と大域文脈を統合する。",
+    "methodEn": "The framework reconstructs masked images to learn fine-grained normal features, evaluates patch authenticity via Patch-GAN, and applies a patch-ranking mechanism to prioritize high-scoring regions while preserving global context.",
+    "validation": "ISIC 2016皮膚病変データセットおよびBraTS 2019脳腫瘍データセットで評価され、それぞれAUC 95.79%および96.05%を達成し、3つの最先端ベースラインを上回ったと報告されている。",
+    "validationEn": "Experiments on the ISIC 2016 skin lesion and BraTS 2019 brain tumor datasets report AUCs of 95.79% and 96.05%, outperforming three state-of-the-art baselines.",
+    "discussion": "アブストラクトには、局在化性能（ピクセルレベルAUCやDice等）の数値、比較した3つのベースラインの名称、およびGAN学習の不安定性や計算コストに関する制約は記載されていない。",
+    "discussionEn": "The abstract does not report pixel-level localization scores (e.g., Dice or pixel AUC), the identities of the three baseline methods, or computational/training stability considerations.",
+    "abstractJa": "医用画像における未知の異常の検知は、希少な異常に対するラベル付きデータの入手可能性が限られており、それらがしばしば高い多様性と微細さを示すため困難である。この課題は、大きな正常領域の中に小さな異常領域が埋め込まれている場合にさらに深刻化し、画像全体での予測ではこうした微細な逸脱が見落とされることが多い。これらの問題に対処するため、局所的な詳細と大域的な構造の双方を捉えることで異常を検知・局在化するよう設計された教師なしPatch-GANフレームワークを提案する。我々のフレームワークは、まずマスク画像を再構成して細粒度の正常固有特徴を学習することで、正常性からのわずかな逸脱に対する感度を高める。これらの再構成画像をパッチに分割して各パッチの真正性を評価することにより、画像全体での評価の限界を克服し、より細かい粒度で異常を特定する。さらに、パッチランキング機構がより高い異常スコアを持つ領域を優先し、局所パッチの不一致と大域的な画像文脈との整合性を強化する。ISIC 2016皮膚病変データセットおよびBraTS 2019脳腫瘍データセットにおける実験結果により、それぞれAUC 95.79%および96.05%を達成し、3つの最先端ベースラインを上回って本フレームワークの有効性が検証された。",
+    "nextReads": [
+      {
+        "label": "f-AnoGAN: Fast Unsupervised Anomaly Detection with Generative Adversarial Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "RIAD: Reconstruction by Inpainting for Visual Anomaly Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Medical Out-of-Distribution Analysis Challenge (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2501.17903v2": {
+    "titleJa": "エージェントベースMixture-of-Experts生成AIフレームワークにおけるフリーエージェント",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "Reinforcement Learning Free Agent (RLFA)",
+    "datasets": [],
+    "what": "不正検知などのマルチエージェントシステムにおいて、継続的に性能が低下しているエージェントをリアルタイムで検出・除外し、試用モードで検証したより優秀なエージェントへと無停止で入れ替える強化学習ベースの仕組みRLFAを提案した研究。",
+    "whatEn": "This paper introduces the Reinforcement Learning Free Agent (RLFA) algorithm for multi-agent Mixture-of-Experts systems—highlighting fraud detection as a primary use case—to detect underperforming agents and replace them dynamically with better-performing candidates.",
+    "novel": "メジャーリーグのフリーエージェント制に着想を得て、各エージェントが内部でMoEとゲーティング関数を用いるマルチエージェント環境において、報酬に基づくエージェントの監視・試用評価・動的交代サイクルを確立した点を主張している。",
+    "novelEn": "Inspired by Major League Baseball free agency, the authors claim novelty in a reward-based mechanism that detects persistently underperforming MoE agents, trials replacements in probationary mode, and swaps them seamlessly.",
+    "method": "各エージェントは内部でゲート関数付きのMixture-of-Experts（MoE）を用いてサブモデルへタスクを割り当て、RLFAアルゴリズムが報酬に基づいて検知精度が閾値を下回ったエージェントを検出し、試用モードで優位性を確認した新エージェントと入れ替える。",
+    "methodEn": "Each agent delegates tasks internally via a gated Mixture-of-Experts (MoE), while RLFA monitors rewards/accuracy against a preset threshold, tests candidate agents in probationary mode, and replaces underperformers.",
+    "validation": "アブストラクトでは不正検知を主要ユースケースとして枠組みの利点が述べられているが、具体的な不正検知データセット、ベースライン比較、または定量的な精度・遅延評価は記載されていない。",
+    "validationEn": "While fraud detection is presented as a primary use case, the abstract does not report experimental datasets, baseline comparisons, or quantitative detection metrics.",
+    "discussion": "アブストラクトには実験結果や試用期間中の誤検知リスク、新しいエージェントの供給・学習方法に関する技術的制約の詳細は記載されていない。",
+    "discussionEn": "The abstract does not include empirical validation results, probationary-mode risk analysis, or constraints on how candidate replacement agents are trained or sourced.",
+    "abstractJa": "マルチエージェントシステムは一般に専門化された自律エージェント間でタスクを分散させるが、性能の低いエージェントをリアルタイムで交代または再割り当てする機構を欠いていることが多い。メジャーリーグベースボールのフリーエージェント制度に着想を得たReinforcement Learning Free Agent（RLFA）アルゴリズムは、持続的な性能低下を示すエージェントを検知して除外し、より有能なエージェントをシームレスに投入するための報酬ベースの機構を導入する。各エージェントは内部でMixture-of-Experts（MoE）アプローチを用い、ゲーティング関数の導きによって入力タスクを専門化されたサブモデルへ委譲する。主要なユースケースは不正検知であり、RLFAは検知精度が事前に設定された閾値を下回ったエージェントを迅速に入れ替える。新しいエージェントは試用モードでテストされ、優れた性能を実証すると性能不振のエージェントを完全に置き換える。この動的なフリーエージェントサイクルにより、持続的な精度の維持、新たな脅威へのより迅速な適応、そして継続中の運用への中断の最小化が保証される。エージェントのロースターを継続的に刷新することで、本システムはマルチエージェント生成AI環境における継続的な改善とよりレジリエントな協調を促進する。",
+    "nextReads": [
+      {
+        "label": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (2017)",
+        "id": null
+      },
+      {
+        "label": "Multi-Agent Reinforcement Learning for Fraud Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Concept Drift Adaptation in Fraud Detection Systems (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2501.17415v1": {
+    "titleJa": "si4onnx：深層学習モデルにおける選択的推論のためのPythonパッケージ",
+    "domain": "image",
+    "setting": null,
+    "task": "異常領域の統計的検定",
+    "taskEn": "Statistical Significance Testing",
+    "proposedMethod": "si4onnx",
+    "datasets": [],
+    "what": "CAMなどのXAI手法やVAEによる再構成ベース異常検知で特定された入力画像内の注目・異常領域に対し、第1種の過誤率を制御した仮説検定（選択的推論）を容易に実装できるPythonパッケージsi4onnxを提案した研究。",
+    "whatEn": "This paper introduces si4onnx, a Python package for performing selective inference on deep learning models (such as PyTorch and TensorFlow exported via ONNX) to test the statistical significance of salient or anomalous image regions with controlled type I error.",
+    "novel": "VAEによる異常検知などで抽出された画像内領域が真に有意であるかの統計的信頼性評価が課題である点に対し、PyTorchやTensorFlowなど主要フレームワークで構築された深層学習モデルに対して選択的推論を簡便に適用できる汎用パッケージを提供した点を主張している。",
+    "novelEn": "Addressing the challenge of evaluating whether image regions flagged by XAI (CAM) or VAE reconstruction-based anomaly detection are statistically meaningful, the authors provide si4onnx for type-I-error-controlled hypothesis testing across common DL frameworks.",
+    "method": "ONNX形式を介することでPyTorchやTensorFlow等で構築された深層学習モデルと互換性を保ちつつ、CAMやVAEベース異常検知等で同定された画像領域に対して選択的推論に基づく仮説検定を実行する。",
+    "methodEn": "Operating via ONNX compatibility for PyTorch and TensorFlow models, si4onnx implements selective-inference hypothesis testing with controlled type I error rates for regions identified by XAI or reconstruction-based anomaly detectors.",
+    "validation": "ツール／パッケージ紹介論文であり、アブストラクトには特定のベンチマークデータセットでの実験結果や定量的なp値・検出力の評価数値は記載されていない。",
+    "validationEn": "As a software package paper, the abstract describes the tool's capabilities and framework compatibility without reporting benchmark dataset evaluations or quantitative power metrics.",
+    "discussion": "アブストラクトには、si4onnxがサポートする具体的なニューラルネットワーク演算・層の種類や、大規模モデルに対する選択的推論の計算時間・メモリ制約については記載されていない。",
+    "discussionEn": "The abstract does not detail supported ONNX layer types, non-linearities, or computational runtime constraints for large deep learning architectures.",
+    "abstractJa": "本論文では、深層学習モデルに対して選択的推論（selective inference）を実行するためのパッケージであるsi4onnxを紹介する。XAIにおけるCAMやVAEを用いた再構成ベースの異常検知といった技術は、入力画像内の有意な領域を特定する手法として解釈できる。しかし、特定された領域が必ずしも意味のある有意性を持つとは限らない。したがって、これらの領域の統計的有意性を評価することは、AIシステムの信頼性を確立する上で極めて重要な課題である。si4onnxは、選択的推論を通じて第1種の過誤率を制御した仮説検定の容易な実装を可能にするPythonパッケージである。PyTorchやTensorFlowなどの一般的なフレームワークを用いて構築された深層学習モデルと互換性がある。",
+    "nextReads": [
+      {
+        "label": "Statistically Significant Concept-Based Explanation / Selective Inference for Deep Learning (2023)",
+        "id": null
+      },
+      {
+        "label": "Statistical Significance of Anomaly Regions in Autoencoder-Based Inspection (2022)",
+        "id": null
+      },
+      {
+        "label": "Exact Post-Selection Inference for the Lasso (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2501.17329v1": {
+    "titleJa": "不完全な通信環境下における協調車両知覚システムの異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CPAD",
+    "datasets": [
+      "90,000-Trajectory Cooperative Vehicle Benchmark"
+    ],
+    "what": "自動運転の安全性確保に向けて、不完全な通信や低帯域幅環境でも近隣車両間の協調知覚により交通シナリオ内の異常挙動を頑健に検知するフレームワークCPADと、9万軌跡からなる新ベンチマークデータセットを提案した研究。",
+    "whatEn": "This paper proposes CPAD, a cooperative-perception-based anomaly detection framework for autonomous driving that remains effective under imperfect communication and low bandwidth, along with a 15,000-scenario (90,000-trajectory) multi-agent trajectory dataset.",
+    "novel": "通信途絶や帯域制限下でも有効に機能する協調知覚ベース異常検知アーキテクチャ（CPAD）を提案するとともに、存在しなかった車両軌跡向けマルチエージェント異常検知ベンチマークをルールベース車両動力学解析から構築した点を主張している。",
+    "novelEn": "The authors claim novelty in building CPAD to sustain anomaly detection under agent connection interruptions and low bandwidth, and in introducing the first multi-agent vehicle trajectory anomaly dataset (15,000 scenarios, 90,000 trajectories).",
+    "method": "近隣車両間で知覚情報を共有して異常挙動の特定と合意形成を行う協調知覚ベース異常検知フレームワーク（CPAD）を構築し、通信途絶に対して頑健なアーキテクチャ設計を施す。",
+    "methodEn": "CPAD shares perception information across nearby vehicles to identify and reach consensus on anomalous traffic behaviors while remaining resilient to agent communication interruptions.",
+    "validation": "ルールベース車両動力学解析で生成した15,000シナリオ・90,000軌跡のデータセットを用いた実験で、標準的な異常分類手法をF1スコアとAUCで上回り、エージェント接続途絶に対する高い頑健性を示したと報告されている（具体的数値は記載なし）。",
+    "validationEn": "Evaluated on the newly introduced 90,000-trajectory benchmark, CPAD outperforms standard anomaly classification methods in F1-score and AUC while exhibiting strong robustness to agent connection drops, though exact numeric values are omitted.",
+    "discussion": "ベンチマークデータセットがルールベースの車両動力学解析によって生成された合成データであり、実車走行データや多様な悪天候・センサーノイズ環境での検証についてはアブストラクトに記載されていない（推測含む）。",
+    "discussionEn": "Because the new benchmark is generated via rule-based vehicle dynamics analysis, validation on real-world multi-vehicle sensor streams and physical communication delays is not reported in the abstract (partly inferred).",
+    "abstractJa": "異常検知は、自動運転における安全性を確保するための重要な要件である。本研究では、協調知覚（Cooperative Perception）を活用して近隣車両間で情報を共有し、複雑な交通シナリオにおける異常挙動のより正確な特定と合意形成を可能にする。不完全な通信という実世界の課題に対処するため、通信中断下でも有効性を維持し、低帯域幅環境でも信頼性の高い性能を促進する頑健なアーキテクチャである協調知覚ベース異常検知フレームワーク（CPAD）を提案する。車両軌跡に関するマルチエージェント異常検知データセットが存在しなかったため、ルールベースの車両動力学解析を通じて生成された15,000の異なるシナリオと90,000の軌跡からなるベンチマークデータセットを導入する。実証結果から、我々のアプローチはF1スコアおよびAUCにおいて標準的な異常分類手法を上回り、エージェント間の接続中断に対する強い頑健性を示すことが実証された。",
+    "nextReads": [
+      {
+        "label": "V2X-Sim: Multi-Agent Collaborative Perception Dataset and Benchmark for Autonomous Driving (2022)",
+        "id": null
+      },
+      {
+        "label": "Where2comm: Communication-Efficient Collaborative Perception via Spatial Confidence Maps (2022)",
+        "id": null
+      },
+      {
+        "label": "Vehicle Trajectory Anomaly Detection: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2501.17289v1": {
+    "titleJa": "スタイルシフト下での新規性検知のための対照的教師・生徒フレームワーク",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "新規性検知",
+    "taskEn": "Novelty Detection",
+    "proposedMethod": "Contrastive Teacher-Student Novelty Detection under Style Shifts",
+    "datasets": [],
+    "what": "自動運転や医用画像などで課題となる環境変化に伴うスタイルシフト下でも高精度を維持するため、スタイルは似ていて核となる特徴が異なる補助OOD集合を作成し対照的知識蒸留を行う新規性検知手法を提案した研究。",
+    "whatEn": "This paper proposes a contrastive teacher-student novelty detection framework designed to remain robust under style shifts by crafting an auxiliary OOD set that shares ID styles but differs in core features.",
+    "novel": "学習時にOODサンプルが不在だとモデルがIDデータの支配的なスタイル特徴をコア特徴と相関づけるショートカット学習に陥る点に着目し、IDと同じスタイルで異なるコア特徴を持つ補助OOD集合の生成とタスクベース知識蒸留を組み合わせた点を主張している。",
+    "novelEn": "Addressing shortcut learning where novelty detectors correlate dominant ID style features with core features, the authors claim novelty in crafting style-matched/core-different auxiliary OOD samples and applying task-based knowledge distillation.",
+    "method": "分布内（ID）セットと類似したスタイル特徴を持ちつつ異なるコア特徴を持つ補助OODセットを生成し、タスクベースの知識蒸留戦略を用いてコア特徴とスタイル特徴を分離することで、スタイルではなくコア特徴に基づいてIDとOODを識別する。",
+    "methodEn": "The method crafts an auxiliary OOD set with style features similar to ID data but distinct core features, and employs task-based knowledge distillation to disentangle core features from style features for detection.",
+    "validation": "合成および実世界ベンチマークを含む複数データセットにおいて、9種類の異なる新規性検知（ND）手法と比較した広範な実験で有効性を検証したと報告されている（具体的なデータセット名や数値は記載なし）。",
+    "validationEn": "Extensive experiments on synthetic and real-world benchmarks against nine different novelty detection methods validate the method's effectiveness, though dataset names and numeric metrics are omitted from the abstract.",
+    "discussion": "アブストラクトには評価に用いたデータセット名やAUROC数値、補助OODセットの生成手法の詳細、および極端なドメインシフトや計算コストに関する制約は記載されていない。",
+    "discussionEn": "The abstract does not detail the specific datasets, numeric AUROC gains, auxiliary OOD synthesis mechanics, or limitations under severe semantic/style overlap.",
+    "abstractJa": "新規性検知（ND）の性能を向上させるためのいくつかの取り組みがなされてきた。しかし、ND手法はスタイルシフトと呼ばれる環境変化によって引き起こされる軽微な分布シフトの下で、しばしば大幅な性能低下に見舞われる。この課題は、学習中に分布外（OOD）サンプルが存在しないために検知器が分布内（ID）データの支配的なスタイル特徴に偏ってしまうというNDの設定に起因している。その結果、モデルは誤ってスタイルをコア特徴と相関づけて学習し、このショートカットを検知に利用してしまう。テストサンプルが学習データとは異なるスタイルを持ち得る自動運転や医用画像のような実世界応用では、頑健なNDが極めて重要である。これを動機として、IDセットと類似したスタイル特徴を持ちつつ異なるコア特徴を備えた補助OODセットを作成する頑健なND手法を提案する。次に、コア特徴をスタイル特徴から区別し、作成したOODセットとIDセットを識別するためにモデルがコア特徴に依拠できるよう支援するタスクベースの知識蒸留戦略を利用する。合成および実世界ベンチマークを含むいくつかのデータセットにおいて、9種類の異なるND手法と比較した広範な実験評価を通じて本手法の有効性を検証した。",
+    "nextReads": [
+      {
+        "label": "Out-of-Distribution Detection under Style Shifts (2023)",
+        "id": null
+      },
+      {
+        "label": "Shortcut Learning in Deep Neural Networks (2020)",
+        "id": null
+      },
+      {
+        "label": "Uninformed Students: Student-Teacher Anomaly Detection with Discriminative Latent Embeddings (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2501.16971v1": {
+    "titleJa": "RODEO：適応的な分布外サンプルの露出による頑健な外れ値検出",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "RODEO",
+    "datasets": [],
+    "what": "敵対的摂動下の画像外れ値検出における性能劣化を防ぐため、テキストから画像を生成するモデルを活用して多様かつ分布に近い（near-distribution）外れ値を適応的に合成・露出（Outlier Exposure）し敵対的学習を行うRODEOを提案した研究。",
+    "whatEn": "This paper introduces RODEO, a data-centric outlier detection method that leverages a text-to-image model to synthesize diverse, near-distribution outliers for Outlier Exposure (OE) and adversarial training, improving adversarial robustness.",
+    "novel": "敵対的学習とOutlier Exposureの組み合わせにおいて、露出する外れ値が「多様性」「概念的な識別可能性」「正常サンプルへの類似性（類推性）」を満たすべきであるとし、テキスト・画像双方の情報を活用した適応的OEをテキストから画像生成モデルで実現した点を主張している。",
+    "novelEn": "The authors claim that effective adversarial Outlier Exposure requires synthetic outliers with diversity, conceptual differentiability, and analogy to inliers, and achieve this by generating diverse near-distribution outliers via a text-to-image model.",
+    "method": "テキストおよび画像ドメインの情報を用いたテキストから画像への生成モデルにより多様で分布境界に近い適応的外れ値を合成し、それらを用いたOutlier Exposure（OE）と敵対的学習を組み合わせて外れ値検出器を訓練する。",
+    "methodEn": "RODEO uses a text-to-image model conditioned on text and image information to generate diverse, near-distribution synthetic outliers, which are then used for Outlier Exposure and adversarial training.",
+    "validation": "合成された外れ値の多様性と近分布性が定性的・定量的に確認され、それらを用いた学習により特に敵対的設定における外れ値検出器の性能が大幅に向上したことが報告されている（具体のデータセット名や数値は記載なし）。",
+    "validationEn": "Quantitative and qualitative evaluations confirm the diversity and near-distribution quality of synthesized outliers and show substantial gains in outlier detection performance, especially under adversarial attacks, though dataset names and numeric metrics are omitted.",
+    "discussion": "アブストラクトには使用したデータセットや敵対的攻撃手法の具体名、テキストから画像生成モデルを用いることによるデータ生成・学習コストに関する制約事項は記載されていない。",
+    "discussionEn": "The abstract does not list the evaluated image datasets, specific adversarial attack threat models, or computational overhead of text-to-image outlier synthesis.",
+    "abstractJa": "近年、様々な形態の画像外れ値検出において顕著な進展が見られる。しかし、敵対的設定下における外れ値検出性能は標準設定下での性能に大きく遅れをとっている。これは学習中に敵対的シナリオ、特に未知の外れ値に対する効果的な露出が欠如しているためであり、検知モデルが頑健な特徴を学習できないことにつながっている。このギャップを埋めるため、頑健な外れ値検出に向けて効果的な外れ値を生成するデータ中心のアプローチであるRODEOを導入する。より具体的には、露出される学習用外れ値が多様性、ならびに正常（インライア）サンプルに対する概念的な識別可能性および類推性の双方といった特定の特性を満たす限り、外れ値露出（Outlier Exposure: OE）と敵対的学習を組み込むことがこの目的に対して有効な戦略となり得ることを示す。この目標を達成するためにテキストから画像を生成するモデルを活用する。我々の適応的OE手法が、テキストドメインと画像ドメイン双方の情報を活用して「多様」かつ「分布に近い（near-distribution）」外れ値を効果的に生成することを定量的および定性的に実証する。さらに、実験結果は、我々が合成した外れ値を利用することで、特に敵対的設定における外れ値検出器の性能が大幅に向上することを示している。",
+    "nextReads": [
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2018)",
+        "id": null
+      },
+      {
+        "label": "Dream-OOD: Learning Latent Text-Conditioned Generation for Out-of-Distribution Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Adversarially Robust Out-of-Distribution Detection (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2501.16875v1": {
+    "titleJa": "細粒度マルチモーダル関連付けと周波数領域解析によるWebサービス異常検知の強化",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "FFAD",
+    "datasets": [],
+    "what": "Webサービスシステムのログとメトリクスを用いた異常検知において、非同期性による時間ウィンドウ整列の粗さと再構成モデルの過汎化という2つの課題を解決する手法FFADを提案した研究。",
+    "whatEn": "This paper proposes FFAD for web service anomaly detection from logs and metrics, addressing coarse time-window misalignment and reconstruction overgeneralization through graph-based alignment and Fourier Frequency Focus.",
+    "novel": "ログ・メトリクス間の非同期性に起因する粗粒度時間窓整列の限界をログ・メトリクス関係グラフに基づく細粒度整列で解消し、さらにフーリエ周波数フォーカス（Fourier Frequency Focus）によって正常データ分布への適合性を高めて過汎化を抑制する点を主張している。",
+    "novelEn": "The authors claim novelty in replacing coarse time-window alignment with graph-based log-metric relation alignment to handle modality asynchrony, and introducing Fourier Frequency Focus to mitigate reconstruction overgeneralization.",
+    "method": "構築したログ・メトリクス関係グラフからモダリティ間の関連性をマイニング・抽出して精密なマルチモーダル整列を実現し、フーリエ周波数領域での解析により正常データ分布への適合度を高めて異常を検知する。",
+    "methodEn": "FFAD constructs a log-metric relation graph to perform fine-grained cross-modal alignment and applies Fourier Frequency Focus to tighten the model's fit to normal operational distributions.",
+    "validation": "2つの実世界産業データセットと1つのオープンソースデータセットを用いた検証で、平均異常検知F1スコア93.6%を達成し、従来の最先端手法と比較して8.8%の改善を示したと報告されている（具体のデータセット名は記載なし）。",
+    "validationEn": "Validated on two real-world industrial datasets and one open-source dataset, FFAD achieves an average anomaly detection F1-score of 93.6%, an 8.8% improvement over previous state-of-the-art methods.",
+    "discussion": "アブストラクトには評価に用いたオープンソース・産業データセットの具体名、関係グラフ構築や周波数解析に伴う計算負荷、および超大規模マイクロサービス環境でのスケーラビリティの制約は記載されていない。",
+    "discussionEn": "The abstract does not name the open-source or industrial datasets used, nor does it report runtime overhead or scalability limits of graph alignment in large-scale microservice deployments.",
+    "abstractJa": "Webサービスシステムの安定性と信頼性を確保するために異常検知は極めて重要である。ログとメトリクスにはシステムの稼働状態や潜在的な異常を反映し得る多様な情報が含まれている。そのため、既存の異常検知手法はデータ融合アプローチを通じてWebサービスシステムの異常を検知するためにログとメトリクスを利用している。それらは粗粒度の時間ウィンドウ整列を用いてログとメトリクスを関連付け、再構成を通じてシステム運用の正常パターンを捉えている。しかし、これらの手法には異常検知の性能を制限する2つの問題がある。第1に、ログとメトリクス間の非同期性のため、粗粒度の時間ウィンドウ整列では2つのモダリティ間の正確な関連付けを達成できない。第2に、再構成ベースの手法は深刻な過汎化問題に悩まされており、異常までもが正確に再構成されてしまう。本論文では、これら2つの問題に対処するためにFFADと名付けた新しい異常検知手法を提案する。一方で、FFADは構築されたログ・メトリクス関係グラフからモダリティ間の関連性をマイニング・抽出するためにグラフベースの整列を採用し、ログとメトリクス間の正確な関連付けを実現する。他方で、フーリエ周波数フォーカス（Fourier Frequency Focus）を通じて正常データ分布へのモデルの適合性を改善し、それによって異常検知の有効性を高めている。2つの実世界産業データセットと1つのオープンソースデータセットで本モデルの有効性を検証した。その結果、我々の手法は平均異常検知F1スコア93.6%を達成し、従来の最先端手法と比較して8.8%の改善を示した。",
+    "nextReads": [
+      {
+        "label": "Multi-Modal Anomaly Detection for Microservice Systems with Logs and Metrics (2022)",
+        "id": null
+      },
+      {
+        "label": "Hades: Heterogeneous Anomaly Detection for Large-Scale Cloud Systems (2023)",
+        "id": null
+      },
+      {
+        "label": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning (2017)",
+        "id": null
+      }
+    ]
+  }
+}

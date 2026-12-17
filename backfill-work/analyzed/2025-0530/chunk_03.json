@@ -1,0 +1,281 @@
+{
+  "2505.21962v2": {
+    "titleJa": "A2Seek：空撮異常理解のための推論中心ベンチマークに向けて",
+    "domain": "video",
+    "setting": null,
+    "task": "動画異常理解",
+    "taskEn": "Aerial Anomaly Understanding",
+    "proposedMethod": "A2Seek-R1",
+    "datasets": [
+      "A2Seek"
+    ],
+    "what": "視点変動・スケール変化・複雑シーンを伴うUAV空撮動画での異常理解に向け、異常カテゴリ・タイムスタンプ・領域枠・因果推論説明付きの大規模ベンチマークA2Seekと、Graph-of-Thought教師あり微調整・A-GRPO強化学習・注視探索機構を備えたA2Seek-R1を提案している。",
+    "whatEn": "Introduces A2Seek, a large-scale real-world aerial drone video anomaly benchmark with causal reasoning explanations, boxes, and timestamps, along with A2Seek-R1 using GoT-guided SFT, Aerial GRPO (A-GRPO), and a UAV-like seeking mechanism.",
+    "novel": "著者らは、固定地上視点向けだった従来データセット・手法の限界に対し、因果推論の自然言語説明まで備えた空撮動画理解用大規模データセットA2Seekを構築し、さらにR1型推論を空撮動画の「どこで・なぜ異常が起きたか」へ拡張するGoT誘導SFT・空撮特化型報酬A-GRPO・飛行模擬探索機構を統合したA2Seek-R1を主張している。",
+    "novelEn": "The authors claim novelty in releasing A2Seek (a causal-reasoning aerial anomaly benchmark) and A2Seek-R1, generalizing R1-style reasoning to drone footage via Graph-of-Thought SFT, rule-based Aerial GRPO rewards, and a region-seeking mechanism.",
+    "method": "多様な環境下の実世界高解像度空撮動画に異常カテゴリ・フレーム時刻・領域バウンディングボックス・因果推論説明を付与したA2Seek上で、（1）Graph-of-Thought（GoT）誘導型教師ありファインチューニングで潜在推論力を活性化し、（2）空撮シナリオ向けルールベース報酬関数を設計したAerial Group Relative Policy Optimization（A-GRPO）と（3）UAV飛行を模擬して有益領域へ注意を向ける探索（seeking）機構を組み込む。",
+    "methodEn": "Activates reasoning on A2Seek via Graph-of-Thought-guided supervised fine-tuning, optimizes rule-based aerial rewards with Aerial Group Relative Policy Optimization (A-GRPO), and adds a flight-simulating seeking mechanism to attend to informative regions.",
+    "validation": "広範な実験により、A2Seek-R1は予測精度のAPで最大22.04%向上、異常局在化のmIoUで13.9%向上を達成し、複雑環境および分布外（OOD）シナリオにわたる高い汎化性を実証したと報告している。",
+    "validationEn": "Extensive experiments reportedly show A2Seek-R1 achieves up to 22.04% AP gain in prediction accuracy and 13.9% mIoU gain in anomaly localization, generalizing strongly to complex and OOD scenarios.",
+    "discussion": "アブストラクトにはA2Seekデータセットの収録動画本数・フレーム数・異常クラス数、使用したベースMLLMアーキテクチャ、ならびにR1型多段階推論の推論レイテンシ（UAV搭載時）に関する記載はない。",
+    "discussionEn": "The abstract does not report A2Seek's exact video/frame counts, identify the base MLLM architecture, or quantify inference latency for onboard UAV deployment.",
+    "abstractJa": "無人航空機（UAV）は異常検知のための広域かつ高高度からのカバレッジを提供する一方で、動的な視点、スケール変動、および複雑なシーンといった課題に直面する。主として固定された地上レベルの視点向けに設計された既存のデータセットおよび手法はこれらの条件への適応に苦戦しており、ドローン視点シナリオにおける大幅な性能低下を招いている。このギャップを埋めるため、我々は空撮異常理解のための大規模で推論中心のベンチマークデータセットであるA2Seek（Aerial Anomaly Seek）を導入する。本データセットは多様なシナリオと環境条件を網羅し、異常カテゴリ、フレームレベルのタイムスタンプ、領域レベルのバウンディングボックス、および因果推論のための自然言語説明を含む詳細なアノテーションを備えた高解像度の実世界空撮動画を提供する。このデータセット上に構築して、R1スタイルの戦略を空撮異常理解へと一般化し、空撮フレーム内の「どこで（Where）」異常が発生し「なぜ（Why）」起きたのかの深い理解を可能にする新しい推論フレームワークA2Seek-R1を提案する。この目的のため、A2Seek-R1はまずA2Seek上でモデルの潜在的推論能力を活性化すべく、Graph-of-Thought（GoT）誘導型の教師ありファインチューニングアプローチを採用する。次に、空撮シナリオに合わせたルールベースの報酬関数を設計するためにAerial Group Relative Policy Optimization（A-GRPO）を導入する。さらに、有益な領域へモデルの注意を向けることでUAVの飛行挙動を模擬する新しい「seeking（探索）」機構を提案する。広範な実験により、A2Seek-R1は予測精度のAPで最大22.04%の改善および異常局在化のmIoUで13.9%の向上を達成し、複雑な環境や分布外シナリオにわたり強力な汎化を示すことが実証されている。データセットおよびコードは https://2-mo.github.io/A2Seek/ で公開されている。",
+    "nextReads": [
+      {
+        "label": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (2025)",
+        "id": "2501.12948"
+      },
+      {
+        "label": "Drone-Anomaly: A Benchmark Dataset for Aerial Video Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "VAU-R1: Advancing Video Anomaly Understanding via Reinforcement Fine-Tuning (2025)",
+        "id": "2505.23504v1"
+      }
+    ]
+  },
+  "2505.21420v1": {
+    "titleJa": "Mentor3AD：マルチモダリティメンター学習を介した特徴再構成ベース3D異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "3D Anomaly Detection",
+    "proposedMethod": "Mentor3AD",
+    "datasets": [
+      "MVTec 3D-AD",
+      "Eyecandies"
+    ],
+    "what": "RGB画像と3D点群の相補情報を活かすマルチモーダル特徴再構成型3D異常検知において、両モダリティの中間特徴融合でメンター特徴を生成しクロスモーダル再構成を誘導するMentor3ADを提案し、MVTec 3D-ADおよびEyecandiesで検証している。",
+    "whatEn": "Proposes Mentor3AD for multimodal 3D anomaly detection, pairing a Mentor of Fusion Module (MFM), a Mentor of Guidance Module (MGM) for cross-modal feature reconstruction, and a Voting Module (VM), validated on MVTec 3D-AD and Eyecandies.",
+    "novel": "著者らは、2つのモダリティの中間特徴を融合して「メンター特徴（mentor feature）」を作成しクロスモーダル特徴再構成を導くマルチモーダルメンター学習という設計のもと、Mentor of Fusion Module（MFM）、Mentor of Guidance Module（MGM）、および最終異常スコア算出のVoting Module（VM）を統合した点を主張している。",
+    "novelEn": "The authors claim novelty in multi-modal mentor learning—creating a shared mentor feature via MFM to guide cross-modal feature reconstruction in MGM and aggregate predictions via a Voting Module (VM).",
+    "method": "RGBモダリティと3Dモダリティから抽出された中間特徴をMentor of Fusion Module（MFM）で統合して共有メンター特徴を生成し、そのメンター特徴を基盤にMentor of Guidance Module（MGM）がクロスモーダル再構成を誘導して正常表現からの差異を捉えた上で、Voting Module（VM）によって最終的な異常スコアを高精度に算出する。",
+    "methodEn": "Merges RGB and 3D features into a mentor representation via MFM, guides cross-modal feature reconstruction through MGM, and aggregates scores using a Voting Module (VM).",
+    "validation": "MVTec 3D-ADおよびEyecandiesデータセット上での広範な比較実験およびアブレーション研究により、Mentor3ADの有効性を検証したと報告している。",
+    "validationEn": "Extensive comparative experiments and ablation studies on MVTec 3D-AD and Eyecandies verify the effectiveness of Mentor3AD.",
+    "discussion": "アブストラクトにはMVTec 3D-ADおよびEyecandiesにおける画像・画素レベルAUROC/AUPRO等の定量数値、比較対象SOTA手法名、学習データの設定（正常データのみ使用の有無）、およびメモリ使用量・推論速度に関する記載はない。",
+    "discussionEn": "The abstract does not report numerical AUROC/PRO metrics on MVTec 3D-AD or Eyecandies, name compared baselines, state training-data assumptions, or report runtime/memory overhead.",
+    "abstractJa": "マルチモーダル特徴再構成は、2つのモダリティからの相補情報を活用する3D異常検知の有望なアプローチである。我々は、正常表現と特徴差異をより良く識別するために中間特徴を融合するマルチモーダルメンター学習（multi-modal mentor learning）を利用することで、このパラダイムをさらに発展させる。これらの課題に対処するため、マルチモーダルメンター学習を用いる新しい手法Mentor3ADを提案する。異なるモダリティの共有特徴を活用することで、Mentor3ADはより有効な特徴を抽出し特徴再構成を導くことができ、最終的に検知性能を向上させる。具体的には、Mentor3ADにはRGBモダリティと3Dモダリティから抽出された特徴を統合してメンター特徴（mentor feature）を作成するMentor of Fusion Module（MFM）が含まれる。加えて、メンター特徴に支えられてクロスモーダル再構成を促進するMentor of Guidance Module（MGM）を設計した。最後に、最終異常スコアをより正確に生成するためのVoting Module（VM）を導入する。MVTec 3D-ADおよびEyecandiesでの広範な比較実験およびアブレーション研究により、提案手法の有効性が検証されている。",
+    "nextReads": [
+      {
+        "label": "MVTec 3D-AD: A Comprehensive Real-World Dataset for 3D Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "The Eyecandies Dataset for Unsupervised Multimodal Anomaly Detection and Localization (2022)",
+        "id": "2210.04570"
+      },
+      {
+        "label": "M3DM: Multimodal Industrial Anomaly Detection via Hybrid Fusion (2023)",
+        "id": "2303.00601"
+      }
+    ]
+  },
+  "2505.21285v5": {
+    "titleJa": "グラフのための学習可能カーネル密度推定とグラフレベル異常検知への応用",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "LGKDE",
+    "datasets": [],
+    "what": "固定された手設計グラフカーネルの限界を克服して理論保証付きでグラフ密度を推定するため、GNNとMMDでマルチスケールグラフ計量を学習しノード特徴とグラフスペクトル双方の摂動グラフに対して正常密度を最大化するLGKDEを提案し、グラフレベル異常検知で評価している。",
+    "whatEn": "Proposes LGKDE, a theoretically grounded learnable graph kernel density estimation framework using GNNs and maximum mean discrepancy to learn multi-scale graph metrics against node-feature and spectral perturbations, outperforming baselines in graph-level anomaly detection.",
+    "novel": "著者らは、手設計固定カーネルに基づく既存グラフKDEの不十分な性能に対し、各グラフを離散分布として表現しMMDでマルチスケールKDEのグラフ計量を学習するLGKDEを提案し、ノード特徴とグラフスペクトル双方の摂動に対する相対密度最大化と、MISE・頑健性・汎化の一致性および収束保証の理論証明を与えた点を主張している。",
+    "novelEn": "The authors claim novelty in replacing fixed graph kernels with GNN-and-MMD-learned multi-scale KDE metrics contrasted against node-feature and spectral graph perturbations, backed by theoretical consistency, convergence, MISE, and generalization guarantees.",
+    "method": "GNNを用いて各グラフを離散分布として表現し、最大平均乖離（MMD）を用いてマルチスケールカーネル密度推定（KDE）のグラフ計量を学習する。その際、ノード特徴量およびグラフスペクトルの双方に摂動を加えたグラフ群の密度に対して正常グラフの密度を最大化することで、正常密度領域の境界を精密に規定する全パラメータを学習する。",
+    "methodEn": "Represents each graph as a discrete distribution via GNNs and learns multi-scale KDE metrics with Maximum Mean Discrepancy by maximizing normal-graph density relative to carefully crafted node-feature and graph-spectrum perturbations.",
+    "validation": "合成グラフ分布の真密度回復における有効性を確認した上で多様なグラフレベル異常検知ベンチマークデータセットに適用し、大半のベンチマークデータセットで最先端ベースラインを上回る性能を実証したと報告している。",
+    "validationEn": "Validated on synthetic graph density recovery and diverse graph-level anomaly detection benchmarks, reportedly outperforming state-of-the-art baselines on most datasets.",
+    "discussion": "アブストラクトには評価に使用した具体的なベンチマークデータセット名（MUTAG、PROTEINS、AIDS等）やAUROC数値、およびペアワイズMMD計算に伴う大規模グラフ群への計算複雑度に関する記載はない。",
+    "discussionEn": "The abstract does not name the graph-level AD benchmarks, report numerical AUROC scores, or analyze computational scaling of MMD-based KDE on very large graph sets.",
+    "abstractJa": "本研究は、グラフのためのカーネル密度推定を学習するフレームワークLGKDEを提案する。グラフ密度推定における主要課題は、理論的保証を維持しながら構造パターンと意味的変動の双方を効果的に捉えることにある。グラフカーネルとカーネル密度推定（KDE）を組み合わせる手法はグラフ密度推定の標準的アプローチであるが、カーネルの手設計かつ固定された特徴量のため満足のいく性能が得られていない。我々の手法LGKDEは、グラフニューラルネットワークを活用して各グラフを離散分布として表現し、最大平均乖離（maximum mean discrepancy）を用いてマルチスケールKDEのためのグラフ計量を学習する。その際、巧みに設計された摂動グラフの密度に対してグラフの密度を最大化することで全パラメータが学習される。摂動はノード特徴量およびグラフスペクトルの双方に対して施され、正常密度領域の境界をより良く特徴づけるのに役立つ。理論的には、平均積分二乗誤差（MISE）、ロバスト性、および汎化に関する上界を含め、LGKDEの一致性（consistency）と収束保証を確立する。合成グラフ分布の背後にある密度を回復する有効性を実証するとともに、多様なベンチマークデータセットにわたるグラフ異常検知へ適用してLGKDEを検証した。広範な実証評価は、LGKDEが大部分のベンチマークデータセットにおいて最先端ベースラインと比較して優れた性能を示すことを実証している。",
+    "nextReads": [
+      {
+        "label": "GLADMamba: Unsupervised Graph-Level Anomaly Detection Powered by Selective State Space Model (2025)",
+        "id": "2503.17903v2"
+      },
+      {
+        "label": "GLocalKD: Deep Graph Anomaly Detection via Global and Local Knowledge Distillation (2022)",
+        "id": null
+      },
+      {
+        "label": "A Kernel Two-Sample Test (MMD) (2012)",
+        "id": null
+      }
+    ]
+  },
+  "2505.21228v1": {
+    "titleJa": "医用異常検知に必要なのは双曲空間だけなのか？",
+    "domain": "image",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "事前学習済みネットワークの異なる層から抽出した特徴量の階層的関係をユークリッド空間では十分に捉えられない点に着目し、特徴表現を双曲空間（hyperbolic space）へ射影して確信度に基づき集約することで健常と異常を高精度・少数ショット耐性よく識別するシンプルかつ有効な医用異常検知手法を提案している。",
+    "whatEn": "Projects multi-layer pre-trained visual features into hyperbolic space and aggregates them by confidence to classify healthy versus anomalous medical images, consistently beating Euclidean frameworks across benchmarks and excelling in few-shot regimes.",
+    "novel": "著者らは、従来手法が事前学習ネットワークの多層特徴をユークリッド空間のまま扱うために階層関係を取りこぼしていた点に対し、特徴表現を双曲空間へ射影して確信度に基づき集約するシンプルな手法だけで画像・画素両レベルのAUROC一貫向上、パラメータ変動耐性、および正常画像が乏しいフューショット環境での優れた性能を実現できる点を主張している。",
+    "novelEn": "The authors claim novelty in showing that simply projecting multi-layer pre-trained representations into hyperbolic space with confidence-based aggregation captures hierarchical feature geometry better than Euclidean baselines, yielding higher image/pixel AUROC and strong few-shot resilience.",
+    "method": "事前学習済みネットワークの異なる層から特徴表現を抽出した上でそれらを双曲空間（hyperbolic space）へと射影し、確信度水準（confidence levels）に基づいて集約することでサンプルおよび画素を健常か異常かに分類する。",
+    "methodEn": "Extracts representations from multiple layers of pre-trained networks, projects them into hyperbolic space, and aggregates them according to confidence levels to score image- and pixel-level medical anomalies.",
+    "validation": "複数の医用ベンチマークデータセットにおいて双曲空間手法がユークリッド空間ベース枠組みを一貫して上回り画像・画素両レベルのAUROCを向上させたほか、パラメータ変動への耐性と正常画像が乏しいフューショットシナリオでの優位性を実証したと報告している。",
+    "validationEn": "Demonstrates across multiple medical benchmarks that hyperbolic representations consistently beat Euclidean baselines in both image- and pixel-level AUROC while offering parameter stability and strong few-shot performance.",
+    "discussion": "アブストラクトには使用した医用ベンチマークデータセット名・事前学習バックボーン名、AUROC・Diceの具体数値、学習データのラベル要否（正常のみ参照か等）、ならびに双曲幾何（Poincaré球／ローレンツモデル）の曲率設定と数値安定性に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the medical benchmarks or pre-trained backbones, report numerical AUROC scores, specify reference-data setup, or detail the hyperbolic model and curvature sensitivity.",
+    "abstractJa": "医用異常検知は、データ入手性およびラベリング制約における課題に対する有望な解決策として浮上している。従来手法は事前学習済みネットワークの異なる層から特徴量をユークリッド空間で抽出しているが、ユークリッド表現はこれらの特徴内の階層的関係を効果的に捉えることができず、最適でない異常検知性能につながっている。我々は、特徴表現を双曲空間（hyperbolic space）へと射影し、確信度水準に基づいてそれらを集約し、サンプルを健常または異常として分類する、新しくもシンプルなアプローチを提案する。我々の実験は、双曲空間がユークリッド空間ベースの枠組みを一貫して上回り、複数の医用ベンチマークデータセットにわたり画像レベルおよび画素レベルの双方でより高いAUROCスコアを達成することを実証している。加えて、双曲空間がパラメータ変動に対するレジリエンスを示し、健常画像が乏しいフューショット（few-shot）シナリオにおいて卓越した性能を発揮することも示す。これらの知見は、医用異常検知のための強力な代替手段としての双曲空間の潜在力を裏付けている。プロジェクトウェブサイトは https://hyperbolic-anomalies.github.io で閲覧できる。",
+    "nextReads": [
+      {
+        "label": "Poincaré Embeddings for Learning Hierarchical Representations (2017)",
+        "id": "1705.08039"
+      },
+      {
+        "label": "Hyperbolic Image Embeddings (2020)",
+        "id": "1904.02239"
+      },
+      {
+        "label": "BMAD: Benchmarks for Medical Anomaly Detection (2024)",
+        "id": "2306.11876"
+      }
+    ]
+  },
+  "2505.21152v1": {
+    "titleJa": "RoBiS：高解像度産業画像のための頑健な二値セグメンテーション",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": "RoBiS",
+    "datasets": [
+      "MVTec AD 2"
+    ],
+    "what": "MVTec AD 2の複雑な照明変動や微小異常による大幅な性能劣化に対処するため、重複ウィンドウ切り出し（Swin-Cropping）、ノイズ・照明シミュレーション拡張付きINP-Former、および統計的mean+3stdとMEBinの統合適応二値化＋SAM精緻化を組み合わせたRoBiSを提案している。",
+    "whatEn": "Proposes RoBiS for high-resolution industrial anomaly segmentation on MVTec AD 2, integrating Swin-Cropping overlapping windows, noise/lighting augmentation on INP-Former, joint mean+3std and MEBin adaptive binarization, and SAM mask refinement.",
+    "novel": "著者らは、MVTec AD 2の高解像度微小異常・照明変動という実環境課題に対し、（1）小異常を保つ重複ウィンドウ切り出しSwin-Cropping、（2）INP-Formerへのノイズ・照明模擬データ拡張、（3）統計的mean+3stdとCVPR 2025発表のMEBinを融合した適応二値化およびSAM後処理洗練の3モジュールを統合しSegF1を約30%近く引き上げた点を主張している。",
+    "novelEn": "The authors claim novelty in combining Swin-Cropping for tiny defects, lighting/noise augmentation over INP-Former, and joint mean+3std + MEBin adaptive binarization refined by SAM, lifting MVTec AD 2 SegF1 by nearly 30 points.",
+    "method": "（1）重複ウィンドウ切り出しにより高解像度画像内の微小異常情報を保持するSwin-Cropping前処理、（2）INP-Formerベースラインへノイズ付加および照明シミュレーション拡張を適用した学習、（3）伝統的統計二値化（mean+3std）とMEBinを組み合わせた結合適応二値化およびSAMによるセグメンテーション精緻化の3段階から構成される。",
+    "methodEn": "Applies overlapping-window Swin-Cropping to preserve tiny defects, augments INP-Former training with simulated noise and lighting variations, and produces final masks via joint mean+3std and MEBin adaptive binarization followed by SAM refinement.",
+    "validation": "MVTec AD 2の報告手法と比較して、Test_privateでSegF1を21.8%から51.00%へ（+29.2%）、Test_private_mixedで16.7%から46.52%へ（+29.82%）大幅に向上させたと報告している。",
+    "validationEn": "Improves SegF1 on MVTec AD 2 from 21.8% to 51.00% (+29.2%) on Test_private and from 16.7% to 46.52% (+29.82%) on Test_private_mixed.",
+    "discussion": "アブストラクトには各モジュール単体のアブレーション寄与や、Swin-Croppingによる複数サブ画像推論とSAM後処理を組み合わせた際の1枚あたりの計算時間・メモリコストに関する記載はない。",
+    "discussionEn": "The abstract does not break down per-module ablation gains or report inference time and memory overhead from overlapping Swin-Cropping plus SAM refinement.",
+    "abstractJa": "実世界シナリオにおける頑健な教師なし異常検知（AD）は重要なタスクである。現行手法は、その複雑な実世界の課題ゆえにMVTec AD 2ベンチマーク上で深刻な性能劣化を示している。この問題を解決するため、我々は3つのコアモジュールからなる頑健なフレームワークRoBiSを提案する：(1) 重複ウィンドウクロッピングを通じて微小異常の情報を保持する高解像度画像前処理戦略であるSwin-Cropping。(2) ADモデルのロバスト性を向上させるために学習データに対してノイズ付加と照明シミュレーションのデータ拡張を実施する。多様なサブ画像上でより良い結果を生成できるINP-Formerをベースラインとして使用する。(3) 結合適応二値化（joint adaptive binarization）のために伝統的な統計ベース二値化戦略（mean+3std）を我々の先行研究であるMEBin（CVPR 2025採録）と組み合わせる。さらにセグメンテーション結果を精緻化するためにSAMを採用する。MVTec AD 2で報告された手法と比較して、我々のRoBiSはTest_privateで29.2%のSegF1向上（21.8%から51.00%へ）、Test_private_mixedで29.82%のSegF1向上（16.7%から46.52%へ）を達成している。コードは https://github.com/xrli-U/RoBiS で公開されている。",
+    "nextReads": [
+      {
+        "label": "The MVTec AD 2 Dataset: Advanced Scenarios for Unsupervised Anomaly Detection (2025)",
+        "id": "2503.21622v1"
+      },
+      {
+        "label": "INP-Former: Exploring Intrinsic Normal Prototypes for Unsupervised Anomaly Detection (2025)",
+        "id": null
+      },
+      {
+        "label": "Segment Anything (2023)",
+        "id": "2304.02643"
+      }
+    ]
+  },
+  "2505.21046v1": {
+    "titleJa": "デジタルツイン支援型故障診断のためのドメイン適応ニューラルネットワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "実機故障データの不足を補うデジタルツイン生成データで学習したモデルがシム・トゥ・リアル（sim-to-real）ギャップで実環境適用時に性能劣化する問題に対処するため、Domain-Adversarial Neural Networks（DANN）を用いてシミュレーションから実機へ知識転移する故障診断枠組みを提案している。",
+    "whatEn": "Applies Domain-Adversarial Neural Networks (DANN) to bridge the sim-to-real gap in digital-twin-supported robotics fault diagnosis, transferring knowledge from 3,600 digital-twin sequences to 90 real physical sequences and lifting CNN test accuracy from 70.00% to 80.22%.",
+    "novel": "著者らは、デジタルツインが提供する大規模シミュレーション故障データと実システム間の乖離（sim-to-realギャップ）による診断性能低下に対し、Domain-Adversarial Neural Networks（DANN）に基づくドメイン適応をデジタルツイン支援型故障診断へ統合して実測テスト精度を大幅に引き上げた点を示している。",
+    "novelEn": "The authors demonstrate that integrating Domain-Adversarial Neural Networks (DANN) into digital-twin-supported fault diagnosis effectively bridges simulation-to-reality discrepancies, boosting CNN real-world accuracy by over 10 percentage points.",
+    "method": "デジタルツインモデルによって生成された大量のシミュレーションデータ（ソースドメイン）から実物理システムで収集された少数の実測データ（ターゲットドメイン）へと表現を適応させるため、Domain-Adversarial Neural Networks（DANN）に基づく敵対的ドメイン適応枠組みをCNN等の軽量深層モデルに適用して故障診断を行う。",
+    "methodEn": "Uses Domain-Adversarial Neural Networks (DANN) with lightweight deep backbones (CNN, TCN, Transformer, LSTM) to align simulated digital-twin source features with physical target-domain robotics sequences.",
+    "validation": "デジタルツイン生成3,600系列と実物理システム収集90系列を含む公開ロボティクス故障診断データセット上でCNN・TCN・Transformer・LSTMと比較し、例えばベースラインCNNへDANNを適用することで実世界テストデータ上の精度が70.00%から80.22%へ向上したと報告している。",
+    "validationEn": "Evaluated on a public robotics fault diagnosis dataset (3,600 digital-twin sequences and 90 real sequences), showing DANN lifts baseline CNN real-world accuracy from 70.00% to 80.22%.",
+    "discussion": "アブストラクトには使用した公開ロボティクスデータセット名や対象故障種別、TCN・Transformer・LSTMにおける定量精度数値、ならびにターゲットドメイン（90系列）の学習時ラベル利用有無（教師なしドメイン適応か半教師ありか）に関する明示的記載はない。",
+    "discussionEn": "The abstract does not name the public robotics dataset, report numerical accuracies for TCN/Transformer/LSTM baselines, or clarify whether target-domain adaptation uses any real-world labels.",
+    "abstractJa": "デジタルツインは、モデル学習用のシミュレーションデータを生成することにより、深層学習ベースの故障診断における十分なラベル付きデータの不足に対する有望な解決策を提供する。しかし、シミュレーションと実世界システムの間の乖離により、モデルを実シナリオに適用した際に性能の大幅な低下が生じ得る。この問題に対処するため、我々はシミュレーション（ソースドメイン）から実世界（ターゲットドメイン）データへの知識転移を可能にする、Domain-Adversarial Neural Networks（DANN）に基づく故障診断フレームワークを提案する。提案フレームワークを、デジタルツインモデルによって生成された3,600系列と物理システムから収集された90の実系列を含む、公開されているロボティクス故障診断データセットを用いて評価する。DANN手法をCNN、TCN、Transformer、およびLSTMなどの一般的に用いられる軽量深層学習モデルと比較する。実験結果は、ドメイン適応を組み込むことで診断性能が大幅に向上することを示している。例えば、ベースラインCNNモデルにDANNを適用することで、実世界テストデータ上の精度が70.00%から80.22%へ向上し、sim-to-realギャップを埋める上でのドメイン適応の有効性を実証している。",
+    "nextReads": [
+      {
+        "label": "Domain-Adversarial Training of Neural Networks (DANN) (2016)",
+        "id": "1505.07818"
+      },
+      {
+        "label": "Digital Twin-Driven Fault Diagnosis: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Sim-to-Real Transfer in Deep Reinforcement Learning and Robotics (2020)",
+        "id": "2009.13303"
+      }
+    ]
+  },
+  "2505.23811v3": {
+    "titleJa": "LayerIF：影響関数を用いた大規模言語モデルの層品質推定",
+    "domain": "general",
+    "setting": null,
+    "task": "層重要度推定",
+    "taskEn": "LLM Layer Quality Estimation",
+    "proposedMethod": "LayerIF",
+    "datasets": [],
+    "what": "事前学習済みLLMにおける各層の学習品質を推定する従来の手法が外れ値検出やスペクトル統計などモデル中心のヒューリスティックに頼り学習データの影響を見落としていた課題に対し、影響関数を用いて検証損失の学習データ感度からタスク特化型に層重要度を定量化するLayerIFを提案している。",
+    "whatEn": "Proposes LayerIF, a data-driven framework using Influence Functions to estimate layer-wise LLM training quality with respect to downstream tasks—surpassing model-centric heuristics such as outlier detection or spectral statistics—applied to LoRA-MoE allocation and layer-wise pruning.",
+    "novel": "著者らは、スペクトル統計・外れ値検出・均一割当といったデータ非依存のモデル中心ヒューリスティックと異なり、各層の勾配を分離して影響関数（Influence Functions）で学習例に対する検証損失の感度を測ることで、同じLLMに対してもテスト時タスクに応じたタスク固有の層重要度推定を得られる点を主張している。",
+    "novelEn": "The authors claim novelty in replacing model-centric heuristics (spectral stats, outlier detection, uniform allocation) with Influence Functions computed over isolated layer gradients to produce task-specific layer importance estimates.",
+    "method": "各LLM層の勾配を分離し、影響関数（Influence Functions）を用いて学習サンプルに対する検証損失の感度を算出することで、モデル構造と学習データの双方を考慮した原理的・タスク依存的な層単位重要度スコアを算出し、LoRA-MoEのエキスパート割当およびLLM枝刈りの層別スパース度配分へ応用する。",
+    "methodEn": "Isolates each LLM layer's gradients and computes Influence Functions measuring validation-loss sensitivity to training examples, using the resulting task-specific layer scores to guide LoRA-MoE expert allocation and layer-wise pruning sparsity.",
+    "validation": "複数のLLMアーキテクチャでの実験により、モデル非依存で影響関数に導かれた層配分がLoRA-MoEおよび枝刈りの下流タスク性能を一貫して向上させたと報告している。",
+    "validationEn": "Experiments across multiple LLM architectures reportedly confirm consistent downstream task gains for both LoRA-MoE expert allocation and layer-wise pruning.",
+    "discussion": "本論文は異常検知手法ではなくLLMの層重要度推定・枝刈り・MoE配分を対象としており（外れ値検出は従来ヒューリスティックの1つとして言及されるのみ）、アブストラクトには対象LLM名や影響関数計算の計算時間コストは未記載である。",
+    "discussionEn": "Note that LayerIF addresses LLM layer-quality estimation and compression rather than anomaly detection (citing outlier detection only as a prior heuristic); model names and influence-computation overhead are omitted.",
+    "abstractJa": "事前学習済み大規模言語モデル（LLM）は幅広いタスクで強力な性能を達成する一方で、特定の下流応用に対する各層の学習品質に大きなばらつきを示し、下流性能を制限している。したがって、モデルアーキテクチャと学習データの双方を考慮した形で層ごとの学習品質を推定することが不可欠である。しかし、既存のアプローチは主としてモデル中心のヒューリスティック（スペクトル統計、外れ値検出、均一割り当てなど）に依存しており、データの影響を見落としている。これらの限界に対処するため、我々は影響関数（Influence Functions）を活用して原理的かつタスク感度の高い方式で個々の層の学習品質を定量化するデータ駆動型フレームワークLayerIFを提案する。各層の勾配を分離し、層ごとの影響を計算することで学習例に対する検証損失の感度を測定し、層重要度のデータ駆動型推定値を導出する。特筆すべきことに、本手法は同一のLLMに対してタスク固有の層重要度推定を生成し、異なるテスト時評価タスクに対して各層がいかに特化しているかを明らかにする。我々は得られたスコアを2つの下流応用——(a) LoRA-MoEアーキテクチャにおけるエキスパート割り当て、および (b) LLM枝刈りのための層別スパース度配分——に活用することでその有用性を実証する。複数のLLMアーキテクチャにわたる実験は、モデル非依存で影響に導かれた我々の配分がタスク性能の一貫した向上につながることを実証している。",
+    "nextReads": [
+      {
+        "label": "Understanding Black-box Predictions via Influence Functions (2017)",
+        "id": "1703.04730"
+      },
+      {
+        "label": "OWL: Outlier Weighed Layerwise Sparsity for LLM Pruning (2024)",
+        "id": "2310.05175"
+      },
+      {
+        "label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)",
+        "id": "2106.09685"
+      }
+    ]
+  },
+  "2505.20765v1": {
+    "titleJa": "多クラス疑似異常の拡張を介した頑健で説明可能な時系列異常検知器",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RedLamp",
+    "datasets": [],
+    "what": "学習データ内の異常混入（汚染）と従来の単一境界疑似異常拡張が持つ網羅性不足・偽異常（正常に近い拡張サンプル）への過信を解消するため、多様なデータ拡張で多クラス疑似異常を生成しソフトラベルによる多クラス境界を学習する頑健かつ説明可能な検知器RedLampを提案している。",
+    "whatEn": "Proposes RedLamp, a robust and explainable time-series anomaly detector that uses diverse augmentations to synthesize multiclass pseudo-anomalies and trains a multiclass classifier with soft labels to resist training contamination and false anomalies.",
+    "novel": "著者らは、従来の疑似異常ベース時系列異常検知が抱える3つの制約（広範な異常の網羅困難、正常様拡張サンプルすなわち偽異常の無視、および学習・拡張ラベルへの過信）に対し、多様なデータ拡張による多クラス疑似異常生成とソフトラベル（soft labels）を用いた多クラス分類境界学習により、汚染・偽異常耐性と潜在空間の固有な説明性を両立したRedLampを主張している。",
+    "novelEn": "The authors claim novelty in addressing all three pseudo-anomaly limitations—coverage, false anomalies, and label overconfidence—by generating multiclass pseudo-anomalies with soft-label multiclass boundary learning for explainable, contamination-resilient detection.",
+    "method": "多様なデータ拡張を用いて多種類の疑似異常（multiclass pseudo-anomalies）を生成し、正常データとそれら多クラス疑似異常を分離する多クラス分類境界をソフトラベル（soft labels）を用いて学習する。これによりモデルの過信を防いで汚染データおよび偽異常への頑健性を確保するとともに、疑似異常を複数クラスへ分離する構成により潜在空間に固有の説明可能性を持たせる。",
+    "methodEn": "Generates multiclass pseudo-anomalies through diverse time-series augmentations and trains a multiclass boundary using soft labels to curb overconfidence against training contamination and normal-like false anomalies while creating an explainable latent space.",
+    "validation": "広範な実験により、異常検知におけるRedLampの有効性と学習データ内の異常汚染に対する高い頑健性を実証したと報告している。",
+    "validationEn": "Extensive experiments reportedly demonstrate RedLamp's anomaly detection effectiveness and strong robustness against anomaly contamination in training data.",
+    "discussion": "アブストラクトには評価に使用した具体的な時系列ベンチマークデータセット名、比較ベースライン手法、F1・AUROCや汚染率別の定量数値、およびソフトラベル重み設計や疑似異常種別の網羅限界に関する記載はない。",
+    "discussionEn": "The abstract does not name the time-series benchmarks or compared baselines, report numerical scores across contamination rates, or discuss soft-label calibration.",
+    "abstractJa": "時系列における教師なし異常検知は数十年にわたり重要な研究分野となっている。現在の主流アプローチは、学習セット内のすべてのサンプルまたは大半のサンプルが正常であるという仮定の下で正常性を学習することに焦点を当てている。しかし、学習セット内の異常（すなわち異常汚染：anomaly contamination）は誤誘導を引き起こし得る。近年の研究は、データ拡張を用いて疑似異常（pseudo-anomalies）を生成し、学習サンプルと拡張サンプルを分離する境界を学習している。このアプローチは拡張サンプルが未知の実異常を模倣できれば異常汚染を緩和するものの、いくつかの限界を抱えている。(1) 幅広い時系列異常を網羅することは困難である。(2) 正常サンプルに類似する拡張サンプル（すなわち偽異常：false anomalies）を無視してしまう。(3) 学習サンプルおよび拡張サンプルのラベルを過度に信頼しすぎる。これらに応えて、我々は多様なデータ拡張を採用して多クラス疑似異常を生成し、多クラス境界を学習するRedLampを提案する。このような多クラス疑似異常は幅広い種類の時系列異常を網羅する。我々はソフトラベル（soft labels）を用いた多クラス分類を実施しており、これによりモデルが過信するのを防ぎ、汚染された異常／偽異常に対する頑健性を保証している。学習された潜在空間は疑似異常を多クラスに分離するよう訓練されるため本質的に説明可能である。広範な実験により、異常検知におけるRedLampの有効性と異常汚染に対するロバスト性が実証されている。",
+    "nextReads": [
+      {
+        "label": "RoCA: Robust Contrastive One-class Time Series Anomaly Detection with Contaminated Data (2025)",
+        "id": "2503.18385v1"
+      },
+      {
+        "label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis (2023)",
+        "id": "2210.02186"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection in Time Series: A Survey (2022)",
+        "id": "2211.05244"
+      }
+    ]
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "2407.02968v1": {
+    "titleJa": "知識蒸留と量子化を用いたエッジデバイス上での統合異常検知手法",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MVTec AD"
+    ],
+    "what": "クラスごとに個別モデルを学習するコストを省くマルチクラス統合型（unified）教師なし異常検知モデルについて、CPUおよびエッジデバイス（NVIDIA Jetson Xavier NX）上での知識蒸留・量子化（PTQ/QAT）の有効性を検証した研究。",
+    "whatEn": "This study investigates unified multi-class unsupervised anomaly detection models on MVTec AD and evaluates their deployment on CPU and edge hardware (NVIDIA Jetson Xavier NX) using post-training quantization (PTQ) and quantization-aware training (QAT).",
+    "novel": "著者らは、物体クラス同士が大きく異なる場合でも統合マルチクラスモデルがクラス別1クラスモデルと同等の性能を出せることを示した点、および量子化に伴う精度低下を教師なしタスクに適したキャリブレーション法とQATにより回復できる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in showing multi-class unified models match one-class models on MVTec AD and analyzing latency, memory, calibration methods for unsupervised post-training quantization (PTQ), and quantization-aware training (QAT) on edge devices.",
+    "method": "3種類の軽量な統合マルチクラス異常検知アーキテクチャ（知識蒸留ベースを含む）をCPUとJetson Xavier NXに展開し、異なるビット精度で学習後量子化（PTQ、2種のキャリブレーション手法を比較）および量子化意識学習（QAT）の精度・遅延・メモリを評価する。",
+    "methodEn": "Three lightweight unified multi-class anomaly detection architectures are deployed on CPU and NVIDIA Jetson Xavier NX, comparing post-training quantization (with two calibration strategies) and quantization-aware training across precision widths.",
+    "validation": "MVTec ADデータセットでの実験により、統合マルチクラスモデルが1クラスモデルと同等の性能を示し、さらにPTQでの精度低下をQATで補償して2モデルで元の32ビット浮動小数点数と同等性能を維持したと報告している。",
+    "validationEn": "Experiments on MVTec AD are reported to show unified multi-class parity with one-class models, with QAT compensating PTQ degradation to match 32-bit floating-point accuracy on two architectures.",
+    "discussion": "アブストラクトには評価した3つの軽量モデルの具体的名称、AUROC・レイテンシ・メモリ使用量の数値、および高解像度入力や他検査データセットでの検証結果は記載されていない。",
+    "discussionEn": "The abstract does not name the three lightweight architectures, report specific AUROC, latency, or memory numbers, or test datasets beyond MVTec AD.",
+    "abstractJa": "Industry 4.0における深層学習とスマート製造の急速な進歩に伴い、高スループット・高性能で完全に統合された外観検査システムが不可欠となっている。MVTec ADなどの欠陥検出データセットを用いる多くの異常検知アプローチは、クラスごとに個別のモデルを適合させる必要がある1クラスモデルを採用している。これに対し、統合（unified）モデルはクラスごとに別々のモデルを適合させる必要性を排除し、コストとメモリ要件を大幅に削減する。そこで本研究では、統合マルチクラス設定の検討実験を行う。実験的研究により、標準的なMVTec ADデータセットにおいてマルチクラスモデルが1クラスモデルと同等の性能を発揮することが示された。したがって、検討したデータセットのように物体クラスが互いに大きく異なる場合には、物体・クラスごとに個別のモデルを学習する必要がない可能性が示唆される。さらに、3種類の異なる統合軽量アーキテクチャをCPUおよびエッジデバイス（NVIDIA Jetson Xavier NX）上に展開した。異なる精度幅における性能について量子化意識学習（QAT）と学習後量子化（PTQ）を比較しながら、エッジデバイス展開における量子化マルチクラス異常検知モデルのレイテンシとメモリ要件を分析する。加えて、学習後シナリオで必要となる2種類の異なるキャリブレーション手法を探求し、一方が著しく優れた性能を示すことを明らかにし、教師なしタスクにおけるその重要性を強調した。量子化によるPTQでの性能低下はQATによってさらに補償され、検討したモデルの2つにおいて元の32ビット浮動小数点と同等の性能が得られた。",
+    "nextReads": [
+      {
+        "label": "UniAD: A Unified Model for Multi-class Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies (2024)",
+        "id": null
+      },
+      {
+        "label": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2407.02910v1": {
+    "titleJa": "既知異常のドメイン非依存な検知",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SEMLP",
+    "datasets": [
+      "MVTec AD"
+    ],
+    "what": "未知の製品ドメインに対して疎な正常データと既知の異常種別を転移して検知する「疎クラス上のドメイン汎化」というハイブリッドタスクを定式化し、3つの派生MVTec ADデータセットと埋め込みベース手法SEMLP・Labeled PatchCoreを提案する研究。",
+    "whatEn": "This paper formulates the hybrid task of domain generalization on sparse classes to detect known anomaly types on unseen objects, introducing three modified MVTec AD benchmarks along with SEMLP and Labeled PatchCore.",
+    "novel": "著者らは、異常データの希少性と未知物体への汎化という2つの現場課題を統合した「疎クラスにおけるドメイン汎化」タスクの定義、MVTec ADを改変した3つの公開ベンチマークの構築、および埋め込みベース手法SEMLPとLabeled PatchCoreの提案を新規性として主張している。",
+    "novelEn": "The authors claim novelty in defining domain generalization on sparse classes for industrial inspection, creating three open benchmarks derived from MVTec AD, and designing Spatial Embedding MLP (SEMLP) and Labeled PatchCore.",
+    "method": "既知の異常ラベル情報と正常埋め込み表現を活用するSpatial Embedding MLP（SEMLP）およびLabeled PatchCoreを設計し、学習時に見ていない対象物体ドメインに対して既知種類の異常をドメイン非依存に検知する。",
+    "methodEn": "The authors propose two embedding-based approaches, Spatial Embedding MLP (SEMLP) and Labeled PatchCore, to generalize detection of known anomaly types onto previously unseen target objects.",
+    "validation": "MVTec ADから生成した3つの新ベンチマークにおいて既存手法と比較評価した結果、SEMLPが平均画像レベルAUROC 87.2%を達成し、ベースラインであるMIROの80.4%を上回ったと報告している。",
+    "validationEn": "Benchmarked on the three newly generated MVTec AD-derived datasets, SEMLP is reported to achieve the best average image-level AUROC of 87.2% compared to 80.4% for MIRO.",
+    "discussion": "アブストラクトにはピクセル単位の局在化性能（PROやピクセルAUROC）、作成した3データセットの具体的な改変ルール、および学習に用いた異常サンプル数の詳細が明記されていない。",
+    "discussionEn": "The abstract does not report pixel-level localization metrics, detail how the three MVTec AD variants were constructed, or specify how many labeled anomaly examples are needed per source class.",
+    "abstractJa": "産業用品質検査における根強い障壁の1つは異常の検知である。実世界のユースケースでは、異常データが疎であることと、これまで見たことのない物体上でも同じ種類の異常を検知する必要があることという2つの問題に対処しなければならない。現行の異常検知アプローチは疎な正常データを用いて学習できる一方、ドメイン汎化アプローチは未知のドメインにおける物体の検知を可能にする。これら2つの観察を活用し、我々は疎なクラスにおけるドメイン汎化（domain generalization on sparse classes）というハイブリッドタスクを導入する。このタスクに伴うデータセットを導入するため、広く確立されたMVTec ADデータセットを改変して3つの新しいデータセットを生成して提示する。ベンチマークのために既存手法を適用することに加え、Spatial Embedding MLP（SEMLP）およびLabeled PatchCoreという2つの埋め込みベースのアプローチを設計した。全体として、SEMLPはMIROによる80.4%に対して平均画像レベルAUROC 87.2%という最良の性能を達成した。これら新規かつ公開されているデータセットは、産業用異常検知を改善するためのさらなる研究を可能にする。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2022)",
+        "id": null
+      },
+      {
+        "label": "Domain Generalization by Mutual-Information Regularization with Pre-trained Models (MIRO) (2022)",
+        "id": null
+      },
+      {
+        "label": "InTra: Anomaly Detection by Image Inpainting with Transformers (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2407.02861v2": {
+    "titleJa": "衛星多変量時系列における故障検知のための自己教師ありタスク",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "故障検知",
+    "taskEn": "Fault Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "宇宙システムにおける衛星多変量時系列の故障検知を強化するため、物理情報組み込み型Real NVP（Physics-Informed Real NVP）にセンサデータの順列置換（permutation）に基づく自己教師ありタスクを導入した研究。",
+    "whatEn": "This work augments a Physics-Informed Real NVP network with a self-supervised sensor-data permutation task to enhance fault detection in satellite multivariate time series.",
+    "novel": "著者らは、高次元分布をモデル化するPhysics-Informed Real NVPにセンサデータの順列置換による自己教師あり学習タスクを組み合わせた点、および自己教師あり損失のみで学習した場合に最良の故障検知性能が得られた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating a sensor-data permutation self-supervised objective with Physics-Informed Real NVP networks for satellite time series and finding that standalone self-supervised loss yields the strongest overall fault detection gains.",
+    "method": "Physics-Informed Real NVPニューラルネットワークをベースに、センサ時系列データの順列置換を予測する自己教師ありタスクを組み込み、自己教師あり事前学習・マルチタスク学習・単独の自己教師あり学習の各設定で表現抽出と故障検知を行う。",
+    "methodEn": "A Physics-Informed Real NVP architecture is augmented with a sensor-data permutation pretext task, evaluated across self-supervised pre-training, multi-task learning, and standalone self-supervised training configurations.",
+    "validation": "実験の結果、すべての学習設定で顕著な性能向上を示し、特に自己教師あり損失のみを用いた場合に最良の全体結果が得られたと報告しているが、使用データセット名や定量数値は記載されていない。",
+    "validationEn": "Experiments across all three training configurations are reported to yield significant improvements—with standalone self-supervised loss achieving the best overall result—though specific dataset names and numerical scores are omitted.",
+    "discussion": "アブストラクトには評価対象とした衛星テレメトリデータセットの名称、物理制約の具体的な組み込み方、比較ベースライン、およびAUROCやF1等の定量評価値が記載されていない。",
+    "discussionEn": "The abstract does not identify the satellite dataset, detail the physics-informed constraints in Real NVP, name competing baselines, or report quantitative metrics.",
+    "abstractJa": "宇宙分野では、環境条件とアクセスの制約により、ミッションの成功を保証し貴重な資産を保護するために堅牢な故障検知手法が不可欠である。本研究では、複雑で高次元な分布をモデル化する能力で知られるPhysics-Informed Real NVPニューラルネットワークを活用し、センサデータの順列置換（permutation）に基づく自己教師ありタスクで拡張した新しいアプローチを提案する。本手法は衛星多変量時系列内の故障検知を強化することに焦点を当てている。実験では、自己教師あり事前学習、マルチタスク学習、および単独の自己教師あり学習を含むさまざまな構成を検討した。その結果、すべての設定において顕著な性能向上が示された。特に、自己教師あり損失のみを採用した場合に最良の全体結果が得られ、故障検知に有益な特徴を抽出するようネットワークを導く上でその有効性が示唆された。本研究は宇宙システムにおける故障検知を改善するための有望な方向性を提示しており、他のデータセットや応用でのさらなる探求に値する。",
+    "nextReads": [
+      {
+        "label": "Density Estimation using Real NVP (2017)",
+        "id": null
+      },
+      {
+        "label": "Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding (2018)",
+        "id": null
+      },
+      {
+        "label": "ESA-ADB: European Space Agency Benchmark for Anomaly Detection in Satellite Telemetry (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2407.02856v3": {
+    "titleJa": "早期異常検知：完全フロー対部分フローにおけるモデル性能の研究",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "リアルタイムネットワーク脅威検知において研究環境（完全フロー）と実運用（部分フロー）のギャップを検証するため、Random Forestを用いて完全/部分フローの組み合わせ条件で性能劣化を体系的に定量化した研究。",
+    "whatEn": "This study systematically evaluates how Random Forest performs on complete versus partial network flows for early-stage threat detection, quantifying performance drops and minimum packet thresholds needed in real-time settings.",
+    "novel": "著者らは、完全フローで学習したモデルを実運用で一般的な不完全（部分）フローに対して評価した場合に適合率・再現率が最大30%低下することを定量化した点、および信頼できる検知率維持に必要なテスト時パケット数の下限閾値（約7パケット）を特定した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in systematically quantifying the train/test mismatch between complete and partial network flows—finding up to a 30% drop in precision and recall—and identifying a minimum threshold of around 7 packets for reliable detection.",
+    "method": "ベンチマークモデルとしてRandom Forestを用い、学習時・テスト時の組み合わせ（完全/完全、部分/部分、完全/部分）を網羅的に設定して、フロー完成前の早期段階での検知性能とパケット数依存性を評価する。",
+    "methodEn": "Using Random Forest as a benchmark model, the authors evaluate complete/complete, partial/partial, and complete/partial train-test combinations across packet thresholds to measure early-stage anomaly detection degradation.",
+    "validation": "実験により、完全フローで学習し部分フローでテストした場合に特定の条件下で適合率と再現率が最大30%低下すること、および評価データセットとモデルではテスト時に約7パケットが信頼性維持の最小閾値であることを示したと報告している。",
+    "validationEn": "Experiments are reported to show up to a 30% precision and recall drop when training on complete flows and testing on partial flows, while finding ~7 packets necessary to maintain reliable detection on the evaluated dataset.",
+    "discussion": "アブストラクトには使用したネットワークトラフィックデータセット名、Random Forest以外のモデル（深層学習や教師なし異常検知器）の検証有無、および学習データにおけるラベル設定の明記がない。",
+    "discussionEn": "The abstract does not name the evaluated network dataset, test models beyond Random Forest, or specify training label assumptions.",
+    "abstractJa": "本研究は、研究設定とリアルタイム運用ニーズとの間の一般的なギャップに対処するため、部分フロー情報対完全フロー情報という重要な視点からネットワークセキュリティ脅威検知における機械学習モデルの有効性を調査する。標準的なベンチマークモデルであるRandom Forestが、さまざまな学習およびテスト条件（完全/完全、部分/部分、完全/部分）のもとでどのように機能するかを体系的に評価し、リアルタイム環境で典型的な不完全データを扱う際の性能への影響を定量化する。我々の知見は顕著な性能差を示しており、完全フローで学習されたモデルを部分フローに対してテストすると、特定の条件下で適合率（precision）および再現率（recall）が最大30%低下する。また本研究は、評価されたデータセットおよびモデルにおいて、信頼性の高い検知率を維持するにはテストセット内に最小約7パケットの閾値が必要であることを明らかにしており、より現実的なリアルタイム検知戦略を開発するための価値ある定量的知見を提供している。",
+    "nextReads": [
+      {
+        "label": "Early Stage Malicious Flow Detection Using Machine Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection (2018)",
+        "id": null
+      },
+      {
+        "label": "Evaluating Network Intrusion Detection Datasets Under Realistic Flow Conditions (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2407.02830v1": {
+    "titleJa": "都市シーンのTLS点群における反射ノイズ除去のための放射補正ベース光学モデリングアプローチ",
+    "domain": "image",
+    "setting": null,
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "3DRN"
+    ],
+    "what": "地上型レーザースキャナ（TLS）による都市点群データに含まれる反射面由来の仮想点（反射ノイズ）を除去するため、幾何光学モデルとLSFH特徴記述子・ハウスドルフ特徴距離を組み合わせた反射ノイズ除去・外れ値検出手法を提案する研究。",
+    "whatEn": "This study presents an optical-modeling reflection noise elimination algorithm for urban terrestrial laser scanning (TLS) point clouds, combining reflection plane detection, an adapted LSFH descriptor, and Hausdorff feature distance.",
+    "novel": "著者らは、光学反射理論と物理特性に基づく反射面検出、対称的建築構造からの干渉を抑えるLSFH記述子の適応、およびゴースト・変形への耐性を高めるハウスドルフ特徴距離の統合により、仮想点（外れ値）検出精度を向上させた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining optical reflection plane modeling with an adapted LSFH feature descriptor and Hausdorff feature distance to mitigate architectural symmetry interference and accurately detect virtual reflection noise points.",
+    "method": "幾何光学モデルと物理特性に基づき反射面を検出して反射点を分類した上で、対称建築物による誤検出を抑えるよう適応化したLSFH特徴記述子とハウスドルフ特徴距離を用いてゴーストや歪みに頑健な仮想点（外れ値）検出を行う。",
+    "methodEn": "Geometry-optical reflection modeling detects reflection planes and classifies reflected points, while an adapted LSFH descriptor paired with Hausdorff feature distance improves resilience against symmetry, ghosting, and deformation for virtual outlier removal.",
+    "validation": "多様な都市環境を含む3DRNベンチマークデータセットにおいて、反射領域の3D点の適合率を57.03%、再現率を31.80%向上させ、主要手法と比較して外れ値検出率を9.17%、正解率を5.65%改善したと報告している。",
+    "validationEn": "Extensive experiments on the 3DRN benchmark dataset are reported to improve precision and recall in reflective regions by 57.03% and 31.80%, respectively, achieving a 9.17% higher outlier detection rate and 5.65% higher accuracy than leading methods.",
+    "discussion": "アブストラクトには絶対値の適合率・再現率・外れ値検出率や処理時間、および比較対象とした主要手法の具体名が明記されていない。",
+    "discussionEn": "The abstract reports relative percentage gains rather than absolute metric values, and omits processing runtime and the names of the compared baseline methods.",
+    "abstractJa": "点群は、3D再構成、自動運転、ロボティクスなどのコンピュータビジョンタスクにおいて不可欠である。しかし、地上型レーザースキャナ（TLS）で取得された点群には反射面からの仮想点が含まれることが多く、混乱を引き起こす。本研究は、TLS点群のための反射ノイズ除去アルゴリズムを提示する。幾何光学モデルと物理特性に基づく我々の革新的な反射面検出アルゴリズムは、光学反射理論に従って反射点を識別・分類する。反射特徴を保持しつつ対称的な建築構造からの干渉を軽減するために、LSFH特徴記述子を適応させた。さらに、ハウスドルフ特徴距離を組み込むことで、ゴーストや変形に対するアルゴリズムの耐性を高め、仮想点の検出精度を向上させている。多様な都市環境における仮想TLS反射ノイズを含む3DRNベンチマークデータセットでの広範な実験により、提案アルゴリズムが反射領域における3D点の適合率および再現率をそれぞれ57.03%および31.80%向上させることが示された。本手法は主要手法と比較して9.17%高い外れ値検出率と5.65%高い正解率を達成している。3DRNデータセットは（https://github.com/Tsuiky/3DRN）からアクセスできる。",
+    "nextReads": [
+      {
+        "label": "Point Cloud Outlier Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Mirror and Glass Detection in LiDAR Point Clouds (2021)",
+        "id": null
+      },
+      {
+        "label": "Local Surface Feature Histograms for 3D Point Cloud Registration (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2407.02698v1": {
+    "titleJa": "コネクテッドカーのサイバーセキュリティへの対処：RANデータを用いた位置異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "全車両へ包括的な防御ロジックを展開する困難さに対処するため、無線アクセスネットワーク（RAN）イベント監視により複数地点に同時出現する異常デバイスを特定してハイジャック等の攻撃を検知する位置異常検知モジュールを提案する研究。",
+    "whatEn": "This paper proposes a Radio Access Network (RAN) event-based location anomaly detection module that flags rogue or hijacked connected cars appearing in multiple locations simultaneously across tens of millions of vehicles.",
+    "novel": "著者らは、車両側への個別防御実装に頼らず、数千万台規模のコネクテッドカーから生成されるRANイベントデータを用いて「複数地点への同時出現」という異常挙動を高速・効率的に検出するネットワーク側位置異常検知アプローチを新規性として主張している。",
+    "novelEn": "The authors claim novelty in network-side RAN event monitoring at a scale of tens of millions of connected cars to rapidly detect simultaneous multi-location anomalies indicative of hijacking or spoofing without deploying software across all vehicles.",
+    "method": "数千万台のコネクテッドカーが生成する無線アクセスネットワーク（RAN）のイベントデータを監視し、同一デバイスが同時に複数の異なる位置に出現する異常を高速に検出する位置異常検知モジュールを構築する。",
+    "methodEn": "By monitoring Radio Access Network (RAN) events generated by tens of millions of connected cars, the location anomaly detection module identifies aberrant devices appearing at multiple locations concurrently.",
+    "validation": "数千万台のコネクテッドカーのRANデータを用いて高速かつ効率的な不正・悪意デバイスの特定を実証したと報告しているが、具体的な検出精度・誤報率・処理時間や攻撃データ検証方法の数値はアブストラクトに記載されていない。",
+    "validationEn": "Demonstrated on RAN data from tens of millions of connected cars to detect rogue devices quickly and efficiently, though the abstract omits quantitative precision, false alarm rates, and runtime figures.",
+    "discussion": "アブストラクトには使用アルゴリズムの数学的・技術的詳細、学習データの要否、およびセルハンドオーバーや基地局重複カバレッジによる正常な同時接続との切り分け精度に関する記載がない。",
+    "discussionEn": "The abstract does not detail the underlying detection algorithm, clarify training requirements, or quantify how legitimate overlapping cell handovers are distinguished from spoofing anomalies.",
+    "abstractJa": "より広範なモノのインターネット（IoT）環境に不可欠なコネクテッドカーのサイバーセキュリティは、極めて重要な懸念事項となっている。ハイジャックやなりすまし（spoofing）を含むサイバー攻撃は、これらの技術的進歩に重大な脅威をもたらし、車載ネットワークの不正制御や偽装されたアイデンティティの作成につながる可能性がある。すべての車両に包括的な防御ロジックを展開することの難しさを考慮し、本論文では無線アクセスネットワーク（RAN）イベント監視を通じて潜在的な攻撃を特定する新しいアプローチを提示する。本論文の主要な貢献は、ハイジャック攻撃の潜在的兆候である「同時に複数の場所に出現する異常なデバイス」を識別する位置異常検知モジュールである。我々は、コネクテッドカーを標的とする悪意ある活動に対抗する上で、RANイベントに基づく位置異常検知がいかに有効であるかを実証する。数千万台のコネクテッドカーによって生成されたRANデータを用いて、潜在的な悪意あるデバイスや不正デバイスを特定するための高速かつ効率的な手法を開発した。本研究の意義は広範囲に及ぶ。コネクテッドカーのセキュリティを高めることで、利用者の安全性を向上させ、自動車産業に堅牢な防御を提供し、IoTデバイス全体のサイバーセキュリティ実践を改善することができる。",
+    "nextReads": [
+      {
+        "label": "Location Spoofing Detection in Cellular Networks Using Mobility Patterns (2021)",
+        "id": null
+      },
+      {
+        "label": "Cybersecurity of Connected and Automated Vehicles: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Cellular Network Logs for IoT Security (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2407.02271v2": {
+    "titleJa": "プロトタイプベース結合埋め込み手法を用いたソフトマックス分類器の説明可能性向上",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ソフトマックス分類器の構造と学習を変更し、学習データ内のクラス典型例（プロトタイプ）の確率的サンプリングを通じた予測信頼度と相対距離に基づく潜在空間の構築により、インスタンスベースの説明と高精度な分布外（OOD）検知を実現する研究。",
+    "whatEn": "This paper modifies softmax classifiers with a prototype-based joint embedding method that yields instance-based explanations via stochastic prototype sampling and improves out-of-distribution (OOD) detection via relative latent-space distances.",
+    "novel": "著者らは、学習データセットの任意クラス例との類似度で予測を行うようモデル構造と学習を改変することで、予測に寄与したプロトタイプ例のサンプリングによる説明可能性と、通常のソフトマックス確信度より優れたOOD検知用不確実性指標を同時に得られる点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in modifying classifier training to predict via similarities to training class examples, enabling stochastic sampling of influential prototypes for explanation while learning relative latent distances that outperform softmax confidence for OOD detection.",
+    "method": "モデル構造と教師あり学習を変更して学習データのクラス例集合との類似度に基づいて予測を行うようにし、予測への寄与が大きいプロトタイプ例を確率的にサンプリングして説明を提示するとともに、潜在空間での画像間相対距離からOOD検知用の不確実性指標を得る。",
+    "methodEn": "Classifier architecture and training are modified to predict via similarities to sampled sets of training class examples, learning relative latent-space distances among training images to provide prototype-based explanations and OOD uncertainty scores.",
+    "validation": "実験によりプロトタイプに基づく理解可能な予測信頼度と事例ベース説明が得られ、不確実性指標がソフトマックス確信度よりもOODデータの検知に優れることを示したと報告しているが、具体的なデータセット名や数値は記載されていない。",
+    "validationEn": "The authors report improved interpretability and superior OOD detection compared to softmax confidence, though specific image datasets, prototype counts, and quantitative metrics are not provided in the abstract.",
+    "discussion": "アブストラクトには評価に用いたベンチマークデータセット名、ソフトマックス以外の最新OOD手法（Mahalanobis、Energy、KNN等）との比較、および大規模クラス数におけるプロトタイプサンプリングの計算コストが記載されていない。",
+    "discussionEn": "The abstract omits benchmark dataset names, comparisons against modern OOD detectors beyond softmax confidence, and computational scaling with class or sample count.",
+    "abstractJa": "我々は、プロトタイプの確率的サンプリングを通じて生成される理解可能な予測信頼度を提供し、分布外（OOD）検知の可能性を示すことで、ソフトマックス分類器の説明可能性を向上させるプロトタイプベースのアプローチを提案する。学習データセットからの任意のクラス例集合との類似度を用いて予測を行うようにモデルアーキテクチャおよび学習を変更することで、予測に寄与したプロトタイプ例をサンプリングする能力を獲得し、モデルの判断に対するインスタンスベースの説明を提供する。さらに、モデルの潜在空間内の相対距離を通じて学習データセットの画像間の関係を学習することにより、ソフトマックス信頼度よりも分布外データをより良く検知できる不確実性指標を獲得する。",
+    "nextReads": [
+      {
+        "label": "This Looks Like That: Deep Learning for Interpretable Image Recognition (ProtoPNet) (2019)",
+        "id": null
+      },
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": null
+      },
+      {
+        "label": "Out-of-Distribution Detection with Deep Nearest Neighbors (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2407.02143v1": {
+    "titleJa": "グラフ異常検知のためのデノイジング拡散を用いた反事実データ拡張",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CAGAD",
+    "datasets": [],
+    "what": "GNNの近傍集約において異常ノード表現が正常近傍に平均化されて識別しにくくなる問題を解消するため、グラフ特化拡散モデルで近傍の一部を異常側へ変換して反事実表現を生成する教師なしグラフ異常検知手法CAGADを提案する研究。",
+    "whatEn": "This paper proposes CAGAD, an unsupervised counterfactual data augmentation method for graph anomaly detection that uses a graph pointer neural network to spot candidate anomalies and a graph diffusion model to translate normal neighbors into anomalous ones.",
+    "novel": "著者らは、異種（heterophilic）ノード検知器としてのグラフポインタニューラルネットワークで正常近傍優位な潜在異常ノードを特定し、グラフ固有拡散モデルでその正常近傍を異常近傍へ変換してGNN集約することで、区別しやすい反事実異常表現を生成するCAGADを新規性として主張している。",
+    "novelEn": "The authors claim novelty in addressing neighborhood over-smoothing of anomalous nodes via a graph pointer heterophilic detector paired with a graph-specific diffusion model that translates normal neighbors into anomalous ones to form discriminative counterfactual representations.",
+    "method": "まずグラフポインタニューラルネットワークを異種ノード検知器として用い、正常ノード優位の近傍を持つ潜在的異常ノードを特定する。次に各候補異常ノードに対し、グラフ固有の拡散モデルで正常とみられる近傍の一部を異常へと変換し、その変換済み近傍を含めてGNN近傍集約を行うことで反事実表現を生成する。",
+    "methodEn": "A graph pointer neural network acts as a heterophilic detector to identify candidate anomalous nodes surrounded by normal neighbors; a graph-specific diffusion model then translates part of those neighbors into anomalous ones before GNN aggregation to produce counterfactual anomaly representations.",
+    "validation": "4つのデータセットにおける実験により、CAGADが強力なベースラインを大幅に上回り、F1で平均2.35%、AUC-ROCで平均2.53%、AUC-PRで平均2.79%の改善を達成したと報告している。",
+    "validationEn": "Experiments across four datasets are reported to outperform strong baselines by an average of 2.35% in F1, 2.53% in AUC-ROC, and 2.79% in AUC-PR.",
+    "discussion": "アブストラクトには使用した4つのグラフデータセット名、ベースライン手法名、およびグラフ拡散モデルによる反事実生成の学習・推論時間コストに関する記載がない。",
+    "discussionEn": "The abstract does not name the four evaluated datasets or baseline methods, nor does it report runtime overhead introduced by graph diffusion augmentation.",
+    "abstractJa": "グラフニューラルネットワーク（GNN）の重要な側面の1つは、ノードの近傍情報を集約することでノード表現を強化することにある。しかし、異常を検知する際には、異常ノードの表現が正常な近傍によって平均化されやすく、学習された異常表現の識別性が低下してしまう。この問題に対処するため、我々はグラフ異常検知のための教師なし反事実データ拡張手法「CAGAD」を提案する。CAGADでは、正常ノードが支配的な近傍を持つ潜在的な異常を特定するために、異種（heterophilic）ノード検知器としてグラフポインタニューラルネットワークを導入する。特定された各潜在異常に対し、正常である可能性が高い近傍の一部を異常なものへと変換するグラフ固有の拡散モデルを設計する。最後に、これらの変換された近傍をGNNの近傍集約に関与させることで、異常の反事実表現を生成する。変換された異常近傍を集約することで反事実表現がより識別しやすくなり、検知性能をさらに向上させる。4つのデータセットにおける実験結果は、CAGADが強力なベースラインを大幅に上回り、F1で平均2.35%、AUC-ROCで平均2.53%、AUC-PRで平均2.79%の改善を達成することを実証している。",
+    "nextReads": [
+      {
+        "label": "Deep Graph Anomaly Detection: A Survey and New Perspectives (2021)",
+        "id": null
+      },
+      {
+        "label": "CoLA: Contrastive Self-Supervised Learning for Graph Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "BWGNN: Rethinking Graph Neural Networks for Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  }
+}

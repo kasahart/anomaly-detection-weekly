@@ -1,0 +1,279 @@
+{
+  "2504.11421v1": {
+    "titleJa": "HeatSense：NoC搭載MPSoCを保護するためのインテリジェント熱異常検知",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "熱異常検知",
+    "taskEn": "Thermal Anomaly Detection",
+    "proposedMethod": "HeatSense",
+    "datasets": [],
+    "what": "動的熱管理システムを悪用する熱攻撃に対して脆弱なマルチプロセッサSystem-on-Chip（MPSoC）を守るため、NoCルータに実装し重み付き移動平均（WMA）とビットシフト演算のみでチップタイルの異常温度パターンを監視・緩和するHeatSenseを提案している。",
+    "whatEn": "Proposes HeatSense, a lightweight real-time thermal anomaly monitoring mechanism implemented in NoC-enabled MPSoC routers using weighted moving average (WMA) and bit-shift operations to detect and mitigate thermal attacks.",
+    "novel": "著者らは、Random Forestなどの機械学習ベース手法と比べてハードウェア論理資源を最大75%、専用資源を100%削減しながら、主要熱特徴と異常挙動スペクトル定義・WMAおよびビットシフト演算によってリアルタイムに熱攻撃を検知・緩和できる点を主張している。",
+    "novelEn": "The authors claim novelty in achieving lightweight router-level thermal attack detection and mitigation via WMA and bit-shift logic, cutting logic resources by up to 75% and specialized resources by 100% compared to ML models.",
+    "method": "設計空間探索により特定した主要熱特徴と異常挙動のスペクトル定義に基づき、ネットワークオンチップ（NoC）対応MPSoCのルータ部に重み付き移動平均（WMA）計算およびビットシフト演算のみを用いた軽量異常検知モジュールを実装している。",
+    "methodEn": "Implements an adaptive monitor at MPSoC routers using weighted moving average (WMA) calculations and bit-shift operations over key thermal features against a defined spectrum of abnormal thermal behaviors.",
+    "validation": "実験の結果、悪意ある温度変動を検知・緩和して深刻な温度上昇を3.00°Cから1.9°Cへ抑制し、熱攻撃検知精度はRandom Forest等の最高性能MLモデルより10〜15%低い最大82%にとどまる一方、論理資源を最大75%、専用ハードウェア資源を100%削減したと報告している。",
+    "validationEn": "Mitigates severe malicious temperature fluctuations from 3.00°C to 1.9°C and reaches up to 82% thermal attack detection accuracy (10–15% below top ML models like Random Forest) while reducing logic usage by up to 75% and specialized resources by 100%.",
+    "discussion": "アブストラクト自体が、Random Forestなどの最高性能MLモデルと比較して検知精度が10〜15%低い（最大82%）という精度対ハードウェア資源のトレードオフを明記している。なお、熱攻撃シミュレーション条件の詳細はアブストラクトに記載されていない。",
+    "discussionEn": "The authors explicitly report the accuracy-hardware trade-off (up to 82% accuracy, 10–15% lower than Random Forest, in exchange for 75%–100% hardware savings), while omitting testbed/attack scenario details.",
+    "abstractJa": "マルチプロセッサSystem-on-Chip（MPSoC）は、動的熱管理システムを操作する熱攻撃に対して極めて脆弱である。これに対抗するため、我々はチップタイル内の異常な熱パターンを検知する適応的リアルタイム監視機構を提案する。設計空間探索により、ネットワーク対応MPSoCのルータに実装される効率的な異常検知モジュールのための主要な熱特徴を特定した。ハードウェアのオーバーヘッドを最小限に抑えるため、重み付き移動平均（WMA）計算とビットシフト演算を採用し、軽量でありながら有効な実装を確保している。異常挙動のスペクトルを定義することにより、我々のシステムは悪意ある温度変動を成功裏に検知・緩和し、深刻なケースを3.00°Cから1.9°Cへと低減した。この異常検知モジュールは熱攻撃の検知において最大82%の正解率を達成しており、これはRandom Forestなどの最高性能の機械学習（ML）モデルよりわずか10〜15%低いにとどまる。一方で、本アプローチは論理資源のハードウェア使用量を最大75%、専用資源を100%削減し、MLベースのソリューションよりも大幅に効率的である。本手法は、システム性能を維持しながら熱攻撃に対するレジリエンスを確保する、資源制約環境向けの実用的で低コストな解決策を提供する。",
+    "nextReads": [
+      {
+        "label": "Thermal Attacks and Countermeasures in Networks-on-Chip and MPSoCs (2022)",
+        "id": null
+      },
+      {
+        "label": "Hardware-Efficient Anomaly Detection for On-Chip Security (2023)",
+        "id": null
+      },
+      {
+        "label": "Switching Frequency as FPGA Monitor: Studying Degradation and Ageing Prognosis at Large Scale (2024)",
+        "id": "2412.15720"
+      }
+    ]
+  },
+  "2504.11520v1": {
+    "titleJa": "異常認識の強化",
+    "domain": "general",
+    "setting": "semi_supervised",
+    "task": "半教師あり異常検知",
+    "taskEn": "Semi-Supervised Anomaly Detection",
+    "proposedMethod": "Anomaly Awareness",
+    "datasets": [
+      "MNIST",
+      "CICIDS",
+      "LHCO2020",
+      "SMEFT"
+    ],
+    "what": "背景データで教師なし学習した変分オートエンコーダ（VAE）に対し、少数のラベル付き異常サンプルを用いた第2段階のファインチューニングで異常サンプルの再構成誤差を大きくするよう誘導する改良版Anomaly Awarenessフレームワークを提案し、画像・侵入・高エネルギー物理で検証している。",
+    "whatEn": "Presents a refined Anomaly Awareness framework for Variational Autoencoders using two-stage training—unsupervised background pre-training followed by fine-tuning on a small labeled anomaly set—validated on MNIST, CICIDS, LHCO2020, and SMEFT.",
+    "novel": "著者らは、少数のラベル付き異常情報を第2段階の標的ファインチューニングとしてVAEに組み込むことで、異常サンプルの再構成誤差が増大して正常・異常の分離と未知の異常に対する感度・汎化性能が大きく向上することを多様な領域で示した点を主張している。",
+    "novelEn": "The authors show across image, intrusion, and particle-physics benchmarks that incorporating minimal anomaly supervision via targeted second-stage VAE fine-tuning boosts sensitivity and generalization to unseen anomalies.",
+    "method": "2段階学習戦略を通じて変分オートエンコーダ（VAE）に最小限の教師信号を導入する。まず第1段階で背景（正常）データ上で教師なし学習を行い、続いて第2段階で少数のラベル付き異常サンプルを用いて異常サンプルの再構成誤差が大きくなるようファインチューニングする。",
+    "methodEn": "Trains a VAE in two stages: unsupervised training on background data, followed by fine-tuning on a small set of labeled anomalies to increase reconstruction errors on anomalous inputs.",
+    "validation": "合成異常を加えたMNIST、CICIDSネットワーク侵入データ、LHCO2020衝突型加速器物理データ、およびHiggsボソン生成の微小運動学的逸脱を含むSMEFTシミュレーションイベントで検証し、すべてのケースで未知異常への感度向上と正常・異常の分離改善を示したと報告している。",
+    "validationEn": "Validated across MNIST (synthetic anomalies), CICIDS, LHCO2020, and simulated SMEFT Higgs-boson events, demonstrating improved sensitivity to unseen anomalies and stronger normal-abnormal separation across all domains (numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、異常ファインチューニングに要した具体的なラベル付き異常サンプル数や定量的AUROCスコア、および未知異常タイプが既知異常と大きく異なる場合の感度低下リスクについての詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify limitations, the exact count of labeled anomaly samples used, numerical AUROC metrics, or potential overfitting to known anomaly types.",
+    "abstractJa": "我々は、教師なし異常検知を強化するためのAnomaly Awarenessフレームワークの洗練版を提示する。本アプローチは、2段階の学習戦略を通じて変分オートエンコーダ（VAE）に最小限の教師信号を導入する：モデルはまず背景データ上で教師なし方式により学習され、次に少数のラベル付き異常サンプルを用いてファインチューニングされることで、異常サンプルに対するより大きな再構成誤差を促す。我々は、合成異常を含むMNISTデータセット、CICIDSベンチマークからのネットワーク侵入データ、LHCO2020データセットからの衝突型加速器物理データ、および標準模型有効場理論（SMEFT）からのシミュレーションイベントを含む多様なドメインにわたって本手法を検証した。後者はヒッグスボソン生成における微細な運動学的逸脱の現実的な例を提供する。すべてのケースにおいて、本モデルは未知の異常に対する感度向上を実証し、正常サンプルと異常サンプルの間のより優れた分離を達成した。これらの結果は、限られた異常情報であっても標的を絞ったファインチューニングを通じて組み込むことで、異常検知向けの教師なしモデルの汎化性と性能を大幅に向上させ得ることを示している。",
+    "nextReads": [
+      {
+        "label": "Deep Semi-Supervised Anomaly Detection (Deep SAD) (2019)",
+        "id": "1906.02694"
+      },
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2018)",
+        "id": "1812.04606"
+      },
+      {
+        "label": "Anomaly Awareness: Enhancing Unsupervised Anomaly Detection at the LHC (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2504.11305v1": {
+    "titleJa": "CFIS-YOLO：エッジ展開可能な木材欠陥検出のための軽量マルチスケール融合ネットワーク",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Wood Defect Detection",
+    "proposedMethod": "CFIS-YOLO",
+    "datasets": [],
+    "what": "木材加工産業におけるエッジデバイス向けリアルタイム欠陥検出のため、改良C2f構造・動的特徴再結合モジュール・補助バウンディングボックスと角度制約付き新損失を導入した軽量物体検出モデルCFIS-YOLOを提案している。",
+    "whatEn": "Proposes CFIS-YOLO, an edge-deployable lightweight wood defect detector incorporating an enhanced C2f structure, dynamic feature recombination, and an auxiliary bounding-box and angle-constrained loss.",
+    "novel": "著者らは、エッジ展開で精度と計算効率の両立が難しい従来深層検出器に対し、強化C2f構造、動的特徴再結合モジュール、および補助バウンディングボックスと角度制約を組み込んだ新規損失関数によって、小物体局在化・多スケール融合を強化しつつ計算負荷と消費電力を大幅削減した点を主張している。",
+    "novelEn": "The authors claim novelty in pairing an enhanced C2f block, dynamic feature recombination, and an auxiliary-box/angle-constrained loss to improve small wood defect localization while cutting edge power consumption to 17.3%.",
+    "method": "改良型C2f構造、動的特徴再結合モジュール（dynamic feature recombination module）、および補助バウンディングボックスと角度制約を組み込んだ新規損失関数を統合した軽量物体検出ネットワークCFIS-YOLOを構築し、エッジデバイス（SOPHON BM1684X等）に展開している。",
+    "methodEn": "Enhances YOLO with an improved C2f module, dynamic feature recombination, and a loss incorporating auxiliary bounding boxes and angular constraints for multi-scale fusion and small defect localization.",
+    "validation": "公開木材欠陥データセットでの評価でmAP@0.5が77.5%に達しベースラインYOLOv10sを4ポイント上回ったほか、SOPHON BM1684Xエッジデバイス上で135 FPSを達成し、消費電力を元実装の17.3%に削減しつつmAP低下は0.5ポイントにとどめたと報告している。",
+    "validationEn": "Achieves 77.5% mAP@0.5 on a public wood defect dataset (+4 percentage points over YOLOv10s), and runs at 135 FPS on a SOPHON BM1684X edge device with 17.3% power consumption and only a 0.5-point mAP drop.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した公開木材欠陥データセットの具体名や欠陥クラス数、およびSOPHON BM1684X量子化・高速化の詳細設定についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the name of the public wood defect dataset, defect class counts, or quantization details used on the SOPHON BM1684X.",
+    "abstractJa": "木材欠陥検出は木材加工産業における品質管理を確保する上で極めて重要である。しかし、現在の産業応用は2つの大きな課題に直面している。すなわち、従来手法は高コスト・主観的・労働集約的である一方、主流の深層学習モデルはエッジ展開に向けた検出精度と計算効率のバランスを取ることに苦戦していることが多い。これらの問題に対処するため、本研究はエッジデバイス向けに最適化された軽量物体検出モデルCFIS-YOLOを提案する。本モデルは、強化されたC2f構造、動的特徴再結合モジュール、および補助バウンディングボックスと角度制約を組み込んだ新規損失関数を導入している。これらの革新はマルチスケール特徴融合および小さな物体の局在化を改善しつつ、計算オーバーヘッドを大幅に削減する。公開木材欠陥データセットで評価したところ、CFIS-YOLOは平均適合率（mAP@0.5）77.5%を達成し、ベースラインのYOLOv10sを4パーセントポイント上回った。SOPHON BM1684Xエッジデバイス上では、CFIS-YOLOは135 FPSを発揮し、消費電力を元実装の17.3%へと削減しつつmAPの低下はわずか0.5パーセントポイントにとどまった。これらの結果は、CFIS-YOLOが資源制約環境における実世界の木材欠陥検出に対して実用的かつ有効な解決策であることを実証している。",
+    "nextReads": [
+      {
+        "label": "YOLOv10: Real-Time End-to-End Object Detection (2024)",
+        "id": "2405.14458"
+      },
+      {
+        "label": "Wood Surface Defect Detection Using Deep Learning: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "YOLO9tr: A Lightweight Model Using Generalized Efficient Layer Aggregation Network and Attention for Pavement Damage Detection (2024)",
+        "id": "2406.11254"
+      }
+    ]
+  },
+  "2504.11513v2": {
+    "titleJa": "モータにおける複合故障診断のためのマルチ出力分類フレームワークと周波数層正規化",
+    "domain": "acoustic",
+    "setting": "semi_supervised",
+    "task": "複合故障診断",
+    "taskEn": "Compound Fault Diagnosis",
+    "proposedMethod": "MOC + FLN (Multi-output Classification + Frequency Layer Normalization)",
+    "datasets": [],
+    "what": "ターゲットドメインが部分ラベル付き（PL）である回転機械の複合故障診断ドメイン適応において、各故障タイプの重大度を独立に推定するマルチ出力分類（MOC）フレームワークと回転数変化に対して不変性を保つ周波数層正規化（FLN）を提案している。",
+    "whatEn": "Introduces a Multi-Output Classification (MOC) framework and Frequency Layer Normalization (FLN) for domain-adaptive compound fault diagnosis in rotating machinery under partially labeled target domains.",
+    "novel": "著者らは、故障の組合せごとに別クラスを割り当てる従来の多クラス分類（MCC）と異なり各故障タイプの重大度を独立推定することで解釈性と診断精度を高めるMOC枠組みに加え、システム動力学に根ざし回転数（rpm）変化に対して定常な周波数領域構造を保持するFLNを主張している。",
+    "novelEn": "The authors claim novelty in predicting independent fault-type severities via MOC instead of combinatorial MCC classes, and introducing Frequency Layer Normalization (FLN) to preserve rpm-invariant spectral structures during domain transfer.",
+    "method": "各故障タイプの重大度を独立に出力するマルチ出力分類（MOC）フレームワークを基盤とし、ソースからターゲットドメインへの特徴転移のためにMK-MMD損失とエントロピー最小化（EM）損失を組み込む。さらに回転数変動下でもシステム動力学に由来する周波数領域の構造的特性を保つ周波数層正規化（FLN）を適用する。",
+    "methodEn": "Uses a Multi-Output Classification (MOC) head with Multi-Kernel Maximum Mean Discrepancy (MK-MMD) and Entropy Minimization (EM) losses for partially labeled domain adaptation, paired with Frequency Layer Normalization (FLN).",
+    "validation": "部分ラベル付き（PL）データを用いた6つのドメイン適応ケースで評価した結果、MOCはマクロF1スコアでベースラインモデルを上回り、個々の故障タイプの分類性能も一貫して向上し、FLNは他の正規化手法より高い適応性を示したと報告している（具体的データセット名・F1数値は記載なし）。",
+    "validationEn": "Evaluations across six partially labeled domain adaptation cases show MOC outperforms baselines in macro F1 and per-fault classification accuracy, while FLN exhibits stronger adaptability than alternative normalizations (exact datasets and F1 values are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用したモータ故障データセット名や故障種別・負荷条件の内訳、および定量的マクロF1スコア数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific motor dataset names, fault categories evaluated, or numerical macro F1 scores.",
+    "abstractJa": "本研究は、とりわけ回転機械における部分ラベル付き（PL）ターゲットドメインのシナリオおよび複合故障（compound fault）条件下での故障診断におけるドメイン適応向けに設計された、マルチ出力分類（MOC）フレームワークを導入する。各故障の組合せを独立した1クラスとして扱う従来の多クラス分類（MCC）手法とは異なり、提案アプローチは各故障タイプの重大度を独立に推定することで、解釈可能性と診断精度の双方を向上させる。本モデルは、ソースドメインからターゲットドメインへの特徴転移を促進するために、多カーネル最大平均不一致（MK-MMD）損失およびエントロピー最小化（EM）損失を組み込んでいる。さらに、システムの動力学に強く影響され回転数（rpm）の変化に対してしばしば定常である周波数領域の構造的特性を保持するため、周波数層正規化（FLN）を適用している。PLデータを用いた6つのドメイン適応ケースにわたる評価は、MOCがマクロF1スコアにおいてベースラインモデルを上回ることを実証している。さらに、MOCは個々の故障タイプに対して一貫してより優れた分類性能を達成しており、FLNは他の正規化技術と比較して優れた適応性を示している。",
+    "nextReads": [
+      {
+        "label": "Compound Fault Diagnosis of Rotating Machinery via Multi-Label Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Subdomain Adaptation / MK-MMD for Machinery Fault Diagnosis (2019)",
+        "id": null
+      },
+      {
+        "label": "An Improved Fault Diagnosis Strategy for Induction Motors Using Weighted Probability Ensemble Deep Learning (2024)",
+        "id": "2412.18249"
+      }
+    ]
+  },
+  "2504.11170v3": {
+    "titleJa": "柔軟で疎な潜在空間に基づくロボットのためのリアルタイム異常検知手法",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "ロボット異常検知",
+    "taskEn": "Real-Time Robotic Anomaly Detection",
+    "proposedMethod": "Sparse MAF-AAE",
+    "datasets": [],
+    "what": "限られた学習データと高ノイズな信号特徴に直面するロボット操作のリアルタイム異常検知に向け、Masked Autoregressive Flow（MAF）と敵対的オートエンコーダ（AAE）を統合し疎性（Sparse）制約を加えたSparse MAF-AAEモデルを提案している。",
+    "whatEn": "Proposes a Sparse Masked Autoregressive Flow-based Adversarial AutoEncoder (Sparse MAF-AAE) for real-time robotic anomaly detection under limited training data and noisy signals, inferring within 1 millisecond.",
+    "novel": "著者らは、敵対的オートエンコーダ（AAE）にMasked Autoregressive Flow（MAF）を組み込んで柔軟な潜在空間を構築するとともに、Sparseオートエンコーダによって限られた特徴空間でも重要特徴に効率よく焦点を当て、1ミリ秒以内のリアルタイム推論と高精度を両立した点を主張している。",
+    "novelEn": "The authors claim novelty in integrating Masked Autoregressive Flow into a Sparse Adversarial AutoEncoder to build a flexible yet selective latent space capable of sub-1 ms inference.",
+    "method": "敵対的オートエンコーダ（AAE）の枠組みにMasked Autoregressive Flow（MAF）を組み込んで柔軟な潜在空間表現を構成し、さらにスパースオートエンコーダの正則化により限定された特徴空間内の重要特徴へ効率的に注力してロボット信号の異常を検知する。",
+    "methodEn": "Embeds Masked Autoregressive Flow inside a Sparse Adversarial AutoEncoder to model a flexible latent distribution while prioritizing salient features in noisy, data-scarce robotic signals.",
+    "validation": "ランダム配置の缶を扱うピックアンドプレース作業において既存最先端手法よりAUROCで4.96%〜9.75%高い性能を示し、特に軽量物体との衝突シナリオでは最大19.67%の性能向上と1ミリ秒以内の推論速度を達成したと報告している。",
+    "validationEn": "Achieves 4.96% to 9.75% higher AUROC than existing SOTA methods on pick-and-place operations with randomly placed cans—and up to 19.67% gain on lightweight-object collisions—while executing inference within 1 millisecond.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したロボット実機やセンサーチャネルの詳細、学習データに正常動作のみを用いたかの明記、および絶対AUROC値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific robot hardware/sensor modalities, whether training used normal-only demonstrations, or absolute AUROC values.",
+    "abstractJa": "多様な環境で効果的に動作するロボットへの需要の高まりに伴い、ロボット運用中の頑健なリアルタイム異常検知技術への必要性が高まっている。しかし、ロボティクスにおける深層学習ベースモデルは、限られた学習データおよび極めてノイズの多い信号特徴に起因する大きな課題に直面している。本論文では、これらの問題に対処するためのSparse Masked Autoregressive Flowベース敵対的オートエンコーダ（Sparse MAF-AAE）モデルを提示する。本アプローチは、柔軟な潜在空間を構築するためにMasked Autoregressive Flowモデルを敵対的オートエンコーダ（AAE）に統合し、限られた特徴空間のシナリオにおいても重要な特徴に効率よく焦点を当てるためにスパースオートエンコーダを利用する。我々の実験は、提案モデルが既存の最先端手法と比較して、ランダムに配置された缶を用いたピックアンドプレースのロボット操作において受信者動作特性曲線下面積（AUROC）で4.96%〜9.75%高い性能を達成することを実証している。とりわけ、軽量物体との衝突を伴うシナリオでは最大19.67%優れた性能を示した。さらに、既存の最先端モデルとは異なり、我々のモデルは1ミリ秒以内で推論を実行し、リアルタイムの異常検知を保証する。これらの能力により、我々のモデルは動的環境における機械学習ベースのロボット安全システムに対して極めて適用可能となっている。コードは https://github.com/twkang43/sparse-maf-aae で利用可能である。",
+    "nextReads": [
+      {
+        "label": "Masked Autoregressive Flow for Density Estimation (2017)",
+        "id": "1705.07057"
+      },
+      {
+        "label": "Adversarial Autoencoders (2015)",
+        "id": "1511.05644"
+      },
+      {
+        "label": "Detecting Unsafe Behavior of Neural Network Imitation Policies in Caregiving Robotics (2024)",
+        "id": "2407.19819"
+      }
+    ]
+  },
+  "2504.11159v2": {
+    "titleJa": "時系列向けC-SHAP：高水準な時間的説明へのアプローチ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列説明可能AI",
+    "taskEn": "Concept-Based Time Series XAI",
+    "proposedMethod": "C-SHAP",
+    "datasets": [],
+    "what": "時点や部分列単位の説明にとどまり人間にとって解釈しやすい高次パターンを捉えられていなかった時系列向け説明可能AI（XAI）の空白を埋めるため、時系列から抽出した高水準パターンを「概念（concept）」としてSHAPで寄与度を算出するC-SHAPを提案している。",
+    "whatEn": "Proposes C-SHAP, a concept-based XAI approach for time series that extracts high-level temporal patterns as concepts and computes their SHAP influence on model predictions, illustrated on HAR and predictive maintenance.",
+    "novel": "著者らは、画像分野と比べて未開拓だった時系列XAIにおいて、個別の時点や短い部分列ではなく人間が理解しやすい高水準な時系列パターンを「概念」として定義し、SHAP法を適用して予測への概念別影響度を説明するC-SHAPを提案した点を主張している。",
+    "novelEn": "The authors address the lack of high-level human-interpretable time-series XAI by defining extracted temporal patterns as concepts and measuring their predictive impact via SHAP.",
+    "method": "時系列データから抽出した高水準パターンを「概念（concepts）」として定義し、SHAP法を活用してそれら概念が機械学習モデルの予測結果に与える影響度を算出するコンセプトベースXAIフレームワークC-SHAPを構築している。",
+    "methodEn": "Defines high-level patterns extracted from time series as concepts and leverages SHAP attribution to quantify each concept's influence on predictions.",
+    "validation": "医療分野の人間行動認識（HAR）および産業分野の予知保全（predictive maintenance）の2つのユースケースを通じて構築したフレームワークの有効性を例示したと報告している（具体的データセット名や定量的XAI指標値はアブストラクトに記載なし）。",
+    "validationEn": "Illustrates framework effectiveness across two use cases—Human Activity Recognition (HAR) in healthcare and predictive maintenance in industry (specific datasets and quantitative metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用したHARおよび予知保全データセット名、概念抽出アルゴリズムの具体手法、および説明忠実度や計算コストの定量評価は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, dataset names, the exact concept extraction mechanism, or quantitative explanation fidelity and runtime metrics.",
+    "abstractJa": "医療や産業といった高リスク分野において、AIに基づく意思決定の説明可能性は極めて重要となっている。モデルの推論根拠への洞察がなければ、これらのモデルの信頼性は確保できない。応用システムはしばしば時系列データ型に依存するが、これは画像データ型とは異なり、説明可能AI（XAI）技術の開発に関して十分に探究されていない。時系列向けの既存XAI技術のほとんどは、点ベース（point-based）または部分列ベース（subsequence-based）の説明に焦点を当てている。点や部分列は関連するすべてのパターンを捉えることができず、人間が解釈可能な説明可能性をもたらさない可能性があるため、これは実用性を制限している。本論文ではこのギャップを埋め、概念（concepts）を時系列データから抽出された高水準パターンとして定義する概念ベースXAIアプローチ（C-SHAP）を提案する。C-SHAPは、予測に対するこれらの概念の影響度を決定するためにSHAP法を活用する。開発されたフレームワークの有効性は、医療および産業からのユースケース、すなわち人間行動認識（HAR）および予知保全（predictive maintenance）の形式で例示されている。",
+    "nextReads": [
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (SHAP) (2017)",
+        "id": "1705.07874"
+      },
+      {
+        "label": "Interpretability Beyond Feature Attribution: Quantitative Testing with Concept Activation Vectors (TCAV) (2017)",
+        "id": "1711.11279"
+      },
+      {
+        "label": "Explaining Deep Learning-based Anomaly Detection in Energy Consumption Data by Focusing on Contextually Relevant Data (2025)",
+        "id": "2501.06099"
+      }
+    ]
+  },
+  "2504.11055v3": {
+    "titleJa": "Crane：ゼロショット異常検知のための文脈誘導型プロンプト学習とアテンション洗練",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "ゼロショット異常検知・局在化",
+    "taskEn": "Zero-Shot Anomaly Detection & Localization",
+    "proposedMethod": "Crane / Crane+",
+    "datasets": [],
+    "what": "ターゲットドメインのサンプルを用いず未知ドメインへ汎化するゼロショット異常検知・局在化において、密な異常領域の局在化が弱い従来CLIPベース手法の限界を克服するため、相関アテンション洗練・文脈誘導型プロンプト学習・局所大域融合を統合したCraneおよびDINOv2併用のCrane+を提案している。",
+    "whatEn": "Proposes Crane (and DINOv2-boosted Crane+), a CLIP-based zero-shot anomaly detection and localization framework combining correlation-based attention refinement, context-conditioned prompt learning, and anomaly-aware local-to-global fusion.",
+    "novel": "著者らは、大域的画像-テキスト整合に偏ったCLIP視覚エンコーダによる空間詳細の損失と、学習済み正常/異常テキスト表現と密視覚特徴の整合不足という2つの限界を特定し、相関ベースアテンションモジュールによる視覚エンコーダ適応・画像文脈条件付きプロンプト・異常認識型局所-大域融合およびDINOv2相関活用（Crane+）を提案した点を主張している。",
+    "novelEn": "The authors identify two CLIP bottlenecks—loss of dense spatial detail and weak text-to-dense-feature alignment—and introduce correlation attention refinement, global-context-conditioned prompts, anomaly-aware fusion, and DINOv2 integration (Crane+).",
+    "method": "第一に相関ベースのアテンションモジュールでCLIP視覚エンコーダを適応させて局所視覚構造を保持し、第二に学習時の大域画像文脈を条件として学習可能な正常/異常プロンプトを生成し、第三に異常関連パッチ特徴を大域表現へ注入する局所-大域融合を行う。さらにDINOv2の空間相関を活用した拡張版Crane+を構成する。",
+    "methodEn": "Adapts CLIP's vision encoder with correlation-based attention, conditions learnable normal/abnormal prompts on global image context, injects anomaly-relevant patch features into global representations, and optionally leverages DINOv2 spatial correlations in Crane+.",
+    "validation": "7つの産業用ベンチマーク全体で評価した結果、Craneは比較対象中最強ベースラインより平均画像レベルAPを4.5%向上させ、Crane+は平均ピクセルレベルAUPROを9.0%向上させたと報告している（具体的データセット名・絶対数値は記載なし）。",
+    "validationEn": "Across seven industrial benchmarks, Crane improves mean image-level AP by 4.5% over the strongest compared baseline, while Crane+ improves mean pixel-level AUPRO by 9.0% (benchmark names and absolute scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した7つの産業用ベンチマーク名（MVTec AD・VisA等）、ソース・ターゲットドメイン分割プロトコル、およびDINOv2追加に伴う推論コスト増加についての詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the seven benchmark names, source/target domain splits, or the additional inference cost of DINOv2 in Crane+.",
+    "abstractJa": "ゼロショット異常検知および局在化は、ソースドメインデータから学習し、ターゲットドメインのサンプルなしに未知のターゲットドメインへ汎化することを目指している。近年のCLIPベース手法は視覚特徴を正常および異常のテキストプロトタイプと比較することで推論を行うが、特に小さく微細な異常領域において、密な局在化は画像レベル検知よりも大幅に劣っている。我々はこのギャップの背後にある2つの主要制約を特定した。すなわち、CLIPの視覚エンコーダは主に大域的な画像-テキスト整合のために最適化されているため細粒度の空間詳細を保持する能力が制限されること、そして学習された正常/異常テキスト表現が密な視覚特徴と十分に整合していないことである。これらの制約に対処するため、我々はCLIPベースフレームワークCrane（Context-Guided Prompt Learning and Attention Refinement）を提案する。これは第一に相関ベースのアテンションモジュールで視覚エンコーダを適応させ、局所的な視覚構造をより良く保持する。第二に、学習中に学習可能な正常・異常プロンプトを大域的な画像文脈に条件づけることで、インスタンス認識型のテキスト-視覚整合を改善する。第三に、異常に関連するパッチ特徴を大域的画像表現に注入する異常認識型局所-大域融合を組み込み、より高感度な画像レベル検知を実現する。最後に、同じ相関ベースのアテンション設計がDINOv2からの空間相関を活用でき、より強い局在化能力を持つ強化変種Crane+を生み出せることを示す。7つの産業用ベンチマーク全体で、Craneは最強の比較ベースラインよりも平均画像レベルAPを4.5%改善し、一方でCrane+は平均ピクセルレベルAUPROを9.0%改善した。コードは https://github.com/Alireza99Salehi/Crane で公開されている。",
+    "nextReads": [
+      {
+        "label": "AnomalyCLIP: Object-Agnostic Prompt Learning for Zero-Shot Anomaly Detection (2023)",
+        "id": "2310.18961"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "AdaCLIP: Adapting CLIP with Hybrid Learnable Prompts for Zero-Shot Anomaly Detection (2024)",
+        "id": "2407.15795"
+      }
+    ]
+  },
+  "2504.10972v2": {
+    "titleJa": "AFiRe：X線画像における細粒度表現のための解剖学駆動型自己教師あり学習",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "医用画像自己教師あり異常検知",
+    "taskEn": "Radiographic Self-Supervised Learning & Anomaly Detection",
+    "proposedMethod": "AFiRe (with Synthetic Lesion Mask)",
+    "datasets": [],
+    "what": "大域識別に偏りX線画像に不可欠な細粒度の解剖学的詳細を見落とす従来自己教師あり学習の課題に対し、ViTのトークン処理と解剖学的一貫性を整合させる2つの自己教師あり課題と合成病変マスクを統合したAFiReを提案し、画像レベル注釈のみでの高精度異常検知を実現している。",
+    "whatEn": "Proposes AFiRe, an anatomy-driven self-supervised framework for Vision Transformers combining token-wise anatomy-guided contrastive learning, pixel-level anomaly-removal restoration, and Synthetic Lesion Masks for radiographic analysis and anomaly detection.",
+    "novel": "著者らは、従来のクロッピングやアフィン変換が破壊していた解剖学的内部一貫性を保ちつつ多様性を高めるSynthetic Lesion Maskを提案し、構造・カテゴリ一貫性に基づくトークン単位解剖学誘導対照学習と局所異常に焦点を当てたピクセルレベル異常除去復元をViT上で相乗的に実行する点を主張している。",
+    "novelEn": "The authors claim novelty in aligning ViT token processing with anatomical consistency via dual self-supervised tasks—token-wise anatomy-guided contrastive learning and pixel-level anomaly-removal restoration—augmented by Synthetic Lesion Masks.",
+    "method": "Vision Transformer（ViT）特有のトークン処理特性と解剖学的一貫性を整合させるため、（i）構造的・カテゴリ的一貫性に基づくトークン単位の解剖学誘導対照学習で細粒度な空間-解剖学的識別を高め、（ii）局所異常に特化したピクセルレベルの異常除去復元で幾何学的詳細を洗練し、さらに解剖学的一貫性を保ちつつ多様性を増すSynthetic Lesion Maskを併用する。",
+    "methodEn": "Synergistically trains a Vision Transformer with (i) token-wise anatomy-guided contrastive learning for fine-grained spatial-anatomical discrimination, (ii) pixel-level anomaly-removal restoration for local geometry, and (iii) Synthetic Lesion Masks preserving intra-image anatomical consistency.",
+    "validation": "実験により、（i）最先端対照学習手法より凝集度の高い特徴クラスタによる頑健な解剖学的識別、（ii）限られたラベルでのマルチラベル分類で7つのX線特化型自己教師あり手法を上回る汎化性能、（iii）画像レベル注釈のみを用いた精密な異常検知の実現を報告している（具体的データセット名・数値は記載なし）。",
+    "validationEn": "Reports tighter feature clusters than SOTA contrastive baselines, outperforming seven radiography-specific SSL methods in label-limited multi-label classification, and enabling precise anomaly detection using only image-level annotations (dataset names and numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した胸部X線等の医用データセット名（ChestX-ray14・CheXpert等）、および異常検知・局在化や分類における定量的なAUROC・Dice数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific radiographic dataset names, or quantitative AUROC and localization scores.",
+    "abstractJa": "対照学習（contrastive learning）などの現在の自己教師あり手法は、主に大域的な識別に焦点を当てており、正確なX線画像（radiographic）解析に求められる重要な細粒度（fine-grained）の解剖学的詳細を軽視している。この課題に対処するため、我々はX線画像解析における細粒度表現を強化するための解剖学駆動型自己教師ありフレームワーク（AFiRe）を提案する。AFiReの中核的着想は、解剖学的一貫性をVision Transformer特有のトークン処理特性と整合させることである。具体的には、AFiReは2つの自己教師ありスキームを相乗的に実行する：（i）構造的およびカテゴリ的一貫性に基づいて画像トークンを整合させ、それによって細粒度の空間-解剖学的識別を強化するトークン単位の解剖学誘導対照学習（Token-wise anatomy-guided contrastive learning）、および（ii）特に局所的異常に焦点を当て、詳細な幾何学的情報によって学習された識別を洗練するピクセルレベルの異常除去復元（Pixel-level anomaly-removal restoration）。さらに、従来のクロッピングやアフィン変換などのデータ拡張によって損なわれがちな内部一貫性を保持しつつ解剖学的多様性を高めるため、Synthetic Lesion Maskを提案する。実験結果は、AFiReが（i）最先端の対照学習手法と比較してより凝集した特徴クラスタを達成し頑健な解剖学的識別を提供すること、（ii）限られたラベル付けでのマルチラベル分類タスクにおいて7つのX線写真特化型自己教師あり手法を上回り優れた汎化性を実証すること、そして（iii）画像レベルのアノテーションのみを用いて精密な異常検知を可能にする細粒度情報を統合することを示している。",
+    "nextReads": [
+      {
+        "label": "Anatomy-Guided Representation Learning for Medical Imaging (2023)",
+        "id": null
+      },
+      {
+        "label": "Masked Autoencoders Are Scalable Vision Learners (MAE) (2021)",
+        "id": "2111.06377"
+      },
+      {
+        "label": "UMAP: Outlier Detection in Large Radiological Datasets (2024)",
+        "id": "2407.21263"
+      }
+    ]
+  }
+}

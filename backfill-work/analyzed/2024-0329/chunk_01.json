@@ -1,0 +1,281 @@
+{
+  "2403.19248v1": {
+    "titleJa": "Genos：ルール抽出による汎用インネットワーク教師なし侵入検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "侵入検知・インネットワーク異常検知",
+    "taskEn": "In-Network Unsupervised Intrusion Detection",
+    "proposedMethod": "Genos",
+    "datasets": [],
+    "what": "プログラマブルスイッチ上でラインレート動作する異常ベースネットワーク侵入検知（A-NIDS）に向け、任意の教師なしモデルからルールを抽出して実装・解釈・逐次デバッグ可能にする汎用フレームワークGenosを提案する。",
+    "whatEn": "Proposes Genos, a model-agnostic rule-extraction framework for deploying unsupervised anomaly-based network intrusion detection systems (A-NIDS) on programmable switches at line rate.",
+    "novel": "著者らは、従来のインネットワークNIDSが特定モデルや教師ありモデルに限定されていたのに対し、正常データの多峰性に着目した分割統治型ルール抽出（Model Compiler）、重要属性による解釈（Model Interpreter）、影響部分空間のみを微調整する増分更新（Model Debugger）を統合した点を主張している。",
+    "novelEn": "The authors claim novelty in enabling model-agnostic unsupervised A-NIDS on switches via subspace tree-clustering rule extraction (Model Compiler), attribute-based explanations (Model Interpreter), and subspace-local incremental rule updates (Model Debugger).",
+    "method": "Model Compilerでは正常データの多峰性に基づき木ベースクラスタリングで特徴空間を部分空間に分割し各部分空間で元モデルの決定境界を近似するルールを抽出する。さらにModel Interpreterで重要属性による説明を提示し、Model Debuggerで誤りに関わる部分空間のルールのみを増分微調整する。",
+    "methodEn": "Uses tree-based clustering in Model Compiler to partition multimodal benign feature spaces and approximate source model boundaries per subspace, explains predictions via important attributes in Model Interpreter, and incrementally fine-tunes affected subspace rules in Model Debugger.",
+    "validation": "物理ハードウェアを用いたプロトタイプ実装および実験により、100 Gbpsのスループット、優れた解釈可能性、および極めて小さな更新オーバーヘッドを達成したと報告されている。",
+    "validationEn": "Physical hardware prototype experiments are reported to achieve 100 Gbps throughput, strong interpretability, and trivial rule-updating overhead.",
+    "discussion": "アブストラクトには評価に用いたデータセット名や具体的な検知精度（AUROC・F1・誤報率等）、および元教師なしモデルからルール抽出へ近似する際の精度劣化やスイッチメモリ上限に関する詳細数値の記載はない。",
+    "discussionEn": "The abstract does not specify benchmark dataset names, exact detection accuracy metrics, or switch table-memory bounds and rule-approximation fidelity trade-offs.",
+    "abstractJa": "異常ベースのネットワーク侵入検知システム（A-NIDS）は、未知の攻撃を検知するために教師なしモデルを使用する。しかし、既存のA-NIDSソリューションはスループットの低さ、解釈可能性の欠如、および高い保守コストに悩まされている。近年のインネットワーク・インテリジェンス（INI）は、プログラマブルスイッチを活用してNIDSのラインレート展開を提供している。それにもかかわらず、現在のインネットワークNIDSは特定モデルに依存するか、教師ありモデルにしか適用できない。本論文では、ルール抽出による教師なしA-NIDSのための汎用インネットワークフレームワークであるGenosを提案する。GenosはModel Compiler、Model Interpreter、およびModel Debuggerから構成される。具体的には、正常（benign）データが多峰性であり特徴空間内の複数の部分空間に位置することが多いという観察に基づき、モデル非依存のルール抽出のために分割統治アプローチを用いる。Model Compilerでは、まず特徴空間を部分空間へ分割するための木ベースクラスタリングアルゴリズムを提案し、次に各部分空間における元モデルの決定境界を近似する決定境界推定機構を設計する。Model Interpreterはネットワーク運用者が予測を理解できるよう重要な属性によって予測を解釈する。Model Debuggerは影響を受ける部分空間のルールのみをファインチューニングして誤りを修正する増分更新を行い、保守コストを削減する。我々は物理ハードウェアを用いてプロトタイプを実装し、実験によって100 Gbpsのスループット、優れた解釈可能性、およびごくわずかな更新オーバーヘッドという優れた性能を実証した。",
+    "nextReads": [
+      {
+        "label": "In-Network Machine Learning for Intrusion Detection: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "SwitchTree: In-Network Computing and Traffic Analyses with Random Forests (2020)",
+        "id": null
+      },
+      {
+        "label": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection (2018)",
+        "id": "1802.09089"
+      }
+    ]
+  },
+  "2403.19111v1": {
+    "titleJa": "映像異常検知のためのパッチ時空間関係予測",
+    "domain": "video",
+    "setting": "self_supervised",
+    "task": "映像異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "高解像度フレーム生成型手法で損なわれがちな詳細な空間的・時間的一貫性を保持するため、パッチ間の空間・時間関係（類似度と順序）を予測する自己教師あり学習ベースの映像異常検知（VAD）手法を提案する。",
+    "whatEn": "Proposes a self-supervised video anomaly detection (VAD) method using a two-branch Vision Transformer to predict spatial and temporal inter-patch relationships (similarity and ordering).",
+    "novel": "著者らは、外観と動きをそれぞれ扱う2分岐Vision Transformerにより各次元のパッチ間関係を「パッチ間類似度」と「各パッチの順序情報」に分解し、順序予測をマルチラベル学習、類似度予測を距離行列回帰へ変換してメモリ消費を抑えた点を主張している。",
+    "novelEn": "The authors claim novelty in decoupling spatial and temporal inter-patch relations in a two-branch ViT into patch order (formulated as multi-label learning) and patch similarity (formulated as distance-matrix regression) to save memory.",
+    "method": "外観パターンと動きパターンをそれぞれモデル化する空間・時間の2分岐Vision Transformerを導入し、各次元におけるパッチ間関係を「順序予測（マルチラベル学習）」と「類似度予測（距離行列回帰）」として自己教師あり学習する。",
+    "methodEn": "Uses a two-branch ViT modeling appearance (spatial) and motion (temporal) patterns, solving multi-label patch-order prediction and distance-matrix regression for inter-patch similarity.",
+    "validation": "3つの公開ベンチマークにわたる包括的な実験により、ピクセル生成ベースの手法を大きく上回り、他の自己教師あり学習ベースの手法も上回ったと報告されている。",
+    "validationEn": "Comprehensive experiments across three public benchmarks are reported to significantly outperform pixel-generation methods as well as competing self-supervised VAD approaches.",
+    "discussion": "アブストラクトには使用した3つの公開ベンチマーク名や具体的なAUC数値、およびテスト時の異常スコアリング定式化・推論速度などの制約事項の記載はない。",
+    "discussionEn": "The abstract does not name the three public benchmarks, report quantitative AUC scores, or specify test-time scoring latency or limitations.",
+    "abstractJa": "特定の文脈および時間枠内の異常を特定することを目指す映像異常検知（VAD）は、知能型映像監視システムにとって極めて重要である。近年の深層学習ベースVADモデルは高解像度フレームを生成することで有望な結果を示しているものの、映像フレームにおける詳細な空間的・時間的一貫性を保持する能力に欠けることが多い。この問題に取り組むため、パッチ間関係予測タスクを通じたVADのための自己教師あり学習アプローチを提案する。具体的には、それぞれ外観パターンと動きパターンのモデル化を担う空間次元および時間次元に対処し、映像フレームの深層視覚特徴を捉えるよう設計された2分岐（two-branch）Vision Transformerネットワークを導入する。各次元におけるパッチ間関係は、パッチ間類似度と各パッチの順序情報へと分解される。メモリ消費を緩和するため、順序情報予測タスクをマルチラベル学習問題へ、パッチ間類似度予測タスクを距離行列回帰問題へと変換する。包括的な実験により提案手法の有効性が実証され、3つの公開ベンチマークにおいてピクセル生成ベースの手法を大きく上回った。さらに、提案アプローチは他の自己教師あり学習ベース手法も上回っている。",
+    "nextReads": [
+      {
+        "label": "Self-Supervised Predictive Convolutional Attentive Block for Anomaly Detection (2022)",
+        "id": "2111.09099"
+      },
+      {
+        "label": "Jigsaw-VAD: Self-Supervised Video Anomaly Detection by Solving Spatio-Temporal Jigsaw Puzzles (2022)",
+        "id": "2203.10463"
+      },
+      {
+        "label": "Video Anomaly Detection via Spatio-Temporal Transformer (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2403.18989v1": {
+    "titleJa": "Bot-IoTデータセットにおける不均衡クラスへの対処",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知・不均衡データ分類",
+    "taskEn": "IoT Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Bot-IoT"
+    ],
+    "what": "正常パケット数が攻撃パケット数より極端に少ないBot-IoTネットワーク侵入検知データセットのクラス不均衡問題に対処するため、合成少数派オーバーサンプリング技術（SMOTE）を用いた二値分類手法を提案・検証する。",
+    "whatEn": "Applies Synthetic Minority Over-sampling Technique (SMOTE) with binary classification to address severe normal-vs-attack class imbalance in the Bot-IoT network intrusion dataset.",
+    "novel": "著者らは、攻撃パケットが圧倒的に多く正常パケットが極少であるBot-IoTデータセット特有のクラス不均衡に対し、SMOTEを組み込んだ二値分類器によって少数クラス識別の影響を数値的に示した点を論文の主題としている。",
+    "novelEn": "The thesis investigates how SMOTE-based oversampling impacts binary attack-packet classification under the heavy class imbalance of Bot-IoT.",
+    "method": "Bot-IoTデータセットの不均衡な正常・攻撃パケットに対し、SMOTEアルゴリズムを用いて少数クラスの合成オーバーサンプリングを行った上で二値分類器を学習し攻撃パケットを検知する。",
+    "methodEn": "Applies SMOTE oversampling to mitigate minority-class scarcity in Bot-IoT and trains a binary classifier to detect attack traffic.",
+    "validation": "数値実験の結果を通じて提案分類器の基本特性および不均衡データが性能に与える影響を示したと報告されているが、アブストラクト内に具体的な分類器名や精度数値は示されていない。",
+    "validationEn": "Numerical results demonstrate the classifier's characteristics and the impact of class imbalance, though specific classifier architectures and numerical metrics are not detailed in the abstract.",
+    "discussion": "アブストラクトには使用した分類器アルゴリズム名、定量的評価指標（F1・AUC等）、およびSMOTEによる過学習や未知ボットネット攻撃への汎化制約の記載はない。",
+    "discussionEn": "The abstract does not state the specific binary classifier architecture, quantitative metrics, or limitations of SMOTE with respect to synthetic overfitting or zero-day attacks.",
+    "abstractJa": "モノのインターネット（IoT）デバイスの急速な普及に伴い、ネットワーク侵入検知システム（NIDS）はIoTネットワーク内の多様な攻撃を検知・防御する上で重要な役割を果たしている。IoTネットワークにおけるNIDSの堅牢性を評価するため、既存研究はIoTネットワークにおける現実的なボットネットデータセット（Bot-IoTデータセット）を提案し、機械学習ベースの異常検知に適用してきた。このデータセットは、正常パケットの数が攻撃パケットの数よりもはるかに少ないため、不均衡な正常パケットと攻撃パケットを含んでいる。不均衡データの性質は、少数クラスを正しく識別することを困難にし得る。本論文（学位論文）では、Bot-IoTデータセットにおけるクラス不均衡問題に対処するため、合成少数派オーバーサンプリング技術（SMOTE）を用いた二値分類手法を提案する。提案分類器は、SMOTEアルゴリズムを用いて攻撃パケットを検知しクラス不均衡問題を克服することを目的とする。数値結果を通じて、提案分類器の基本的な特性および不均衡データがその性能に与える影響を実証する。",
+    "nextReads": [
+      {
+        "label": "Towards the Development of Realistic Botnet Dataset in the Internet of Things for Network Forensic Analytics: Bot-IoT Dataset (2019)",
+        "id": null
+      },
+      {
+        "label": "SMOTE: Synthetic Minority Over-sampling Technique (2002)",
+        "id": "1106.1813"
+      },
+      {
+        "label": "Dealing with Class Imbalance in Network Intrusion Detection Systems: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2403.18910v2": {
+    "titleJa": "尤度に基づく分布外検知パラドックスの幾何学的説明",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "分布外検知・理論解析",
+    "taskEn": "OOD Detection & Theoretical Analysis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "複雑なデータセットで学習した尤度ベース深層生成モデル（DGM）が単純な分布外（OOD）データに高い尤度を割り当てるにもかかわらずそのOODサンプルを生成しないという「2つの側面を持つパラドックス」を幾何学的に解明し、局所固有次元（LID）を組み合わせたOOD検知手法を提案する。",
+    "whatEn": "Explains the two-pronged likelihood OOD paradox in deep generative models via low probability mass near low-dimensional manifolds, and proposes pairing DGM likelihoods with Local Intrinsic Dimension (LID) estimates for OOD detection.",
+    "novel": "著者らは、高い確率密度（尤度）を持ちながら確率質量が極小である領域は生成されないという幾何学的洞察（低次元多様体上のデータで生じる現象）によってパラドックスを説明し、事前学習済み正規化流やスコアベース拡散モデルに適用可能な尤度＋LIDによるOOD検知法を提案した点を主張している。",
+    "novelEn": "The authors claim novelty in explaining why high-density regions fail to be generated when probability mass is negligible around low-dimensional manifolds, and pairing pre-trained DGM likelihoods with LID estimation for normalizing flows and diffusion models.",
+    "method": "事前学習済み深層生成モデル（正規化流またはスコアベース拡散モデル）から得られる対数尤度と、多様体上の確率質量の振る舞いを捉える局所固有次元（LID）推定値を組み合わせることで、高尤度なOODサンプルを識別する。",
+    "methodEn": "Computes both likelihoods and Local Intrinsic Dimension (LID) estimates from a pre-trained normalizing flow or score-based diffusion model to detect OOD samples even when assigned high density.",
+    "validation": "同一のDGMバックボーンを用いた最先端のOOD検知ベンチマークにおいて、既存手法と同等またはそれを上回る結果を達成したと報告されている。",
+    "validationEn": "Using the same pre-trained DGM backbones, the method matches or surpasses state-of-the-art OOD detection benchmarks.",
+    "discussion": "アブストラクトには評価に用いた具体的ベンチマークペアや定量数値、およびLID推定に伴う計算コストやパラメータ感度に関する制約の記載はない。",
+    "discussionEn": "The abstract does not list exact benchmark dataset pairs, quantitative AUROC numbers, or computational overhead of LID estimation for diffusion/flow models.",
+    "abstractJa": "尤度ベースの深層生成モデル（DGM）は、比較的に複雑なデータセットで学習された際、より単純なソースからの分布外（OOD）データに対してより高い尤度値を割り当てるという不可解な挙動を一般的に示す。さらに不可解なことに、高い尤度を持つにもかかわらず、OODサンプルがこれらのDGMによって生成されることは決してない。この2つの側面を持つパラドックスはまだ決定的に説明されておらず、尤度ベースのOOD検知を信頼できないものにしている。我々の主要な観察は、確率質量（probability mass）が極小しか含まれない場合、高尤度領域は生成されないという点である。低次元多様体に閉じ込められたデータの周囲で、いかに「大きな密度でありながら低い確率質量」という一見矛盾した状況が生じ得るかを実証する。さらに、この状況が局所固有次元（LID）推定を通じて識別可能であることを示し、事前学習済みDGMから得られる尤度とLID推定値を対にしたOOD検知手法を提案する。提案手法は正規化流およびスコアベース拡散モデルに適用可能であり、同一のDGMバックボーンを用いた最先端のOOD検知ベンチマークに匹敵するかそれを上回る結果を得た。コードは https://github.com/layer6ai-labs/dgm_ood_detection で公開されている。",
+    "nextReads": [
+      {
+        "label": "Do Deep Generative Models Know What They Don't Know? (2019)",
+        "id": "1810.09136"
+      },
+      {
+        "label": "Likelihood Ratios for Out-of-Distribution Detection (2019)",
+        "id": "1906.02845"
+      },
+      {
+        "label": "Input Complexity and Out-of-distribution Detection with Likelihood-based Generative Models (2020)",
+        "id": "1910.09130"
+      }
+    ]
+  },
+  "2403.18514v1": {
+    "titleJa": "CT-3DFlow：肺CTスキャンの教師なし病変検知に向けた3D正規化流の活用",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Pathological Anomaly Detection",
+    "proposedMethod": "CT-3DFlow",
+    "datasets": [],
+    "what": "健常データのみで学習する3D正規化流（NF）モデルCT-3DFlowにより、胸部3D CTスキャンから患者単位の肺病変を教師なし検知する手法を提案する。",
+    "whatEn": "Proposes CT-3DFlow, a 3D normalizing-flow model trained unsupervised on healthy 3D pulmonary CT patches to perform patient-level pathological lung scan detection.",
+    "novel": "著者らは、可逆構造により学習データの確率分布を直接学習できる正規化流を3D胸部CTパッチ向けに特化設計し、パッチ単位の対数尤度を集約して患者レベルの正常／異常予測を行うCT-3DFlowを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in tailoring a 3D invertible normalizing flow (CT-3DFlow) to healthy pulmonary CT patches and aggregating patch log-likelihoods for patient-level anomaly detection.",
+    "method": "健常な3D肺CTパッチのみを用いて3D正規化流モデルCT-3DFlowを教師なし学習し、推論時にはパッチ単位の対数尤度分布からの逸脱を異常として算出して患者のCTスキャン全体で集約し、患者単位の「正常／異常」予測を行う。",
+    "methodEn": "Trains an invertible 3D normalizing flow on healthy 3D lung CT patches, scores deviations via log-likelihood, and aggregates patch likelihoods across a patient's scan for patient-level normal/abnormal classification.",
+    "validation": "独立した胸部CTテストデータセット上の専門家アノテーションを用いて分布外検知性能を評価し、他の最先端手法を上回ったと報告されている。",
+    "validationEn": "Evaluated with expert annotations on a held-out chest CT test dataset, CT-3DFlow is reported to outperform competing state-of-the-art methods.",
+    "discussion": "アブストラクトには使用データセット名や症例数、定量的AUCスコア、および3D正規化流のメモリ・計算コストや局所病変の集約感度にまつわる制約事項の記載はない。",
+    "discussionEn": "The abstract does not report dataset names, cohort sizes, quantitative AUROC scores, or computational/aggregation limitations of 3D normalizing flows.",
+    "abstractJa": "教師なし病変検知は、健常データのみでモデルを学習し推論時に学習セットからの逸脱を測定することによって実装でき、例えばCNNベースの特徴抽出と1クラス分類器、あるいはAE・GAN・拡散モデルなどの再構成スコアベース手法が用いられる。正規化流（NF）は、可逆なアーキテクチャを通じて学習例の確率分布を直接学習する能力を有している。我々はこの特性を、胸部CTデータにおける患者レベルの肺病変検知に特化して調整した新しい3D NFベースモデルであるCT-3DFlowにおいて活用する。提案モデルは健常な3D肺CTパッチに対して教師なしで学習され、その対数尤度分布からの逸脱を異常として検知する。患者のCTスキャンからパッチレベルの尤度値を集約し、患者レベルの「正常／異常」予測を提供する。独立した胸部CTテストデータセット上の専門家アノテーションを用いて分布外検知性能を評価したところ、他の最先端手法を上回った。",
+    "nextReads": [
+      {
+        "label": "CFLOW-AD: Real-Time Unsupervised Anomaly Detection with Localization via Conditional Normalizing Flows (2022)",
+        "id": "2107.12571"
+      },
+      {
+        "label": "FastFlow: Unsupervised Anomaly Detection and Localization via 2D Normalizing Flows (2021)",
+        "id": "2111.07677"
+      },
+      {
+        "label": "Medical Out-of-Distribution Analysis Challenge (MOOD) (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2403.18373v1": {
+    "titleJa": "BAM：物体検出におけるリアルタイム分布外検知のためのボックス抽象化モニタ",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection in Object Detection",
+    "proposedMethod": "BAM",
+    "datasets": [],
+    "what": "物体検出DNNのアーキテクチャ変更や再学習を一切行わずに、特徴空間内の有限個の凸ボックス抽象化の和集合を用いてリアルタイムに分布外（OoD）物体を検知するモニタ手法BAMを提案する。",
+    "whatEn": "Proposes Box Abstraction-based Monitors (BAM), a retraining-free and architecture-preserving real-time OOD detection method for object detectors using a finite union of convex box abstractions in feature space.",
+    "novel": "著者らは、複雑な損失関数や構造変更を必要とするVOS系などの既存手法に対し、再学習・構造改変なしで非凸かつ解釈可能な決定境界を特徴空間上の凸ボックスの有限和集合として構築し、リアルタイム性を損なわず高いOoD検知を実現した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in forming non-convex, interpretable feature-space decision boundaries as a finite union of convex boxes without retraining or altering the detector, surpassing VOS-like methods while preserving real-time speed.",
+    "method": "学習済み物体検出DNNの分布内（ID）物体の特徴を特徴空間における有限個の凸ボックス抽象化（convex box abstractions）の和集合で表現し、推論時に特徴がこれらボックスの外側に位置するものをOoDデータとしてリアルタイムに検知する。",
+    "methodEn": "Approximates in-distribution object features via a finite union of convex box abstractions and flags test-time detections whose features fall outside all boxes.",
+    "validation": "Faster R-CNNベースの物体検出DNNにBAMを統合した実験において、最先端のOoD検知技術と比較して大幅に改善された性能を示したと報告されている。",
+    "validationEn": "Experiments integrating BAM into Faster R-CNN-based object detectors report considerable performance gains over state-of-the-art OOD detection methods.",
+    "discussion": "アブストラクトには評価に用いたデータセット名（BDD100K・OpenImages等）、定量数値（FPR95・AUROC・FPS）、および高次元特徴空間でのボックス抽象化数のスケーリングに関する制約の記載はない。",
+    "discussionEn": "The abstract does not state dataset names, exact AUROC/FPR95/FPS numbers, or how box-count scaling behaves on very high-dimensional feature embeddings.",
+    "abstractJa": "深層ニューラルネットワーク（DNN）のための分布外（OoD）検知技術は、特にDNNが安全性重視の応用で用いられオープンかつ動的な環境と相互作用する際に、異常入力をフィルタリングするおかげで極めて重要になっている。それにもかかわらず、最先端（SOTA）の物体検出DNNにOoD検知を統合することには大きな課題が伴う。その一因は、DNNアーキテクチャの変更や複雑な損失関数の導入を必要とするSOTAのOoD構築手法によってもたらされる複雑さにある。本論文では、物体検出DNNにおける再学習もアーキテクチャ変更も一切必要としない、シンプルでありながら驚くほど効果的な手法であるボックス抽象化ベースモニタ（BAM）を提案する。BAMの新規性は、分布内（ID）データに対する物体の学習済み特徴を捉えるために凸ボックス抽象化の有限和集合（finite union of convex box abstractions）を用いる点と、OoDデータの特徴がこれらのボックスの外側に落ちやすいという重要な観察に由来する。特徴空間内の凸領域の和集合により、非凸で解釈可能な決定境界の形成が可能となり、リアルタイム性能を犠牲にすることなくVOSのような検知器の限界を克服する。Faster R-CNNベースの物体検出DNNにBAMを統合した実験により、SOTAのOoD検知技術に対して大幅に向上した性能が実証された。",
+    "nextReads": [
+      {
+        "label": "VOS: Learning What You Don't Know by Virtual Outlier Synthesis (2022)",
+        "id": "2202.01197"
+      },
+      {
+        "label": "SAFE: Sensitivity-Aware Features for Out-of-Distribution Object Detection (2023)",
+        "id": "2308.05958"
+      },
+      {
+        "label": "Unknown-Aware Object Detection: Learning What You Don't Know from Videos in the Wild (2022)",
+        "id": "2203.03800"
+      }
+    ]
+  },
+  "2404.00060v1": {
+    "titleJa": "金融ネットワークにおけるグラフ異常検知のための時間的グラフネットワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知・グラフ異常検知",
+    "taskEn": "Financial Graph Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "DGraph"
+    ],
+    "what": "デジタル金融取引ネットワークにおける不正検知のため、エッジの動的変化を捉えられる時間的グラフネットワーク（TGN）を用いた包括的フレームワークを適用し、静的GNNおよびハイパーグラフ手法と比較評価する。",
+    "whatEn": "Evaluates a Temporal Graph Networks (TGN) framework for financial fraud detection on the DGraph dataset against static GNN and hypergraph neural network baselines.",
+    "novel": "著者らは、現実的な金融ベンチマークDGraph上でエッジの時間的変化を捉えるTGNフレームワークを静的GNNおよび最新のハイパーグラフ神経回路網と系統的に比較し、TGN内部の各種グラフ埋め込みモジュールの影響まで検証した点を貢献としている。",
+    "novelEn": "The authors benchmark TGN against static GNN and hypergraph baselines on the realistic DGraph financial network and evaluate multiple graph embedding modules within the TGN architecture.",
+    "method": "金融取引ネットワークにおける動的エッジ変化を扱うTemporal Graph Networks（TGN）フレームワークを適用し、内部の異なるグラフ埋め込みモジュールを比較しながら不正取引（グラフ異常）検知性能を検証する。",
+    "methodEn": "Applies Temporal Graph Networks (TGN) with varying internal graph embedding modules to capture dynamic edge evolution in financial transaction graphs.",
+    "validation": "DGraphデータセットを用いた実験において、TGNがAUC指標で静的GNNおよび最先端ハイパーグラフ手法を大きく上回り、内部モジュールのバリエーション下でも良好な異常検知性能を達成したと報告されている。",
+    "validationEn": "Experiments on DGraph report that TGN significantly outperforms static GNN and hypergraph baselines in AUC, maintaining strong performance across internal embedding variants.",
+    "discussion": "アブストラクトには具体的なAUC数値、学習に用いたラベル割合や半教師あり設定の詳細、および時間的グラフ学習に伴う推論・メモリコストなどの制約事項の記載はない。",
+    "discussionEn": "The abstract does not report exact AUC scores, label splits/supervision ratios, or computational/memory trade-offs of temporal graph updates.",
+    "abstractJa": "本論文は、フィンテックおよびデジタル化された金融取引の時代における喫緊の課題である金融異常検知のための時間的グラフネットワーク（TGN）の活用を探求する。金融ネットワーク内のエッジの動的変化を捉える能力を持つTGNを不正検知に活用した包括的なフレームワークを提示する。本研究では、現実的な金融文脈のためにDGraphデータセットを用いて、TGNの性能を静的グラフニューラルネットワーク（GNN）ベースラインおよび最先端のハイパーグラフニューラルネットワークベースラインと比較する。結果から、TGNがAUC指標の観点で他のモデルを大きく上回ることが実証された。この優れた性能は、現代の金融システムの動的で複雑な性質に適応する能力を示すものであり、金融不正を検知する効果的なツールとしてのTGNの可能性を裏付けている。また、TGNフレームワーク内のさまざまなグラフ埋め込みモジュールについても実験を行い、各モジュールの有効性を比較した。結論として、TGN内部のバリエーションを伴う場合であっても異常検知タスクにおいて良好な性能を達成できることを実証した。",
+    "nextReads": [
+      {
+        "label": "Temporal Graph Networks for Deep Learning on Dynamic Graphs (2020)",
+        "id": "2006.10637"
+      },
+      {
+        "label": "DGraph: A Large-Scale Financial Dataset for Graph Anomaly Detection (2022)",
+        "id": "2207.03579"
+      },
+      {
+        "label": "BWGNN: Beta Wavelet Graph Neural Networks for Anomaly Detection (2022)",
+        "id": "2203.07148"
+      }
+    ]
+  },
+  "2403.18223v1": {
+    "titleJa": "ペイロードマルウェアの検知と分類のためのTransformerベースフレームワーク",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "ペイロードマルウェア検知・分類",
+    "taskEn": "Payload Malware Detection & Classification",
+    "proposedMethod": null,
+    "datasets": [
+      "UNSW-NB15",
+      "CIC-IOT23"
+    ],
+    "what": "ディープパケットインスペクション（DPI）による侵入検知に向け、生パケットのペイロードバイト列のみを入力として悪意あるパケットを検知・分類するTransformerベースフレームワークを提案する。",
+    "whatEn": "Proposes a Transformer-based Deep Packet Inspection (DPI) framework that operates solely on raw packet payload bytes to detect malicious traffic and classify attack types.",
+    "novel": "著者らは、プロトコルヘッダ等のフロー特徴に頼らず生ペイロードバイト列のみを系列データとしてTransformerの自己注意機構で学習し、中間者（man-in-the-middle）構成で悪性トラフィック検知と種別分類を実現した点を主張している。",
+    "novelEn": "The authors propose adapting a Transformer with a classification head as a man-in-the-middle DPI engine operating strictly on raw payload byte sequences without flow metadata.",
+    "method": "パケット内容を表す生のペイロードバイト列を系列データとしてTransformer（分類ヘッド付き）へ入力し、自己注意機構により複雑なバイトパターンを学習して悪意あるパケットの二値検知および攻撃種別の多クラス分類を行う。",
+    "methodEn": "Feeds raw payload byte sequences into a Transformer with a classification head deployed in a man-in-the-middle setup to perform binary malicious detection and multi-class attack classification.",
+    "validation": "UNSW-NB15およびCIC-IOT23データセットにおいて、ペイロードバイト列のみを用いたテストで二値分類の平均精度79%、多クラス分類で72%を達成したと報告されている。",
+    "validationEn": "Evaluated on UNSW-NB15 and CIC-IOT23 using solely payload bytes, the model achieves 79% average accuracy in binary classification and 72% in multi-class classification.",
+    "discussion": "アブストラクトからは暗号化トラフィック（TLS等）では生ペイロードバイトが意味をなさない点や、他手法との比較・推論レイテンシについての言及がないことが制約として推察される。",
+    "discussionEn": "The abstract does not address encrypted payloads (e.g., TLS), comparison baselines, or man-in-the-middle inference latency constraints.",
+    "abstractJa": "悪意あるサイバー脅威がコンピュータネットワークへの侵入においてより洗練されるにつれ、効果的な侵入検知システム（IDS）の必要性が高まっている。IDSがネットワークパケットの内容を解析できるようにするためディープパケットインスペクション（DPI）などの技術が導入されており、潜在的な脅威を特定するためのより多くの文脈を提供している。IDSは従来、認識されていない不審な活動を検知するために異常ベースおよびシグネチャベースの検知技術に依存してきた。深層学習技術は、ネットワーク上を伝送されるパケット内容から複雑なパターンを学習する効率性から、IDS向けDPIにおいて大きな可能性を示している。本論文では、分類ヘッドを備えた悪性トラフィック検知の目的に適応させたTransformerに基づく革新的なDPIアルゴリズムを提案する。Transformerは自己注意機構のおかげで系列データの複雑な内容を学習し、類似シナリオへ良好に汎化する。提案手法はパケット内容を表す生のペイロードバイト列を使用し、中間者（man-in-the-middle）として展開される。ペイロードバイトは悪意あるパケットを検知し、その種別を分類するために用いられる。UNSW-NB15およびCIC-IOT23データセットでの実験結果から、提案Transformerベースモデルはテストデータセットにおいて悪性トラフィックと正常トラフィックを区別するのに有効であり、ペイロードバイトのみを使用して二値分類で平均精度79%、多クラス分類実験で72%を達成することが実証された。",
+    "nextReads": [
+      {
+        "label": "ET-BERT: A Contextualized Datagram Representation with Pre-training Transformers for Encrypted Traffic Classification (2022)",
+        "id": "2202.06335"
+      },
+      {
+        "label": "UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems (2015)",
+        "id": null
+      },
+      {
+        "label": "CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment (2023)",
+        "id": null
+      }
+    ]
+  }
+}

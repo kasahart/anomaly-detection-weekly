@@ -1,0 +1,176 @@
+{
+  "2503.17477v1": {
+    "titleJa": "ベイズ生成モデルは性能低下、バイアス、および分布外画像コンテンツを警告できる",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "不確実性推定",
+    "taskEn": "Uncertainty & OOD Detection",
+    "proposedMethod": "SLUG",
+    "datasets": [],
+    "what": "医用画像などの生成モデル（VAE）が分布シフト下で起こす信頼性低下や代表不足バイアス・ショートカット原因となるOODコンテンツを検知するため、ラプラス近似と確率的トレース推定量を組み合わせ高解像度画像にもスケーリングするVAE向け不確実性定量化手法SLUGを提案している。",
+    "whatEn": "Proposes SLUG, a scalable Bayesian uncertainty quantification method for VAEs combining Laplace approximations with stochastic trace estimators, flagging reconstruction error degradation, racial underrepresentation bias, and shortcut-inducing OOD artifacts (ink, rulers, patches) in dermatological images.",
+    "novel": "著者らは、高次元画像への拡張性が乏しかった生成モデル向け不確実性定量化（UQ）に対し、ラプラス近似と確率的トレース推定量を結合して画像次元に滑らかにスケーリングするSLUGを提案し、VAEエンコーダ分散と異なり皮膚科画像での再構成誤差・人種的代表不足バイアス・インクや定規等のOODショートカットコンテンツを画素単位で検出できる点を主張している。",
+    "novelEn": "The authors claim novelty in scaling Bayesian Laplace uncertainty quantification to high-dimensional image VAEs via stochastic trace estimators (SLUG), showing strong correlation with reconstruction error, racial underrepresentation bias, and pixel-level OOD shortcut artifacts.",
+    "method": "変分オートエンコーダ（VAE）に対する新たな不確実性定量化（UQ）手法SLUGとして、ラプラス近似（Laplace approximations）と確率的トレース推定量（stochastic trace estimators）を組み合わせることで高次元画像空間への計算スケーラビリティを確保し、サンプル単位および画素単位の不確実性スコアを算出する。",
+    "methodEn": "Combines Laplace approximations with stochastic trace estimators inside a Variational Autoencoder (SLUG) to compute scalable sample- and pixel-level epistemic uncertainty scores.",
+    "validation": "皮膚科画像を用いた検証により、VAEの通常のエンコーダ分散とは異なりSLUGのUQスコアが再構成誤差および人種的代表不足バイアスと強く相関し、さらに画素単位不確実性によってインク・定規・パッチといったショートカット学習を誘発するOOD画像要素を検知できることを実証したと報告している。",
+    "validationEn": "Demonstrated on dermatological images that SLUG's UQ score—unlike standard VAE encoder variance—correlates strongly with reconstruction error and racial underrepresentation bias, while pixel-wise uncertainty flags OOD artifacts like ink, rulers, and patches.",
+    "discussion": "アブストラクトには評価に使用した具体的な皮膚科データセット名（ISICやFitzpatrick17k等）、相関係数・AUROC等の定量数値、ならびにラプラス近似計算と確率的トレース推定におけるサンプル数と推論速度のトレードオフに関する記載はない。",
+    "discussionEn": "The abstract does not name the dermatology datasets, report numerical correlation or AUROC metrics, or quantify Laplace/trace-estimator runtime overhead.",
+    "abstractJa": "生成モデルは、異常検知、特徴抽出、データ可視化、または画像生成といった医用画像タスクで広く使われている。深層学習モデルによってパラメータ化されているため、分布シフトに対して敏感であることが多く、分布外データに適用されると信頼性が低下し、例えば過小表現バイアス（underrepresentation bias）などのリスクを生じさせる。この挙動は生成モデル向けの不確実性定量化（UQ）手法を用いて警告することができるが、その利用可能性は依然として限られている。我々は、画像次元に対して滑らかにスケーリングするようラプラス近似と確率的トレース推定量を組み合わせた、VAE向けの新しいUQ手法SLUGを提案する。我々のUQスコアは——VAEのエンコーダ分散とは異なり——皮膚科画像における再構成誤差および人種的過小表現バイアスと強く相関することを示す。また、画素単位の不確実性が、予測モデルにおいて学習ショートカットを誘発することが知られているインク、定規、パッチといった分布外画像コンテンツをどのように検知できるかも示す。",
+    "nextReads": [
+      {
+        "label": "Laplace Redux - Effortless Bayesian Deep Learning (2021)",
+        "id": "2106.14806"
+      },
+      {
+        "label": "Stochastic Trace Estimation for Hessian / Hutchinson's Estimator (1990)",
+        "id": null
+      },
+      {
+        "label": "Shortcut Learning in Deep Neural Networks (2020)",
+        "id": "2004.07780"
+      }
+    ]
+  },
+  "2503.17452v1": {
+    "titleJa": "CausalRivers——実世界時系列のための因果発見ベンチマークのスケールアップ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "因果発見（ベンチマーク）",
+    "taskEn": "Causal Discovery (Benchmark)",
+    "proposedMethod": "CausalRivers",
+    "datasets": [
+      "CausalRivers"
+    ],
+    "what": "合成データや少数例に偏っていた時系列因果発見の実環境評価を刷新するため、ドイツ東部666地点・バイエルン州494地点の2019〜2023年15分間隔河川流量データおよびエルベ川洪水の分布シフトデータと2つの正解因果グラフを備えた大規模ベンチマークキットCausalRiversを構築し、時系列予測・異常検知等への活用も提示している。",
+    "whatEn": "Introduces CausalRivers, a large-scale in-the-wild time-series causal discovery benchmark spanning 2019-2023 15-minute river-discharge records across 1,160 German stations (plus an Elbe flood distribution-shift split) with two ground-truth causal graphs, also relevant to forecasting and anomaly detection.",
+    "novel": "著者らは、実世界時系列向けとして過去最大規模の自然環境（in-the-wild）因果発見ベンチマークキットCausalRiversを構築し、東部ドイツ（666地点）とバイエルン州（494地点）の2つの正解因果グラフから数千の部分グラフをサンプリング可能とし、エルベ川洪水という明確な分布シフト事象も含めた点を主張している。",
+    "novelEn": "The authors claim CausalRivers is the largest in-the-wild time-series causal discovery benchmark to date, offering two subsampled ground-truth causal graphs over 1,160 15-minute stations (2019-2023) plus an Elbe flood distribution-shift event.",
+    "method": "2019〜2023年に15分分解能で計測されたドイツ東部666観測所およびバイエルン州494観測所の河川流量データ、エルベ川洪水に伴う顕著な分布シフトデータ、ならびに時系列メタデータ・多源情報から構築した2つの正解因果グラフ（サンプリングにより数千の部分グラフを生成可能）を整備し、複数の因果発見手法をベンチマーク評価する。",
+    "methodEn": "Curates 15-minute river discharge series from 1,160 stations (2019-2023) plus an Elbe flood shift split and two ground-truth causal graphs supporting thousands of sampled subgraphs, evaluating several causal discovery baselines.",
+    "validation": "複数の因果発見アプローチを一連の実験で評価して改善領域を特定したほか、時系列予測や異常検知といった関連領域への有用性も期待されると述べている。",
+    "validationEn": "Evaluates multiple causal discovery approaches across sampled subgraphs to identify improvement areas, noting expected utility for forecasting and anomaly detection.",
+    "discussion": "本論文の主目的は実世界時系列の因果発見ベンチマークであり、異常検知や時系列予測は期待される関連応用分野として挙げられているもののアブストラクト内に異常検知モデルの直接評価結果は含まれていない点に留意が必要である。",
+    "discussionEn": "Note that CausalRivers primarily targets causal discovery benchmarking; while anomaly detection is highlighted as a connected application, standalone anomaly detection experiments are not reported in the abstract.",
+    "abstractJa": "観察データから因果関係を特定する因果発見（causal discovery）は、取り組むための多数の手法が提案されている極めて困難なタスクである。それにもかかわらず、研究は厳格な理論仮定の下での合成データ評価や少数の実世界例に頼ることが多く、これらの手法の実環境（in-the-wild）での評価は依然として不足している。しかし、実世界の因果構造は複雑であることが多く、適切な因果発見戦略を決定することを難しくしている。このギャップを埋めるため、我々はこれまでで最大規模の実世界時系列データ向け因果発見ベンチマークキットであるCausalRiversを導入する。CausalRiversは、ドイツ東部全域（666観測所）およびバイエルン州（494観測所）をカバーする河川流量に関する大規模データセットを特徴としている。これは2019年から2023年まで15分の時間分解能で記録されている。さらに、顕著な分布シフトを伴う事象として、エルベ川周辺の洪水に関する追加データも提供する。複数の情報源と時系列メタデータを活用して、我々は2つの異なる正解因果グラフ（バイエルン州およびドイツ東部）を構築した。これらのグラフはサンプリングして数千の部分グラフを生成でき、多様で困難な設定にわたって因果発見をベンチマークできる。CausalRiversの有用性を実証するため、一連の実験を通じていくつかの因果発見アプローチを評価し、改善領域を特定する。CausalRiversは因果発見手法の頑健な評価と比較を促進する可能性を有している。この主目的に加え、本データセットは時系列予測および異常検知といった関連研究分野にとっても有益であると期待している。これに基づき、機械学習の他の多くの分野と同様に、因果発見の高度技術を育成するベンチマーク駆動型手法開発を推進したいと考えている。",
+    "nextReads": [
+      {
+        "label": "Detecting and Quantifying Causal Associations in Large Nonlinear Time Series Datasets (PCMCI) (2019)",
+        "id": "1807.07241"
+      },
+      {
+        "label": "Causal Discovery in Time Series: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Using Causality for Enhanced Prediction of Web Traffic Time Series (2025)",
+        "id": "2502.00612v2"
+      }
+    ]
+  },
+  "2503.17067v1": {
+    "titleJa": "ATHENA：車両システムの物理特性に基づく車載CAN侵入検知フレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "ATHENA",
+    "datasets": [
+      "ROAD"
+    ],
+    "what": "リソース制約のある車載ネットワーク（IVN）向けに、クラウド側の多分布混合クラスタリング＋データマイニング＋車両物理第一原理知識でPayload Rule Bankを生成し、車載端末側の単純なLSTMでTime Rule Bankを生成した上で、実際の侵入検知は軽量なルールベース照合のみで実行する車載-クラウド統合型CAN侵入検知枠組みATHENAを提案している。",
+    "whatEn": "Proposes ATHENA, the first vehicle-cloud integrated CAN intrusion detection framework: cloud-side clustering and vehicle physical first-principles build a Payload Rule Bank while an onboard LSTM builds a Time Rule Bank, leaving runtime detection to fast rule-base matching evaluated on ROAD.",
+    "novel": "著者らは、計算資源を要するニューラルネットワークを推論時のブラックボックス判定に使うのではなく「ルールロジック生成フェーズ」のみに限定し、車両物理の第一原理知識を活用したクラウド側Payload Rule Bank生成と端末側LSTMによるTime Rule Bank生成を組み合わせ、検知時は単純なルール照合のみで高精度かつ軽量に動作する初の車載-クラウド統合型IVN侵入検知を主張している。",
+    "novelEn": "The authors claim ATHENA is the first vehicle-cloud integrated IVN IDS, uniquely confining ML/LSTM models to rule-bank generation (augmented by vehicle physical first-principles) so online intrusion detection relies solely on lightweight rule-base matching.",
+    "method": "豊富な資源を持つクラウド側では、多分布混合モデルクラスタリングと深層データマイニングでIVN CANメッセージのPayload Rule Bankを生成し車両システムの第一原理物理知識で品質を高めて端末へ定期配信する。車載端末側では、軽量なLSTMコンポーネントを用いてCANメッセージの長期時系列依存性と周期特性を表すTime Rule Bankを生成する（LSTM自体は検知に用いない）。推論時の侵入検知は両ルールバンクとの単純なルールベース照合のみで実行する。",
+    "methodEn": "Uses cloud-side multi-distribution mixture clustering, data mining, and physical vehicle first-principles to generate a Payload Rule Bank, and an onboard LSTM solely to extract a periodic Time Rule Bank, executing online detection via lightweight rule matching.",
+    "validation": "ステルス性の高い最新のなりすまし攻撃を含む実世界車載CANデータセットROAD上で比較実験を行い、複雑な攻撃の検知において最先端のIVN侵入検知手法を大幅に上回ったと報告している。",
+    "validationEn": "Comparative experiments on the real-world ROAD in-vehicle CAN dataset—covering stealthy masquerade attacks—reportedly show ATHENA significantly outperforms SOTA IVN intrusion detection methods.",
+    "discussion": "アブストラクトにはROADデータセット上の具体的なF1・AUROC・誤報率や車載端末でのCPU/メモリ・レイテンシ数値、ルール生成時のラベル要件、ならびに運転モード急変時のルール更新遅延に関する記載はない。",
+    "discussionEn": "The abstract does not report numerical F1/AUROC scores on ROAD, onboard CPU/latency measurements, rule-generation label assumptions, or rule-refresh latency under dynamic driving conditions.",
+    "abstractJa": "車載ネットワーク（IVN）と外部環境との相互接続が進むにつれ、インテリジェント車両は巧妙化する外部ネットワーク攻撃に対してますます脆弱になっている。本論文は、リソース制約のある車両環境においてより優れたセキュリティ性能を達成するため、車載-クラウド統合アーキテクチャを採用した初のIVN侵入検知フレームワークであるATHENAを提案する。具体的には、十分な資源を持つクラウド側において、ATHENAは深層データマイニング技術と組み合わせた多分布混合モデルのクラスタリング手法を用いてIVN CANメッセージの生のPayload Rule Bankを生成し、次に車両システムの第一原理物理知識の活用によりルール品質を向上させ、その後ペイロードルールを車両端末へ定期的に送信する。車両端末側では、単純なLSTMコンポーネントを用いてCANメッセージの長期時系列依存性と周期特性を表すTime Rule Bankを生成するが、従来の利用シナリオのような検知タスク自体には使用せず、生成された時間ルールのみがさらなるIVN侵入検知タスクの候補となる。クラウドと車両端末から生成されたペイロードルールおよび時間ルールの双方に基づき、ATHENAはリソース集約的なニューラルネットワークモデルの複雑なブラックボックス推論を用いるのではなく、単純なルールベース照合演算によって効率的な侵入検知能力を達成できる（ニューラルネットワークは実際、フレームワーク内の実際の侵入検知フェーズではなくルールロジック生成フェーズのみに使用される）。高度でステルス性の高いなりすまし攻撃の新しい事例を網羅する現在最も優れた実世界車載CANデータセットであるROADデータセット上での比較実験結果は、複雑な攻撃の検知においてATHENAが最先端のIVN侵入検知手法を大幅に上回ることを実証している。",
+    "nextReads": [
+      {
+        "label": "ROAD: The Real ORNL Automotive Dynamometer Controller Area Network Intrusion Dataset (2024)",
+        "id": null
+      },
+      {
+        "label": "A Survey of Anomaly Detection in In-Vehicle Networks (2024)",
+        "id": "2409.07505v1"
+      },
+      {
+        "label": "An Optimal Cascade Feature-Level Spatiotemporal Fusion Strategy for Anomaly Detection in CAN Bus (2025)",
+        "id": "2501.18821v3"
+      }
+    ]
+  },
+  "2503.16991v3": {
+    "titleJa": "TRACE：時系列パラメータ効率的ファインチューニング",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "ファインチューニング",
+    "taskEn": "Time Series PEFT",
+    "proposedMethod": "TRACE",
+    "datasets": [],
+    "what": "周波数・チャネル数・系列長が多様で自然言語向けLoRAそのままでは最適でない事前学習済み時系列基盤モデルのファインチューニングに対し、マスク前後で条件付きパラメータ整合性を保つGated DSICおよびパラメータ数を劇的削減する再構成予測ヘッドを備えたTRACEを提案し、予測や異常検知等で検証している。",
+    "whatEn": "Proposes TRACE (Time Series Parameter Efficient Fine-tuning) for time series foundation models, introducing Gated DSIC (an unbiased LoRA module importance selector preserving conditional parameter consistency) and lightweight reconstructed prediction heads, validated across forecasting, anomaly detection, and NLP.",
+    "novel": "著者らは、既存のパラメータ効率的手法LoRAを時系列特性へ適応させる課題に対し、（1）マスク前後の条件付きパラメータ整合性を保証する不偏のLoRAモジュール重要度選択機構Gated DSICと、（2）パラメータ数を劇的に削減しつつ線形プロービングヘッドと同等以上の性能を示す長期予測向け再構成予測ヘッド（Reconstructed prediction heads）の2点を主張している。",
+    "novelEn": "The authors claim two innovations in adapting LoRA to time series foundation models: Gated DSIC for unbiased LoRA importance selection with conditional parameter consistency, and parameter-lean reconstructed prediction heads for long-term forecasting.",
+    "method": "事前学習済み時系列基盤モデルに対するパラメータ効率的ファインチューニング枠組みTRACEとして、（1）マスキング前後で条件付きパラメータ一貫性を確保しながら不偏にLoRAモジュールの重要度を選択するGated Dynamic Simulation Importance Calculation（Gated DSIC）、および（2）長期予測向けにパラメータ数を大幅削減する再構成予測ヘッド（Reconstructed prediction heads）を導入する。",
+    "methodEn": "Equips time-series PEFT with Gated DSIC (an unbiased importance selection mechanism for LoRA modules preserving conditional parameter consistency before and after masking) and parameter-efficient reconstructed prediction heads.",
+    "validation": "多様なデータセットにわたる長短期予測、異常検知、および自然言語タスクでの広範な実験とアブレーション研究により、一般的なファインチューニングを上回る有効性を実証したと報告している。",
+    "validationEn": "Validated through extensive experiments and ablations on long-/short-term forecasting, anomaly detection, and natural language tasks across diverse datasets, outperforming standard fine-tuning.",
+    "discussion": "アブストラクトには使用した時系列基盤モデル名や評価データセット名、異常検知タスク単体のF1・AUROC数値および学習パラメータ削減率に関する記載はない。",
+    "discussionEn": "The abstract does not name the base time-series foundation models or benchmark datasets, nor report numerical anomaly-detection F1 scores or parameter-reduction percentages.",
+    "abstractJa": "我々は、時系列基盤モデル向けの効率的なファインチューニング手法であるTRACE（Time Series Parameter Efficient Fine-tuning）を提案する。事前学習済み時系列基盤モデルが人気を集める一方で、次の課題に直面している：(1) 自然言語タスクとは異なり、時系列データは周波数、チャネル数、履歴長／予測長が多様である。特に長期予測タスクにおいては、調整されたファインチューニングが性能を大幅に向上させ得る。(2) LoRAのような既存のパラメータ効率的チューニング手法は適用可能であるものの、時間的特性への適応が必要である。これらの課題に対処するため、我々のTRACEフレームワークは2つの主要な革新を導入する：(1) Gated DSIC（Gated Dynamic Simulation Importance Calculation）であり、マスキング前後で条件付きパラメータの一貫性を保証する不偏のLoRAモジュール重要度選択機構である。実験により、Gated DSICが一般的なファインチューニングを上回ることが実証されている。(2) 長期予測タスク向けの再構成予測ヘッド（Reconstructed prediction heads）であり、パラメータ数を劇的に削減しつつ線形プロービングヘッドと同等またはそれ以上の性能を達成する。多様なデータセットにわたる長期・短期予測、異常検知、および自然言語タスクに関する広範な実験とアブレーション研究により、提案手法の有効性を検証した。",
+    "nextReads": [
+      {
+        "label": "LoRA: Low-Rank Adaptation of Large Language Models (2021)",
+        "id": "2106.09685"
+      },
+      {
+        "label": "MOMENT: A Family of Open Time-series Foundation Models (2024)",
+        "id": "2402.03885"
+      },
+      {
+        "label": "One Fits All: Power General Time Series Analysis by Pretrained LM (2023)",
+        "id": "2302.11939"
+      }
+    ]
+  },
+  "2504.03670v1": {
+    "titleJa": "教師あり学習モデルを用いた電動機の予知保全：比較分析",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "電動機（electric motors）の運用特徴量に基づき状態を「正常（Healthy）」「予防保全が必要（Needs PM）」「故障（Broken）」の3クラスへ診断する教師あり予知保全において、ナイーブベイズ・SVM・回帰モデル・ランダムフォレスト・k-NN・勾配ブースティングを比較評価している。",
+    "whatEn": "Compares supervised machine learning classifiers—Naive Bayes, SVM, regression models, Random Forest, k-NN, and Gradient Boosting—for diagnosing electric motor health into 'Healthy', 'Needs Preventive Maintenance (PM)', and 'Broken'.",
+    "novel": "著者らは、電動機運用状態（正常・予防保全要・故障）の多クラス診断に向けて6種類の代表的な教師あり機械学習モデルを体系的に比較し、モデル間の顕著な精度差と最良手法の選定を通じて産業予知保全の保全計画最適化に向けた実用性を示した点を述べている。",
+    "novelEn": "The authors systematically benchmark six families of supervised classifiers for three-state electric motor diagnostics, highlighting notable accuracy differences and identifying a top-performing solution for maintenance scheduling.",
+    "method": "電動機の主要な運転特徴量を用いて、ナイーブベイズ、サポートベクターマシン（SVM）、回帰モデル、ランダムフォレスト、k近傍法（k-NN）、および勾配ブースティング手法を学習し、「Healthy」「Needs Preventive Maintenance（PM）」「Broken」の3状態分類性能を比較する。",
+    "methodEn": "Trains Naive Bayes, SVM, regression models, Random Forest, k-NN, and Gradient Boosting classifiers on motor operating features to predict Healthy, Needs Preventive Maintenance, and Broken states.",
+    "validation": "モデル間の精度評価により性能に顕著な差が見られ、1つの手法が最良性能の解決策として浮かび上がったと報告している（ただし具体的な最良モデル名や精度数値はアブストラクトに未記載）。",
+    "validationEn": "Evaluation revealed notable accuracy differences across the six classifier families, with one emerging as best-performing, though the winning model name and exact accuracy numbers are omitted from the abstract.",
+    "discussion": "アブストラクトには使用した電動機データセットの名称・サンプル規模・特徴量一覧、各6モデルの具体的精度・F1スコア数値、および「最良となった手法」の名称に関する記載はない。",
+    "discussionEn": "The abstract does not identify the motor dataset, feature set, numerical accuracy/F1 scores, or even which specific classifier achieved the best result.",
+    "abstractJa": "予知保全は、産業システムの信頼性と効率性を確保するための重要戦略である。本研究は、電動機の状態を「正常（Healthy）」、「予防保全が必要（Needs Preventive Maintenance：PM）」、または「故障（Broken）」に分類して診断するための教師あり学習モデルの利用を調査する。ナイーブベイズ、サポートベクターマシン（SVM）、回帰モデル、ランダムフォレスト、k近傍法（k-NN）、および勾配ブースティング技術を含む様々な機械学習アルゴリズムを学習するために、モーター運転の主要特徴量を用いた。モーターの健全性を予測する上で最も効果的な分類器を特定するため、これらのモデルの性能を評価した。結果はモデル間で精度に顕著な差があることを示し、そのうちの1つが最良性能のソリューションとして浮かび上がった。本研究は、電動機診断に教師あり学習を用いる実用性を強調し、産業応用における効率的な保全スケジューリングと計画外ダウンタイムの最小化のための基盤を提供している。",
+    "nextReads": [
+      {
+        "label": "Machine Learning for Predictive Maintenance: A Survey (2020)",
+        "id": null
+      },
+      {
+        "label": "Electric Motor Fault Diagnosis Using Machine Learning: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": "1603.02754"
+      }
+    ]
+  }
+}

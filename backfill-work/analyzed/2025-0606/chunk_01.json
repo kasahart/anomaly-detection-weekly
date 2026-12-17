@@ -1,0 +1,281 @@
+{
+  "2506.05175v1": {
+    "titleJa": "あらゆる異常物体を追跡する：細粒度な動画異常検知パイプライン",
+    "domain": "video",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "TAO",
+    "datasets": [],
+    "what": "フレーム単位やバウンディングボックス単位にとどまり閾値調整を要していた従来の動画異常検知（VAD）を改善するため、異常スコアを画素単位の異常物体追跡・セグメンテーションへと結び付けて閾値チューニング不要で高精度局在化を行う統一パイプラインTrack Any Anomalous Object（TAO）を提案している。",
+    "whatEn": "Proposes Track Any Anomalous Object (TAO), a granular video anomaly detection pipeline that transforms VAD into pixel-level tracking and segmentation of multiple anomalous objects, eliminating threshold tuning in long complex videos.",
+    "novel": "著者らは、すべての画素へ単に異常スコアを割り当てる従来法と異なり、複数の細粒度異常物体の検知を単一の枠組みへ初統合して画素レベルの異常物体追跡問題へと変換し、セグメンテーションや追跡の下流タスクと異常スコアを連動させることで閾値調整を不要化した点を主張している。",
+    "novelEn": "The authors claim TAO is the first unified framework integrating multi-object fine-grained anomaly detection, reformulating pixel scoring into pixel-level anomalous object tracking linked to segmentation and tracking to remove threshold tuning.",
+    "method": "フレームや物体バウンディングボックス単位ではなく複数の細粒度異常物体を単一パイプラインで扱い、異常スコアをセグメンテーションおよびトラッキングの下流タスクへ連携させることで画素レベルの異常物体追跡として異常を局在化する。",
+    "methodEn": "Unifies fine-grained detection, segmentation, and pixel-level tracking of multiple anomalous objects in one pipeline, coupling anomaly scores to segmentation and tracking so manual threshold tuning is unnecessary.",
+    "validation": "実験により、長尺かつ複雑な動画系列において閾値チューニングなしで高精度な異常局在化を実現し、精度およびロバスト性において新たなベンチマークを打ち立てたと報告している。",
+    "validationEn": "Experiments reportedly show TAO sets new accuracy and robustness benchmarks with precise anomaly localization across long complex video sequences.",
+    "discussion": "アブストラクトには評価に使用したVADデータセット名（UCF-Crime、ShanghaiTech、UBnormal等）、AUC・mAP・追跡指標の定量数値、学習時の教師条件、および画素レベル追跡パイプラインの計算コストに関する記載はない。",
+    "discussionEn": "The abstract does not name the evaluation benchmarks, report numerical AUC/tracking metrics, state supervision assumptions, or discuss pixel-level tracking runtime overhead.",
+    "abstractJa": "動画異常検知（VAD）は、監視や自動運転など予期せぬ活動の適時検知が不可欠なシナリオにおいて極めて重要である。既存手法は主として動画内の異常物体の検知——異常フレームまたは物体の特定——に焦点を当ててきたものの、異常画素といったより細粒度の解析を見落とすことが多く、より幅広い異常を捉える能力が制限されている。この課題に対処するため、我々はTrack Any Anomalous Object（TAO）と呼ばれる新しいフレームワークを提案する。これは、複数の細粒度な異常物体の検知を初めて統一的な枠組みへ統合する細粒度動画異常検知パイプラインを導入するものである。すべての画素に異常スコアを割り当てる手法とは異なり、本アプローチは問題を異常物体の画素レベル追跡（pixel-level tracking）へと変換する。異常スコアをセグメンテーションおよび追跡などの下流タスクと結び付けることにより、本手法は閾値チューニングの必要性を排除し、長く複雑な動画系列においてより精密な異常局在化を達成する。実験により、TAOが精度およびロバスト性において新たなベンチマークを確立することが実証されている。プロジェクトページはオンラインで公開されている。",
+    "nextReads": [
+      {
+        "label": "SAM 2: Segment Anything in Images and Videos (2024)",
+        "id": null
+      },
+      {
+        "label": "Accurate and Interpretable Video Anomaly Detection via Pose (2023)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Video Anomaly Detection: A Review (2024)",
+        "id": "2409.05383v1"
+      }
+    ]
+  },
+  "2506.05138v2": {
+    "titleJa": "エッジIoTシステム上の効率的な異常検知のための連合分離フォレスト",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "FLiForest",
+    "datasets": [],
+    "what": "プライバシー保護と極小メモリ制約が求められる小型エッジデバイスおよびMicroPython稼働IoTシステム向けに、Isolation Forestベースの低資源教師なし連合異常検知アルゴリズムFLiForestをPython/MicroPython連合学習テストベッド上で温度異常検知へ実装・検証している。",
+    "whatEn": "Applies FLiForest, a lightweight unsupervised federated Isolation Forest algorithm, to edge temperature anomaly detection on MicroPython IoT devices, achieving >96% accuracy and >78% precision using under 160 KB training memory.",
+    "novel": "著者らは、PythonおよびMicroPython向け連合学習テストベッドフレームワークと最近開発された連合型分離フォレストFLiForestを組み合わせ、実組込みIoTエッジ環境上での学習時メモリ消費160 KB未満という極小フットプリントで温度異常検知の実用性とプライバシー保護を実証した点を示している。",
+    "novelEn": "The authors demonstrate practical, privacy-preserving edge deployment of FLiForest within MicroPython/Python FL testbeds, maintaining <160 KB training memory while exceeding 96% accuracy across tested configurations.",
+    "method": "PythonおよびMicroPython TestBed for Federated Learning Algorithmsフレームワーク上に、低資源・継続学習向けの教師なし連合学習型分離フォレストアルゴリズムFLiForestを実装し、小型エッジIoTデバイス上で温度時系列データの異常検知を実行する。",
+    "methodEn": "Deploys the unsupervised federated Isolation Forest algorithm (FLiForest) using Python and MicroPython federated learning testbeds to detect temperature anomalies directly on resource-constrained IoT edge nodes.",
+    "validation": "実験評価の結果、テストされた全構成において正常と異常の識別精度96%以上・異常検知適合率78%以上を達成しつつ、モデル学習中のメモリ使用量を160 KB未満に維持したと報告している。",
+    "validationEn": "Achieved over 96% accuracy in separating normal vs. abnormal readings and over 78% anomaly detection precision across all tested setups while keeping training memory below 160 KB.",
+    "discussion": "アブストラクトには使用した温度データセットの規模・クライアント台数・通信ラウンド数、再現率（recall）やF1スコアの数値、ならびに高次元マルチセンサーデータに対するFLiForestの拡張制約に関する記載はない。",
+    "discussionEn": "The abstract does not report dataset size, client counts, communication cost, recall/F1 scores, or scaling limits of FLiForest on higher-dimensional multi-sensor streams.",
+    "abstractJa": "近年、組込みシステムにおけるユーザープライバシーの懸念と効率性に取り組むため、Python TestBed for Federated Learning AlgorithmsおよびMicroPython TestBed for Federated Learning Algorithmsなどの連合学習フレームワークが登場している。さらに最近では、Isolation Forestsに基づく効率的な連合異常検知アルゴリズムであるFLiForestが開発され、エッジ展開および継続学習に適した低資源の教師なし手法を提供している。本論文では、前述の連合学習フレームワークを用いて開発された、MicroPythonを実行する小型エッジデバイスおよびIoTシステム向けのIsolation Forestベース温度異常検知の応用を提示する。本システムは実験的に評価され、モデル学習中のメモリ使用量を160 KB未満に抑えながら、テストされたすべての構成にわたり正常値と異常値の識別で96%超の精度および異常検知で78%超の適合率を達成した。これらの結果は、データプライバシーと協調学習という連合学習の原則を堅持しつつ、リソース制約環境およびエッジシステムへの適合性を強調している。",
+    "nextReads": [
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Federated Learning on Microcontrollers / TinyML (2022)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Anomaly Detection in Edge IoT Systems: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2506.05135v1": {
+    "titleJa": "ノイズ駆動型AIセンサー：PUFを用いた安全なヘルスケアモニタリング",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Healthcare Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "電力効率・データセキュリティ・信号ノイズに直面するウェアラブル／インプラント型ヘルスケアセンサーにおいて、ハードウェアノイズをML頑健性向上と物理複製困難関数（PUF）認証の二重目的資源として活用し、50 uWの電力予算内で心電図（ECG）異常検知を統合実現するプラットフォームを提案している。",
+    "whatEn": "Introduces a 50 uW healthcare sensor platform that repurposes hardware noise for both ML robustness and Physical Unclonable Function (PUF) authentication, combining noise-driven processing, PUF security, and ECG anomaly detection (92% accuracy on PVC and AF).",
+    "novel": "著者らは、通常は除去すべき障害とみなされるハードウェアノイズを、機械学習の頑健性強化（精度+8%寄与）とPUFベース改ざん耐性認証（98%固有性）の双方に活かす二重目的資源として統合し、50マイクロワットという超低消費電力枠内でECG異常検知を動作させた点を主張している。",
+    "novelEn": "The authors claim novelty in harnessing hardware noise as a dual-purpose resource for both ML robustness (+8% accuracy) and PUF authentication (98% uniqueness) alongside ECG anomaly detection within a 50 uW power budget.",
+    "method": "ウェアラブルECG機器等の生体センサー上で、ハードウェア由来のノイズ駆動型信号処理、Physical Unclonable Functions（PUF）によるデバイス認証、および機械学習ベースの異常検知（期外収縮PVC・心房細動AF等の不整脈検出）を50 uW以内の低消費電力ハードウェアプラットフォームに統合する。",
+    "methodEn": "Integrates noise-driven signal processing, hardware Physical Unclonable Function (PUF) authentication, and ML-based anomaly detection on wearable ECG platforms under a 50 uW budget.",
+    "validation": "シミュレーション評価により、ノイズ活用がML精度を8%向上させ（心室性期外収縮PVCおよび心房細動AFの検知精度92%）、PUFが98%の一意性（uniqueness）を提供し、全体の消費電力を50 uW以内に収めたと報告している。",
+    "validationEn": "Simulations reportedly show hardware noise boosts ML accuracy by 8% (reaching 92% for detecting PVCs and AF) while PUF achieves 98% uniqueness within a 50 uW power budget.",
+    "discussion": "検証がシミュレーションベースであり、実チップ試作測定や使用したECGデータセット・MLモデル構造・学習ラベル要件、ならびに患者間個人差やモーションアーチファクトに対する一般化性能の詳細はアブストラクトに記載されていない（推測含む）。",
+    "discussionEn": "Validation is simulation-based; silicon prototype measurements, ECG benchmark names, ML model architectures, and training-label assumptions are omitted in the abstract (partly inferred).",
+    "abstractJa": "ウェアラブルおよびインプラント型ヘルスケアセンサーはリアルタイムの患者モニタリングの要であるが、電力効率、データセキュリティ、および信号ノイズという重大な課題に直面している。本論文は、機械学習（ML）のロバスト性を高めるとともに物理複製困難関数（PUFs）を介してデータを保護する二重目的の資源としてハードウェアノイズを活用する新しいプラットフォームを導入する。ノイズ駆動型の信号処理、PUFベース認証、およびMLベース異常検知を統合することで、本システムはECGウェアラブルのような機器向けの安全で低消費電力のモニタリングを実現する。シミュレーションにより、ノイズがML精度を8%向上させること（心室性期外収縮（PVC）および心房細動（AF）の検知で92%）、またPUFが98%の一意性を提供して耐タンパー性セキュリティを実現することが実証されており、これらすべてが50 uWの電力予算内に収まっている。この統合アプローチは電力・セキュリティ・ノイズの課題に対処するだけでなく、遠隔医療およびIoT応用のためのスケーラブルで知的なセンシングを可能にする。",
+    "nextReads": [
+      {
+        "label": "Physical Unclonable Functions for IoT Security: A Survey (2020)",
+        "id": null
+      },
+      {
+        "label": "MIT-BIH Arrhythmia Database / ECG Anomaly Detection with Deep Learning (2019)",
+        "id": null
+      },
+      {
+        "label": "Ultra-Low-Power Biomedical Signal Processing at the Edge (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2506.04980v1": {
+    "titleJa": "インテントベース産業自動化のためのエージェント型AI",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Intent-Based Automation",
+    "proposedMethod": null,
+    "datasets": [
+      "CMAPSS"
+    ],
+    "what": "Industry 4.0の複雑性を緩和し人間中心のIndustry 5.0へ整合させるため、計画・ツール使用能力を持つ自律LLMエージェント型AIとネットワーク研究由来のインテントベースパラダイムを融合した概念枠組みを提案し、CMAPSS予知保全データとGoogle ADKで概念実証を行っている。",
+    "whatEn": "Proposes an Agentic AI framework integrating LLM agents with intent-based processing to decompose natural-language operational goals into sub-agent tasks, demonstrated via a predictive maintenance proof of concept on CMAPSS using Google Agent Developer Kit (ADK).",
+    "novel": "著者らは、人間が自然言語で高レベルの業務・運用目標（インテント）を表現するだけで、期待・条件・目標・文脈・情報へと自動分解し専門ツールを持つサブエージェント群を編成・意思決定させる「インテントベース×エージェント型AI」概念枠組みを産業自動化および予知保全へ導入した点を提示している。",
+    "novelEn": "The authors combine intent-based networking concepts with Agentic AI so high-level natural-language operational goals are decomposed into expectations, conditions, targets, and context for tool-equipped sub-agents in industrial predictive maintenance.",
+    "method": "ネットワーク分野由来のインテントベース処理を産業自動化へ導入し、LLMエージェントが人間の自然言語目標（インテント）を期待・条件・目標・文脈・情報へ分解して専門ツール付きサブエージェントをオーケストレーションする。CMAPSSデータセットとGoogle Agent Developer Kit（ADK）を用いて予知保全シナリオでの概念実証を実装した。",
+    "methodEn": "Translates natural-language intents into structured expectations, conditions, targets, context, and information that orchestrate tool-equipped LLM sub-agents; prototyped on CMAPSS with Google ADK for predictive maintenance.",
+    "validation": "CMAPSSデータセットとGoogle ADKを用いた概念実証（PoC）により、予知保全シナリオにおけるインテント分解・エージェント協調・自律的意思決定の実現可能性を確認したと報告している。",
+    "validationEn": "Demonstrated feasibility of intent decomposition, agent orchestration, and autonomous predictive-maintenance decision-making in a PoC on CMAPSS using Google ADK.",
+    "discussion": "著者ら自身がデータ品質と説明可能性（explainability）に関する懸念が残る点を明記しており、また本論文は概念実証段階でありRUL予測や保全最適化の定量的比較指標はアブストラクトに未記載である。",
+    "discussionEn": "The authors explicitly note remaining concerns around data quality and explainability; as a PoC, quantitative RUL prediction or maintenance cost metrics are not reported in the abstract.",
+    "abstractJa": "計画立案およびツール使用能力を備えた自律的な大規模言語モデル（LLM）エージェントによって駆動される近年のエージェント型AI（Agentic AI）システムの発展は、産業自動化の進化に新たな可能性を切り開き、Industry 4.0によって導入された複雑性を軽減する。本研究は、人間と機械のインタラクション（HMI）を簡素化し、自動化システムを人間中心で持続可能かつレジリエントなIndustry 5.0の原則により良く整合させるため、もともとネットワーク研究で開発されたインテントベース（intent-based）パラダイムとAgentic AIを統合する概念フレームワークを提案する。インテントベース処理に基づき、本フレームワークは人間の運用者が高レベルのビジネスまたは運用目標を自然言語で表現することを可能にし、それらを実行可能なコンポーネントへと分解する。これらのインテントは期待（expectations）、条件（conditions）、目標（targets）、文脈（context）、および情報（information）へと分解され、ドメイン固有タスクを実行するための専門ツールを備えたサブエージェントを誘導する。CMAPSSデータセットおよびGoogle Agent Developer Kit（ADK）を用いて概念実証（PoC）を実装し、予知保全シナリオにおけるインテント分解、エージェントオーケストレーション、および自律的意思決定の実現可能性を実証した。結果は、データ品質と説明可能性に関する懸念はあるものの、技術的障壁を下げスケーラブルなインテント駆動型自動化を可能にする本アプローチの潜在力を裏付けている。",
+    "nextReads": [
+      {
+        "label": "AssetOpsBench: Benchmarking AI Agents for Task Automation in Industrial Asset Operations and Maintenance (2025)",
+        "id": "2506.03828v4"
+      },
+      {
+        "label": "Argos: Agentic Time-Series Anomaly Detection with Autonomous Rule Generation via Large Language Models (2025)",
+        "id": "2501.14170v1"
+      },
+      {
+        "label": "Turbofan Engine Degradation Simulation Data Set (C-MAPSS) (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2506.04978v1": {
+    "titleJa": "CAN侵入検知に対するプライバシー保護型連合学習の影響評価",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "V2Xや5Gの普及で必要性が増す車載Controller Area Network（CAN）侵入検知システム（IDS）において、LSTMオートエンコーダに基づく最先端IDSの連合学習（FL）版を提案し、集中学習版との比較を通じて検知効率と通信オーバーヘッドを精査している。",
+    "whatEn": "Proposes a Federated Learning (FL) implementation of an LSTM autoencoder-based Controller Area Network (CAN) IDS and thoroughly evaluates its detection efficiency and communication overhead against a centralized baseline.",
+    "novel": "著者らは、プライバシー保護と車載V2X環境の要求に応えるため、LSTMオートエンコーダを基盤とする最先端CAN侵入検知システムへ連合学習戦略を統合し、同一アルゴリズムの中央集権学習版と検知効率・通信オーバーヘッドの双方を直接比較して実現可能性を示した点を述べている。",
+    "novelEn": "The authors implement a federated version of an LSTM-autoencoder CAN IDS and directly compare its detection efficiency and communication overhead against the centralized version to validate real-world feasibility.",
+    "method": "LSTMオートエンコーダ（LSTM autoencoders）に基づく車載CAN用侵入検知システムに対し連合学習（FL）戦略を組み込み、生CANデータを車両外へ集約せずに協調学習を行いながら中央集権版と検知性能・通信負荷を比較評価する。",
+    "methodEn": "Adapts an LSTM autoencoder-based CAN intrusion detection system to Federated Learning and benchmarks detection efficiency and communication overhead relative to centralized training.",
+    "validation": "集中型バージョンとの徹底比較により、検知効率と通信オーバーヘッドの両面から連合学習版CAN IDSが実現可能なソリューションであることを示したと報告している。",
+    "validationEn": "Comparative evaluations against the centralized algorithm reportedly show the FL-based LSTM-autoencoder CAN IDS is a feasible solution in detection efficiency and communication overhead.",
+    "discussion": "アブストラクトには使用したCANデータセット名（ROAD、CAR-HACKING等）、具体的なF1・AUROC・通信バイト数数値、学習時の正常データのみ使用の有無、および車両間の非IID走行データ分布や敵対的クライアントへの耐性に関する記載はない。",
+    "discussionEn": "The abstract does not name the CAN dataset, report numerical F1/AUROC or communication figures, state normal-only training details, or analyze non-IID vehicle distributions.",
+    "abstractJa": "V2Xなどの新パラダイムを可能にする技術および5G通信が提供する可能性と相まって、機械学習のデータ集約的性質に由来する課題は、車載侵入検知領域における連合学習（FL）ソリューションの展開を可能にし正当化するものである。本論文では、車載ネットワーク向けの機械学習ベース侵入検知プロセスにFL戦略を統合した場合の影響を調査する。これに応じて、LSTMオートエンコーダに基づくController Area Network（CAN）向け最先端侵入検知システム（IDS）のFL実装を提案する。その検知効率と通信オーバーヘッドを徹底的に評価し、同一アルゴリズムの中央集権（centralized）版と比較することで、実現可能なソリューションとして提示している。",
+    "nextReads": [
+      {
+        "label": "CANet: An Unsupervised Intrusion Detection System for High Dimensional CAN Bus Data (2020)",
+        "id": null
+      },
+      {
+        "label": "Vehicular Intrusion Detection System for Controller Area Network: A Comprehensive Survey and Evaluation (2025)",
+        "id": "2505.17274v1"
+      },
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)",
+        "id": null
+      }
+    ]
+  },
+  "2507.00003v1": {
+    "titleJa": "判断しないことを判断する：NeutroSENSEによる不確定性認識型侵入検知",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "NeutroSENSE",
+    "datasets": [
+      "IoT-CAD"
+    ],
+    "what": "IoT環境における解釈可能で信頼性の高い侵入検知に向け、Random Forest・XGBoost・ロジスティック回帰をニュートロソフィック論理と統合して予測確信度を真（T）・偽（F）・不確定性（I）の3成分へ分解し、高I値サンプルを人手確認へ回す棄権機構を備えたNeutroSENSEを提案している。",
+    "whatEn": "Introduces NeutroSENSE, combining Random Forest, XGBoost, and Logistic Regression with neutrosophic logic to decompose confidence into Truth (T), Falsity (F), and Indeterminacy (I) components for IoT intrusion detection and selective abstention on IoT-CAD.",
+    "novel": "著者らは、アンサンブル機械学習にニュートロソフィック論理（neutrosophic logic）を統合して予測確信度をT・F・I（不確定性）へ分解し、全体およびクラス別適応閾値で高不確定性予測を自動フラグ付けする「判断保留（abstention）」機構を導入した点、および誤分類サンプルのI値（0.62）が正分類（0.24）より顕著に高いことを実証した点を主張している。",
+    "novelEn": "The authors claim novelty in integrating neutrosophic logic with ensemble classifiers to quantify Truth, Falsity, and Indeterminacy (I)—enabling thresholded abstention and targeted review—and proving misclassified IoT-CAD samples exhibit higher I (0.62 vs. 0.24).",
+    "method": "Random Forest、XGBoost、およびロジスティック回帰のアンサンブルにニュートロソフィック論理（neutrosophic logic）を統合し、各予測の確信度をTruth（T）・Falsity（F）・Indeterminacy（I）成分に分解する。全体閾値とクラス固有の適応閾値の双方を用いて高いI値（不確定性）を示す予測を検出し、人手レビュー用に棄権・フラグ付けする。",
+    "methodEn": "Integrates Random Forest, XGBoost, and Logistic Regression with neutrosophic logic to decompose predictions into T, F, and I components, flagging high-indeterminacy samples for human review via global and class-specific adaptive thresholds.",
+    "validation": "IoT-CADデータセットでの評価において97%の精度を達成するとともに、誤分類されたサンプルの不確定性（I = 0.62）が正しく分類されたサンプル（I = 0.24）よりも大幅に高く、Iスコアと誤り可能性の間に明確な相関があることを実証したと報告している。",
+    "validationEn": "Evaluated on the IoT-CAD dataset, achieving 97% accuracy and demonstrating significantly higher indeterminacy on misclassified samples (I = 0.62) than correct ones (I = 0.24).",
+    "discussion": "アブストラクトにはIoT-CAD以外のデータセットでの評価、棄権（review flag）対象となるサンプル割合やカバー率・リスク曲線、ならびにT・F・Iへの変換関数の具体的定式化に関する記載はない。",
+    "discussionEn": "The abstract does not report evaluations outside IoT-CAD, specify the abstention/review rate at given thresholds, or detail the exact mapping from ensemble probabilities to T, F, and I.",
+    "abstractJa": "本論文は、IoT環境における解釈可能な侵入検知のためのニュートロソフィック強化アンサンブルフレームワークNeutroSENSEを提示する。Random Forest、XGBoost、およびロジスティック回帰をニュートロソフィック論理（neutrosophic logic）と統合することで、システムは予測確信度を真（Truth：T）、偽（Falsity：F）、および不確定性（Indeterminacy：I）の成分へと分解し、不確実性の定量化と判断保留（abstention）を可能にする。高い不確定性を伴う予測は、大域的閾値および適応的なクラス固有閾値の双方を用いてレビュー対象としてフラグ付けされる。IoT-CADデータセットで評価したところ、NeutroSENSEは97%の精度を達成し、同時に誤分類されたサンプルが正しく分類されたサンプル（I = 0.24）よりも著しく高い不確定性（I = 0.62）を示すことを実証した。不確実性の代理指標としての不確定性（I）の活用により、情報に基づいた判断保留と的を絞ったレビューが可能となり——エッジ展開においてとりわけ価値が高い。図表はIスコアと誤り可能性との間の相関を検証しており、より信頼できる人間参加型（human-in-the-loop）のAI意思決定を支えている。本研究は、ニュートロソフィック論理が精度と説明可能性の双方を高めることを示し、エッジおよびフォグベースIoTセキュリティシステムにおける信頼認識型AIの実用的基盤を提供する。",
+    "nextReads": [
+      {
+        "label": "Selective Classification / Deep Gamblers (2019)",
+        "id": "1907.00208"
+      },
+      {
+        "label": "XGBoost: A Scalable Tree Boosting System (2016)",
+        "id": "1603.02754"
+      },
+      {
+        "label": "Neurosymbolic Artificial Intelligence for Robust Network Intrusion Detection (2025)",
+        "id": "2506.04454v1"
+      }
+    ]
+  },
+  "2506.04717v1": {
+    "titleJa": "ディスプレイ製造データの自動欠陥ラベリングのためのインコンテキスト学習の活用",
+    "domain": "image",
+    "setting": null,
+    "task": "自動欠陥ラベリング",
+    "taskEn": "Automatic Defect Labeling",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "産業用ディスプレイパネル検査での膨大な人手欠陥アノテーション負荷を削減するため、インコンテキスト学習能力を持つSegGPTアーキテクチャをドメイン特化技術・スクリブル（scribble）注釈機構・2段階学習で強化し、自動ラベリングデータのみで人手ラベル並みの下流モデル学習を可能にしている。",
+    "whatEn": "Enhances SegGPT with domain-specific two-stage training and a scribble-based annotation mechanism for automatic defect labeling in display manufacturing, lifting IoU by 0.22 and recall by 14% at ~60% auto-labeling coverage while matching human-labeled downstream models.",
+    "novel": "著者らは、汎用セグメンテーションモデルSegGPTのインコンテキスト学習能力を産業ディスプレイパネル欠陥データへ特化させるドメイン固有の2段階学習技術とスクリブルベース注釈機構を導入し、約60%の自動ラベリング率を維持しながら自動生成ラベルで学習した下流モデルが人手ラベル学習モデルと同等性能に達することを示した点を主張している。",
+    "novelEn": "The authors claim novelty in adapting SegGPT via domain-specific two-stage training and scribble-based prompting for display-panel defect auto-labeling, matching human-annotated downstream model performance at ~60% auto-labeling coverage.",
+    "method": "汎用セグメンテーションモデルSegGPTアーキテクチャをベースにドメイン特化型の2段階学習（two-stage training）技術と簡便なスクリブル（scribble）ベース注釈機構を組み込み、ディスプレイパネル欠陥の自動セグメンテーション・ラベリングを実行した上で自動生成ラベルを用いて下流欠陥検知モデルを学習する。",
+    "methodEn": "Adapts SegGPT using domain-specific two-stage fine-tuning and a scribble-based prompting mechanism to automatically label display-panel defects and train downstream inspection models.",
+    "validation": "産業用ディスプレイパネルデータセット群での検証により、ベースライン比で平均IoU +0.22・再現率+14%改善を達成しつつ約60%の自動ラベリングカバレッジを維持し、自動ラベリングデータで学習したモデルが人間によるラベルデータ学習モデルと同等の性能を示したと報告している。",
+    "validationEn": "Validated on industrial display-panel datasets, reportedly improving average IoU by 0.22 and recall by 14% across product types with ~60% auto-labeling coverage, while downstream models matched human-labeled baselines.",
+    "discussion": "アブストラクトには使用した産業ディスプレイデータセットの製品数・欠陥画像枚数、残余約40%の自動ラベリング対象外サンプルに対する人間レビュー運用、および非公開データの詳細に関する記載はない。",
+    "discussionEn": "The abstract does not specify dataset sample counts, exact downstream defect-detector scores, or human-in-the-loop handling of the ~40% uncovered samples.",
+    "abstractJa": "本論文は、インコンテキスト学習（in-context learning）能力を活用したディスプレイパネル欠陥検出向けのAI支援型自動ラベリングシステムを提示する。SegGPTアーキテクチャを採用し、複数のドメイン固有学習技術で強化するとともに、ラベリングプロセスを効率化するためのスクリブル（scribble）ベースのアノテーション機構を導入する。産業用ディスプレイパネルデータセットで検証された我々の2段階学習アプローチはベースラインモデルに対する大幅な改善を実証しており、約60%の自動ラベリングカバレッジを維持しながら、複数の製品タイプにわたり平均IoUで0.22の増加および再現率（recall）で14%の改善を達成している。実験結果は、我々の自動ラベリング済みデータで学習されたモデルが人間によってラベル付けされたデータで学習されたモデルの性能に匹敵することを示しており、産業検査システムにおける手作業のアノテーション労力を削減するための実用的な解決策を提供している。",
+    "nextReads": [
+      {
+        "label": "SegGPT: Segmenting Everything In Context (2023)",
+        "id": "2304.03284"
+      },
+      {
+        "label": "Exploring Few-Shot Defect Segmentation in General Industrial Scenarios with Metric Learning and Vision Foundation Models (2025)",
+        "id": "2502.01216v2"
+      },
+      {
+        "label": "A Survey on Visual Surface Defect Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2506.04454v1": {
+    "titleJa": "堅牢なネットワーク侵入検知のためのニューロシンボリック人工知能：ゼロからの学習から転移学習まで",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "ODXU",
+    "datasets": [
+      "CIC-IDS-2017",
+      "ACI-IoT-2023"
+    ],
+    "what": "ネットワーク侵入検知システム（NIDS）のロバスト性・解釈性・汎化性を高めるため、深層埋め込みクラスタリングによる特徴抽出・XGBoostによる記号的推論・SHAPや情報利得などメタモデル型U Qを統合したニューロシンボリック枠組みODXUを拡張し、CIC-IDS-2017およびACI-IoT-2023への転移学習戦略まで検証している。",
+    "whatEn": "Extends the ODXU neurosymbolic NIDS framework—combining deep embedded clustering, XGBoost symbolic reasoning, and metamodel uncertainty quantification (SHAP, Information Gain)—and develops a transfer learning strategy validated on CIC-IDS-2017 and ACI-IoT-2023.",
+    "novel": "著者らは、サイバーセキュリティ分野で未開拓だったNIDSの転移学習に取り組み、深層埋め込みクラスタリング（オートエンコーダ再利用＋クラスタリング再学習）とXGBoostファインチューニングからなる最適転移構成を突き止めて約半数のデータ（16,000サンプル）でも従来ニューラルモデルを上回った点、およびメタモデル型UQがスコア型UQを一貫して凌駕することを示した点を主張している。",
+    "novelEn": "The authors claim novelty in establishing an optimal NIDS transfer-learning recipe for ODXU (reusing the autoencoder, retraining clustering, fine-tuning XGBoost) that outperforms neural baselines with ~50% of data (16,000 samples) and proving metamodel UQ beats score-based UQ.",
+    "method": "深層埋め込みクラスタリング（DEC：オートエンコーダとクラスタリング）による特徴抽出とXGBoostによる記号的推論を組み合わせたニューロシンボリックAI枠組みODXUに対し、スコアベースUQ（Confidence Scoring、Shannon Entropy）およびメタモデルベースUQ（SHAP値、Information Gain）を統合して予測信頼性を評価する。さらに他データセットへの転移学習として事前学習オートエンコーダを再利用・クラスタリング再学習・XGBoostファインチューニングを行う。",
+    "methodEn": "Extends ODXU (deep embedded clustering feature extraction + XGBoost symbolic reasoning) with score-based and metamodel-based UQ (SHAP, Information Gain), and transfers across datasets by reusing the pre-trained autoencoder, retraining clustering, and fine-tuning XGBoost.",
+    "validation": "CIC-IDS-2017上で分類精度や偽見逃し率（false omission rate）を含む6評価指標で従来ニューラルモデルを上回り、ACI-IoT-2023上の転移学習アブレーションでも約半数（16,000件）の学習データで従来モデルを超え、両データセットでメタモデルベースUQがスコアベースUQを一貫して上回ったと報告している。",
+    "validationEn": "Outperforms traditional neural models across six metrics on CIC-IDS-2017; on ACI-IoT-2023 transfer ablations, surpasses neural baselines using only ~16,000 samples (50% of training data), with metamodel UQ consistently outperforming score-based UQ.",
+    "discussion": "アブストラクトには6評価指標の具体的な数値、特徴空間スキーマが大きく異なる異種ネットワーク環境間での特徴整列方法、およびSHAPメタモデルUQのリアルタイム推論遅延に関する記載はない。",
+    "discussionEn": "The abstract does not report exact numerical scores across the six metrics, explain feature alignment across mismatched network schemas, or quantify SHAP metamodel inference latency.",
+    "abstractJa": "ネットワーク侵入検知システム（NIDS）は、ますます巧妙化するサイバー脅威からデジタルインフラを保護する上で重要な役割を果たしている。本論文では、特徴抽出のための深層埋め込みクラスタリング（deep embedded clustering）、XGBoostを用いた記号的推論（symbolic reasoning）、およびNIDSにおけるロバスト性、解釈可能性、汎化性を高めるための包括的不確実性定量化（UQ）を統合したニューロシンボリックAI（NSAI）フレームワークODXUを拡張する。拡張版ODXUは、予測の信頼性を評価するためにスコアベース手法（例：Confidence Scoring、Shannon Entropy）およびSHAP値とInformation Gainを含むメタモデルベース技術を組み込んでいる。CIC-IDS-2017データセットでの実験結果は、ODXUが分類精度や偽見逃し率（false omission rate）を含む6つの評価指標すべてにおいて従来のニューラルモデルを上回ることを示している。転移学習はコンピュータビジョンや自然言語処理などの分野で広く採用されているものの、サイバーセキュリティにおけるその可能性は十分に探究されていなかった。このギャップを埋めるため、事前学習済みODXUモデルを異なるデータセット上で再利用できる転移学習戦略を開発した。ACI-IoT-2023でのアブレーション研究により、最適な転移構成は事前学習済みオートエンコーダの再利用、クラスタリングモジュールの再学習、およびXGBoost分類器のファインチューニングであり、わずか16,000サンプル（学習データの約50%）で学習した場合でも従来のニューラルモデルを上回ることが実証された。加えて、結果は両データセットにおいてメタモデルベースUQ手法がスコアベースアプローチを一貫して上回ることを示している。",
+    "nextReads": [
+      {
+        "label": "Unsupervised Deep Embedding for Clustering Analysis (DEC) (2016)",
+        "id": "1511.06335"
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (SHAP) (2017)",
+        "id": "1705.07874"
+      },
+      {
+        "label": "Deciding When Not to Decide: Indeterminacy-Aware Intrusion Detection with NeutroSENSE (2025)",
+        "id": "2507.00003v1"
+      }
+    ]
+  }
+}

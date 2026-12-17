@@ -1,0 +1,282 @@
+{
+  "2502.11638v3": {
+    "titleJa": "医用画像におけるAIの保護：正規化フローを用いた事後分布外検知",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MedOOD",
+      "MedMNIST"
+    ],
+    "what": "規制された臨床環境で既存モデルの再学習や重み変更を行わずに分布外（OOD）データを検知するため、事前学習済みモデルの重みを変更せず統合可能な正規化フローに基づく事後（post-hoc）OOD検知手法を提案している。",
+    "whatEn": "This paper proposes a post-hoc normalizing flow-based out-of-distribution (OOD) detection method for medical imaging that integrates with pre-trained models without retraining or altering their weights.",
+    "novel": "著者は、モデルの再学習や改変を要求しがちな従来OOD手法が規制下の臨床環境では導入困難である点に対し、事前学習済みモデルの重みを一切変更せずに組み込める事後正規化フロー手法と、臨床的に妥当な分布シフトを捉える独自構築データセットMedOODを提示した点を主張している。",
+    "novelEn": "The authors claim novelty in providing a weight-preserving post-hoc normalizing flow OOD detector tailored for regulated clinical workflows alongside an in-house-curated MedOOD dataset capturing clinically relevant distribution shifts.",
+    "method": "既存の事前学習済み医用画像モデルの重みを変更することなく事後的に統合する正規化フロー（normalizing flow）ベースの分布外検知手法を構築し、臨床的な分布シフトを模したMedOODデータセットおよびMedMNISTベンチマークで検証する。",
+    "methodEn": "A post-hoc normalizing flow module operates on top of existing pre-trained medical imaging models without modifying model weights, scoring OOD inputs across clinical distribution shifts.",
+    "validation": "MedOODデータセットにおいてAUROC 84.61%を達成してViM（80.65%）およびMDS（80.87%）を上回り、MedMNISTベンチマークでもAUROC 93.8%を達成してViM（88.08%）およびReAct（87.05%）を上回ったと報告している（GitHubでコード・構築手順を公開）。",
+    "validationEn": "Evaluated on MedOOD and MedMNIST, the method achieves 84.61% AUROC on MedOOD (beating ViM at 80.65% and MDS at 80.87%) and 93.8% AUROC on MedMNIST (surpassing ViM at 88.08% and ReAct at 87.05%), with code publicly available.",
+    "discussion": "アブストラクトには具体的な制約事項、正規化フローの学習時に分布内クラスラベルを用いたか否か、対象とした事前学習済みバックボーンの種類、ならびにFPR95や推論遅延の数値は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the underlying pre-trained model backbones, whether normalizing flow fitting is class-conditional, or FPR95 and inference latency figures.",
+    "abstractJa": "AI駆動の医用画像診断において、分布外（OOD）データの検知に失敗することは臨床的信頼性に対する深刻なリスクをもたらし、重大な診断エラーにつながる可能性がある。現在のOOD検知手法は非現実的な再学習や事前学習済みモデルの改変を要求することが多く、規制された臨床環境への導入を妨げている。この課題に対処するため、我々は既存の事前学習済みモデルの重みを変更することなくシームレスに統合できる、正規化フローに基づく事後（post-hoc）アプローチを提案する。我々は、臨床的に関連性の高い分布シフトを捉えるよう設計された独自構築のMedOODデータセット、およびMedMNISTベンチマーク上で本アプローチを評価する。提案手法はMedOODにおいてAUROC 84.61%を達成してViM（80.65%）およびMDS（80.87%）を上回り、MedMNISTにおいてはAUROC 93.8%に達してViM（88.08%）およびReAct（87.05%）を凌駕した。この高い性能と事後統合能力の組み合わせにより、我々のアプローチは臨床画像ワークフローのための実用的かつ効果的な安全装置となる。モデルおよびOODデータセット構築用コードは https://github.com/dlotfi/MedOODFlow で公開されている。",
+    "nextReads": [
+      {
+        "label": "ViM: Out-Of-Distribution with Virtual-logit Matching (2022)",
+        "id": "2203.10807"
+      },
+      {
+        "label": "ReAct: Out-of-distribution Detection With Rectified Activations (2021)",
+        "id": "2111.12797"
+      },
+      {
+        "label": "MedMNIST v2: A Large-Scale Lightweight Benchmark for 2D and 3D Biomedical Image Classification (2023)",
+        "id": "2110.14795"
+      }
+    ]
+  },
+  "2502.11570v2": {
+    "titleJa": "近似部分AUC損失を通じた重要応用のための信頼できる異常検知に向けて",
+    "domain": "general",
+    "setting": "supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "tapAUC",
+    "datasets": [],
+    "what": "産業・医療・サイバーセキュリティなど偽陰性（見逃し）が許容されない重要応用に向け、真陽性率（TPR）100%を保ちつつ偽陽性率（FPR）を最小化するROC曲線の特定範囲を最適化する近似部分AUC損失tapAUCを提案している。",
+    "whatEn": "This paper proposes Trustworthy Approximated Partial AUC ROC loss (tapAUC), training a binary anomaly classifier to optimize the high-TPR region of the ROC curve and maintain a zero-false-negative threshold at test time.",
+    "novel": "著者は、偽陽性は許容されても偽陰性は致命的となる領域の共通要件に着目し、TPRを100%に保ちつつFPRを最小化するROC曲線範囲を動的に最適化するtapAUC損失と、偽陰性を引き起こさない最適閾値を選択してテスト時に用いる枠組みを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in dynamically applying an approximated partial AUC ROC loss (tapAUC) focused on maximizing TPR toward 100% while minimizing FPR, paired with selecting a zero-false-negative operating threshold for testing.",
+    "method": "2値分類器に対して動的かつ信頼性の高い近似部分AUC ROC損失（tapAUC）を適用してTPR 100%付近でのFPR最小化を直接学習させ、学習データ上で偽陰性を一切生じない最適閾値を保持してテスト時に適用する。",
+    "methodEn": "A binary classifier is trained with the dynamic tapAUC loss targeting the ROC region where TPR reaches 100% at minimal FPR, and the optimal threshold incurring zero false negatives is retained for test-time inference.",
+    "validation": "6つのデータセット平均でFPR 20.43%時にTPR 92.52%を達成し、他の最先端手法と比べてFPRコスト12.2%増に対してTPRを4.3%改善したと報告している（GitHubでコード公開）。",
+    "validationEn": "Across six datasets, tapAUC achieves an average TPR of 92.52% at 20.43% FPR, improving TPR by 4.3% at a 12.2% FPR cost over state-of-the-art methods, with code available on GitHub.",
+    "discussion": "アブストラクト自身が他の最先端手法と比較してTPR 4.3%向上に対してFPRコストが12.2%増加するトレードオフを報告しており、テスト時の分布シフト下で訓練時の無偽陰性閾値が偽陰性を完全に防げるかの保証や6データセットの名称は記載されていない。",
+    "discussionEn": "The abstract explicitly notes the trade-off of a 12.2% FPR increase for a 4.3% TPR gain against SOTA baselines; the names of the six datasets and guarantees under test-time shift are not detailed.",
+    "abstractJa": "異常検知は、産業、医療、サイバーセキュリティ分野などの重要応用にとって不可欠なステップである。これらの分野は、異なる種類の分類誤りを区別して扱うという同じ要件を共有している。すなわち、偽陽性は許容されたとしても、品質問題、疾患、またはサイバー脅威の見逃しを反映するため偽陰性は許容されない。この要件を満たすため、我々は信頼できる近似部分AUC ROC損失（tapAUC）を動的に適用する手法を提案する。2値分類器は、偽陽性率（FPR）を最小化しながら真陽性率（TPR）が100%に達するようにするAUC ROC曲線の特定範囲を最適化するよう学習される。その後、偽陰性を一切引き起こさない最適な閾値を保持し、テストステップで使用する。結果は、6つのデータセットの平均で20.43%のFPRにおいて92.52%のTPRを示しており、他の最先端手法に対して12.2%のFPRコストで4.3%のTPR向上を表している。コードは https://github.com/ArnaudBougaham/tapAUC で公開されている。",
+    "nextReads": [
+      {
+        "label": "A Survey on Partial AUC Optimization in Machine Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection: A Review (2021)",
+        "id": "2007.02500"
+      },
+      {
+        "label": "Cost-Sensitive Learning for Critical Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2502.11338v1": {
+    "titleJa": "WRT-SAM：汎用的な溶接放射線透過試験のための基盤モデル駆動セグメンテーション",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "WRT-SAM",
+    "datasets": [],
+    "what": "単一シナリオ学習の従来モデルが他シナリオへの汎化に乏しい溶接放射線透過試験（RT）画像の欠陥セグメンテーションに対し、Segment Anything Model（SAM）をアダプタおよび周波数・マルチスケールプロンプト生成器で適応させたモデルWRT-SAMを提案している。",
+    "whatEn": "This paper proposes WRT-SAM, the first Segment Anything Model (SAM)-based segmentation model for weld radiographic testing images, integrating an adapter architecture with frequency and multi-scale prompt generators.",
+    "novel": "著者は、一般的な溶接放射線透過試験画像へSAMベースセグメンテーションを初めて導入した点に加え、グレースケール放射線画像の周波数領域情報への感度を高める周波数プロンプト生成器モジュールと、多様な欠陥スケールを捉えるマルチスケールプロンプト生成器モジュールを統合した点を主張している。",
+    "novelEn": "The authors claim novelty in being the first to introduce SAM-based segmentation for general weld radiographic testing, combining an adapter architecture with a frequency prompt generator for grayscale radiographs and a multi-scale prompt generator.",
+    "method": "事前学習済みSAMに対し、アダプタベースの統合に加えて周波数領域情報の感度を向上させる周波数プロンプト生成器（frequency prompt generator）モジュールと、異なるスケールの欠陥情報を抽出・符号化するマルチスケールプロンプト生成器（multi-scale prompt generator）モジュールを組み込んで適応させる。",
+    "methodEn": "WRT-SAM adapts SAM via an adapter architecture augmented with a frequency prompt generator module for grayscale radiographic sensitivity and a multi-scale prompt generator module to encode weld defects across scales.",
+    "validation": "広範な実験評価により、再現率78.87%、適合率84.04%、AUC 0.9746を達成して新たな最先端（SOTA）ベンチマークを樹立するとともに、多様な放射線試験シナリオにわたる優れたゼロショット汎化性能を示したと報告している。",
+    "validationEn": "Extensive evaluations report 78.87% recall, 84.04% precision, and 0.9746 AUC—establishing a new SOTA benchmark—alongside strong zero-shot generalization across radiographic testing scenarios.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した溶接放射線画像データセットの名称・サンプル数、アダプタおよびプロンプト生成器学習時のラベル条件、ならびに推論速度や計算負荷についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the names or sizes of the weld radiographic datasets, training supervision details, or inference latency.",
+    "abstractJa": "放射線透過試験（Radiographic testing）は、その高解像度イメージング能力により、産業応用における溶接欠陥の特定および品質評価のための基本的な非破壊検査技術である。過去10年間で、深層学習技術は放射線画像における溶接欠陥識別を大きく進展させた。しかし、単一シナリオのデータセット上で小規模かつタスク固有のモデルを学習させることに依存する従来アプローチは、シナリオ間での汎化性能に乏しい。近年、大規模データセットで学習された事前学習済み視覚基盤モデルであるSegment Anything Model（SAM）は、卓越したゼロショット汎化能力を実証している。限られたドメイン固有データでSAMをファインチューニングすることは、医用画像セグメンテーションや異常検知などの分野で有望な結果をもたらしている。我々の知る限り、本研究は一般的な溶接放射線透過試験画像に対してSAMベースのセグメンテーションを導入する初の研究である。我々は、特化したプロンプト生成器アーキテクチャを備えたアダプタベース統合を通じてSAMを活用する新規の溶接放射線欠陥セグメンテーションモデル、WRT-SAMを提案する。グレースケール溶接放射線画像への適応性を高めるため、周波数領域情報に対するモデルの感度を高める周波数プロンプト生成器モジュールを導入する。さらに、溶接欠陥のマルチスケールな性質に対処するため、マルチスケールプロンプト生成器モジュールを組み込み、モデルがさまざまなスケールにわたる欠陥情報を効果的に抽出・符号化できるようにする。広範な実験評価により、WRT-SAMは再現率78.87%、適合率84.04%、およびAUC 0.9746を達成し、新たな最先端（SOTA）ベンチマークを樹立することが実証された。さらに、本モデルは優れたゼロショット汎化性能を示しており、多様な放射線透過試験シナリオにおける実用展開の可能性を強調している。",
+    "nextReads": [
+      {
+        "label": "Segment Anything (SAM) (2023)",
+        "id": "2304.02643"
+      },
+      {
+        "label": "Adapting Segment Anything Model for Medical and Industrial Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Weld Defect Detection in Radiographic Testing: A Review (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2502.11307v1": {
+    "titleJa": "3D異常検知のためのデュアルプロンプト付きポイント言語モデルの活用",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PLANE",
+    "datasets": [
+      "Anomaly-ShapeNet",
+      "Real3D-AD"
+    ],
+    "what": "カテゴリごとに個別モデルの学習を要する従来3D点群異常検知の非効率性に対処するため、事前学習済みPoint-Language Model（PLM）にテキスト・点群のデュアルプロンプトと擬似3D異常生成を組み合わせたマルチクラス単一モデル型手法PLANEを提案している。",
+    "whatEn": "This paper proposes PLANE, a multi-class-one-model 3D point cloud anomaly detection method that adapts pre-trained Point-Language Models (PLMs) using dual text/point-cloud prompts and a pseudo 3D anomaly generator (Ano3D).",
+    "novel": "著者は、マルチモーダル・デュアルプロンプトによって事前学習済みPLMの高い汎化能力をマルチクラス単一モデル型3D異常検知へ拡張した点、動的プロンプト生成器（DPCM）でサンプル固有プロンプトとクラス固有静的プロンプトを統合した点、および点群特性に基づく擬似3D異常生成法Ano3Dを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in extending PLMs to multi-class-one-model 3D AD via dual-prompt learning (combining sample-specific prompts from DPCM with class-specific static prompts) and a point-cloud pseudo anomaly generator (Ano3D).",
+    "method": "テキストおよび点群のデュアルプロンプト学習を採用し、動的プロンプト生成器モジュール（DPCM）で生成したサンプル固有動的プロンプトとクラス固有静的プロンプトを統合してPLMを駆動するとともに、教師なし設定での検知能力を高める擬似3D異常生成手法Ano3Dを組み合わせる。",
+    "methodEn": "PLANE employs dual-prompt learning across text and point cloud modalities—integrating sample-specific prompts from a Dynamic Prompt Creator Module (DPCM) with class-specific static prompts—augmented by Ano3D pseudo 3D anomaly generation for unsupervised training.",
+    "validation": "マルチクラス単一モデル（multi-class-one-model）パラダイム下の実験において、最先端の1クラス1モデル手法と比較してAnomaly-ShapeNetデータセットで異常検知+8.7%・局在化+17%の向上、Real3D-ADデータセットで+4.3%/+4.1%の向上を達成したと報告している（論文採択後にコード公開予定）。",
+    "validationEn": "Under the multi-class-one-model paradigm, PLANE outperforms state-of-the-art one-class-one-model methods by +8.7%/+17% in detection/localization on Anomaly-ShapeNet and +4.3%/+4.1% on Real3D-AD.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したベースPLMの名称、Ano3D擬似異常の生成アルゴリズム詳細、および絶対値のAUROC・PRO数値や推論速度についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the underlying PLM backbone name, technical details of Ano3D, or absolute AUROC/PRO and inference latency numbers.",
+    "abstractJa": "3D点群における異常検知（AD）は、多様な精密製造業をはじめとする幅広い産業応用において極めて重要である。信頼性の高い3D ADに対する産業界の需要を踏まえ、いくつかの手法が開発されてきた。しかし、これらのアプローチのほとんどは通常カテゴリごとに別個のモデルを学習する必要があり、メモリ消費が大きく柔軟性に欠ける。本論文では、3D異常検知のためのデュアルプロンプトを備えた新規ポイント言語モデル（PLANE）を提案する。本アプローチは、マルチモーダルプロンプトを活用することで事前学習済みPoint-Language Model（PLM）の強力な汎化能力を3D点群ADの領域へと拡張し、単一のモデルを用いて複数カテゴリにわたる印象的な検知性能を達成する。具体的には、テキストプロンプトと点群プロンプトの双方を組み込んだデュアルプロンプト学習手法を提案する。本手法は動的プロンプト生成器モジュール（DPCM）を用いてサンプル固有の動的プロンプトを生成し、それを各モダリティのクラス固有の静的プロンプトと統合することで、PLMを効果的に駆動する。さらに、点群データの特性に基づき、教師なし設定におけるモデルの検知能力を向上させるための擬似3D異常生成手法（Ano3D）を提案する。実験結果は、マルチクラス単一モデル（multi-class-one-model）パラダイムの下にある提案手法が、最先端の1クラス1モデル手法と比較してAnomaly-ShapeNetデータセットで異常検知および局在化性能において+8.7%/+17%の向上を達成し、Real3D-ADデータセットでも+4.3%/+4.1%の向上を得ることを実証している。コードは出版時に公開される予定である。",
+    "nextReads": [
+      {
+        "label": "Real3D-AD: A Dataset of Point Cloud Anomaly Detection (2023)",
+        "id": "2309.13226"
+      },
+      {
+        "label": "PointCLIP: Point Cloud Understanding by CLIP (2021)",
+        "id": "2112.02413"
+      },
+      {
+        "label": "Anomaly-ShapeNet / IMRNet: Learning Incremental 3D Anomaly Detection (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2502.11212v2": {
+    "titleJa": "非ガウス雑音存在下における局所損傷検出のための非負値テンソル因子分解ベース依存マップ解析",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "転がり軸受の振動信号において非ガウス外乱や重複した故障シグネチャ・低SNR環境下で有益な周波数帯域（IFB）を選定して局所損傷を検出するため、非負値テンソル因子分解（NTF）と依存マップ（dependence map）解析を組み合わせた手法を提案している。",
+    "whatEn": "This paper proposes a local damage detection and informative frequency band (IFB) selection method for rolling element bearings under non-Gaussian disturbances by applying non-negative tensor factorization (NTF) to spectral dependence maps.",
+    "novel": "著者は、スペクトル内容の自己類似性情報を提供する依存マップ（dependence map）の集合を、画像処理の特徴抽出で多用される非負値テンソル因子分解（NTF）で分解し、有益な成分と非有益成分を分離してIFBを抽出する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in factorizing a collection of spectral dependence maps via non-negative tensor factorization (NTF) to separate informative components from non-informative disturbances for IFB selection and local bearing damage detection.",
+    "method": "振動信号の時間周波数マップ（TFM）からスペクトル自己類似性を表す複数の依存マップを構築し、これらに対して非負値テンソル因子分解（NTF）を適用して有益な成分と非有益な雑音成分を分離することで、有益な周波数帯域（IFB）を抽出し局所損傷を検出する。",
+    "methodEn": "Multiple dependence maps capturing spectral auto-similarity are constructed from time-frequency maps and factorized using non-negative tensor factorization (NTF) to isolate informative frequency bands for local bearing damage detection.",
+    "validation": "非ガウス外乱で汚染された合成振動信号および実振動信号の双方を用いて、提案手法の有効性を検証したと報告している。",
+    "validationEn": "The method's effectiveness is validated on both synthetic and real vibration signals corrupted with non-Gaussian disturbances.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した実振動データセット名や故障種別、および定量的な検出精度・SNR改善数値やNTFのランク選択基準についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific benchmark dataset names, NTF rank-selection criteria, or quantitative detection metrics.",
+    "abstractJa": "時間周波数マップ（TFM）は状態監視において頻繁に用いられており、有益な周波数帯域（IFB）を選択したり損傷を直接検出したりするためにさらなる処理を要する。しかし、振動信号におけるスペクトル構造の複雑さ、非ガウス外乱、および故障シグネチャの重複により、IFBの選択は困難である。さらに、動的な運転条件や低い信号対雑音比（SNR）は、損傷を示す関連特徴の特定を一層複雑にする。この問題を解決するため、本研究は非負値テンソル因子分解（NTF）に基づく依存マップ（dependence map）解析を利用した、転がり軸受における有益帯域選択および局所損傷検出のための新規手法を提案する。近年導入された依存マップの概念を活用し、有益な成分と非有益な成分を分離するためにこれら一連のマップを因子分解する。依存マップはスペクトル内容の自己類似性に関する貴重な情報を提供する一方、特徴抽出のために画像処理で一般的に用いられる強力なツールであるNTFがこのプロセスを強化する。これら手法の組み合わせによりIFBの抽出が可能となり、局所損傷検出の基盤を形成する。提案手法の有効性は、非ガウス外乱で汚染された合成振動信号および実振動信号の双方を用いて検証された。",
+    "nextReads": [
+      {
+        "label": "Informative Frequency Band Selection for Bearing Fault Diagnosis Under Non-Gaussian Noise (2022)",
+        "id": null
+      },
+      {
+        "label": "Non-Negative Tensor Factorization for Signal Processing and Condition Monitoring (2021)",
+        "id": null
+      },
+      {
+        "label": "Cyclostationary and Spectral Dependence Analysis for Rolling Element Bearing Diagnostics (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.11173v1": {
+    "titleJa": "サイバーセキュリティにおける量子機械学習の可能性の評価：PCAベース侵入検知システムに関するケーススタディ",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "暗号以外のサイバーセキュリティ分野における量子機械学習（QML）の将来的な実務影響を評価するため、フォールトトレラントQMLアルゴリズムの計算優位性を定量化する手法を提示し、PCAベースのネットワーク侵入検知システム（NIDS）を事例として検証している。",
+    "whatEn": "This paper presents a methodology to quantify the future impact of fault-tolerant Quantum Machine Learning (QML) on real-world cybersecurity tasks, demonstrated through a case study on PCA-based network intrusion detection systems.",
+    "novel": "著者は、量子耐性暗号研究に偏っていた従来の量子セキュリティ議論に対し、既存の伝統的MLを用いたサイバーセキュリティ応用における耐故障QMLの定量的影響評価手法を定式化し、ネットワーク侵入検知で量子優位性が成立する条件を示した点を主張している。",
+    "novelEn": "The authors claim novelty in formulating a quantitative impact-assessment methodology for fault-tolerant QML algorithms in cybersecurity and identifying the conditions required for quantum advantage in PCA-based NIDS.",
+    "method": "サイバーセキュリティ関連の機械学習問題における量子計算の潜在的利点を分析した上で、耐故障QMLアルゴリズムが実世界問題に与える将来的影響を定量化する手法を構築し、ネットワーク侵入検知における標準手法（PCAベースIDS）および標準データセットに適用する。",
+    "methodEn": "The study formulates an impact-quantification methodology for fault-tolerant QML and applies it to standard PCA-based network intrusion detection methods and benchmark datasets.",
+    "validation": "PCAベース侵入検知システムへのケーススタディにより、量子優位性（quantum advantage）を達成するための条件と、今後の量子ハードウェアおよびソフトウェアの進展の必要性に関する知見を導出している。",
+    "validationEn": "The case study on PCA-based NIDS yields insights into the resource and problem conditions required to achieve a quantum advantage and the necessary advances in quantum hardware and software.",
+    "discussion": "アブストラクト自身が、量子優位性の獲得には特定の条件と今後の量子ハードウェア・ソフトウェアの進展が必要であることを指摘しており、具体的な量子ビット数・データセット名・数値比較はアブストラクトには記載されていない。",
+    "discussionEn": "The abstract notes that achieving a quantum advantage depends on specific conditions and future quantum hardware/software advances; exact dataset names, qubit estimates, and numerical comparisons are omitted.",
+    "abstractJa": "量子コンピューティングは計算の限界に関する我々の理解に革命をもたらすことが期待されており、暗号技術におけるその影響は長らく明らかであった。今日、暗号学者たちは量子対応の敵対者がもたらす脅威に対抗するための耐量子（post-quantum）ソリューションを積極的に考案している。一方、量子科学者たちは防御側を強化するための量子プロトコルを革新している。しかし、その他のサイバーセキュリティ分野に対する量子コンピューティングおよび量子機械学習（QML）のより広範な影響については、依然として探求が必要である。本研究では、伝統的MLのサイバーセキュリティ応用に対するQMLの潜在的影響を調査する。第1に、特にサイバーセキュリティに関連する機械学習問題における量子コンピューティングの潜在的利点を探求する。次に、耐故障（fault-tolerant）QMLアルゴリズムが実世界問題に与える将来的影響を定量化する手法を記述する。ケーススタディとして、サイバーセキュリティにおいて最も広く研究されている機械学習応用の1つであるネットワーク侵入検知の標準的な手法およびデータセットに我々のアプローチを適用する。我々の結果は、量子優位性を獲得するための条件と、今後の量子ハードウェアおよびソフトウェアの進展の必要性に関する知見を提供する。",
+    "nextReads": [
+      {
+        "label": "Quantum Machine Learning for Cybersecurity and Network Intrusion Detection: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Quantum Principal Component Analysis (2014)",
+        "id": "1307.0401"
+      },
+      {
+        "label": "Evaluating Practical Quantum Advantage in Machine Learning (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.11138v1": {
+    "titleJa": "IIoTスマートメータリングネットワークのための機械学習ベース侵入検知・防止システム：課題と解決策",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "エネルギー消費の監視・最適化を担うIIoTスマートメータリングネットワークのサイバーセキュリティ課題を検討し、シグネチャベースおよび異常ベース検知の利点と限界を整理した上で、エッジデバイス保護のための機械学習ベース侵入検知・防止システム（IDPS）を提案している。",
+    "whatEn": "This paper examines cybersecurity challenges in IIoT smart metering networks, reviews signature-based and anomaly-based detection techniques, and proposes an ML-based Intrusion Detection and Prevention System (IDPS) for edge devices.",
+    "novel": "著者は、IIoTスマートメータリング環境におけるシグネチャ型と異常検知型の強み・限界の比較を踏まえ、エッジデバイスを保護する機械学習駆動型IDPSの構成とそのセキュリティ・効率・レジリエンス上の意義を体系化した点を示している。",
+    "novelEn": "The authors review trade-offs between signature-based and anomaly-based IDS techniques and outline an ML-driven IDPS tailored to safeguard resource-constrained edge devices in IIoT smart metering networks.",
+    "method": "シグネチャベースおよび異常ベース侵入検知手法の特性を比較検討した上で、IIoTスマートメータリングネットワークのエッジデバイスを保護するための機械学習ベース侵入検知・防止システム（IDPS）を設計・提案している。",
+    "methodEn": "After reviewing signature-based and anomaly-based intrusion detection approaches, the paper proposes an ML-driven IDPS framework for securing edge devices in IIoT smart metering networks.",
+    "validation": "アブストラクト上では、ML駆動型IDPSの導入がセキュリティ・効率・サイバー脅威へのレジリエンスを高めるという知見を述べているが、特定のベンチマークデータセットや定量的な実験評価数値は報告されていない。",
+    "validationEn": "The abstract summarizes qualitative findings on improved security and resilience, without reporting specific benchmark datasets or quantitative experimental evaluations.",
+    "discussion": "アブストラクトには具体的な制約事項、採用した機械学習アルゴリズム名、学習データの設定（教師あり／教師なし等）、および実測実験・シミュレーション結果についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific ML algorithms, training supervision settings, or empirical evaluation results.",
+    "abstractJa": "産業用モノのインターネット（IIoT）は、自動化、リアルタイムデータ交換、およびスマートな意思決定を可能にすることで産業に革命をもたらした。しかし、その接続性の拡大は、特にエネルギー消費の監視および最適化において極めて重要な役割を果たすスマートメータリングネットワークにおいてサイバーセキュリティ上の脅威をもたらしている。本論文は、IIoTベースのスマートメータリングネットワークの保護に伴う課題を探求し、エッジデバイスを保護するための機械学習（ML）ベースの侵入検知・防止システム（IDPS）を提案する。本研究はさまざまな侵入検知アプローチをレビューし、シグネチャベース検知技術および異常ベース検知技術の双方の強みと限界を浮き彫りにしている。知見は、IIoTスマートメータリング環境にML駆動型IDPSを統合することで、進化するサイバー脅威に対するセキュリティ、効率、およびレジリエンスが向上することを示唆している。",
+    "nextReads": [
+      {
+        "label": "Intrusion Detection Systems for Smart Grid and Smart Metering Networks: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Anomaly-Based Intrusion Detection in Industrial IoT Using Machine Learning (2023)",
+        "id": null
+      },
+      {
+        "label": "Edge-Based IDPS for Smart Metering Infrastructure (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2502.15772v2": {
+    "titleJa": "生存予知保全モデルにおける不確実性測定のためのラショモン視点",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": null,
+    "datasets": [
+      "CMAPSS"
+    ],
+    "what": "航空機エンジンなどの残存耐用寿命（RUL）予測において、打ち切りデータ（censored data）への対応と予測不確実性の定量化を実現するため、同等の性能を示す複数モデル集合を考慮するラショモン視点（Rashomon perspective）に基づく生存予知保全手法を提案している。",
+    "whatEn": "This paper introduces a Rashomon-perspective survival analysis framework for aircraft engine Remaining Useful Life (RUL) prediction that quantifies prediction uncertainty across equally well-performing models on censored data.",
+    "novel": "著者は、単一の最良モデルのみに依存する従来RUL予測のリスクに対し、同等性能を達成する複数の生存モデル集合から生存確率推定値の幅を表す「ラショモン生存曲線（Rashomon survival curve）」を導入し、モデル間の一致度と時間経過に伴う不確実性を可視化・定量化した点を主張している。",
+    "novelEn": "The authors claim novelty in introducing the Rashomon survival curve—capturing the range of survival probability predictions across a Rashomon set of models—to quantify model-multiplicity uncertainty over time in RUL estimation.",
+    "method": "打ち切りデータに適した生存モデルを用いてRUL予測を行う際、単一モデルではなく同程度の予測性能を有する複数モデル群（ラショモン集合）を構築し、各モデルの生存確率推定の範囲を表すラショモン生存曲線を算出して予測不確実性を定量化する。",
+    "methodEn": "Using survival models to handle censored failure data, the approach aggregates predictions from multiple near-optimal models (the Rashomon set) to construct a Rashomon survival curve measuring epistemic variability over time.",
+    "validation": "CMAPSSデータセットでの評価により、RUL推定において単一モデルのみに依存するとシナリオによってはリスクが高まること、および打ち切り期間（censoring level）が長いほど生存確率の変動性が大きくなることを実証したと報告している。",
+    "validationEn": "Results on the CMAPSS dataset show that relying on a single model can elevate operational risk in certain scenarios and that higher censoring levels increase variability across survival probability estimates.",
+    "discussion": "アブストラクトには具体的な制約事項、構築した生存モデルの種類、使用したCMAPSSサブセット（FD001〜FD004）の区別、ならびにC-index・Brierスコア・計算コスト等の定量数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific survival model families used, which CMAPSS subsets were evaluated, or quantitative C-index/RMSE/compute figures.",
+    "abstractJa": "航空機エンジンの残存耐用寿命（Remaining Useful Life: RUL）の予測は、航空宇宙や防衛などの高信頼性分野において極めて重要な領域である。早期の故障予測は運用の継続性を確保し、保守コストを削減し、予期せぬ故障を防ぐのに役立つ。従来の回帰モデルは打ち切りデータ（censored data）の扱いに苦戦し、偏った予測につながる可能性がある。一方、生存モデルは打ち切りデータを効果的に扱い、保守プロセスにおける予測精度を向上させる。本論文は、単一の最良モデルに依存するのではなく、同程度の性能を達成する複数のモデルを考慮するラショモン視点（Rashomon perspective）に基づく新規アプローチを導入する。これにより、生存確率予測における不確実性の定量化が可能となり、予知保全における意思決定が強化される。モデル間の一致度および時間経過に伴う不確実性に関する知見を提供するため、生存確率推定値の範囲を表す「ラショモン生存曲線（Rashomon survival curve）」が導入された。CMAPSSデータセットにおける結果は、RUL推定のために単一モデルのみに依存すると一部のシナリオでリスクが高まり得ることを実証している。打ち切り水準は予測不確実性に大きく影響し、打ち切り時間が長いほど生存確率のばらつきが大きくなる。これらの知見は、より信頼性が高く頑健な故障予測を達成するために予知保全フレームワークへモデルの多重性（model multiplicity）を組み込む重要性を裏付けている。本論文はRUL予測における不確実性定量化に貢献し、予測モデリングのための強力なツールとしてラショモン視点を強調している。",
+    "nextReads": [
+      {
+        "label": "A Study of Rashomon Effect and Model Multiplicity in Predictive Maintenance (2023)",
+        "id": null
+      },
+      {
+        "label": "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (C-MAPSS) (2008)",
+        "id": null
+      },
+      {
+        "label": "Deep Survival Analysis for Remaining Useful Life Prediction (2022)",
+        "id": null
+      }
+    ]
+  }
+}

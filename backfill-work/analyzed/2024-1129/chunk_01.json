@@ -1,0 +1,280 @@
+{
+  "2411.19220v1": {
+    "titleJa": "ゼロショット画像異常検知のための自動プロンプト生成とグラウンディング物体検出",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MVTec-AD",
+      "VisA"
+    ],
+    "what": "工業製品の欠陥・異常をモデル学習なしで自動検査するため、GPT-3・Grounding DINO・CLIPという3つの基盤モデルを連携させたゼロショット・学習不要の画像異常検知パイプラインを提案している。",
+    "whatEn": "This paper proposes a zero-shot, training-free multimodal pipeline combining three foundation models—GPT-3, Grounding DINO, and CLIP—for automated industrial product anomaly detection.",
+    "novel": "著者は、大規模言語モデル（GPT-3）による正常・異常の外観プロンプト自動生成、Grounding DINOによる製品領域の位置特定、およびCLIPによるゼロショット画像・テキスト照合を統合し、学習なしで高精度な異常検知を実現した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in chaining GPT-3 for automatic normal/abnormal prompt generation, Grounding DINO for product localization, and CLIP for zero-shot patch-text matching without any model training.",
+    "method": "まずGPT-3を用いて正常製品および異常製品の期待される外観を記述したテキストプロンプトを生成し、次にGrounding DINOで画像内の製品領域を特定・切り出した上で、切り出された製品画像パッチと生成プロンプトをCLIPでゼロショット照合して異常を特定する。",
+    "methodEn": "GPT-3 first generates text prompts describing expected normal and abnormal product appearances, Grounding DINO locates and crops the product in the image, and CLIP matches the cropped patches against the generated prompts in a zero-shot manner.",
+    "validation": "工業製品画像データセットMVTec-ADおよびVisAで実験を行い、モデル学習を必要とせずに多様な欠陥・異常を高い精度で検知できる有効性を実証したと報告している。",
+    "validationEn": "Experiments on the industrial product datasets MVTec-AD and VisA demonstrate high accuracy in detecting diverse defects and anomalies without requiring model training.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した定量指標（AUROC等）の数値、および3つの大規模基盤モデルの連続実行に伴う推論速度・計算コストの記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, numerical metrics such as AUROC, or inference latency and compute overhead from running three foundation models.",
+    "abstractJa": "工業製品における欠陥や異常を特定することは、極めて重要な品質管理タスクである。従来の手作業による検査手法は時間がかかり、主観的で、誤りが生じやすい。本研究では、3つの基盤モデルからなるマルチモーダル機械学習パイプラインを用いた、自動化された産業用画像異常検知のための新規のゼロショットかつ学習不要なアプローチを提案する。本手法では、まず大規模言語モデルであるGPT-3を用いて、正常な製品および異常な製品の期待される外観を記述するテキストプロンプトを生成する。次に、Grounding DINOと呼ばれるグラウンディング物体検出モデルを用いて画像内の製品の位置を特定する。最後に、CLIPと呼ばれるゼロショット画像・テキスト照合モデルを用いて、切り出された製品画像パッチと生成されたプロンプトを比較し、異常を特定する。工業製品画像の2つのデータセット、すなわちMVTec-ADおよびVisAにおける実験により、モデル学習を必要とせずに多様な種類の欠陥や異常を高い精度で検知できる本手法の有効性を実証した。我々の提案モデルは、産業製造環境における効率的・スケーラブルかつ客観的な品質管理を可能にする。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": "2310.18961"
+      },
+      {
+        "label": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection (2023)",
+        "id": "2303.05499"
+      }
+    ]
+  },
+  "2412.03592v1": {
+    "titleJa": "画像を用いたベクトル空間における文脈非依存な単語表現の獲得",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "テキストの文脈に依存せず、辞書の意味と画像描写（単語画像）に対するオートエンコーダを用いて文脈非依存の単語ベクトル表現を獲得し、外れ値検出などのタスクで有効性を評価している。",
+    "whatEn": "This paper proposes a method to learn context-independent word vector representations by applying an autoencoder to word images and dictionary meanings, evaluating the resulting vectors on tasks including outlier detection.",
+    "novel": "著者は、テキスト文脈から意味関係を捉える従来手法とは異なり、辞書の意味と単語の画像描写からオートエンコーダによって意味的表現を算出し、より短い学習時間で文脈ベース手法に匹敵する性能を得る点を主張している。",
+    "novelEn": "The authors claim novelty in deriving context-independent word vectors from dictionary meanings and word image depictions via an autoencoder, achieving comparable performance to context-based methods in much less training time.",
+    "method": "辞書の意味と単語を表す画像データに対してオートエンコーダを適用して意味のある表現を抽出し、それを用いて文脈非依存な単語ベクトルを算出する。",
+    "methodEn": "An autoencoder is trained on word images paired with dictionary definitions to extract representations used to compute context-independent word vectors.",
+    "validation": "単語類似度、概念分類、および外れ値検出タスクで評価し、文脈ベース手法と同等の性能を大幅に短い学習時間で達成したと報告している。",
+    "validationEn": "Evaluated on word similarity, concept categorization, and outlier detection tasks, the method performs comparably to context-based methods with substantially lower training time.",
+    "discussion": "アブストラクトには使用データセット名、外れ値検出を含む各タスクの具体的な定量数値、および抽象語や多義語に対する画像表現の限界についての記載はない。",
+    "discussionEn": "The abstract does not state limitations, benchmark names, quantitative scores, or how abstract or polysemous words without clear visual depictions are handled.",
+    "abstractJa": "単語のベクトル表現を求めるために多くの手法が提案されてきたが、その大半はこれらのベクトル間の意味的関係を見出すためにテキストから文脈を捉えることに依存している。我々は、あらゆる文脈から独立した単語ベクトルを求めるために、辞書の意味と画像描写を用いる新しい手法を提案する。単語画像に対してオートエンコーダを用いて意味のある表現を見つけ、それらを用いて単語ベクトルを計算する。最後に、単語類似度、概念分類、および外れ値検出タスクにおいて本手法を評価した。本手法は文脈ベース手法に匹敵する性能を発揮しつつ、学習時間ははるかに短い。",
+    "nextReads": [
+      {
+        "label": "Unsupervised Outlier Detection in Word Embedding Spaces (2020)",
+        "id": null
+      },
+      {
+        "label": "Multimodal Word Embeddings from Visual and Textual Representations (2021)",
+        "id": null
+      },
+      {
+        "label": "Visually Grounded Word Representations (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2411.18877v1": {
+    "titleJa": "サイバーセキュリティ応用における連合学習のための群知能駆動型クライアント選択",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IoTや大規模ネットワークの侵入検知などのサイバーセキュリティ応用向け連合学習（FL）において、クライアントの多様性・非IID分布・敵対的ノイズ下でのクライアント選択に対する9種類の群知能最適化（SI）アルゴリズムの有効性を比較評価している。",
+    "whatEn": "This study evaluates nine Swarm Intelligence Optimization (SI) algorithms for client selection in Federated Learning (FL) under non-IID data, dynamic participation, and adversarial noise for cybersecurity applications such as intrusion detection.",
+    "novel": "著者は、集中型学習の最適化に偏っていた従来研究のギャップに対し、分散FL特有の非IID分布・動的参加・敵対的ノイズの4シナリオ下で9種のSIアルゴリズムを体系的に比較検証した点を主張している。",
+    "novelEn": "The authors claim novelty in bridging the gap in decentralized FL client selection by benchmarking nine SI algorithms across four scenarios involving client diversity, non-IID data, dynamic participation, and adversarial noise.",
+    "method": "GWO、PSO、Cuckoo Search、Bat Algorithm、Bee Colony、ACO、Fish Swarm、Glow Worm、Intelligent Water Dropletの9つのSIアルゴリズムを、固定参加・動的参加・非IIDデータ分布・敵対的ノイズの4条件下でのFLクライアント選択に適用して比較する。",
+    "methodEn": "Nine SI algorithms (GWO, PSO, Cuckoo Search, Bat Algorithm, Bee Colony, ACO, Fish Swarm, Glow Worm, and Intelligent Water Droplet) are tested for FL client selection across fixed participation, dynamic participation, non-IID distributions, and adversarial noise.",
+    "validation": "評価の結果、Grey Wolf Optimization（GWO）が全構成で最高の正解率・再現率・F1スコアを達成して優れた適応性と頑健性を示し、PSOとCuckoo Searchも高い性能を示したと報告している。",
+    "validationEn": "Results indicate that Grey Wolf Optimization (GWO) achieves the highest accuracy, recall, and F1-score across all configurations, followed by strong performance from PSO and Cuckoo Search.",
+    "discussion": "アブストラクトには使用したサイバーセキュリティ／侵入検知データセットの名称、各数値指標の具体値、およびローカル学習の教師あり／教師なし設定に関する記載はない。",
+    "discussionEn": "The abstract does not state dataset names, exact numerical metrics, computational overhead of SI selection, or local training supervision details.",
+    "abstractJa": "本研究は、サイバーセキュリティ応用に焦点を当て、連合学習（FL）におけるクライアント選択のための群知能最適化（SI）アルゴリズムの利用に関する文献上の重大なギャップに取り組むものである。既存研究は主に集中型機械学習の最適化手法を探求しており、分散型FLにおけるクライアントの多様性、非IIDデータ分布、および敵対的ノイズという特有の課題はほとんど未検討のままであった。このギャップを埋めるため、我々は9つのSIアルゴリズム（Grey Wolf Optimization（GWO）、Particle Swarm Optimization（PSO）、Cuckoo Search、Bat Algorithm、Bee Colony、Ant Colony Optimization、Fish Swarm、Glow Worm、およびIntelligent Water Droplet）を、固定クライアント参加、動的参加パターン、異種非IIDデータ分布、および敵対的ノイズ条件という4つの実験シナリオにわたって評価する。結果は、GWOがすべての構成において最高の正解率、再現率、およびF1スコアを達成し、優れた適応性と頑健性を示すことを明らかにした。また、PSOおよびCuckoo Searchも強い性能を示した。これらの知見は、IoTや大規模ネットワークにおける侵入検知を含むサイバーセキュリティ応用に対して、スケーラブルでレジリエントなソリューションを提供する上で、分散型および敵対的FLの課題に対処するSIアルゴリズムの可能性を強調するものである。",
+    "nextReads": [
+      {
+        "label": "Federated Learning for Intrusion Detection in IoT Networks: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Swarm Intelligence Optimization in Federated Learning Client Selection (2023)",
+        "id": null
+      },
+      {
+        "label": "Adversarial Robustness in Federated Intrusion Detection Systems (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2411.18611v2": {
+    "titleJa": "インド古典音楽における未知ラーガの識別とクラスタリング",
+    "domain": "acoustic",
+    "setting": "semi_supervised",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "テスト時に未知クラスが出現し得るインド古典音楽のラーガ分類（オープンセット問題）に対し、不確実性ベースの分布外検知（OOD検知）と対照学習を用いた新規クラス発見（NCD）による未知ラーガの識別・クラスタリング手法を提案している。",
+    "whatEn": "This work addresses open-set Raga classification in Indian Art Music by combining uncertainty-based out-of-distribution (OOD) detection with Novel Class Discovery (NCD) via contrastive learning on unlabeled audio.",
+    "novel": "著者は、閉集合分類として扱われがちだったラーガ分類に対して、不確実性ベースOOD検知で未知クラス音を分離した上で、ラベル付きデータの知識とラベルなしデータへの対照学習を組み合わせたNCDにより未知ラーガを個別クラスタへ発見する枠組みを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in framing Indian Art Music Raga classification as an open-set problem, combining uncertainty-based OOD detection with Novel Class Discovery (NCD) leveraging labeled data and contrastive learning on unlabeled OOD audio.",
+    "method": "既知クラスと未知クラスを含む集合に対してまず不確実性ベースのOOD検知を適用し、OODと判定された音響サンプルに対してラベル付きデータの情報とラベルなしデータ上の対照学習を活用した新規クラス発見（NCD）を適用して未知ラーガクラスへとクラスタリングする。",
+    "methodEn": "Uncertainty-based OOD detection first separates unknown-class audio from known classes; Novel Class Discovery (NCD) then clusters OOD samples into distinct unseen Raga classes using information from labeled data and contrastive learning on unlabeled data.",
+    "validation": "損失関数の各構成要素がクラスタリング性能に与える影響およびオープン度（openness）の変化がNCDタスクに及ぼす影響を詳細に分析している。",
+    "validationEn": "Thorough analysis demonstrates how different loss function components affect clustering performance and how varying degrees of openness impact Novel Class Discovery.",
+    "discussion": "アブストラクトには使用した音楽データセットの名称、未知ラーガ数、およびOOD検知・クラスタリングの具体的な数値評価の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific music dataset used, or quantitative OOD and clustering scores.",
+    "abstractJa": "インド古典音楽におけるラーガ分類は、テスト時に未知のクラスが出現し得るオープンセット問題である。しかし、従来のアプローチではこれを閉集合問題として扱うことが多く、未知クラスに遭遇する可能性を排除していた。本研究では、まず既知クラスと未知クラスを含む集合に対して不確実性ベースの分布外検知（OOD検知）を採用することで、この問題に取り組む。次に、OODとして識別された音響サンプルに対して、新規クラス発見（NCD）アプローチを適用し、それらを個別の未知ラーガクラスへとクラスタリングする。我々はこれを、ラベル付きデータからの情報を活用しつつラベルなしデータに対して対照学習をさらに適用することで実現する。徹底的な分析を通じて、損失関数の異なる構成要素がクラスタリング性能に与える影響を示し、オープン度の変化が当面のNCDタスクにどのように影響するかを検証する。",
+    "nextReads": [
+      {
+        "label": "Open-Set Recognition and Novel Class Discovery in Audio Classification (2023)",
+        "id": null
+      },
+      {
+        "label": "AutoNovel: Automatically Discovering and Learning Novel Visual Categories (2020)",
+        "id": "2002.05714"
+      },
+      {
+        "label": "Deep Learning for Indian Classical Music Raga Recognition (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2411.18384v2": {
+    "titleJa": "次世代ネットワークにおけるセキュア・バイ・デザインなプログラマブルデータプレーンのための学習機能の最適ネットワーク内分散配置",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "プログラマブルデータプレーン（PDP）とネットワーク内計算（INC）を活用し、データプレーン機器へ過大な負荷をかけずに完全分散型の侵入検知システム（IDS）・侵入防止システム（IPS）を実現するための学習機能ワークロード最適配置モデルとメタヒューリスティック解法を提案している。",
+    "whatEn": "This paper proposes an optimization model and a meta-heuristic approach to optimally distribute machine-learning-based IDS/IPS workloads across programmable data plane devices in next-generation networks.",
+    "novel": "著者は、ネットワーク自体の第一線防御として自律動作するインテリジェントデータプレーンを実現するため、機器の通常動作を圧迫しない最適配置の数理モデルと、厳密解の長大な計算時間を短縮するメタヒューリスティック解法を組み合わせた点を主張している。",
+    "novelEn": "The authors claim novelty in formulating the optimal in-network distribution of IDS/IPS learning workloads across data plane devices and introducing a meta-heuristic to reduce the high computation time of exact mathematical solutions.",
+    "method": "データプレーン機器（スイッチやNIC等）間でIDS/IPSの学習・推論ワークロードを最適分散する数理モデルを構築するとともに、厳密解の長い計算時間を削減するためのメタヒューリスティック手法を設計・適用する。",
+    "methodEn": "A mathematical optimization model allocates distributed IDS/IPS workloads across data plane switches and NICs without overburdening normal operations, complemented by a meta-heuristic algorithm for tractable computation.",
+    "validation": "解析および実験結果により、関与するネットワーク機器への追加負荷を最小限に抑えつつ、サイバー攻撃に対する第一線防御として有効かつ自律的に機能するインテリジェントデータプレーン構築の可能性を示したと報告している。",
+    "validationEn": "Analytical and evaluation results show the potential of the approach for autonomous in-network defense against cyber attacks with minimal additional workload on network devices.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したネットワークトポロジやトラフィックデータセット、および検知精度・配置計算時間の定量数値の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific network topologies, datasets, or quantitative detection and runtime metrics.",
+    "abstractJa": "プログラマブルデータプレーン（PDP）およびネットワーク内計算（INC）パラダイムの台頭は、高度な処理タスクを実行可能なネットワーク機器（スイッチ、ネットワークインタフェースカードなど）の開発への道を開いている。これにより、ユーザーおよびネットワークサービスを支援するために、機械学習を含むさまざまな種類のアルゴリズムをネットワーク内部で直接実行することが可能となる。特に本論文では、完全分散型の侵入検知システム（IDS）または侵入防止システム（IPS）を実装することを目的とした、ネットワーク内学習モデルの展開を掘り下げる。具体的には、機器の通常動作に過度な負担をかけることなく完全なネットワークセキュリティを確保するため、データプレーン機器間でIDS/IPSのワークロードを最適に分散させるモデルを提案する。さらに、数理モデルによって与えられる厳密解に必要な長い計算時間を短縮するためのメタヒューリスティックアプローチを提案し、その性能を評価する。実施した分析および得られた結果は、関与するネットワーク機器への追加ワークロードを最小限に抑えながら、サイバー攻撃に対する第一線の防御として効果的かつ自律的に機能するインテリジェントデータプレーンの構築に向けた、提案新アプローチの大きな可能性を実証している。",
+    "nextReads": [
+      {
+        "label": "In-Network Machine Learning for Programmable Data Planes: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "IIsy: Practical In-Network Classification Using Programmable Switches (2020)",
+        "id": null
+      },
+      {
+        "label": "Distributed Intrusion Detection in P4 Programmable Networks (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2412.00085v1": {
+    "titleJa": "ノイズ環境下における転がり軸受故障診断のための残差アテンション単一ヘッドVision Transformerネットワーク",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "RA-SHViT-Net",
+    "datasets": [
+      "Case Western Reserve University",
+      "Paderborn University"
+    ],
+    "what": "高速・高温など過酷な運転条件下のノイズ環境における転がり軸受の故障診断に向けて、FFTで周波数領域に変換した振動信号を処理する残差アテンション単一ヘッドVision Transformerネットワーク（RA-SHViT-Net）を提案している。",
+    "whatEn": "This paper proposes the Residual Attention Single-Head Vision Transformer Network (RA-SHViT-Net) for rolling bearing fault diagnosis in noisy environments using FFT-transformed vibration signals.",
+    "novel": "著者は、計算効率と予測精度のバランスをとるSingle-Head Vision Transformer（SHViT）と、チャネル・空間アテンションを統合したAdaptive Hybrid Attention Block（AHAB）、深さ方向畳み込み、残差FFNを組み合わせ、勾配消失を抑えつつ頑健な特徴抽出を実現した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating a Single-Head Vision Transformer (SHViT), an Adaptive Hybrid Attention Block (AHAB) combining channel and spatial attention, depthwise convolution, and residual FFNs for robust noisy bearing fault diagnosis.",
+    "method": "振動信号を高速フーリエ変換（FFT）で時間領域から周波数領域へ変換し、深さ方向畳み込み・単一ヘッド自己注意・Res-FFN・チャネルおよび空間アテンションを統合するAHABで構成されたRA-SHViT-Netへ入力して特徴抽出と故障分類を行う。",
+    "methodEn": "Vibration signals are converted to the frequency domain via FFT and processed by RA-SHViT-Net, combining Depthwise Convolution, Single-Head Self-Attention, Residual FFNs, and Adaptive Hybrid Attention Blocks (AHAB).",
+    "validation": "Case Western Reserve UniversityおよびPaderborn Universityデータセットでの評価とアブレーション研究により、複雑でノイズの多い環境における高い正解率・頑健性と各モジュールの寄与を検証したと報告している。",
+    "validationEn": "Evaluations and ablation studies on the Case Western Reserve University and Paderborn University datasets demonstrate high accuracy, noise robustness, and the contribution of each module.",
+    "discussion": "アブストラクトには具体的な制約事項、具体的な精度・SNR水準の数値、およびクロスドメイン／未知負荷条件での汎化検証の有無についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, exact accuracy percentages or noise SNR levels, or whether cross-condition generalization was tested.",
+    "abstractJa": "転がり軸受は産業機械において極めて重要な役割を果たし、設備の性能・耐久性・安全性に直接影響を及ぼす。しかし、高速回転や高温といった過酷な運転条件は軸受の不具合を引き起こすことが多く、停止時間、経済的損失、および安全上の危険につながる。本論文では、転がり軸受の故障診断のための残差アテンション単一ヘッドVision Transformerネットワーク（RA-SHViT-Net）を提案する。振動信号はRA-SHViT-Netで処理される前に、高速フーリエ変換（FFT）を用いて時間領域から周波数領域へと変換される。本モデルはSingle-Head Vision Transformer（SHViT）を採用して局所的特徴と大域的特徴の双方を捉え、計算効率と予測精度のバランスをとっている。特徴抽出を強化するため、Adaptive Hybrid Attention Block（AHAB）はチャネルアテンション機構と空間アテンション機構を統合している。ネットワークアーキテクチャは深さ方向畳み込み（Depthwise Convolution）、単一ヘッド自己注意（Single-Head Self-Attention）、残差フィードフォワードネットワーク（Res-FFN）、およびAHABモジュールを含み、頑健な特徴表現を保証するとともに勾配消失問題を軽減する。Case Western Reserve UniversityおよびPaderborn Universityデータセットでの評価により、複雑でノイズの多い環境におけるRA-SHViT-Netの優れた精度と頑健性が実証された。アブレーション研究によって個々の構成要素の寄与がさらに検証され、産業環境における効率的な保守戦略を促進する早期故障検出・分類のための有効なツールとしてRA-SHViT-Netが確立された。",
+    "nextReads": [
+      {
+        "label": "SHViT: Single-Head Vision Transformer with Memory Efficient Macro Design (2024)",
+        "id": null
+      },
+      {
+        "label": "A Benchmark Study on Bearing Fault Diagnosis Using Deep Learning on CWRU and Paderborn Datasets (2022)",
+        "id": null
+      },
+      {
+        "label": "Vision Transformers for Machinery Fault Diagnosis: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2411.17838v1": {
+    "titleJa": "KASBA：極めて高速かつ高精度な時系列クラスタリング",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "時系列クラスタリング",
+    "taskEn": "Time Series Clustering",
+    "proposedMethod": "KASBA",
+    "datasets": [],
+    "what": "異常検知やセグメンテーション・分類の前処理やサブルーチンにも用いられる時系列クラスタリング（TSCL）において、高いベンチマーク精度と高速な実行時間の両立を実現する新しいk-means型クラスタリングアルゴリズムKASBAを提案している。",
+    "whatEn": "This paper presents KASBA, a fast and accurate k-means time series clustering (TSCL) algorithm based on Move-Split-Merge (MSM) elastic distance and stochastic subgradient barycentre averaging, applicable as a subroutine for anomaly detection and segmentation.",
+    "novel": "著者は、全段階でMSM弾性距離を用い、ランダム化確率的劣勾配降下法による重心計算、クラスタリング各段階の連結による収束加速、およびMSMの距離公理性を利用した距離計算の大幅削減を組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining Move-Split-Merge (MSM) elastic distance across all stages, randomized stochastic subgradient descent for barycentre centroids, linked stages for faster convergence, and metric-property pruning to skip distance calculations.",
+    "method": "Move-Split-Merge（MSM）距離をすべてのクラスタリング段階で使用し、確率的劣勾配降下法で重心を求め、段階間を連結して収束を早めるとともにMSMの距離公理（三角不等式等）を用いて距離計算を大幅に省略する。",
+    "methodEn": "KASBA performs k-means clustering using the Move-Split-Merge (MSM) elastic distance, computes barycentre centroids via randomized stochastic subgradient descent, links clustering stages, and exploits metric properties of MSM to prune distance computations.",
+    "validation": "広範な実験により、より高速な既存最先端クラスタリング手法よりも大幅に優れたクラスタリング品質を達成しつつ、最も高精度なk-means代替手法と比較して実行時間を桁違いに改善したと報告している。",
+    "validationEn": "Extensive experiments demonstrate significantly better clustering quality than faster state-of-the-art clusterers while offering orders-of-magnitude runtime speedup over top-performing k-means alternatives.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したベンチマークデータセット群（UCR等）の名称、および異常検知タスク単体での直接評価結果の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark suite names, or direct empirical results on downstream anomaly detection tasks.",
+    "abstractJa": "時系列データは数多くの領域でますます普及しており、時系列機械学習技術への需要の高まりを牽引している。これらの中で、時系列クラスタリング（TSCL）は最も人気のある機械学習タスクの一つとして際立っている。TSCLは強力な探索的解析ツールとして機能するだけでなく、異常検知、セグメンテーション、および分類を含むさまざまなタスクの前処理ステップやサブルーチンとしても採用されている。最も一般的なTSCLアルゴリズムは、実行時間の面で高速であるもののベンチマーク問題での性能が低いか、あるいはベンチマークでは高性能であるもののスケーラビリティに乏しいかのいずれかである。我々は新しいTSCLアルゴリズムである、k-means（K）accelerated（A）Stochastic subgradient（S）Barycentre（B）Average（A）（KASBA）クラスタリングアルゴリズムを提案する。KASBAは、クラスタリングの全段階でMove-Split-Merge（MSM）弾性距離を使用し、重心を求めるためにランダム化確率的劣勾配降下法を適用し、収束を加速するためにクラスタリングの各段階を連結し、そして距離計算の大部分を回避するためにMSM距離の距離空間としての性質を活用するk-meansクラスタリングアルゴリズムである。これは実世界のTSCLアプリケーション向けに設計された汎用的かつスケーラブルなクラスタラであり、実務者が実行時間とクラスタリング性能のバランスを調整することを可能にする。広範な実験を通じて、KASBAはより高速な最先端クラスタラよりも大幅に優れたクラスタリングを生成し、最も性能の高いk-means代替手法と比較して実行時間において桁違いの改善をもたらすことを実証する。",
+    "nextReads": [
+      {
+        "label": "The Move-Split-Merge Metric for Time Series (2013)",
+        "id": null
+      },
+      {
+        "label": "Time Series Clustering with Elastic Distances: A Comprehensive Benchmark (2023)",
+        "id": null
+      },
+      {
+        "label": "Matrix Profile and Subsequence Clustering for Time Series Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2411.17528v1": {
+    "titleJa": "進化するマルコフ連鎖：データストリームからの教師なしモード発見および認識",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "状態監視",
+    "taskEn": "Condition Monitoring",
+    "proposedMethod": "EMC",
+    "datasets": [],
+    "what": "未知の高次モード間を予測不能に切り替わる実世界データストリームの挙動変化を追跡するため、追跡ウィンドウに依存せずオンラインで遷移確率を追跡しモード発見・切替検知を行うEvolving Markov chains（EMC）を提案している。",
+    "whatEn": "This paper proposes Evolving Markov chains (EMCs), an online unsupervised method that adaptively tracks transition probabilities, discovers unknown modes, and detects mode switches in streaming time series without relying on sliding tracking windows.",
+    "novel": "著者は、従来手法と異なり任意次数のマルコフ連鎖を扱い、追跡ウィンドウに依存せず確率テンソルの関連領域のみを更新する幾何収束性の更新スキームを備えたEMCを提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in formulating arbitrary-order EMCs that operate without tracking windows by updating only relevant regions of the probability tensor with geometric convergence of expected estimates.",
+    "method": "オンラインデータストリームに対して、追跡ウィンドウを用いずに確率テンソルの該当領域のみを逐次更新することで任意次数の遷移確率を適応的に追跡し、教師なしで高次モードの自動発見とモード切り替わりの検知を行う。",
+    "methodEn": "EMCs incrementally update only relevant entries of an arbitrary-order probability tensor without sliding windows, enabling online adaptive tracking of transition probabilities, automatic mode discovery, and mode-switch detection.",
+    "validation": "合成データおよび実世界応用（人間の行動認識、電動機の状態監視、脳波EEG計測からの開眼・閉眼状態認識）で評価し、多様なリアルタイムプロセスを追跡・モデル化する汎用性と可能性を示したと報告している。",
+    "validationEn": "Evaluated on synthetic data and real-world applications in human activity recognition, electric motor condition monitoring, and EEG eye-state recognition, demonstrating versatility in tracking live processes.",
+    "discussion": "アブストラクトには具体的な制約事項、使用データセットの名称、および状態監視やモード切替検知の定量的な精度・遅延数値の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, dataset names, or quantitative accuracy and detection-delay metrics.",
+    "abstractJa": "マルコフ連鎖は、時間的依存関係を持つプロセスをモデル化するためのシンプルかつ強力な数学的構造である。マルコフ連鎖は一般に定常データ、すなわち観測や状態間の固定された遷移確率を仮定する。しかし、行動追跡、生体時系列、あるいは産業監視といった文脈における生の実世界プロセスは、時間とともに挙動を切り替えることが多い。このような挙動の切り替えは、より高次の「モード」（例：走行、歩行など）間の遷移としてモデル化できる。しかし、すべてのモードが事前に既知であるとは限らず、しばしば大きく異なる遷移確率を示し、予測不能に切り替わることがある。そこで、生の実世界プロセスの挙動変化を追跡するため、本研究ではEvolving Markov chains（EMC）を構築するオンラインかつ効率的な手法を提案する。EMCは遷移確率を適応的に追跡し、モードを自動的に発見し、モードの切り替わりをオンライン方式で検知する。先行研究とは対照的に、EMCは任意の次数を持ち、提案された更新スキームは追跡ウィンドウに依存せず、確率テンソルの関連領域のみを更新し、期待推定値の幾何収束性を有する。合成データならびに人間の行動認識、電動機の状態監視、および脳波（EEG）計測からの開眼・閉眼状態認識という実世界応用における評価は、本アプローチの汎用性を示すとともに、生の実世界プロセスを効率的に追跡・モデル化・理解するEMCの可能性を示唆している。",
+    "nextReads": [
+      {
+        "label": "Online Change Point Detection in Streaming Time Series (2021)",
+        "id": null
+      },
+      {
+        "label": "Hidden Markov Models for Industrial Condition Monitoring (2020)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Regime Switching Detection in Non-Stationary Data Streams (2022)",
+        "id": null
+      }
+    ]
+  }
+}

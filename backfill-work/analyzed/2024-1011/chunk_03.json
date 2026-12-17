@@ -1,0 +1,280 @@
+{
+  "2410.04703v1": {
+    "titleJa": "ニューラル・フーリエ・モデリング：時系列解析のための極めてコンパクトなアプローチ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Time-Series Analysis & Anomaly Detection",
+    "proposedMethod": "NFM",
+    "datasets": [],
+    "what": "時系列データを時間領域ではなくフーリエ領域で完全かつ直接的にモデル化し、異常検知・予測・分類を極めて少ないパラメータ（4万未満）で行う手法NFMを提案する。",
+    "whatEn": "This paper introduces Neural Fourier Modelling (NFM), a compact framework (<40K parameters) that models time-series data directly in the Fourier domain for forecasting, anomaly detection, and classification.",
+    "novel": "著者らは、フーリエ変換の連続関数表現能力とリサンプリング・時間幅拡張の性質を周波数外挿・補間として再解釈し、学習可能周波数トークン（LFT）と陰的ニューラル・フーリエ・フィルタ（INFF）を導入することで、テスト時の未知サンプリングレートにも対応し40Kパラメータ未満で最先端性能を達成したと主張している。",
+    "novelEn": "The authors claim that reinterpreting Fourier-domain manipulation as frequency extrapolation and interpolation via Learnable Frequency Tokens (LFT) and Implicit Neural Fourier Filters (INFF) achieves state-of-the-art performance across unseen test sampling rates with fewer than 40K parameters.",
+    "method": "有限長時系列をフーリエ領域の連続時間関数として直接モデル化し、スペクトル事前知識による柔軟な周波数拡張を担うLearnable Frequency Tokens（LFT）と周波数表現を変調するImplicit Neural Fourier Filters（INFF）を組み合わせる。",
+    "methodEn": "NFM models finite time series directly as continuous functions in the Fourier domain using Learnable Frequency Tokens (LFT) for spectral-prior frequency extension and Implicit Neural Fourier Filters (INFF) for modulating frequency representations.",
+    "validation": "予測、異常検知、分類を含む幅広いタスク（長さ100〜16K、テスト時の未知サンプリングレート環境を含む）での広範な実験において、各タスク40Kパラメータ未満で最先端性能を達成したと報告している。",
+    "validationEn": "Extensive experiments across forecasting, anomaly detection, and classification (lengths 100 to 16K, including unseen test-time sampling rates) report state-of-the-art performance with under 40K parameters per task.",
+    "discussion": "アブストラクトには異常検知タスク単体の使用データセット名や具体的なF1／AUC数値、学習条件および制約事項の詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify dataset names, standalone anomaly detection scores, training label setups, or explicit limitations.",
+    "abstractJa": "ニューラル時系列解析は伝統的に時間領域でのデータモデリングに焦点を当てており、一部では補助的なスペクトル特徴量として等価なフーリエ領域表現を組み込むアプローチがとられてきた。本研究では主眼を周波数表現へと移し、時系列データを完全かつ直接的にフーリエ領域でモデル化する。我々は、時系列解析のためのコンパクトでありながら強力な解決策であるニューラル・フーリエ・モデリング（Neural Fourier Modelling: NFM）を導入する。NFMはフーリエ変換（FT）の2つの重要特性に根ざしている：（i）有限長時系列を関数空間内の連続時間要素として扱い、フーリエ領域の関数としてモデル化できる能力、および（ii）フーリエ領域内でのデータ操作（リサンプリングや時間スパン拡張など）の能力である。我々はフーリエ領域でのデータ操作を周波数の外挿と補間として再解釈し、様々なタスクに適用可能なNFMの中核的学習機構として組み込む。スペクトル事前知識を伴う柔軟な周波数拡張と周波数表現の効果的な変調を支援するため、Learnable Frequency Tokens（LFT）およびImplicit Neural Fourier Filters（INFF）という2つの学習モジュールを提案する。これらのモジュールにより、フーリエ領域におけるコンパクトで表現力豊かなモデリングが可能となる。広範な実験により、テスト時に未知のサンプリングレートを伴う困難な時系列シナリオを含め、幅広いタスク（予測、異常検知、分類）においてNFMが最先端性能を達成することが実証された。さらにNFMは極めてコンパクトであり、長さ100から16Kにわたる時系列に対して各タスクで4万個未満のパラメータしか必要としない。",
+    "nextReads": [
+      {
+        "label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis (2023)",
+        "id": "2210.02186"
+      },
+      {
+        "label": "FITS: Modeling Time Series with 10k Parameters (2024)",
+        "id": "2307.03756"
+      },
+      {
+        "label": "Fourier Neural Operator for Parametric Partial Differential Equations (2021)",
+        "id": "2010.08895"
+      }
+    ]
+  },
+  "2410.04525v2": {
+    "titleJa": "相対角度を用いた分布外検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "ImageNet"
+    ],
+    "what": "分布内（ID）特徴量の平均から見た特徴表現と決定境界の間の「相対角度」を新たな尺度として用いる、スケール不変な分布外検知（OOD検知）手法を提案する。",
+    "whatEn": "This work proposes a scale-invariant OOD detection metric based on the relative angles between feature representations and decision boundaries as viewed from the mean of in-distribution (ID) features.",
+    "novel": "著者らは、ID統計情報を十分に活用できていなかった従来の距離ベースOOD手法（k-NNや決定境界距離）に対し、ID特徴平均を基準とした相対角度がIDとOODの強力な識別要因となることを示し、スケール不変性により単純加算でのアンサンブルも可能であると主張している。",
+    "novelEn": "The authors claim that unlike feature-distance methods that overlook ID statistics, angles between features and decision boundaries relative to the ID feature mean strongly discriminate ID from OOD data and enable simple score-summation ensembling via scale invariance.",
+    "method": "分布内（ID）学習特徴量の平均点を原点として、テストサンプルの特徴表現と各決定境界との間の相対角度を算出しOODスコアとする。スコアのスケール不変性を活かして複数モデルのスコア単純加算によるアンサンブルも行う。",
+    "methodEn": "Viewed from the mean of ID features, the method computes the relative angles between test feature representations and decision boundaries as an OOD score, leveraging scale invariance for simple additive score ensembling.",
+    "validation": "9種類のImageNet事前学習モデルで評価し、9モデル中5モデルで最小FPRを達成して全体平均FPRで最良、全モデルで安定してトップ3以内に入り、さらにResNet SCLやCLIPといった対照表現モデルでも高い性能を示したと報告している。",
+    "validationEn": "Evaluated across nine ImageNet-pretrained models, the method achieves the lowest FPR on 5 of 9 models, best overall average FPR, top-3 consistency across all models, and strong results with ResNet SCL and CLIP.",
+    "discussion": "アブストラクトには使用した具体的なOODテストデータセット名やAUROC値、および学習済み分類器の決定境界を前提とする場合の制約は明記されていない。",
+    "discussionEn": "The abstract does not list the specific OOD test datasets, AUROC figures, or limitations when decision boundaries are unavailable or non-linear.",
+    "abstractJa": "実世界の応用に展開された深層学習システムは、分布内（ID）とは異なるデータに遭遇することが多い。信頼性の高いモデルは、この分布外（OOD）設定において判定を棄権するのが理想的である。既存の最先端手法は主にk近傍や決定境界までの距離などの特徴距離に焦点を当てており、分布内統計情報を見落とすか非効果的にしか利用していない。本研究では、分布内構造に対して相対的に計算される新たな角度ベースのOOD検知尺度を提案する。分布内特徴量の平均から見た特徴表現と決定境界との間の角度が、IDデータとOODデータの効果的な識別要因として機能することを実証する。我々の手法を9つのImageNet事前学習済みモデルで評価した。提案アプローチは9つのImageNetモデルのうち5つで最小のFPRを達成し、全体で最良の平均FPRを得るとともに、評価したすべてのモデルで一貫してトップ3にランクインした。さらに、ResNet SCLやCLIPアーキテクチャにおいて高い性能を示すことで対照表現の利点を強調する。最後に、我々のスコアのスケール不変性により、単純なスコア加算によるアンサンブル戦略が可能になることを実証する。コードは https://github.com/berkerdemirel/ORA-OOD-Detection-with-Relative-Angles で公開されている。",
+    "nextReads": [
+      {
+        "label": "Fast Decision Boundary based Out-of-Distribution Detector (2023)",
+        "id": "2312.11536v2"
+      },
+      {
+        "label": "Out-of-Distribution Detection with Deep Nearest Neighbors (KNN, 2022)",
+        "id": "2204.06507"
+      },
+      {
+        "label": "ViM: Out-Of-Distribution with Virtual-logit Matching (2022)",
+        "id": "2203.10807"
+      }
+    ]
+  },
+  "2410.04462v1": {
+    "titleJa": "テンソルトレインによる点群圧縮と効率的な近似最近傍探索",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection & ANN Search",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "大規模ベクトルデータベースにおける高速な近似最近傍（ANN）探索および分布外検知（OOD検知）を実現するため、Sliced Wasserstein等の密度推定損失で学習するテンソルトレイン（TT）低ランク分解を用いた点群圧縮手法を提案する。",
+    "whatEn": "This paper introduces a tensor-train (TT) low-rank decomposition trained with density estimation losses such as Sliced Wasserstein to compress vector point clouds and enable fast hierarchical approximate nearest-neighbor search and OOD detection.",
+    "novel": "著者らは、TT分解に確率的解釈を与えてSliced Wassersteinなどの密度推定損失で学習することで頑健な点群圧縮を実現し、さらにTT点群に内在する階層構造を明らかにすることで効率的なANN探索とOOD検知を可能にしたと主張している。",
+    "novelEn": "The authors claim that giving TT decompositions a probabilistic interpretation trained via density estimation losses (e.g., Sliced Wasserstein) yields robust point-cloud compression and exposes an inherent hierarchical structure for fast ANN search and OOD detection.",
+    "method": "Sliced Wassersteinなどの密度推定損失を用いてテンソルトレイン（TT）低ランク分解を学習してベクトル点群を確率的に圧縮表現し、TT構造に内在する階層性を活用して近似最近傍探索とOOD検知を行う。",
+    "methodEn": "TT low-rank decompositions are trained with density-estimation losses like Sliced Wasserstein to compress vector point clouds probabilistically, leveraging the resulting hierarchical structure for ANN search and OOD detection.",
+    "validation": "分布外検知（OOD検知）問題や近似最近傍（ANN）探索タスクを含む多様なシナリオで既存手法と包括的に比較し、有効性を実証したと報告している。",
+    "validationEn": "Comprehensive comparisons with existing methods across scenarios including OOD detection and approximate nearest-neighbor search are reported to demonstrate effectiveness.",
+    "discussion": "アブストラクトには使用したベンチマークデータセット名、圧縮率・検索速度・OOD精度の具体値、およびTTランク選択や高次元での近似誤差などの制約事項は記載されていない。",
+    "discussionEn": "The abstract does not list dataset names, compression/recall/OOD metrics, or limitations regarding TT rank selection.",
+    "abstractJa": "大規模ベクトルデータベースにおける最近傍探索は、様々な機械学習応用にとって極めて重要である。本論文では、テンソルトレイン（TT）低ランクテンソル分解を用いて点群を効率的に表現し、高速な近似最近傍探索を可能にする新たな手法を導入する。確率的解釈を提案し、Sliced Wassersteinのような密度推定損失を利用してTT分解を学習させることで、頑健な点群圧縮を実現する。TT点群内に内在する階層構造を明らかにし、それにより効率的な近似最近傍探索を促進する。本論文では手法の詳細な洞察を提供し、既存手法との包括的な比較を行う。分布外（OOD）検知問題や近似最近傍（ANN）探索タスクを含む様々なシナリオにおいてその有効性を実証する。",
+    "nextReads": [
+      {
+        "label": "Tensor-Train Decomposition (Oseledets, 2011)",
+        "id": null
+      },
+      {
+        "label": "Out-of-Distribution Detection with Deep Nearest Neighbors (KNN, 2022)",
+        "id": "2204.06507"
+      },
+      {
+        "label": "Sliced Wasserstein Flows / Density Estimation for High-Dimensional Data",
+        "id": null
+      }
+    ]
+  },
+  "2410.04440v1": {
+    "titleJa": "Vision Transformerを用いた金属表面欠陥の自動検出",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "金属製造工程における目視検査のコストを削減するため、Vision Transformer（ViT）を特徴抽出器とし、欠陥の分類と局在化の2経路に分岐する金属表面欠陥の自動検出モデルを提案する。",
+    "whatEn": "This study develops a Vision Transformer (ViT)-based model with dual classification and localization branches for automated metal surface defect detection in manufacturing.",
+    "novel": "著者らは、ViTによる特徴抽出を共有し分類ブランチと回帰ベースの局在化ブランチ（MSE・MAE最小化）へ分岐する構成により、金属表面欠陥の自動分類と位置特定の双方を効率的に実現したと報告している。",
+    "novelEn": "The authors apply a two-branch Vision Transformer architecture to jointly perform metal surface defect classification and localization (minimizing MSE and MAE) for automated industrial inspection.",
+    "method": "Vision Transformer（ViT）で画像特徴を抽出した後、欠陥クラスを識別する分類経路と、MSEおよびMAEを最小化して欠陥位置を特定する局在化経路の2つに分岐して学習・推論する。",
+    "methodEn": "A Vision Transformer extracts visual features and splits into two branches: one for defect classification and one for defect localization trained to minimize MSE and MAE.",
+    "validation": "実験結果により、自動欠陥検出プロセスへの適用可能性、業務効率の向上、金属製造におけるエラー削減が示されたと述べているが、具体的データセット名や精度・誤差値はアブストラクトに記載されていない。",
+    "validationEn": "Experimental results are reported to show suitability for automated defect detection, though specific dataset names and numerical accuracy/MSE/MAE scores are omitted from the abstract.",
+    "discussion": "アブストラクトには使用データセット、比較ベースライン（CNN等）、具体的定量指標、および学習データ量や微細欠陥に対する制約の記載はない。",
+    "discussionEn": "The abstract does not report dataset details, baseline comparisons, numerical metrics, or explicit limitations.",
+    "abstractJa": "金属製造では欠陥製品が生産されることが多く、運用上の課題につながっている。従来の手作業による検査は時間とリソースを要するため、自動化された解決策が求められている。本研究では深層学習技術を活用し、Vision Transformer（ViT）を用いて金属表面の欠陥を検出するモデルを開発する。提案モデルは、特徴抽出にViTを用いた欠陥の分類および局在化に焦点を当てている。アーキテクチャは分類と局在化の2つの経路に分岐する。モデルは高い分類精度に到達しつつ、局在化プロセスにおいては平均二乗誤差（MSE）および平均絶対誤差（MAE）を可能な限り低く抑える必要がある。実験結果は、本手法が自動欠陥検出プロセスに活用でき、金属製造における運用効率を向上させエラーを削減できることを示している。",
+    "nextReads": [
+      {
+        "label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT, 2021)",
+        "id": "2010.11929"
+      },
+      {
+        "label": "NEU Surface Defect Database for Hot-Rolled Steel Strips",
+        "id": null
+      },
+      {
+        "label": "Vision Transformer-Based Surface Defect Detection in Industrial Manufacturing",
+        "id": null
+      }
+    ]
+  },
+  "2410.04386v1": {
+    "titleJa": "データ分布評価（Data Distribution Valuation）",
+    "domain": "general",
+    "setting": null,
+    "task": "データ評価",
+    "taskEn": "Data Distribution Valuation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "データマーケットプレイス等で複数ベンダーの少ないプレビューサンプルのみから各ベンダーのデータ分布の価値を比較・評価するため、最大平均差異（MMD）に基づくデータ分布評価手法を提案する。",
+    "whatEn": "This paper proposes a maximum mean discrepancy (MMD)-based data distribution valuation method under Huber heterogeneity to evaluate and compare vendor data distributions from small preview samples, validated on tasks including network intrusion and credit card fraud detection.",
+    "novel": "著者らは、離散的な個別データセットのみを評価する従来のデータ評価手法に対し、背後にあるデータ分布自体の価値を少数のサンプルから評価する定式化をHuberの異質性モデルの下で与え、理論的に裏付けられたサンプル効率の高いMMDベースの評価方策を示したと主張している。",
+    "novelEn": "Unlike prior discrete-dataset valuation methods, the authors formalize valuing the underlying data distribution from small preview samples under a Huber heterogeneity model and propose a sample-efficient MMD-based valuation policy.",
+    "method": "ベンダー間のデータ異質性をHuberモデルで特徴付けた上で、プレビューサンプルから最大平均差異（MMD）を用いてベンダーのデータ分布の価値を比較・選定する理論的枠組みを構築する。",
+    "methodEn": "Under a Huber characterization of vendor data heterogeneity, the method uses maximum mean discrepancy (MMD) over preview samples to value and select the most useful vendor data distributions.",
+    "validation": "ネットワーク侵入検知やクレジットカード不正検知を含む複数の実世界データセットおよび分類・回帰タスクにおいて、既存ベースラインよりもサンプル効率よく有用なデータ分布を特定できることを実証したと報告している。",
+    "validationEn": "Empirical evaluations on real-world datasets—including network intrusion detection and credit card fraud detection—report sample-efficient identification of valuable data distributions over existing baselines.",
+    "discussion": "アブストラクトには使用した具体データセット名、比較数値、カーネル選択やサンプル数依存性に関する制約の詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify exact dataset names, numerical valuation scores, or limitations such as kernel sensitivity in MMD.",
+    "abstractJa": "データ評価（data valuation）は、データマーケットプレイスにおける価格設定などの応用のためにデータの価値を定量的に評価する技術群である。既存のデータ評価手法は、離散的なデータセットに対して価値を定義している。しかし多くのユースケースでは、ユーザーはデータセットの価値だけでなく、そのデータセットがサンプリングされた背後の分布の価値に関心を持つ。例えば、複数のベンダーからデータを購入するかどうかを評価しようとする買い手を考える。買い手は各ベンダーから少量のプレビューサンプルのみを観察（および比較）し、どのベンダーのデータ分布が買い手にとって最も有用で、購入すべきかを決定する。中核となる問いは、サンプルからデータ分布の価値をどのように比較すべきかという点である。ベンダー間のデータ異質性に対するHuberの特徴付けの下で、我々はサンプルからデータ分布を比較するための理論的に根拠のある実行可能な方策を可能にする、最大平均差異（MMD）ベースの評価手法を提案する。複数の実世界データセット（例：ネットワーク侵入検知、クレジットカード不正検知）および下流応用（分類、回帰）において、提案手法がいくつかの既存ベースラインと比較してサンプル効率が高く、価値あるデータ分布の特定に有効であることを実証的に示す。",
+    "nextReads": [
+      {
+        "label": "Data Shapley: Equitable Valuation of Data for Machine Learning (2019)",
+        "id": "1904.02868"
+      },
+      {
+        "label": "A Kernel Two-Sample Test (MMD, Gretton et al., 2012)",
+        "id": null
+      },
+      {
+        "label": "Distributional Data Valuation in Data Marketplaces",
+        "id": null
+      }
+    ]
+  },
+  "2410.04322v1": {
+    "titleJa": "RLExplorerによる深層強化学習プログラムのデバッグに向けて",
+    "domain": "structured",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "RLExplorer",
+    "datasets": [
+      "Stack Overflow"
+    ],
+    "what": "明示的なエラーメッセージを出さずに想定外の挙動を起こす深層強化学習（DRL）ソフトウェアの不具合を検知・診断するため、学習トレースを監視する初のDRL向け故障診断手法RLExplorerを提案する。",
+    "whatEn": "This paper proposes RLExplorer, a fault diagnosis tool for deep reinforcement learning (DRL) programs that monitors training traces and diagnoses DRL-specific faults based on learning dynamics properties.",
+    "novel": "著者らは、従来ソフトウェアと異なりサイレントに異常挙動を示すDRLシステムに対し、学習ダイナミクスの特性に基づく診断ルーチンでトレースを自動監視し、理論概念や推奨対策を含む警告を出力する初のDRL特化型故障診断アプローチを構築したと主張している。",
+    "novelEn": "The authors claim RLExplorer is the first automated fault diagnosis approach tailored to DRL systems, logging diagnostic warnings with theoretical context and potential fixes from training traces.",
+    "method": "DRLプログラムの学習トレースを自動監視し、強化学習の学習ダイナミクス特性に基づく診断ルーチンを実行してDRL固有の故障発生を検知し、原因・推奨プラクティス・解決策のヒントを警告ログとして出力する。",
+    "methodEn": "RLExplorer automatically monitors DRL training traces, executes diagnosis routines grounded in DRL learning dynamics properties, and logs structured diagnostic warnings with recommended remedies.",
+    "validation": "Stack Overflow由来の実故障DRLサンプル評価で83%のケースにおいて実故障を効果的に診断し、さらに15名のDRL専門家・開発者による評価で手動デバッグの3.6倍の欠陥を特定し容易に統合できることを確認したと報告している。",
+    "validationEn": "Evaluations report diagnosing real faults in 83% of faulty Stack Overflow DRL samples, and a study with 15 DRL experts/developers found 3.6x more defects than manual debugging with easy integration.",
+    "discussion": "アブストラクトには診断に失敗した残り17%の故障タイプの傾向、監視・診断の実行時オーバーヘッド、および対応DRLアルゴリズムの範囲などの制約は記載されていない。",
+    "discussionEn": "The abstract does not detail the 17% of Stack Overflow cases not diagnosed, runtime overhead, or supported DRL algorithm families.",
+    "abstractJa": "深層強化学習（DRL）は、ロボティクス、コンピュータゲーム、推薦システムなどの多様な領域で成功を収めている。しかし、他のあらゆるソフトウェアシステムと同様に、DRLベースのソフトウェアシステムもデバッグおよび診断に特有の課題をもたらす故障の影響を受けやすい。これらの故障は、明示的な失敗やエラーメッセージを出さずに予期しない挙動を引き起こすことが多く、デバッグを困難かつ時間のかかるものにする。したがって、開発者の負担を軽減するためには、DRLシステムの監視と診断を自動化することが極めて重要である。本論文では、DRLベースソフトウェアシステムのための初の故障診断アプローチであるRLExplorerを提案する。RLExplorerは学習トレースを自動的に監視し、DRLの学習ダイナミクス特性に基づく診断ルーチンを実行してDRL固有の故障の発生を検知する。そして、特定された故障に対する理論的概念、推奨プラクティス、および潜在的解決策を網羅する警告として診断結果をログに出力する。我々はRLExplorerを評価するため2組の検証を実施した。Stack Overflowから収集した故障DRLサンプルに対する第1の評価では、本アプローチが83%のケースで実際の故障を効果的に診断できることが明らかになった。15名のDRL専門家／開発者を対象とした第2の評価では、（1）RLExplorerが手動デバッグの3.6倍の欠陥を特定できること、および（2）RLExplorerがDRLアプリケーションへ容易に統合できることが示された。",
+    "nextReads": [
+      {
+        "label": "The Deep Learning Compiler and Training Bug Taxonomy / DeepDiagnosis (2022)",
+        "id": null
+      },
+      {
+        "label": "An Empirical Study on Bugs in Reinforcement Learning Programs",
+        "id": null
+      },
+      {
+        "label": "Automated Fault Localization and Repair for Deep Neural Networks",
+        "id": null
+      }
+    ]
+  },
+  "2410.04289v1": {
+    "titleJa": "実環境における自己教師あり異常検知：結合埋め込み手法の優位性",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Sewer-ML"
+    ],
+    "what": "下水道インフラ画像データセットSewer-MLを用い、クラス不均衡下の実環境における視覚的異常検知に対して複数の自己教師あり学習（SSL）手法を体系的に比較評価する。",
+    "whatEn": "This paper provides an empirical evaluation of self-supervised learning (SSL) frameworks (BYOL, Barlow Twins, SimCLR, DINO, MAE) on the Sewer-ML infrastructure inspection dataset under varying class imbalance.",
+    "novel": "著者らは、250実験による厳密な評価から、（1）SimCLRやBarlow Twinsなどの結合埋め込み（joint-embedding）手法がクラス不均衡下でMAE等の再構成手法より優れること、（2）バックボーン構造よりSSL手法選択の方が重要であること、（3）RankMe等のラベルなし表現評価指標が異常検知品質の交差検証に不十分であることを明らかにしたと主張している。",
+    "novelEn": "Across 250 experiments on Sewer-ML, the authors find that joint-embedding SSL methods (SimCLR, Barlow Twins) outperform reconstruction-based MAE under class imbalance, SSL method choice matters more than backbone architecture, and label-free metrics like RankMe fail to assess representation quality reliably.",
+    "method": "ViT-TinyやResNet-18などの軽量バックボーンを用い、BYOL、Barlow Twins、SimCLR、DINO、MAEといったSSLフレームワークを多様なクラス不均衡レベルの下で学習し、下水道欠陥・異常検知性能を比較検証する。",
+    "methodEn": "Using lightweight backbones (ViT-Tiny, ResNet-18), the authors benchmark five SSL frameworks (BYOL, Barlow Twins, SimCLR, DINO, MAE) across varying class-imbalance regimes on Sewer-ML and test label-free representation quality metrics such as RankMe.",
+    "validation": "Sewer-MLデータセット上での250実験を通じ、不均衡環境での結合埋め込み型SSLの優位性、SSL手法選定の重要性、ならびに教師ありモデルとの残存性能差やラベルなし評価指標の課題を実証したと報告している。",
+    "validationEn": "Through 250 experiments on Sewer-ML, the authors document the superiority of joint-embedding SSL over MAE under imbalance, the dominance of SSL framework choice over backbone, and a remaining performance gap relative to supervised models.",
+    "discussion": "著者ら自身が、RankMe等の現行ラベルなし表現評価手法ではラベルなし交差検証ができず、またSSLと教師ありモデルの間に依然として性能差が残っている点を明確な課題として挙げている。",
+    "discussionEn": "The authors explicitly note two limitations: existing label-free metrics like RankMe cannot reliably guide label-free cross-validation, and a performance gap remains between SSL and fully supervised models.",
+    "abstractJa": "正確な異常検知は、高コストな故障を未然に防ぎ安全性を高める視覚ベースのインフラ検査において極めて重要である。自己教師あり学習（SSL）はラベルなしデータから頑健な表現を学習する有望なアプローチを提供するが、異常検知への適用は十分に探究されていない。本論文は、下水道インフラに焦点を当て、実世界異常検知に対するSSL手法の包括的評価を提供することでこのギャップに対処する。Sewer-MLデータセットを用いて、様々なクラス不均衡水準の下でBYOL、Barlow Twins、SimCLR、DINO、およびMAEを含むSSLフレームワークにわたり、ViT-TinyやResNet-18などの軽量モデルを評価する。250の実験を通じて、これらのSSL手法の性能を厳密に評価し、頑健で包括的な検証を保証する。我々の知見は、クラス不均衡下で性能維持に苦戦するMAEのような再構成ベースのアプローチに対する、SimCLRやBarlow Twinsのような結合埋め込み（joint-embedding）手法の優位性を浮き彫りにしている。さらに、バックボーンアーキテクチャよりもSSLモデルの選択の方が重要であることを見出した。加えて、RankMeのような現行手法は表現品質を適切に評価できずラベルなしでの交差検証を実行不可能にしているため、SSL表現に対するより優れたラベルなし評価指標の必要性を強調する。SSLモデルと教師ありモデルの間には性能差が残っているものの、これらの知見は異常検知を強化するSSLの可能性を強調し、十分に開拓されていないSSL応用のこの領域における今後の研究への道を開くものである。",
+    "nextReads": [
+      {
+        "label": "Sewer-ML: A Multi-Label Sewer Defect Classification Dataset and Benchmark (2021)",
+        "id": "2103.10895"
+      },
+      {
+        "label": "RankMe: Assessing the Downstream Performance of Pretrained Self-Supervised Representations by Their Rank (2023)",
+        "id": "2210.02885"
+      },
+      {
+        "label": "Dual Attention U-Net with Feature Infusion: Pushing the Boundaries of Multiclass Defect Segmentation (2023)",
+        "id": "2312.14053v1"
+      }
+    ]
+  },
+  "2410.04154v2": {
+    "titleJa": "時系列異常検知への量子オートエンコーダの適用",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "時系列データの異常検知において、量子オートエンコーダの再構成誤差および潜在表現解析の有効性を、量子シミュレータと実量子ハードウェアの双方で検証する。",
+    "whatEn": "This paper investigates applying quantum autoencoders to time series anomaly detection using reconstruction error and latent representation analysis across quantum simulations and real quantum hardware.",
+    "novel": "著者らは、様々なアンザッツ（ansätze）を用いた実験により、量子オートエンコーダが古典的深層学習オートエンコーダと比較して60〜230倍少ないパラメータ数かつ5分の1の学習反復回数で一貫して優れた異常検知性能を示し、実量子ハードウェア上でも同等の性能を達成したと主張している。",
+    "novelEn": "The authors claim that across multiple datasets and ansätze, quantum autoencoders consistently outperform classical deep autoencoders with 60–230x fewer parameters and 5x fewer training iterations, while achieving on-par performance on real quantum hardware.",
+    "method": "多様な量子回路アンザッツで構成した量子オートエンコーダを時系列データに適用し、（1）量子オートエンコーダが生成する再構成誤差の解析と（2）潜在表現解析の2通りの手法で異常を分類する。",
+    "methodEn": "Quantum autoencoders built with various ansätze are applied to time series data, detecting anomalies via (1) reconstruction error analysis and (2) latent representation analysis.",
+    "validation": "複数データセットでのシミュレーション実験において古典深層オートエンコーダを上回る性能（パラメータ数60〜230分の1、反復回数5分の1）を示し、実量子ハードウェア実装でもシミュレータと同等の検知性能を達成したと報告している。",
+    "validationEn": "Simulated experiments across multiple datasets report outperforming classical deep autoencoders using 60–230x fewer parameters and 5x fewer iterations, and real quantum hardware runs match simulated detection performance.",
+    "discussion": "アブストラクトには使用した時系列データセット名、古典ベースラインの具体構成、数値的AUC／F1値、および実機での量子ビット数・系列長スケーリング上の制約は記載されていない。",
+    "discussionEn": "The abstract does not list the specific time series datasets, classical baseline architectures, exact AUC/F1 values, or qubit-count/sequence-length scaling limits on current quantum hardware.",
+    "abstractJa": "異常検知は、不正検知、パターン認識、医療診断など多様な分野での応用を持つ重要な問題である。古典的計算アプローチを用いたいくつかのアルゴリズムが導入されてきた。しかし、時系列データにおける異常検知問題を解くために量子コンピューティングを利用することは、ほとんど未開拓の研究分野である。本論文は、時系列異常検知への量子オートエンコーダの適用を探究する。異常を分類するための2つの主要手法：（1）量子オートエンコーダによって生成される再構成誤差の解析、および（2）潜在表現解析を調査する。様々なアンザッツ（ansätze）にわたって実施されたシミュレーション実験の結果は、量子オートエンコーダが複数のデータセットにわたり古典的な深層学習ベースのオートエンコーダを一貫して上回ることを実証している。具体的には、量子オートエンコーダは60〜230倍少ないパラメータを使用し、5分の1の学習反復回数を要するだけで優れた異常検知性能を達成する。さらに、我々の量子エンコーダを実量子ハードウェア上に実装した。実験結果は、量子オートエンコーダがシミュレーション版と同等の異常検知性能を達成することを実証している。",
+    "nextReads": [
+      {
+        "label": "Quantum Autoencoders for Efficient Compression of Quantum Data (2017)",
+        "id": "1612.02806"
+      },
+      {
+        "label": "QML-IDS: Quantum Machine Learning Intrusion Detection System (2024)",
+        "id": "2410.16308v1"
+      },
+      {
+        "label": "Benchmarking Quantum Anomaly Detection on Time-Series Sensor Data",
+        "id": null
+      }
+    ]
+  }
+}

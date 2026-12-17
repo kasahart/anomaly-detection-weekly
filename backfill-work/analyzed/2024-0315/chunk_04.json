@@ -1,0 +1,277 @@
+{
+  "2403.06495v3": {
+    "titleJa": "フューショットサンプルプロンプトを用いたインコンテキスト残差学習による汎用異常検知に向けて",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "汎用異常検知",
+    "taskEn": "Generalist Anomaly Detection",
+    "proposedMethod": "InCTRL",
+    "datasets": [],
+    "what": "対象データでの追加学習なしに、異なる応用ドメイン（工業欠陥・医用画像・自然画像のセマンティック異常）を横断して異常を検知できる汎用異常検知（GAD）モデルInCTRLを提案する。",
+    "whatEn": "Proposes InCTRL, a Generalist Anomaly Detection (GAD) model that generalizes across industrial, medical, and semantic image domains without further training on target datasets.",
+    "novel": "著者らは、手作業の異常テキストプロンプトに頼るVLM手法の限界を克服するため、少数の正常画像をサンプルプロンプトとして用い、クエリ画像との残差をインコンテキストで評価する残差学習モデルを提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in replacing handcrafted defect text prompts with few-shot normal sample prompts and learning an in-context residual model that generalizes across domains without target retraining.",
+    "method": "補助データセット上で学習し、クエリ画像とフューショットの正常サンプルプロンプトとの間の残差を全体論的に評価することで正常・異常を判別する。データセットによらず異常は正常より大きな残差を示す性質を利用して多様なドメインへそのまま汎化させる。",
+    "methodEn": "Trained on an auxiliary dataset to discriminate anomalies from normal images by holistically evaluating residuals between query images and few-shot normal sample prompts, enabling training-free transfer to new domains.",
+    "validation": "工業欠陥・医用異常・セマンティック異常を含む9つのADデータセット（one-vs-allおよびマルチクラス設定）でGADベンチマークを構築して評価し、既存の競合最先端手法を大きく上回る最高性能を達成したと報告されている。",
+    "validationEn": "Evaluated across a nine-dataset GAD benchmark covering industrial, medical, and semantic anomalies under one-vs-all and multi-class settings, where InCTRL is reported to significantly outperform state-of-the-art competitors.",
+    "discussion": "アブストラクトには使用した9つのデータセットの個別名称や定量スコアの詳細、制約事項に関する明記はない。",
+    "discussionEn": "The abstract does not list the nine specific dataset names, exact quantitative scores, or explicit limitations.",
+    "abstractJa": "本論文では、異なる応用ドメインに属する多様なデータセットに対して、対象データでの追加学習を一切行わずに異常を検知できるよう汎化する単一の検知モデルを学習することを目指す汎用異常検知（Generalist Anomaly Detection: GAD）の問題を探求する。近年のいくつかの研究は、CLIPのような大規模事前学習済み視覚言語モデル（VLM）がさまざまなデータセットの工業欠陥検知において強力な汎化能力を持つことを示しているが、それらの手法は欠陥に関する手作業のテキストプロンプトに強く依存しており、医用画像異常や自然画像におけるセマンティック異常など他の応用の異常へ汎化させることが困難である。本研究では、多様なデータセット上で即座に異常検知を行うためのサンプルプロンプトとして、フューショットの正常画像を用いてGADモデルを学習することを提案する。この目的のため、我々はGADのためのインコンテキスト残差学習モデルを学習する新しいアプローチであるInCTRLを導入する。このモデルは補助データセット上で学習され、クエリ画像とフューショット正常サンプルプロンプトとの間の残差の全体的な評価に基づいて異常と正常サンプルを識別する。データセットの種類にかかわらず異常の定義上、異常には正常サンプルよりも大きな残差が期待されるため、InCTRLは追加学習なしに異なるドメイン間で汎化することが可能となる。one-vs-allおよびマルチクラス設定の双方において、工業欠陥異常、医用異常、およびセマンティック異常の検知を網羅するGADベンチマークを確立するため9つのADデータセットで包括的な実験を行い、そこでInCTRLは最高性能を達成し、競合する最先端手法を大きく上回った。コードは https://github.com/mala-lab/InCTRL で公開されている。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "AnomalyGPT: Detecting Industrial Anomalies Using Large Vision-Language Models (2023)",
+        "id": "2308.15366"
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": "2310.18961"
+      }
+    ]
+  },
+  "2403.07033v1": {
+    "titleJa": "プロトタイプマッチングによる典型的故障信号の特徴の解釈",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "PMN",
+    "datasets": [],
+    "what": "高信頼性が求められる機械故障診断において、分類ロジックと典型的な故障信号の姿を解釈可能にするプロトタイプマッチングネットワーク（PMN）を提案する。",
+    "whatEn": "Proposes the Prototype Matching Network (PMN) for interpretable mechanical fault diagnosis, explaining classification logic and what typical fault signals look like.",
+    "novel": "著者らは、人間に固有のプロトタイプ照合とオートエンコーダ（AE）を融合し、分類ロジック・故障プロトタイプ・照合寄与度の3つの解釈パスを備えた点、および学習されたプロトタイプがノイズ除去や専門家が捉えにくい微細特徴の抽出能力を示す点を主張している。",
+    "novelEn": "The authors claim novelty in combining human-like prototype matching with an autoencoder to offer three interpretation paths (classification logic, fault prototypes, matching contributions) and denoise subtle fault features.",
+    "method": "オートエンコーダ（AE）で抽出した特徴量と各クラスの学習済みサンプルレベルプロトタイプを照合し、最も類似したプロトタイプを予測結果として選択するプロトタイプマッチングネットワーク（PMN）を構築する。",
+    "methodEn": "Matches autoencoder-extracted features against learned sample-level fault prototypes and outputs the most similar prototype's class, exposing classification logic, prototypes, and matching contributions.",
+    "validation": "通常の故障診断実験およびドメイン汎化実験において、競争力のある診断性能と表現学習における優位性が示され、学習された典型的故障信号のノイズ除去・微細特徴抽出能力も確認されたと報告されている。",
+    "validationEn": "Conventional diagnosis and domain generalization experiments are reported to show competitive diagnostic performance, strong representation learning, and denoising of subtle key fault features.",
+    "discussion": "アブストラクトには実験に使用したデータセット名や信号種別、定量的な精度指標、および制約事項の記載はない。",
+    "discussionEn": "The abstract does not specify dataset names, exact signal modalities, quantitative accuracy metrics, or limitations.",
+    "abstractJa": "強力な非線形写像能力と分類能力を持つニューラルネットワークは、安全性を確保するために機械の故障診断に広く応用されている。しかし、典型的なブラックボックスモデルであるため、高い信頼性が求められるシナリオではその適用が制限される。分類ロジックを理解し、典型的な故障信号がどのような姿をしているかを説明するために、人間に固有のプロトタイプ照合とオートエンコーダ（AE）を組み合わせたプロトタイプマッチングネットワーク（PMN）を提案する。PMNはAEで抽出した特徴を各プロトタイプと照合し、最も類似したプロトタイプを予測結果として選択する。このネットワークは、分類ロジック、故障プロトタイプ、および照合寄与度に関する3つの解釈パスを備えている。通常の診断実験およびドメイン汎化実験により、その競争力のある診断性能と表現学習における顕著な優位性が実証された。さらに、学習された典型的な故障信号（すなわちサンプルレベルのプロトタイプ）は、ノイズ除去および専門家が捉えるのが困難な微細な主要特徴を抽出する能力を示している。この能力は人間の理解を広げ、解釈可能性研究からAI-for-Scienceへの有望な解決策を提供する。",
+    "nextReads": [
+      {
+        "label": "This Looks Like That: Deep Learning for Interpretable Image Recognition (2019)",
+        "id": "1806.10574"
+      },
+      {
+        "label": "Deep Learning for Mechanical Fault Diagnosis: A Survey (2020)",
+        "id": null
+      },
+      {
+        "label": "Prototype-Based Interpretable Neural Networks for Fault Diagnosis (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2403.06247v2": {
+    "titleJa": "工業異常検知・異常領域セグメンテーションのためのテキスト誘導型変分画像生成",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知・局在化",
+    "taskEn": "Anomaly Detection & Segmentation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "工業製造における正常（非欠陥）データ不足の課題に対処するため、対象物体のテキスト情報を活用して入力画像に類似した非欠陥画像を生成するテキスト誘導型変分画像生成手法を提案する。",
+    "whatEn": "Proposes a text-guided variational image generation method that leverages object text knowledge to synthesize non-defective images resembling the input for industrial anomaly detection and segmentation.",
+    "novel": "著者らは、大規模テキスト文書群から学習した対象物体のテキスト情報と画像ベースの知識を統合し、想定分布に沿った非欠陥画像を生成することで限定的な正常データ下でも安定性と汎用性を確保した点を主張している。",
+    "novelEn": "The authors claim novelty in aligning generated non-defective images with distributions derived from both textual knowledge and visual context, improving stability and generality when clean data is scarce.",
+    "method": "大規模テキスト文書から得られた対象物体に関するテキスト知識を変分画像生成フレームワークに組み込み、入力画像に似つつもテキストと画像の知識から期待される分布に沿った非欠陥画像を生成して異常検知モデルの性能を高める。",
+    "methodEn": "Conditions variational image generation on textual knowledge about the target object to synthesize non-defective counterparts aligned with text- and image-based distributions for downstream anomaly detection.",
+    "validation": "4つのベースラインモデルおよび3つの異なるデータセットにわたる汎化テストにより、限定的な非欠陥データ下でも従来手法を上回る有効性が検証されたと報告されている。",
+    "validationEn": "Validated across four baseline models and three distinct datasets, the method is reported to surpass prior approaches even with limited non-defective training data.",
+    "discussion": "アブストラクトには手法名、使用したデータセット名、定量評価スコア、および制約事項の記載はない。",
+    "discussionEn": "The abstract does not state specific dataset names, quantitative results, or explicit limitations.",
+    "abstractJa": "我々は、工業製造における異常検知のためのクリーンなデータの取得が困難であるという課題に対処するため、テキスト誘導型の変分画像生成手法を提案する。本手法は、大規模なテキストライブラリ文書から学習した対象物体に関するテキスト情報を活用して、入力画像に類似した非欠陥データ画像を生成する。提案フレームワークは、生成された非欠陥画像がテキストおよび画像ベースの知識から導かれる期待分布と整合することを保証し、安定性と汎用性を確保する。実験結果から提案アプローチの有効性が実証され、非欠陥データが限られている場合でも従来手法を上回ることが示された。提案アプローチは、4つのベースラインモデルおよび3つの異なるデータセットにわたる汎化テストによって検証されている。さらに、生成画像を活用して異常検知モデルの有効性を高めるための追加分析も提示する。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": "2108.07610"
+      },
+      {
+        "label": "PatchCore: Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": "2106.08265"
+      }
+    ]
+  },
+  "2403.06154v2": {
+    "titleJa": "GlanceVAD：ラベル効率的な映像異常検知のためのグランス教師あり学習の探求",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "映像異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "GlanceVAD",
+    "datasets": [
+      "UCF-Crime",
+      "XD-Violence"
+    ],
+    "what": "映像異常検知における検知精度とアノテーションコストの均衡を改善するため、各異常イベント内のランダムな1フレームのみを付与する「グランスアノテーション（glance annotation）」パラダイムと専用手法GlanceVADを提案する。",
+    "whatEn": "Introduces the 'glance annotation' paradigm—labeling a single random frame per abnormal event—and the GlanceVAD method for label-efficient video anomaly detection.",
+    "novel": "著者らは、高コストなフレーム単位ラベルと偽陽性の多い動画レベル弱教師あり学習の中間に位置するグランスアノテーションを提案してUCF-CrimeとXD-Violenceに付与した点、およびガウスカーネルで時間的異常分布を構成するGlanceVADを開発した点を主張している。",
+    "novelEn": "The authors claim novelty in proposing glance annotation (annotated on UCF-Crime and XD-Violence) and GlanceVAD, which composes temporal anomaly distributions from Gaussian kernels for robust representation learning.",
+    "method": "各異常イベントにつきランダムに選ばれた1フレーム（glance annotation）を教師信号とし、GlanceVADにおいてガウスカーネルを基本単位として時間的異常分布を構成することで、多様かつ頑健な異常表現を学習する。",
+    "methodEn": "Uses single-frame glance annotations per abnormal event and models the temporal anomaly distribution with Gaussian kernels as basic units to learn diverse, robust anomaly representations.",
+    "validation": "UCF-CrimeおよびXD-Violenceでの包括的な分析・実験により、アノテーションコストと性能の優れたトレードオフを示し、既存の高度な教師なし手法および弱教師あり手法を大幅に上回ったと報告されている。",
+    "validationEn": "Experiments on UCF-Crime and XD-Violence are reported to demonstrate a strong cost-accuracy trade-off, significantly outperforming advanced unsupervised and weakly supervised methods.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、異常イベント内に少なくとも1フレームのクリック・注釈を要するため完全教師なし・動画レベル弱教師ありに比べわずかな人手ラベル工程が必要となる。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, glance supervision still requires human point-annotation of one frame per abnormal event unlike video-level or unsupervised methods.",
+    "abstractJa": "近年、高コストな時間的ラベリングを軽減するため、教師なし設定および弱教師あり設定の双方において映像異常検知が広く研究されてきた。大きな進展にもかかわらず、これらの手法は主に正確な時間的異常アノテーションが欠如しているために、多数の偽陽性などの不十分な結果に依然として悩まされている。本論文では、異常検知精度とアノテーションコストのより良いバランスを達成するため、「グランスアノテーション（glance annotation）」と呼ぶ新しいラベリングパラダイムを提案する。具体的には、グランスアノテーションとは各異常イベント内のランダムな1フレームであり、容易にアクセス可能でコスト効率が高い。その有効性を評価するため、2つの標準的な映像異常検知データセットであるUCF-CrimeおよびXD-Violenceに対して手動でグランスアノテーションを付与した。さらに、ガウスカーネルを基本単位として時間的異常分布を構成し、グランスアノテーションから多様で頑健な異常表現を学習可能にする専用のGlanceVAD手法を提案する。包括的な分析と実験を通じて、提案ラベリングパラダイムがアノテーションコストとモデル性能の優れたトレードオフを達成できることを検証した。また、広範な実験結果からGlanceVADアプローチの有効性が示され、既存の高度な教師なし手法および弱教師あり手法を大きく上回った。コードとアノテーションは https://github.com/pipixin321/GlanceVAD で公開予定である。",
+    "nextReads": [
+      {
+        "label": "Real-World Anomaly Detection in Surveillance Videos (2018)",
+        "id": "1801.04264"
+      },
+      {
+        "label": "Not Only Look, But Also Listen: Learning Multimodal Violence Detection under Weak Supervision (2020)",
+        "id": "2007.04687"
+      },
+      {
+        "label": "Weakly-supervised Video Anomaly Detection with Robust Temporal Feature Magnitude Learning (2021)",
+        "id": "2101.10030"
+      }
+    ]
+  },
+  "2403.05995v1": {
+    "titleJa": "計測データに対するヘシアン局所線形埋め込みを用いた配電系統における効率的な故障検知・分類",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "故障検知・分類",
+    "taskEn": "Fault Detection & Categorization",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "配電系統の信頼性と安全性を維持するため、計測データに対するヘシアン局所線形埋め込み（HLLE）、マン・ホイットニーのU検定、およびt-SNEとGMMを用いたクラスタリングによる故障検知・分類手法を提案する。",
+    "whatEn": "Proposes a fault detection and categorization pipeline for electrical distribution systems using Hessian Locally Linear Embedding (HLLE), the Mann-Whitney U test, and t-SNE with Gaussian Mixture Models (GMM).",
+    "novel": "著者らは、HLLEで高次元電気計測データの本質的変動を捉えてマン・ホイットニーのU検定で故障検知を行い、さらにt-SNEとGMMで検知した故障を分類する一連の統合手法を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining HLLE manifold embedding with the Mann-Whitney U test for fault detection and t-SNE + GMM clustering for fault categorization on electrical measurements.",
+    "method": "まずHLLEにより高次元電気計測データを低次元埋め込み座標へ変換して特徴抽出を行い、その埋め込み特徴空間上でマン・ホイットニーのU検定を実施して故障を検知する。さらに検知された故障をt-SNEとガウス混合モデル（GMM）で各故障カテゴリへクラスタリングする。",
+    "methodEn": "Applies HLLE to map high-dimensional electrical measurements into low-dimensional embeddings, performs Mann-Whitney U tests in the embedding space for fault detection, and clusters detected faults via t-SNE and GMM.",
+    "validation": "太陽光発電所を統合した電力系統上での広範なシミュレーションにより、同一故障の異なるバリエーションを含む多様な故障タイプに対して効果的な故障検知およびクラスタリング性能が確認されたと報告されている。",
+    "validationEn": "Extensive simulations on a solar-farm-integrated electrical distribution system are reported to show effective fault detection and clustering across varied fault types and variations.",
+    "discussion": "アブストラクトによると検証はシミュレーションに基づいており、実測フィールドデータでの評価結果や定量指標、HLLE/t-SNEのオンライン計算負荷などの制約は記載されていない。",
+    "discussionEn": "Per the abstract, validation is simulation-based; field-measurement evaluation, quantitative metrics, and computational constraints of HLLE/t-SNE for real-time operation are not discussed.",
+    "abstractJa": "電力線における故障は、電力系統の信頼性と安全性の双方を深刻に損ない、不安定な電力供給や停電リスクの増大をもたらす可能性がある。それらは重大な安全上の危険を伴うため、電気インフラの健全性を維持し継続的な電力供給を確保するには迅速な検知と緩和が不可欠である。したがって、電気故障の正確な検知と分類は、最適化された電力系統の保守と運用の要となる。本研究では、ヘシアン局所線形埋め込み（HLLE）手法と、それに続くt-SNE（t分布型確率的近傍埋め込み）およびガウス混合モデル（GMM）によるクラスタリングを用いた、電気故障の検知および分類のための新しいアプローチを提案する。まず、HLLEを用いて高次元（HD）の電気データを低次元（LD）の埋め込み座標へと変換する。この技術により、データの本質的な変動やパターンを効果的に捉え、頑健な特徴抽出が可能になる。次に、故障検知のために埋め込み座標の特徴空間に基づいてマン・ホイットニーのU検定を実行する。この統計的アプローチにより電気故障を検知し、システムの監視と制御のための効率的な手段を提供する。さらに、故障分類を強化するために、t-SNEとGMMを用いて検知された故障をさまざまなカテゴリへとクラスタリングする。提案手法の性能を評価するため、太陽光発電所を統合した電力系統上で広範なシミュレーションを実施した。その結果、提案アプローチは同一故障の異なるバリエーションを含む幅広い故障タイプに対して効果的な故障検知およびクラスタリングを示すことが実証された。全体として、本研究は電力系統における頑健な故障検知・分類のための効果的な方法論を提示し、故障管理実務の進展およびシステム障害の防止に貢献するものである。",
+    "nextReads": [
+      {
+        "label": "Hessian Eigenmaps: Locally Linear Embedding Techniques for High-Dimensional Data (2003)",
+        "id": null
+      },
+      {
+        "label": "Fault Detection and Classification in Power Transmission Lines: A Review (2020)",
+        "id": null
+      },
+      {
+        "label": "Visualizing Data using t-SNE (2008)",
+        "id": null
+      }
+    ]
+  },
+  "2403.05897v1": {
+    "titleJa": "RealNet：現実的な合成異常を備えた特徴選択ネットワークによる異常検知",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知・局在化",
+    "taskEn": "Anomaly Detection & Localization",
+    "proposedMethod": "RealNet",
+    "datasets": [],
+    "what": "工業画像の自己教師あり特徴再構成に基づく異常検知・異常箇所の局在化において、現実的な異常合成と適応的な特徴・残差選択を行うネットワークRealNetを提案する。",
+    "whatEn": "Proposes RealNet, a self-supervised feature reconstruction network for industrial image anomaly detection and localization with realistic diffusion-based anomaly synthesis and adaptive feature/residual selection.",
+    "novel": "著者らは、強度制御可能な拡散異常合成（SDAS）、事前学習特徴の冗長性とバイアスを抑える異常認識特徴選択（AFS）、および多粒度で異常領域を特定する再構成残差選択（RRS）の3つの革新を主張している。",
+    "novelEn": "The authors claim three innovations: Strength-controllable Diffusion Anomaly Synthesis (SDAS), Anomaly-aware Features Selection (AFS) to curb redundancy and bias, and Reconstruction Residuals Selection (RRS) for multi-granularity localization.",
+    "method": "拡散過程に基づくSDASにより実異常の分布を模倣した多様な強度の合成異常を生成し、AFSで代表的な事前学習特徴サブセットを選択して計算コストを抑制しつつ特徴再構成を行い、RRSで識別的な再構成残差を選択して異常領域を特定する。",
+    "methodEn": "Synthesizes anomalies of controllable strength via diffusion (SDAS), selects discriminative pre-trained feature subsets via AFS for efficient reconstruction, and selects multi-granularity discriminative residuals via RRS.",
+    "validation": "4つのベンチマークデータセットで評価し、Image AUROCおよびPixel AUROCの双方において現行の最先端手法に対して顕著な改善を示したと報告されている。",
+    "validationEn": "Assessed on four benchmark datasets, RealNet is reported to show significant improvements in both Image AUROC and Pixel AUROC over state-of-the-art methods.",
+    "discussion": "アブストラクトには使用した4つのデータセットの具体名や数値スコア、および制約事項の記載はない。",
+    "discussionEn": "The abstract does not name the four benchmark datasets, provide exact numerical scores, or state explicit limitations.",
+    "abstractJa": "自己教師あり特徴再構成手法は、工業画像の異常検知および局在化において有望な進展を示してきた。こうした進展にもかかわらず、これらの手法は依然として、現実的で多様な異常サンプルを合成することや、事前学習済み特徴の特徴冗長性および事前学習バイアスに対処することに課題を抱えている。本研究では、現実的な合成異常と適応的特徴選択を備えた特徴再構成ネットワークRealNetを導入する。このネットワークには3つの主要な革新が組み込まれている。第一に、実異常サンプルの分布を模倣し、さまざまな異常強度を持つサンプルを生成できる拡散過程ベースの合成戦略である強度制御可能拡散異常合成（SDAS）を提案する。第二に、計算コストを制御しつつ異常検知性能を向上させるために、代表的で識別性の高い事前学習特徴サブセットを選択する手法である異常認識特徴選択（AFS）を開発する。第三に、複数の粒度レベルにわたって異常領域を包括的に特定するために、識別的な残差を適応的に選択する戦略である再構成残差選択（RRS）を導入する。4つのベンチマークデータセットでRealNetを評価した結果、Image AUROCおよびPixel AUROCの双方において現行の最先端手法と比較して顕著な改善が実証された。コード、データ、モデルは https://github.com/cnulab/RealNet で公開されている。",
+    "nextReads": [
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": "2108.07610"
+      },
+      {
+        "label": "SimpleNet: A Simple Network for Image Anomaly Detection and Localization (2023)",
+        "id": "2303.15140"
+      },
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": "2201.10703"
+      }
+    ]
+  },
+  "2403.05694v1": {
+    "titleJa": "ハードウェア制約付きデバイスとコンピュータビジョンを用いた太陽電池セルのマイクロクラック検出",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "太陽光パネルにおける結晶シリコンセルのマイクロクラック（微細亀裂）を予知保全のためにコンピュータビジョンで検出し、計算制約に応じた3つの展開シナリオ（サーバー・エッジ・ドローン搭載マイコン）に最適なCNNアーキテクチャを特定する。",
+    "whatEn": "Develops computer vision systems to detect micro-fractures in crystalline silicon photovoltaic cells across three compute-constrained deployment scenarios (unconstrained, edge device, drone microcontroller).",
+    "novel": "著者らは、計算資源無制約・太陽光発電所近傍のエッジデバイス・飛行ドローン上の小型マイコンという3つの運用シナリオを定義し、それぞれに適合するモデル構成および量子化手法を提示した点を貢献として述べている。",
+    "novelEn": "The authors define three deployment tiers for PV cell crack inspection—unconstrained, edge, and microcontroller-on-drone—and identify the most suitable CNN architecture and quantization setup for each.",
+    "method": "シナリオA（制約なし）にはInceptionV3、シナリオB（エッジデバイス）には完全整数量子化で軽量化したEfficientNetB0、シナリオC（ドローン搭載小型マイコン）にはVGG16ブロックを用いたカスタムCNNアーキテクチャをそれぞれ選定・構築する。",
+    "methodEn": "Matches InceptionV3 to unconstrained inspection (Scenario A), full-integer quantized EfficientNetB0 to edge inference (Scenario B), and a custom VGG16-block CNN to a drone-mounted microcontroller (Scenario C).",
+    "validation": "3つの各展開シナリオに対して最適なアーキテクチャを特定したことが報告されているが、アブストラクト内には具体的なデータセット規模や検出精度の定量値は示されていない。",
+    "validationEn": "Reports identifying the most suitable architecture for each of the three scenarios, though dataset specifics and quantitative accuracy metrics are not included in the abstract.",
+    "discussion": "アブストラクトには使用データセットの詳細、定量的な精度・レイテンシ数値、および照明変動や屋外ドローン撮影環境での制約事項の記載はない。",
+    "discussionEn": "The abstract does not state dataset size, quantitative accuracy or latency measurements, or operational limitations under outdoor drone imaging conditions.",
+    "abstractJa": "太陽エネルギーは、化石燃料などの従来の有限な資源に代わる堅牢な再生可能エネルギー源として急速に普及している。太陽エネルギーは相互接続された太陽光パネルを用いて収穫され、典型的には結晶シリコンセル、すなわち太陽放射を電力へ効率的に変換する半導体材料で構成されている。しかし、結晶シリコンは脆く、経年劣化や予知保全作業中にひび割れを起こしやすいため、太陽電池セルの一部が電気的に孤立したり故障に至ったりする可能性があり、パネル性能に影響を与えて発電量を低下させる。本研究は、コンピュータビジョン技術を用いて太陽電池セルの亀裂を検出し、太陽光発電システムの潜在的な故障を予見して警告を発するシステムの開発を目的としている。これらの技術が価値をもたらす3つのシナリオを定義する。シナリオAでは画像が手動で撮影され、太陽電池セルの故障を検出するシステムには計算上の制約がない。シナリオBでは太陽光発電所の近くにエッジデバイスが配置され、推論を実行できる。最後に、シナリオCでは太陽光発電所上空を飛行するドローンに小型マイコンが搭載され、太陽電池セルの状態について推論を行う。各シナリオに対して最も適した解決策として3つの異なるアーキテクチャが見出され、それぞれInceptionV3モデル、完全整数量子化によって縮小されたEfficientNetB0モデル、およびVGG16ブロックで構築されたカスタムCNNアーキテクチャが採用された。",
+    "nextReads": [
+      {
+        "label": "Automatic Defect Detection in Electroluminescence Images of Solar Cells (2018)",
+        "id": null
+      },
+      {
+        "label": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks (2019)",
+        "id": "1905.11946"
+      },
+      {
+        "label": "TinyML: Machine Learning with TensorFlow Lite on Arduino and Ultra-Low-Power Microcontrollers (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2407.08758v1": {
+    "titleJa": "ナイジェリア金融セクターにおけるクレジットカード不正検知：教師なしTensorFlowベース異常検知技術（オートエンコーダとPCAアルゴリズム）の比較",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ナイジェリアの金融セクターにおけるクレジットカード取引データを対象に、人手介入なしで不正取引を検知するための教師なし異常検知手法としてオートエンコーダと主成分分析（PCA）の有効性を比較する。",
+    "whatEn": "Compares unsupervised autoencoders (TensorFlow-based) and Principal Component Analysis (PCA) for automated credit card fraud detection on Nigerian credit card transaction data.",
+    "novel": "著者らは、ナイジェリア金融セクターの実際の課題文脈において、複雑な大規模取引データに対する次元削減・不正検知手法としてのオートエンコーダとPCAの性能差を実証的に検証した点を報告している。",
+    "novelEn": "The authors evaluate the hypothesis that unsupervised autoencoders outperform PCA in dimensionality reduction and reliability on complex Nigerian credit card transaction data.",
+    "method": "TensorFlowベースの教師なし異常検知技術としてのオートエンコーダと、線形次元削減に基づくPCAアルゴリズムをナイジェリアのクレジットカード取引データに適用し、不正取引の検出性能と誤ラベリング率を比較する。",
+    "methodEn": "Applies TensorFlow-based unsupervised autoencoders and PCA to Nigerian credit card transaction records to compare detection effectiveness and mislabeling rates.",
+    "validation": "実験結果により、オートエンコーダの方が複雑かつ大規模なデータセットの解析に適しており、PCAアルゴリズムよりも誤ラベリングが少ない信頼性の高い結果をもたらすことが示されたと報告されている。",
+    "validationEn": "Results are reported to show that autoencoders are better suited to complex, extensive transaction datasets and produce more reliable detection with lower mislabeling than PCA.",
+    "discussion": "アブストラクトにはデータセットの具体的な件数や変数構成、定量的な評価指標（AUC・F1値等）、および制約事項の記載はない。",
+    "discussionEn": "The abstract does not report dataset size, feature details, quantitative metrics (e.g., AUC or F1), or explicit limitations.",
+    "abstractJa": "クレジットカード不正はナイジェリア金融セクターにおける国家的懸念の大きな原因となっており、毎秒数百件もの取引に影響を与え、国際的な電子商取引に悪影響を及ぼしている。オンラインマーケティングの急速な普及と採用にもかかわらず、クレジットカード不正の抑制を目的とした禁止措置や政策により、何百万人ものナイジェリア人が現地のクレジットカードを使って複数の国で取引できない状況にある。現在、不正取引を検知するための数多くの技術が存在し、その一部はナイジェリアの金融機関によって事態を先回りして管理するために採用されている。不正検知により金融機関は不正行為者をネットワークから締め出すことができ、またナイジェリア中央銀行が用いる銀行確認番号（Bank Verification Number）のような集中型銀行本人確認管理システムと組み合わせることで、他人の身元を盗用した可能性のある不正行為者を遡及追跡して銀行口座を凍結することが可能となる。本論文は、不正なクレジットカード取引を予測・検知するために人間の介入から完全に独立して動作することが想定された2つの不正検知技術の有効性を比較することを目的とする。教師なしTensorFlowベースの異常検知技術としてのオートエンコーダは、一般に主成分分析（PCA）よりも次元削減において高い性能を発揮すると考えられており、この理論をナイジェリアのクレジットカード取引データで検証した。その結果、オートエンコーダは複雑で広範なデータセットの解析により適しており、PCAアルゴリズムよりも誤ラベリングが最小限に抑えられた信頼性の高い結果を提供することが実証された。",
+    "nextReads": [
+      {
+        "label": "Credit Card Fraud Detection Using Autoencoder and Restricted Boltzmann Machine (2018)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection Using Autoencoders with Nonlinear Dimensionality Reduction (2014)",
+        "id": null
+      },
+      {
+        "label": "A Survey on Credit Card Fraud Detection Using Machine Learning (2021)",
+        "id": null
+      }
+    ]
+  }
+}

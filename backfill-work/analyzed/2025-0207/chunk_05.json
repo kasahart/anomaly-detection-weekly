@@ -1,0 +1,277 @@
+{
+  "2502.01167v1": {
+    "titleJa": "ConditionNET：実行監視のための事前条件および効果の学習",
+    "domain": "video",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Execution Monitoring",
+    "proposedMethod": "ConditionNET",
+    "datasets": [],
+    "what": "日常環境で動作するロボットのタスク実行監視に向け、行動の事前条件（preconditions）と効果（effects）の依存関係をデータ駆動で明示的にモデル化する高効率な視覚言語モデルConditionNETとロボット遠隔操作データセットを提案している。",
+    "whatEn": "Proposes ConditionNET, a data-driven vision-language model explicitly modeling dependencies between robotic actions, preconditions, and effects for anomaly detection and phase prediction in execution monitoring, alongside a new Franka Panda demonstration dataset.",
+    "novel": "著者らは、行動・事前条件・効果の間の依存関係を明示的にモデル化し、一貫した特徴表現を促す追加の最適化目的関数を導入した効率的な視覚言語モデルを構築して、異常検知・フェーズ予測双方の精度を高め実ロボット上での行動監視を実証した点を主張している。",
+    "novelEn": "The authors claim novelty in explicitly modeling dependencies among actions, preconditions, and effects within an efficient VLM trained with consistency optimization objectives, validated on a real robot.",
+    "method": "効率的な視覚言語モデル（VLM）を基盤に、一貫した特徴表現を学習する追加の最適化目的関数を導入して行動（actions）、事前条件（preconditions）、および効果（effects）の依存関係を明示的にモデル化し、実行時の異常検知とフェーズ予測を行う。",
+    "methodEn": "Develops an efficient vision-language model trained with auxiliary feature-consistency objectives to explicitly capture dependencies among actions, preconditions, and effects for execution anomaly detection and phase prediction.",
+    "validation": "Franka Emika Pandaロボットの注ぎ・拭き掃除など406件の成功実演と138件の失敗実演を含む新規収集データセットを含む2つのロボティクスデータセットで評価し、異常検知とフェーズ予測の両タスクで全ベースラインを上回り、さらに実ロボット上の行動監視システムとして実装・検証したと報告している。",
+    "validationEn": "Evaluated on two robotics datasets—including a newly collected Franka Emika Panda dataset of 406 successful and 138 failed demonstrations—reportedly outperforming all baselines on anomaly detection and phase prediction, and deployed on a real robot.",
+    "discussion": "アブストラクトには、失敗実演を学習時に使用したか（テスト専用か）の別、AUROCや精度等の定量スコア、および未知タスク・未見環境へのゼロショット汎化性能に関する記載はない。",
+    "discussionEn": "The abstract does not specify whether failed demonstrations were used during training or only at test time, report numerical AUROC/accuracy scores, or discuss zero-shot generalization to unseen tasks.",
+    "abstractJa": "日常生活のシナリオへのロボットの導入には、タスクの実行を監視できるアルゴリズムが必要となる。本論文では、完全にデータ駆動な方式で行動の事前条件（preconditions）と効果（effects）を学習するアプローチであるConditionNETを提案する。効率的な視覚言語モデルを開発し、一貫した特徴表現を最適化するよう学習中に追加の最適化目的関数を導入する。ConditionNETは行動、事前条件、および効果の間の依存関係を明示的にモデル化し、性能の向上につながる。注ぐ作業やカウンターの清掃などのタスクを実行するFranka Emika Pandaロボットの406件の成功遠隔操作実演と138件の失敗遠隔操作実演を含め本論文のために収集したデータセットを含む、2つのロボティクスデータセットでモデルを評価する。実験において、ConditionNETは異常検知およびフェーズ予測の双方のタスクで全ベースラインを上回ることを示す。さらに、学習した事前条件と効果の実用的な適用可能性を実証するため、実ロボット上に我々の行動監視システムを実装した。結果は、実世界環境におけるロボットの信頼性と適応性を高めるためのConditionNETの潜在力を浮き彫りにしている。データはプロジェクトウェブサイト https://dsliwowski1.github.io/ConditionNET_page で公開されている。",
+    "nextReads": [
+      {
+        "label": "REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction (2023)",
+        "id": "2306.15724"
+      },
+      {
+        "label": "Failure Detection in Robotic Manipulation: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "CLIPort: What and Where Pathways for Robotic Manipulation (2021)",
+        "id": "2109.12098"
+      }
+    ]
+  },
+  "2502.00820v1": {
+    "titleJa": "未成熟モデルを用いた分布外（OOD）検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "尤度ベース深層生成モデル（DGM）のパラメータに対する勾配ノルム分布を用いたOOD検知において、高忠実度なサンプル生成が可能になるまで完全に収束させる必要はなく、学習初期段階で停止した「未成熟（immature）モデル」でも同等以上のOOD検知性能が得られることを発見・解析している。",
+    "whatEn": "Demonstrates that in gradient-norm-based out-of-distribution (OOD) detection with likelihood-based deep generative models (DGMs), immature models stopped early in training perform on par with or better than fully converged models, explained via support overlap.",
+    "novel": "著者らは、既存のOOD検知手法が時間と計算資源を要する完全収束DGMを前提としていたのに対し、高品質なIDサンプルを生成できない学習途中の未成熟DGMでも層別勾配ノルム結合密度に基づくOOD検知で同等・凌駕する性能を示すという予想外の知見と、サポート重複（support overlap）による説明を提示している。",
+    "novelEn": "The authors report the surprising finding that partially trained, immature DGMs match or exceed converged models in layer-wise gradient-norm OOD detection—eliminating expensive full convergence—and propose support overlap as a theoretical explanation.",
+    "method": "尤度ベース深層生成モデル（DGM）の学習を初期段階で停止した未成熟モデルに対し、データ点のモデルパラメータに対する層別勾配ノルム（layer-wise gradient norms）の結合密度を推定するモデル非依存OOD検知枠組みを適用し、サポート重複の観点から挙動を解析する。",
+    "methodEn": "Evaluates a model-agnostic OOD framework estimating the joint density of layer-wise gradient norms with respect to DGM parameters on early-stopped immature models instead of fully converged DGMs.",
+    "validation": "複数の尤度ベースDGMおよび画像データセットペアにおいて、学習初期停止の未成熟モデルが完全収束モデルと同等以上のOOD検知性能を達成し、大幅な学習時間・計算コスト削減が可能であることを実証したと報告している。",
+    "validationEn": "Shows across likelihood-based DGMs and image dataset pairs that early-stopped immature models mostly achieve equivalent or superior OOD detection compared to fully converged generative models.",
+    "discussion": "アブストラクトには評価した具体的なDGM（Flow、VAE、PixelCNN等）や画像データセットペア、AUROC数値、および最適な早期停止エポックの決定基準・限界に関する記載はない。",
+    "discussionEn": "The abstract does not list the specific DGM architectures, image dataset pairs, numerical AUROC values, or criteria for selecting the optimal early-stopping checkpoint.",
+    "abstractJa": "尤度ベースの深層生成モデル（DGM）は、高次元データの分布を近似する能力によって大きな注目を集めている。しかし、これらのモデルは分布外（OOD）入力と比較して、モデルが学習されたデータである分布内（ID）入力に対してより高い尤度値を割り当てる性能保証を欠いている。この直感に反する挙動は、ID入力がOODデータ点よりも複雑な場合に特に顕著である。この課題に対処する有力なアプローチの1つは、DGMのパラメータに対するデータ点の勾配を活用することである。最近のOOD検知フレームワークは、モデル非依存の手法として与えられたデータ点の層別勾配ノルムの結合密度を推定することを提案し、複数の尤度ベースDGMと画像データセットペアにわたってTypicality Testを上回る性能を実証している。特に、既存手法の多くは完全に収束したモデルへのアクセスを前提としており、その学習には膨大な時間と計算負荷がかかる。本研究では、学習の初期段階で停止した未成熟（immature）モデルを用いることで、IDデータに酷似した高品質なサンプルを生成できる成熟モデルと比較して、この下流タスクにおいて概ね同等あるいはさらに優れた結果を得られることを実証する。この新たな知見は、DGMがIDデータの分布をどのように学習するかについての理解を深め、部分的に学習されたモデルを下流タスクに活用する可能性を浮き彫りにする。さらに、サポート重複（support overlap）の概念を通じてこの予想外の挙動に対する可能な説明を提供する。",
+    "nextReads": [
+      {
+        "label": "Do Deep Generative Models Know What They Don't Know? (2019)",
+        "id": null
+      },
+      {
+        "label": "Detecting Out-of-Distribution Inputs to Deep Generative Models Using Typicality (2019)",
+        "id": null
+      },
+      {
+        "label": "Gradient-based Out-of-Distribution Detection for Deep Generative Models (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.00662v2": {
+    "titleJa": "モダリティギャップの緩和：マルチモーダルプロトタイプと画像バイアス推定を用いたフューショット分布外検知",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "SUPREME",
+    "datasets": [],
+    "what": "視覚言語モデル（VLM）によるOOD検知で画像とテキスト間のモダリティギャップによりOOD画像がIDテキストプロトタイプに高い類似度を示して偽陽性が増える問題に対し、ID画像プロトタイプの導入とフューショット調整枠組みSUPREMEおよび新スコアS_GMPを提案している。",
+    "whatEn": "Addresses the VLM image-text modality gap in OOD detection by combining ID image and text prototypes, proposing the few-shot tuning framework SUPREME (with Biased Prompts Generation and Image-Text Consistency), and introducing the S_GMP OOD score.",
+    "novel": "著者らは、IDテキストプロトタイプにID画像プロトタイプを組み合わせるだけで追加学習なしにVLMのOOD検知を改善できることを理論・実証で示し、さらにガウス推定した画像ドメインバイアスでIDテキストプロトタイプを条件付けるBPGとモダリティ間・内距離を縮めるITCからなるSUPREMEおよび単一・交差モーダル類似度統合スコアS_GMPを主張している。",
+    "novelEn": "The authors claim novelty in proving both theoretically and empirically that adding ID image prototypes reduces modality-gap false positives training-free, and proposing SUPREME (BPG + ITC) alongside the uni/cross-modal score S_GMP.",
+    "method": "追加学習なしの段階ではIDテキストプロトタイプに加えてID画像プロトタイプを併用してモダリティギャップの影響を抑え、さらにフューショット調整枠組みSUPREMEにおいてガウス分布に基づく推定画像ドメインバイアスでIDテキストプロトタイプを条件付けるBiased Prompts Generation（BPG）と、モダリティ内・モダリティ間距離を最小化するImage-Text Consistency（ITC）モジュールを学習し、単一モーダルと交差モーダル類似度を用いた新OODスコアS_GMPで判定する。",
+    "methodEn": "Combines ID image and text prototypes, then applies few-shot tuning via SUPREME: Biased Prompts Generation (BPG) conditions ID text prototypes on Gaussian-estimated image domain bias, Image-Text Consistency (ITC) minimizes intra- and inter-modal distances, and S_GMP scores uni- and cross-modal similarities.",
+    "validation": "理論解析および広範な実験により、ID画像プロトタイプの併用が追加学習なしで性能を向上させること、ならびにSUPREMEが既存のVLMベースOOD検知手法を一貫して上回ることを実証したと報告している。",
+    "validationEn": "Theoretical analysis and extensive experiments confirm training-free gains from ID image prototypes and show SUPREME consistently outperforms existing VLM-based OOD detection methods.",
+    "discussion": "アブストラクトには評価に使用したID/OODデータセット名（ImageNet等）、ショット数、AUROC・FPR95の定量数値、およびガウス画像バイアス仮定の複雑ドメインへの制約に関する記載はない。",
+    "discussionEn": "The abstract does not name the evaluated benchmarks, specify shot counts or numerical AUROC/FPR95 scores, or discuss limitations of the Gaussian image-domain bias assumption.",
+    "abstractJa": "既存の視覚言語モデル（VLM）に基づく分布外（OOD）検知手法は、通常、入力画像と分布内（ID）テキストプロトタイプ間の類似度スコアに依拠している。しかし、画像とテキスト間のモダリティギャップにより、OODサンプルがIDテキストプロトタイプに対して高い類似度を示してしまうことがあり、高い偽陽性率につながる。このモダリティギャップの影響を緩和するため、IDテキストプロトタイプとともにID画像プロトタイプを組み込むことを提案する。我々は、このアプローチが追加学習なしでVLMベースのOOD検知性能を向上させることを示す理論的解析および実証的証拠を提示する。画像とテキストの間のギャップをさらに縮小するため、バイアス付きプロンプト生成（BPG）および画像-テキスト一貫性（ITC）モジュールからなる新しいフューショット調整フレームワークSUPREMEを導入する。BPGはガウス分布に基づく推定画像ドメインバイアスでIDテキストプロトタイプを条件付けることで画像-テキスト融合を強化し汎化性能を向上させ、ITCはモダリティ内およびモダリティ間の距離を最小化することでモダリティギャップを低減する。さらに、理論的・実証的知見に着想を得て、単一モーダル類似度および交差モーダル類似度を活用した新しいOODスコア$S_{\\textit{GMP}}$を導入する。最後に、SUPREMEが既存のVLMベースOOD検知手法を一貫して上回ることを実証する広範な実験を提示する。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "Mind the Gap: Understanding the Modality Gap in Multi-modal Contrastive Representation Learning (2022)",
+        "id": "2203.02053"
+      },
+      {
+        "label": "Local-Prompt: Extensible Local Prompts for Few-Shot Out-of-Distribution Detection (2024)",
+        "id": "2409.04796v3"
+      }
+    ]
+  },
+  "2502.00612v2": {
+    "titleJa": "因果性を用いたWebトラフィック時系列の予測強化",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列予測",
+    "taskEn": "Time Series Forecasting",
+    "proposedMethod": "CCMPlus",
+    "datasets": [],
+    "what": "システム異常検知・不正検知・動的スケーリング等の基盤となるWebサービストラフィック時系列予測において、サービス間の因果関係が見落とされてきた課題に対処し、既存の時系列モデルへ統合可能な因果相関特徴抽出モジュールCCMPlusを提案している。",
+    "whatEn": "Proposes CCMPlus, a plug-in neural module extracting causal correlation features across web services to improve web service traffic time-series forecasting, evaluated on Microsoft Azure, Alibaba Group, and Ant Group datasets.",
+    "novel": "著者らは、生態系における因果性に着想を得てWebサービス間の因果関係を実証的に見出し、既存の時系列予測モデルへシームレスに統合できて因果関係特徴を抽出するモジュールCCMPlusとその因果相関行列の理論的正当化を提示した点を主張している。",
+    "novelEn": "The authors claim novelty in identifying inter-service causality in web traffic and designing CCMPlus, a theoretically justified plug-in module that generates a causal correlation matrix for existing forecasting models.",
+    "method": "生態系の因果性概念から着想を得たニューラルネットワークモジュールCCMPlusを構築して複数Webサービス間の因果関係特徴（因果相関行列）を抽出し、既存の時系列予測モデルへシームレスに組み込んでトラフィック予測精度を向上させる。",
+    "methodEn": "Extracts inter-service causal correlation matrices via the CCMPlus neural module and integrates them seamlessly into existing time-series forecasting backbones.",
+    "validation": "Microsoft Azure、Alibaba Group、およびAnt Groupの実世界データセット上で実験を行い、Webサービストラフィック時系列予測のMSEおよびMAEにおいて最先端手法を上回ったと報告している。",
+    "validationEn": "Evaluated on real-world datasets from Microsoft Azure, Alibaba Group, and Ant Group, reportedly surpassing state-of-the-art methods in MSE and MAE.",
+    "discussion": "アブストラクトにはシステム異常検知や不正検知などの下流タスクにおける直接的評価数値はなく、定量検証はトラフィック予測のMSE・MAEにとどまる点に留意が必要である（推測）。",
+    "discussionEn": "While system anomaly detection and fraud detection are cited as applications, empirical validation in the abstract is reported only for traffic forecasting MSE and MAE rather than downstream anomaly detection metrics (inference).",
+    "abstractJa": "Webサービストラフィックの予測は、動的リソーススケーリング、負荷分散、システム異常検知、サービスレベル契約（SLA）遵守、および不正検知を含むがこれらに限定されない多様な実用シナリオに適用できるため、大きな社会的価値を有する。Webサービストラフィックは時間経過に伴う頻繁かつ急激な変動によって特徴づけられ、異種混在のWebユーザー行動の影響を受けるため、正確な予測は困難なタスクとなっている。先行研究は予測のために先行するサービストラフィック時系列から特徴を抽出する統計的アプローチやニューラルネットワークを広く探究してきた。しかし、これらの手法はサービス間の因果関係を大きく見落としてきた。生態系における因果性から着想を得て、我々はWebサービス間の因果関係を実証的に認識した。Webサービストラフィック予測の改善に向けてこれらの関係を活用するため、サービス間の因果関係特徴を抽出するよう設計された効果的なニューラルネットワークモジュールCCMPlusを提案する。このモジュールは既存の時系列モデルとシームレスに統合でき、Webサービストラフィック予測の性能を一貫して向上させることができる。CCMPlusモジュールによって生成された因果相関行列がサービス間の因果関係を捉えていることを理論的に正当化する。Microsoft Azure、Alibaba Group、およびAnt Groupから得られた実世界データセット上の実証結果は、本手法がサービストラフィック時系列の予測において平均二乗誤差（MSE）および平均絶対誤差（MAE）で最先端アプローチを凌駕することを裏付けている。これらの知見は、予測精度向上のために因果関係を活用することの有効性を強調している。",
+    "nextReads": [
+      {
+        "label": "Detecting Causality in Complex Ecosystems (CCM) (2012)",
+        "id": null
+      },
+      {
+        "label": "Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting (2021)",
+        "id": "2012.07436"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection in Time Series: A Survey (2022)",
+        "id": "2211.05244"
+      }
+    ]
+  },
+  "2502.00545v1": {
+    "titleJa": "軸受故障診断のマルチソースドメイン汎化への周波数ガイダンスの統合",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "FARNet",
+    "datasets": [
+      "CWRU",
+      "SJTU"
+    ],
+    "what": "未知運転条件下での軸受故障診断においてドメイン不変特徴表現にインスタンスレベルの擬似相関が混入する問題に対処するため、フーリエ振幅・位相の2サブネットワーク、周波数-空間相互作用モジュール（FSIM）、周波数領域マルチソース拡張、および多様体トリプレット損失を統合したFARNetを提案している。",
+    "whatEn": "Proposes FARNet (Fourier-based Augmentation Reconstruction Network) for multi-source domain-generalized bearing fault diagnosis, featuring amplitude/phase sub-networks, a Frequency-Spatial Interaction Module (FSIM), frequency-domain augmentation, and manifold triplet loss.",
+    "novel": "著者らは、未知ドメイン数の増加に伴いドメイン不変特徴に擬似相関が含まれる限界に対し、信号の異なる意味情報を保持するフーリエ振幅・位相スペクトルを分離した2サブネットワーク構成、大域・局所空間特徴を結ぶFSIM、周波数領域のマルチソースデータ拡張、および決定境界を精緻化する多様体トリプレット損失を主張している。",
+    "novelEn": "The authors claim novelty in mitigating spurious instance correlations in domain-invariant features via separate amplitude/phase sub-networks, frequency-domain multi-source augmentation, FSIM, and a manifold triplet loss.",
+    "method": "フーリエ変換の振幅成分と位相成分がそれぞれ異なる意味情報を保持することに着目し、振幅スペクトル・サブネットワークと位相スペクトル・サブネットワークでソースとターゲットの乖離を段階的に縮小する。さらに周波数領域でのマルチソースデータ拡張、大域・局所空間特徴の相互作用を促すFrequency-Spatial Interaction Module（FSIM）、および決定境界を洗練する多様体トリプレット損失（manifold triplet loss）を統合する。",
+    "methodEn": "Processes Fourier amplitude and phase spectra through two sub-networks coupled with a Frequency-Spatial Interaction Module (FSIM), applies frequency-domain multi-source augmentation, and trains with a manifold triplet loss to refine class boundaries.",
+    "validation": "CWRUおよびSJTU軸受データセットにおける広範な実験で、現行のクロスドメイン故障診断手法と比較して優れた汎化性能を達成したと報告している。",
+    "validationEn": "Extensive experiments on the CWRU and SJTU datasets reportedly demonstrate superior cross-domain generalization over existing fault diagnosis approaches.",
+    "discussion": "アブストラクトには具体的なドメイン転移タスク設定、精度数値、ならびに複素スペクトル処理や周波数領域拡張に伴う計算負荷・極端な回転速度差への制約に関する記載はない。",
+    "discussionEn": "The abstract does not report numerical diagnostic accuracies across specific transfer tasks or discuss computational overhead and extreme speed-shift limits.",
+    "abstractJa": "近年の汎化可能な故障診断研究は、未知の運転条件間の分布シフトに効果的に取り組んできた。それらのほとんどは主に特徴レベル手法を通じてドメイン不変表現を学習することに焦点を当てている。しかし、未知ドメインの数が増加すると、ドメイン不変特徴にインスタンスレベルの擬似相関（spurious correlations）が含まれるようになり、従来モデルの汎化能力に影響を及ぼす可能性がある。これらの限界に対処するため、我々はフーリエベース拡張再構成ネットワーク、すなわちFARNetを提案する。本手法は、フーリエ位相成分と振幅成分が信号の異なる意味情報を保持しており、これらをドメイン拡張技術に利用できるという観察に動機づけられている。ネットワークは振幅スペクトル・サブネットワークと位相スペクトル・サブネットワークから構成され、ソースドメインとターゲットドメインの間の乖離を順次縮小する。よりロバストで汎化されたモデルを構築するため、周波数領域におけるマルチソースドメインデータ拡張戦略を採用する。具体的には、大域情報と局所空間特徴を扱い、2つのサブネットワーク間の表現学習を促進するためにFrequency-Spatial Interaction Module（FSIM）を導入する。従来のトリプレット損失と比較してモデル出力の決定境界を精緻化するため、汎化に寄与する多様体トリプレット損失（manifold triplet loss）を提案する。CWRUおよびSJTUデータセットでの広範な実験を通じて、FARNetは有効な性能を実証し、ベンチマーク上で現行のクロスドメイン手法と比較して優れた結果を達成した。",
+    "nextReads": [
+      {
+        "label": "A Fact-Based Review of Domain Adaptation and Generalization in Bearing Fault Diagnosis (2022)",
+        "id": null
+      },
+      {
+        "label": "A Fourier-based Domain Generalization Method / FACT: A Fourier-based Framework for Domain Generalization (2021)",
+        "id": "2103.15602"
+      },
+      {
+        "label": "CWRU Bearing Data Center Seeded Fault Test Data (2000)",
+        "id": null
+      }
+    ]
+  },
+  "2502.00413v1": {
+    "titleJa": "CAWALフレームワークを通じた大規模Webポータルにおける予測モデリングと異常検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CAWAL",
+    "datasets": [],
+    "what": "Webサーバログのみに頼り前処理負荷とデータ多様性の限界を抱えていた従来のWeb利用マイニング（WUM）に対し、アプリケーションログとWeb解析を統合してセッション・ページビューデータを自動収集・強化するCAWALフレームワークを用いてユーザー行動予測と異常検知を高度化している。",
+    "whatEn": "Applies the CAWAL framework—cross-integrating application logs and web analytics into enriched session and page-view datasets without traditional WUM preprocessing—for user behavior prediction and anomaly detection on large-scale web portals using Gradient Boosting and Random Forest.",
+    "novel": "著者らは、Webサーバログ中心の従来WUMが抱えていた前処理段階の煩雑さとデータ品質・多様性の制約を、アプリケーションログとWeb解析を横断統合したCAWALフレームワークの拡充データセットにより解消し、ユーザー行動予測と異常検知を同時に高めた点を示している。",
+    "novelEn": "The authors show that enriching session and page-view data by cross-integrating application logs with web analytics via CAWAL removes conventional WUM preprocessing bottlenecks while boosting predictive modeling and anomaly detection.",
+    "method": "CAWALフレームワークを通じてアプリケーションログとWeb解析を横断統合し、従来の煩雑な前処理段階を排除した包括的なセッション・ページビューデータセットを生成した上で、Gradient BoostingやRandom Forestなどの機械学習モデルを適用して複雑な非線形関係を捉え、ユーザー行動予測と異常検知を行う。",
+    "methodEn": "Uses CAWAL to fuse application logs and web analytics into enriched session/page-view datasets, eliminating traditional WUM preprocessing, and feeds them to Gradient Boosting and Random Forest models.",
+    "validation": "勾配ブースティングおよびランダムフォレストによりユーザー行動予測で92%超の精度を達成し、異常検知能力も大幅に向上したと報告している。",
+    "validationEn": "Reports that Gradient Boosting and Random Forest achieved over 92% accuracy in user behavior prediction and significantly improved anomaly detection capabilities.",
+    "discussion": "アブストラクトには異常検知タスク単体の適合率・再現率・F1数値、データセットの規模や学習時の異常ラベル有無、ならびに実運用リアルタイム検知における遅延に関する記載はない。",
+    "discussionEn": "The abstract does not report standalone anomaly-detection precision/recall/F1 metrics, dataset volume, training-label setup, or real-time portal latency constraints.",
+    "abstractJa": "本研究は、Web利用マイニング（WUM）応用における高度な予測モデリングおよび異常検知のために、CAWALフレームワークを通じて収集され専門的プロセスで拡充されたセッションおよびページビューデータを用いるアプローチを提示する。従来のWUM手法はWebサーバログに依拠することが多く、データの多様性と品質を制限していた。アプリケーションログをWebアナリティクスと統合することで、CAWALフレームワークは包括的なセッションおよびページビューデータセットを作成し、ユーザーインタラクションのより詳細なビューを提供してこれらの限界に効果的に対処する。この統合は、従来のWUMで必要とされていた前処理段階を排除しながらデータの多様性と品質を高め、より高いプロセス効率につながる。セッションとページビューデータを相互統合して作成した拡充データセットを、複雑なパターン捕捉と非線形関係モデリングにおける有効性で知られるGradient BoostingやRandom Forestなどの高度な機械学習モデルに適用した。これらのモデルはユーザー行動の予測において92%以上の精度を達成し、異常検知能力を大幅に向上させた。結果は、このアプローチがユーザー行動とシステム性能指標に関する詳細な洞察を提供し、大規模Webポータルの効率性、信頼性、およびスケーラビリティを向上させる信頼できるソリューションとなることを示している。",
+    "nextReads": [
+      {
+        "label": "Web Usage Mining: Discovery and Applications of Usage Patterns from Web Data (2000)",
+        "id": null
+      },
+      {
+        "label": "Greedy Function Approximation: A Gradient Boosting Machine (2001)",
+        "id": null
+      },
+      {
+        "label": "Log-based Anomaly Detection with Deep Learning: How Far Are We? (2022)",
+        "id": "2202.04301"
+      }
+    ]
+  },
+  "2502.00201v2": {
+    "titleJa": "深層学習による金融不正検知の経年的発展：システマティック文献レビュー",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知（レビュー）",
+    "taskEn": "Fraud Detection (Review)",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "クレジットカード取引・保険金請求・財務諸表監査などの金融不正検知における深層学習（CNN、LSTM、Transformer等）の近年の進展について、2019〜2024年の57本の研究をKitchenhamのシステマティック文献レビュー手法で体系的に分析している。",
+    "whatEn": "Systematically reviews 57 deep learning studies (2019-2024) for financial fraud detection across credit card transactions, insurance claims, and financial statement audits using Kitchenham's SLR methodology.",
+    "novel": "著者らは、2019年から2024年までの過去5年間の57研究を横断分析し、モデル別性能（Precision・Recall・F1・AUC-ROC）だけでなくデータプライバシー枠組み・特徴量エンジニアリング・前処理・ブロックチェーン統合・不均衡・解釈性・倫理の観点を含めて研究ギャップと実践的指針を整理した点を示している。",
+    "novelEn": "The authors synthesize five years (2019-2024) of 57 studies across CNNs, LSTMs, and Transformers, integrating privacy frameworks, preprocessing, imbalance, interpretability, ethics, and blockchain-based privacy preservation.",
+    "method": "Kitchenhamのシステマティック文献レビュー（SLR）手法に従い、2019〜2024年に発表された57件の金融不正検知研究（クレジットカード、保険請求、財務諸表監査等）を抽出し、CNN・LSTM・Transformer等の有効性とPrecision・Recall・F1・AUC-ROC指標および主要テーマを分析する。",
+    "methodEn": "Follows Kitchenham's systematic literature review protocol to analyze 57 papers (2019-2024) spanning CNNs, LSTMs, and Transformers across credit card, insurance, and audit fraud using precision, recall, F1, and AUC-ROC.",
+    "validation": "システマティック文献レビュー論文であり、新たな実験的ベンチマークではなく既存57研究の比較整理からデータ不均衡・解釈性・倫理的配慮の課題と自動化・プライバシー保護技術の機会を抽出したことを報告している。",
+    "validationEn": "As a systematic review, it synthesizes metrics and thematic trends across 57 prior studies rather than running new experiments, identifying key gaps in imbalance, interpretability, and ethics.",
+    "discussion": "アブストラクトには対象57論文から集計された具体的指標値や、検索対象データベース名・除外基準の詳細に関する記載はない。",
+    "discussionEn": "The abstract does not report aggregated numerical benchmarks from the 57 studies or list the searched bibliographic databases and exclusion criteria.",
+    "abstractJa": "本論文は、金融セクターにおける重要課題である金融不正検知のための深層学習（DL）技術の進展を体系的にレビューする。Kitchenhamのシステマティック文献レビュー手法を用いて、2019年から2024年の間に発表された57件の研究を分析した。本レビューは、クレジットカード取引、保険金請求、および財務諸表監査などのドメイン全体における畳み込みニューラルネットワーク（CNN）、Long Short-Term Memory（LSTM）、およびTransformerなどの様々な深層学習モデルの有効性を強調している。Precision、Recall、F1スコア、およびAUC-ROCなどの性能指標を評価した。探究された主要テーマには、データプライバシー枠組みの影響や特徴量エンジニアリングおよびデータ前処理の進展が含まれる。本研究は、不均衡データセット、モデルの解釈性、および倫理的配慮といった課題を強調するとともに、自動化やブロックチェーン統合・主成分分析（PCA）などのプライバシー保護技術の機会も示している。過去5年間のトレンドを検証することで、本レビューは金融不正検知におけるDL応用を前進させるための重要なギャップと有望な方向性を特定し、研究者および実務家に実践的な洞察を提供する。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Credit Card Fraud Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Guidelines for performing Systematic Literature Reviews in Software Engineering (Kitchenham) (2007)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Networks for Financial Fraud Detection: A Review (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2501.19298v1": {
+    "titleJa": "スマートホーム向け大規模言語モデルを用いた合成ユーザー行動系列生成",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "データ合成",
+    "taskEn": "Synthetic Data Generation",
+    "proposedMethod": "IoTGen",
+    "datasets": [],
+    "what": "固定された古い事前収集データセットへの依存とプライバシー懸念により進化するスマートホーム環境への適応が難しい異常検知・行動予測モデル向けに、LLMを用いて規範的・妥当なIoT合成行動系列を生成するフレームワークIoTGen提案している。",
+    "whatEn": "Proposes IoTGen, an LLM-based synthetic user behavior sequence generation framework for smart homes featuring Structure Pattern Perception Compression (SPPC) to reduce token usage and systematic prompt-driven generation for downstream anomaly detection and prediction.",
+    "novel": "著者らは、IoT行動データの情報量を保持しつつトークン消費を大幅削減するStructure Pattern Perception Compression（SPPC）手法と、規範的・妥当な特性を備えたIoT合成データを自動生成する体系的プロンプト生成手法を統合したIoTGenを主張している。",
+    "novelEn": "The authors claim novelty in proposing Structure Pattern Perception Compression (SPPC) to minimize LLM token consumption while preserving IoT behavior structure, paired with systematic prompt engineering to generate realistic synthetic datasets.",
+    "method": "まずIoT行動データ向けに特化したStructure Pattern Perception Compression（SPPC）手法により最も情報量の多い内容を保持したままトークン消費量を大幅に削減し、次に体系的なプロンプト作成とデータ生成パイプラインを通じて規範的で合理的なIoT合成データを自動生成し、異常検知等の下流モデルの適応的再学習を支援する。",
+    "methodEn": "Applies Structure Pattern Perception Compression (SPPC) to compress IoT behavioral logs with minimal token cost, then uses systematic prompting with LLMs to generate synthetic smart home sequences for retraining downstream models.",
+    "validation": "アブストラクトには、SPPCによるトークン削減率や下流の異常検知・行動予測タスクでの精度向上幅、使用した実スマートホームデータセットおよびLLMモデルに関する具体的な定量実験結果は記載されていない。",
+    "validationEn": "The abstract does not report token reduction percentages, downstream anomaly-detection or prediction accuracy gains, evaluated smart-home datasets, or the specific LLM used.",
+    "discussion": "アブストラクトには定量的な実験評価結果や合成データの多様性・分布忠実度検証、ならびにプライバシー漏えいリスクやLLM生成コストに関する制約の記載はない。",
+    "discussionEn": "The abstract omits empirical validation metrics, fidelity/privacy audits of the synthesized sequences, and generation cost constraints.",
+    "abstractJa": "近年、スマートホームシステムの普及が進むにつれて、こうした環境内のセキュリティ懸念が脅威として増大している。現在、異常検知や行動予測モデルなどのスマートホームセキュリティソリューションのほとんどは、事前に収集された固定データセットを用いて学習されている。しかし、データセット収集のプロセスは時間を要し、絶えず進化するスマートホーム環境に適応するために必要な柔軟性を欠いている。さらに、個人データの収集はユーザーにとって重大なプライバシー上の懸念を引き起こす。近年、大規模言語モデル（LLM）は自然言語処理、推論、および問題解決における強力な能力により、多様な応用ドメインにわたる幅広いタスクのための有力なツールとして台頭している。本論文では、下流のスマートホーム知能モデルの汎化性能を高めるため、LLMベースの合成データセット生成フレームワークIoTGenを提案する。環境の変化を反映した新しい合成データセットを生成することで、スマートホーム知能モデルを再学習し、固定かつ時代遅れなデータの限界を克服して実世界の家庭環境の動的性質により良く適合させることができる。具体的には、まずIoT行動データ向けに特化したStructure Pattern Perception Compression（SPPC）手法を提案し、トークン消費量を大幅に削減しながらデータ内の最も情報量の多い内容を保持する。次に、プロンプトを作成してデータ生成を実行する体系的なアプローチを提案し、規範的で合理的な特性を備えたIoT合成データを自動生成することで、汎化と実世界性能を向上させるためのタスクモデルの適応学習を支援する。",
+    "nextReads": [
+      {
+        "label": "Large Language Models for Time Series: A Survey (2024)",
+        "id": null
+      },
+      {
+        "label": "CASAS: A Smart Home in a Box (2013)",
+        "id": null
+      },
+      {
+        "label": "Synthetic Data Generation with Large Language Models (2023)",
+        "id": null
+      }
+    ]
+  }
+}

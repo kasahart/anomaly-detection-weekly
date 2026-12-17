@@ -1,0 +1,281 @@
+{
+  "2410.14913v1": {
+    "titleJa": "ReeFRAME：トップダウンおよびボトムアップの生活パターンを捉えるReebグラフベース軌跡解析フレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "軌跡異常検知",
+    "taskEn": "Trajectory Anomaly Detection",
+    "proposedMethod": "ReeFRAME",
+    "datasets": [],
+    "what": "1Hz頻度で生成される大規模なGPS人間軌跡データを解析して集団レベル・個人レベルの生活パターン（Patterns-of-life）をモデル化し、時間点数に対して線形計算量で異常検知を行うReebグラフベース枠組みReeFRAMEを提案する研究である。",
+    "whatEn": "This paper presents ReeFRAME, a scalable Reeb graph framework that models population- and individual-level patterns of life from 1Hz GPS trajectories in linear time with respect to time points for anomaly detection.",
+    "novel": "著者らは、集団レベルのMulti-Agent Reeb Graphs（MARGs）と個人軌跡レベルのTemporal Reeb Graphs（TERGs）を統合してトップダウンとボトムアップ双方の生活パターンを捉えつつ、時間点数に対し線形な計算量でスケーラブルな異常検知を実現した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in unifying Multi-Agent Reeb Graphs (MARGs) and Temporal Reeb Graphs (TERGs) to capture both top-down and bottom-up trajectory patterns with linear algorithmic complexity in the number of time points.",
+    "method": "集団レベルのパターンを捉えるMulti-Agent Reeb Graphs（MARGs）と個人レベルの軌跡を捉えるTemporal Reeb Graphs（TERGs）の2層Reebグラフ表現を用いて、1Hz GPS軌跡データの生活パターンとそこからの逸脱（異常）を線形計算量で解析する（ReeFRAME）。",
+    "methodEn": "ReeFRAME combines Multi-Agent Reeb Graphs (MARGs) for population patterns and Temporal Reeb Graphs (TERGs) for individual trajectories to perform anomaly detection over 1Hz GPS streams with linear time complexity.",
+    "validation": "最大50万エージェント・2か月間のリアルタイムパターンを模擬した6つの大規模異常検知データセットで検証したと報告している。",
+    "validationEn": "Validated on six large-scale anomaly detection datasets simulating real-time patterns for up to 500,000 agents over two months.",
+    "discussion": "6つのデータセットの具体名や異常種別、定量的検知精度（AUROCやF1等）、およびReebグラフ構築時の空間分解能ハイパーパラメータ感度はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Dataset names, anomaly definitions, quantitative detection scores, and sensitivity to Reeb graph discretization parameters are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "本論文では、1Hzの頻度で生成される膨大な量のGPS対応人間軌跡データを解析するよう設計された、スケーラブルなReebグラフベースのフレームワークであるReeFRAMEを提示する。ReeFRAMEは、集団レベルおよび個人レベルの双方で生活パターン（Patterns-of-life: PoL）をモデル化し、集団レベルパターンにはMulti-Agent Reeb Graphs（MARGs）を、個人軌跡にはTemporal Reeb Graphs（TERGs）を利用する。時間点数に対する本フレームワークの線形なアルゴリズム計算量は、異常検知におけるスケーラビリティを保証する。我々は、2か月間にわたり最大50万エージェントのリアルタイムパターンを模擬した6つの大規模異常検知データセット上でReeFRAMEを検証した。",
+    "nextReads": [
+      {
+        "label": "Trajectory Anomaly Detection: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Reeb Graphs for Trajectory Analysis (2015)",
+        "id": null
+      },
+      {
+        "label": "Scalable Spatio-Temporal Anomaly Detection in Mobility Data (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2410.14886v2": {
+    "titleJa": "統合近傍プロンプトを用いたゼロショット汎用グラフ異常検知",
+    "domain": "structured",
+    "setting": "zero_shot",
+    "task": "グラフ異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "UNPrompt",
+    "datasets": [],
+    "what": "データセットごとに個別モデルを要する従来グラフ異常検知（GAD）の限界を克服するため、単一グラフで訓練した1モデルを無再訓練・無微調整で未知の他グラフデータセットへゼロショット適用できる汎用GAD手法UNPromptを提案する研究である。",
+    "whatEn": "This paper proposes UNPrompt, a zero-shot generalist Graph Anomaly Detection approach that trains one model on a single graph dataset and generalizes to detect anomalies in unseen graph datasets without retraining or fine-tuning.",
+    "novel": "著者らは、適切に正規化された空間での潜在ノード属性の予測可能性が普遍的な異常尺度になるという着眼点に基づき、座標単位正規化による次元・意味整列と汎用近傍プロンプト学習を組み合わせた初のワンフォーオール型ゼロショット汎用GAD枠組みを新規性として主張している。",
+    "novelEn": "The authors claim novelty in leveraging latent node attribute predictability as a universal anomaly measure via coordinate-wise attribute normalization and generalized neighborhood prompts, enabling one-for-all generalist GAD.",
+    "method": "第1モジュールで座標単位正規化により異なるグラフ間のノード属性の次元と意味を整列し、第2モジュールで汎用近傍プロンプトを学習して、多様なデータセット間で潜在ノード属性の予測可能性を共通の異常スコアとして機能させる（UNPrompt）。",
+    "methodEn": "UNPrompt aligns node attribute dimensionality and semantics across graphs via coordinate-wise normalization and learns generalized neighborhood prompts so latent attribute predictability serves as a cross-dataset anomaly score.",
+    "validation": "実世界GADデータセットを用いた広範な実験で、汎用GAD設定において多様な競合手法を大きく上回ったほか、1モデル対1データセットの従来設定でも強い優位性を示したと報告している。",
+    "validationEn": "Extensive experiments on real-world GAD datasets are reported to show UNPrompt significantly outperforming competing methods in both zero-shot generalist GAD and standard one-model-per-dataset settings.",
+    "discussion": "使用された具体的なグラフデータセット名や数値、ソース側グラフの選択による転移性能のばらつき、および属性の乏しい純粋構造グラフへの適用性はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific graph dataset names, numerical AUROC scores, sensitivity to source-graph choice, and applicability to attribute-free graphs are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "グラフ内の正常パターンから大きく逸脱するノードを特定することを目的とするグラフ異常検知（GAD）は、幅広い応用領域で重要な役割を果たしている。しかし、既存のGAD手法は1データセットにつき1モデル（one-model-for-one-dataset）のアプローチであり、すなわちグラフデータセットごとに別々のモデルを訓練する必要がある。これは実世界シナリオにおける適用可能性を大きく制限している。この制限を克服するため、我々は単一のグラフデータセット上で1つのGADモデルを訓練するだけで、その後いかなる再訓練もファインチューニングもなしに他のグラフデータセット内の異常を効果的に検知するよう汎化する、ワンフォーオール（one-for-all）検知モデルを訓練する新規のゼロショット汎用GADアプローチUNPromptを提案する。UNPromptにおける主要な知見は、(i) 潜在ノード属性の予測可能性が汎用的な異常尺度として機能し得ること、および (ii) 適切に正規化されたノード属性空間における潜在ノード属性予測を通じて、汎用的な正常・異常グラフパターンを学習できることである。UNPromptは2つの主要モジュールを通じてGADの汎用モードを実現する。1つのモジュールは座標単位の正規化によって異なるグラフ間でノード属性の次元性と意味を整列させ、もう1つのモジュールは異なるデータセット間で潜在ノード属性の予測可能性を異常スコアとして利用することを支援する汎用近傍プロンプトを学習する。実世界GADデータセットにおける広範な実験は、UNPromptが汎用GAD設定において多様な競合手法を大幅に上回ることを示しており、1モデル対1データセット設定においても強い優位性を有している。コードは https://github.com/mala-lab/UNPrompt で公開されている。",
+    "nextReads": [
+      {
+        "label": "ARC: A Generalist Graph Anomaly Detector with In-Context Learning (2024)",
+        "id": null
+      },
+      {
+        "label": "AnomalyGPT: Detecting Industrial Anomalies using Large Vision-Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "Graph Pre-Training Models Are Strong Anomaly Detectors (2024)",
+        "id": "2410.18487v1"
+      }
+    ]
+  },
+  "2410.14844v1": {
+    "titleJa": "SYNOSIS：金属表面検査におけるマシンビジョンのための画像合成パイプライン",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "外観検査・欠陥セグメンテーション",
+    "taskEn": "Defect Segmentation",
+    "proposedMethod": "SYNOSIS",
+    "datasets": [],
+    "what": "多様な欠陥・表面パターンの収集コストが課題となる金属表面外観検査に向けて、撮像設計からテクスチャ・欠陥のパラメトリックモデル化、画像生成、実データ比較、および欠陥セグメンテーションモデル訓練までを網羅した合成パイプラインと実・合成二重データセットを提案する研究である。",
+    "whatEn": "This work presents an end-to-end parametric image synthesis pipeline (SYNOSIS) for metal surface inspection—spanning acquisition, texture/defect modeling, real-vs-synthetic comparison, and defect segmentation training—plus a paired real and synthetic dataset.",
+    "novel": "著者らは、断片的な画像拡張ではなく最初の撮像からテクスチャ・欠陥のパラメトリック生成、実データとの検証、下流セグメンテーション訓練までを一気通貫で詳述した完全なパイプラインと、切削およびサンドブラスト処理アルミニウム表面の実・合成二重データセット提供を貢献としている。",
+    "novelEn": "The authors frame their contribution as providing a complete end-to-end parametric synthesis pipeline for surface inspection alongside a comprehensive dual dataset of real and synthetic milled and sandblasted aluminum images.",
+    "method": "表面テクスチャと欠陥をパラメトリックにモデル化して合成データセットを生成し、実画像との比較検証を経て欠陥セグメンテーションモデルの学習に利用する（SYNOSIS）。",
+    "methodEn": "Parametric texture and defect modeling synthesizes surface inspection datasets that are benchmarked against real captures and used to train supervised defect segmentation models.",
+    "validation": "切削加工およびサンドブラスト加工されたアルミニウム表面を対象にパイプラインを詳細に評価し、欠陥セグメンテーションの機械学習結果と実・合成二重データセットを提示している。",
+    "validationEn": "The pipeline is evaluated in detail on milled and sandblasted aluminum surfaces, presenting defect segmentation results and releasing the dual real/synthetic dataset.",
+    "discussion": "アブストラクトには使用したセグメンテーションモデル名、具体的なIoU/F1数値、および非アルミニウム金属表面への適用範囲の記載はなく、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific segmentation architectures, quantitative IoU/F1 metrics, and generalization to other metals are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "頑健で柔軟な外観検査システムの開発における機械学習（ML）手法の活用は有望であることが示されている。しかし、その性能は訓練データの量と多様性に大きく依存する。これはコスト面だけでなく、発生頻度が異なる多種多様な欠陥や製品表面のためにも制限されることが多い。そのため、取得したデータセットが頑健なモデル開発に必要な十分な欠陥および製品表面の出現を含んでいるとは保証できない。パラメトリックな合成データセット生成を用いることで、これらの問題を回避することが可能である。本研究では、表面検査のための画像合成にどのようにアプローチすべきかを、最初の画像取得からテクスチャおよび欠陥のモデリング、データ生成、実データとの比較、そして最終的に欠陥セグメンテーションモデルを訓練するための合成データの使用に至るまで詳細に記述した完全なパイプラインを導入する。このパイプラインは、フライス加工およびサンドブラスト加工されたアルミニウム表面に対して詳細に評価される。各ステップの詳細な解説、選択された手法の議論、およびML結果の提示に加えて、我々は実画像と合成画像の双方を含む包括的な二重データセットを提供する。",
+    "nextReads": [
+      {
+        "label": "Synth4Seg -- Learning Defect Data Synthesis for Defect Segmentation using Bi-level Optimization (2024)",
+        "id": "2410.18490v1"
+      },
+      {
+        "label": "MVTec AD -- A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection (2019)",
+        "id": null
+      },
+      {
+        "label": "Synthetic Data Generation for Industrial Visual Inspection: A Review (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2410.14579v1": {
+    "titleJa": "異常検知モデルの教師なし検証に向けて",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "教師なしモデル検証・選択",
+    "taskEn": "Unsupervised Model Validation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ラベル付き検証セットが存在しない完全にラベルなしの異常検知パイプラインにおいて、過去の類似データセット上の事前知識なしに異常検知モデルの選択と性能評価を自動化する教師なしモデル検証の新たなパラダイムを提案する研究である。",
+    "whatEn": "This work proposes a new paradigm for automated unsupervised validation—covering model selection and model evaluation—of anomaly-detection models on unlabeled datasets without prior knowledge from similar datasets.",
+    "novel": "著者らは、実世界の協働的意思決定メカニズムに着想を得て、ラベル付き検証セットや類似データセットの事前知識が一切存在しない完全教師なし状況下でも、モデル選択とモデル評価を高精度・頑健に行える新たな教師なし検証パラダイムを提示した点を貢献としている。",
+    "novelEn": "The authors claim novelty in introducing a collaborative decision-making-inspired paradigm for unsupervised model selection and evaluation when neither labeled validation sets nor prior cross-dataset performance knowledge exists.",
+    "method": "実世界の協働的意思決定メカニズムに着想を得た教師なし検証枠組みにより、ラベルなしデータセット上で異常検知モデル群のモデル選択およびモデル評価を自動実行する。",
+    "methodEn": "Drawing inspiration from real-world collaborative decision-making mechanisms, the approach automatically performs unsupervised model selection and evaluation across candidate anomaly detectors on unlabeled data.",
+    "validation": "モデル選択とモデル評価という2つの代表的な教師なしモデル検証タスクにおいて広範な実験を行い、提案アプローチの正確性と頑健性を実証したと報告している。",
+    "validationEn": "Extensive experiments on both model selection and model evaluation tasks are reported to demonstrate the accuracy and robustness of the proposed unsupervised validation approach.",
+    "discussion": "比較対象としたベースライン（内部指標や合意ベース指標等）、評価に使用した具体的なベンチマークデータセット名・数値、および候補モデル群が全て低品質な場合の挙動はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific baselines, benchmark suites, quantitative correlation metrics, and failure modes when most candidate detectors are weak are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "異常検知モデルの教師なし検証は極めて困難なタスクである。モデル検証の一般的な実務ではラベル付き検証セットが用いられるが、基礎となるデータセットがラベルなしである場合にはそのような検証セットを構築することができない。頑健かつ効率的な教師なしモデル検証技術の欠如は、特に類似データセットにおけるモデル性能の事前知識が存在しない場合、自動化された異常検知パイプラインの実装における深刻な課題となっている。本研究は、実世界の協働的意思決定メカニズムに着想を得た、異常検知モデルの自動検証に向けた新たなパラダイムを提示する。我々は、モデル選択およびモデル評価という2つの一般的に用いられる教師なしモデル検証タスクに焦点を当て、双方のタスクにおける我々のアプローチの正確性と頑健性を実証する広範な実験結果を提供する。",
+    "nextReads": [
+      {
+        "label": "Unsupervised Outlier Detection Model Selection: A Comprehensive Study (2022)",
+        "id": null
+      },
+      {
+        "label": "MetaOD: Automated Unsupervised Outlier Model Selection (2021)",
+        "id": null
+      },
+      {
+        "label": "On Evaluation Metrics for Unsupervised Anomaly Detection (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2410.14761v1": {
+    "titleJa": "亀裂進展のための制約付き再帰型ベイズ予測",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全・亀裂進展予測",
+    "taskEn": "Predictive Maintenance / Crack Forecasting",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "鉄道インフラの予知保全におけるレール亀裂長さの時間発展予測のため、認識的不確実性と偶然的不確実性を定量化する多段階ベイズ予測モデルに、非物理的な亀裂挙動を抑制し安全性を優先する制約条件を組み込んだ手法を提案する研究である。",
+    "whatEn": "This paper proposes a constrained recurrent Bayesian multi-horizon forecasting approach for predicting railway rail crack propagation, quantifying both epistemic and aleatoric uncertainty while enforcing physical safety constraints.",
+    "novel": "著者らは、実測亀裂長データに基づく産業応用において、多段階再帰型ベイズ予測による2種の不確実性定量化と非物理的な亀裂進展挙動を制限する物理・安全制約を統合し、予測精度と制約遵守のトレードオフを明らかにした点を貢献としている。",
+    "novelEn": "The authors frame their contribution as combining multi-horizon Bayesian epistemic/aleatoric uncertainty quantification with domain constraints suppressing non-physical crack growth, uncovering the accuracy-compliance trade-off.",
+    "method": "実測レール亀裂長および影響因子を扱う再帰型ベイズ多段階予測モデルを構築して認識的・偶然的不確実性と予測信頼区間を算出し、非物理的な亀裂縮小等を抑える安全制約を学習過程に組み込む。",
+    "methodEn": "A recurrent Bayesian multi-horizon model captures factor interactions and quantifies epistemic and aleatoric uncertainty intervals while incorporating domain constraints that restrict non-physical crack propagation behavior.",
+    "validation": "実鉄道データ（測定された亀裂長を含む産業ユースケース）に適用して評価し、予測精度と制約遵守の間のトレードオフを明らかにしたと報告している（具体的数値は記載なし）。",
+    "validationEn": "Evaluated on an industrial railway use case with measured crack length data, the findings reveal a trade-off between raw prediction accuracy and physical constraint compliance.",
+    "discussion": "予測精度と制約遵守の間にトレードオフが存在する点がアブストラクトで言及されているほか、具体的なデータセット規模やRMSE等の誤差指標、モデルアーキテクチャの詳細は記載されていない。",
+    "discussionEn": "The abstract explicitly highlights a trade-off between prediction accuracy and constraint compliance, while omitting dataset sizes, exact neural architecture details, and numerical error metrics.",
+    "abstractJa": "鉄道インフラ、特に鉄道路線の予知保全は、安全性を確保するために不可欠である。しかし、亀裂進展の正確な予測は、内在的要因と外的要因の間の複雑な相互作用および測定の不確実性のために大きな課題を呈している。効果的なモデリングには、多次元的なアプローチとこれらのダイナミクスおよび不確実性に対する包括的な理解が必要である。測定された亀裂長を含む収集済み実データに基づく産業ユースケースを動機として、本論文はレール上の亀裂長の時間的進化を予測するための頑健なベイズ多段階アプローチを導入する。このモデルは亀裂成長に影響を与える様々な要因間の複雑な相互作用を捕捉する。さらに、ベイズアプローチは認識的不確実性（epistemic uncertainty）と偶然的不確実性（aleatoric uncertainty）の双方を定量化し、予測周囲の信頼区間を提供する。鉄道保守に対するモデルの信頼性を高めるため、特定の制約が組み込まれる。これらの制約は非物理的な亀裂進展挙動を制限し、安全性を優先する。得られた知見は予測精度と制約遵守の間のトレードオフを明らかにしており、モデル訓練における繊細な意思決定プロセスを浮き彫りにしている。本研究は、特に鉄道保守における動的時系列予測のための高度な予測モデリングに関する洞察を提供し、他分野への応用可能性も有している。",
+    "nextReads": [
+      {
+        "label": "What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision? (2017)",
+        "id": null
+      },
+      {
+        "label": "Physics-Informed Neural Networks for Prognostics and Health Management (2022)",
+        "id": null
+      },
+      {
+        "label": "Real-time and Downtime-tolerant Fault Diagnosis for Railway Turnout Machines (2024)",
+        "id": "2411.02086v1"
+      }
+    ]
+  },
+  "2410.14379v2": {
+    "titleJa": "AnomalyNCD：産業シナリオにおける新規異常クラス発見に向けて",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "新規異常クラス発見",
+    "taskEn": "Novel Anomaly Class Discovery",
+    "proposedMethod": "AnomalyNCD",
+    "datasets": [
+      "MVTec AD",
+      "MTD"
+    ],
+    "what": "産業外観検査の多クラス異常分類において異常の事前知識なしに直接クラスタリングすると非顕著異常や意味的に弱い異常で破綻する課題に対し、主要要素二値化（MEBin）とマスク誘導表現学習、領域統合戦略を備えたネットワークAnomalyNCDを提案する研究である。",
+    "whatEn": "This paper proposes AnomalyNCD, a multi-class novel anomaly class discovery network compatible with anomaly detectors, combining Main Element Binarization (MEBin), mask-guided representation learning with corrected pseudo-labels, and a region-merging strategy.",
+    "novel": "著者らは、非顕著な異常に対するMEBinによる異常中心画像抽出、弱意味異常に対する誤擬似ラベル抑制付きマスク誘導表現学習、および領域レベルから画像レベル分類を統合する領域統合戦略を組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in addressing non-prominent and weak-semantic anomalies via MEBin anomaly-centered cropping, mask-guided representation learning with corrected pseudo-labels, and region merging.",
+    "method": "各種異常検知手法と接続可能な設計のもと、主要要素二値化（MEBin）で誤検知を排除した異常中心画像を切り出し、訂正済み擬似ラベルを用いるマスク誘導表現学習で局所異常を学習した後、領域統合戦略で領域別分類結果から画像全体の異常クラスを決定する（AnomalyNCD）。",
+    "methodEn": "Compatible with existing detectors, AnomalyNCD applies Main Element Binarization (MEBin) to extract anomaly-centered patches, learns representations via mask-guided clustering with corrected pseudo-labels, and merges classified regions to determine image-level anomaly classes.",
+    "validation": "MVTec ADおよびMTDデータセットで最先端手法を上回り、ゼロショット異常検知手法と組み合わせた場合にMVTec ADでF1が+10.8%、NMIが+8.8%、ARIが+9.5%、MTDでF1が+12.8%、NMIが+5.7%、ARIが+10.8%向上したと報告している。",
+    "validationEn": "Evaluated on MVTec AD and MTD combined with a zero-shot anomaly detector, AnomalyNCD is reported to improve F1/NMI/ARI by +10.8%/+8.8%/+9.5% on MVTec AD and +12.8%/+5.7%/+10.8% on MTD.",
+    "discussion": "前段の異常検知器の検知精度に依存して異常クラスタリング性能がどの程度変動するか、また異常クラス数Kの事前設定要否についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Sensitivity to upstream anomaly-map quality and whether the target number of anomaly classes must be known a priori are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "近年、多クラス異常分類が注目を集めている。従来手法は異常を直接クラスタリングするが、異常に関する事前知識の欠如により苦戦することが多い。この知識の獲得には、非顕著（non-prominent）な異常および意味的に弱い（weak-semantics）異常という2つの課題がある。本論文では、異なる異常検知手法と互換性のある多クラス異常分類ネットワークであるAnomalyNCDを提案する。異常の非顕著性に対処するため、主要要素二値化（MEBin）を設計して異常中心画像を取得し、誤検知の影響を回避しつつ異常を確実に学習できるようにする。次に、弱い意味しか持たない異常を学習するため、マスクに導かれて孤立した異常に焦点を当て、訂正された擬似ラベルによって誤った入力からの混乱を低減するマスク誘導型表現学習を設計する。最後に、領域レベルと画像レベルの双方で柔軟な分類を可能にするため、分類された異常領域に基づいて画像全体のカテゴリを決定する領域統合戦略を開発する。我々の手法はMVTec ADおよびMTDデータセット上で最先端研究を上回っている。現行手法と比較して、ゼロショット異常検知手法と組み合わせたAnomalyNCDは、MVTec ADでF1値+10.8%、NMI+8.8%、ARI+9.5%の向上を達成し、MTDでF1値+12.8%、NMI+5.7%、ARI+10.8%の向上を達成している。コードは https://github.com/HUST-SLOW/AnomalyNCD で公開されている。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": null
+      },
+      {
+        "label": "Generalized Category Discovery (2022)",
+        "id": null
+      },
+      {
+        "label": "SeaS: Few-shot Industrial Anomaly Image Generation with Separation and Sharing Fine-tuning (2024)",
+        "id": "2410.14987v3"
+      }
+    ]
+  },
+  "2410.14752v1": {
+    "titleJa": "TimeSeriesExam：時系列理解試験",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列理解ベンチマーク",
+    "taskEn": "Time Series Understanding Benchmark",
+    "proposedMethod": "TimeSeriesExam",
+    "datasets": [
+      "TimeSeriesExam"
+    ],
+    "what": "大規模言語モデル（LLM）が時系列の基本概念をどの程度理解しているかを体系的に測定するため、パターン認識、ノイズ理解、類似度解析、異常検知、因果関係解析の5領域からなる700問超の多肢選択試験ベンチマークTimeSeriesExamを構築・評価した研究である。",
+    "whatEn": "This paper introduces TimeSeriesExam, a scalable benchmark of over 700 procedurally generated multiple-choice questions assessing LLMs across five core time-series understanding categories—including anomaly detection—and evaluates seven state-of-the-art LLMs.",
+    "novel": "著者らは、厳選した104個のテンプレートからプログラム的に問題を生成・難易度調整して良質なモデルと劣るモデルを弁別できるスケーラブルな時系列理解試験TimeSeriesExamを提案し、クローズドモデルとオープンソースLLMの理解度格差を初めて包括評価した点を貢献としている。",
+    "novelEn": "The authors claim novelty in building the first comprehensive procedural multiple-choice exam (104 templates, >700 questions) for LLM time-series reasoning, revealing systematic gaps between closed-source and open-source models and universal struggles on causality.",
+    "method": "104個の厳選テンプレートを用いて難易度バランスと弁別力を反復調整しながら700問以上の多肢選択問題をプログラム生成し、パターン認識・ノイズ理解・類似度解析・異常検知・因果解析の5カテゴリで7つの最先端LLMを評価する（TimeSeriesExam）。",
+    "methodEn": "Using 104 curated templates refined for difficulty and discrimination, TimeSeriesExam procedurally generates >700 multiple-choice questions across five categories (including anomaly detection) to benchmark seven SOTA LLMs.",
+    "validation": "7つの最先端LLMをTimeSeriesExamで評価し、GPT-4やGemini等のクローズドモデルが単純な時系列概念でオープンソースモデルを大きく上回る一方、因果関係解析などの複雑な概念では全モデルが苦戦することを示したと報告している。",
+    "validationEn": "Evaluating 7 SOTA LLMs on TimeSeriesExam is reported to show closed-source models like GPT-4 and Gemini significantly outperforming open-source counterparts on simple concepts, while all models struggle with complex concepts like causality.",
+    "discussion": "実世界の多変量センサー時系列異常ではなくテンプレート生成された試験問題を用いている点や、異常検知カテゴリ単体での各LLMの正答率内訳はアブストラクトに記載されていない。",
+    "discussionEn": "The exam uses procedurally templated questions rather than raw real-world telemetry streams, and per-category accuracy breakdowns specifically for anomaly detection are omitted from the abstract.",
+    "abstractJa": "大規模言語モデル（LLM）は近年、時系列データをモデル化する顕著な能力を実証している。これらの能力は、LLMが基本的な時系列の概念を理解していれば部分的に説明できる。しかし、これらのモデルが時系列データについて何を理解しているかに関する我々の知識は依然として比較的限られている。このギャップに対処するため、我々はパターン認識、ノイズ理解、類似度解析、異常検知、および因果関係解析という5つの核となる時系列理解カテゴリにわたってLLMを評価するよう設計された、構成可能かつスケーラブルな多肢選択問題試験であるTimeSeriesExamを導入する。TimeSeriesExamは、難易度のバランスを取り優れたモデルと劣るモデルを識別する能力を高めるために反復的に洗練された104個の厳選テンプレートを用いてプログラム的に生成された700問以上から構成される。我々はTimeSeriesExam上で7つの最先端LLMをテストし、それらの時系列理解能力に関する初の包括的評価を提供する。我々の結果は、GPT-4やGeminiなどのクローズドソースモデルがオープンソースの対応モデルよりも単純な時系列概念を大幅に良く理解している一方、因果関係解析のような複雑な概念ではすべてのモデルが苦戦していることを示唆している。プログラム的に問題を生成できる能力は、LLMが時系列データを理解し推論する能力を評価・改善するための基礎であると我々は考えている。",
+    "nextReads": [
+      {
+        "label": "Large Language Models Are Zero-Shot Time Series Forecasters (2023)",
+        "id": null
+      },
+      {
+        "label": "Can Multimodal LLMs Perform Time Series Anomaly Detection? (2024)",
+        "id": null
+      },
+      {
+        "label": "AAD-LLM: Adaptive Anomaly Detection Using Large Language Models (2024)",
+        "id": "2411.00914v1"
+      }
+    ]
+  },
+  "2410.14121v2": {
+    "titleJa": "FedMSE：IoTネットワーク侵入検知のための半教師あり連合学習アプローチ",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "IoT侵入検知",
+    "taskEn": "IoT Intrusion Detection",
+    "proposedMethod": "FedMSE",
+    "datasets": [
+      "N-BaIoT"
+    ],
+    "what": "プライバシー保護や通信コストが課題となる分散IoTネットワークの侵入検知に向けて、正常データ表現に特化したShrink AutoencoderとCentroid一クラス分類器（SAE-CEN）を連合学習で統合し、精度の高いローカルモデルを優先集約するMSEAvgアルゴリズムを備えたFedMSEを提案する研究である。",
+    "whatEn": "This paper proposes FedMSE, a federated IoT network intrusion detection framework combining a Shrink Autoencoder and Centroid one-class classifier (SAE-CEN) trained on normal data with an MSE-based aggregation algorithm (MSEAvg) prioritizing accurate local models.",
+    "novel": "著者らは、正常ネットワークデータの表現と異常検知に適したSAE-CENを分散型連合学習へ導入するとともに、より高精度なローカルモデルを優先してグローバルモデル性能を高める平均二乗誤差ベースの集約アルゴリズムMSEAvgを提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining Shrink Autoencoder and Centroid one-class classification (SAE-CEN) inside federated IoT intrusion detection alongside MSEAvg aggregation that weights more accurate local models higher.",
+    "method": "各ゲートウェイで正常ネットワークデータからShrink AutoencoderとCentroid一クラス分類器（SAE-CEN）を学習して異常を識別し、グローバルモデル集約時にはローカルモデルの再構成MSEに基づいて優先度重み付けを行う集約法（MSEAvg）を適用する（FedMSE）。",
+    "methodEn": "FedMSE trains local Shrink Autoencoder and Centroid one-class classifiers (SAE-CEN) on normal IoT traffic and aggregates updates via MSEAvg, which prioritizes local models with lower reconstruction error.",
+    "validation": "N-BaIoTデータセットとディリクレ分布による非IID実験環境で検証し、検知精度を93.98±2.90%から97.30±0.49%へ向上させ、参加ゲートウェイ50%のみでも学習コストを削減しつつ大規模ネットワークでの頑健性を実証したと報告している。",
+    "validationEn": "Evaluated on N-BaIoT under Dirichlet non-IID partitions, FedMSE is reported to improve detection accuracy from 93.98±2.90% to 97.30±0.49% while cutting learning cost using only 50% gateway participation.",
+    "discussion": "アブストラクト内では「半教師あり（semi-supervised）」と称されているものの正常ネットワークデータを表現する一クラス分類器を用いており教師なし異常検知に該当する点に留意が必要で、またローカルモデルが攻撃汚染された場合の耐性は記載されていない。",
+    "discussionEn": "While the authors term FedMSE semi-supervised, SAE-CEN models normal network data as a one-class classifier (fitting unsupervised anomaly detection); robustness against poisoned client updates is not discussed in the abstract.",
+    "abstractJa": "本論文は、IoTネットワーク侵入検知を改善するための新規連合学習アプローチを提案する。IoTの普及はサイバー攻撃対象領域を拡大させており、データの可用性、計算リソース、転送コスト、そして特にプライバシー保護に関する懸念から、従来の中央集権型機械学習手法では不十分となっている。これらの課題を克服するため、Shrink AutoencoderとCentroid一クラス分類器（SAE-CEN）を組み合わせた半教師あり連合学習モデルを開発した。このアプローチは、分散型戦略において正常なネットワークデータを効果的に表現し異常を正確に特定することで、侵入検知の性能を向上させる。さらに、より正確なローカルモデルを優先してグローバルモデルの性能を改善するため、平均二乗誤差ベースの集約アルゴリズム（MSEAvg）を導入した。N-BaIoTデータセットおよびディリクレ分布に基づく様々な設定を用いた実験セットアップで得られた結果は、実世界の異種IoTネットワークにおいて検知精度を93.98±2.90から97.30±0.49へと大幅に向上させ、訓練プロセスに参加するゲートウェイが50%のみで済む場合に学習コストを削減し、大規模ネットワークにおける頑健性をもたらすことを実証している。",
+    "nextReads": [
+      {
+        "label": "N-BaIoT: Network-based Detection of IoT Botnet Attacks Using Deep Autoencoders (2018)",
+        "id": null
+      },
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (FedAvg) (2017)",
+        "id": null
+      },
+      {
+        "label": "Anomalous Client Detection in Federated Learning (2024)",
+        "id": "2411.01490v1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "2504.14919v1": {
+    "titleJa": "GenCLIP：ゼロショット異常検知に向けたCLIPプロンプトの汎化",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "ゼロショット異常検知",
+    "taskEn": "Zero-Shot Anomaly Detection",
+    "proposedMethod": "GenCLIP",
+    "datasets": [],
+    "what": "未知カテゴリの異常を検知するゼロショット異常検知（ZSAD）において、汎用プロンプトの安定学習・有効活用とカテゴリ固有性の両立を図るため、多層プロンプト・二分岐推論・適応的テキストプロンプトフィルタリングを統合したGenCLIPを提案している。",
+    "whatEn": "Proposes GenCLIP for zero-shot anomaly detection (ZSAD), integrating multi-layer prompting, dual-branch inference (vision-enhanced and query-only), and adaptive text prompt filtering to balance generalizability and category specificity.",
+    "novel": "著者らは、安定最適化と実展開が難しかった従来の汎用プロンプト学習に対し、異なるCLIP層からのカテゴリ固有視覚手掛かりを統合する多層プロンプト、細粒度特化分岐と汎化優先分岐を並立させる二分岐推論、およびCLIP未学習の不適切クラス名を除外する適応的テキストプロンプトフィルタリングを組み合わせた点を主張している。",
+    "novelEn": "The authors claim novelty in combining multi-layer CLIP visual-cue prompting, dual-branch (vision-enhanced vs. query-only) inference, and adaptive filtering of atypical class names absent from CLIP pretraining.",
+    "method": "（1）異なるCLIP層からカテゴリ固有の視覚手掛かりを統合して汎用プロンプトを豊かにする多層プロンプト、（2）細粒度なカテゴリ固有特徴を捉える視覚強化分岐と汎化性を優先するクエリ専用分岐を併用する二分岐推論戦略、および（3）CLIP学習時に未出現の無関係・非典型クラス名を除去する適応的テキストプロンプトフィルタリング機構を統合している。",
+    "methodEn": "Enriches general prompts with multi-layer CLIP visual cues, balances specificity and generalization via vision-enhanced and query-only dual inference branches, and filters out atypical class names via adaptive text prompt filtering.",
+    "validation": "二分岐の相補出力および各モジュールにより未知カテゴリ全体で異常検知の安定性と信頼性が向上したと報告しているが、使用したベンチマークデータセット名（MVTec AD・VisA等）や定量的なAUROC/F1スコアはアブストラクトに記載されていない。",
+    "validationEn": "Reports improved stability and reliability of anomaly detection across unseen categories, though specific benchmark names and quantitative AUROC/F1 numbers are omitted from the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用したベンチマークデータセット名、比較ベースライン手法名、および定量的評価数値についての記載はない。",
+    "discussionEn": "The abstract does not specify limitations, benchmark dataset names, baseline methods compared, or quantitative detection and localization scores.",
+    "abstractJa": "ゼロショット異常検知（ZSAD）は、テキストプロンプトと視覚特徴を照合するためにCLIPのゼロショット能力を活用することで、未知のカテゴリにおける異常を特定することを目的としている。ZSADにおける主要な課題は、汎用性とカテゴリ固有性の双方を維持しながら、汎用プロンプトを安定して学習し効果的に活用することである。先行研究でも汎用プロンプトは探究されているものの、その安定した最適化と効果的な展開の達成は依然として大きな課題である。本研究では、多層プロンプティング（multi-layer prompting）および二分岐推論（dual-branch inference）を通じて汎用プロンプトをより効果的に学習・活用する新たなフレームワークGenCLIPを提案する。多層プロンプティングは異なるCLIP層からのカテゴリ固有の視覚的手掛かりを統合し、より包括的で頑健な特徴表現によって汎用プロンプトを豊かにする。汎用プロンプトを多層視覚特徴と組み合わせることで、本手法は汎化能力をさらに強化する。固有性と汎化性のバランスをとるため、視覚強化分岐（vision-enhanced branch）が細粒度のカテゴリ固有特徴を捉える一方でクエリ専用分岐（query-only branch）が汎化性を優先する二分岐推論戦略を導入する。両分岐からの相補的な出力は、未知カテゴリにわたる異常検知の安定性と信頼性を高める。さらに、CLIPの学習中に遭遇しなかった無関係または非典型的なクラス名を除去する適応的テキストプロンプトフィルタリング機構を提案し、意味のあるテキスト入力のみが最終的な視覚-言語整合に寄与するようにする。",
+    "nextReads": [
+      {
+        "label": "AnomalyCLIP: Object-Agnostic Prompt Learning for Zero-Shot Anomaly Detection (2023)",
+        "id": "2310.18961"
+      },
+      {
+        "label": "Crane: Context-Guided Prompt Learning and Attention Refinement for Zero-Shot Anomaly Detection (2025)",
+        "id": "2504.11055"
+      },
+      {
+        "label": "AdaCLIP: Adapting CLIP with Hybrid Learnable Prompts for Zero-Shot Anomaly Detection (2024)",
+        "id": "2407.15795"
+      }
+    ]
+  },
+  "2504.14884v1": {
+    "titleJa": "マルチクラス教師なし異常検知のためのメモリ拡張型デュアルデコーダネットワーク",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知・局在化",
+    "taskEn": "Multi-Class Unsupervised Anomaly Detection",
+    "proposedMethod": "MDD-Net (DRD-Net + CMM)",
+    "datasets": [],
+    "what": "マルチクラス教師なし異常検知（UAD）で生じる（1）異常の過剰再構成による見逃しと（2）複雑な正常テクスチャの再構成不足による偽陽性の2課題を同時解消するため、デュアルデコーダ逆蒸留ネットワーク（DRD-Net）とクラス認識メモリモジュール（CMM）から成るMDD-Netを提案している。",
+    "whatEn": "Proposes Memory-augmented Dual-Decoder Networks (MDD-Net), uniting a Dual-Decoder Reverse Distillation Network (DRD-Net) and a Class-aware Memory Module (CMM) to curb both anomaly over-generalization and complex normal-feature false positives in multi-class UAD.",
+    "novel": "著者らは、一方の課題を抑えると他方が悪化しがちだった再構成ベースマルチクラスUADのジレンマに対し、合成異常入力から正常特徴を回復する復元デコーダと異常意味を維持再構成する同一性デコーダの2出力差分を用いるDRD-Netと、クラス固有正常プロトタイプを保持するCMMを統合した点を主張している。",
+    "novelEn": "The authors address the trade-off between over-generalization and insufficient normal reconstruction by pairing DRD-Net's restoration-vs-identity decoder discrepancy with a Class-aware Memory Module storing class-specific normal prototypes.",
+    "method": "（1）合成異常入力から正常特徴を回復するよう設計された復元デコーダ（restoration decoder）と異常意味を保ったまま特徴を再構成する同一性デコーダ（identity decoder）の2デコーダ間の特徴差分を用いて異常スコアを精緻化するDRD-Net、および（2）クラス固有の正常プロトタイプを明示的に符号化・保持して異常の再構成を防ぐクラス認識メモリモジュール（CMM）を組み合わせている。",
+    "methodEn": "DRD-Net compares features between a restoration decoder (recovering normal features from synthetic abnormal inputs) and an identity decoder (preserving anomalous semantics), guided by a Class-aware Memory Module (CMM) holding class-specific normal prototypes.",
+    "validation": "複数のベンチマークにわたる包括的な実験結果により、マルチクラスUADタスクにおいてMDD-Netフレームワークが現行の最先端（SoTA）アプローチを上回る優れた性能を示したと報告している（具体的ベンチマーク名・AUROC数値はアブストラクトに記載なし）。",
+    "validationEn": "Comprehensive experiments across several benchmarks report superior performance over current SoTA multi-class UAD approaches (specific benchmark names and numerical AUROC/PRO scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用したベンチマーク名（MVTec AD・VisA等）、定量スコア数値、および合成異常入力の生成方法やデュアルデコーダ構造に伴う計算コストについての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark names, numerical AUROC metrics, synthetic anomaly construction details, or computational overhead of dual decoding.",
+    "abstractJa": "近年の教師なし異常検知（UAD）の進展は、単一クラスからマルチクラスシナリオへと移行している。このような複雑な文脈において、パターンの多様性の増大は再構成ベースのアプローチに2つの課題をもたらしている：（1）過剰汎化（over-generalization）：微細であるか正常パターンと構成的類似性を共有する異常が高い忠実度で再構成されてしまい、正常インスタンスとの区別が困難になる問題、および（2）正常性再構成の不足（insufficient normality reconstruction）：入り組んだテクスチャや細粒度構造などの複雑な正常特徴が、モデルの表現容量の限界により忠実に再構成されず、偽陽性（false positives）を引き起こす問題である。既存手法は通常、前者の対処に注力するため意図せず後者を悪化させ、複雑な正常パターンの不十分な表現を招いている。これら2つの課題に同時に取り組むため、我々はMemory-augmented Dual-Decoder Networks（MDD-Net）を提案する。本ネットワークには、Dual-Decoder Reverse Distillation Network（DRD-Net）とClass-aware Memory Module（CMM）の2つの重要構成要素が含まれる。具体的には、DRD-Netは合成異常入力から正常特徴を回復するよう設計された復元デコーダ（restoration decoder）と、異常の意味論を維持した特徴を再構成する同一性デコーダ（identity decoder）を組み込んでいる。2つのデコーダによって生成された特徴間の乖離（discrepancy）を活用することで、本アプローチは従来のエンコーダ・デコーダ比較パラダイムを超えて異常スコアを精緻化し、偽陽性を効果的に削減して局在化精度を高める。さらに、CMMはクラス固有の正常プロトタイプを明示的に符号化・保持し、ネットワークが異常を再構成しないよう能動的に誘導する。複数のベンチマークにわたる包括的な実験結果は、マルチクラスUADタスクにおける現行SoTAアプローチに対する我々のMDD-Netフレームワークの優れた性能を実証している。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (RD4AD) (2022)",
+        "id": "2201.10703"
+      },
+      {
+        "label": "A Unified Model for Multi-class Anomaly Detection (UniAD) (2022)",
+        "id": "2206.03687"
+      },
+      {
+        "label": "PNPT: Prior Normality Prompt Transformer for Multi-class Industrial Image Anomaly Detection (2024)",
+        "id": "2406.11507"
+      }
+    ]
+  },
+  "2504.14753v1": {
+    "titleJa": "映像異常検知の高度化：単一タスクおよびマルチタスク手法を強化する双方向ハイブリッドフレームワーク",
+    "domain": "video",
+    "setting": "self_supervised",
+    "task": "映像異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "Bi-Directional Convolutional Temporal Transformer + ConvLSTM",
+    "datasets": [],
+    "what": "映像異常検知（VAD）のプロキシ課題である中間フレーム予測を最適化して単一タスク・マルチタスク双方の性能を引き上げるため、順方向・逆方向の双方向予測でVision TransformerとConvLSTMを統合したハイブリッドフレームワークを提案している。",
+    "whatEn": "Proposes a bi-directional hybrid framework combining a convolutional temporal transformer and a layer-interactive ConvLSTM bridge for forward/backward middle-frame prediction in video anomaly detection, serving as either a standalone single-task detector or a multi-task branch.",
+    "novel": "著者らは、マルチタスクVADでも個々のプロキシ課題の設計が最適でない点に着目し、全コンテキストフレームの特徴マップを結合する畳み込み時間Transformerと層・時刻間で低水準特徴を滑らかに流す層対話型ConvLSTMブリッジを双方向構造へ統合した点を主張している。",
+    "novelEn": "The authors argue optimizing single-task proxy branches advances both single- and multi-task VAD, introducing a bi-directional convolutional temporal transformer paired with a layer-interactive ConvLSTM bridge for fine-grained middle-frame prediction.",
+    "method": "中間フレーム予測を主要プロキシタスクとし、順方向・逆方向の双方向構造内で全コンテキストフレームの特徴マップを注意機構で関連付ける畳み込み時間Transformer（convolutional temporal transformer）と、層およびタイムステップ間で低レベル特徴の流れを円滑にして細部を補う層対話型ConvLSTMブリッジを統合し、目標フレームと予測の乖離から異常を識別する。",
+    "methodEn": "Performs forward and backward middle-frame prediction by combining a convolutional temporal transformer (associating multi-frame context maps) with a layer-interactive ConvLSTM bridge preserving low-level spatial details, flagging anomalies via prediction discrepancies.",
+    "validation": "複数の公開ベンチマークでの実験により、提案ハイブリッドフレームワークが独立した単一タスク手法としてもマルチタスク手法の一分岐として統合した場合でも有効性を発揮し、ViTとConvLSTMの融合の利点を裏付けたと報告している（具体的ベンチマーク名・AUC数値は記載なし）。",
+    "validationEn": "Experiments on public benchmarks affirm efficacy both as a standalone single-task model and as a branch within multi-task VAD frameworks (specific benchmark names and numerical AUC scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した公開VADベンチマーク名（Ped2・Avenue・ShanghaiTech等）、定量AUC数値、および双方向予測とTransformer＋ConvLSTM融合の推論速度（FPS）についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark dataset names, numerical AUC scores, or inference speed (FPS).",
+    "abstractJa": "映像異常検知（VAD）における単一タスクアプローチからマルチタスクアプローチへの主流の移行にもかかわらず、多くの研究が個々のプロキシタスクに対して最適とは言えないフレームワークを採用していることが観察される。この点に動機づけられ、我々は単一タスクフレームワークを最適化することが単一タスクおよびマルチタスクの双方のアプローチを前進させ得ると主張する。したがって、我々は主要なプロキシタスクとして中間フレーム予測（middle-frame prediction）を活用し、正常フレームに対しては正確な予測を、異常フレームに対しては不完全な予測を生成するよう設計された有効なハイブリッドフレームワークを導入する。このハイブリッドフレームワークは、Vision TransformerとConvLSTMの双方をシームレスに統合する双方向構造（bi-directional structure）上に構築されている。具体的には、この双方向構造を利用して順方向および逆方向の双方でフレームを予測することで時間次元を完全に解析し、検知の安定性を大幅に高めている。長距離の文脈的依存関係をモデル化するTransformerの能力を踏まえ、すべてのコンテキストフレームの特徴マップを効率的に関連付けてターゲットフレームに対するアテンションベースの予測を生成する畳み込み時間Transformer（convolutional temporal transformer）を開発した。さらに、層間およびタイムステップ間で低レベル特徴の円滑な流れを促進し、それによって予測を細部で強化する層対話型（layer-interactive）ConvLSTMブリッジを考案した。異常は最終的に、ターゲットフレームとそれに対応する予測との間の乖離を精査することによって特定される。公開ベンチマーク上で実施された複数の実験は、独立した単一タスクアプローチとして用いた場合でもマルチタスクアプローチ内の分岐として統合した場合でも、我々のハイブリッドフレームワークの有効性を裏付けている。これらの実験はまた、映像異常検知のためにVision TransformerとConvLSTMを融合することの利点を強調している。",
+    "nextReads": [
+      {
+        "label": "Self-Supervised Predictive Convolutional Attentive Block for Anomaly Detection (SSPCAB) (2022)",
+        "id": "2111.09099"
+      },
+      {
+        "label": "Jigsaw-VAD / Multi-Task Self-Supervised Video Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Future Frame Prediction for Anomaly Detection — A New Baseline (2018)",
+        "id": "1712.09867"
+      }
+    ]
+  },
+  "2504.14744v1": {
+    "titleJa": "予知保全向けランダムサバイバルフォレストモデルのチューナビリティについて",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "予知保全・チューナビリティ評価",
+    "taskEn": "Predictive Maintenance RSF Tunability",
+    "proposedMethod": "Three-Level RSF Tunability Framework",
+    "datasets": [
+      "C-MAPSS"
+    ],
+    "what": "打ち切りデータを扱え柔軟性が高い一方ハイパーパラメータ設定に敏感なランダムサバイバルフォレスト（RSF）の予知保全における調整可能性（チューナビリティ）を体系評価するため、モデル単位・ハイパーパラメータ単位・最適調整範囲の3階層評価枠組みを提案し、C-MAPSSの4サブセットで検証している。",
+    "whatEn": "Introduces a three-level tunability framework (model-level gain, hyperparameter-level contribution, optimal ranges) for Random Survival Forests (RSF) in predictive maintenance, evaluated on four C-MAPSS aircraft engine subsets via C-index and Brier score.",
+    "novel": "著者らは、予知保全の文脈で体系的評価が乏しかったRSFモデルのチューナビリティを定量化する3階層枠組みを構築し、4つのC-MAPSSデータセット群上でntree・mtryの有効性、nodesizeの安定範囲（10〜30）、およびsplitruleの負の平均チューナビリティを実証的に明らかにした点を主張している。",
+    "novelEn": "The authors propose a three-level RSF tunability evaluation framework for predictive maintenance, revealing high tunability for ntree/mtry, stable gains for nodesize in [10, 30], and negative average tunability for splitrule.",
+    "method": "（1）調整による全体性能向上を測るモデルレベル指標、（2）個々のハイパーパラメータ寄与度を測るハイパーパラメータレベル指標、（3）最適調整範囲の特定の3階層から成る評価枠組みを構築し、識別能のC-indexと較正性のBrierスコアを用いてC-MAPSSで検証している。",
+    "methodEn": "Quantifies tunability across model-level gain, per-hyperparameter contribution, and optimal tuning intervals using survival-specific C-index (discrimination) and Brier score (calibration).",
+    "validation": "航空機エンジン劣化を模した4つのCMAPSSサブセットでの実験により、ハイパーパラメータ調整によって全サブセットで一貫して性能が向上（C-index平均+0.0547改善、Brierスコア平均-0.0199低減）したほか、ntreeとmtryが最大の調整効果を示し、nodesizeは10〜30の範囲で安定改善し、splitruleは平均して負のチューナビリティを示すことを見出したと報告している。",
+    "validationEn": "Across four CMAPSS subsets, hyperparameter tuning improved C-index by +0.0547 and lowered Brier score by 0.0199 on average; ntree and mtry showed highest tunability, nodesize improved stably in 10–30, and splitrule showed negative average tunability.",
+    "discussion": "アブストラクトには具体的な制約事項、評価がCMAPSSの4シミュレーションサブセットに限られる点、および他の深層生存時間モデルとの性能・調整コスト比較についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, validation beyond the four C-MAPSS subsets, or runtime/performance comparisons with deep survival models.",
+    "abstractJa": "本論文は、正確な故障までの時間（time-to-failure）推定が極めて重要である予知保全におけるランダムサバイバルフォレスト（RSF）モデルのチューナビリティ（調整可能性）を調査する。RSFはその柔軟性と打ち切りデータ（censored data）を扱う能力により広く使用されているものの、その性能はハイパーパラメータ構成に敏感である。しかし、特に予知保全の文脈において、RSFのチューナビリティの体系的評価は依然として限られている。我々はチューナビリティを定量化するための3階層フレームワークを導入する：（1）チューニングによる全体的な性能向上を測るモデルレベル指標、（2）個々の寄与を評価するハイパーパラメータレベル指標、および（3）最適調整範囲の特定である。これらの指標は、識別能に関するC-indexおよび較正性に関するBrierスコアという生存解析固有の基準を用いて複数のデータセット上で評価される。航空機エンジンの劣化をシミュレートする4つのCMAPSSデータセット・サブセットでの実験により、ハイパーパラメータ調整が一貫してモデル性能を向上させることが明らかになった。平均して、C-indexは0.0547増加し、Brierスコアは0.0199減少した。これらの利得はすべてのサブセットにわたって一貫していた。さらに、ntreeおよびmtryは最も高い平均チューナビリティを示し、nodesizeは10〜30の範囲内で安定した改善をもたらした。対照的に、splitruleは平均して負のチューナビリティを示しており、不適切な調整がモデル性能を低下させ得ることを示唆している。我々の知見は生存時間モデルにおけるハイパーパラメータ調整の実践的重要性を強調するとともに、実世界の予知保全応用においてRSFを最適化するための実用的な洞察を提供する。",
+    "nextReads": [
+      {
+        "label": "Predictive Multiplicity in Survival Models: Quantifying Model Uncertainty in Predictive Maintenance (2025)",
+        "id": "2504.12156"
+      },
+      {
+        "label": "Random Survival Forests (2008)",
+        "id": null
+      },
+      {
+        "label": "Tunability: Importance of Hyperparameters of Machine Learning Algorithms (2019)",
+        "id": "1802.09596"
+      }
+    ]
+  },
+  "2504.14725v1": {
+    "titleJa": "不確実な利得を伴う侵入検知ゲームにおけるセンサスケジューリング",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知・センサスケジューリング",
+    "taskEn": "Game-Theoretic Intrusion Detection Scheduling",
+    "proposedMethod": "Distributed Weighted Majority & Bandit NE Algorithms",
+    "datasets": [],
+    "what": "グラフ上の防御者によるセンサ指向スケジューリングと侵入者による経路選択を2人ゼロ和ゲームとして定式化し、既知利得下での分散Weighted Majorityアルゴリズムおよび未知センサモデル・利得行列下でのバンディットフィードバック付きオンライン学習アルゴリズムを提案している。",
+    "whatEn": "Models graph-based sensor-orientation scheduling for intrusion detection as a two-player zero-sum game, proposing a distributed Weighted Majority algorithm for known payoffs and bandit-feedback online learning algorithms with order-optimal regret bounds for unknown sensor models.",
+    "novel": "著者らは、センサ数に対して戦略空間が指数増大する侵入検知ゲームにおいて、利得行列構造を利用した収束保証付きの分散Weighted Majority法に加え、真のセンサモデルや利得行列が未知の場合にもセンサのバンディットフィードバックからナッシュ均衡戦略を推定し高確率オーダー最適リグレット界を導いた点を主張している。",
+    "novelEn": "The authors claim novelty in exploiting payoff-matrix structure for efficient Nash Equilibrium computation via distributed Weighted Majority and deriving high-probability order-optimal regret bounds using bandit feedback when true sensor models are unknown.",
+    "method": "グラフ上の2人ゼロ和侵入検知ゲームに対して、（1）利得構造を活用してナッシュ均衡（NE）戦略を効率計算する分散型Weighted Majorityアルゴリズム、および（2）真のセンサモデルと利得行列が未知の状況でセンサからのバンディットフィードバックを用いてNE戦略を推定する摂動理論・行列ゲームオンライン学習アルゴリズムを構築している。",
+    "methodEn": "Applies a distributed Weighted Majority variant exploiting payoff structure when sensor models are known, and bandit-feedback matrix-game online learning grounded in perturbation theory when sensor payoffs are unknown.",
+    "validation": "摂動理論とオンライン学習に基づく高確率オーダー最適リグレット界の理論証明に加え、シミュレーションを通じて既知利得および未知利得双方のシナリオにおける提案アルゴリズムの実証性能を示したと報告している（具体的シミュレーション規模や数値は記載なし）。",
+    "validationEn": "Proves high-probability order-optimal regret bounds and demonstrates empirical performance via simulations in both known- and unknown-payoff scenarios (simulation graph scale and numerical values are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、シミュレーション対象のグラフ規模やセンサ数、および異常検知信号（センサ観測ノイズモデル）の具体的仮定についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, simulated graph/sensor dimensions, or specific physical sensor noise models.",
+    "abstractJa": "我々は侵入検知タスクのためのセンサスケジューリング問題を研究する。これをグラフ上の2人ゼロ和ゲームとしてモデル化する。ここで防御者（プレイヤー1）は最小のコストで見逃し検知確率を最小化するセンサ指向スケジューリングの最適戦略を見出そうとし、侵入者（プレイヤー2）は最小コストで見逃し検知確率を最大化する最適経路選択戦略を特定しようとする。防御者の戦略空間はセンサ数に応じて指数関数的に増大するため、ナッシュ均衡（NE）戦略の直接計算は計算コストが高くなる。これに対処するため、ゲームの利得行列の構造を活用し、証明可能な収束保証のもとでNE戦略を効率的に計算できるWeighted Majorityアルゴリズムの分散型変種を提案する。次に、防御者が真のセンサモデルおよびその結果としてゲームの利得行列に関する知識を欠く、より困難なシナリオを考察する。この設定向けに、NE戦略を推定するためにセンサからのバンディットフィードバックを活用するオンライン学習アルゴリズムを開発する。摂動理論および行列ゲームにおけるオンライン学習の既存成果に基づいて構築することで、提案アルゴリズムに対する高確率のオーダー最適リグレット界（order-optimal regret bounds）を導出する。最後に、シミュレーションを通じて、既知利得および未知利得双方のシナリオにおける提案アルゴリズムの実証性能を示す。",
+    "nextReads": [
+      {
+        "label": "Game Theory for Intrusion Detection and Security Sensor Scheduling (2018)",
+        "id": null
+      },
+      {
+        "label": "Online Learning in Zero-Sum Matrix Games with Bandit Feedback (2019)",
+        "id": null
+      },
+      {
+        "label": "Generative AI Enabled Robust Sensor Placement in Cyber-Physical Power Systems (2025)",
+        "id": "2501.06756"
+      }
+    ]
+  },
+  "2504.14704v2": {
+    "titleJa": "分布外検知においてラベルを無視できるか？",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知（OOD検知）理論",
+    "taskEn": "OOD Detection Theory (Label Blindness)",
+    "proposedMethod": "Adjacent OOD Detection / Label Blindness Theory",
+    "datasets": [],
+    "what": "ラベル取得コストから注目される自己教師あり学習（SSL）・ラベルなし・ゼロショットOOD検知に対し、学習目的と分布内（ID）ラベル間の相互情報量がゼロ（ラベル盲目性：label blindness）のときにラベルなしOOD検知が理論的に破綻する条件を情報理論的に証明し、新タスクAdjacent OOD検知を提示している。",
+    "whatEn": "Provides an information-theoretic proof that unlabeled OOD detection inevitably fails under 'label blindness' (zero mutual information between learning objective and ID labels), defines the Adjacent OOD detection benchmark task, and validates this failure empirically.",
+    "novel": "著者らは、実世界データすべてに現れる理論的失敗条件「label blindness」を情報理論的に証明した点、従来のOODベンチマークで見過ごされていた安全ギャップを検証する新タスク「Adjacent OOD検知」を定義した点、および既存ラベルなしOOD手法がこの理論通り破綻することを実験で実証した点を主張している。",
+    "novelEn": "The authors claim three contributions: proving theoretical failure conditions for unlabeled OOD detection via 'label blindness', defining Adjacent OOD detection to expose an overlooked benchmark safety gap, and experimentally confirming existing unlabeled OOD methods fail under these conditions.",
+    "method": "情報理論の観点から学習目的関数と分布内（ID）ラベルとの間の相互情報量がゼロとなる場合（label blindness）におけるラベルなしOOD検知アルゴリズムの理論的失敗保証を導出し、さらにこの安全性ギャップを検証するための新タスク「Adjacent OOD detection」を定義して既存ラベルなしOOD手法を実験検証している。",
+    "methodEn": "Derives information-theoretic failure guarantees for unlabeled OOD detectors under label blindness (zero mutual information with ID labels), introduces the Adjacent OOD detection task, and evaluates existing unlabeled OOD methods on it.",
+    "validation": "実験の結果、提案したラベル盲目性理論が示す条件下において既存のラベルなしOOD手法が実際に破綻することを実証し、今後のラベルなしOOD研究への示唆を分析したと報告している（具体的データセット名・数値スコアは記載なし）。",
+    "validationEn": "Demonstrates experimentally that existing unlabeled OOD detection methods fail under the conditions predicted by the label blindness theory (specific dataset names and numerical scores are omitted in the abstract).",
+    "discussion": "アブストラクト自体が、ラベル情報を無視したラベルなしOOD検知手法の根本的理論限界（label blindness条件下での失敗保証）および全既存OODベンチマークに存在していた安全性ギャップを主題として論じている。具体的データセットや定量数値はアブストラクトに記載されていない。",
+    "discussionEn": "The paper directly establishes fundamental theoretical limitations of label-free OOD detection under label blindness, while omitting specific benchmark names and numerical scores in the abstract.",
+    "abstractJa": "分布外（OOD）検知手法は近年ますます重要性を増しており、安全性が重要な自律システムの中核要素として機能している。OOD検知の主な目的の一つは、予測不能なエラーを引き起こし安全性を損なう可能性のある無効な入力を棄却することである。ラベル付きデータのコストのため、近年の研究では自己教師あり学習（SSL）OOD検知、ラベルなしOOD検知、およびゼロショットOOD検知の実現可能性が調査されている。本研究では、情報理論的観点から、ラベルなしOOD検知アルゴリズムにおける失敗の理論的保証となる一連の条件を特定する。これらの条件は実世界データを扱うすべてのOODタスクに存在する：I）学習目的関数と分布内（ID）ラベルとの間の相互情報量がゼロである場合――すなわち「ラベル盲目性（label blindness）」――におけるラベルなしOOD検知の失敗の理論的証明を提供し、II）ラベル盲目性をテストし、すべてのOOD検知ベンチマークにおいてこれまで見過ごされてきた安全ギャップを考慮する新たなOODタスク――Adjacent OOD検知――を定義し、そしてIII）既存のラベルなしOOD手法が我々のラベル盲目性理論によって示唆される条件下で失敗することを実証する実験を行い、ラベルなしOOD手法の今後の研究に対する示唆を分析する。",
+    "nextReads": [
+      {
+        "label": "A Closer Look at the Learnability of Out-of-Distribution Detection (2025)",
+        "id": "2501.08821"
+      },
+      {
+        "label": "Rethinking the Evaluation of Out-of-Distribution Detection: A Sorites Paradox (2024)",
+        "id": "2406.09867"
+      },
+      {
+        "label": "Towards Principled Out-of-Distribution Detection: On the Learnability of OOD Detection (2022)",
+        "id": "2210.14707"
+      }
+    ]
+  },
+  "2504.14686v1": {
+    "titleJa": "近傍を見ることで無線アクセスネットワークの問題を暴く",
+    "domain": "structured",
+    "setting": null,
+    "task": "RAN異常検知",
+    "taskEn": "Contextual RAN Anomaly Detection",
+    "proposedMethod": "c-ANEMON",
+    "datasets": [],
+    "what": "2G〜5Gの膨大なセルを管理する無線アクセスネットワーク（RAN）において、外部のモビリティ要因と設定ミスや機器故障などのネットワーク障害を分離するため、各セルの挙動を局所近傍セルとの関係で解析するGNNベースの文脈異常検知モニタc-ANEMONを提案し、欧州都市圏7,890セルの実データで評価している。",
+    "whatEn": "Presents c-ANEMON, a GNN-based Contextual Anomaly Detection Monitor for Radio Access Networks that isolates network issues (misconfigurations, equipment failures) from external mobility by analyzing cells relative to local neighbors across 7,890 European cells.",
+    "novel": "著者らは、外部モビリティ要因に左右されず設定ミスや機器故障等の真のネットワーク問題に伴う異常に注力するため、局所近傍セルとの関係で時空間変動を捉えるGNNベースRAN異常検知器c-ANEMONを開発し、未見エリアへの単一モデル汎化と7,890セル・3か月実運用データでの長時間異常分析を示した点を主張している。",
+    "novelEn": "The authors propose modeling each RAN cell's spatio-temporal behavior relative to its spatial neighborhood via GNNs (c-ANEMON), showing single-model generalization to unseen geographic areas and classifying 6+ hour operational anomalies.",
+    "method": "グラフニューラルネットワーク（GNN）に基づく文脈異常検知モニタc-ANEMONを構築し、個々のセルの挙動を局所近傍セル群との関係性において分析することで時空間変動を捉え、外部のモビリティ変動から独立した設定ミス・機器故障関連の異常を検知する。",
+    "methodEn": "Uses a Graph Neural Network (c-ANEMON) to model spatio-temporal cell behavior conditioned on local neighboring cells, isolating network configuration or hardware faults from broader mobility fluctuations.",
+    "validation": "欧州の大規模都市圏における実世界データ（7,890セル、3か月間）で評価した結果、GNNモデルが未見地域のセルに対しても効果的に汎化して広域展開での単一モデル活用可能性を示したほか、検知された6時間以上の長時間異常の手動検査から運用チームの介入を要する可能性が高いカテゴリが45.95%を占めることを特定したと報告している。",
+    "validationEn": "Evaluated on real-world data from 7,890 cells over 3 months in a European metro area, showing strong generalization to unseen geographic cells and finding that 45.95% of 6+ hour detected anomalies require likely operations team intervention.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したGNNアーキテクチャや学習データラベル設定（教師なし再構成か予測誤差か等）、および6時間未満の短時間異常や定量的な適合率・再現率・誤警報率についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, GNN training supervision details, precision/recall metrics, or analysis of short-lived anomalies under 6 hours.",
+    "abstractJa": "移動体通信事業者（MNO）は複数の無線世代（2G〜5G）にわたり膨大な数のセルを有する無線アクセスネットワーク（RAN）を管理している。このような複雑さに対処するため、運用チームは予期せぬ挙動を特定する異常検知ツールを含む監視システムに依存している。本論文では、グラフニューラルネットワーク（GNN）に基づくRAN向けの文脈異常検知モニタ（Contextual ANomaly dEtection MONitor）であるc-ANEMONを提示する。我々のソリューションは、個々のセルの挙動を局所的な近傍セル（local neighborhoods）との関係の中で分析することによって時空間変動を捉え、外部のモビリティ要因から独立した異常の検知を可能にする。これにより、ひいてはネットワークの問題（例：設定ミス、機器故障）に関連する異常に焦点を当てることができる。我々は欧州の大規模都市圏からの実世界データ（7,890セル、3か月間）を用いてc-ANEMONを評価した。第一に、我々のソリューション内のGNNモデルがこれまで未見だった地域のセルに対しても効果的に汎化することを示し、広範な展開領域にわたって単一のモデルを使用できる可能性を示唆している。次に、c-ANEMONによって検知された異常を手動検査によって分析し、長時間持続する異常（6時間以上）の複数のカテゴリを定義する。注目すべきことに、これらの異常の45.95%は、運用チームによる介入を必要とする可能性が高いカテゴリに該当する。",
+    "nextReads": [
+      {
+        "label": "Active Rule Mining for Multivariate Anomaly Detection in Radio Access Networks (2025)",
+        "id": "2501.06571"
+      },
+      {
+        "label": "Graph Neural Network-based Anomaly Detection in Multivariate Time Series (GDN) (2021)",
+        "id": "2106.06947"
+      },
+      {
+        "label": "Anomaly Detection in Cellular Networks Using Graph Neural Networks (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2504.14436v1": {
+    "titleJa": "モノのインターネットにおける侵入検知への深層強化学習の応用：システマティックレビュー",
+    "domain": "structured",
+    "setting": null,
+    "task": "IoT侵入検知（レビュー）",
+    "taskEn": "DRL for IoT Intrusion Detection Review",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "動的かつ進化し続けるIoTネットワークの脅威パターンに対処する侵入検知システム（IDS）を強化するため、過去10年間のIoT向け深層強化学習（DRL）ベースIDS研究を網羅的に分析したシステマティックレビューである。",
+    "whatEn": "A systematic review covering ten years of Deep Reinforcement Learning (DRL) applications for adaptive, real-time IoT Intrusion Detection Systems (IDS), highlighting detection improvements, false-positive reductions, and research gaps.",
+    "novel": "著者らは、静的・従来型IDSでは追従しにくいIoT環境の動的変化と新種脅威に対し、運用環境から動的に学習・応答するDRL技術の過去10年間の進展を体系レビューし、より多様なデータセット・再現性向上・新興IoT技術との統合という主要ギャップを整理した点を貢献としている。",
+    "novelEn": "The authors synthesize a decade of DRL-enhanced IoT IDS studies, demonstrating improved threat detection and lower false positives while identifying needs for diverse datasets, reproducibility, and integration with emerging IoT technologies.",
+    "method": "過去10年間のIoT環境における深層強化学習（DRL）ベースIDS研究をシステマティックレビューとして調査し、適応的脅威検知およびリアルタイムセキュリティ向上に用いられる最先端DRL技術、精度向上と誤陽性削減の有効性、ならびに残された研究ギャップを整理している。",
+    "methodEn": "Conducts a systematic literature review of DRL-based IoT intrusion detection studies over the past decade, analyzing adaptive detection techniques, false-positive mitigation, and open research challenges.",
+    "validation": "システマティックレビュー論文であるため、特定のデータセットでの新規モデル実験や定量的な比較ベンチマーク数値はアブストラクトに記載されていない。",
+    "validationEn": "As a systematic review, no new empirical benchmarks or quantitative evaluation scores are reported in the abstract.",
+    "discussion": "レビュー自身の知見として、研究コミュニティ全体の課題に「より多様なデータセットの必要性、再現性の向上、および新興IoT技術とのさらなる統合」がある点を明記している。",
+    "discussionEn": "The review explicitly highlights field-wide gaps including insufficient dataset diversity, reproducibility shortfalls, and incomplete integration with emerging IoT architectures.",
+    "abstractJa": "モノのインターネット（IoT）はデジタル環境を大幅に拡大し、家電製品から産業機器に至るまで前例のない多様なデバイスを相互接続してきた。この成長は自動化、遠隔監視、制御などの機能性を高める一方で、とりわけサイバー脅威からこれらのデバイスを守る上で大きなセキュリティ課題をもたらしている。侵入検知システム（IDS）はIoTを保護するために不可欠であるが、従来のIDSはIoTネットワークの動的で進化し続ける性質や脅威パターンに適応することに苦戦することが多い。潜在的な解決策は、深層強化学習（DRL）を用いてIDSの適応性を高め、運用環境から動的に学習して反応できるようにすることである。本システマティックレビューは、過去10年間の研究を対象として、IoT設定におけるIDS強化のためのDRLの応用を検証する。本レビューは、多様な研究を分析することで、IoT領域全体で適応的脅威検知およびリアルタイムセキュリティを向上させるために採用されている最先端のDRL技術を強調する。我々の知見は、システムが運用環境から学習し適応できるようにすることでDRLがIDS能力を大幅に強化することを実証している。この適応性により、IDSは脅威検知精度を向上させ誤陽性（false positives）を最小限に抑えることができ、不要なアラートを減らしながら真正の脅威をより効果的に特定できる。さらに、本システマティックレビューは重要な研究ギャップと今後の研究方向性を特定し、より多様なデータセットの必要性、再現性の向上、および新興IoT技術とのより良い統合を強調している。本レビューは、洗練されたサイバー脅威からIoTネットワークを保護するために不可欠な、動的で適応的なIDSソリューションの開発を促進することを目指している。",
+    "nextReads": [
+      {
+        "label": "ROSFD: Robust Online Streaming Fraud Detection with Resilience to Concept Drift (2025)",
+        "id": "2504.10229"
+      },
+      {
+        "label": "Reinforcement Learning for Intrusion Detection Systems: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "FLARE: Feature-based Lightweight Aggregation for Robust Evaluation of IoT Intrusion Detection (2025)",
+        "id": "2504.15375"
+      }
+    ]
+  }
+}

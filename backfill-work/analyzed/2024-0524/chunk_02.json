@@ -1,0 +1,280 @@
+{
+  "2405.13758v1": {
+    "titleJa": "ニューラルネットワークにおける反事実勾配に基づく予測信頼性の定量化",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "誤予測・OOD検知",
+    "taskEn": "Misprediction & Trust Quantification",
+    "proposedMethod": "GradTrust",
+    "datasets": [
+      "ImageNet",
+      "Kinetics-400"
+    ],
+    "what": "ラベルが異なっていた場合に必要となるパラメータ変化（反事実勾配）の分散を用いて、推論時に大規模ネットワークの予測信頼度を測るGradTrustを提案する論文である。",
+    "whatEn": "This paper proposes GradTrust, an inference-time prediction trust measure based on the variance of counterfactual gradients across alternative labels, evaluated on ImageNet and Kinetics-400.",
+    "novel": "著者らは、推論時の反事実勾配の分散に着目して誤予測・曖昧・誤ラベル・共起クラスを検出するGradTrustを提案するとともに、NLLやマージン分類器などの単純手法が多くのSOTA不確実性/OOD手法を上回る知見を示した点を新規性としている。",
+    "novelEn": "The authors claim novelty in quantifying prediction trust via counterfactual gradient variance (GradTrust) and finding that simple baselines like NLL and margin classifiers often beat complex OOD/uncertainty methods for misprediction detection.",
+    "method": "推論時に、もし予測ラベルと異なるラベルが正解だった場合にパラメータに要求される変化量（反事実勾配）を計算し、その分散を分類信頼度スコアGradTrustとして利用する。",
+    "methodEn": "At inference, GradTrust computes counterfactual gradients—parameter changes required if alternative labels were assigned—and uses their variance as a trust score to detect mispredictions.",
+    "validation": "ImageNet検証セット50,000枚（14アーキテクチャ）およびKinetics-400（5アーキテクチャ）の計38実験設定中37設定でGradTrustが上位2位以内に入り、コードをGitHubに公開したと報告されている。",
+    "validationEn": "Evaluated across 14 ImageNet architectures (50,000 validation images) and 5 Kinetics-400 video architectures, GradTrust ranks in the top 2 across 37 of 38 experimental modalities; code is released on GitHub.",
+    "discussion": "反事実勾配を複数クラス分計算するための推論時計算コストやクラス数増加時のスケーリングに関する制約はアブストラクトに明記されていない（推測）。",
+    "discussionEn": "The abstract does not explicitly discuss the inference-time computational overhead of computing counterfactual gradients across many classes (inferred).",
+    "abstractJa": "機械学習における深層ニューラルネットワークの広範な普及は、曖昧な信頼（trust）の客観的な定量化を求めている。本論文では、推論時における大規模ニューラルネットワークの分類信頼尺度であるGradTrustを提案する。提案手法は、仮にラベルが異なっていた場合にネットワークパラメータに必要となる変化、すなわち反事実勾配の分散を利用する。我々はImageNet検証データセットの50,000枚の画像における誤予測率の検知において、GradTrustが既存技術より優れていることを示す。ネットワークに応じて、GradTrustは正解ラベルが誤っているか曖昧な画像、あるいはクラスが共起している画像を検知する。さらに、GradTrustをKinetics-400データセット上の動画行動認識へと拡張する。ImageNetで事前学習された14のアーキテクチャとKinetics-400で事前学習された5つのアーキテクチャでの結果を示す。我々は次の観察を得た。(i) 負の対数尤度やマージン分類器のような単純な手法が、誤予測率の検知において最先端の不確実性推定および分布外（OOD）検知技術を上回ること、(ii) 提案するGradTrustが検討した38の実験モダリティのうち37でトップ2の性能を示したことである。コードは https://github.com/olivesgatech/GradTrust で公開されている。",
+    "nextReads": [
+      {
+        "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks (2017)",
+        "id": null
+      },
+      {
+        "label": "GradNorm: Gradient Norm for Out-of-Distribution Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "Failure Prediction for Deep Neural Networks (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.13699v1": {
+    "titleJa": "期待異常事後確率を用いた補助異常の不確実性考慮評価",
+    "domain": "general",
+    "setting": null,
+    "task": "合成異常品質評価",
+    "taskEn": "Auxiliary Anomaly Quality Evaluation",
+    "proposedMethod": "EAP",
+    "datasets": [],
+    "what": "異常検知器の訓練を補強するために用いる補助的合成異常データの品質を、異常検知器の総不確実性を通じて定量化する新規スコア関数EAP（期待異常事後確率）を提案する論文である。",
+    "whatEn": "This paper introduces the Expected Anomaly Posterior (EAP), an uncertainty-based score function that quantifies the quality of auxiliary synthetic anomalies used to train anomaly detectors.",
+    "novel": "著者らは、非現実的または正常と区別がつかない低品質な合成異常が検知器性能を悪化させる課題に対し、従来存在しなかった補助異常の品質を定量化する指標EAPを初めて提案した点を新規性としている。",
+    "novelEn": "The authors claim novelty in introducing the first uncertainty-based metric (EAP) specifically designed to measure the quality of auxiliary synthetic anomalies before or during detector training.",
+    "method": "異常検知器の予測に関する総不確実性を定量化する不確実性ベースのスコア関数として期待異常事後確率（EAP）を定式化し、合成異常が有益か有害かを評価する。",
+    "methodEn": "EAP formulates an uncertainty-based scoring function over an anomaly detector's total uncertainty to evaluate whether auxiliary synthetic anomalies are informative or detrimental.",
+    "validation": "画像および表形式データからなる40のベンチマークデータセットでの実験において、適応した12のデータ品質推定器を過半数のケースで上回ったと報告されている。",
+    "validationEn": "Across 40 benchmark datasets spanning images and tabular data, EAP is reported to outperform 12 adapted data-quality estimators in the majority of cases.",
+    "discussion": "アブストラクトには40データセットの詳細や、どの程度性能改善に寄与するかの定量値、不確実性推定に要する計算コスト等の制約事項の記載はない。",
+    "discussionEn": "The abstract does not list the 40 datasets, exact correlation/downstream detector gains, or computational overhead limitations.",
+    "abstractJa": "異常検知は、期待通りに振る舞わないサンプルを特定するタスクである。異常は希少で予期しない事象であるため、実異常サンプルを収集することは多くの応用でしばしば困難である。さらに、限られた（あるいは全くない）異常データで異常検知器を学習させると、予測性能が低下することが多い。一つの選択肢は、モデル訓練を改善するために補助的な合成異常を採用することである。しかし、合成異常は低品質である場合があり、非現実的であったり正常サンプルと区別がつかなかったりする異常は検知器の性能を劣化させる可能性がある。残念なことに、補助異常の品質を定量化する既存手法は存在しない。我々はこのギャップを埋め、異常検知器の総不確実性を定量化することで補助異常の品質を測定する不確実性ベースのスコア関数である期待異常事後確率（Expected Anomaly Posterior：EAP）を提案する。画像および表形式データからなる40のベンチマークデータセットを用いた実験において、EAPは大半のケースで適応させた12のデータ品質推定器を上回ることを示す。",
+    "nextReads": [
+      {
+        "label": "Quantifying Uncertainty in Deep Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "GOAD: Classification-Based Anomaly Detection for General Data (2020)",
+        "id": null
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.13692v2": {
+    "titleJa": "Booking.comにおける不正検知のための表形式Transformerによる勾配ブースティング決定木への挑戦",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ECサイトの不正検知における選択バイアス課題に対し、大量データでの自己教師あり事前学習と制御群データでのファインチューニングを行う表形式Transformerが、本番環境を含む評価でGBDTを上回ることを示した産業研究である。",
+    "whatEn": "This industrial study from Booking.com demonstrates that tabular Transformers pre-trained with self-supervised learning on all traffic and fine-tuned on control-group data outperform heavily tuned GBDTs in fraud detection, including an online A/B test.",
+    "novel": "著者らは、実運用システムの選択バイアスゆえに制御群の少数ラベルしか使えない従来GBDTに対し、全トラフィックを自己教師あり学習で活用する表形式TransformerがオフラインAPおよびオンラインA/Bテストの双方で有意に優れることを実証した点を貢献としている。",
+    "novelEn": "The authors highlight overcoming production selection bias by pre-training tabular Transformers via SSL on vast unlabeled production traffic and showing statistically significant business metric gains over tuned GBDTs in an online A/B test.",
+    "method": "本番全トラフィックの膨大なデータを用いて自己教師あり学習（SSL）で表形式Transformerを事前学習して転移可能な表現を獲得し、ランダム抽出されたラベル付き制御群（Control Group）の小規模データセットでファインチューニングする。",
+    "methodEn": "Tabular Transformers are pre-trained via self-supervised learning on large-scale production traffic to bypass selection bias, then fine-tuned on smaller randomly sampled labeled Control Group datasets.",
+    "validation": "大規模オフライン評価において厳密にチューニングされたGBDTをAverage Precision（AP）で大きく上回り、さらに本番環境でのオンラインA/Bテストでもビジネス指標の統計的有意な改善を確認したと報告されている。",
+    "validationEn": "In offline evaluations, the SSL tabular Transformer substantially outperforms tuned GBDTs on Average Precision (AP), and an online A/B experiment confirms statistically significant business metric improvement in production.",
+    "discussion": "アブストラクトには使用したデータ件数・特徴量数・具体的なAP値や推論レイテンシ、モデルサイズなどの本番運用コストに関する記載はない。",
+    "discussionEn": "The abstract does not disclose dataset scale, exact AP scores, business metric names, or production inference latency and serving cost constraints.",
+    "abstractJa": "自己教師あり学習（SSL）によって強化されたTransformerベースのニューラルネットワークは、多様な領域で前例のない性能を実証してきた。しかし、関連文献では表形式Transformerが勾配ブースティング決定木（GBDT）などの古典的機械学習アルゴリズムを上回るのに苦労する可能性が示唆されている。本論文では、電子商取引で直面する典型的なタスクである不正検知において、表形式TransformerでGBDTに挑戦することを目指す。本研究はさらに、実生活の不正検知システムで頻繁に生じる選択バイアスの問題にも動機づけられている。これは本番システムがどのトラフィックのサブセットにラベルが付与されるかに影響を与えることで生じる。この問題は通常、本番データ全体から小部分を無作為抽出すること（Control Groupと呼ばれる）で対処される。このサブセットは本番データの目標分布に従うため、標準的なMLアルゴリズムによる分類モデルの訓練に通常好まれる。我々の方法論は、SSLによって利用可能なすべてのデータを用いて転移可能な表現を学習するTransformerの能力を活用しており、古典的手法に対する優位性をもたらす。さらに大規模実験を実施し、膨大なデータインスタンス上で表形式Transformerを事前学習し、より小規模な目標データセット上でファインチューニングを行った。提案アプローチは、オフライン評価においてAverage Precision（AP）スコアで徹底的にチューニングされたGBDTを大きく上回った。最後に、オンラインA/Bテストの結果を報告する。実験結果は本番環境におけるGBDTに対する表形式Transformerの優位性を裏付けており、ビジネス指標の統計的に有意な改善によって実証された。",
+    "nextReads": [
+      {
+        "label": "FT-Transformer: Revisiting Deep Learning Models for Tabular Data (2021)",
+        "id": null
+      },
+      {
+        "label": "TabNet: Attentive Interpretable Tabular Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "SubTab: Subsetting Features of Tabular Data for Self-Supervised Representation Learning (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2405.13670v1": {
+    "titleJa": "符号化ネットワークトラフィックに対するGNNベース異常検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "ネットワーク異常検知",
+    "taskEn": "Network Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "インターネットトラフィックのフローパケットデータから抽出した2値・数値・文字列特徴を符号化して関係性を表現し、グラフニューラルネットワーク（GNN）で異常検知を行う初期研究報告である。",
+    "whatEn": "This early research report explores applying Graph Neural Networks (GNNs) to internet traffic anomaly detection using binary, numerical, and string feature encodings extracted from network flow packets.",
+    "novel": "著者らは、金融や生化学等で進展しているGNNによる異常検知を未開拓なネットワークフローデータへ適用するため、多形式（2値・数値・文字列）の特徴符号化でネットワーク要素間の関係を捉える着想を提示している。",
+    "novelEn": "The authors propose bridging GNN anomaly detection to network flow data by encoding binary, numerical, and string packet-flow features to capture latent relationships between network components.",
+    "method": "ネットワークフローのパケットデータから情報を豊富に含む特徴を抽出し、2値・数値・文字列の特徴符号化を施すことで、ネットワーク構成要素間の潜在的関係をGNNに学習させて異常を識別する構想である。",
+    "methodEn": "Information-enriched features from network flow packets are encoded across binary, numerical, and string types so a GNN can learn latent component relationships to detect anomalies.",
+    "validation": "初期研究報告であり、アブストラクトには実験データセット名や具体的なベンチマーク定量評価の記載はない。",
+    "validationEn": "As an early research report, the abstract does not report experimental datasets or quantitative benchmark results.",
+    "discussion": "アブストラクトはアイデアの探索段階にとどまっており、実証評価や学習設定、スケーラビリティの制約については記載されていない。",
+    "discussionEn": "The abstract describes an early exploratory proposal without empirical validation, training-setting details, or scalability analysis.",
+    "abstractJa": "この初期研究報告では、情報が付加されたインターネットトラフィックデータにおける異常検知のためにグラフニューラルネットワーク（GNN）を用いる可能性を探求する。近年の研究では金融、多変量時系列、生化学の領域でGNNを用いた異常検知に大きな進展が見られる一方、ネットワークフローデータの文脈における研究は限られている。本報告では、異常検知におけるGNNの性能を向上させるため、ネットワークフローのパケットデータから抽出された情報豊富な特徴を活用するアイデアを探る。そのアイデアは、特徴符号化（バイナリ、数値、および文字列）を利用してネットワーク構成要素間の関係を捉え、GNNが潜在的関係を学習して異常をより適切に識別できるようにすることである。",
+    "nextReads": [
+      {
+        "label": "E-GraphSAGE: A Graph Neural Network based Intrusion Detection System for IoT (2022)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Networks for Network Intrusion Detection: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Anomal-E: A Self-Supervised Network Intrusion Detection System based on Graph Neural Networks (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2405.13599v1": {
+    "titleJa": "LogRCA：分散サービスのためのログベース根本原因解析",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "根本原因解析",
+    "taskEn": "Root Cause Analysis",
+    "proposedMethod": "LogRCA",
+    "datasets": [],
+    "what": "障害波及により大量の異常ログが検出される分散サービスにおいて、半教師あり学習とデータバランシングを用いて根本原因を表す最小限のログ行集合を特定するLogRCAを提案する論文である。",
+    "whatEn": "This paper proposes LogRCA, a semi-supervised log-based root cause analysis method that identifies a minimal set of log lines describing a failure's root cause amidst fault propagation and noisy data.",
+    "novel": "著者らは、大量の連鎖異常を返す従来のログ異常検知ではなく、希少・未知のエラーやノイズに対処しつつ根本原因を示す最小限のログ行集合を特定する半教師あり手法およびデータバランシング手法を提案した点を新規性としている。",
+    "novelEn": "The authors claim novelty in pinpointing a minimal set of root-cause log lines rather than flooding operators with propagated anomalies, using semi-supervised learning and data balancing for rare/unknown failures.",
+    "method": "希少・未知エラーおよびノイズの多いログデータに対処するため半教師あり学習を採用し、データバランシング手法を組み合わせて障害の根本原因を表す最小限のログ行候補を抽出する。",
+    "methodEn": "LogRCA applies semi-supervised learning and a data balancing strategy on noisy system logs to handle rare or unknown errors and isolate a minimal set of root-cause log lines.",
+    "validation": "専門家が80件の障害の根本原因をラベル付けした4,430万行の大規模本番ログデータセットで評価し、深層学習・統計解析ベースの既存手法を適合率・再現率で一貫して上回り、データバランシングにより希少障害の性能が大幅向上したと報告されている。",
+    "validationEn": "Evaluated on 44.3 million production log lines with 80 expert-labeled failures, LogRCA consistently outperforms deep learning and statistical baselines in precision and recall, with data balancing markedly improving rare failure detection.",
+    "discussion": "アブストラクトには本番ログデータセットの公開可否や具体的な適合率・再現率の数値、推論レイテンシ・制約事項の記載はない。",
+    "discussionEn": "The abstract does not state dataset availability, exact precision/recall values, or runtime/generalization limitations.",
+    "abstractJa": "ますます複雑化するサービス環境をITサービスの開発者および運用者が管理するのを支援するため、運用への人工知能（AIOps）活用の取り組みが拡大している。トラブルシューティングを迅速化するため、システム障害の理由を示すログイベントの特定を扱うログ異常検知がとりわけ大きな注目を集めている。しかし、障害はシステム内で広範囲に波及することが多く、既存アプローチによって極めて多数の異常が検知される結果となり得る。この場合、利用者が障害の実際の根本原因を迅速に特定することは依然として非常に困難である。我々は、根本原因をともに記述する最小限のログ行集合を特定する新規手法LogRCAを提案する。LogRCAは希少で未知のエラーに対処するために半教師あり学習アプローチを用いており、ノイズを含むデータを扱えるよう設計されている。専門家によって80件の障害の根本原因がラベル付けされた4,430万ログ行の大規模本番ログデータセット上で提案アプローチを評価した。LogRCAは根本原因候補を検知する適合率および再現率の双方において、深層学習や統計解析に基づくベースラインを一貫して上回っている。さらに、導入したデータバランシングアプローチの影響を調査し、希少な障害に対する性能を大幅に向上させることを実証した。",
+    "nextReads": [
+      {
+        "label": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "LogRobust: Robust Log-Based Anomaly Detection on Unstable Log Data (2019)",
+        "id": null
+      },
+      {
+        "label": "LogCluster: Mining Log Patterns for Root Cause Analysis (2016)",
+        "id": null
+      }
+    ]
+  },
+  "2405.13571v4": {
+    "titleJa": "クロスモーダル蒸留による不完全マルチモーダル産業異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "CMDIAD",
+    "datasets": [],
+    "what": "検査コスト・時間の制約から一部サンプルしか全モダリティ（3D点群やCT等）で計測できない製造ライン向けに、マルチモーダル訓練・少モダリティ推論（MTFI）を可能にするクロスモーダル蒸留枠組みCMDIADを提案する論文である。",
+    "whatEn": "This paper proposes CMDIAD, a Cross-Modal Distillation framework for industrial anomaly detection enabling a Multi-modal Training, Few-modal Inference (MTFI) pipeline when high-cost modalities are unavailable at test time.",
+    "novel": "著者らは、生産ラインでのインライン光学検査とニアライン高解像検査（工業用CT等）のコスト・時間制約を反映したMTFIパイプラインを定式化し、3D点群とRGB画像のどちらを主推論モダリティとした場合に性能向上の非対称性が生じるかも分析した点を新規性としている。",
+    "novelEn": "The authors claim novelty in formulating the practical Multi-modal Training, Few-modal Inference (MTFI) pipeline via CMDIAD and analyzing the asymmetric performance gains when using point clouds versus RGB images at inference.",
+    "method": "訓練時には利用可能なマルチモーダル情報（RGB画像や3D点群など）を用いてクロスモーダル知識蒸留を行い、推論時には一部の利用可能モダリティのみで欠陥の分類・セグメンテーションを行うMTFIパイプラインを構築する。",
+    "methodEn": "CMDIAD performs cross-modal knowledge distillation during multimodal training so the model can classify and segment defects using only incomplete/few modalities at inference.",
+    "validation": "単一モダリティのみでの訓練・推論と比較して不完全マルチモーダル情報をより効果的に活用できること、および点群・RGB間の非対称な性能向上要因を実験的に示したと報告されている。",
+    "validationEn": "Findings show the MTFI pipeline utilizes incomplete multimodal data more effectively than single-modality training/inference and clarify asymmetric gains between point clouds and RGB images.",
+    "discussion": "アブストラクトには使用したベンチマーク名や定量的なAUROC/PRO値、蒸留に必要なペアデータ割合の制約などは記載されていない。",
+    "discussionEn": "The abstract does not specify dataset names, quantitative AUROC/PRO numbers, or minimum multimodal pairing ratio constraints.",
+    "abstractJa": "3D点群とRGB画像に基づくマルチモーダル産業異常検知（IAD）の近年の研究では、正確な分類およびセグメンテーションのためにモダリティ間の冗長性と相補性を活用することの重要性が強調されている。しかし、実際の生産ラインでマルチモーダルIADを実現することは依然として途上である。現行プロセスとの互換性を確保しつつ、新モダリティ導入に伴うコストと便益のトレードオフを考慮することが不可欠である。既存の品質管理プロセスでは、光学画像や赤外線画像などの高速なインライン検査と、工業用CTや電子顕微鏡などの高解像度だが時間のかかるニアライン特性評価技術を組み合わせ、リチウムイオン電池や複合材料の生産における欠陥を手動または半自動で特定・解析している。コストと時間の制約から、全インライン・ニアライン手法で検査できるのはサンプルの一部に限られ、残りのサンプルは1〜2種類のインライン検査のみで評価される。深層学習駆動の自動欠陥検出にデータを最大限活用するには、モデルがマルチモーダル訓練を活用しつつ推論時の不完全モダリティに対処できる必要がある。本論文では、マルチモーダル訓練・少モダリティ推論（MTFI）パイプラインの実現可能性を実証するため、IAD向けのクロスモーダル蒸留フレームワークであるCMDIADを提案する。得られた知見により、MTFIパイプラインは訓練と推論に単一モダリティのみを適用する場合と比較して、不完全なマルチモーダル情報をより効果的に活用できることが示された。さらに、推論の主モダリティとして点群とRGB画像のどちらを用いるかによって性能向上が非対称となる背後にある理由を調査した。これは、製造シナリオからの追加モダリティを含む今後のマルチモーダルデータセット構築の基盤を提供するものである。",
+    "nextReads": [
+      {
+        "label": "Multimodal Industrial Anomaly Detection via Hybrid Fusion (M3DM) (2023)",
+        "id": null
+      },
+      {
+        "label": "Shape-Guided Dual Memory Learning for 3D Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Cross-Modal Knowledge Distillation for 3D-2D Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2405.13199v2": {
+    "titleJa": "双方向ガイド決定論的拡散モデルによるPET画像中のタウ異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "医用異常検知・局在化",
+    "taskEn": "Medical Anomaly Detection & Localization",
+    "proposedMethod": null,
+    "datasets": [
+      "ADNI",
+      "A4"
+    ],
+    "what": "アルツハイマー病に関連するタウPET画像から、個体脳構造と健常テンプレートを条件付けた決定論的拡散サンプリングにより疑似健常脳を再構成し、ボクセルレベルのタウ異常マップを算出する手法を提案する論文である。",
+    "whatEn": "This paper proposes a bilateral-guided deterministic diffusion sampling method to reconstruct pseudo-healthy brains from tau PET images for voxel-level tau pathology localization and preclinical Alzheimer's screening.",
+    "novel": "著者らは、大きな皮質ROIに依存して局所的なタウ病理の個人差を捉えにくかった従来法に対し、個体脳構造と認知機能正常（CN）テンプレートの双方を条件付けた決定論的拡散サンプリングで疑似健常画像を生成する点を新規性としている。",
+    "novelEn": "The authors claim novelty in conditioning deterministic diffusion sampling on both individualized brain structure and a cognitively normal (CN) template to compute localized voxel-level tau anomaly maps.",
+    "method": "ADNIの認知機能正常（CN）被験者（n=380）でモデルを学習し、個体脳構造とCNテンプレート条件を含む双方向ガイド決定論的拡散サンプリングで疑似健常画像を再構成してボクセル単位の異常マップを計算する。さらに導出3D異常マップ上でCNとMCI/ADを分類するCNN分類器を学習する。",
+    "methodEn": "Trained on ADNI CN subjects (n=380), the model performs bilateral-guided deterministic diffusion conditioned on individual brain anatomy and a CN template to derive voxel-level anomaly maps, which also feed a downstream 3D CNN classifier.",
+    "validation": "ADNIのMCI/AD被験者（n=154）およびA4臨床試験の前臨床被験者（n=447）で評価し、異常局在化でベースラインを上回るとともに、認知機能が有意に異なる前臨床群の層別化に成功したと報告され、コード公開も予定されている。",
+    "validationEn": "Evaluated on ADNI MCI/AD (n=154) and A4 preclinical subjects (n=447), the method outperforms baselines in anomaly localization and successfully stratifies preclinical groups with significantly different cognitive functions.",
+    "discussion": "アブストラクトには具体的なAUROC/Dice数値や撮像トレーサ・装置間のドメインシフトに対する制約事項の記載はない。",
+    "discussionEn": "The abstract does not report exact localization metrics, classification AUROC values, or limitations regarding PET scanner/tracer domain shifts.",
+    "abstractJa": "過去10年間におけるタウPET撮像の登場により、アルツハイマー病（AD）の研究者は生体内でタウ病理を検査し、ADの疾患進行軌跡をより効果的に特徴づけることが可能となった。しかし、現行のタウPET解析手法は通常、大きな皮質関心領域（ROI）上で推論を行っており、被験者ごとに異なる局所的なタウ病理の検出には限界がある。本研究では、タウPET画像データから異常検知を行うため、新規の双方向ガイド決定論的拡散サンプリング手法を提案する。個体別の脳構造と認知機能正常（CN）テンプレートの条件を含めることで、本モデルは決定論的にサンプリングされた疑似健常再構成画像に基づきボクセルレベルの異常マップを算出する。ADNIのCN被験者（n=380）でモデルを訓練し、残りのMCI/AD被験者（n=154）およびA4臨床試験の前臨床被験者（n=447）において異常局在化性能を評価した。さらに、CNおよびMCI/ADを含むADNI由来の3D異常マップ上で被験者を2群に分類するCNN分類器を訓練し、A4で分類性能を検証した。その結果、提案手法は異常局在化においてベースラインを上回ることが実証された。加えて、本手法が認知機能の有意に異なる前臨床被験者を首尾よく層別化できることを示し、前臨床スクリーニング検査への応用の可能性を強調している。コードは公開予定である。",
+    "nextReads": [
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models using Simplex Noise (2022)",
+        "id": null
+      },
+      {
+        "label": "Diffusion Models for Medical Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Tau PET Imaging in Alzheimer's Disease (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2405.12951v1": {
+    "titleJa": "ブロックチェーンベースIoTシステムにおけるハニーポットの戦略的展開",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知・防御",
+    "taskEn": "Intrusion Detection & Deception",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ブロックチェーンベースIoT（BIoT）システムにおいて、スマートコントラクト連携型IDSとベイズゲーム理論を用いて通常ノードを動的にハニーポット（囮）へ切り替えるサイバー防御モデルを提案する論文である。",
+    "whatEn": "This paper proposes an AI-powered IDS integrated with smart contracts and Bayesian game theory to dynamically convert regular IoT nodes into honeypots in Blockchain-based IoT systems.",
+    "novel": "著者らは、IoTノード上のスマートコントラクト機能とIDSを統合して疑わしい活動に応じて通常ノードを動的に囮へ変換する仕組みと、一見正常に見える高度な攻撃をベイズゲームでモデル化した点を特徴としている。",
+    "novelEn": "The authors focus on integrating IDS with smart-contract node conversion into decoys and analyzing strategic attacker-defender interactions via Bayesian games for attacks initially disguised as normal.",
+    "method": "IoTノード上のスマートコントラクト機能を備えたAI駆動型侵入検知システム（IDS）により不審挙動を検知して通常ノードをハニーポット化し、攻撃者とIDSの戦略的相互作用をベイズゲーム理論モデルで解析・最適化する。",
+    "methodEn": "An AI-enhanced IDS with smart contract functionality triggers dynamic conversion of regular nodes into decoys, modeled and optimized via Bayesian games between attackers and the IDS.",
+    "validation": "アブストラクトには実機テストベッドやベンチマークデータセットを用いた実験的定量評価の記載はない。",
+    "validationEn": "The abstract does not report empirical experiments on real hardware testbeds or benchmark intrusion datasets.",
+    "discussion": "ゲーム理論的解析が中心であり、アブストラクトからは実トラフィックでの検知精度、スマートコントラクトの計算・通信オーバーヘッド、および制約事項が判断できない。",
+    "discussionEn": "The abstract focuses on system and game-theoretic modeling without reporting empirical detection metrics, blockchain overhead, or explicit limitations.",
+    "abstractJa": "本論文は、巧妙化するサイバー攻撃に対して脆弱性を増しつつあるブロックチェーンベースIoT（BIoT）システムにおけるサイバーセキュリティ強化の課題に取り組む。IoTノード上のスマートコントラクト機能と統合された侵入検知システム（IDS）を利用し、ハニーポットを動的に展開するためのAI駆動型システムモデルを導入する。このモデルにより、疑わしい活動に応じて通常のノードを囮（デコイ）へと変換し、BIoTネットワークのセキュリティを強化することが可能となる。本論文では、ゲーム理論モデル、具体的にはベイズゲームを通じて、潜在的な攻撃者とAI強化型IDSの間の戦略的相互作用を解析する。このモデルは、当初は正常に見える可能性のある高度な攻撃の理解および予測に焦点を当て、進化する攻撃パターンに応じた戦略的意思決定、最適化されたハニーポット展開、および適応的戦略を重視している。",
+    "nextReads": [
+      {
+        "label": "Game Theory for Cyber Security and Privacy: A Survey (2018)",
+        "id": null
+      },
+      {
+        "label": "Dynamic Honeypot Deployment in IoT Networks Using Reinforcement Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "Blockchain-based Intrusion Detection Systems for IoT: A Survey (2021)",
+        "id": null
+      }
+    ]
+  }
+}

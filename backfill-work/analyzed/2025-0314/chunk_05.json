@@ -1,0 +1,283 @@
+{
+  "2503.06413v2": {
+    "titleJa": "Swift Hydra：複数Mambaモデルを備えた異常検知のための自己強化学習型生成フレームワーク",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Swift Hydra",
+    "datasets": [
+      "ADBench"
+    ],
+    "what": "未知異常への汎化性を高めるため、生成モデルの潜在変数上で動作する強化学習（RL）方策が検知モデルを回避し得る多様な合成異常サンプルを生成して検知器を自己強化し、データ複雑度に応じてMixture of Experts（MoE）構成の複数Mambaエキスパートを統合する枠組みSwift Hydraを提案する研究である。",
+    "whatEn": "This paper introduces Swift Hydra, a self-reinforcing anomaly detection framework combining an RL policy that generates challenging synthetic anomalies in a generative model's latent space with a Mixture-of-Experts Mamba detector.",
+    "novel": "著者らは、生成AIと強化学習（RL）を融合して検知器をすり抜ける新規・多様な異常サンプルを能動生成して訓練を増強する自己強化機構に加え、推論時間を増やさず多様な特徴分布を捉えるMambaベースのMixture of Experts（MoE）構造を組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in pairing an RL latent-space anomaly generator that iteratively challenges and augments the detector with a Mixture-of-Experts architecture of Mamba models for diverse distributions without slowing inference.",
+    "method": "生成モデルの潜在変数空間上で動作するRL方策を用いて既存検知モデルを突破可能な新規で多様な合成異常サンプルを生成し、それらで検知モデルの訓練データを拡張して自己強化する。検知器自体はデータ複雑度に応じて専門家を適応させるMambaのMixture of Experts（MoE）として構成する（Swift Hydra）。",
+    "methodEn": "Swift Hydra trains an RL policy over a generative model's latent space to synthesize hard anomaly samples that bypass and subsequently augment the detector, which uses a Mixture-of-Experts Mamba backbone.",
+    "validation": "ADBenchベンチマークにおける実証評価で、比較的短い推論時間を維持したまま他の最先端異常検知モデルを上回る性能を達成したと報告している。",
+    "validationEn": "Empirical evaluations on the ADBench benchmark are reported to outperform competing state-of-the-art anomaly detection models while maintaining short inference times.",
+    "discussion": "ADBench上のどの設定（教師なし・半教師あり・教師あり）で評価したかや具体的なAUC/F1数値、およびRLと生成モデルによる学習時間オーバーヘッドはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific ADBench supervision settings tested, exact numerical AUC/F1 scores, and RL-generator training overhead are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "長年にわたり数多くの異常検知モデルが開発されてきたにもかかわらず、特に重要システムにおいては、未知の異常に対する汎化能力が依然として課題となっている。本論文は、生成AIおよび強化学習（RL）に基づく異常検知手法の新しい訓練フレームワークであるSwift Hydraを導入することで、この課題に対処することを目指す。生成モデルの潜在変数上で動作するRL方策を備えることで、本フレームワークは検知モデルを回避できる新規かつ多様な異常サンプルを合成する。生成されたこれらの合成サンプルは続いて検知モデルの拡張に用いられ、困難な異常を扱う能力をさらに向上させる。Swift Hydraはまた、Mixture of Experts（MoE）として構造化されたMambaモデルを組み込んでおり、モデルの推論時間を増加させることなく多様な特徴分布を効果的に捕捉しつつ、データ複雑度に基づいてMambaエキスパート数のスケーラブルな適応を可能にする。ADBenchベンチマークにおける実証評価は、Swift Hydraが比較的短い推論時間を維持しながら他の最先端異常検知モデルを上回ることを実証している。これらの結果から、我々の研究は異常検知を進展させるためにRLと生成AIを統合するという新たな有望なパラダイムを浮き彫りにしている。",
+    "nextReads": [
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": null
+      },
+      {
+        "label": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (2024)",
+        "id": null
+      },
+      {
+        "label": "SeaS: Few-shot Industrial Anomaly Image Generation with Separation and Sharing Fine-tuning (2024)",
+        "id": "2410.14987v3"
+      }
+    ]
+  },
+  "2503.06317v1": {
+    "titleJa": "映像における正確で効率的な2段階銃器検出",
+    "domain": "video",
+    "setting": "supervised",
+    "task": "映像銃器検出",
+    "taskEn": "Video Gun Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "公共安全や異常検知に資する映像内の銃器検出において、対象が小さく見え方が多様でラベル付き映像データも乏しい課題に対し、第1段階で画像拡張モデルによる「銃器映像」分類を行い、第2段階で物体検出モデルにより該当映像フレーム内の銃器領域を特定する2段階検出手法を提案する研究である。",
+    "whatEn": "This paper addresses tiny-scale gun detection in surveillance video via an empirical study of existing video/object detectors and a two-stage method: an image-augmented 'Gun' video classifier followed by frame-level object localization.",
+    "novel": "著者らは、既存の映像分類・物体検出手法が実世界の銃器映像で不十分であることを実証調査で示した上で、画像拡張型分類器による映像レベル選別（第1段階）と物体検出器によるフレーム内領域特定（第2段階）を分離した2段階設計により精度と効率を両立した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as conducting an empirical failure analysis of existing detectors and introducing a two-stage pipeline pairing image-augmented video classification with targeted frame-level gun localization.",
+    "method": "第1段階では画像データ拡張を用いたモデルにより映像が「Gun（銃器あり）」を含むか効率的に分類し、第2段階では第1段階で「Gun」と判定された映像に対してのみ物体検出モデルを適用して映像フレーム内の正確な銃器位置を特定する。",
+    "methodEn": "Stage 1 trains an image-augmented classifier to identify 'Gun' videos; Stage 2 runs an object detector exclusively on frames of Stage-1-flagged videos to localize the exact gun bounding region.",
+    "validation": "実験結果により、提案するドメイン特化型2段階手法が既存技術と比較して大幅な性能向上と計算効率の改善を達成したと報告している（具体的データセット名やmAP/精度数値は記載なし）。",
+    "validationEn": "Experimental results are reported to show significant performance and efficiency improvements over existing video classification and object detection techniques, though dataset names and numerical metrics are omitted.",
+    "discussion": "第1段階の分類器が見逃した場合に第2段階が起動されない誤検知・見逃しカスケードの影響や、使用された銃器映像データセットの具体名・フレームレートはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Error propagation from Stage 1 false negatives, specific video datasets evaluated, and throughput metrics are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "映像における物体検出は、公共安全や異常検知などの応用を進展させる上で極めて重要な役割を果たしている。既存手法は物体検出および映像分類のためにCNN、深層学習、およびTransformerを含む様々な技術を探求してきた。しかし、映像内の小さな物体（例えば銃器）を検知することは、そのスケールの小ささと複雑なシーンにおける外観の多様性のために依然として困難である。さらに、分類または検出のための既存の映像解析モデルは、訓練用のラベル付き映像データセットが限られているため、実世界の銃器検出シナリオでは性能が低いことが多い。したがって、微小物体特徴を効果的に捕捉するための効率的な手法を開発し、実世界映像において正確な銃器検出が可能なモデルを設計することが不可欠である。これらの課題に対処するため、本論文では3つの独自の貢献を行う。第1に、映像内の銃器を特定するための既存の映像分類および物体検出手法に関する実証研究を実施する。我々の広範な分析は、これらの手法が映像内の銃器を正確に検出できない場合があることを示している。第2に、新規の2段階銃器検出手法を提案する。第1段階では、画像拡張されたモデルを訓練して「Gun（銃器）」映像を効果的に分類する。検出をより精密かつ効率的にするため、第2段階では第1段階で「Gun」と分類された映像に対して物体検出モデルを採用し、映像フレーム内の銃器の正確な領域を特定する。第3に、実験結果は提案したドメイン特化型手法が既存技術と比較して大幅な性能向上を達成し効率性を高めることを実証している。また、コンピュータビジョンにおける銃器検出タスクの課題と今後の研究方向性についても議論する。",
+    "nextReads": [
+      {
+        "label": "Real-World Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Hybrid Architecture for Real-Time Video Anomaly Detection: Integrating Spatial and Temporal Analysis (2024)",
+        "id": "2410.15909v3"
+      },
+      {
+        "label": "Small Object Detection in Video Surveillance: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2503.06166v2": {
+    "titleJa": "誤差逆伝播なしの安全なオンデバイス映像分布外検知",
+    "domain": "video",
+    "setting": null,
+    "task": "オンデバイス映像OOD検知",
+    "taskEn": "On-Device Video OOD Detection",
+    "proposedMethod": "SecDOOD",
+    "datasets": [],
+    "what": "自動運転や医療診断などエッジデバイス上で個人化OOD検知を実行する際に端末側での誤差逆伝播が計算上不可能な課題に対し、クラウド側のHyperNetworkによるローカル重み調整生成と重要特徴チャネルのみの選択的暗号化を組み合わせた安全な協調枠組みSecDOODを提案する研究である。",
+    "whatEn": "This paper proposes SecDOOD, a cloud-device collaborative framework for personalized on-device video OOD detection without device-side backpropagation, combining HyperNetwork-generated local weight adjustments with selective feature-channel encryption.",
+    "novel": "著者らは、端末側で勾配計算・逆伝播を必要とする連合学習の限界を克服し、機微な生データを端末内に保持したままHyperNetworkでクラウド学習済みモデルを端末固有分布へ適応させる枠組みと、最も有益な特徴チャネルのみを選択暗号化して暗号化負荷を大幅削減する機構を新規性として主張している。",
+    "novelEn": "The authors claim novelty in eliminating device-side backpropagation via a cloud-side HyperNetwork that generates personalized parameter adjustments, paired with dynamic feature sampling and selective channel encryption.",
+    "method": "機微な映像データは端末上に留めつつ、HyperNetworkベースの個人化パラメータ生成モジュールによって端末固有分布に適合するローカル重み調整値を生成し、クラウド訓練済みモデルを端末側微調整なしで適応させる。また動的特徴サンプリングにより重要特徴チャネルのみを選択暗号化する（SecDOOD）。",
+    "methodEn": "SecDOOD retains raw data on-device, adapts cloud-trained models via a HyperNetwork generating device-specific weight adjustments without local backpropagation, and selectively encrypts only the most informative feature channels.",
+    "validation": "複数のデータセットおよびOODシナリオにわたる広範な実験で、完全にファインチューニングされたモデルと同等の性能を達成し、リソース制約エッジデバイス上で安全・高効率・個人化されたOOD検知を実現したと報告している。",
+    "validationEn": "Extensive experiments across multiple datasets and OOD scenarios are reported to achieve detection performance comparable to fully fine-tuned models while reducing encryption overhead.",
+    "discussion": "使用された具体的な映像データセット名・数値（AUROC等）、端末へのモデル・特徴送信に伴う通信帯域要件、および選択的暗号化から除外されたチャネルによる情報漏洩リスクの有無はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific video datasets, numerical OOD metrics, communication bandwidth costs, and leakage analysis for unencrypted non-selected channels are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "分布外（OOD）検知は、自動運転や医療診断のような安全性が重視される応用において機械学習モデルの信頼性を確保するために不可欠である。個人化されたOOD検知をエッジデバイス上に直接展開することは望ましいものの、大きなモデルサイズおよびオンデバイス訓練の計算上の実行不可能性のために依然として困難である。連合学習はこの問題に部分的に対処しているが、依然として多くのエッジデバイスの能力を超える勾配計算と誤差逆伝播（backpropagation）を必要とする。これらの課題を克服するため、我々はデバイス側の誤差逆伝播を必要とせずに効率的なオンデバイスOOD検知を実現する、安全なクラウド-デバイス協調フレームワークであるSecDOODを提案する。SecDOODはモデル訓練にクラウドのリソースを利用する一方で、機微情報をデバイス上に保持することでユーザーデータのプライバシーを保証する。SecDOODの中核はHyperNetworkベースの個人化パラメータ生成モジュールであり、ローカルのファインチューニングなしに中央情報とローカル情報を効果的に組み合わせることで、クラウドで訓練されたモデルをデバイス固有の分布へ適応させるローカル重み調整値を動的に生成する。さらに、我々の動的特徴サンプリングおよび暗号化戦略は、最も有益な特徴チャネルのみを選択的に暗号化し、検知性能を損なうことなく暗号化オーバーヘッドを大幅に削減する。複数のデータセットおよびOODシナリオにわたる広範な実験は、SecDOODが完全にファインチューニングされたモデルに匹敵する性能を達成し、リソースが制限されたエッジデバイス上で安全、高効率、かつ個人化されたOOD検知を可能にすることを実証している。アクセシビリティと再現性を高めるため、コードは https://github.com/Dystopians/SecDOOD で公開されている。",
+    "nextReads": [
+      {
+        "label": "HyperNetworks (2017)",
+        "id": null
+      },
+      {
+        "label": "FedDyMem: Efficient Federated Learning with Dynamic Memory and Memory-Reduce for Unsupervised Image Anomaly Detection (2025)",
+        "id": "2502.21012v3"
+      },
+      {
+        "label": "Memory Efficient Continual Learning for Edge-Based Visual Anomaly Detection (2025)",
+        "id": "2503.02691v1"
+      }
+    ]
+  },
+  "2503.10653v1": {
+    "titleJa": "構造化キーワードを用いた映像異常検知",
+    "domain": "video",
+    "setting": "supervised",
+    "task": "映像異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "UCSD Ped2",
+      "Shanghai Tech",
+      "CUHK Avenue"
+    ],
+    "what": "エッジ監視機器向けの軽量・高解釈性なリアルタイム映像異常検知を目指し、基盤モデルを用いてフレームからテキスト記述を生成し、帰納段階で正常・異常フレームからキーワード重みを学習した上で演繹段階で重み付きキーワード符号化のみをニューラルネットワークへ入力するパイプラインを提案する研究である。",
+    "whatEn": "This paper proposes a lightweight, text-only video anomaly detection pipeline using an induction-deduction workflow: generating frame descriptions via foundation models to learn keyword weights from normal/anomalous frames and classifying inference frame keyword encodings without temporal context.",
+    "novel": "著者らは、映像の生ピクセル特徴や重い時系列モデルを使わず、基盤モデルが生成するフレーム記述のキーワード重み付け（帰納・演繹の2段階）というテキスト特徴表現のみを用いることで、実装容易性・解釈性・エッジ推論速度を高められることを実証した点を貢献としている。",
+    "novelEn": "The author frames the contribution as demonstrating that exclusive text-based keyword-weight representations from foundation-model frame captions support real-time, interpretable, edge-friendly VAD without temporal modeling.",
+    "method": "帰納（induction）段階では正常フレームおよび異常フレームから記述文を生成して関連キーワードを抽出し重みを割り当てる。演繹（deduction）段階では推論フレームの記述を帰納段階で得た重みを用いてキーワード符号化ベクトルへ変換し、ニューラルネットワークへ入力して異常分類を行う。",
+    "methodEn": "In induction, descriptions from normal and anomalous frames identify and weight relevant keywords; in deduction, inference frame descriptions are converted into weighted keyword encodings fed into a lightweight neural classifier without temporal context.",
+    "validation": "UCSD Ped2、Shanghai Tech、CUHK Avenueの3つのベンチマークにおいて時間的文脈を使用せずに評価し、それぞれROC AUC 0.865、0.745、0.742の匹敵する性能を達成したと報告している。",
+    "validationEn": "Evaluated without temporal context on UCSD Ped2, Shanghai Tech, and CUHK Avenue, the pipeline achieves ROC AUC scores of 0.865, 0.745, and 0.742, respectively.",
+    "discussion": "他の映像異常検知システムに対する性能トレードオフが存在すること（特に時間的文脈を欠くため動き依存の異常や記述生成用の基盤モデル推論コストが課題になり得る点）がアブストラクトで言及されている。",
+    "discussionEn": "The abstract explicitly notes a performance trade-off against temporal video anomaly detection systems and relies on foundation-model captioning generalization.",
+    "abstractJa": "本論文は、基盤モデルの特徴表現汎化能力を活用することにより、キーワードを用いて監視映像内の異常を検知することに焦点を当てる。我々はキーワード重みを用いた異常分類のための新規かつ軽量なパイプラインを提示する。このパイプラインは、帰納（induction）とそれに続く演繹（deduction）という2段階のプロセスを採用する。帰納段階では、正常フレームおよび異常フレームから記述を生成し、関連するキーワードを特定して重みを割り当てる。演繹段階では、推論フレームの記述を帰納で導出された重みを用いてキーワード符号化（keyword encodings）へと変換し、異常分類のためにニューラルネットワークへ入力する。我々は3つのベンチマークUCSD Ped2、Shanghai Tech、およびCUHK Avenue上で匹敵する性能を達成し、ROC AUCスコアはそれぞれ0.865、0.745、および0.742であった。これらの結果は時間的文脈（temporal context）なしで達成されており、このようなシステムをリアルタイム応用に実用的なものにしている。提案モデルはエッジ上の監視機器における実装セットアップ、解釈可能性、および推論速度を改善する一方で、他の映像異常検知システムに対する性能上のトレードオフをもたらしている。オープンソースの基盤モデルの汎化能力が向上するにつれ、特徴表現にテキストを排他的に使用することが、効率的でリアルタイムかつ解釈可能な映像異常検知に向けた有望な方向性であることを本モデルは実証している。",
+    "nextReads": [
+      {
+        "label": "AnyAnomaly: Zero-Shot Customizable Video Anomaly Detection with LVLM (2025)",
+        "id": "2503.04504v4"
+      },
+      {
+        "label": "Real-World Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      },
+      {
+        "label": "Towards Visual Discrimination and Reasoning of Real-World Physical Dynamics: Physics-Grounded Anomaly Detection (2025)",
+        "id": "2503.03562v3"
+      }
+    ]
+  },
+  "2503.05520v1": {
+    "titleJa": "適応的特徴摂動による一クラス異常検知における幾何学的バイアスの除去",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "一クラス異常検知",
+    "taskEn": "One-Class Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "画像ベンチマークの幾何学的バイアスに暗黙に依存したり画像空間の単純なノイズ付加に頼ったりする従来の一クラス異常検知の限界を克服するため、事前学習済みモデルの凍結特徴空間上でサンプルごとのノイズ分布適応・減衰線形摂動によって擬似異常特徴を生成し対照学習する手法を提案する研究である。",
+    "whatEn": "This paper addresses hidden geometric biases in one-class image anomaly detection benchmarks by synthesizing pseudo-anomalous features directly in frozen pretrained feature spaces via sample-adaptive decaying linear perturbations trained with a contrastive objective.",
+    "novel": "著者らは、画像空間での拡張に依存する従来法がベンチマークの幾何学的バイアスを利用して汎用性を欠く問題を指摘した上で、事前学習済みモデルの豊かな凍結特徴空間においてサンプルごとにノイズ分布を適応させて減衰線形特徴摂動を加え対照学習で識別する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in avoiding image-domain geometric biases by perturbing frozen pretrained feature vectors with sample-adaptive decaying linear noise and optimizing a contrastive classification objective.",
+    "method": "事前学習済みモデルから得られる凍結特徴空間を利用し、各サンプルに応じてノイズ分布を適応させつつ特徴ベクトルに減衰線形摂動を加えて擬似異常特徴を生成し、さらに正常と擬似異常の分類プロセスを対照学習目的関数で誘導する。",
+    "methodEn": "Operating in frozen pretrained feature spaces, the method adapts noise distributions per sample to apply decaying linear perturbations creating pseudo-anomalous features, guided by a contrastive learning objective.",
+    "validation": "標準ベンチマークデータセットおよび幾何学的バイアスを排除したデータセットの双方で実験評価を行い、同等のベースライン手法に対する優位性を実証したと報告している。",
+    "validationEn": "Experimental evaluations on both standard benchmarks and geometric-bias-free datasets are reported to demonstrate superiority over comparable baseline methods.",
+    "discussion": "使用された具体的な標準・幾何バイアス除去データセット名、バックボーンモデル、および定量的AUROC数値はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific standard and bias-free dataset names, pretrained backbones, and numerical AUROC results are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "一クラス異常検知は、事前に定義された正常クラスに属さない物体を検知することを目的としている。実際には訓練データにそれらの異常サンプルが欠如しているため、最先端手法は正常データと合成生成された擬似異常データを区別するよう訓練される。大半の手法は異常を模擬するために正常画像上でデータ拡張技術を使用する。しかし、最も高い性能を示す手法群はベンチマークデータセットに存在する幾何学的バイアス（geometric bias）を暗黙のうちに利用しており、これがより一般的な条件下での有用性を制限している。他の手法は正常データの背後にある構造を捉える上で準最適となり得る基本的なノイズ付加スキームに依存している。さらに、大半の手法は依然として画像領域で擬似異常を生成することを好み、正常クラスのみからエンドツーエンドでモデルを訓練して、より豊かな情報表現を見過ごしている。これらの限界を克服するため、我々は事前学習済みモデルによって与えられる凍結されつつも豊かな特徴空間を考慮し、新規の適応的線形特徴摂動技術を用いて擬似異常特徴を生成する。この技術はノイズ分布を各サンプルに適応させ、特徴ベクトルに減衰線形摂動を適用し、さらに対照学習目的関数を用いて分類プロセスを誘導する。標準データセットおよび幾何学的バイアスを除去したデータセットの双方で実施された実験評価は、同等のベースラインと比較して我々のアプローチの優位性を実証している。コードベースは公開リポジトリ経由でアクセス可能である。",
+    "nextReads": [
+      {
+        "label": "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization (2021)",
+        "id": null
+      },
+      {
+        "label": "SimpleNet: A Simple Network for Image Anomaly Detection and Localization (2023)",
+        "id": null
+      },
+      {
+        "label": "CSI: Novelty Detection via Contrastive Learning on Distributionally Shifted Instances (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2503.05303v1": {
+    "titleJa": "説明可能な人工知能を備えた頑健な侵入検知システム",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知・XAI",
+    "taskEn": "Robust Explainable IDS",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "高コストな敵対的訓練に代えてリアルタイムな侵入検知システム（IDS）の敵対的攻撃耐性を高めるため、説明可能AI（XAI）を用いて敵対的攻撃を検知・緩和し、Open Radio Access Network（O-RAN）のRadio Resource Control（RRC）層でのゼロタッチ緩和を実現する戦略を提案する研究である。",
+    "whatEn": "This paper proposes an Explainable AI (XAI)-based strategy for real-time detection and mitigation of adversarial attacks against Intrusion Detection Systems, enabling zero-touch mitigation evaluated across O-RAN Radio Resource Control (RRC) layer scenarios.",
+    "novel": "著者らは、計算コストが高くリアルタイム検知が困難な従来の敵対的訓練に頼らず、説明可能AI（XAI）を活用してIDSに対する敵対的攻撃を検知・緩和するリアルタイムなゼロタッチ緩和戦略を構築し、O-RANのRRC層統合攻撃に対して検証した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as replacing costly adversarial training with an XAI-driven real-time adversarial detection and zero-touch mitigation strategy validated against integrated RRC-layer attacks in O-RAN.",
+    "method": "侵入検知システム（IDS）に対する敵対的入力攻撃を説明可能AI（XAI）技術で監視・検知し、モデル性能と頑健性を両立させながらO-RANのRRC層において自律的なゼロタッチ緩和策を実行する。",
+    "methodEn": "Explainable AI (XAI) analyzes IDS behavior in real time to detect and counteract adversarial inputs and integrated RRC-layer threats via a zero-touch mitigation workflow in O-RAN.",
+    "validation": "O-RANインフラストラクチャのRRC層における様々なシナリオでの広範なテストにより、敵対的戦略と組み合わされた統合RRC層攻撃を検知・対抗できることを検証したと報告している。",
+    "validationEn": "Extensive testing across scenarios in the O-RAN RRC layer is reported to validate the framework's ability to detect and counteract integrated RRC-layer attacks paired with adversarial strategies.",
+    "discussion": "使用された具体的なXAI手法（SHAPやLIME等）、テストした敵対的攻撃手法、および定量的な検知率・誤検知率・緩和遅延の数値はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific XAI algorithms, adversarial attack methods tested, and quantitative accuracy/latency metrics are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "機械学習（ML）モデルは脅威の検知と緩和のための強力なツールとして機能するが、同時に潜在的な新たなリスクも生じさせる。敵対的入力は標準インターフェースを通じてこれらのモデルを悪用でき、それによって重要なネットワーク運用を脅かす新たな攻撃経路を作り出す。MLの進歩に伴い敵対的戦略はより高度化しており、敵対的訓練のような従来の防御は計算コストが高くリアルタイム検知を提供できないことが多い。これらの手法は典型的に頑健性とモデル性能のバランスを必要とし、即座の応答を要求する応用に課題を提示する。この脆弱性をさらに調査するため、我々は説明可能人工知能（XAI）を用いて敵対的攻撃を検知・緩和する新規戦略を提案する。このアプローチは侵入検知システム（IDS）内でリアルタイムに評価され、ゼロタッチ緩和ソリューションの開発につながる。さらに、Open Radio Access Network（O-RAN）フレームワーク内のRadio Resource Control（RRC）層における様々なシナリオを探求し、高度な脅威に対するIDS防御を強化しゼロタッチ緩和ソリューションを実装するための緩和技術高度化の重要性を強調する。O-RANインフラストラクチャのRRC層における異なるシナリオにわたる広範なテストは、敵対的戦略と組み合わされた統合RRC層攻撃を検知・対抗する本フレームワークの能力を検証しており、複雑な脅威に対するIDS強化のための頑健な防御機構の不可欠な必要性を強調している。",
+    "nextReads": [
+      {
+        "label": "An Open-RAN Testbed for Detecting and Mitigating Radio-Access Anomalies (2025)",
+        "id": "2503.10255v1"
+      },
+      {
+        "label": "Visually Analyze SHAP Plots to Diagnose Misclassifications in ML-based Intrusion Detection (2024)",
+        "id": "2411.02670v1"
+      },
+      {
+        "label": "Towards Zero Touch Networks: Cross-Layer Automated Security Solutions for 6G Wireless Networks (2025)",
+        "id": "2502.20627v1"
+      }
+    ]
+  },
+  "2503.05238v1": {
+    "titleJa": "遷移推定による深層強化学習における分布外検知の保証",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "強化学習OOD検知",
+    "taskEn": "RL OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "深層強化学習（RL）におけるOOD実行の統一的定義が欠如していた課題に対し、実展開時の状態遷移確率が訓練環境と異なる場合をOOD遷移と定義し、条件付き変分オートエンコーダ（CVAE）による遷移ダイナミクス近似と再構成損失上の適合性（conformity）ベース検知器で所定信頼水準のOOD検知保証を与える研究である。",
+    "whatEn": "This paper defines OOD execution in deep RL via discrepancies in MDP transition probabilities, using Conditional VAEs (CVAEs) to approximate training transition dynamics and a conformity-based detector over reconstruction loss for confidence-guaranteed OOD detection.",
+    "novel": "著者らは、マルコフ決定過程（MDP）の状態-行動対からの遷移分布に着目してRLにおけるOOD実行を厳密に定義し、CVAEによる遷移ダイナミクス近似と再構成損失を用いた適合性（共形）検知器の組み合わせで事前指定信頼水準のOOD検知保証を与えた点を貢献としている。",
+    "novelEn": "The authors frame their contribution as defining RL OOD execution via MDP transition probability shifts and combining CVAE transition modeling with a conformity-based reconstruction detector providing pre-determined confidence guarantees.",
+    "method": "訓練環境のMDP状態-行動遷移ダイナミクスを条件付き変分オートエンコーダ（CVAE）で近似し、その再構成損失に対して事前指定された信頼水準でOOD検知を保証する適合性（conformity）ベース検知器を実装する。",
+    "methodEn": "A Conditional Variational Autoencoder (CVAE) models training-environment MDP transition dynamics from state-action pairs, feeding reconstruction errors into a conformity-based detector with pre-specified confidence guarantees.",
+    "validation": "既存ベンチマークを適応させた環境で提案検知器を評価し、既存のRL向けOOD検知モデルと比較検証したと報告している（具体的環境名や定量数値は記載なし）。",
+    "validationEn": "The detector is evaluated by adapting existing RL benchmarks and compared against existing RL OOD detection models, though specific environment names and numerical metrics are omitted from the abstract.",
+    "discussion": "連続高次元状態（画像入力等）におけるCVAE遷移近似の精度限界や、報酬・方策の観点ではなく遷移確率の変化のみに基づくOOD定義の適用範囲についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Limitations of CVAE transition approximation in high-dimensional visual observations and handling non-transition OOD shifts are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "深層強化学習（RL）エージェントの利用に関する課題は、訓練環境が実生活の環境を反映していない可能性がある中で、展開時に信頼して実行できると信じられるかという点である。訓練範囲外の事例を予期し、学習機能を備えたシステムには、訓練済みシステムが認識できない状態や不確実性を示す状態に遭遇した際に警告を発する分布外（OOD）検知器が搭載されることが多い。RLの文脈におけるOOD実行の定義について先行研究が合意に達していないこともあり、RLにおけるOOD検知の研究は限られている。マルコフ決定過程を用いて問題を定式化することで、各状態-行動ペアをある確率で別の状態へ写像する遷移分布が存在すると仮定する。これに基づき、RLにおけるOOD実行の次の定義を考える：実生活での展開中の確率が訓練中に遭遇した遷移分布と異なる場合、その遷移はOODである。そこで、条件付き変分オートエンコーダ（CVAE）を利用して訓練環境の遷移ダイナミクスを近似し、再構成損失を用いて事前に定められた信頼水準でOOD検知を保証できる適合性（conformity）ベースの検知器を実装する。既存ベンチマークを適応させて提案検知器を評価し、RL向けの既存OOD検知モデルと比較した。",
+    "nextReads": [
+      {
+        "label": "World Models for Anomaly Detection during Model-Based Reinforcement Learning Inference (2025)",
+        "id": "2503.02552v1"
+      },
+      {
+        "label": "Can We Detect Failures Without Failure Data? Uncertainty-Aware Runtime Failure Detection for Imitation Learning Policies (2025)",
+        "id": "2503.08558v3"
+      },
+      {
+        "label": "Algorithmic Learning in a Random World (Conformal Prediction) (2005)",
+        "id": null
+      }
+    ]
+  },
+  "2503.05183v1": {
+    "titleJa": "ハイパースペクトル異常検知のための階層型テンソル分解によるスペクトル・空間抽出",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "ハイパースペクトル異常検知",
+    "taskEn": "Hyperspectral Anomaly Detection",
+    "proposedMethod": "LTD",
+    "datasets": [
+      "Airport-Beach-Urban",
+      "MVTec"
+    ],
+    "what": "スペクトル異常を見落とし大規模特異値分解（SVD）に依存しがちだった従来の低ランクテンソル表現（LRTR）型ハイパースペクトル異常検知（HAD）を改善するため、非負値行列因子分解（NMF）によるスペクトル抽出とLRTRによる空間抽出を組み合わせた階層型テンソル分解（LTD）を提案する研究である。",
+    "whatEn": "This paper proposes a Layered Tensor Decomposition (LTD) framework for hyperspectral anomaly detection combining Non-negative Matrix Factorization (NMF) for spectral extraction/redundancy reduction with Low-Rank Tensor Representation (LRTR) for spatial anomaly extraction.",
+    "novel": "著者らは、NMFとLRTRの階層化によりスペクトル・空間双方の異常抽出と冗長性削減・SVD負荷軽減を達成した点、検証機構付き適応ランク削減戦略、およびテンソル管状ランクとテンソル群スパース性正則化（TGSR）緩和の厳密な大域解等価性証明を新規性として主張している。",
+    "novelEn": "The authors claim novelty in layering NMF before LRTR to extract both spectral and spatial anomalies while avoiding huge SVDs, proposing an adaptive rank reduction strategy, and proving equivalence between tensor tubal rank and relaxed TGSR.",
+    "method": "まず非負値行列因子分解（NMF）でスペクトル次元の冗長性を除きつつスペクトル異常を抽出し、次にLRTRを適用して空間冗長性を抑えながら空間異常を抽出する階層型テンソル分解（LTD）モデルを近接交互最小化アルゴリズムと適応ランク削減で解く。",
+    "methodEn": "LTD first applies NMF to reduce spectral redundancy and extract spectral anomalies, then applies LRTR for spatial anomaly extraction, solved via proximal alternating minimization with convergence guarantees and adaptive rank reduction.",
+    "validation": "Airport-Beach-UrbanおよびMVTecデータセットでの実験において、ハイパースペクトル異常検知（HAD）タスクで既存最先端手法を上回る性能を示したと報告している。",
+    "validationEn": "Experimental results on Airport-Beach-Urban and MVTec datasets are reported to show LTD outperforming state-of-the-art hyperspectral anomaly detection methods.",
+    "discussion": "検証メカニズム付きランク削減戦略におけるハイパーパラメータ設定の感度、具体的な定量数値（AUCや実行時間）、およびNMFの非負制約外の負値表現を含むデータへの適用性はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Hyperparameter sensitivity of the adaptive rank-reduction validation mechanism, numerical AUC/runtime figures, and limitations on non-nonnegative inputs are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "低ランクテンソル表現（LRTR）手法はハイパースペクトル異常検知（HAD）において非常に有用である。スペクトル異常を見落としがちで大規模行列の特異値分解に依存するという制限を克服するため、まず非負値行列因子分解（NMF）を適用してスペクトル次元の冗長性を緩和しスペクトル異常を抽出した上で、次にLRTRを採用して空間的冗長性を軽減しつつ空間的異常を抽出し、HAD向けの高効率な階層型テンソル分解（LTD）フレームワークを得る。提案したLTDモデルを解くため、収束保証を備えた近接交互最小化（proximal alternating minimization）に基づく反復アルゴリズムを開発する。さらに、過剰な削減を防ぎながらデータサイズを適応的に縮小する検証機構付きのランク削減戦略を導入する。理論的には、テンソル管状ランク（tensor tubal rank）とテンソル群スパース性正則化（TGSR）の等価性を厳密に確立し、穏やかな条件下でTGSRの緩和定式化が元の問題と同じ大域最小解と最適値を共有することを実証する。Airport-Beach-UrbanおよびMVTecデータセットでの実験結果は、HADタスクにおいて我々のアプローチが最先端手法を上回ることを実証している。",
+    "nextReads": [
+      {
+        "label": "Hyperspectral Anomaly Detection via Low-Rank and Sparse Representation (2016)",
+        "id": null
+      },
+      {
+        "label": "Low-Rank Tensor Representation for Hyperspectral Anomaly Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Airport-Beach-Urban (ABU) Hyperspectral Dataset (2017)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "2411.04707v4": {
+    "titleJa": "時系列異常検知のための可視化手法の適応：畳み込みニューラルネットワークから畳み込み再帰型ニューラルネットワークへ",
+    "domain": "video",
+    "setting": null,
+    "task": "映像異常検知・可視化",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "実時間映像データを扱うVGG19とGRUを組み合わせた畳み込み再帰型ニューラルネットワーク（CNN+RNN）の異常検知モデルに対し、静止画像向けの可視化手法（顕著性マップやGrad-CAM）を適応させて解釈可能性を高める研究である。",
+    "whatEn": "This work adapts static-image visualization techniques—such as saliency maps and Grad-CAM—to improve the interpretability of TimeDistributed CNN+RNN (VGG19+GRU) anomaly detection models operating on real-time video data.",
+    "novel": "著者らは、TimeDistributed層により勾配伝播が複雑化し空間情報と時間情報の結びつきが弱まるCNN+RNN型映像異常検知モデルに対して、既存の静止画可視化手法を時間次元対応へ拡張した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as extending classical static-image interpretation tools to recurrent convolutional architectures handling video sequences despite gradient propagation challenges introduced by TimeDistributed layers.",
+    "method": "VGG19による空間特徴抽出とGRUによる系列解析をTimeDistributed層で結合した映像異常検知モデルに対し、顕著性マップおよびGrad-CAMを時間次元を含むネットワーク向けに適用・調整する。",
+    "methodEn": "Using a VGG19+GRU architecture wrapped with a TimeDistributed layer for video sequence analysis, the authors adapt saliency maps and Grad-CAM to trace spatial-temporal relevance across frames.",
+    "validation": "アブストラクトでは時間モデルへ古典的可視化戦略を拡張する際の課題と可能性を論じているが、具体的なデータセット名や定量評価指標は記載されていない。",
+    "validationEn": "The abstract discusses the challenges and feasibility of extending visualization methods to temporal CNN+RNN models, without naming specific datasets or quantitative metrics.",
+    "discussion": "TimeDistributed層が勾配伝播を複雑化し空間・時間情報の関連を弱めるため標準可視化手法の有効性が低下する点や、時間特化型可視化手法が依然限定的であり本研究はその中間解にとどまる点が明記されている。",
+    "discussionEn": "The abstract explicitly notes that TimeDistributed layers weaken spatial-temporal gradient links and that the proposed adaptation serves as an intermediate solution until specialized temporal visualization methods are developed.",
+    "abstractJa": "ディープニューラルネットワークは複雑なタスクで高い性能を達成するものの、「ブラックボックス」とみなされることが多く、透明性が不可欠な領域での採用が制限されている。この解釈可能性の欠如は倫理的・法的懸念を引き起こし、とりわけ自動化された判断が重大な結果をもたらし得るセキュリティのような機微な応用で顕著である。一般データ保護規則（GDPR）は、これらのシステムによって下された判断を正当化する必要性を一層強めている。本研究では、TimeDistributed層を備えた畳み込み再帰型ニューラルネットワーク（CNN+RNN）に基づく異常検知モデルの解釈可能性を向上させるための可視化手法を調査する。我々のアーキテクチャは、特徴抽出のためのVisual Geometry Group 19（VGG19）と、実時間映像データの系列解析のためのGated Recurrent Unit（GRU）を組み合わせている。この設計は時間的入力に適している一方で、TimeDistributed層が勾配伝播を複雑化し空間情報と時間情報の結びつきを弱めるため、標準的な可視化手法の有効性を低下させる。この課題に対処するため、我々は顕著性マップやGradient-weighted Class Activation Mapping（Grad-CAM）といった手法を時間次元を組み込んだモデルへと適応させる。このようなアーキテクチャ専用の可視化手法は依然として限られているものの、本研究は、静止画像向けに元々設計されたツールを映像シーケンスを扱う再帰型畳み込みネットワークへ適用する際の困難さと可能性の双方を浮き彫りにする。このアプローチは古典的な解釈戦略を時間モデルへ拡張し、より特化した手法が開発されるまでの中間的解決策を提供する。",
+    "nextReads": [
+      {
+        "label": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization (2017)",
+        "id": null
+      },
+      {
+        "label": "Explaining Video Anomaly Detection with Saliency Maps (2021)",
+        "id": null
+      },
+      {
+        "label": "A Survey on Explainable Video Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2411.04554v1": {
+    "titleJa": "Peri-midFormer：時系列解析のための周期ピラミッドTransformer",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "Peri-midFormer",
+    "datasets": [],
+    "what": "天気や交通など多重周期性を持つ時系列データに対し、複雑な周期変動を包含・重複関係に基づく「周期ピラミッド」として階層表現し、自己注意機構で関係性を抽出するモデルPeri-midFormerを提案する研究である。",
+    "whatEn": "This paper proposes Peri-midFormer, a Periodic Pyramid Transformer that decomposes multi-periodic time series into hierarchical periodic components based on inclusion and overlap relationships and applies self-attention across pyramid levels.",
+    "novel": "著者らは、1次元時系列を直接モデル化する従来法の限界に対し、年次・月次・週次・日次などの多重周期性を包含・重複・隣接関係に基づく周期ピラミッドとして明示表現し、ピラミッド間で自己注意を計算する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in decoupling multi-periodic variations into an explicit periodic pyramid with inclusion, overlap, and adjacency relationships, and applying self-attention across periodic components.",
+    "method": "最上層を元の時系列、下層をより短い周期成分とする周期ピラミッドを構築し、包含・重複・隣接関係に基づいて周期成分間の自己注意を計算して時間変化を抽出する（Peri-midFormer）。",
+    "methodEn": "Peri-midFormer constructs a periodic pyramid from the raw series down to shorter periodic components and computes self-attention among components according to inclusion, overlap, and adjacency links.",
+    "validation": "短期・長期予測、補完、分類、および異常検知を含む5つの主要時系列解析タスクにおいて優れた性能を示したと報告している（具体的データセット名や数値はアブストラクトに記載なし）。",
+    "validationEn": "The model is reported to achieve strong performance across five mainstream time series tasks—short- and long-term forecasting, imputation, classification, and anomaly detection—though specific benchmarks are not named in the abstract.",
+    "discussion": "使用されたベンチマークや異常検知タスクでの学習設定の詳細はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific benchmark datasets, anomaly scoring details, and training setups are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "時系列解析は気象予測、異常検知、行動認識などの分野で幅広い応用が見られる。従来の手法は1次元時系列を用いて時間変化を直接モデル化しようとしてきた。しかし、時系列におけるデータ点の離散的性質および周期変動の複雑さのため、これは極めて困難であった。周期性の観点では、気象データや交通データを例にとると、年次、月次、週次、日次などの多重周期変動が存在する。従来手法の限界を突破するため、我々は多重周期性およびその包含関係の観察に基づき、内在する複雑な周期変動を異なる階層の周期成分間の包含関係と重複関係へと分離する。これは時系列に自然に現れるピラミッド状の特性を明示的に表現するものであり、最上位レベルが元の時系列であり、下位レベルほど次第に短い周期を持つ周期成分で構成され、我々はこれを周期ピラミッド（periodic pyramid）と呼ぶ。複雑な時間変動をさらに抽出するため、周期ピラミッドに自己注意機構を導入し、包含、重複、隣接関係に基づいて周期成分間の注意を計算することで複雑な周期関係を捕捉する。提案したPeri-midFormerは、短期・長期予測、欠損補完、分類、および異常検知を含む5つの主流な時系列解析タスクにおいて優れた性能を実証している。",
+    "nextReads": [
+      {
+        "label": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis (2023)",
+        "id": null
+      },
+      {
+        "label": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting (2021)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2411.04459v1": {
+    "titleJa": "金融不正検知におけるシンボリック回帰のためのGPT誘導型モンテカルロ木探索",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "SR-MCTS",
+    "datasets": [],
+    "what": "金融不正検知において高精度かつルールベースのような説明可能性と高速性を両立するため、基盤GPTモデルでモンテカルロ木探索（MCTS）を誘導して数式・ルールを抽出するシンボリック回帰手法SR-MCTSを提案する研究である。",
+    "whatEn": "This work introduces SR-MCTS, a Symbolic Regression Monte Carlo Tree Search framework guided by a foundational GPT model to rapidly generate interpretable expression rules for financial fraud detection.",
+    "novel": "著者らは、高パラメータなブラックボックスモデルの遅さと説明困難さを克服するため、基盤GPTモデルでMCTSを誘導して収束速度と生成表現の質を高め、ルールへ変換する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using a foundational GPT model to guide MCTS for symbolic regression, accelerating convergence and yielding human-readable fraud detection rules.",
+    "method": "基盤GPTモデルを用いてモンテカルロ木探索（MCTS）の探索を誘導し、得られた高品質なシンボリック表現を解釈可能な不正検知ルールとして抽出する（SR-MCTS）。",
+    "methodEn": "SR-MCTS guides Monte Carlo Tree Search with a foundational GPT model to generate symbolic expressions that are subsequently extracted into fraud detection rules.",
+    "validation": "実験により、業界で広く使われる手法よりも効率的に不正を検知しつつ、意思決定プロセスに関する実質的な洞察を提供できることを示したと報告している（データセット名はアブストラクトに記載なし）。",
+    "validationEn": "Experiments are reported to show more efficient fraud detection than widely used industry methods alongside substantial interpretability, though dataset names are omitted.",
+    "discussion": "使用された不正データセットやGPT呼び出しのコスト・推論レイテンシ比較の詳細はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Dataset names, GPT guidance overhead, and quantitative metrics are not specified, and the abstract does not explicitly state limitations.",
+    "abstractJa": "オンラインで利用可能な金融サービスの増加に伴い、金融不正の割合も増加している。インターネット上のトラフィックおよび取引速度は著しく増大しており、迅速な意思決定の必要性につながっている。また、金融機関には意思決定プロセスの透明性と説明可能性を要求する厳格な規制がある。しかし、現在業界で使用されている最先端アルゴリズムの多くは、スコアを生成するために複雑な計算に依存する高度にパラメータ化されたブラックボックスモデルである。これらのアルゴリズムは本質的に低速であり、従来のルールベース学習器が持つ説明可能性と速度を欠いている。本研究では、基盤GPTモデルを活用してMCTSを誘導し、その収束速度とさらにルールへと抽出される生成表現の質を大幅に向上させるSR-MCTS（Symbolic Regression MCTS）を導入する。我々の実験は、SR-MCTSが意思決定プロセスに関する実質的な洞察を提供しながら、業界で広く用いられている手法よりも効率的に不正を検知できることを示している。",
+    "nextReads": [
+      {
+        "label": "Symbolic Regression via Deep Reinforcement Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "LLM-SR: Scientific Equation Discovery via Programming with Large Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "Explainable AI for Credit Card Fraud Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2411.05859v1": {
+    "titleJa": "Human-in-the-Loopフィードバックとフィードバック伝播による金融不正検知の強化",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "不正パターンが急速に変化し不正ノードが疎な金融不正検知において、専門家の少量のHuman-in-the-Loop（HITL）フィードバックとデータセット全体へのフィードバック伝播手法によりモデル精度を向上させる研究である。",
+    "whatEn": "This paper examines Human-in-the-Loop (HITL) expert feedback and introduces a feedback propagation method across transaction datasets to enhance financial fraud detection under sparse fraud labels.",
+    "novel": "著者らは、少量の専門家フィードバック（SME）をデータセット全体に拡張する新たなフィードバック伝播手法を提案し、従来手法およびグラフベース手法の双方で有効性（特にグラフベース手法での大きな効果）を示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in introducing a feedback propagation mechanism that extends scarce Subject Matter Expert feedback across the dataset, demonstrating particularly strong gains for graph-based fraud detectors.",
+    "method": "対象領域の専門家（SME）からの少量のHITLフィードバックを取り込み、提案するフィードバック伝播手法によって未アノテーションのデータ全体へフィードバック情報を伝播させてモデルを補強する。",
+    "methodEn": "Small amounts of SME feedback are incorporated into training and propagated across unlabeled records via a novel feedback propagation mechanism.",
+    "validation": "独自データセットおよび公開データセットを用いた実験により、HITLフィードバックがモデル精度を向上させ、特にグラフベース手法が最大の恩恵を受けることを示したと報告している。",
+    "validationEn": "Experiments on proprietary and publicly available datasets are reported to show improved accuracy with HITL feedback, with graph-based methods benefiting the most.",
+    "discussion": "誤った専門家フィードバックが伝播した場合の影響や具体的データセット名・定量数値はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Sensitivity to noisy SME annotations, specific dataset names, and numerical metrics are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "Human-in-the-loop（HITL）フィードバック機構は、特に不正パターンが急速に変化し不正ノードが疎である金融不正検知において、機械学習モデルを大幅に強化することができる。対象分野の専門家（SME）からの少量のフィードバックであっても、モデル性能を著しく押し上げることが可能である。本論文では、独自データセットおよび公開データセットを用いて、従来手法と先端手法の双方に対するHITLフィードバックの影響を検証する。結果は、HITLフィードバックがモデルの正解率を向上させ、特にグラフベース手法が最大の恩恵を受けることを示している。また、フィードバックをデータセット全体へと拡張し、検知精度をさらに高める新たなフィードバック伝播手法を導入する。人間の専門知識を活用することで、このアプローチは進化する不正パターン、データの疎性、モデルの解釈可能性に関連する課題に対処し、最終的にモデルの頑健性を向上させ、アノテーションプロセスを合理化する。",
+    "nextReads": [
+      {
+        "label": "Active Learning for Fraud Detection in Financial Networks (2021)",
+        "id": null
+      },
+      {
+        "label": "Label Propagation in Semi-Supervised Graph Learning (2019)",
+        "id": null
+      },
+      {
+        "label": "Human-in-the-Loop Machine Learning for Fraud Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2411.05857v2": {
+    "titleJa": "Jump-Attentiveグラフニューラルネットワークを用いた金融不正検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "金融不正検知における不正者のカモフラージュ（偽装）戦術とGNNの過剰平滑化による情報損失に対処するため、効率的な近傍サンプリングと注意機構・全体近傍保持を備えた新規GNNアーキテクチャを提案する研究である。",
+    "whatEn": "This paper proposes a fraud detection GNN combining camouflage-aware neighborhood sampling with jump-attentive mechanisms that preserve holistic neighborhood features against over-smoothing.",
+    "novel": "著者らは、非類似ノードからの重要特徴を保持して偽装検知に有効な近傍サンプリング手法と、情報損失を防ぐ注意機構ベースのGNNアーキテクチャを組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in pairing an efficient neighborhood sampling method tailored for camouflage detection with an attention-based GNN architecture that prevents over-smoothing.",
+    "method": "非類似ノードの重要特徴を残す近傍サンプリングにより偽装を抑制し、注意機構で多ホップの全体近傍情報を統合・保持するGNNアーキテクチャによって取引グラフ上の不正を検知する。",
+    "methodEn": "The algorithm uses a specialized neighborhood sampler to retain critical features from dissimilar nodes and applies an attention-based GNN preserving holistic neighborhood information.",
+    "validation": "金融データを用いた実験により、既存の最先端グラフベース不正検知アルゴリズムを上回る性能を示したと報告している。",
+    "validationEn": "Evaluations on financial data are reported to outperform other state-of-the-art graph fraud detection algorithms.",
+    "discussion": "使用された金融データセットの具体名、評価指標、および学習時のラベル比率等の詳細はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific financial dataset names, evaluation metrics, and label availability are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "オンライン金融サービスの普及が続く中、不正発生件数もそれに応じて急増している。不正者は既存の検知アルゴリズムを回避するために、絶えず新しく革新的な手法を模索している。従来、不正検知はルールベース手法に依存しており、取引データの特徴に基づいてルールが手動で作成されていた。しかし、これらの技術は手動のルール作成への依存と複雑なデータパターンを検知できないことから、まもなく非効率となった。今日、金融サービス部門の大部分は、取引データをモデル化するためにXGBoost、Random Forest、ニューラルネットワークなどの様々な機械学習アルゴリズムを採用している。これらの技術はルールベース手法より効率的であることが証明されているものの、異なる取引間の相互作用や相互関係を捉えることには依然として失敗している。近年、Graph Neural Networks（GNN）を用いて取引データの近傍情報を集約するためにグラフ・トポロジーを活用するグラフベース技術が金融不正検知に採用されている。従来手法より改善を示しているにもかかわらず、これらの技術は進化する不正者の偽装（カモフラージュ）戦術に追いつくのに依然として苦戦しており、過剰平滑化による情報損失に悩まされている。本論文では、偽装検知に有効で非類似ノードからの重要な特徴情報を保持する効率的な近傍サンプリング手法を採用した新規アルゴリズムを提案する。さらに、注意機構を利用し情報損失を防ぐために全体的な近傍情報を保持する新規GNNアーキテクチャを導入する。金融データ上でアルゴリズムをテストし、提案手法が他の最先端グラフアルゴリズムを上回ることを示す。",
+    "nextReads": [
+      {
+        "label": "Enhancing Graph Neural Networks against Camouflaged Fraudsters (2020)",
+        "id": null
+      },
+      {
+        "label": "Pick and Choose: A GNN-based Imbalanced Learning Approach for Fraud Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "Jumping Knowledge Networks: Representation Learning on Graphs (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2411.05848v1": {
+    "titleJa": "拡散モデルを用いた予知保全のための多変量データ拡張",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全・異常検知",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "まだ故障が発生していない新設システムなど故障データが不足する予知保全環境に向けて、類似システムの正常・故障データ間の関係を学習した拡散モデルにより、対象システムの正常データから高品質な多変量合成故障データを生成する研究である。",
+    "whatEn": "This paper demonstrates a diffusion-based multivariate synthetic fault data generation approach for predictive maintenance, transferring healthy-to-faulty relationships from similar systems to newly installed systems with zero historical failures.",
+    "novel": "著者らは、類似システムにおける健全データと故障データの関係性を拡散モデルに学習させ、一度も故障していない新設システムの健全データに適用して有用な合成故障データを生成できる点を貢献として主張している。",
+    "novelEn": "The authors claim novelty in using a diffusion model to learn the healthy-to-faulty transformation in similar systems and apply it to healthy data from newly installed systems to synthesize training fault data.",
+    "method": "類似システムの正常データと故障データの関係性を拡散モデルで学習し、その関係性を新設システムの正常データに転移・適用することで多変量の合成故障データを生成し、予知保全用異常検知モデルの学習データに加える。",
+    "methodEn": "A diffusion model learns mappings between healthy and faulty multivariate states on analogous systems and applies them to healthy observations of a new system to synthesize fault samples for training predictive maintenance detectors.",
+    "validation": "まだ故障していないシステムへ適用可能な多変量合成データの生成システムを実証したと報告しているが、具体的なデータセット名や検知精度の改善数値はアブストラクトに記載されていない。",
+    "validationEn": "The paper demonstrates generating multivariate synthetic data for systems that have yet to fail, though specific datasets and quantitative detection gains are not stated in the abstract.",
+    "discussion": "類似システムと新設システム間の物理的・ドメイン的乖離が大きい場合の転移限界や定量評価の詳細はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Domain shift limits when transferring between dissimilar machines and quantitative evaluation details are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "予知保全は、産業、医療、および金融の各領域においてシステムの修理を最適化するために用いられてきた。この技術は、重要システムにおける異常を一貫して検知・予測する能力に依存している。AIモデルはシステム故障を検知するよう学習され、予知保全の効率を向上させてきた。通常、組織が故障の発生やダウンタイムを最小限に抑えようと努めるため、これらのモデルを学習するための故障データは不足している。新たに設置されたシステムでは、まだ故障が発生していないため故障データは一切存在しない。合成データ生成に拡散モデルを用いることで、これら予測モデルの複雑な学習データセットを高水準な合成故障データで補完し、異常検知の性能を向上させることができる。類似システムにおける健全データと故障データの関係を学習することにより、拡散モデルはその関係を故障データが存在しない新設システムの健全データへ適用することを試みられる。その結果、拡散モデルは新設システム向けに有用な故障データを生成でき、予知保全のための予測モデルの学習を可能にする。以下の論文は、予知保全のための有用な多変量合成データを生成するシステムと、それをまだ故障していないシステムへどのように適用できるかを実証する。",
+    "nextReads": [
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": null
+      },
+      {
+        "label": "Diffusion Models for Time Series Applications: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Synthetic Fault Data Generation for Predictive Maintenance (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2411.04004v2": {
+    "titleJa": "Synomalyノイズと多段階拡散：医用画像における教師なし異常検知の新規アプローチ",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知・領域セグメンテーション",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "脳MRI、肝臓CT、頸動脈超音波画像などの医用画像において、健常画像のみを用いて学習し、合成異常ノイズ（Synomalyノイズ）と多段階拡散過程により高精度な異常除去・反実仮想健常画像生成と異常検知を行う教師なしフレームワークを提案する研究である。",
+    "whatEn": "This paper proposes an unsupervised medical image anomaly detection framework trained purely on healthy images using a synthetic anomaly (Synomaly) noise function and a multi-stage diffusion process to reconstruct high-fidelity counterfactual healthy images.",
+    "novel": "著者らは、学習時に健常画像へ合成異常を注入して異常除去を学ばせるSynomalyノイズ関数と、細部を保ちつつ段階的にノイズ除去して高忠実度な反実仮想健常画像を再構成する多段階拡散過程の導入を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining a synthetic anomaly (Synomaly) noise function during healthy-only training with a multi-stage denoising diffusion process that preserves fine anatomical details in counterfactual reconstructions.",
+    "method": "異常サンプルやピクセル単位のアノテーションを一切用いず健常画像のみで学習を行い、Synomalyノイズにより模擬異常を与えた画像から多段階拡散プロセスによって段階的に正常画像を復元し、再構成差分から異常を検知・セグメンテーションする。",
+    "methodEn": "Trained solely on healthy images without anomaly labels, the model injects Synomaly noise and applies a multi-stage diffusion process to reconstruct anomaly-free counterfactuals for segmentation and clinical interpretation.",
+    "validation": "脳MRI、肝臓CT、および頸動脈超音波（US）データセットで検証し、既存の最先端教師なし異常検知手法を上回り、USデータセットでは完全教師ありセグメンテーションモデルに匹敵する性能を達成し、アブレーション研究で各要素の寄与も確認したと報告している。",
+    "validationEn": "Validated on brain MRI, liver CT, and carotid ultrasound datasets, the framework is reported to outperform state-of-the-art unsupervised methods and match fully supervised segmentation on carotid US, supported by ablation studies.",
+    "discussion": "多段階拡散に伴う推論時間の増大や具体的な公開データセット名・定量指標値はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Inference latency of multi-stage diffusion, specific public dataset names, and exact numerical scores are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "医用画像における異常検知は、脳MRI、肝臓CT、頸動脈超音波（US）などの様々な撮像モダリティにわたって病変領域を特定する上で重要な役割を果たす。しかし、完全教師ありセグメンテーションモデルの学習は、専門家によるアノテーションの希少性と多様な解剖学的構造の複雑さによってしばしば妨げられる。これらの問題に対処するため、我々は合成異常（Synomaly）ノイズ関数と多段階拡散過程を組み込んだ拡散モデルに基づく新規の教師なし異常検知フレームワークを提案する。Synomalyノイズは学習中に健常画像へ合成異常を導入し、モデルが異常除去を効果的に学習できるようにする。多段階拡散過程は、細部を保持しつつ段階的に画像をノイズ除去し、異常のない再構成画像の品質を向上させるために導入される。生成された高忠実度の反実仮想健常画像は、セグメンテーションモデルの解釈可能性をさらに高めるとともに、異常の程度を評価し臨床的意思決定を支援するための信頼できるベースラインを提供する。注目すべきことに、この教師なし異常検知モデルは純粋に健常画像のみで学習され、異常な学習サンプルやピクセル単位のアノテーションの必要性を排除している。我々は脳MRI、肝臓CTデータセット、および頸動脈USにおいて提案アプローチを検証した。実験結果は、提案フレームワークが既存の最先端教師なし異常検知手法を上回り、USデータセットにおいては完全教師ありセグメンテーションモデルに匹敵する性能を達成することを実証している。アブレーション研究により、異常セグメンテーションを改善する上でのSynomalyノイズと多段階拡散過程の寄与もさらに明らかになった。これらの知見は、医用異常検知のための頑健かつアノテーション効率の高い代替手段としての本アプローチの可能性を強調している。",
+    "nextReads": [
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models using Simplex Noise (2022)",
+        "id": null
+      },
+      {
+        "label": "AutoDDPM: Automated Diffusion Probabilistic Models for Medical Anomaly Localization (2023)",
+        "id": null
+      },
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2411.03996v1": {
+    "titleJa": "多変量時系列解析のための産業IoTにおける資源効率的な連合学習に向けて",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知・欠損補完",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "産業IoTのエッジデバイス上でプライバシーを保護しつつ多変量時系列の異常検知と欠損値補完を行う連合学習（FL）において、サーバー側でのモデル統合と枝刈り最適化により通信・計算・保存コストを大幅削減する手法を提案する研究である。",
+    "whatEn": "This paper proposes a server-side compression-based optimization and pruning method for federated learning (FL) in Industrial IoT multivariate time series anomaly detection and missing-value imputation.",
+    "novel": "著者らは、FLにおける通信・処理・ストレージ負荷の増大に対処するため、エッジからブロードキャストされた局所モデルをサーバー側で融合して枝刈り（プルーニング）を行う新たな圧縮最適化問題を定式化した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in formulating a server-side compression optimization problem that fuses broadcast local models and prunes parameters to drastically reduce FL communication, computation, and storage costs.",
+    "method": "各エッジデバイスがローカルで学習した異常検知モデルをサーバーへ送信し、サーバー側で新規圧縮最適化問題を解いて受信モデルの融合とニューラルネットワークの枝刈りを同時に行い、高度に圧縮されたモデルを生成する。",
+    "methodEn": "At the FL server, a compression-based optimization objective fuses received local models and prunes weights simultaneously to produce a compact shared model.",
+    "validation": "異常検知および欠損値補完の実験において、集中学習解と比較して性能低下を1.18%未満に抑えつつ99.7%超の極めて高い圧縮率を達成したと報告している。",
+    "validationEn": "Experiments on anomaly detection and missing value imputation are reported to achieve over 99.7% compression rates with less than 1.18% performance degradation compared to centralized baselines.",
+    "discussion": "使用された産業IoT時系列データセットの名称、ベースモデル構造、および非IIDクライアント分布下での挙動はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific datasets, backbone architectures, and behavior under strongly non-IID client distributions are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "異常および欠損データは産業応用において厄介な問題である。近年、ディープラーニングを活用した異常検知が重要な方向性として浮上しているが、検知精度の向上は大規模なニューラルネットワークの利用によって達成されており、その保存コストと計算コストが増大している。さらに、エッジデバイスで収集されるデータにはユーザーのプライバシーが含まれるため、連合学習（FL）として知られるプライバシー保護型分散パラダイムによって首尾よく対処できる課題が生じる。このフレームワークによりエッジデバイスはモデルを学習・交換できるが、同時に通信コストも増大する。したがって、FLベースの深層異常検知における通信・処理・ストレージの課題増大に対処するため、ニューラルネットワーク（NN）の枝刈りが処理・保存・通信の複雑さを低減する上で大きな利点をもたらすと期待される。この点に焦点を当て、受信したローカルモデルのブロードキャストを融合し枝刈りを実行してより圧縮されたモデルを生成する、新たな圧縮ベースの最適化問題がFLパラダイムのサーバー側で提案される。異常検知および欠損値補完の文脈における実験は、提案するFLシナリオと圧縮ベース手法の併用により、集中型の解と比較して性能損失を1.18%未満に抑えつつ高い圧縮率（99.7%超）を達成できることを実証している。",
+    "nextReads": [
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)",
+        "id": null
+      },
+      {
+        "label": "Federated Learning for Industrial Internet of Things Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks (2019)",
+        "id": null
+      }
+    ]
+  }
+}

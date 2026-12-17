@@ -1,0 +1,276 @@
+{
+  "2412.07219v1": {
+    "titleJa": "テイラー展開に基づく外れ値露出（Taylor Outlier Exposure）",
+    "domain": "general",
+    "setting": "supervised",
+    "task": "OOD検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "TaylorOE",
+    "datasets": [],
+    "what": "分布内（ID）サンプルが混入したノイジーな補助OODデータセット上でも安定した学習を可能にする外れ値露出（OE）手法、Taylor Outlier Exposure（TaylorOE）を提案した研究。",
+    "whatEn": "This paper proposes Taylor Outlier Exposure (TaylorOE), a regularized Outlier Exposure method that enables effective out-of-distribution (OOD) detection training even on noisy auxiliary OOD datasets contaminated with in-distribution (ID) samples.",
+    "novel": "著者らは、OE正則化項をテイラー展開による多項式関数として表現し、展開次数を調整することで補助OODデータ内のIDデータに対する正則化強度を制御できる点が新規であると主張している。",
+    "novelEn": "The authors claim novelty in formulating the OE regularization term as a polynomial function via a Taylor expansion, allowing the expansion order to control regularization strength for ID samples contaminating auxiliary OOD data.",
+    "method": "OEの正則化項をテイラー展開により多項式化し、その展開次数を調整することで、補助OODデータセット中に混入したIDサンプルによる学習ダイナミクスへの悪影響を抑制する。",
+    "methodEn": "TaylorOE expresses the Outlier Exposure regularization term as a Taylor-expanded polynomial so that adjusting the expansion order regulates the penalty on contaminated ID instances within auxiliary OOD datasets.",
+    "validation": "クリーンおよびノイジーなOODデータセットを用いたOOD検知実験において、提案手法が従来手法を一貫して上回る性能を示し、正則化項の解析によって有効性を確認したと報告している。",
+    "validationEn": "Experiments on OOD detection with both clean and noisy OOD datasets report that TaylorOE consistently outperforms conventional methods, supported by analysis of the regularization term.",
+    "discussion": "アブストラクトには使用した具体的なデータセット名、評価指標（AUROCやFPR95など）の数値、および最適なテイラー展開次数の選定基準や制約は記載されていない。",
+    "discussionEn": "The abstract does not specify dataset names, quantitative OOD metric values, or criteria and limitations for selecting the Taylor expansion order.",
+    "abstractJa": "分布外検知（OOD検知）は、訓練時に使用されなかった分布からサンプリングされたデータを識別するタスクである。このタスクは、信頼性の高い機械学習およびその汎化能力のより深い理解のために不可欠である。OOD検知手法の中でも、Outlier Exposure（OE）は補助的なOODデータをモデルに露出させることでOOD検知性能と汎化能力を大幅に向上させる。しかし、OEにとって分布内（ID）サンプルが混入していないクリーンな補助OODデータセットを構築することが不可欠であり、一般にIDサンプルが混入したノイジーなOODデータセットはOEの学習ダイナミクスおよび最終的な検出性能に悪影響を及ぼす。さらに、データセット規模が拡大するにつれて、クリーンなOODデータの構築はますます困難かつ高コストになる。これらの課題に対処するため、我々はIDサンプルが混入したノイジーなOODデータセットでの訓練を可能にする正則化付きOEベースのアプローチであるTaylor Outlier Exposure（TaylorOE）を提案する。具体的には、OEの正則化項をテイラー展開による多項式関数として表現することで、テイラー展開の次数を調整して補助OODデータセット内のIDデータに対する正則化強度を制御できるようにする。クリーンおよびノイジーなOODデータセットを用いたOOD検知タスクの実験において、提案手法が従来手法を一貫して上回ることを実証し、その有効性を示すために正則化項の解析を行った。TaylorOEの実装コードは https://github.com/fukuchan41/TaylorOE で公開されている。",
+    "nextReads": [
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2019)",
+        "id": null
+      },
+      {
+        "label": "EDGE: Unknown-aware Multi-label Learning by Energy Distribution Gap Expansion (2024)",
+        "id": "2412.07499v2"
+      },
+      {
+        "label": "Diversified Outlier Exposure for Out-of-Distribution Detection via Informative Extrapolation (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2412.07183v1": {
+    "titleJa": "What・Why・Howの探求：動画異常の原因理解のための多面的ベンチマーク",
+    "domain": "video",
+    "setting": null,
+    "task": "動画異常理解",
+    "taskEn": "Video Anomaly Understanding",
+    "proposedMethod": null,
+    "datasets": [
+      "ECVA"
+    ],
+    "what": "動画異常の「何が起きたか・なぜ起きたか・どれほど深刻か」を理解するためのベンチマークECVA、評価指標AnomEval、およびプロンプトベースのベースライン手法を提案した研究。",
+    "whatEn": "This paper introduces the ECVA benchmark for video anomaly causation understanding (what, why, and how severe), a prompt-based baseline, and a human-aligned evaluation metric named AnomEval.",
+    "novel": "著者らは、検出・局在化に偏っていた従来の動画異常理解（VAU）に対し、人手によるイベント記述・原因説明・影響記述の3種のアノテーションを備えたECVAデータセットと専用指標AnomEvalを構築した点を新規性としている。",
+    "novelEn": "The authors claim novelty in shifting video anomaly understanding beyond detection/localization toward causal reasoning via ECVA's three-part human annotations (what, why, how) and the AnomEval metric.",
+    "method": "動画異常セグメントの重要箇所へモデルを誘導する「ハードプロンプト」と、異常セグメント内の時空間関係を確立する「ソフトプロンプト」を組み合わせたプロンプトベース手法を用い、各種Video LLMの評価にAnomEvalを適用する。",
+    "methodEn": "A prompt-based baseline pairs hard prompts (focusing on anomaly-critical regions) with soft prompts (capturing spatio-temporal relations inside anomaly segments), evaluated across video LLMs using AnomEval.",
+    "validation": "実験的解析により提案プロンプト手法とAnomEvalの有効性を示したと報告しているが、アブストラクト内には動画本数や具体的な評価スコアの数値は記載されていない。",
+    "validationEn": "Experimental analysis demonstrates the efficacy of the prompt-based baseline and AnomEval across video LLMs, though exact dataset size and quantitative scores are not reported in the abstract.",
+    "discussion": "アブストラクトにはデータセット規模やアノテーション構築コスト、ソフトプロンプトの学習条件やVideo LLMの計算コストに関する制約の記載はない。",
+    "discussionEn": "The abstract does not specify dataset size, annotation guidelines/costs, training details for soft prompts, or computational constraints of video LLMs.",
+    "abstractJa": "近年の動画異常理解（VAU）の進展は、交通監視や産業オートメーションなどの多様な分野における画期的な応用への扉を開いた。一方で、現在のVAUにおけるベンチマークは主に異常の検出と局在化に重点を置いている。本研究では、「どのような異常が発生したのか（what）」「なぜそれが起きたのか（why）」「この異常事象はどの程度深刻なのか（how）」という本質的な問いに取り組むことで、VAUの実践的な側面をさらに深く掘り下げることを目指す。これらの答えを追求するため、動画異常の原因探求のための包括的なベンチマークであるECVA（Exploring the Causation of Video Anomalies）を導入する。本ベンチマークは綿密に設計されており、各動画に詳細な人手アノテーションが付与されている。具体的には、ECVAの各インスタンスには異常の「what」「why」「how」を示す3組の人手アノテーションが含まれ、1）異常の種類、開始・終了時刻、事象記述、2）異常の原因に関する自然言語説明、3）異常の影響を反映した自由記述テキスト、から構成される。この基盤の上に、ECVAが提示する複雑な課題に取り組むためのベースラインとして機能する新たなプロンプトベース手法を提案する。我々は「ハードプロンプト」を用いて動画異常セグメントに関連する重要箇所にモデルが注目するよう誘導し、「ソフトプロンプト」を用いてこれら異常セグメント内の時間的・空間的関係を確立する。さらに、ECVAに対する人間の判断基準と密接に整合するよう作られた専用評価指標であるAnomEvalを提案する。この指標はECVAデータセットの固有の特徴を活用し、さまざまな動画大規模言語モデル（video LLM）に対してより包括的で信頼性の高い評価を提供する。厳密な実験解析を通じて我々のアプローチの有効性を実証し、動画異常の原因理解に関するさらなる研究の方向性を示す。",
+    "nextReads": [
+      {
+        "label": "Holmes-VAU: Towards Long-term Video Anomaly Understanding at Any Granularity (2024)",
+        "id": "2412.06171v2"
+      },
+      {
+        "label": "VadCLIP: Adapting Vision-Language Models for Weakly Supervised Video Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "Real-World Anomaly Detection in Surveillance Videos (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2412.06700v2": {
+    "titleJa": "Facade：深層文脈異常検知を用いた高精度な内部脅威検出",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Facade",
+    "datasets": [],
+    "what": "企業内の文書アクセス・SQLテーブルアクセス・HTTP/RPCリクエストログを文脈とともに解析し、極めて低い誤検知率で内部脅威を検出する実運用システムFacadeを提案した研究。",
+    "whatEn": "This paper presents Facade, a production deep contextual anomaly detection system deployed at Google since 2018 to detect insider threats across corporate document, SQL, and HTTP/RPC access logs.",
+    "novel": "著者らは、ラベル付きインシデントデータの不足を克服するため正常アクティビティのみを用いた新規対照学習戦略により自己教師ありで文脈異常検知を行い、大規模企業環境で実用可能な超低誤検知率を達成した点を新規性としている。",
+    "novelEn": "The authors claim novelty in a self-supervised multi-modal contrastive learning strategy trained exclusively on benign activity, achieving false-positive rates low enough for large-scale enterprise deployment.",
+    "method": "ユーザーや対象リソースの関連事実を含むイベント周囲の文脈を考慮し、企業文書アクセス・SQLテーブルアクセス・HTTP/RPCログで訓練されたマルチモーダル深層モデルと正常データのみの対照学習により不審イベントを検出する。",
+    "methodEn": "Facade trains a multi-modal deep model on benign corporate document, SQL, and HTTP/RPC logs using contrastive learning to score events relative to user and resource context.",
+    "validation": "Google社内で2018年から実運用されており、内部攻撃者に対して0.01%未満、機密文書への不正アクセスのような単発の不審イベントに対しては0.0003%という極めて低い誤検知率を達成したと報告している。",
+    "validationEn": "Deployed at Google since 2018, Facade reports a false-positive rate below 0.01% for insider attackers and as low as 0.0003% for single rogue events such as illegitimate sensitive document access.",
+    "discussion": "アブストラクトからは、検知率（再現率/真陽性率）の具体値や、社内独自ログ環境を前提としているため外部データセットでの再現性・他社環境への適用可能性については確認できない。",
+    "discussionEn": "The abstract does not report recall/true-positive rates or public benchmark results, and deployment relies on proprietary enterprise logs (inferred).",
+    "abstractJa": "特権アクセス権を持つ内部関係者は、組織に多大な損害を与える力を持っている。たった1件の内部脅威インシデントであっても壊滅的な結果を招き、金銭的損失と評判の失墜の双方をもたらし得る。攻撃活動が大量の正当な活動の中に紛れ込んでいるため、これらの脅威は検出が最も困難なものの一つである。深刻な脅威であるにもかかわらず、さまざまな制約を持つごく少数の研究を除けば文献は乏しく、大規模組織での実用的な展開を妨げてきた。我々はFacade（fast and accurate contextual anomaly detection）を提示する。これは2018年以降Googleにおける内部脅威に対する最後の防衛線として機能してきた高精度な深層学習システムである。Facadeは、関与するユーザーやリソースに関する関連事実を含む各イベント周囲の文脈を考慮することで不審なイベントを検出する、革新的な自己教師ありシステムである。本システムは、企業内文書アクセス、SQLテーブルアクセス、およびHTTP/RPCリクエストログで訓練された新しいマルチモーダルモデルを中心に構築されている。ラベル付きインシデントデータの不足を克服するため、Facadeは正常な活動のみを用いて訓練される新しい対照学習戦略を採用している。Facadeは0.01%未満という極めて低い誤検知率で内部攻撃者を検出する。機密文書への不正アクセスなどの単一の不正イベントに対しては、誤検知率は0.0003%という低さである。我々の知る限り、Facadeは大規模企業環境での使用に耐え得るほど十分に低い誤検知率を備えた唯一提案されている内部リスク異常検知システムである。",
+    "nextReads": [
+      {
+        "label": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "Insider Threat Detection Using Deep Learning: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "A Survey on Contrastive Self-Supervised Learning for Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2412.06694v1": {
+    "titleJa": "デジタルツイン概念に基づく上水道配水システムのデジタルトランスフォーメーション",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": "CAUCCES",
+    "datasets": [],
+    "what": "上水道配水システム（WDS）のリアルタイム監視・予知保全・運用最適化を実現するため、IoTと機械学習・制約プログラミングを統合したデジタルツイン基盤CAUCCESを提案した研究。",
+    "whatEn": "This paper presents CAUCCES, a Digital Twin platform integrating IoT, ML forecasting models, constraint programming, and cybersecurity measures for real-time monitoring and predictive maintenance of water distribution systems.",
+    "novel": "著者らは、履歴・気象データに基づく水需要予測（LSTM、Prophet、LightGBM、XGBoost）と制約プログラミングによる保守スケジューリング最適化、さらにサイバーセキュリティ対策を一つのデジタルツイン基盤CAUCCESに統合した点を提示している。",
+    "novelEn": "The authors describe integrating historical/meteorological ML forecasting (LSTM, Prophet, LightGBM, XGBoost), constraint-programming maintenance scheduling, and cybersecurity into the unified CAUCCES digital twin architecture.",
+    "method": "履歴データおよび気象データを入力としてLSTM、Prophet、LightGBM、XGBoostにより水消費パターンを予測し、制約プログラミング問題として定式化した保守スケジューリングによって運用コストと環境負荷を最小化する。",
+    "methodEn": "CAUCCES combines LSTM, Prophet, LightGBM, and XGBoost trained on historical and meteorological data to forecast water consumption with constraint programming to optimize maintenance scheduling and platform cybersecurity.",
+    "validation": "アブストラクトではシステムアーキテクチャの設計と期待される効果（意思決定能力・運用効率・システム信頼性の向上）が述べられているが、定量的な実験結果やベンチマーク数値は記載されていない。",
+    "validationEn": "The abstract outlines the platform architecture and expected benefits in efficiency and reliability, without reporting quantitative experimental results or benchmark metrics.",
+    "discussion": "アブストラクトには、異常検知自体の具体的な手法や実験データセット・実地検証の精度数値、および運用上の制約条件についての記載はない。",
+    "discussionEn": "The abstract does not specify concrete anomaly detection algorithms, empirical validation datasets, accuracy metrics, or deployment constraints.",
+    "abstractJa": "デジタルツインは大きな潜在力を持つ破壊的技術として台頭しており、リアルタイム監視、予知保全、最適化機能を提供することで上水道配水システム（WDS）を強化することができる。本論文では、モノのインターネット（IoT）、人工知能（AI）、機械学習（ML）モデルなどの先端技術を導入した、WDS向けの最先端デジタルツイン（DT）プラットフォームの開発について述べる。本稿では提案プラットフォーム「CAUCCES」のアーキテクチャについて詳説する。CAUCCESは履歴データと気象データの双方から情報を得て、水消費パターンの予測においてLSTMネットワーク、Prophet、LightGBM、XGBoostなどのAI/MLモデルを効果的に展開する。さらに、スケジューリングのための制約プログラミング問題を定式化することでWDS保守の最適化がいかに達成できるかを掘り下げ、環境への影響を低減しつつ運用コストを効率的に最小化する。また、DTプラットフォームの完全性と信頼性を確保するためのサイバーセキュリティと保護にも焦点を当てている。この観点から、本システムは水資源の持続可能な管理に向けて果たし得る重要な役割への裏付けとともに、意思決定能力、運用効率、およびシステム信頼性の向上に貢献する。",
+    "nextReads": [
+      {
+        "label": "Digital Twins for Water Distribution Systems: A Review (2023)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Water Distribution Networks Using Machine Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "On Process Awareness in Detecting Multi-stage Cyberattacks in Smart Grids (2024)",
+        "id": "2412.04902v1"
+      }
+    ]
+  },
+  "2412.06510v4": {
+    "titleJa": "AnomalyControl：制御可能な異常合成のためのクロスモーダル意味特徴学習",
+    "domain": "image",
+    "setting": null,
+    "task": "異常合成",
+    "taskEn": "Anomaly Synthesis",
+    "proposedMethod": "AnomalyControl",
+    "datasets": [],
+    "what": "異常検査のデータ拡張に向け、テキストと画像の非一致プロンプトペアからクロスモーダル意味特徴を学習し、リアリティと制御性の高い異常画像を生成するAnomalyControlを提案した研究。",
+    "whatEn": "This paper proposes AnomalyControl, a controllable anomaly synthesis framework that learns cross-modal semantic features from non-matching text-image prompt pairs to generate realistic abnormal samples for anomaly inspection.",
+    "novel": "著者らは、テキスト情報や粗い視覚特徴のみに頼る既存text-to-image異常合成の細粒度表現不足に対し、CSM・ASEA・SGAの3モジュールによって異常固有の視覚パターンを捉えたガイダンス信号を生成する点が新規であると主張している。",
+    "novelEn": "The authors claim novelty in using Cross-modal Semantic Modeling (CSM), Anomaly-Semantic Enhanced Attention (ASEA), and a Semantic Guided Adapter (SGA) with flexible non-matching text-image prompts to capture fine-grained realistic anomaly patterns.",
+    "method": "テキスト・画像参照プロンプトと目標テキストプロンプトのペアからCSMモジュールでクロスモーダル意味特徴を抽出し、ASEA機構で異常の特定視覚パターンに注目させ、それを事前情報としてSGAにより制御可能な画像生成を誘導する。",
+    "methodEn": "Using a text-image reference prompt and target text prompt, CSM extracts cross-modal semantic features refined by Anomaly-Semantic Enhanced Attention (ASEA), which a Semantic Guided Adapter (SGA) uses to guide controllable synthesis.",
+    "validation": "広範な実験により、既存の異常合成手法と比較して異常合成および下流の異常検知・検査タスク双方で最先端の性能を達成したと報告しているが、具体的なデータセット名や数値は記載されていない。",
+    "validationEn": "Extensive experiments report state-of-the-art anomaly synthesis quality and superior downstream inspection performance compared with existing methods, though dataset names and scores are omitted from the abstract.",
+    "discussion": "アブストラクトには学習に必要な異常サンプル数や生成モデルの計算コスト、未知欠陥カテゴリへの汎化限界などの制約事項の記載はない。",
+    "discussionEn": "The abstract does not detail the required reference abnormal sample count, generative computational cost, or generalization limits on unseen defect categories.",
+    "abstractJa": "異常合成は、異常検査を発展させるために異常データを拡張する重要なアプローチである。大規模事前学習から得られる知識に基づき、既存のtext-to-image異常合成手法は主にテキスト情報や粗く整列された視覚特徴に焦点を当てて生成プロセス全体を誘導してきた。しかし、これらの手法は現実的な異常の複雑な特性（例えば異常の細粒度の視覚パターン）を捉えるための十分な記述子を欠いていることが多く、生成プロセスのリアリティと汎化性能を制限している。この課題に対し、我々はクロスモーダル意味特徴をガイダンス信号として学習し、テキスト・画像参照プロンプトから汎化された異常の手がかりをエンコードして合成異常サンプルのリアリティを向上させる、AnomalyControlと呼ばれる新たな異常合成フレームワークを提案する。具体的には、AnomalyControlは柔軟で非一致なプロンプトペア（すなわちテキスト・画像参照プロンプトとターゲットテキストプロンプト）を採用し、Cross-modal Semantic Modeling（CSM）モジュールを設計してテキスト記述子と視覚記述子からクロスモーダル意味特徴を抽出する。次に、Anomaly-Semantic Enhanced Attention（ASEA）機構を定式化し、CSMが異常の特定の視覚パターンに集中できるようにすることで、生成される異常特徴のリアリティと文脈的関連性を高める。このクロスモーダル意味特徴を事前情報として扱い、十分かつ制御可能な合成プロセスのための効果的なガイダンス信号をエンコードするSemantic Guided Adapter（SGA）を設計する。広範な実験により、AnomalyControlは既存手法と比較して異常合成において最先端の結果を達成すると同時に、下流タスクにおいても優れた性能を発揮することが示されている。",
+    "nextReads": [
+      {
+        "label": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model (2024)",
+        "id": null
+      },
+      {
+        "label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "RealNet: A Feature Selection Network with Realistic Synthetic Anomaly for Anomaly Detection (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2412.17823v1": {
+    "titleJa": "深層学習に基づく風力タービン予知保全のためのRUL予測",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "余寿命予測",
+    "taskEn": "RUL Forecasting",
+    "proposedMethod": "ForeNet-2d / ForeNet-3d",
+    "datasets": [],
+    "what": "遠隔地にある風力タービンの予知保全を実用化するため、特徴量エンジニアリング不要のマルチパラメトリックアテンション深層学習モデルForeNet-2dおよびForeNet-3dによる2週間先の残存耐用年数（RUL）予測を提案した研究。",
+    "whatEn": "This study proposes two multi-parametric attention-based deep learning models, ForeNet-2d and ForeNet-3d, for forecasting wind turbine Remaining Useful Life (RUL) over a 2-week advance window.",
+    "novel": "著者らは、手作業の特徴量エンジニアリングを回避するマルチパラメトリックアテンション手法により、遠隔地の風力タービン保守計画に十分な2週間の予測ウィンドウで多様な故障のRULを精密予測できる点を新規性としている。",
+    "novelEn": "The authors claim novelty in using a feature-engineering-free, multi-parametric attention deep learning approach (ForeNet-2d/3d) that provides a practical 2-week advance RUL forecast window for remote wind turbines.",
+    "method": "人為的エラーを抑えるため特徴量エンジニアリングを省略したマルチパラメトリックアテンションベースの深層学習モデル（ForeNet-2d、ForeNet-3d）を構築し、2週間の予測ウィンドウで7種類の風力タービン故障のRULを予測する。",
+    "methodEn": "ForeNet-2d and ForeNet-3d apply multi-parametric attention directly to sensor data without manual feature engineering to forecast RUL across seven wind turbine failure modes within a 2-week horizon.",
+    "validation": "7種類の多面的な風力タービン故障のRUL予測において、最も高精度な予測では実際のRULとの誤差がわずか10分、最も精度が低い場合でも1.8日であり、大部分の予測が数時間以内の誤差に収まったと報告している。",
+    "validationEn": "On seven multifaceted wind turbine failures with a 2-week forecast window, the most accurate prediction deviated by only 10 minutes from actual RUL, the least accurate by 1.8 days, and most predictions within a few hours.",
+    "discussion": "アブストラクトには使用データセットの規模・タービン台数・7種の故障の具体名、比較対象となる既存ベースライン手法との定量比較、およびモデル構造の詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify the dataset size, turbine count, names of the seven failure modes, baseline comparisons, or architectural differences between ForeNet-2d and ForeNet-3d.",
+    "abstractJa": "風力発電所の運用・保守コストを削減するため、残存耐用年数（RUL）を正確に予測して戦略的に保守計画を立てる予知保全（PdM）の追求がますます進んでいる。しかし、風力発電所の遠隔性により、保守計画のための十分に信頼性の高い先行時間ウィンドウを提供できず、従来の手法はしばしば非効果的となり、PdMの実用性を制限している。本研究では、将来のRUL予測のための新たな深層学習（DL）手法を導入する。特徴量エンジニアリングを回避して人的ミスのリスクを最小限に抑えるマルチパラメトリックアテンションベースのDLアプローチを採用し、ForeNet-2dおよびForeNet-3dという2つのモデルを提案する。これらのモデルは、2週間の予測ウィンドウで7種類の多面的な風力タービン（WT）故障に対するRULの予測に成功した。最も精密な予測では実際のRULからの誤差がわずか10分であり、最も精度の低い予測でも誤差は1.8日で、ほとんどの予測が数時間以内の誤差に収まった。この手法は、遠隔地のWTにアクセスして必要な保守を実施するための十分な時間枠を提供し、それによってPdMの実用的な実装を可能にする。",
+    "nextReads": [
+      {
+        "label": "Remaining Useful Life Prediction of Wind Turbine Bearings Using Deep Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "Distributed Intelligent System Architecture for UAV-Assisted Monitoring of Wind Energy Infrastructure (2024)",
+        "id": "2412.09387v1"
+      },
+      {
+        "label": "Attention-Based Deep Learning for Remaining Useful Life Prediction: A Review (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2412.06284v3": {
+    "titleJa": "完璧ではないデータ：クラス不均衡データにおけるクロスドメイン分布外検知に向けて",
+    "domain": "general",
+    "setting": "supervised",
+    "task": "OOD検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "UASA",
+    "datasets": [],
+    "what": "意味的ギャップに加え、ドメインギャップとクラス不均衡ギャップが同時に存在する現実的な設定（CCOD）を定義し、プロトタイプ整列と適応的しきい値・不確実性認識クラスタリングによるUASAネットワークを提案した研究。",
+    "whatEn": "This paper introduces the class-imbalanced cross-domain OOD detection (CCOD) setting and proposes the uncertainty-aware adaptive semantic alignment (UASA) network to handle semantic, domain, and class-imbalance gaps simultaneously.",
+    "novel": "著者らは、ソースとターゲットのクラス分布が一致しないクラス不均衡・クロスドメインOOD検知（CCOD）という新たな現実的設定を提示し、固定しきい値ではなくサンプル単位の適応的しきい値と不確実性認識クラスタリングを統合した点を新規性としている。",
+    "novelEn": "The authors claim novelty in formulating the CCOD setting and designing UASA with label-driven source prototypes, adaptive sample-wise OOD thresholds, and uncertainty-aware clustering to mitigate class imbalance.",
+    "method": "十分にラベル付けされたソースドメインでラベル駆動プロトタイプを構築してターゲット分類によりドメインギャップを埋め、サンプル単位の適応的しきい値で意味的ギャップに対処し、さらに不確実性認識クラスタリングで意味的に類似したターゲットサンプルをグループ化してクラス不均衡ギャップを緩和する。",
+    "methodEn": "UASA builds label-driven prototypes in the labeled source domain for target classification, generates adaptive sample-wise thresholds for OOD separation, and performs uncertainty-aware clustering on unlabeled target samples to address class imbalance.",
+    "validation": "3つの困難なベンチマークでの広範な実験により、提案するUASAが最先端手法を大幅に上回る性能を示したと報告しているが、具体的なベンチマーク名や数値スコアは記載されていない。",
+    "validationEn": "Extensive experiments on three challenging benchmarks report that UASA outperforms state-of-the-art methods by a large margin, though benchmark names and numerical scores are omitted from the abstract.",
+    "discussion": "アブストラクトには、ソースデータのラベル数要件、ターゲット推論時のバッチ・クラスタリング依存性、および計算コストなどの制約事項は記載されていない。",
+    "discussionEn": "The abstract does not detail source label volume requirements, reliance on target batch statistics for clustering, or computational overhead.",
+    "abstractJa": "従来のOOD検知システムは、IDサンプルとOODサンプル間の意味的ギャップ（semantic gap）のみに焦点を当てている。意味的ギャップに加えて、我々はさらに2つのギャップ、すなわちソースドメインとターゲットドメイン間のドメインギャップ、および異なるクラス間のクラス不均衡ギャップに直面している。実際、異なるドメインの類似した物体は同じクラスに属するべきである。本論文では、訓練用に十分にラベル付けされた（ただし通常は小規模な）ソース集合を含み、テスト用にラベルなしの（ただし通常はより大規模な）ターゲット集合上でOOD検知を行う、現実的でありながら困難な設定であるクラス不均衡クロスドメインOOD検知（CCOD）を導入する。我々はターゲットドメインにOODクラスのみが含まれることやクラスが均衡していることは仮定せず、ターゲットデータセットのクラス間分布はソースデータセットと同一である必要はない。この困難な設定にOOD検知システムで取り組むため、プロトタイプベースの整列戦略に基づく新しい不確実性認識型適応的意味整列（UASA）ネットワークを提案する。具体的には、まずソースドメインでラベル駆動型プロトタイプを構築し、これらのプロトタイプをターゲット分類に利用してドメインギャップを埋める。OOD検知に固定しきい値を用いるのではなく、意味的ギャップに対処するためにサンプルごとの適応的しきい値を生成する。最後に、クラス不均衡ギャップを緩和するため、意味的に類似したターゲットサンプルをグループ化する不確実性認識クラスタリングを実施する。3つの困難なベンチマークにおける広範な実験により、提案するUASAが最先端手法を大幅に上回ることが実証された。",
+    "nextReads": [
+      {
+        "label": "Open-Set Domain Adaptation by Backpropagation (2018)",
+        "id": null
+      },
+      {
+        "label": "Universal Domain Adaptation (2019)",
+        "id": null
+      },
+      {
+        "label": "EDGE: Unknown-aware Multi-label Learning by Energy Distribution Gap Expansion (2024)",
+        "id": "2412.07499v2"
+      }
+    ]
+  },
+  "2412.09640v1": {
+    "titleJa": "大規模言語モデル時代におけるブロックチェーンデータ分析",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "不正検知、スマートコントラクト監査、DeFiリスク管理などを含むブロックチェーンデータ分析において、大規模言語モデル（LLM）を統合する手法と設計パターンを体系的に調査した論文。",
+    "whatEn": "This survey systematically explores techniques, design patterns, and research opportunities for integrating large language models (LLMs) into blockchain data analysis, including fraud detection, contract auditing, and DeFi risk management.",
+    "novel": "著者らは、データ希少性や汎化性・推論能力の欠如といった既存ブロックチェーン分析ツールの課題をLLMで緩和する枠組みについて、これまで存在しなかった包括的・体系的な整理を提供した点に意義があるとしている。",
+    "novelEn": "The authors position the paper as the first comprehensive and systematic examination of design patterns and techniques for LLM-integrated blockchain data analysis.",
+    "method": "調査論文として、不正検知・規制遵守・スマートコントラクト監査・DeFiリスク管理等におけるLLM統合の潜在的技術および設計パターンを体系的に整理し、今後の研究課題を提示する。",
+    "methodEn": "As a systematic survey, the paper categorizes potential LLM integration techniques and design patterns for blockchain tasks and outlines open research challenges and opportunities.",
+    "validation": "サーベイ・展望論文であり、新規ベンチマーク実験や定量比較の結果はアブストラクトに記載されていない。",
+    "validationEn": "As a survey and perspective paper, no new empirical evaluations or benchmark metrics are reported in the abstract.",
+    "discussion": "LLM統合における具体的課題や今後の研究機会を論じていると述べられているものの、アブストラクト内では具体的な技術的制約（ハルシネーションやコスト等）の詳細は列挙されていない。",
+    "discussionEn": "While noting that prospective opportunities and challenges are outlined, the abstract does not enumerate specific technical limitations such as hallucinations, latency, or privacy.",
+    "abstractJa": "ブロックチェーンデータ分析は、知見の導出、取引の追跡、パターンの特定、および分散型ネットワークの完全性とセキュリティの確保に不可欠である。これは不正検知、規制遵守、スマートコントラクト監査、分散型金融（DeFi）のリスク管理など、さまざまな領域で重要な役割を果たしている。しかし、既存のブロックチェーンデータ分析ツールは、データの希少性、汎化性の欠如、推論能力の欠如などの課題に直面している。我々は大規模言語モデル（LLM）がこれらの課題を緩和できると考えているが、ブロックチェーンデータ分析におけるLLM統合を包括的かつ体系的に論じた論文はこれまで見当たらない。本論文では、LLMを統合したブロックチェーンデータ分析における潜在的な技術と設計パターンを体系的に探求する。また、この有望な分野におけるさらなる探求の必要性を強調しつつ、将来の研究機会と課題を概説する。本論文は、学術界、産業界、政策立案にわたる多様な読者に利益をもたらし、ブロックチェーンデータ分析へのLLM統合に関する貴重な洞察を提供することを目指している。",
+    "nextReads": [
+      {
+        "label": "Large Language Models for Blockchain Security: A Survey (2024)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Networks for Ethereum Fraud Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "PyOD 2: A Python Library for Outlier Detection with LLM-powered Model Selection (2024)",
+        "id": "2412.12154v1"
+      }
+    ]
+  }
+}

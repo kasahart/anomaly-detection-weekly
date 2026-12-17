@@ -1,0 +1,280 @@
+{
+  "2403.09493v1": {
+    "titleJa": "事前学習済み視覚言語モデルの適応による異常検知",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CLIP-ADA",
+    "datasets": [
+      "MVTec-AD",
+      "VisA"
+    ],
+    "what": "事前学習済みCLIPモデルを適応させることで、複数カテゴリの工業画像に対する統合的な異常検知・異常箇所の局在化を実現するフレームワークCLIP-ADAを提案する。",
+    "whatEn": "Proposes CLIP-ADA, a unified framework that adapts a pre-trained CLIP model for multi-category industrial image anomaly detection and localization.",
+    "novel": "著者らは、学習可能なプロンプトを導入して自己教師あり学習により異常パターンと関連付ける点、およびCLIPの表現力を引き出す異常領域リファインメント戦略を導入した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in introducing learnable prompts associated with abnormal patterns via self-supervised learning and an anomaly region refinement strategy to improve localization quality.",
+    "method": "学習可能なプロンプトを自己教師あり学習で異常パターンに結び付け、テスト時には学習済みプロンプト表現と画像の類似度を直接計算して異常領域を局在化する。さらに異常領域リファインメント戦略により局在化精度を高める。",
+    "methodEn": "Associates learnable prompts with abnormal patterns through self-supervised learning and localizes anomalies at test time by computing similarity between prompt representations and image features, refined via an anomaly region refinement strategy.",
+    "validation": "MVTec-ADで97.5/55.6、VisAで89.3/33.1（異常検知/局在化）を達成し、少量の学習データ条件下でも良好な性能を示したと報告されている。",
+    "validationEn": "Experiments report state-of-the-art detection/localization scores of 97.5/55.6 on MVTec-AD and 89.3/33.1 on VisA, along with encouraging performance under limited training data.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、自己教師あり学習で用いる疑似異常パターンの設計が実データの多様な欠陥にどこまで一般化できるかはアブストラクトからは判断できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; as an inference, how well self-supervised abnormal pattern associations generalize to diverse real-world defects cannot be determined from the abstract alone.",
+    "abstractJa": "近年、大規模視覚言語モデルは多くの下流タスクへ適応させる際に高い成功を収めている。本論文では、事前学習済みCLIPモデルを適応させることで異常検知を行う統合フレームワークCLIP-ADAを提案する。この目的のため、2つの重要な改良を行う。1）複数カテゴリの工業画像にわたる統合的な異常検知を獲得するため、学習可能なプロンプトを導入し、自己教師あり学習を通じて異常パターンと関連付けることを提案する。2）CLIPの表現力を最大限に活用するため、局在化品質を洗練する異常領域リファインメント戦略を導入する。テスト時には、学習可能なプロンプトの表現と画像の類似度を直接計算することで異常を局在化する。包括的な実験により提案フレームワークの優位性が示され、例えばMVTec-ADとVisAの異常検知および局在化において最先端の97.5/55.6および89.3/33.1を達成した。さらに提案手法は、より困難な条件である限られた学習データ下でも有望な性能を達成している。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection (2023)",
+        "id": "2310.18961"
+      },
+      {
+        "label": "April-GAN: A Zero-/Few-Shot Anomaly Classification and Segmentation Method for CVPR 2023 VAND Workshop (2023)",
+        "id": "2305.17382"
+      }
+    ]
+  },
+  "2403.09322v1": {
+    "titleJa": "IoTセンサーの準同型暗号化データに対するプライバシー保護異常検知",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IoTデバイスから生成される準同型暗号化データを復号せずにそのまま処理し、異常値を検知するプライバシー保護異常検知手法を提案する。",
+    "whatEn": "Proposes a privacy-preserving anomaly detection solution that detects abnormal values directly on homomorphically encrypted IoT sensor data without decryption.",
+    "novel": "著者らは、TFHE方式の入力サイズや計算深さの制約に対応するため、ベクトル化サポート演算を実装してヒストグラムベースの異常検知を暗号文上で実行可能にした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in adapting histogram-based anomaly detection to the TFHE scheme using vectorized support operations to overcome input-size and computation-depth limits.",
+    "method": "TFHE方式向けにベクトル化された加算、バケットへの値配置、閾値頻度に基づく異常バケットのラベリング、範囲およびバケットラベルに基づく異常値ラベリングといった演算を実装し、ヒストグラムベース手法を暗号化状態で動作させる。",
+    "methodEn": "Implements vectorized operations—including addition, bucket placement, frequency-threshold-based abnormal bucket labeling, and range/bucket-based abnormal value labeling—to execute histogram-based detection under TFHE.",
+    "validation": "平文データ上で動作する手法と同等の一貫した検知結果が得られ、センサーノイズや敵対的攻撃、通信障害、デバイス故障に対する堅牢性および既存文献比で妥当な計算オーバーヘッドが確認されたと報告されている。",
+    "validationEn": "Evaluations report detection results consistent with plaintext execution, robustness against noisy data, adversarial attacks, communication failures, and device malfunctions, and computational overheads reasonable compared to prior literature.",
+    "discussion": "アブストラクト自身が時間および計算オーバーヘッドが大きいことを認めており、高頻度ストリームや大規模展開における遅延・スケーラビリティへの影響は慎重に検討する必要がある。",
+    "discussionEn": "The abstract acknowledges that time and computational overheads are large, which may constrain real-time deployment on high-frequency IoT streams.",
+    "abstractJa": "IoTデバイスは私たちの生活に不可欠な要素となっており、AI技術の進歩によりその普及はさらに進み、誤動作やサイバー攻撃に対する脆弱性が増大するとともにプライバシーへの懸念が高まっている。暗号化はこれらの課題を緩和できるが、既存の異常検知技術の多くは解析を行うためにデータを復号するため、転送中や保存時に提供される暗号化保護を損なう可能性がある。準同型暗号方式は、暗号化されたままのIoTデータに対して処理や演算を実行できる有望な解決策であるが、利用可能な演算が限られているため実用化に課題がある。本論文では、IoTデバイスによって生成された準同型暗号化データ向けに設計され、復号を行うことなく異常値を効率的に検知する新しいプライバシー保護異常検知ソリューションを提案する。入力サイズと計算の深さに関する制約に対処するため、ベクトル化されたサポート演算を実装してTFHE方式向けにヒストグラムベースの異常検知手法を適応させた。これらの演算には、加算、バケットへの値の配置、閾値頻度に基づく異常バケットのラベリング、および範囲とバケットラベルに基づく異常値のラベリングが含まれる。評価結果から、本ソリューションはデータの復号を必要とせずに異常を効果的に検知し、平文データ上で動作する機構と同等の一貫した結果を達成することが示された。また、ノイズの多いセンサーデータ、敵対的攻撃、通信障害、デバイス故障など、IoT環境で一般的に遭遇するさまざまな課題に対する堅牢性とレジリエンスも示している。さらに、複数の構成に対して測定された時間および計算のオーバーヘッドは大きいものの、既存文献で報告されているものと比較して妥当な水準である。",
+    "nextReads": [
+      {
+        "label": "TFHE: Fast Fully Homomorphic Encryption over the Torus (2020)",
+        "id": null
+      },
+      {
+        "label": "Histogram-based Outlier Score (HBOS): A fast Unsupervised Anomaly Detection Algorithm (2012)",
+        "id": null
+      },
+      {
+        "label": "Privacy-Preserving Machine Learning: Threats and Solutions (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2403.09752v4": {
+    "titleJa": "医療モノのインターネット（IoMT）システム向けの説明可能な機械学習ベースセキュリティ・プライバシー保護フレームワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "医療モノのインターネット（IoMT）環境において、連合学習によるプライバシー保護と説明可能AI（XAI）による解釈性を兼ね備えた侵入検知システム（IDS）のフレームワークを提案する。",
+    "whatEn": "Proposes an Intrusion Detection System framework for Internet of Medical Things (IoMT) systems that combines Federated Learning for privacy preservation with Explainable AI (XAI) for interpretability.",
+    "novel": "著者らは、人工ニューラルネットワークを用いた侵入検知、連合学習によるプライバシー保護、およびXAI手法によるモデル説明の統合を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating Artificial Neural Networks for intrusion detection with Federated Learning for privacy protection and XAI methods for model explanation in IoMT.",
+    "method": "生データを中央に集約せず連合学習で人工ニューラルネットワークベースの侵入検知モデルを学習し、XAI手法を組み込んで検知結果の説明と解釈を提供する。",
+    "methodEn": "Trains an Artificial Neural Network-based intrusion detection model via Federated Learning to keep data decentralized while incorporating XAI techniques to explain and interpret model predictions.",
+    "validation": "ネットワークデータと医療データを含む複数データセットで中央集約型手法と比較評価し、中央集約型と同等の高い検知性能を保ちつつプライバシー保護と説明可能性を両立したと報告されている。",
+    "validationEn": "Evaluated against centralized approaches on multiple network and medical datasets simulating attacks on data confidentiality, integrity, and availability, showing comparable high performance alongside privacy and explainability.",
+    "discussion": "アブストラクトには使用データセット名や具体的な評価指標・通信コスト等の制約に関する記載はない。",
+    "discussionEn": "The abstract does not specify dataset names, exact quantitative metrics, or limitations such as federated communication overhead.",
+    "abstractJa": "医療モノのインターネット（IoMT）は従来の医療の枠組みを超え、事後対応型の治療から予防的なケアへの移行を可能にしている。この革新的な手法は、特に慢性疾患管理においてリアルタイムの健康データ収集に基づいてIoMTが治療を自動化することで、早期の疾患発見と個別化されたケアを促進し医療に革命をもたらしている。それにもかかわらず、その利点は、処理されるデータの機微性と価値の高さゆえに悪意ある関心を引き寄せ、利用者の生命を危険にさらす重大なセキュリティ課題によって相殺されている。さらに、データ伝送における無線通信の利用は、医療データをサイバー犯罪者による傍受や改ざんの危険にさらす。加えて、ヒューマンエラー、ネットワーク干渉、ハードウェアの誤動作によって異常が生じることもある。このような背景から、機械学習（ML）に基づく異常検知は興味深い解決策であるが、説明可能性とプライバシー保護の面で障壁に直面している。これらの課題に対処するため、人工ニューラルネットワークを侵入検知に活用しつつ、プライバシー保護のために連合学習（FL）を利用する新しい侵入検知システム（IDS）フレームワークを導入する。さらに、モデルの説明と解釈を向上させるために説明可能AI（XAI）手法を組み込んでいる。提案フレームワークの有効性は、医療・生理データの機密性、完全性、可用性に影響を与えるさまざまな攻撃タイプをシミュレートした、ネットワークデータと医療データを含む複数のデータセットを用いて中央集約型アプローチと比較評価された。その結果、FL手法が中央集約型手法と同等の性能を発揮し高いパフォーマンスを示すという説得力のある証拠が得られた。さらに、倫理原則を遵守しながらプライバシーの保護とモデル説明の提供という二重の利点をもたらす。",
+    "nextReads": [
+      {
+        "label": "Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)",
+        "id": "1602.05629"
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": "1705.07874"
+      },
+      {
+        "label": "Federated Learning for Healthcare: A Survey (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2403.09303v3": {
+    "titleJa": "理論的観点からの医用異常検知向けオートエンコーダの再考",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "正常データのみで学習する医用画像異常検知において、オートエンコーダ（AE）に基づく再構成型手法の動作原理を情報理論の観点から理論的に解明する。",
+    "whatEn": "Provides a theoretical foundation from an information-theoretic perspective for autoencoder-based reconstruction methods in medical anomaly detection trained only on normal data.",
+    "novel": "著者らは、再構成目的と異常検知目的の不一致を理論的に整理し、AEの異常検知性能を高める鍵が潜在ベクトルの情報エントロピー最小化にあることを初めて理論的に明らかにしたと主張している。",
+    "novelEn": "The authors claim this is the first effort to theoretically clarify AE design principles for anomaly detection via information theory, revealing that minimizing the information entropy of latent vectors is key.",
+    "method": "情報理論を用いて再構成誤差に基づく異常検知の原理を定式化し、潜在表現の情報エントロピーを最小化することが正常データへの過剰適合や異常領域の再構成を抑制する上で重要であることを導く。",
+    "methodEn": "Uses information theory to analyze the mismatch between reconstruction training and anomaly detection objectives, deriving that minimizing latent vector information entropy improves detection.",
+    "validation": "2つの画像モダリティにまたがる4つのデータセットでの実験により、提案理論の有効性を検証したと報告されている。",
+    "validationEn": "Experiments on four datasets spanning two image modalities are reported to validate the effectiveness of the proposed theory.",
+    "discussion": "アブストラクトには具体的な制約事項やデータセット名・定量指標の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, specific dataset names, or quantitative metrics.",
+    "abstractJa": "医用異常検知は正常な学習データのみを用いて異常所見を特定することを目的としており、健康診断や希少疾患の認識において重要な役割を果たしている。この分野では再構成に基づく手法、特にオートエンコーダ（AE）を用いた手法が主流である。これらの手法は、正常データのみで学習したAEは未知の異常領域をうまく再構成できないという仮定の下で動作し、再構成誤差に基づく異常検知を可能にする。しかし、再構成の学習目的と異常検知タスクの目的との不一致により、この仮定は常に成り立つわけではなく、これらの手法を理論的に不完全なものにしている。本研究では、異常検知におけるAEベースの再構成手法に理論的基盤を提供することに焦点を当てる。情報理論を活用してこれらの手法の原理を解明し、異常検知においてAEを改善する鍵が潜在ベクトルの情報エントロピーを最小化することにあることを明らかにする。2つの画像モダリティを持つ4つのデータセットでの実験により、我々の理論の有効性が検証された。我々の知る限り、これは異常検知のためのAEの原理と設計思想を理論的に明確化した初めての試みである。コードは \\url{https://github.com/caiyu6666/AE4AD} で公開されている。",
+    "nextReads": [
+      {
+        "label": "Memorizing Normality to Detect Anomaly: Memory-augmented Deep Autoencoder for Unsupervised Anomaly Detection (2019)",
+        "id": "1904.02639"
+      },
+      {
+        "label": "Unsupervised Anomaly Detection with Generative Adversarial Networks to Guide Marker Discovery (2017)",
+        "id": "1703.05921"
+      },
+      {
+        "label": "Information Bottleneck Principle in Deep Learning (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2403.09209v2": {
+    "titleJa": "LAN：リアルタイム内部脅威検知のための適応的近傍学習",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "内部脅威検知",
+    "taskEn": "Insider Threat Detection",
+    "proposedMethod": "LAN",
+    "datasets": [
+      "CERT r4.2",
+      "CERT r5.2"
+    ],
+    "what": "ログ上の活動単位でリアルタイムに内部脅威を検知するための、きめ細かいかつ効率的なフレームワークLANを提案する。",
+    "whatEn": "Proposes LAN, a fine-grained and efficient framework for real-time insider threat detection (ITD) at the individual activity level.",
+    "novel": "著者らは、活動単位でのリアルタイム内部脅威検知を初めて研究した点、グラフ構造学習で系列内外の依存関係を同時に捉える点、および正常活動の自己教師あり信号と異常活動の教師あり信号を統合するハイブリッド予測損失を提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in conducting the first study on activity-level real-time ITD, jointly modeling intra- and inter-sequence dependencies via graph structure learning, and proposing a hybrid prediction loss combining normal self-supervision and abnormal supervision.",
+    "method": "グラフ構造学習により活動系列内の時間的依存関係と系列間の活動関係を同時に学習し、さらにデータ不均衡を緩和するため、正常活動からの自己教師あり信号と異常活動からの教師あり信号を単一損失に統合したハイブリッド予測損失を用いる。",
+    "methodEn": "Uses graph structure learning to jointly capture temporal dependencies within an activity sequence and relationships across sequences, paired with a hybrid prediction loss integrating self-supervision from normal activities and supervision from abnormal activities to handle data imbalance.",
+    "validation": "CERT r4.2およびCERT r5.2において、リアルタイムITDで9つの既存ベースラインをAUCでそれぞれ少なくとも9.92%および6.35%上回り、事後検知（post-hoc ITD）でも8つのベースラインをそれぞれ7.70%および4.03%上回ったと報告されている。",
+    "validationEn": "On CERT r4.2 and CERT r5.2, LAN outperforms 9 baselines by at least 9.92% and 6.35% AUC in real-time ITD, and surpasses 8 baselines by at least 7.70% and 4.03% AUC in post-hoc ITD.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、異常活動の教師あり信号を損失に組み込むため、未知の攻撃パターンに対する汎化やラベル付けコストへの依存が推察される。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, incorporating supervision signals from abnormal activities implies some dependence on labeled threat examples.",
+    "abstractJa": "企業や組織は、深刻な結果をもたらし得る内部従業員からの潜在的脅威に直面している。内部脅威検知（ITD）に関する従来の研究は、主に異常なユーザーや異常な期間（例：1週間や1日）の検知に焦点を当ててきた。しかし、ユーザーはログ内に数十万件もの活動を持つことがあり、1日の中でも数千件の活動が存在する場合があるため、検知結果が与えられた後に異常なユーザーや活動を検証するには高い調査コストが必要となる。一方で、既存研究は損失が発生する前に適時報告できないリアルタイム検知ではなく、主に事後的な（post-hoc）手法である。本論文では、活動レベルでのリアルタイムITDに向けた初の研究を行い、きめ細かいかつ効率的なフレームワークLANを提案する。具体的には、LANはグラフ構造学習を用いて活動系列内の時間的依存関係と系列をまたぐ活動間の関係を同時に学習する。さらに、ITDにおけるデータ不均衡問題を緩和するため、正常活動からの自己教師あり信号と異常活動からの教師あり信号を異常検知のための統一された損失に統合する新しいハイブリッド予測損失を提案する。広く利用されている2つのデータセット、すなわちCERT r4.2およびCERT r5.2でLANの性能を評価した。広範な比較実験によりLANの優位性が示され、CERT r4.2およびr5.2上のリアルタイムITDにおいて9つの最先端ベースラインをAUCでそれぞれ少なくとも9.92%および6.35%上回った。さらに、LANは事後ITDにも適用可能であり、2つのデータセットで8つの競合ベースラインをAUCでそれぞれ少なくとも7.70%および4.03%上回っている。最後に、アブレーション実験、パラメータ分析、互換性分析により、LANの各モジュールおよびハイパーパラメータの影響を評価した。ソースコードは https://github.com/Li1Neo/LAN から入手できる。",
+    "nextReads": [
+      {
+        "label": "DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "Insider Threat Detection Based on User Behavior Modeling and Anomaly Detection Algorithms (2018)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Networks for Anomaly Detection in Dynamic Graphs (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2403.09039v2": {
+    "titleJa": "メモリ強化された正常性による動的グラフの異常検知",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "STRIPE",
+    "datasets": [],
+    "what": "時間とともに構造や属性が変化する動的グラフを対象に、空間的・時間的な正常パターンを分離してメモリに記憶する教師なし異常検知手法STRIPEを提案する。",
+    "whatEn": "Proposes STRIPE, an unsupervised spatial-temporal memory-enhanced graph autoencoder for anomaly detection in dynamic graphs.",
+    "novel": "著者らは、空間的メモリネットワークと時間的メモリネットワークを個別に組み込んで正常プロトタイプを記憶し、相互アテンションでグラフ埋め込みと統合して再構成を行う点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in incorporating separate spatial and temporal memory networks to store normal prototypes and integrating them with graph embeddings via mutual attention before reconstruction.",
+    "method": "GNNとゲート付き時間畳み込み層で空間・時間特徴を抽出した後、空間メモリと時間メモリに正常パターンのプロトタイプを保持し、相互アテンション機構で統合してグラフストリームを再構成する。再構成誤差の最小化とメモリプロトタイプへの埋め込みのコンパクト化を同時に行う。",
+    "methodEn": "Extracts spatial and temporal features with GNNs and gated temporal convolutions, stores separate spatial and temporal normal prototypes in memory networks, fuses them via mutual attention, and reconstructs graph streams while encouraging compact, distinct embeddings.",
+    "validation": "6つのベンチマークデータセットにおいて、既存手法と比較してAUCスコアで5.8%向上し、学習時間も4.62倍高速であったと報告されている。",
+    "validationEn": "Experiments on six benchmark datasets report a 5.8% AUC improvement over existing methods and 4.62x faster training time.",
+    "discussion": "アブストラクトには具体的な制約事項やデータセット名の明記はない。",
+    "discussionEn": "The abstract does not explicitly state limitations or name the six benchmark datasets.",
+    "abstractJa": "動的グラフにおける異常検知は、グラフ構造と属性の時間的進化により大きな課題を提示する。この問題に取り組む従来のアプローチは通常、教師なし学習の枠組みを採用し、学習時には正常データのみを用いて正常性パターンを捉え、テスト時にはそこからの逸脱を異常として識別する。しかし、これらの手法には重大な欠点がある。正常パターンを直接特定することなく表現学習の代理タスクのみに依存しているか、空間的正常パターンと時間的正常パターンの区別を怠っているかのいずれかである。また、負例サンプリングを伴う対照学習を用いる近年の手法も計算コストが高く、大規模グラフへのスケーラビリティが制限されている。これらの課題に対処するため、我々は空間・時間メモリ強化グラフオートエンコーダ（STRIPE）を提案する。最初にSTRIPEは、グラフニューラルネットワーク（GNN）とゲート付き時間畳み込み層を用いて空間特徴と時間特徴を抽出する。次にSTRIPEは、それぞれ正常パターンのプロトタイプを捉えて保存するために、独立した空間メモリネットワークと時間メモリネットワークを組み込む。これらの保存されたパターンは相互アテンション機構を通じて検索され、エンコードされたグラフ埋め込みと統合される。最後に、統合された特徴がデコーダに入力され、異常検知の代理タスクとして機能するグラフストリームを再構成する。この包括的なアプローチは、再構成誤差を最小化するだけでなく、最も近いメモリプロトタイプに対する埋め込みのコンパクトさと識別性も強調する。6つのベンチマークデータセットでの広範な実験によりSTRIPEの有効性と効率性が示され、STRIPEはAUCスコアで5.8%の改善と学習時間の4.62倍の高速化を達成し、既存手法を大きく上回った。",
+    "nextReads": [
+      {
+        "label": "TADDY: Anomaly Detection in Dynamic Graphs via Transformer (2021)",
+        "id": "2106.10142"
+      },
+      {
+        "label": "Memorizing Normality to Detect Anomaly: Memory-augmented Deep Autoencoder for Unsupervised Anomaly Detection (2019)",
+        "id": "1904.02639"
+      },
+      {
+        "label": "NetWalk: A Flexible Deep Embedding Approach for Anomaly Detection in Dynamic Networks (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2403.09030v1": {
+    "titleJa": "音響信号からの風力タービン軸受故障診断に対するAI駆動アプローチ",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "音響信号から風力タービン発電機の軸受故障を分類・診断するための畳み込みLSTMモデルを開発する。",
+    "whatEn": "Develops a convolutional LSTM deep learning model to classify bearing faults in wind turbine generators from acoustic signals.",
+    "novel": "著者らは、5種類の事前定義された故障タイプと正常状態の音響信号をフレーム処理して時間・周波数情報を捉える畳み込みLSTMモデルを構築し、高い診断精度と低誤報率を実現した点を貢献として述べている。",
+    "novelEn": "The authors present a convolutional LSTM model trained on framed raw audio signals capturing time-frequency information across five predefined fault types to support wind turbine bearing maintenance.",
+    "method": "収集した生音響信号データをフレーム単位で処理して時間領域・周波数領域の情報を抽出し、畳み込みLSTMモデルを5つの事前定義された故障タイプのデータで学習・検証して分類を行う。",
+    "methodEn": "Processes raw acoustic signal data in frames to capture time and frequency domain features and trains a convolutional LSTM classifier on five predefined fault types.",
+    "validation": "テストサンプルにおいて全体精度99.5%超、正常状態に対する偽陽性率1%未満を達成したと報告されている。",
+    "validationEn": "On test samples, the model is reported to achieve an overall classification accuracy exceeding 99.5% and a false positive rate below 1% for normal status.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、5種類の事前定義された故障タイプに基づく教師あり分類であるため、未知の故障モードや異なる運転条件・騒音環境への汎化については言及されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations; as an inference, supervised training on five predefined fault types leaves generalization to unseen fault modes or different noise environments unaddressed in the abstract.",
+    "abstractJa": "本研究は、音響信号から風力タービン発電機の軸受故障を分類するための深層学習モデルを開発することを目的とした。学習および検証の双方に5つの事前定義された故障タイプの音響データを用いることで、畳み込みLSTMモデルを首尾よく構築・学習した。データセットを作成するため、時間領域および周波数領域の情報を捉えられるよう生の音響信号データを収集しフレーム処理した。モデルは学習サンプルに対して優れた精度を示し、検証中にも優れた汎化能力を発揮して、その高い汎化性能を実証した。テストサンプルにおいて、モデルは全体精度99.5%超、正常状態に対する偽陽性率1%未満という顕著な分類性能を達成した。本研究の知見は、風力タービン発電機の軸受故障の診断および保守に対する重要な支援を提供し、風力発電の信頼性と効率性を向上させる可能性を持つ。",
+    "nextReads": [
+      {
+        "label": "A Survey on Deep Learning-based Bearing Fault Diagnosis (2020)",
+        "id": null
+      },
+      {
+        "label": "Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting (2015)",
+        "id": "1506.04214"
+      },
+      {
+        "label": "Acoustic Emission Based Bearing Fault Diagnosis of Wind Turbines (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2403.09008v1": {
+    "titleJa": "Aero2 2DOF双発ロータヘリコプターにおける故障検知と耐故障制御",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障検知・耐故障制御",
+    "taskEn": "Fault Detection & Tolerant Control",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "2自由度（2DOF）双発ロータヘリコプター実機システムにおいて、各種アクチュエータ故障が制御性能に与える影響を解析し、故障診断および耐故障補償手法の有効性を検証する。",
+    "whatEn": "Examines the control system performance of a 2-degree-of-freedom (2DOF) bi-rotor helicopter under various actuator faults and evaluates fault diagnosis and fault-tolerant accommodation strategies.",
+    "novel": "著者らは、実機システムでの検証が限られていたUAVの故障性能解析と故障検知・耐故障制御戦略の評価を2DOF双発ロータヘリコプターで実施した点を貢献として述べている。",
+    "novelEn": "The authors highlight experimental fault performance analysis and evaluation of fault diagnosis and accommodation methods on a real 2DOF bi-rotor helicopter testbed.",
+    "method": "さまざまなアクチュエータ故障条件下における従来型制御システムの挙動を解析し、故障による非対称性・不均衡や振動の影響を調査した上で、故障診断および耐故障補償（fault accommodation）手法を適用する。",
+    "methodEn": "Analyzes conventional UAV control performance under actuator fault conditions—observing degradation and vibrations from asymmetry or imbalance—and applies fault diagnosis and accommodation methods.",
+    "validation": "実験により、アクチュエータ故障が従来制御の性能低下や振動を引き起こす一方、有効な故障診断・補償手法によって故障下でも満足なシステム性能を維持できることが示されたと報告されている。",
+    "validationEn": "Experiments show that actuator faults degrade conventional control and induce vibrations, while effective fault diagnosis and accommodation methods maintain satisfactory performance despite faults.",
+    "discussion": "アブストラクトには具体的な制約事項や使用した故障診断アルゴリズムの詳細・定量指標の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific fault diagnosis algorithm used, or quantitative evaluation metrics.",
+    "abstractJa": "安定性と満足のいく性能は、無人航空機（UAV）応用における重要な制御要件である。従来のUAV用制御システムはタスクを遂行しながら飛行安定性と安全な運用を確保することを目指しているが、UAVは性能を低下させたり深刻な場合には不安定化を招いたりするさまざまな飛行故障を経験する可能性がある。UAVの性能不良や不安定性は、人命、財産、飛行環境にリスクをもたらす。そのため、故障を検知し、その位置を特定し、深刻度を評価して、その情報を用いて故障を緩和することで機体が満足に運用を継続できるようにするシステムを設計することが不可欠である。最適な故障検知および耐故障戦略を選択する上で故障性能を解析することは重要であるにもかかわらず、特に実システムを用いた研究は限られている。本研究では、さまざまなアクチュエータ故障が存在する状況下での2自由度（2DOF）双発ロータヘリコプターの制御システムの性能を検証する。異なる故障条件からの結果により、特に故障が非対称性や不均衡を引き起こす場合に、故障がUAVの従来型制御システムの性能を低下させ、システムに振動を導入することが示された。一方で、追加の実験により、効果的な故障診断および補償手法を用いることで故障が存在しても満足のいくシステム性能を維持できることが明らかになった。",
+    "nextReads": [
+      {
+        "label": "Fault-Tolerant Control of Unmanned Aerial Vehicles: A Survey (2020)",
+        "id": null
+      },
+      {
+        "label": "Active Fault-Tolerant Control Systems: A Review (2008)",
+        "id": null
+      },
+      {
+        "label": "Actuator Fault Detection and Isolation for Quadrotor UAVs (2016)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "2507.01924v1": {
+    "titleJa": "精神医療提供者請求における異常検知のためのハイブリッド深層学習アプローチの探究：半教師あり異常検知によるラベル不足への対処",
+    "domain": "structured",
+    "setting": "semi_supervised",
+    "task": "医療請求異常検知",
+    "taskEn": "Healthcare Billing Anomaly Detection",
+    "proposedMethod": "iForest/AE Pseudo-Labeled LSTM-Transformer",
+    "datasets": [],
+    "what": "クラス不均衡・ラベル不足・複雑な系列パターンが課題となる精神医療請求の不正を含む異常検知に対し、Isolation Forest（iForest）およびオートエンコーダ（AE）による疑似ラベリングとLSTM・Transformerハイブリッド深層学習を組み合わせた半教師あり異常検知アプローチを評価している。",
+    "whatEn": "Evaluates a hybrid LSTM-Transformer deep learning approach trained with Isolation Forest (iForest) and Autoencoder (AE) pseudo-labeling for semi-supervised anomaly detection on two real-world mental healthcare billing datasets.",
+    "novel": "著者らは、医療請求分野においてIsolation Forestおよびオートエンコーダで生成した疑似ラベルを用いてLSTMとTransformerのハイブリッドモデルを訓練・評価した初の研究である点を主張している。",
+    "novelEn": "The authors claim novelty in evaluating LSTM-Transformer hybrid models trained with iForest/AE pseudo-labeling specifically in the imbalanced, label-scarce healthcare billing domain.",
+    "method": "Isolation Forest（iForest）およびオートエンコーダ（AE）を用いてラベル不足の請求データに対する疑似ラベリングを行い、得られた疑似ラベルデータ上でLong Short-Term Memory（LSTM）ネットワークとTransformerを組み合わせたハイブリッド深層学習モデルを学習している。",
+    "methodEn": "Generates pseudo-labels via Isolation Forest and Autoencoders to mitigate label scarcity, then trains a hybrid LSTM-Transformer model on declaration-level and operation-level billing sequences.",
+    "validation": "精神医療に関連する2つの実世界請求データセットで評価した結果、申告レベル（declaration-level）データではiForest LSTMベースラインが最高の再現率（0.963）を達成し、処置レベル（operation-level）データではハイブリッドiForestベースモデルが最高の再現率（0.744）を達成した一方、適合率の低下を伴ったと報告している。",
+    "validationEn": "Evaluated on two real-world mental healthcare billing datasets: the iForest-LSTM baseline attains the highest recall (0.963) on declaration-level data, while the hybrid iForest model attains the highest recall (0.744) on operation-level data at the cost of lower precision.",
+    "discussion": "アブストラクト自体が、処置レベルデータで最高の再現率（0.744）を得たハイブリッドiForestモデルにおいて「適合率の低下（cost of lower precision）」が生じたトレードオフを明記している。なお具体的データセット公開可否やF1・AUPRC数値は記載されていない。",
+    "discussionEn": "The authors explicitly report lower precision alongside the highest recall (0.744) on operation-level billing data; dataset availability and F1/AUPRC values are omitted from the abstract.",
+    "abstractJa": "精神医療請求の複雑さは、不正を含む異常を生み出す余地を与えている。機械学習手法が異常検知に適用されてきたものの、それらはクラス不均衡、ラベル不足、および複雑な系列的パターンに苦戦することが多い。本研究は、Long Short-Term Memory（LSTM）ネットワークとTransformerを組み合わせ、Isolation Forest（iForest）およびオートエンコーダ（AE）を介した疑似ラベリングを伴うハイブリッド深層学習アプローチを探究する。先行研究は、医療請求の文脈において疑似ラベル付きデータ上で訓練されたこのようなハイブリッドモデルを評価していない。本アプローチは、精神医療に関連する2つの実世界請求データセット上で評価されている。申告レベル（declaration-level）データではiForest LSTMベースラインが最高の再現率（0.963）を達成した。処置レベル（operation-level）データでは、ハイブリッドiForestベースモデルが適合率低下の代償を伴うものの最高の再現率（0.744）を達成している。これらの知見は、複雑で不均衡な異常検知設定において疑似ラベリングとハイブリッド深層学習を組み合わせることの潜在力を強調している。",
+    "nextReads": [
+      {
+        "label": "An Attack Method for Medical Insurance Claim Fraud Detection based on GAN (2025)",
+        "id": "2506.19871"
+      },
+      {
+        "label": "Isolation Forest (2008)",
+        "id": null
+      },
+      {
+        "label": "Deep Semi-Supervised Anomaly Detection (Deep SAD) (2019)",
+        "id": "1906.02694"
+      }
+    ]
+  },
+  "2507.01875v1": {
+    "titleJa": "時系列異常検知のための基盤オートエンコーダに向けて",
+    "domain": "timeseries",
+    "setting": "zero_shot",
+    "task": "時系列基盤モデル・異常検知",
+    "taskEn": "Foundation Auto-Encoder Time Series AD",
+    "proposedMethod": "FAE (Foundation Auto-Encoders)",
+    "datasets": [
+      "KDD 2021 Anomaly Detection"
+    ],
+    "what": "未知のデータセット上でも調整不要なゼロショット異常検知・予測を実行できる時系列向け生成AI基盤モデルを目指し、変分オートエンコーダ（VAE）と拡張畳み込みニューラルネットワーク（DCNN）を大規模時系列データで事前学習するFoundation Auto-Encoders（FAE）を提案している。",
+    "whatEn": "Introduces Foundation Auto-Encoders (FAE), a generative time-series foundation model combining Variational Autoencoders (VAEs) and Dilated CNNs pretrained on massive time-series data toward out-of-the-box zero-shot anomaly detection, with preliminary results on mobile ISP and KDD 2021 datasets.",
+    "novel": "著者らは、大規模事前学習済み基盤モデルの成功に着想を得て、変分オートエンコーダ（VAE）と拡張CNN（DCNN）により未知データセットでもそのままゼロショット異常検知が行える汎用1変量時系列モデリング用生成AI基盤モデル「FAE」の概念を打ち出した点を主張している。",
+    "novelEn": "The authors propose FAE (Foundation Auto-Encoders), pairing VAEs and Dilated CNNs pretrained across massive time-series corpora to enable out-of-the-box zero-shot anomaly detection on unseen series.",
+    "method": "大量の時系列データ上で事前学習することで未知データセットに対しても予測・異常検知可能な複雑な時間パターンを学習すべく、変分オートエンコーダ（VAE）と拡張畳み込みニューラルネットワーク（DCNN）を組み合わせた汎用1変量時系列モデリング向け基盤モデルFAEを構築している。",
+    "methodEn": "Combines Variational Auto-Encoders (VAEs) and Dilated Convolutional Neural Networks (DCNNs) pretrained on massive time-series collections to model general univariate temporal patterns for zero-shot anomaly detection.",
+    "validation": "実運用モバイルISPからの実データセットおよび著名なKDD 2021 Anomaly Detectionデータセットを含む多様な多次元時系列データセット群における予備的結果を提示したと報告している（具体的定量スコアや既存TSFMとの比較数値は記載なし）。",
+    "validationEn": "Presents preliminary results across diverse multi-dimensional time-series datasets including a real operational mobile ISP dataset and the KDD 2021 Anomaly Detection dataset (numerical scores are omitted in the abstract).",
+    "discussion": "アブストラクト自体が「予備的結果（preliminary results）」およびゼロショット実用化に向けた途上段階（「eventually perform properly in out-of-the-box, zero-shot」）である旨を記しており、定量的比較数値や事前学習コーパスの規模詳細は記載されていない。",
+    "discussionEn": "The authors explicitly describe the reported evaluations as preliminary results toward out-of-the-box zero-shot operation, omitting pretraining corpus scale and quantitative comparison numbers.",
+    "abstractJa": "我々は、大規模事前学習済み基盤モデルの成功に触発された、時系列モデリングへの新たなアプローチを調査する。変分オートエンコーダ（VAE）に基づく時系列データにおける異常検知のための基盤生成AIモデル、FAE（Foundation Auto-Encoders）を導入する。基盤モデル（foundation）とは、大量の時系列データで事前学習され、これまで未見のデータセットにおける異常の正確なモデリング、予測、および検知に有用な複雑な時間パターンを学習できるモデルを意味する。FAEは、VAEと拡張畳み込みニューラルネットワーク（DCNN）を活用して1変量時系列モデリングのための汎用モデルを構築し、最終的にはそのまま（out-of-the-box）のゼロショット異常検知応用において適切に機能することを目指している。我々はFAEの主要概念を紹介し、実運用のモバイルISPからの実データセットおよび著名なKDD 2021 Anomaly Detectionデータセットを含む、多様な領域からの異なる多次元時系列データセットにおける予備的結果を提示する。",
+    "nextReads": [
+      {
+        "label": "Time Series Foundational Models: Their Role in Anomaly Detection and Prediction (2024)",
+        "id": "2412.19286"
+      },
+      {
+        "label": "MOMENT: A Family of Open Time-series Foundation Models (2024)",
+        "id": "2402.03885"
+      },
+      {
+        "label": "Current Time Series Anomaly Detection Benchmarks Are Flawed (KDD 2021) (2020)",
+        "id": "2009.13807"
+      }
+    ]
+  },
+  "2507.01831v1": {
+    "titleJa": "分布外検知手法は間違った問いに答えている",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知（OOD検知）批判分析",
+    "taskEn": "Foundational Critique of OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "分布内（ID）データで学習された教師あり分類器の予測不確実性や特徴空間距離を用いる主流の分布外（OOD）検知手法群を批判的に再検証し、目的関数の根本的不整合（高い不確実性や遠い距離をOODと混同する誤り）と還元不能誤差を明らかにしている。",
+    "whatEn": "Critically re-examines OOD detection methods relying on supervised ID classifier uncertainty or features, demonstrating a fundamental objective misalignment causing irreducible errors that persists across hybrid scoring, scaling, epistemic UQ, and outlier exposure.",
+    "novel": "著者らは、IDクラスのみを区別するよう学習された分類器（例：猫・犬分類器が飛行機を自信満々に誤分類する例）の予測不確実性や特徴距離に頼る手法がそもそもOOD検知と異なる問いに答えており、特徴-ロジット統合・モデルやデータ規模拡大・認識論的不確実性・Outlier Exposure等の介入でもこの不整合を解消できず、教師なし密度推定や生成モデルにも固有の根本限界があることを示した点を主張している。",
+    "novelEn": "The authors argue that supervised ID-classifier OOD methods suffer an irreducible objective misalignment unaddressed by logit-feature hybrids, scaling, epistemic UQ, or outlier exposure, while also identifying fundamental limitations in unsupervised density and generative OOD models.",
+    "method": "分布内（ID）クラス上で学習された教師ありモデルの予測不確実性（高い不確実性＝OODと同一視）および特徴空間距離（遠い特徴距離＝OODと同一視）に依存するOOD検知手続き、ならびに特徴-ロジットハイブリッド・モデル/データ拡張・認識論的不確実性・Outlier Exposure・教師なし密度推定・生成モデルの理論的および実験的病理を精査している。",
+    "methodEn": "Analyzes theoretical and empirical failure modes of supervised uncertainty- and distance-based OOD methods, interventions (hybrids, scaling, epistemic UQ, outlier exposure), and unsupervised density/generative OOD detectors.",
+    "validation": "既存の多様なOOD検知パラダイムで不可避の還元不能誤差（irreducible errors）が生じるメカニズムとこれら手法が無効化する一般的設定を特定・検証したと報告しているが、具体的な実験データセット名・定量数値はアブストラクトに記載されていない。",
+    "validationEn": "Demonstrates how objective misalignment manifests as irreducible OOD detection errors and identifies common regimes where existing methods and interventions fail (dataset names and numerical results are omitted in the abstract).",
+    "discussion": "本論文はOOD検知パラダイム全体の根本的制約と構造的欠陥（分類器ベースOOD・生成/密度推定OOD双方の限界）を解明する批判的研究である。",
+    "discussionEn": "This work is explicitly devoted to exposing fundamental, structural limitations across both classifier-based and generative/density-based OOD detection.",
+    "abstractJa": "分布シフトを検知しモデルの安全性を向上させるため、多くの分布外（OOD）検知手法は分布内（ID）データ上で学習された教師ありモデルの予測不確実性または特徴量に依存している。本論文では、この普及しているOOD検知手続きのファミリーを批判的に再検証し、これらの手法がOOD検知に対して根本的に「間違った問い」に答えていると主張する。この不整合に単純な修正法は存在しない。というのも、分布内クラスのみを区別するよう訓練された分類器がOOD点を特定できるとは期待できないからである。例えば、猫・犬分類器は、飛行機が猫や犬とは全く似ていないにもかかわらず、猫と犬を区別する特徴を含んでいれば自信を持って飛行機を誤分類し得る。我々は、不確実性ベース手法が高い不確実性とOODであることを誤って同一視し、特徴量ベース手法が遠い特徴空間距離とOODであることを誤って同一視していることを見出した。これらの病理がいかにしてOOD検知における還元不能誤差（irreducible errors）として現れるかを示し、これらの手法が無効となる一般的な設定を特定する。さらに、特徴量-ロジットハイブリッド手法、モデルおよびデータ規模の拡大、認識論的不確実性表現、ならびに外れ値露出（outlier exposure）といったOOD検知を改善するための介入も、この目的関数の根本的な不整合に対処できない。さらに、我々はOOD検知のための教師なし密度推定および生成モデルについても考察し、それらにも独自の根本的限界があることを示す。",
+    "nextReads": [
+      {
+        "label": "Can We Ignore Labels In Out of Distribution Detection? (2025)",
+        "id": "2504.14704"
+      },
+      {
+        "label": "Do Deep Generative Models Know What They Don't Know? (2018)",
+        "id": "1810.09136"
+      },
+      {
+        "label": "Rethinking the Evaluation of Out-of-Distribution Detection: A Sorites Paradox (2024)",
+        "id": "2406.09867"
+      }
+    ]
+  },
+  "2507.01778v1": {
+    "titleJa": "画像ベース太陽光パネル分類のためのハイブリッドアンサンブル学習フレームワーク",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "太陽光パネル汚れ分類・予知保全",
+    "taskEn": "Solar Panel Defect/Soiling Classification",
+    "proposedMethod": "DENN (Dual Ensemble Neural Network)",
+    "datasets": [
+      "Deep Solar Eye"
+    ],
+    "what": "太陽光発電システムの性能維持・予知保全のため、正常（清潔）パネルと汚損（汚れ）パネルを画像特徴から自動識別する二重アンサンブルニューラルネットワーク（DENN）を提案し、Deep Solar Eyeデータセットで検証している。",
+    "whatEn": "Proposes Dual Ensemble Neural Network (DENN), a hybrid dual-framework ensemble model using image-based features to distinguish clean from dirty solar panels for predictive maintenance, achieving state-of-the-art accuracy on Deep Solar Eye.",
+    "novel": "著者らは、複数のアンサンブルモデルの長所を一つの二重（dual）フレームワークに統合したDENNによって単一・既存アンサンブル手法よりも高い分類精度と頑健性を実現し、スケーラブルな自動太陽光パネル点検への適用性を示した点を提示している。",
+    "novelEn": "The authors integrate multiple ensemble learners into a Dual Ensemble Neural Network (DENN) framework, outperforming existing ensemble baselines on the Deep Solar Eye dataset for automated solar panel inspection.",
+    "method": "さまざまなアンサンブルモデルの利点を単一の二重アンサンブルフレームワークへ統合したDual Ensemble Neural Network（DENN）を構築し、画像ベース特徴を用いて清潔な太陽光パネルと汚れた太陽光パネルを自動分類する。",
+    "methodEn": "Integrates multiple ensemble models into a dual-framework architecture (DENN) to classify clean vs. dirty solar panels from image features.",
+    "validation": "Deep Solar Eyeデータセットを用いた実験において多様な評価指標にわたり現行のアンサンブル手法と比較した結果、他手法を上回り最先端の分類精度を達成したと報告している（具体的な正解率・F1数値や構成モデル名は記載なし）。",
+    "validationEn": "Evaluated on the Deep Solar Eye dataset across multiple metrics, outperforming existing ensemble methods and reaching state-of-the-art accuracy (specific backbone names and numerical accuracy values are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、DENNを構成する具体的なベースモデルのアーキテクチャ名、定量的な精度・F1スコア数値、および汚れ度合い回帰やひび割れ・ホットスポット等他欠陥種別への対応についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, constituent ensemble backbones, numerical accuracy/F1 scores, or generalization to other solar-panel defect types beyond soiling.",
+    "abstractJa": "太陽光発電システムの導入は増加しており、したがって最大性能水準を維持するために適切な保守技術を採用することが求められている。主要な課題の一つは、清潔な太陽光パネルと汚れた太陽光パネルとの間の自動識別である。本論文では、画像ベースの特徴を用いて太陽光パネルを分類する新たなDual Ensemble Neural Network（DENN）を提示する。提案アプローチは、分類精度と頑健性の双方を向上させることを目的として、さまざまなアンサンブルモデルによってもたらされる利点を二重のフレームワークへと統合して活用する。DENNモデルは現行のアンサンブル手法と比較評価され、一連の評価指標全体にわたってその優れた性能を示している。提案アプローチは他の手法と比較して最良の性能を発揮し、Deep Solar Eyeデータセットに関する実験結果で最先端の正解率を達成しており、太陽光エネルギーシステムにおける予知保全の目的に効果的に資するものである。これは、実世界の課題に対するスケーラブルな解決策として自動太陽光パネル点検の展望をさらに前進させる、ハイブリッドアンサンブル学習技術の潜在力を明らかにしている。",
+    "nextReads": [
+      {
+        "label": "Deep Solar Eye: Power Loss Prediction and Weakly Supervised Soiling Localization via Fully Convolutional Networks (2018)",
+        "id": null
+      },
+      {
+        "label": "Image-Based Fault and Soiling Detection in Solar Photovoltaic Systems: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Detecting and Classifying Defective Products in Images Using YOLO (2024)",
+        "id": "2412.16935"
+      }
+    ]
+  },
+  "2507.01694v2": {
+    "titleJa": "連合大規模言語モデルに対するグラフ表現ベース・モデルポイズニング",
+    "domain": "structured",
+    "setting": null,
+    "task": "連合LLMモデルポイズニング・防御分析",
+    "taskEn": "FedLLM Model Poisoning & Defense Analysis",
+    "proposedMethod": "GRMP (Graph Representation-based Model Poisoning)",
+    "datasets": [],
+    "what": "無線ネットワーク等でプライバシーを保ちつつ協調学習する連合大規模言語モデル（FedLLMs）に対し、距離・類似度ベースの外れ値検出防御を回避して良性勾配との高次相関を悪用する新攻撃パラダイム「グラフ表現ベースモデルポイズニング（GRMP）」の検証と将来防御のロードマップを提示している。",
+    "whatEn": "Reviews model poisoning defenses in Federated LLMs (FedLLMs), exposes failures of distance/similarity outlier detection under non-IID text, and investigates Graph Representation-based Model Poisoning (GRMP) exploiting higher-order benign gradient correlations to bypass defenses.",
+    "novel": "著者らは、悪意更新が良性統計と大きく異なるという従来外れ値検出型防御の仮定が数十億パラメータ級LLMとnon-IIDテキスト下で破綻する点を指摘し、良性クライアント勾配間の高次相関を悪用して正当な更新と見分けがつかない悪意更新を生成するGRMPを分析した上で、グラフ認識型セキュア集約等の研究ロードマップを示した点を主張している。",
+    "novelEn": "The authors show distance/similarity-based outlier defenses fail on non-IID FedLLMs against Graph Representation-based Model Poisoning (GRMP), which mimics higher-order benign gradient correlations, and propose a roadmap for graph-aware secure aggregation.",
+    "method": "FedLLMs向けの最新モデルポイズニング手法と距離・類似度ベース外れ値検出防御の制約（特にnon-IIDテキストデータ分布下）をレビューした上で、良性クライアント勾配間の高次相関を利用して高度な防御を迂回するグラフ表現ベースモデルポイズニング（GRMP）を調査し、グラフ認識型セキュア集約や専用脆弱性指標等の将来研究指針を論じている。",
+    "methodEn": "Reviews FedLLM poisoning and outlier-detection defenses, analyzes how GRMP exploits higher-order correlations among benign client gradients to evade distance/similarity defenses, and outlines graph-aware secure aggregation defenses.",
+    "validation": "レビューおよび攻撃パラダイムの調査研究であるため、アブストラクトには特定のベンチマークデータセット名や定量的攻撃成功率・精度低下の数値は記載されていない。",
+    "validationEn": "As a review and attack-paradigm investigation, specific benchmark datasets and quantitative accuracy-drop numbers are omitted in the abstract.",
+    "discussion": "アブストラクト自体が、現在の距離・類似度ベース外れ値検出防御がnon-IID環境および数十億パラメータ規模のFedLLMに対する適応型攻撃に対して不十分であるという防御側の重大な限界を指摘している。",
+    "discussionEn": "The authors explicitly highlight the inadequacy of current distance/similarity outlier detection defenses for billion-parameter non-IID FedLLMs.",
+    "abstractJa": "連合大規模言語モデル（FedLLMs）は、データプライバシーを保護しながら無線ネットワーク内で強力な生成能力を可能にする。それにもかかわらず、FedLLMsはモデルポイズニング攻撃（model poisoning attacks）に対して依然として脆弱である。本論文はまず、FedLLMs向けのモデルポイズニング技術および既存の防御機構における近年の進展をレビューし、とりわけ非独立同分布（non-IID）なテキストデータ分布を扱う際の重大な限界を強調する。現在の防御戦略は主に距離ベースまたは類似度ベースの外れ値検出機構を採用しており、悪意ある更新は良性な統計的パターンと著しく異なるという仮定に依拠している。しかし、この仮定は数十億パラメータ規模のLLMを標的とする適応的攻撃者に対しては不十分となる。本論文はさらに、良性クライアント勾配間の高次相関を悪用して正当な更新と区別不能な悪意ある更新を作成する新興の攻撃パラダイム、グラフ表現ベース・モデルポイズニング（GRMP）を調査する。GRMPは高度な防御システムを効果的に回避し、モデルの精度および全体性能に大幅な劣化を引き起こし得る。さらに、本論文はフェデレーテッド言語モデル展開の頑健性を高めるために、グラフ認識型セキュア集約手法、FedLLMs向けに調整された専用脆弱性指標、および評価フレームワークの必要性を強調する将来志向の研究ロードマップを概説する。",
+    "nextReads": [
+      {
+        "label": "SABRE-FL: Selective and Accurate Backdoor Rejection for Federated Prompt Learning (2025)",
+        "id": "2506.22506"
+      },
+      {
+        "label": "A Little Is Enough: Circumventing Defenses For Distributed Learning (2019)",
+        "id": "1902.06156"
+      },
+      {
+        "label": "Federated Spectral Graph Transformers Meet Neural ODEs for Non-IID Graphs (2025)",
+        "id": "2504.11808"
+      }
+    ]
+  },
+  "2507.01550v1": {
+    "titleJa": "ロボットシステムのオンライン故障検知および診断のための動的システムモデル生成",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "ロボットオンライン故障診断",
+    "taskEn": "Online Robotic Fault Detection & Diagnosis",
+    "proposedMethod": "Runtime Dynamic System Model Generation",
+    "datasets": [],
+    "what": "事前定義モデルや過去履歴データでは急速に変化する複雑ロボットの動的挙動を網羅できない問題に対し、実行時（ランタイム）に動的システムモデルを能動的に生成し、最小限の負荷と専門家介入の削減で根本原因を特定するオンライン故障検知・診断（FDD）のコンセプトを提案している。",
+    "whatEn": "Proposes a concept for online robotic Fault Detection and Diagnosis (FDD) that actively generates a dynamic system model at runtime to localize root causes with minimal overhead and reduced dependence on predetermined models, historic data, or experts.",
+    "novel": "著者らは、静的・事前構築モデルや過去データへの依存を排し、類似のソフトウェア設計を共有するあらゆる種類のロボットシステムへ適用可能な「実行時動的システムモデル生成」によるオンライン根本原因特定という設計コンセプトを提示している。",
+    "novelEn": "The authors propose actively generating a dynamic system model at runtime—rather than relying on predetermined models or historic data—to generalize across robotic systems sharing a common software architecture.",
+    "method": "事前定義モデルや過去履歴データを用いる代わりに、実行時（ランタイム）に動的システムモデルを能動的に生成・活用してロボットシステムの故障根本原因をオンライン特定する概念設計を提案している（具体的実装アルゴリズムはアブストラクトに記載なし）。",
+    "methodEn": "Outlines actively constructing a dynamic system model at runtime and using it to localize fault root causes across robotic systems sharing similar software designs.",
+    "validation": "概念提案段階のアブストラクトであり、具体的なシミュレーションや実機ロボット上での実験結果、検知遅延・計算オーバーヘッド数値は記載されていない。",
+    "validationEn": "As a conceptual paper abstract, no experimental evaluations or quantitative runtime/FDD metrics are reported.",
+    "discussion": "アブストラクトが非常に短く概念提示にとどまっており、具体的なモデル生成手法・データ要件・評価結果および制約事項はアブストラクトからは確認できない。",
+    "discussionEn": "The short abstract presents a design concept only, without algorithmic specifications, implementation details, or empirical validation.",
+    "abstractJa": "より複雑なロボットの急速な発展に伴い、故障検知および診断（FDD）はますます困難になっている。とりわけ、事前決定されたモデルおよび過去データの必要性は、そのようなシステムの動的で急速に変化する性質を包含できないため問題である。この目的のため、我々は実行時（ランタイム）に動的システムモデルを能動的に生成し、それを根本原因の特定に活用するコンセプトを提案する。目標は、類似したソフトウェア設計を共有するあらゆる種類のロボットシステムに適用可能とすることである。さらに、最小限のオーバーヘッドを示し、専門家の注意への依存低減を高めるべきである。",
+    "nextReads": [
+      {
+        "label": "A Real-Time Anomaly Detection Method for Robots Based on a Flexible and Sparse Latent Space (2025)",
+        "id": "2504.11170"
+      },
+      {
+        "label": "Multimodal Anomaly Detection with a Mixture-of-Experts (2025)",
+        "id": "2506.19077"
+      },
+      {
+        "label": "FrankenBot: Brain-Morphic Modular Orchestration for Robotic Manipulation with VLMs (2025)",
+        "id": "2506.21627"
+      }
+    ]
+  },
+  "2507.01485v1": {
+    "titleJa": "BioMARS：自律的生物学実験のためのマルチエージェント・ロボティックシステム",
+    "domain": "general",
+    "setting": null,
+    "task": "自律実験監視・異常検知",
+    "taskEn": "Autonomous Lab Robotics & Anomaly Inspection",
+    "proposedMethod": "BioMARS",
+    "datasets": [],
+    "what": "生物学実験の自律化に向けた硬直的プロトコル・実験室環境変化・エラー処理不足という課題を解決するため、RAGで手順を組むBiologist・ロボット実行するTechnician・マルチモーダル知覚と異常検知で手順の完全性を監視するInspectorの階層3エージェントからなるBioMARSを提案している。",
+    "whatEn": "Introduces BioMARS, a hierarchical multi-agent robotic platform uniting LLMs, VLMs, and modular lab robotics via Biologist (RAG protocol synthesis), Technician (pseudo-code execution), and Inspector (multimodal perception and anomaly detection) agents.",
+    "novel": "著者らは、LLM・VLM・モジュール式ロボティクスをBiologist・Technician・Inspectorの3階層エージェントへ統合し、マルチモーダル知覚と異常検知を担うInspector Agentによる手順完全性の確保や文脈認識最適化を通じて細胞継代・培養・網膜色素上皮細胞分化の自律実験を成功させた点を主張している。",
+    "novelEn": "The authors propose a three-agent BioMARS hierarchy pairing RAG protocol synthesis and robotic execution with a multimodal Inspector Agent performing anomaly detection to ensure procedural integrity in autonomous cell culture and differentiation.",
+    "method": "階層型マルチエージェント構造として、（1）検索拡張生成（RAG）で実験プロトコルを合成するBiologist Agent、（2）プロトコルを実行可能なロボット擬似コードへ変換するTechnician Agent、および（3）マルチモーダル知覚と異常検知により実験手順の完全性を保証するInspector Agentを統合し、Web UIおよびモジュール式バックエンドで運用している。",
+    "methodEn": "Coordinates three agents: Biologist (RAG protocol synthesis), Technician (executable robotic pseudo-code translation), and Inspector (multimodal perception and anomaly detection for procedural integrity), coupled with a real-time web interface.",
+    "validation": "細胞の継代および培養タスクを自律実行し、生存率・一貫性・形態学的完全性において手作業と同等以上の性能を示したほか、網膜色素上皮細胞の分化誘導において従来戦略を上回る文脈認識最適化を達成したと報告している（異常検知単体の定量数値は記載なし）。",
+    "validationEn": "Autonomously executes cell passaging and culture tasks matching or exceeding manual viability, consistency, and morphological integrity, and outperforms conventional strategies in retinal pigment epithelial cell differentiation (standalone anomaly-detection scores omitted in the abstract).",
+    "discussion": "本論文は自律生物学実験マルチエージェント・ロボットシステム全体が主眼であり、Inspector Agent内の異常検知モジュールの具体的アーキテクチャ、学習方式、および異常発生時の検知精度や回復率の定量数値はアブストラクトに記載されていない。",
+    "discussionEn": "The abstract focuses on the full BioMARS laboratory automation system and omits architectural, training, and quantitative evaluation details of the Inspector Agent's anomaly detection module.",
+    "abstractJa": "大規模言語モデル（LLM）および視覚言語モデル（VLM）は、自律的な実験を可能にすることで生物学研究を変革する潜在力を有している。しかし、それらの応用は依然として硬直的なプロトコル設計、動的な実験室条件への適応性の限界、不十分なエラー処理、および高い運用複雑性によって制約されている。ここで我々は、LLM、VLM、およびモジュール式ロボティクスを統合して生物学実験を自律的に設計、計画、および実行するインテリジェントプラットフォーム、BioMARS（Biological Multi-Agent Robotic System）を導入する。BioMARSは階層的アーキテクチャを用いる：Biologist Agentは検索拡張生成（RAG）を通じてプロトコルを合成し、Technician Agentはそれらを実行可能なロボット擬似コードへと変換し、そしてInspector Agentはマルチモーダル知覚および異常検知を通じて手順の完全性（procedural integrity）を確保する。本システムは細胞の継代および培養タスクを自律的に遂行し、生存率、一貫性、および形態学的完全性において手作業の性能と同等以上を達成している。また文脈認識型の最適化もサポートしており、網膜色素上皮細胞の分化において従来戦略を上回っている。Webインターフェースがリアルタイムの人間-AI協働を可能にし、モジュール式バックエンドが実験室ハードウェアとのスケーラブルな統合を実現する。これらの結果は、汎化可能なAI駆動実験室自動化の実現可能性と、生物学研究における言語ベース推論の変革的役割を強調している。",
+    "nextReads": [
+      {
+        "label": "FrankenBot: Brain-Morphic Modular Orchestration for Robotic Manipulation with VLMs (2025)",
+        "id": "2506.21627"
+      },
+      {
+        "label": "Multimodal Anomaly Detection with a Mixture-of-Experts (2025)",
+        "id": "2506.19077"
+      },
+      {
+        "label": "Shake-VLA: Vision-Language-Action Model-Based System for Bimanual Robotic Manipulations (2025)",
+        "id": "2501.06919"
+      }
+    ]
+  },
+  "2507.01455v2": {
+    "titleJa": "OoDDINO：複雑な道路シーンにおける異常領域セグメンテーションのためのマルチレベルフレームワーク",
+    "domain": "image",
+    "setting": null,
+    "task": "道路異常領域セグメンテーション",
+    "taskEn": "Road-Scene OOD Anomaly Segmentation",
+    "proposedMethod": "OoDDINO (OUAFS + ADT-Net)",
+    "datasets": [],
+    "what": "画素間の空間相関を無視した断片化や画像領域間のスコア分布差による大域閾値の誤判定に陥りやすい道路異常領域セグメンテーションに対し、直交不確実性認識融合戦略（OUAFS）と前景・背景別適応二重閾値ネットワーク（ADT-Net）を2段カスケード統合したOoDDINOを提案している。",
+    "whatEn": "Proposes OoDDINO, a plug-in two-stage road-scene anomaly segmentation framework combining Orthogonal Uncertainty-Aware Fusion Strategy (OUAFS) and Adaptive Dual-Threshold Network (ADT-Net) to output region-specific foreground/background thresholds.",
+    "novel": "著者らは、同一物体内画素の空間相関の欠如と画像領域間の異常スコア分布のばらつきという2課題を指摘し、（1）直交制約のもと複数不確実性指標と視覚表現を逐次融合するOUAFS、および（2）物体レベル検出出力と画素別スコアから前景・背景別に異なる動的閾値を生成するADT-Netを統合したプラグ可能なカスケード構造OoDDINOを主張している。",
+    "novelEn": "The authors address fragmented pixel masks and global-threshold failure via Orthogonal Uncertainty-Aware Fusion (OUAFS) and Adaptive Dual-Threshold Network (ADT-Net), designed as a plug-in compatible with existing pixel-wise detectors.",
+    "method": "2段階カスケード構造において、（1）直交不確実性認識融合戦略（OUAFS）により直交制約のもと複数の不確実性指標と視覚表現を逐次融合して異常領域の局在化能力を強化し、（2）適応二重閾値ネットワーク（ADT-Net）により物体レベル検出出力と画素単位異常スコアに基づいて前景領域と背景領域それぞれに異なる動的閾値を生成して細粒度セグメンテーションを実現する。",
+    "methodEn": "Cascades an uncertainty-guided detection stage using Orthogonal Uncertainty-Aware Fusion (OUAFS) with an Adaptive Dual-Threshold Network (ADT-Net) that generates separate foreground and background thresholds from object-level detections and pixel-wise anomaly scores.",
+    "validation": "2つのベンチマークデータセットでの広範な実験により、最先端手法に対する優位性および他のピクセル単位異常検知モデルへのプラグインとしての互換性・性能向上効果を検証したと報告している（具体的データセット名・AuPRC/FPR95数値は記載なし）。",
+    "validationEn": "Extensive experiments on two benchmark datasets validate superiority over SOTA methods and plug-in compatibility with other pixel-wise detectors (specific dataset names and numerical AuPRC/FPR95 scores are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した2つの道路異常セグメンテーションベンチマーク名（RoadAnomaly・Fishyscapes・SMIYC等）、Grounding DINO等のベースモデル使用詳細、学習データの設定（Outlier Exposure有無等）、および定量スコア数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the two benchmark names, detector backbone details, training/outlier-exposure setup, or quantitative AuPRC/FPR95 metrics.",
+    "abstractJa": "異常領域セグメンテーション（anomaly segmentation）は、画像内の分布外（OoD）の異常物体を特定することを目的としている。既存のピクセル単位手法は通常、異常スコアを個別に割り当て、異常をセグメンテーションするために大域的閾値（global thresholding）戦略を採用している。その有効性にもかかわらず、これらのアプローチは実世界応用において重大な課題に直面する：（1）同一物体内のピクセル間の空間的相関を無視し、断片化されたセグメンテーションをもたらすこと、（2）画像領域ごとの異常スコア分布のばらつきにより、大域的閾値が背景領域で偽陽性を生成したり異常物体の一部を見逃したりすることである。本研究では、粗から密（coarse-to-fine）な異常検知戦略を通じてこれらの限界に対処するよう設計された新たなマルチレベル異常セグメンテーションフレームワーク、OoDDINOを導入する。OoDDINOは2段階カスケードアーキテクチャ内で不確実性誘導型異常検知モデルとピクセルレベルセグメンテーションモデルを組み合わせている。まず、直交制約（orthogonal constraints）を採用して異常領域を正確に局在化する検知モデルの能力を強化しつつ、複数の不確実性指標を視覚表現と逐次統合するOrthogonal Uncertainty-Aware Fusion Strategy（OUAFS）を提案する。続いて、物体レベル検出出力およびピクセル単位異常スコアに基づいて領域固有の閾値を動的に生成するAdaptive Dual-Threshold Network（ADT-Net）を開発する。このアプローチにより前景領域と背景領域内で異なる閾値処理戦略が可能となり、細粒度の異常セグメンテーションが達成される。提案フレームワークは他のピクセル単位異常検知モデルとも互換性があり、性能を押し上げるプラグインとして機能する。2つのベンチマークデータセットでの広範な実験により、最先端手法に対する本フレームワークの優位性と互換性が検証されている。",
+    "nextReads": [
+      {
+        "label": "SegmentMeIfYouCan: A Benchmark for Anomaly Segmentation (2021)",
+        "id": "2104.14812"
+      },
+      {
+        "label": "OoDIS: Anomaly Instance Segmentation and Detection Benchmark (2024)",
+        "id": "2406.11835"
+      },
+      {
+        "label": "Mask2Anomaly: Mask Transformer for Universal Open-set Segmentation (2023)",
+        "id": "2307.11056"
+      }
+    ]
+  }
+}

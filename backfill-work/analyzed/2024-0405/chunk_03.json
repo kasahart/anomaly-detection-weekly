@@ -1,0 +1,276 @@
+{
+  "2404.00603v1": {
+    "titleJa": "弱い分布検知器が視覚言語プロンプトチューニングのより高い汎化性能をもたらす",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "事前学習済み視覚言語モデル（VLM）のフューショット・ファインチューニングにおいて、分布外（OOD）検知を用いてテストサンプルが基底分布と新規分布のどちらに属するかを判定し、ゼロショット分類器とフューショット分類器を動的に融合することで汎化性能を高める手法を提案する研究である。",
+    "whatEn": "This paper proposes a test-time method that leverages out-of-distribution (OOD) detection to dynamically fuse zero-shot and few-shot classifiers, boosting base-to-novel generalization of fine-tuned vision-language models (VLMs).",
+    "novel": "著者らは、再学習を一切要さずテスト時のみに適用でき、かつ弱い分布検知器であっても競合ベースのスコアリング関数により動的分類器融合を行うことでVLMのベースから新規クラスへの汎化性能を向上できる点を主張している。",
+    "novelEn": "The authors claim that their test-stage-only dynamic fusion with a dedicated competition-based scoring function improves VLM base-to-novel generalization without retraining, even when using weak distribution detectors.",
+    "method": "OOD検知器を用いて入力サンプルが学習済みの基底分布か新規分布かを予測し、専用の競合ベース・スコアリング関数から得たスコアに基づいて、事前学習側の分布に近ければゼロショット分類器へ重み付けするようゼロショット分類器とフューショット分類器を動的に融合する。",
+    "methodEn": "During testing, an OOD detector predicts whether a sample comes from the base or novel distribution, and a competition-based scoring function dynamically fuses the zero-shot and few-shot classifiers by biasing toward the zero-shot classifier when samples match the pre-trained distribution.",
+    "validation": "ベースから新規クラスへの設定（base-to-novel）における11の認識データセットでの広範な実験において、OOD検知器の併用によりCoOpおよびProGradの調和平均がそれぞれ2.6ポイントおよび1.5ポイント向上したと報告している。",
+    "validationEn": "Extensive experiments across 11 recognition datasets in the base-to-novel setting reportedly show that integrating OOD detectors increases the harmonic mean of CoOp and ProGrad by 2.6 and 1.5 percentage points, respectively.",
+    "discussion": "アブストラクトには具体的な制約事項や11データセットの個別名称の記載はないが、テスト時のOOD検知およびゼロショット／フューショット双方の推論評価に伴う計算オーバーヘッドが生じ得る（推論）。",
+    "discussionEn": "The abstract does not explicitly list limitations or individual names of the 11 datasets, though test-time OOD scoring and dual-classifier evaluation may add inference overhead (inferred).",
+    "abstractJa": "我々は、事前学習済み視覚言語モデル（VLM）を下流のフューショットタスク向けにファインチューニングする際、その汎化能力を高めるための汎用的な手法を提案する。このアイデアは、サンプルが基底分布（base distribution）と新規分布（novel distribution）のどちらに属するかを分布外（OOD）検知を用いて予測し、専用の競合ベース・スコアリング関数によって生成されたスコアを用いてゼロショット分類器とフューショット分類器を融合することで実現される。融合された分類器は動的であり、サンプルが事前学習された分布に由来する可能性が高い場合にはゼロショット分類器へとバイアスがかかり、ベースから新規クラスへの（base-to-novel）汎化能力の向上につながる。本手法はテスト段階でのみ実行されるため、時間のかかる再学習なしに既存手法を強化するために適用可能である。広範な実験により、弱い分布検知器であってもVLMの汎化能力を依然として向上させ得ることが示された。具体的には、OOD検知器の支援により、base-to-novel設定における11の認識データセット全体でCoOpおよびProGradの調和平均がそれぞれ2.6パーセントポイントおよび1.5パーセントポイント向上した。",
+    "nextReads": [
+      {
+        "label": "Learning to Prompt for Vision-Language Models (2022)",
+        "id": "2109.01134"
+      },
+      {
+        "label": "Prompt Gradient Alignment for Vision-Language Models (2023)",
+        "id": "2205.14865"
+      },
+      {
+        "label": "Conditional Prompt Learning for Vision-Language Models (2022)",
+        "id": "2203.05557"
+      }
+    ]
+  },
+  "2404.00572v1": {
+    "titleJa": "ADs：先端製造システムにおけるデータ品質保証のための能動的データ共有",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ADs",
+    "datasets": [],
+    "what": "類似機能を持つ複数の製造装置間でデータを共有する際、稼働条件の違いによる分布ミスマッチを緩和しつつ下流タスクに有益なデータ点を選別する能動的データ共有フレームワークADsを提案し、積層造形プロセスの異常検知で検証した研究である。",
+    "whatEn": "This paper proposes Active Data-sharing (ADs), a framework that selects informative shared data points across manufacturing machines while mitigating distribution mismatch, validated on anomaly detection in additive manufacturing.",
+    "novel": "著者らは、装置間データ共有におけるデータ不足解消と稼働条件差による分布ずれの双方を同時に扱う点、すなわち有益点の選択と選択データ点間の分布ミスマッチ緩和を同時最適化するADsフレームワークを主張している。",
+    "novelEn": "The authors claim novelty in simultaneously selecting the most informative data points for downstream tasks and mitigating distribution mismatch across machines during multi-machine data sharing.",
+    "method": "複数機械間で共有するデータ候補から、下流タスクに寄与する情報量の高いデータ点を選択すると同時に、選択されたデータ点集合間の分布ミスマッチを抑制するよう能動的にデータ共有を制御する。",
+    "methodEn": "ADs actively selects shared data points from multiple machines to maximize usefulness for downstream tasks while simultaneously reducing distribution mismatch among the selected samples.",
+    "validation": "3つの積層造形プロセスから得られたインサイチュ（in-situ）監視データを用いた異常検知タスクで提案手法の有効性を検証したと報告しているが、具体的な数値指標や比較手法名は記載されていない。",
+    "validationEn": "The method is reportedly validated on anomaly detection using in-situ monitoring data from three additive manufacturing processes, though specific quantitative metrics and baseline comparisons are not detailed in the abstract.",
+    "discussion": "アブストラクトには使用した異常検知アルゴリズムの種類、学習ラベル条件、定量的改善幅、および具体的な制約事項の記載がない。",
+    "discussionEn": "The abstract does not state the downstream anomaly detection model, supervision setting, quantitative results, or explicit limitations.",
+    "abstractJa": "機械学習（ML）手法は産業応用で広く使用されているが、通常は大量の学習データを必要とする。しかし、製造システムにおけるデータ収集には多大な時間的コストと投資が必要であり、データ不足が一般的に存在する。そのため、ML手法を構築するためのデータセットを増強すべく、類似した機能を持つ複数の機械間でのデータ共有が広く行われている。しかしながら、異なる稼働条件によりそれらのデータ間には分布のミスマッチが不可避的に生じる一方で、ML手法は同一分布に従うデータセット上で構築およびテストされることが仮定されている。そこで、複数の機械間で共有されるデータの品質を保証するため、能動的データ共有（Active Data-sharing：ADs）フレームワークを提案する。これは、下流タスクに有益な最も情報量の多いデータ点を選択すると同時に、選択されたすべてのデータ点間の分布ミスマッチを緩和するよう設計されている。提案手法は、3つの積層造形プロセスから得られたインサイチュ（in-situ）監視データ上の異常検知において検証された。",
+    "nextReads": [
+      {
+        "label": "In-Situ Monitoring and Anomaly Detection in Additive Manufacturing: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Domain Adaptation for Industrial Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Active Learning for Anomaly Detection in Manufacturing Systems (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2404.00323v1": {
+    "titleJa": "フューショットOOD検知のためのCLIP駆動型外れ値合成",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "CLIP-OS",
+    "datasets": [],
+    "what": "少数のラベル付き分布内（ID）画像のみを用いるフューショット分布外（OOD）検知において、CLIP特徴から信頼性の高い擬似OODデータを合成して未知認識プロンプト学習を行う手法CLIP-OSを提案する研究である。",
+    "whatEn": "This paper proposes CLIP-OS, a CLIP-driven outlier synthesis method for few-shot out-of-distribution (OOD) detection using only a small number of labeled in-distribution (ID) images.",
+    "novel": "著者らは、従来のCLIPベース手法に欠けていた信頼できるOOD教師情報を補うため、パッチ一様畳み込みとCLIP-surgery-discrepancyによるID関連特徴の分離、および異クラス間特徴ミックスアップによるOOD合成と未知認識プロンプト学習を導入した点を主張している。",
+    "novelEn": "The authors claim novelty in addressing the lack of OOD supervision via patch uniform convolution, CLIP-surgery-discrepancy to isolate ID-relevant features, cross-class mixup outlier synthesis, and unknown-aware prompt learning.",
+    "method": "パッチ一様畳み込みでパッチレベル特徴の知覚を強化し、CLIP-surgery-discrepancyによりID関連情報と非関連情報を適応的に分離した上で、異なるクラスのID関連特徴をミックスアップして信頼できるOODサンプルを合成し、未知認識プロンプト学習によりIDとOODの分離性を高める。",
+    "methodEn": "CLIP-OS enhances patch-level features via patch uniform convolution, separates ID-relevant from ID-irrelevant regions using CLIP-surgery-discrepancy, mixes ID-relevant features across classes to synthesize OOD samples, and trains unknown-aware prompts.",
+    "validation": "複数のベンチマークにわたる広範な実験により、CLIP-OSが優れたフューショットOOD検知能力を達成したと報告しているが、具体的なベンチマーク名や数値スコアはアブストラクトに記載されていない。",
+    "validationEn": "Extensive experiments across multiple benchmarks reportedly show that CLIP-OS achieves superior few-shot OOD detection capability, though specific benchmark names and metrics are omitted from the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項や評価データセット名の記載はないが、異なるIDクラスの混合によって生成される擬似外れ値が、単一クラス内での微細な分布外変化（near-OOD）をどこまで表現できるかは検証を要する（推論）。",
+    "discussionEn": "The abstract does not specify limitations or dataset names; how well cross-class mixup outliers capture fine-grained near-OOD cases remains to be seen (inferred).",
+    "abstractJa": "フューショットOOD検知は、少数のラベル付き分布内（ID）画像のみを用いて、学習時に未見のクラスに属する分布外（OOD）画像を認識することに焦点を当てている。これまで、CLIPのような大規模視覚言語モデルに基づく手法が主流の戦略となっている。しかし、これらの手法は信頼性の高いOOD教師情報の欠如という重大な問題を見落としており、それがIDとOODの間のバイアスのかかった境界につながる可能性がある。この問題に取り組むため、我々はCLIP駆動型外れ値合成（CLIP-driven Outliers Synthesis：CLIP-OS）を提案する。まず、CLIP-OSは新たに提案したパッチ一様畳み込みによってパッチレベル特徴の知覚を強化し、CLIP-surgery-discrepancyを採用してID関連情報の割合を適応的に取得することで、ID関連情報とID非関連情報の分離を達成する。次に、CLIP-OSはOOD教師情報を提供するために異なるクラスのID関連特徴をミックスアップすることで信頼性の高いOODデータを合成する。その後、CLIP-OSはIDとOODの分離性を高めるため、未知認識（unknown-aware）プロンプト学習によって合成OODサンプルを活用する。複数のベンチマークにわたる広範な実験により、CLIP-OSが優れたフューショットOOD検知能力を達成することが実証された。",
+    "nextReads": [
+      {
+        "label": "Learning Transferable Visual Models From Natural Language Supervision (2021)",
+        "id": "2103.00020"
+      },
+      {
+        "label": "CLIP Surgery for Better Explainability with Enhancement in Open-Vocabulary Tasks (2023)",
+        "id": "2304.05653"
+      },
+      {
+        "label": "Learning Transferable Negative Prompts for Out-of-Distribution Detection (2024)",
+        "id": "2404.03248"
+      }
+    ]
+  },
+  "2406.16873v1": {
+    "titleJa": "全地球航法衛星システム（GNSS）改善のための機械学習技術サーベイ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "全地球航法衛星システム（GNSS）に基づく測位における従来モデルベース手法の限界を克服するため、信号解析・異常検知・マルチセンサー統合などに適用される最新の機械学習技術を体系的に概観したサーベイ論文である。",
+    "whatEn": "This survey reviews machine learning techniques—including supervised, unsupervised, deep learning, and hybrid methods—for improving Global Navigation Satellite Systems (GNSS) positioning, covering signal analysis, anomaly detection, and multi-sensor integration.",
+    "novel": "著者らは、困難な環境や不確実なノイズモデルに適応しにくい従来の衛星幾何・モデルベース手法の課題を背景に、GNSS測位分野における多様なML手法の最新動向・強み・限界・課題を包括的に整理した点を貢献として挙げている。",
+    "novelEn": "The authors position this survey as a comprehensive overview contrasting traditional model-based GNSS methods against recent supervised, unsupervised, deep learning, and hybrid ML approaches across GNSS tasks including anomaly detection.",
+    "method": "教師あり学習・教師なし学習・深層学習・ハイブリッドアプローチという幅広い機械学習パラダイムを対象に、GNSS信号解析、異常検知、マルチセンサー統合、予測、精度向上への応用手法を網羅的にサーベイしている。",
+    "methodEn": "It categorizes and analyzes supervised, unsupervised, deep learning, and hybrid ML approaches applied to GNSS signal analysis, anomaly detection, multi-sensor integration, prediction, and positioning enhancement.",
+    "validation": "本論文はサーベイ研究であるため独自の定量実験による比較結果は記載されておらず、既存MLベース手法の強み・限界・課題の整理に焦点を当てている。",
+    "validationEn": "As a survey paper, it focuses on synthesizing strengths, limitations, and challenges of existing ML-based GNSS methods rather than reporting new experimental benchmark numbers.",
+    "discussion": "アブストラクトでは現行MLベース手法の強み・限界・課題を論じると述べられているが、具体的な個別の制約事項や対象データセット名の詳細はアブストラクト内には記載されていない。",
+    "discussionEn": "While the paper discusses strengths, limitations, and challenges of ML-based GNSS approaches, specific limitations and dataset lists are not detailed within the abstract.",
+    "abstractJa": "全地球航法衛星システム（GNSS）に基づく測位は、航法、輸送、物流、地図作成、緊急サービスなど様々な応用において重要な役割を果たしている。従来のGNSS測位手法はモデルベースであり、衛星配置の幾何学および衛星信号の既知の特性を利用する。しかし、モデルベース手法は困難な環境下での限界を抱えており、不確実なノイズモデルへの適応性を欠くことが多い。本稿では、機械学習（ML）の近年の進展と、これらの限界に対処する可能性に焦点を当てる。教師あり学習、教師なし学習、深層学習、およびハイブリッドアプローチを含む幅広いML手法を網羅している。本サーベイは、MLを用いた信号解析、異常検知、マルチセンサー統合、予測、および精度向上など、GNSSに関連する測位応用についての知見を提供する。さらに、現行のMLベースGNSS測位アプローチの強み、限界、および課題を議論し、この分野の包括的な概要を提供する。",
+    "nextReads": [
+      {
+        "label": "Machine Learning for GNSS Signal Processing and Spoofing Detection: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Multi-Sensor Navigation and Positioning (2023)",
+        "id": null
+      },
+      {
+        "label": "GNSS Anomaly Detection Using Machine Learning (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2403.20236v1": {
+    "titleJa": "学習可能なクラス名を用いたロングテール異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "LTAD",
+    "datasets": [],
+    "what": "画像クラス間に極端なサンプル数不均衡（ロングテール分布）が存在し、かつデータセット固有のクラス名に依存できない条件下での異常検知（Long-Tailed AD）を定式化し、2段階学習手法LTADを提案する研究である。",
+    "whatEn": "This paper formulates long-tailed anomaly detection across imbalanced image classes without relying on hard-coded class names and proposes LTAD, a two-phase unsupervised method combining reconstruction and semantic AD modules.",
+    "novel": "著者らは、ロングテール異常検知の問題設定とデータセット・評価指標を新たに導入するとともに、疑似クラス名とVAEによる特徴合成で不均衡に対処し、再構成ベースADと事前学習基盤モデルを用いた意味的ADを統合するLTADを提案したと主張している。",
+    "novelEn": "The authors claim to formulate long-tailed AD with new imbalanced datasets and metrics, and introduce LTAD to detect anomalies without anomaly supervision or fixed class names by combining VAE feature synthesis, learned pseudo class names, reconstruction, and semantic AD.",
+    "method": "第1段階で不均衡緩和のための特徴合成用VAEと学習可能な疑似クラス名を学習し、第2段階でTransformerベースの再構成ADモジュールおよび事前学習基盤モデルと疑似クラス名に基づく二値分類型意味的ADモジュールのパラメータを学習する。",
+    "methodEn": "In Phase 1, LTAD learns pseudo class names and a VAE for feature synthesis to augment minority classes; in Phase 2, it trains a transformer-based reconstruction AD module and a binary semantic AD classifier built on a pretrained foundation model.",
+    "validation": "提案した様々な不均衡度合いのロングテールデータセットを用いた広範な実験において、LTADはほとんどの不均衡形態で既存の最先端手法を大幅に上回る性能を示したと報告している。",
+    "validationEn": "Extensive experiments on the proposed long-tailed datasets with varying imbalance levels reportedly show that LTAD substantially outperforms state-of-the-art methods across most imbalance regimes.",
+    "discussion": "著者らの記述から、すべての不均衡形態ではなく「ほとんどの形態（most forms）」で最先端手法を上回る点が示されており、極端な不均衡条件など一部ケースでの挙動や基盤モデルの計算コストについてはアブストラクトに詳述されていない。",
+    "discussionEn": "The abstract notes LTAD outperforms SOTA for 'most forms of dataset imbalance,' leaving edge cases and foundation-model computational overhead unspecified.",
+    "abstractJa": "異常検知（AD）は欠陥画像を識別し、（もしあれば）その欠陥を局在化することを目的とする。理想的には、ADモデルは、情報量の乏しいあるいはデータセット間で一貫性のないハードコードされたクラス名に依存することなく多くの画像クラスにわたって欠陥を検知でき、異常の教師あり情報なしで学習でき、実世界応用のロングテール分布に対して頑健であるべきである。これらの課題に対処するため、我々は異なるレベルのクラス不均衡を持つ複数のデータセットと性能評価指標を導入することで、ロングテールAD（long-tailed AD）の問題を定式化する。続いて、データセットのクラス名に依存せずに複数のロングテールクラスから欠陥を検知する新たな手法LTADを提案する。LTADは再構成によるADと意味的ADモジュールを組み合わせる。再構成によるADはTransformerベースの再構成モジュールで実装される。意味的ADは、学習された疑似クラス名と事前学習済み基盤モデルに依存する二値分類器によって実装される。これらのモジュールは2つのフェーズで学習される。フェーズ1では、ロングテールに対処するために学習データを拡張する特徴合成用の疑似クラス名と変分オートエンコーダ（VAE）を学習する。フェーズ2では、LTADの再構成モジュールと分類モジュールのパラメータを学習する。提案したロングテールデータセットを用いた広範な実験により、LTADはほとんどの形態のデータセット不均衡において最先端手法を大幅に上回ることが示された。ロングテールデータセット分割は https://zenodo.org/records/10854201 で公開されている。",
+    "nextReads": [
+      {
+        "label": "UniAD: A Unified Model for Multi-class Anomaly Detection (2022)",
+        "id": "2206.03687"
+      },
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "Learning Long-Tailed Recognition via Feature Synthesis (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2403.20225v1": {
+    "titleJa": "MTMMC：大規模実世界マルチモーダルカメラ追跡ベンチマーク",
+    "domain": "video",
+    "setting": null,
+    "task": "マルチカメラ追跡",
+    "taskEn": "Multi-Camera Tracking",
+    "proposedMethod": null,
+    "datasets": [
+      "MTMMC"
+    ],
+    "what": "視覚監視、群衆行動解析、異常検知などの基盤となるマルチターゲット・マルチカメラ追跡のために、キャンパスと工場の2環境でRGB・熱画像の16台のカメラから収録した大規模実世界ベンチマークMTMMCを提案する研究である。",
+    "whatEn": "This paper introduces MTMMC, a large-scale real-world multi-modal (synchronized RGB and thermal) dataset captured across 16 cameras in campus and factory environments for multi-target multi-camera tracking, supporting surveillance and anomaly detection.",
+    "novel": "著者らは、既存データセットが合成データや制御された環境に限られていた課題を解決し、多様な時間帯・天候・季節にわたり空間的・時間的に同期されたRGBと熱画像（thermal）カメラのマルチモーダル入力を提供する実世界大規模ベンチマークを構築した点を主張している。",
+    "novelEn": "The authors claim to overcome synthetic or overly controlled existing benchmarks by offering a real-world, large-scale 16-camera dataset featuring spatially aligned, temporally synchronized RGB and thermal video across varied times, weather, and seasons.",
+    "method": "キャンパスと工場という異なる2つの実環境において16台のマルチモーダルカメラ（RGB＋サーマル）で長時間の映像シーケンスを収集・同期し、人物検出・再同定・複数物体追跡などの分野にも活用可能なデータセット、ベースライン、および新たな学習設定を提供する。",
+    "methodEn": "It collects long synchronized RGB and thermal video sequences from 16 cameras across campus and factory scenes and establishes baseline methods, new learning setups, and reference evaluation scores.",
+    "validation": "データセット上で複数タスクのベースラインおよび新規学習設定を構築し、今後の研究に向けた基準スコアを提示している（具体的なスコア値はアブストラクトに記載されていない）。",
+    "validationEn": "The authors provide baselines, new learning setups, and reference scores on MTMMC, though specific numeric metrics are not listed in the abstract.",
+    "discussion": "アブストラクトには具体的な評価数値や制約事項の記載はないが、監視・異常検知への直接的な異常アノテーションの有無についてはアブストラクトからは明示されていない。",
+    "discussionEn": "The abstract does not report specific baseline numbers or limitations, and whether anomaly-specific event labels are included beyond tracking annotations is not explicitly stated.",
+    "abstractJa": "マルチターゲット・マルチカメラ追跡は、複数のカメラからの映像ストリームを用いて人物を時間的に識別・追跡する重要なタスクである。このタスクは、視覚監視、群衆行動解析、異常検知などの様々な分野で実用的な応用を持つ。しかし、データの収集やラベル付けの困難さとコストのため、このタスク向けの既存データセットは合成生成されたものか、制御されたカメラネットワーク環境内で人為的に構築されたものであり、実世界のダイナミクスをモデル化し多様なカメラ構成へ汎化する能力に限界があった。この課題に対処するため、本稿ではキャンパスと工場の2つの異なる環境において、多様な時間帯、天候、季節の条件下で16台のマルチモーダルカメラにより撮影された長時間映像シーケンスを含む実世界の大規模データセットMTMMCを提示する。このデータセットは、多様な実世界の複雑さの下でマルチカメラ追跡を研究するための挑戦的なテストベッドを提供するとともに、空間的に整列され時間的に同期されたRGBカメラと熱（サーマル）カメラという追加の入力モダリティを含んでおり、マルチカメラ追跡の精度を向上させる。MTMMCは既存データセットの上位互換（super-set）であり、人物検出、再同定（re-identification）、複数物体追跡などの独立した分野にも恩恵をもたらす。我々はこのデータセット上でベースラインおよび新たな学習設定を提供し、今後の研究に向けた基準スコアを設定した。データセット、モデル、およびテストサーバは一般公開される予定である。",
+    "nextReads": [
+      {
+        "label": "CityFlow: A City-Scale Benchmark for Multi-Target Multi-Camera Vehicle Tracking and Re-Identification (2019)",
+        "id": "1903.09254"
+      },
+      {
+        "label": "Multi-Modal Person Re-Identification: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Performance Measures and a Data Set for Multi-Target, Multi-Camera Tracking (2016)",
+        "id": "1609.01775"
+      }
+    ]
+  },
+  "2403.20078v1": {
+    "titleJa": "事前学習済み視覚言語モデルを用いたネガティブ・ラベル誘導OOD検知",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "NegLabel",
+    "datasets": [],
+    "what": "事前学習済み視覚言語モデル（VLM）に対し、広範なコーパスデータベースから取得した多数のネガティブ・ラベルを活用してOODスコアを算出する事後型（post-hoc）分布外検知手法NegLabelを提案する研究である。",
+    "whatEn": "This paper proposes NegLabel, a post-hoc out-of-distribution (OOD) detection method for pretrained vision-language models (VLMs) that leverages vast negative labels from large corpus databases.",
+    "novel": "著者らは、テキストモダリティの情報を十分に活用してこなかった従来のVLM向けOOD検知に対し、膨大なコーパス由来のネガティブ・ラベルと専用のOODスコア設計を組み合わせた事後型手法と、そのメカニズムの理論的解析を提示したと主張している。",
+    "novelEn": "The authors claim novelty in exploiting text modality via large-scale negative labels from corpus databases, designing a tailored OOD scoring scheme, and providing theoretical analysis of how negative labels aid OOD detection.",
+    "method": "大規模コーパスデータベースから多数のネガティブ・ラベルを抽出し、事前学習済みVLMの視覚・テキスト空間上でIDラベルおよびネガティブ・ラベルとの類似度を協調させたOODスコア算出スキームにより、追加学習なしでOODサンプルを検知する。",
+    "methodEn": "NegLabel draws a large set of negative labels from extensive corpus databases and computes an OOD score designed to collaborate with these negative labels on pretrained VLMs without retraining.",
+    "validation": "各種OOD検知ベンチマークでの広範な実験により、NegLabelが最先端性能を達成し、複数のVLMアーキテクチャへ良好に汎化するとともに、多様なドメインシフトに対して高い頑健性を示すと報告している。",
+    "validationEn": "Extensive experiments on various OOD benchmarks reportedly show that NegLabel achieves state-of-the-art performance, generalizes across multiple VLM architectures, and exhibits strong robustness to diverse domain shifts.",
+    "discussion": "アブストラクトには具体的な制約事項やデータセット名の記載はないが、コーパスから選択されるネガティブ・ラベルの網羅性や計算時のテキスト特徴比較コストが実用上の検討点になり得る（推論）。",
+    "discussionEn": "The abstract does not explicitly list limitations or specific dataset names, though coverage of selected corpus negative labels and text-comparison overhead at scale may be practical factors (inferred).",
+    "abstractJa": "分布外（OOD）検知は未知クラスのサンプルを識別することを目的としており、予期しない入力に対するエラーから信頼性の高いモデルを守る上で重要な役割を果たす。これまで視覚モダリティにおけるOOD検知の探究に広範な研究が捧げられてきた。視覚言語モデル（VLM）は様々なマルチモーダル応用に向けてテキスト情報と視覚情報の双方を活用できるが、テキストモダリティからの情報を考慮したOOD検知手法はほとんどない。本稿では、広範なコーパスデータベースから多数のネガティブ・ラベルを取得する、NegLabelと呼ばれる新たな事後型（post-hoc）OOD検知手法を提案する。我々はネガティブ・ラベルと協調する新たなOODスコアのスキームを設計した。理論的解析はネガティブ・ラベルのメカニズムの理解に寄与する。広範な実験により、我々の手法NegLabelが様々なOOD検知ベンチマークにおいて最先端の性能を達成し、複数のVLMアーキテクチャ上で良好に汎化することが実証された。さらに、我々の手法NegLabelは多様なドメインシフトに対して顕著な頑健性を示す。コードは https://github.com/tmlr-group/NegLabel で公開されている。",
+    "nextReads": [
+      {
+        "label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (2022)",
+        "id": "2211.13445"
+      },
+      {
+        "label": "Learning Transferable Negative Prompts for Out-of-Distribution Detection (2024)",
+        "id": "2404.03248"
+      },
+      {
+        "label": "Zero-Shot Out-of-Distribution Detection with CLIP (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2403.20006v1": {
+    "titleJa": "データ包絡分析に基づく故障検知システム構築のための新たなセンサー選択フレームワーク",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障検知",
+    "taskEn": "Fault Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "機械設備の故障検知・局在化システムにおいて、コストを抑えつつノイズ干渉下の検知性能を維持するために、データ包絡分析（DEA）を用いたセンサー選択用の4つの線形最適化モデルを提案する研究である。",
+    "whatEn": "This paper proposes a sensor selection framework using Data Envelopment Analysis (DEA) with four linear optimization models to balance sensor cost and fault detection performance under measurement noise.",
+    "novel": "著者らは、ノイズ干渉による測定データの不確実性下で最適なセンサー数・コスト・故障診断性能を同時に評価・決定するため、経営工学手法であるDEAに基づく4種類の線形最適化モデルを故障検知のセンサー選択に導入した点を主張している。",
+    "novelEn": "The authors claim novelty in developing four linear optimization models based on Data Envelopment Analysis (DEA) to determine the optimal number of sensors, cost, and fault detection performance under noise uncertainty.",
+    "method": "故障診断におけるセンサー数・コスト・検知性能のトレードオフを評価するデータ包絡分析（DEA）に基づき、4つの線形最適化モデルを構築して最適なセンサーセットを選択する。",
+    "methodEn": "It formulates four linear optimization models grounded in Data Envelopment Analysis (DEA) to select an optimal subset of sensors considering sensor count, cost, and fault detection performance.",
+    "validation": "ギアボックスから収集した振動データセットを用いたケーススタディでモデルの妥当性を検証し、故障検知精度において他の比較センサー選択手法よりも優れていたと報告している。",
+    "validationEn": "Validated on a gearbox vibration dataset case study, the proposed models reportedly outperform comparison sensor selection methods in fault detection accuracy.",
+    "discussion": "アブストラクトにはギアボックス振動データセットの具体名やセンサー候補数、比較対象とした手法名、および制約事項の記載がない。",
+    "discussionEn": "The abstract does not specify the gearbox dataset name, number of candidate sensors, baseline methods compared, or explicit limitations.",
+    "abstractJa": "機械設備において異なる条件下で故障を発見および局在化するために、どのセンサーセットが最適であるかを特定するための複数の手法が提案されてきた。コストを最小限に抑えながら許容可能な性能を維持するためには、利用可能な最も効果的なセンサーセットを特定することが極めて重要である。それにもかかわらず、ノイズ干渉に汚染された測定データの不確実性により、一部のセンサーセットは故障検知において異なる振る舞いを示すことがある。本稿では、故障診断における最適なセンサー数、関連コスト、およびセンサー性能を決定するための管理手法として有用性が証明されているデータ包絡分析（DEA）を用いて、新たなセンサー選択モデルを開発する。我々は、故障検知システムを設計するためのセンサー選択用線形最適化モデルを4つ提案する。提示したモデルの妥当性は、ギアボックスから収集された振動データセットを用いて実証される。ケーススタディの結果に基づき、提案手法は故障検知精度において他の比較センサー選択手法に対して効果的に優れていることが示された。",
+    "nextReads": [
+      {
+        "label": "Optimal Sensor Placement for Fault Diagnosis of Rotating Machinery (2021)",
+        "id": null
+      },
+      {
+        "label": "Data Envelopment Analysis: A Comprehensive Text with Models, Applications, References (2007)",
+        "id": null
+      },
+      {
+        "label": "Gearbox Fault Diagnosis Using Vibration Analysis: A Review (2020)",
+        "id": null
+      }
+    ]
+  }
+}

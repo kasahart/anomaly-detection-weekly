@@ -1,0 +1,175 @@
+{
+  "2410.04039v5": {
+    "titleJa": "BlockScan：ブロックチェーン取引における異常検知",
+    "domain": "structured",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "BlockScan",
+    "datasets": [
+      "Ethereum",
+      "Solana"
+    ],
+    "what": "ルールベース手法や汎用LLMの直接適用ではなく、ブロックチェーン取引のマルチモーダルな構造に特化したカスタムTransformerにより異常取引を検知するBlockScanを提案する。",
+    "whatEn": "This paper proposes BlockScan, a customized Transformer with a modularized multimodal tokenizer, custom masked language modeling pretraining, RoPE, and FlashAttention for detecting anomalous blockchain transactions.",
+    "novel": "著者らは、ブロックチェーン固有トークン・テキスト・数値が混在する取引向けにモジュラー型トークナイザとカスタムマスク言語モデリング事前学習（RoPE・FlashAttention組み込み）およびモデル出力に基づく理論解析付き異常検知手法を設計し、他手法がほぼ検知できないSolana上でも高精度を達成したと主張している。",
+    "novelEn": "The authors claim that BlockScan's modularized tokenizer for tokens, text, and numbers, custom MLM pretraining with RoPE/FlashAttention, and theoretically analyzed output-based anomaly scoring enable high-accuracy detection on both Ethereum and Solana, where competing approaches fail on Solana.",
+    "method": "トークン・テキスト・数値を含むマルチモーダルなブロックチェーン取引のバランスを取るモジュラー型トークナイザを構築し、RoPE埋め込みとFlashAttentionを備えたTransformerをカスタムマスク言語モデリングで事前学習した上で、モデル出力に基づく異常検知手法を適用する。",
+    "methodEn": "BlockScan introduces a modularized tokenizer balancing blockchain tokens, text, and numbers, pretrains a Transformer with RoPE and FlashAttention via customized masked language modeling, and detects anomalies from model outputs.",
+    "validation": "EthereumおよびSolana取引での広範な評価により低偽陽性率を保ちつつ高い異常検知性能を示し、特に他の全比較手法が極めて低いまたはゼロの再現率にとどまったSolana上で唯一高精度な検知に成功したと報告している。",
+    "validationEn": "Extensive evaluations on Ethereum and Solana transactions report strong anomaly detection with low false-positive rates, notably succeeding on Solana where all competing methods achieved very low or zero recall.",
+    "discussion": "アブストラクトには具体的なPrecision／Recall／FPR数値、比較ベースライン手法名、事前学習データ規模や新規トークン・新規コントラクト種別に対する制約事項の詳細は記載されていない。",
+    "discussionEn": "The abstract does not report exact precision/recall/FPR numbers, specific baseline names, pretraining corpus scale, or explicit limitations.",
+    "abstractJa": "我々は、ブロックチェーン取引における異常検知のためのカスタマイズされたTransformerであるBlockScanを提案する。ルールベースシステムに依存したり市販の大規模言語モデル（LLM）を直接適用したりする既存手法とは異なり、BlockScanはブロックチェーン取引特有のユニークなデータ構造を効果的にモデル化するための一連のカスタム設計を導入している。第一に、ブロックチェーン取引はブロックチェーン固有トークン、テキスト、数値を含むマルチモーダルなデータである。我々はこれらマルチモーダル入力を扱い、異なるモダリティ間の情報バランスを取る新たなモジュラー型トークナイザを設計した。第二に、より長い系列を扱うためにRoPE埋め込みおよびFlashAttentionを組み込み、Transformerアーキテクチャを事前学習するためのカスタマイズされたマスク言語モデリング（masked language modeling）機構を設計した。最後に、モデル出力に基づく新たな異常検知手法を設計した。さらに、我々のシステムの検知手法に対する理論的解析も提供する。EthereumおよびSolanaの取引に対する広範な評価により、低い偽陽性率を維持しつつ異常検知におけるBlockScanの卓越した能力が実証された。特筆すべきことに、BlockScanはSolana上の異常取引を高精度で検知することに成功した唯一の手法であり、他のすべてのアプローチは極めて低い、あるいはゼロの検知再現率スコアにとどまった。本研究は、ブロックチェーンデータ解析におけるTransformerベースのアプローチの適用に新たなベンチマークを打ち立てるものである。",
+    "nextReads": [
+      {
+        "label": "RoFormer: Enhanced Transformer with Rotary Position Embedding (2021)",
+        "id": "2104.09864"
+      },
+      {
+        "label": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (2022)",
+        "id": "2205.14135"
+      },
+      {
+        "label": "Anomaly Detection in Blockchain Networks Using Graph and Sequence Models",
+        "id": null
+      }
+    ]
+  },
+  "2410.03904v1": {
+    "titleJa": "聞こえましたか？音響異常検知のためのベンチマークデータ生成フレームワークAADGの導入",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "音響異常検知",
+    "taskEn": "Audio Anomaly Detection",
+    "proposedMethod": "AADG",
+    "datasets": [],
+    "what": "工場機械音に偏っていた既存データセットの不足を補うため、大規模言語モデル（LLM）を世界モデルとして活用し、多様な実環境における音響異常検知・局在化用ベンチマークデータを生成するフレームワークAADGを提案する。",
+    "whatEn": "This paper introduces AADG, a modular audio anomaly detection data generation framework that uses LLMs as world models with stage-wise verification to synthesize diverse non-industrial real-world audio benchmarks.",
+    "novel": "著者らは、LLM-Moduloフレームワークに着想を得てLLMに現実的なシナリオ・構成音・順序・合成方法を予測させ各出力段階を厳密に検証することで、電話音声や映像由来音声など多様な実環境（特にOODケース）向けの信頼性の高い音響異常検知ベンチマークをスケーラブルに生成できると主張している。",
+    "novelEn": "The authors claim that adapting an LLM-Modulo world-model pipeline with rigorous stage-by-stage verification enables scalable, plug-and-play synthesis of diverse, realistic audio anomaly benchmarks beyond industrial machine sounds, aiding out-of-distribution generalization.",
+    "method": "プラグイン可能なモジュラー設計のもと、まずLLMで妥当な実世界シナリオを予測し、次に構成音とその順序・統合方法を抽出して一貫した音響データへ合成し、LLM-Moduloにならい各出力段階で厳密な検証を実施する。",
+    "methodEn": "Using a modular LLM-Modulo-inspired pipeline, LLMs predict plausible real-world scenarios and extract constituent sounds, ordering, and merging instructions, with rigorous verification at every output stage.",
+    "validation": "アブストラクト内には生成データを実際に用いた音響異常検知モデルの下流性能評価や生成音声品質に関する定量実験結果は記載されていない。",
+    "validationEn": "The abstract does not report quantitative downstream anomaly detection benchmarks or empirical audio quality metrics using the generated data.",
+    "discussion": "アブストラクトには、生成音声の音響的リアリティや実録音データとのドメインギャップ、あるいは検証工程が失敗する条件に関する制約の記載はない。",
+    "discussionEn": "The abstract does not discuss potential domain gaps between synthesized and real recorded audio or empirical validation metrics.",
+    "abstractJa": "我々は、異常検知および異常箇所の局在化のために特別に設計された、新規の汎用音響生成フレームワークを導入する。主に産業用および機械関連の音に焦点を当ててきた既存データセットとは異なり、我々のフレームワークは、映像由来の音声や電話音声など、音響データのみが利用可能な実世界シナリオにおいて特に有用な、より広範な環境を対象とする。このようなデータを生成するため、LLM-Moduloフレームワークに着想を得て、大規模言語モデル（LLM）を世界モデルとして活用して実世界シナリオをシミュレーションする新手法を提案する。このツールはモジュラーであり、プラグアンドプレイ方式のアプローチを可能にする。まずLLMを用いて妥当な実世界シナリオを予測し、さらにLLMが構成要素となる音、その順序、およびそれらを統合して一貫した全体を作り出す方法を抽出して動作する。LLM-Moduloフレームワークと同様に、各出力段階の厳密な検証を組み込み、生成データの信頼性を確保している。このフレームワークを用いて生成されたデータは異常検知応用のベンチマークとして機能し、特に分布外（OOD）ケースへの対処において音響データで学習されるモデルの性能を向上させる可能性がある。したがって、我々の貢献は音響異常検知リソースにおける重要な空白を埋め、多様で現実的な音響データを生成するためのスケーラブルなツールを提供するものである。",
+    "nextReads": [
+      {
+        "label": "LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks (2024)",
+        "id": "2402.01817"
+      },
+      {
+        "label": "AudioSet: An Ontology and Human-Labeled Dataset for Audio Events (2017)",
+        "id": null
+      },
+      {
+        "label": "Self-Supervised Learning for Anomalous Sound Detection (2023)",
+        "id": "2312.09578v1"
+      }
+    ]
+  },
+  "2410.03811v1": {
+    "titleJa": "公共図書館における人間中心・統合型照明資産管理のための拡張デジタルツイン：事後保全から予知保全へ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全",
+    "taskEn": "Predictive Maintenance",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "公共図書館の照明資産管理を事後保全から予防保全・予知保全へ移行させるため、記述的・診断的・予測的・処方的分析を統合した拡張デジタルツインモデルを提案する。",
+    "whatEn": "This study introduces an enhanced digital twin model integrating descriptive, diagnostic, predictive, and prescriptive analytics to shift public library lighting asset management from corrective to preventive and predictive maintenance.",
+    "novel": "著者らは、従来の事後対応中心の図書館照明管理に対し、記述・診断・予測・処方の4層分析を統合した多層的資産健全性ビューを備えたデジタルツイン設計により、不具合の早期検知と計画的対応および他建物設備への拡張性を実現したと主張している。",
+    "novelEn": "The authors claim their digital twin unifies descriptive, diagnostic, predictive, and prescriptive analytics into a scalable multi-level asset health framework adaptable across public building assets.",
+    "method": "記述的分析、診断的分析、予測的分析、処方的分析をデジタルツインモデルに統合し、照明設備の健全性を多層的に把握して異常・故障の早期検知と予防・予知保全を支援する。",
+    "methodEn": "The enhanced digital twin integrates descriptive, diagnostic, predictive, and prescriptive analytics to monitor asset health across multiple levels and enable early fault detection.",
+    "validation": "アブストラクトには実図書館データでの定量的検証結果、センサー種別、予測アルゴリズム詳細および精度数値は記載されていない。",
+    "validationEn": "The abstract does not report quantitative empirical evaluations, specific sensors, or predictive accuracy metrics.",
+    "discussion": "概念フレームワークの提示が中心であり、アブストラクトからは実データでの運用実績や故障予測精度・制約事項は確認できない。",
+    "discussionEn": "The abstract presents a conceptual system design without reporting empirical deployment metrics or concrete limitations.",
+    "abstractJa": "公共図書館における照明資産管理は伝統的に事後的であり、故障が発生した後にのみ問題に対処する事後保全に焦点を当ててきた。現在では保守率の組み込みなどの予防的措置が規格により推奨されているものの、人間中心で持続可能な照明システムというより広範な目標には、予知保全戦略への転換が必要である。本研究では、公共図書館における照明資産の積極的な管理のために設計された拡張デジタルツインモデルを導入する。記述的、診断的、予測的、および処方的分析を統合することにより、本モデルは資産の健全性に関する包括的かつ多層的なビューを可能にする。提案フレームワークは予防保全と予知保全の双方の戦略を支援し、問題の早期検知と潜在的故障の適時解決を可能にする。照明システムへの具体的な応用に加え、本設計は他の建物資産にも適応可能であり、様々な公共空間における統合資産管理のためのスケーラブルな解決策を提供する。",
+    "nextReads": [
+      {
+        "label": "Digital Twin for Predictive Maintenance in Smart Buildings: A Survey",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Learning for Fault Detection of HVAC Systems: An OPTICS-based Approach (2023)",
+        "id": "2312.11405v1"
+      },
+      {
+        "label": "Predictive Maintenance of Building Lighting and Electrical Assets Using IoT Sensors",
+        "id": null
+      }
+    ]
+  },
+  "2410.03306v2": {
+    "titleJa": "ニューラル陰関数表現を用いた教師なし異常検知のための選択的テスト時適応",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "医用画像における教師なし異常検知でテスト時適応（TTA）を行う際、病変まで正常として適応してしまう問題を回避するため、ニューラル陰関数表現を用いて選択的にテスト時適応を行う手法を提案する。",
+    "whatEn": "This paper introduces selective test-time adaptation using a lightweight MLP for neural implicit representations, adapting any reconstruction-based unsupervised anomaly detector to unseen medical imaging domains without adapting away pathological anomalies.",
+    "novel": "著者らは、未知の臨床ドメインへの全適応では検知すべき病変シフトまで学習してしまう問題に対し、事前学習済み深層特徴の固有特性を活用したモデル非依存・軽量MLPによるニューラル陰関数表現で出力を選択的にゼロショット適応させ、ソース学習済みモデルを変更せずに脳異常検知性能を大幅に高めたと主張している。",
+    "novelEn": "The authors claim that unlike full adaptation which risks absorbing pathological shifts, leveraging deep pre-trained features via a model-agnostic lightweight MLP neural implicit representation selectively adapts reconstruction outputs per test image without modifying the source model.",
+    "method": "事前学習済み深層特徴の特性を活かし、モデル非依存で軽量なMLPを用いたニューラル陰関数表現により、ソースドメインで学習済みの任意の再構成ベース異常検知モデルを変更することなく、未知ドメインの各テスト画像の出力を選択的かつゼロショットで適応させる。",
+    "methodEn": "Using inherent properties of deep pre-trained features, a model-agnostic lightweight MLP learns neural implicit representations to selectively adapt outputs of any frozen reconstruction-based AD method in a zero-shot manner per unseen-domain test image.",
+    "validation": "脳異常検知における厳格な検証により、複数疾患・複数ターゲット分布で検知精度を大幅に向上させ、特に脳室拡大（enlarged ventricles）で最大78%、浮腫（edemas）で最大24%の検知率向上を達成したと報告している。",
+    "validationEn": "Validation in brain anomaly detection across multiple conditions and target distributions reports improving detection rates by up to 78% for enlarged ventricles and 24% for edemas.",
+    "discussion": "アブストラクトには使用した脳MRI等のデータセット名、ベースライン再構成ADモデル名、推論時のテスト画像単位最適化の計算時間や他モダリティ・産業画像への適用制約は記載されていない。",
+    "discussionEn": "The abstract does not name the specific brain imaging datasets or base reconstruction models, nor discuss per-image test-time optimization runtime or non-medical applicability.",
+    "abstractJa": "医用画像における深層学習モデルは、学習時に見たことのない新たな臨床環境へ適応する際に課題に直面することが多い。テスト時適応（test-time adaptation）は、これらの未知ドメインに対してモデルを最適化する有望なアプローチを提供するが、異常検知（AD）への応用はほとんど未開拓のままである。ADは正常分布からの逸脱を効率的に識別することを目指すが、病変シフトを含む全体的な適応を行うと、検知しようとしている異常まで不用意に学習してしまう恐れがある。我々は、深い事前学習済み特徴量の固有の特性を活用して、未知ドメインからのあらゆるテスト画像に対してゼロショット方式で選択的に適応する「選択的テスト時適応」という新たな概念を導入する。このアプローチは、ニューラル陰関数表現のためにモデル非依存で軽量な多層パーセプトロン（MLP）を採用しており、ソースドメインで学習されたモデルを変更することなく、任意の再構成ベースAD手法の出力を適応させることを可能にする。脳異常検知における厳格な検証により、我々の戦略が複数の病態および異なるターゲット分布に対して検知精度を大幅に向上させることが実証された。具体的には、本手法は脳室拡大の検知率を最大78%、浮腫の検知率を最大24%向上させた。",
+    "nextReads": [
+      {
+        "label": "When Model Meets New Normals: Test-time Adaptation for Unsupervised Time-series Anomaly Detection (2023)",
+        "id": "2312.11976v2"
+      },
+      {
+        "label": "Implicit Neural Representations with Periodic Activation Functions (SIREN, 2020)",
+        "id": "2006.09661"
+      },
+      {
+        "label": "Unsupervised Anomaly Detection and Localization in Brain MRI: A Benchmark",
+        "id": null
+      }
+    ]
+  },
+  "2410.03074v2": {
+    "titleJa": "MetaOOD：分布外検知モデルの自動選択",
+    "domain": "general",
+    "setting": "zero_shot",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "MetaOOD",
+    "datasets": [],
+    "what": "多様なタスクや未知データセットに対し、テスト時の正解ラベルなしに最適な分布外検知（OOD検知）モデルをメタ学習で自動選択する初のゼロショット・教師なし枠組みMetaOODを提案する。",
+    "whatEn": "This paper introduces MetaOOD, a zero-shot, unsupervised meta-learning framework that automatically selects an appropriate OOD detection model for new datasets using language-model task embeddings and historical benchmark performance.",
+    "novel": "著者らは、正解ラベルがない新規タスクで多数のOOD検知器から最適モデルを選ぶ未開拓の課題に対し、既存手法の過去ベンチマーク性能データと言語モデルによるデータセット・検知器双方のOOD特性埋め込みをメタ学習で結びつけることで、テスト時ラベル不要かつわずかな時間コストで優れた自動選択を実現したと主張している。",
+    "novelEn": "The authors claim MetaOOD is the first zero-shot unsupervised meta-learning framework for OOD model selection, leveraging language-model embeddings of both datasets and detectors alongside historical performance to select detectors for unseen datasets with marginal overhead.",
+    "method": "既存OOD検知手法の各種ベンチマークにおける過去の性能履歴をメタ学習に利用するとともに、データセットと検知モデル双方のOOD特性を捉える言語モデルベース埋め込みを導入してタスク間類似度を定量化し、テスト時ラベルなしで最適モデルを自動選択する。",
+    "methodEn": "MetaOOD meta-learns from historical performance across benchmark OOD datasets and introduces language-model-based embeddings characterizing both datasets and OOD detectors to quantify similarity and select a detector at test time without labels.",
+    "validation": "11種のOOD検知モデルを候補とし24通りの固有テストデータセットペアで評価した結果、11のベースライン（既存のOOD検知器および高度な教師なしモデル選択手法を含む）を大幅に上回り、Wilcoxon統計検定でも有意性が確認され、時間オーバーヘッドもごくわずかであったと報告している。",
+    "validationEn": "Across 24 unique test dataset pairs choosing from 11 OOD models, MetaOOD significantly outperforms 11 baselines (established OOD detectors and unsupervised model selection methods) under Wilcoxon statistical tests with marginal time overhead.",
+    "discussion": "アブストラクトには使用した24個のデータセットペア・11モデルの内訳や言語モデル埋め込み生成の前提条件（メタデータの記述品質等）、および全く新しい分布形態への外挿制約は明記されていない。",
+    "discussionEn": "The abstract does not list the 24 dataset pairs or 11 candidate models, nor discuss sensitivity to dataset/model textual descriptions in the language-model embeddings.",
+    "abstractJa": "様々な基盤タスクに対して分布外（OOD）検知モデルをどのように自動選択できるだろうか？これは、特にオンライン取引、自動運転、リアルタイム患者診断などの重要領域において、データ分布シフトを識別することでオープンワールド応用の信頼性を維持するために極めて重要である。多数のOOD検知手法が利用可能であるにもかかわらず、多様なタスクに対して最適なモデルを選択する課題は、特に正解ラベルが欠如したシナリオにおいてほとんど未探究のまま残されている。本研究では、OOD検知モデルを自動選択するためにメタ学習を活用する初のゼロショット・教師なしフレームワークであるMetaOODを導入する。メタ学習アプローチとして、MetaOODは様々なベンチマークOOD検知データセットにわたる既存手法の過去の性能データを活用し、テスト時にラベル付きデータを必要とせずに新たなデータセットに対して適切なモデルを効果的に選択することを可能にする。タスク間の類似性をより正確に定量化するため、データセットと検知モデルの双方に特有のOOD特性を捉える言語モデルベースの埋め込みを導入する。11のOOD検知モデルの中から選択する24通りのユニークなテストデータセットペアを用いた広範な実験を通じて、MetaOODが既存手法を大幅に上回り、ごくわずかな時間オーバーヘッドしか生じないことを実証する。Wilcoxon統計検定によって検証された結果は、MetaOODが確立されたOOD検知器や高度な教師なし選択手法を含む11の多様なベースライン群を上回ることを示している。",
+    "nextReads": [
+      {
+        "label": "MetaOD: Automated Outlier Detection Model Selection (2021)",
+        "id": "2009.04395"
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": "2210.07242"
+      },
+      {
+        "label": "Elect: Toward Unsupervised Outlier Model Selection (2023)",
+        "id": null
+      }
+    ]
+  }
+}

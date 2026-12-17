@@ -1,0 +1,279 @@
+{
+  "2505.01892v5": {
+    "titleJa": "DiTOX：ONNXオプティマイザにおける故障検出および局在化",
+    "domain": "structured",
+    "setting": null,
+    "task": "故障検出",
+    "taskEn": "Fault Detection",
+    "proposedMethod": "DiTOX",
+    "datasets": [
+      "ONNX Model Hub"
+    ],
+    "what": "機械学習モデルの計算グラフ最適化に広く使われるONNX Optimizerの正しさ保持を体系検証するため、差動テスト（differential testing）による最適化故障の検出と責任パスの反復的局在化を自動で行うフレームワークDiTOXを提案している。",
+    "whatEn": "This paper presents DiTOX, an automated differential testing and fault localization framework that detects crashes, invalid outputs, and behavioral discrepancies in the ONNX Optimizer and isolates the faulty optimization passes.",
+    "novel": "著者は、普及していながら体系的検証が欠けていたONNX Optimizerに対し、元モデルと最適化モデルの出力差分から異常を検出した上で反復的・細粒度解析により原因となる最適化パスを特定する差動テスト＆故障局在化枠組みDiTOXを提案し、14個の未知不具合を含む15個の不具合を発見した点を主張している。",
+    "novelEn": "The authors claim novelty in building an automated differential testing and fine-grained pass-isolation framework for AI graph optimizers, uncovering 15 bugs (14 previously unknown) across 9 optimization passes in ONNX Optimizer.",
+    "method": "ONNXモデルのコーパスに対して最適化パスを適用し、元モデルと最適化済みモデル双方をユーザー定義入力で実行して挙動の乖離や最適化失敗を差動テストで検出した上で、乖離が観測された際は反復的な細粒度解析によって原因となった最適化パスを分離・特定する。",
+    "methodEn": "DiTOX runs original and optimized ONNX models on user-defined inputs to detect crashes or output discrepancies via differential testing, then iteratively isolates the responsible optimization pass.",
+    "validation": "ONNX Model Hubから収集した画像・言語タスクの130モデルで評価した結果、デフォルト設定で9.2%がクラッシュまたは無効モデル生成を起こし、分類モデルの30%、物体検出・セグメンテーションモデルの16.6%で出力乖離が発生（テキストモデルは概ね頑健）することを発見し、47最適化パス中9パスと基盤に影響する計15件（うち未知14件）の問題を特定・開発者へ報告した。",
+    "validationEn": "Evaluated on 130 ONNX Model Hub models, DiTOX found 9.2% crashed or produced invalid models, with output discrepancies in 30% of classification and 16.6% of detection/segmentation models, uncovering 15 issues (14 previously unknown) across 9 of 47 passes.",
+    "discussion": "アブストラクトには具体的な制約事項、使用したユーザー定義入力の生成方式や出力乖離判定の数値閾値、ならびに他のAIコンパイラ最適化器（TVM・TensorRT等）での実験検証についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, input-generation strategies, numerical discrepancy thresholds, or empirical evaluations on non-ONNX compiler optimizers.",
+    "abstractJa": "公式ONNXリポジトリの一部でありグラフレベルのモデル最適化に広く採用されているONNX Optimizerは、ONNXモデルを最適化するためにデフォルトで使用されている。その人気にもかかわらず、モデルの正しさを保持する能力は体系的に評価されてこなかった。我々は、差動テスト（differential testing）、故障局在化、および他のコンパイラ最適化器にも一般化可能な評価技術を用いてONNX Optimizerの正しさを包括的に評価する自動化フレームワーク、DiTOXを提示する。DiTOXはONNXモデルのコーパスに対して最適化パスを適用し、ユーザー定義の入力上で元モデルおよび最適化済みモデルの双方を実行して、挙動の乖離またはオプティマイザの失敗を検出する。乖離が観測された場合、DiTOXは反復的で細粒度の解析を通じて原因となる最適化パスを分離・特定する。我々は視覚および言語タスクにまたがるONNX Model Hubの130モデル上でDiTOXを評価した。その結果、デフォルト設定においてモデルインスタンスの9.2%がオプティマイザをクラッシュさせるか無効なモデルを生成することが判明した。さらに、分類モデルの30%および物体検出・セグメンテーションモデルの16.6%で出力の乖離が発生した一方、テキストベースモデルは概ね頑健であった。全体としてDiTOXは、47個の最適化パスのうち9個およびオプティマイザ基盤に影響を及ぼす15件の問題（うち14件は既知でなかった未知の問題）を発見した。すべての問題はONNX Optimizerの開発者に報告された。我々の結果は、DiTOXがAIモデルオプティマイザを検証するためのシンプルかつ効果的なアプローチを提供し、ONNX以外にも容易に拡張可能であることを実証している。",
+    "nextReads": [
+      {
+        "label": "Differential Testing of Deep Learning Compilers: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "NNSmith: Generating Diverse and Valid Test Cases for Deep Learning Compilers (2023)",
+        "id": "2207.13066"
+      },
+      {
+        "label": "A Comprehensive Study on Bugs in Deep Learning Compilers (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2505.01783v2": {
+    "titleJa": "予測支援データ獲得を伴うオンライン共形異常検知",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "C-PP-COAD",
+    "datasets": [],
+    "what": "仮定フリーな偽発見率（FDR）保証を持つ従来のオンライン共形異常検知が大量の実世界校正データストリームを連続的に要する制約に対し、合成校正データと文脈認識型の実データ獲得を併用しつつ厳密なFDR保証を保つ枠組みC-PP-COADを提案している。",
+    "whatEn": "This paper proposes Context-aware Prediction-Powered Conformal Online Anomaly Detection (C-PP-COAD), combining synthetic calibration data with adaptive context-aware real data acquisition to preserve assumption-free FDR control while reducing real calibration requirements.",
+    "novel": "著者は、任意の既存異常検知スコアをラップして能動的共形p値統計量を構成する際、データ不足を補う合成校正データと文脈情報に基づき適応的に獲得した実校正データを統合することで、仮定フリーの厳密な偽発見率（FDR）制御保証を損なわず実データ依存度を大幅に削減した点を主張している。",
+    "novelEn": "The authors claim novelty in leveraging synthetic calibration data alongside context-aware adaptive acquisition of real calibration samples to compute active conformal p-values with formal assumption-free FDR guarantees.",
+    "method": "既存の任意の教師ありまたは教師なし異常検知手法をラップし、任意の異常スコアから能動的な共形p値統計量を構成してオンライン検定を行う枠組みC-PP-COADにおいて、データ不足緩和のための合成校正データと文脈情報に応じて適応的に統合する実世界校正データを組み合わせることで形式的FDR制御を維持する。",
+    "methodEn": "Wrapping any existing anomaly detector, C-PP-COAD constructs active conformal p-values for online FDR-controlled testing by blending synthetic calibration samples with adaptively acquired real calibration data guided by contextual cues.",
+    "validation": "甲状腺機能異常検知、O-RAN競合検知、5Gネットワーク侵入検知、およびO-RAN UEスループット劣化検知を含む合成・実世界データセットでの実験により、保証されたFDR制御を損なうことなく実校正データへの依存度を大幅に削減できたと報告している。",
+    "validationEn": "Experiments on synthetic and real-world datasets (thyroid dysfunction, O-RAN conflict detection, 5G network intrusion, and O-RAN UE throughput degradation) show substantial reduction in real calibration data dependency while preserving guaranteed FDR control.",
+    "discussion": "アブストラクトには具体的な制約事項、合成校正データの具体的な生成手法や品質条件、実データ獲得予算（ラベリング予算）に対する検出力（power）のトレードオフ数値、および対象データセットの詳細名称・規模についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the synthetic data generation process, exact statistical power versus real-data acquisition budget curves, or dataset sizes.",
+    "abstractJa": "オンライン異常検知は、サイバーセキュリティ、ヘルスケア、産業監視、および電気通信などの分野において不可欠であり、期待される挙動からの逸脱を迅速に特定することで重大な故障やセキュリティ侵害を未然に防ぐことができる。教師ありまたは教師なし学習に基づく数多くの異常スコアリング手法が提案されているものの、偽発見率（FDR）に対する仮定フリー（assumption-free）な保証を提供できる既存アプローチは、実世界校正データの連続的なストリームに依存するものだけであった。この限界に対処するため、我々はデータ不足を緩和するために合成校正データを戦略的に活用しつつ文脈情報に基づいて実データを適応的に統合する、新規の原理的フレームワークである文脈認識型予測支援共形オンライン異常検知（context-aware prediction-powered conformal online anomaly detection: C-PP-COAD）を導入する。C-PP-COADは既存のあらゆる異常検知手法をラップし、与えられた任意の異常スコアを活用して能動的な共形p値統計量（active conformal p-value statistics）を構築する。これらの統計量は、形式的なFDR制御を伴うオンライン検定を支援し、時間経過にわたって厳密で信頼性の高い異常検知性能を維持する。甲状腺機能異常検知、O-RAN競合検知、5Gネットワーク侵入検知、およびO-RAN UEスループット劣化検知を含む合成および実世界データセット双方で実施された実験は、C-PP-COADが保証されたFDR制御を損なうことなく実校正データへの依存度を大幅に削減することを実証している。",
+    "nextReads": [
+      {
+        "label": "Testing for Outliers with Conformal p-values (2022)",
+        "id": "2104.08279"
+      },
+      {
+        "label": "Prediction-Powered Inference (2023)",
+        "id": "2301.09633"
+      },
+      {
+        "label": "Conformal Prediction with Cellwise Outliers: A Detect-then-Impute Approach (2025)",
+        "id": "2505.04986"
+      }
+    ]
+  },
+  "2505.01488v1": {
+    "titleJa": "交通流からのサイバー攻撃識別のための説明可能な機械学習",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ネットワーク層防御へのアクセスが難しい交通機関向けに、仮想交通網でサイバー攻撃を模擬した交通流データのみに依拠する深層学習異常検知システムと説明可能AI（XAI）解析を構築し、信号侵害指標と誤分類要因を解明している。",
+    "whatEn": "This paper builds an explainable deep learning anomaly detection system relying solely on traffic flow data simulated in a virtualized traffic network to detect cyberattacks on traffic management systems and diagnose misclassification causes via XAI.",
+    "novel": "著者は、ネットワークパケット等を用いず交通流データ（Longest Stop DurationやTotal Jam Distanceが侵害の主要指標となる）のみでサイバー攻撃を検知する深層異常検知系にXAI解析を組み合わせ、回復期の遷移データ不整合と低交通量時のステルス攻撃という2つの課題を特定した点を主張している。",
+    "novelEn": "The authors demonstrate cyberattack detection using only traffic-flow telemetry—identifying Longest Stop Duration and Total Jam Distance as primary indicators via XAI—and pinpoint transition-phase label inconsistency and low-traffic stealth evasion as key bottlenecks.",
+    "method": "仮想化交通ネットワーク上の半現実的環境でサイバー攻撃をシミュレーションして交通流データを生成し、深層学習ベース異常検知システムを開発するとともに、説明可能AI（XAI）技術を適用して重要判断要因を特定し誤分類エラーの診断を行う。",
+    "methodEn": "Cyberattacks are simulated in a semi-realistic virtualized traffic network to extract traffic flow features, train a deep learning anomaly detector, and apply XAI techniques to identify key indicators and diagnose misclassifications.",
+    "validation": "仮想化交通ネットワークでの実験により、最長停止時間（Longest Stop Duration）と総渋滞距離（Total Jam Distance）が侵害された信号の主要指標であることを示し、また誤分類要因の解析から遷移期データ不整合と低交通量下でのステルス攻撃の課題を明らかにしたと報告している。",
+    "validationEn": "Simulations identify Longest Stop Duration and Total Jam Distance as key compromised-signal indicators, while XAI error diagnosis uncovers recovery-phase transition inconsistencies and stealth-attack misses under low traffic.",
+    "discussion": "アブストラクト自身が、回復期トラフィックの誤ラベリングによる「遷移データ不整合（transitional data inconsistencies）」および「低交通条件下でのステルス攻撃が見逃されるモデル限界」の2つを明示的な制約事項として報告している（具体的な検知精度やF1の数値は未記載）。",
+    "discussionEn": "The abstract explicitly highlights two core limitations: transitional data inconsistencies caused by mislabeled recovery-phase traffic, and stealth attacks evading detection under low-traffic conditions; exact numerical accuracy metrics are omitted.",
+    "abstractJa": "交通管理システムの自動化が進むにつれ、これらのシステムはサイバー攻撃の主要な標的となり、都市のモビリティと公共の安全を混乱させる恐れが高まっている。交通機関にとっては従来のネットワーク層防御を利用できないことが多く、交通流データのみに依存する機械学習ベースのアプローチが必要とされている。本研究では、混乱パターンを解析するために仮想化された交通ネットワークを用いて、半現実的な環境でサイバー攻撃をシミュレートする。深層学習ベースの異常検知システムを開発し、最長停止時間（Longest Stop Duration）および総渋滞距離（Total Jam Distance）が侵害された信号の主要な指標であることを実証する。解釈可能性を高めるため説明可能AI（XAI）技術を適用し、重要な決定要因を特定するとともに誤分類エラーを診断した。我々の分析は2つの主要な課題を明らかにしている。すなわち、誤ってラベリングされた回復期トラフィックがモデルを誤誘導する「遷移データの不整合」と、低交通量条件下におけるステルス攻撃が検知を回避する「モデルの限界」である。本研究はAI駆動型の交通セキュリティを強化し、スマート交通システムにおける検知精度と信頼性の双方を向上させるものである。",
+    "nextReads": [
+      {
+        "label": "Cybersecurity of Intelligent Transportation Systems: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Lane-Wise Highway Anomaly Detection (2025)",
+        "id": "2505.02613"
+      },
+      {
+        "label": "Explainable AI for Anomaly Detection in Smart Mobility Systems (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2505.01328v1": {
+    "titleJa": "制約付きネットワーク敵対的攻撃：妥当性、頑健性、および転移性",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "IoT等のネットワーク侵入検知システム（NIDS）に対する従来の敵対的攻撃評価が数値・カテゴリ限界などのドメイン固有制約に違反して最大80.3%もの無効（非現実的）サンプルを生成し脆弱性を過大評価している問題を明らかにし、妥当性とモデル間転移性を検証している。",
+    "whatEn": "This study exposes that existing adversarial evasion evaluations on IoT Network Intrusion Detection Systems (NIDS) violate domain-specific numerical and categorical constraints—making up to 80.3% of adversarial samples invalid—and analyzes valid attack transferability across MLP, CNN, and LSTM.",
+    "novel": "著者は、既存の敵対的攻撃手法がIoT・ネットワークトラフィック固有のドメイン制約に違反して最大80.3%の無効例を生み実環境での脆弱性を誇張している点を暴いたこと、およびCNNやLSTMのような複雑モデルより単純なMLPサロゲートモデルの方がより多くの妥当な敵対的サンプルを生成し他モデルへ転移することを示した点を主張している。",
+    "novelEn": "The authors claim novelty in quantifying that up to 80.3% of unconstrained NIDS adversarial examples are invalid in practice, and proving that simpler MLP surrogates yield more valid and transferable adversarial examples than CNNs and LSTMs.",
+    "method": "IoTおよびネットワークトラフィック固有の数値・カテゴリ制約に対する既存敵対的攻撃の違反率を検証した上で、MLP・CNN・LSTM等のモデルをサロゲートとして制約遵守型の敵対的サンプル生成とIoT向けML/DLモデル間での転移性を評価する。",
+    "methodEn": "Adversarial perturbations for NIDS are audited against IoT network-traffic numerical and categorical domain constraints, comparing MLP, CNN, and LSTM surrogate models for valid adversarial generation and cross-model transferability.",
+    "validation": "実験により、既存手法が生成する敵対的サンプルの最大80.3%がドメイン制約違反で実環境では無効であること、および単純なMLPサロゲートの方が複雑なCNNやLSTMよりも妥当な敵対的サンプルを多く生成し他のIoT用ML/DLモデルへ転移することを実証したと報告している。",
+    "validationEn": "Results show up to 80.3% of standard NIDS adversarial examples violate domain constraints, while simpler MLP surrogates produce more valid attacks that transfer across IoT ML/DL architectures than CNNs or LSTMs.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用したIoTネットワーク侵入データセット名（CICIoT・NSL-KDD・BoT-IoT等）、および個別の攻撃アルゴリズム名（FGSM・PGD等）や攻撃成功率の定量数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific IoT/NIDS benchmark datasets evaluated, the exact adversarial attack algorithms tested, or numerical attack success rates.",
+    "abstractJa": "機械学習はネットワーク侵入検知システム（NIDS）、特にデバイスが大量のデータを生成しサイバー脅威を受けやすいIoT環境において大きく進展しているものの、これらのモデルは依然として敵対的攻撃に対して脆弱である。我々の研究は、既存の敵対的攻撃手法における重大な欠陥、すなわちIoTおよびネットワークトラフィックに内在する数値的・カテゴリ的制限などのドメイン固有制約の頻繁な違反を明らかにする。これにより、敵対的サンプルの最大80.3%が無効なものとなり、実世界の脆弱性を著しく過大評価することにつながる。これらの無効なサンプルはモデルを欺く上では効果的であるものの、実用的なIoT展開において実現可能な攻撃を表すものではない。結果として、これらの結果に依存することは防御のための資源配分を誤らせ、敵対的操作に対するIoT対応NIDSモデルの脆弱性認識を膨らませる可能性がある。さらに、多層パーセプトロン（MLP）のようなより単純なサロゲートモデルが、CNNやLSTMといった複雑なアーキテクチャと比較してより多くの妥当な敵対的サンプルを生成することを実証する。MLPをサロゲートとして用い、IoT文脈で一般的に使用される他のML/DLモデルへの敵対的深刻度の転移性（transferability）を解析する。本研究は、セキュリティが重要なIoTおよびネットワーク応用向けに頑健なML/DLモデルを評価・設計する際に、ドメイン制約とモデルアーキテクチャの双方を考慮することの重要性を強調している。",
+    "nextReads": [
+      {
+        "label": "A Defensive Framework Against Adversarial Attacks on Machine Learning-Based Network Intrusion Detection Systems (2025)",
+        "id": "2502.15561"
+      },
+      {
+        "label": "Constrained Adversarial Attacks in Tabular and Network Domains: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Evaluating Realistic Adversarial Evasion Attacks on Network Intrusion Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2505.01476v4": {
+    "titleJa": "CostFilter-AD：マッチングコストフィルタリングによる異常検知の強化",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "CostFilter-AD",
+    "datasets": [
+      "MVTec-AD",
+      "VisA"
+    ],
+    "what": "再構成ベースや埋め込みベースの教師なし視覚異常検知（UAD）における不正確な画像・特徴マッチングに起因する局在化性能の低下を改善するため、深度・フロー推定のコストフィルタリングをUADへ導入した汎用後処理プラグインCostFilter-ADを提案している。",
+    "whatEn": "This paper proposes CostFilter-AD, a generic post-processing plug-in for unsupervised visual anomaly detection that builds a spatial matching cost volume between query and normal samples and refines it via an attention-guided cost volume filtering network.",
+    "novel": "著者は、従来見過ごされていた異常スコア導出時のマッチング誤差に対し、古典的な深度推定・オプティカルフロー推定から「コストフィルタリング（cost filtering）」の概念をUADへ導入し、入力観測をアテンションクエリとして複数特徴層にわたりマッチングコストボリュームをフィルタリングする汎用プラグインを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in adapting cost-volume filtering from depth and optical-flow matching to UAD—constructing a matching cost volume and filtering it via a multi-layer attention-guided network—as a plug-in compatible with both reconstruction and embedding detectors.",
+    "method": "入力画像と正常サンプル間の潜在マッチを符号化する2空間次元＋1マッチング次元のマッチングコストボリュームを構築した上で、複数特徴層にわたるアテンションクエリとして入力観測を用い、エッジ構造を保ちながらマッチング雑音を抑えて微細な異常を捉えるコストボリュームフィルタリングネットワークを適用する（再構成型・埋め込み型双方に統合可能）。",
+    "methodEn": "CostFilter-AD builds a matching cost volume (two spatial dimensions plus one matching dimension) between the input and normal references, then refines it with a cost volume filtering network guided by input observations as attention queries across multiple feature layers.",
+    "validation": "MVTec-ADおよびVisAベンチマーク上の広範な実験により、シングルクラスおよびマルチクラスUADタスクの双方で再構成型・埋め込み型双方の手法に対する汎用的な性能向上を検証したと報告している（コード・モデル公開予定）。",
+    "validationEn": "Extensive experiments on MVTec-AD and VisA validate CostFilter-AD's generic improvements across both single-class and multi-class UAD tasks for reconstruction- and embedding-based backbones, with code and models planned on GitHub.",
+    "discussion": "アブストラクトには具体的な制約事項、併用した具体的な再構成型・埋め込み型ベースライン手法名、画像・ピクセルAUROCやPROの定量向上数値、およびコストボリューム構築とフィルタリングに伴う追加メモリ・推論遅延についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific reconstruction/embedding baselines tested, exact AUROC/PRO gains, or extra memory and inference latency from cost-volume filtering.",
+    "abstractJa": "教師なし異常検知（UAD）は、正常サンプルに対する入力画像の異常マスクを局在化することを目指す。正常な対照画像を再構成する手法（再構成ベース）であれ、画像特徴埋め込み空間を学習する手法（埋め込みベース）であれ、既存アプローチは根本的に異常スコアを導出するために画像レベルまたは特徴レベルのマッチングに依存している。しばしば、このようなマッチングプロセスは不正確でありながら見過ごされており、最適とは言えない検知につながっている。この問題に対処するため、我々は深度推定やフロー推定といった古典的マッチングタスクから借りてきたコストフィルタリング（cost filtering）の概念をUAD問題へと導入する。我々はこのアプローチを{\\em CostFilter-AD}と呼ぶ。具体的には、まず入力と正常サンプルとの間に、2つの空間次元と潜在的マッチを符号化する1つのマッチング次元から構成されるマッチングコストボリューム（matching cost volume）を構築する。これを精緻化するため、複数の特徴層にわたるアテンションクエリとして入力観測によって誘導され、エッジ構造を保持して微細な異常を捉えつつマッチング雑音を効果的に抑制するコストボリュームフィルタリングネットワークを提案する。汎用的な後処理プラグインとして設計されたCostFilter-ADは、再構成ベース手法および埋め込みベース手法のいずれとも統合することができる。MVTec-ADおよびVisAベンチマークにおける広範な実験は、シングルクラスおよびマルチクラスUADタスクの双方におけるCostFilter-ADの汎用的な利点を検証している。コードおよびモデルは https://github.com/ZHE-SAPI/CostFilter-AD で公開される予定である。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2021)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "UniAD: A Unified Model for Multi-class Anomaly Detection (2022)",
+        "id": "2206.03687"
+      },
+      {
+        "label": "Learning Multi-view Multi-class Anomaly Detection (MVMCAD) (2025)",
+        "id": "2504.21294"
+      }
+    ]
+  },
+  "2505.01186v1": {
+    "titleJa": "車載ネットワークにおけるセキュアなクラスタベース階層型連合学習",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "高い移動性と異種性を持つ車載ネットワークの階層型連合学習（HFL）を狙うガウス雑音攻撃・勾配上昇攻撃や協調攻撃に対抗するため、動的車両選択・Zスコアと適応閾値コサイン類似度による更新異常検知・重み付き勾配平均・クラスタ間整合検査を統合した多層防御枠組みを提案している。",
+    "whatEn": "This paper proposes a multi-level defense framework for cluster-based Hierarchical Federated Learning (HFL) in vehicular networks combining vehicle reliability selection, Z-score and adaptive cosine-similarity anomaly detection on model updates, weighted averaging, and cross-cluster consistency checks.",
+    "novel": "著者は、個別車両の履歴精度に基づく動的適応閾値を用いたコサイン類似度とZスコアの併用によるモデル更新の統計的外れ値・方向逸脱の同時検知に加え、信頼度重み付き勾配平均および複数侵害クラスタ間の協調攻撃を見抜くクラスタ間整合性検査を多層統合した点を主張している。",
+    "novelEn": "The authors claim novelty in pairing Z-score and accuracy-adaptive cosine-similarity update anomaly detection with reliability-weighted gradient averaging and cross-cluster consistency checks to thwart coordinated Byzantine vehicle attacks.",
+    "method": "クラスタベース階層型連合学習（HFL）において、（1）履歴精度・貢献頻度・異常記録から車両信頼度を評価して動的選択を行い、（2）モデル更新に対するZスコア解析と各車両の履歴精度に応じた動的適応閾値付きコサイン類似度解析で統計的・方向的異常を検知し、（3）信頼度に応じた重み付き勾配平均および（4）複数クラスタ協調攻撃を検知するクラスタ間整合性検査を実施する。",
+    "methodEn": "The framework scores vehicle reliability, applies Z-score and history-adaptive cosine-similarity checks on model updates to filter statistical and directional outliers, weights gradients by trustworthiness, and verifies cross-cluster consistency.",
+    "validation": "1ホップおよび3ホップ双方の車載ネットワークトポロジにおけるシミュレーション結果により、既存ベンチマーク手法と比較して収束時間を大幅に短縮できることを示したと報告している。",
+    "validationEn": "Simulations across both 1-hop and 3-hop topologies demonstrate significantly reduced convergence time compared to benchmark methods under Gaussian noise and gradient ascent attacks.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した連合学習データセット名とローカルタスクモデル、テストした悪意ある車両比率、最終モデル精度・攻撃検知FPR/TPRの定量数値、および動的車両移動によるクラスタ再構成オーバーヘッドについての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the benchmark datasets or tasks used, malicious vehicle ratios, quantitative model accuracy or attack-detection metrics, or cluster-reconfiguration overhead under high mobility.",
+    "abstractJa": "階層型連合学習（HFL）は近年、限られた通信資源、高い車両移動性、およびデータの異種性といった課題に対処し、車載ネットワークにおける知的判断のための有望なソリューションとして台頭している。しかし、HFLは敵対的かつ信頼できない車両に対して依然として脆弱であり、それらの誤解を招く更新はグローバルモデルの整合性と収束を大きく損なう可能性がある。これらの課題に対処するため、我々はガウス雑音攻撃および勾配上昇（gradient ascent）攻撃に対抗するよう特別に設計された、クラスタベースHFLアーキテクチャ内の動的車両選択と頑健な異常検知を統合した新規防御フレームワークを提案する。本フレームワークは、履歴精度、貢献頻度、および異常記録を評価することにより各車両の包括的な信頼性評価を行う。異常検知はモデル更新に対するZスコア解析とコサイン類似度解析を組み合わせて、モデル更新における統計的外れ値と方向性逸脱の双方を特定する。検知をさらに精緻化するため、各車両の履歴精度に基づいて閾値を動的に調整する適応閾値機構をコサイン類似度指標に組み込み、一貫して高性能な車両に対してより厳格な基準を課す。さらに、より信頼できる車両からの勾配更新により高い重みを割り当てる重み付き勾配平均機構が実装されている。協調攻撃を防御するため、複数の侵害されたクラスタが協調して誤解を招く更新を行う協働攻撃を特定するクラスタ間整合性検査が適用される。これらが一体となって、悪意ある貢献を効果的に除外する多層防御戦略を形成している。シミュレーション結果は、提案アルゴリズムが1ホップおよび3ホップ双方のトポロジにおいてベンチマーク手法と比較して収束時間を大幅に短縮することを示している。",
+    "nextReads": [
+      {
+        "label": "TrustChain: A Blockchain Framework for Auditing and Verifying Aggregators in Decentralized Federated Learning (2025)",
+        "id": "2502.16406"
+      },
+      {
+        "label": "Byzantine-Robust Federated Learning in Vehicular Networks: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "FLTrust: Byzantine-robust Federated Learning via Trust Bootstrapping (2021)",
+        "id": "2012.13995"
+      }
+    ]
+  },
+  "2505.01012v3": {
+    "titleJa": "頑健な異常検知のための量子サポートベクター回帰",
+    "domain": "general",
+    "setting": "semi_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "QSVR",
+    "datasets": [],
+    "what": "量子機械学習（QML）の実用性と耐性を検証するため、IBM量子ハードウェア上で11個のデータセットを用いた量子サポートベクター回帰（QSVR）による異常検知の包括的ベンチマークを実施し、NISQ特有の各種量子ノイズおよび敵対的攻撃に対する頑健性を明らかにしている。",
+    "whatEn": "This study benchmarks Quantum Support Vector Regression (QSVR) for anomaly detection across 11 datasets on IBM quantum hardware, analyzing its classification performance, sensitivity to different NISQ noise channels, and vulnerability to adversarial attacks.",
+    "novel": "著者は、11データセットを用いたIBM量子実機上でのQSVR包括ベンチマークを実施して2つのデータセットでは無雑音シミュレーションを上回る性能を示した点、6種のNISQ量子ノイズ（脱分極・位相減衰等 vs 振幅減衰・較正誤差）ごとの影響差を解明した点、および量子敵対的機械学習におけるQSVRの脆弱性（量子雑音や敵対的学習でも改善しない）を実証した点を主張している。",
+    "novelEn": "The authors claim novelty in benchmarking QSVR on IBM quantum hardware across 11 datasets, characterizing differential robustness across six NISQ noise models, and exposing QSVR's high vulnerability to adversarial attacks even with quantum noise or adversarial training.",
+    "method": "半教師あり異常検知（semisupervised AD）設定の量子サポートベクター回帰（QSVR）を対象に、11個のデータセットを用いてIBM量子ハードウェア上で分類性能を評価するとともに、脱分極・位相減衰・位相反転・ビット反転・振幅減衰・誤較正といった量子ノイズの影響および敵対的攻撃・敵対的学習に対する挙動を調査する。",
+    "methodEn": "QSVR for semisupervised anomaly detection is evaluated across 11 datasets on IBM quantum hardware under both real hardware noise and simulated NISQ noise channels (depolarizing, phase/amplitude damping, bit/phase flip, miscalibration), as well as adversarial evasion and adversarial training.",
+    "validation": "11データセットの実験でQSVRが高い分類性能を示し、うち2データセットでは雑音なしシミュレーションを上回った一方、脱分極・位相減衰・位相反転・ビット反転ノイズには頑健だが振幅減衰と誤較正ノイズで性能が大きく損なわれること、さらに敵対的攻撃に極めて脆弱で量子ノイズも敵対的学習も頑健性を改善しないことを実証したと報告している。",
+    "validationEn": "Across 11 datasets on IBM quantum hardware, QSVR achieves strong performance (beating noiseless simulation on 2 datasets), resists depolarizing, phase damping, phase-flip, and bit-flip noise, degrades under amplitude damping and miscalibration, and remains highly vulnerable to adversarial attacks.",
+    "discussion": "アブストラクト自身が、QSVRは振幅減衰および較正誤差ノイズに対して脆弱であり、また敵対的攻撃に対しても極めて脆弱であって量子ノイズや敵対的学習によっても防御力が改善しないという明確な限界を報告している（11データセットの具体名や正常・異常サンプル構成の詳細は未記載）。",
+    "discussionEn": "The abstract explicitly reports QSVR's vulnerability to amplitude damping, miscalibration noise, and adversarial attacks (unmitigated by quantum noise or adversarial training), while omitting the 11 dataset names and exact normal/anomaly training label split.",
+    "abstractJa": "異常検知（AD）はデータ解析、特にITセキュリティの領域において極めて重要である。本研究では、ノイズおよび敵対的攻撃に対する頑健性に特に焦点を当てて、ADへの量子機械学習（Quantum Machine Learning）適用の可能性を探求する。我々は半教師ありAD（semisupervised AD）のための量子サポートベクター回帰（Quantum Support Vector Regression: QSVR）に関する先行研究を基盤とし、11個のデータセットを用いてIBM量子ハードウェア上での包括的なベンチマークを実施する。我々の結果は、QSVRが強力な分類性能を達成し、これらデータセットのうち2つにおいては雑音なしのシミュレーションを凌駕することさえあることを実証している。さらに、NISQ時代において不可避である量子ノイズがQSVRの性能に及ぼす影響を調査する。我々の知見は、モデルが脱分極（depolarizing）、位相減衰（phase damping）、位相反転（phase flip）、およびビット反転（bit flip）ノイズに対しては頑健性を示す一方、振幅減衰（amplitude damping）および誤較正（miscalibration）ノイズはより破壊的であることを明らかにした。最後に、量子敵対的機械学習（Quantum Adversarial Machine Learning）の領域を探求し、QSVRが敵対的攻撃に対して極めて脆弱であり、量子ノイズも敵対的学習もそのような攻撃に対するモデルの頑健性を向上させないことを実証している。",
+    "nextReads": [
+      {
+        "label": "Quantum Support Vector Regression for Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "QFDNN: A Resource-Efficient Variational Quantum Feature Deep Neural Networks (2025)",
+        "id": "2504.19632"
+      },
+      {
+        "label": "Quantum Adversarial Machine Learning: Robustness and Vulnerabilities (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2505.06256v2": {
+    "titleJa": "SpectrumFM：インテリジェント・スペクトル管理のための基盤モデル",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "SpectrumFM",
+    "datasets": [],
+    "what": "複雑・動的な無線スペクトル環境において認識精度・収束速度・汎化性に限界がある従来の小規模モデルを克服するため、大規模IQデータ上の2種の自己教師あり事前学習タスクとPEFTにより変調分類・無線技術分類・スペクトルセンシング・異常検知（AD）を統合的に解く基盤モデルSpectrumFMを提案している。",
+    "whatEn": "This paper proposes SpectrumFM, a CNN-plus-multi-head-attention foundation model pre-trained on large-scale I/Q signals via masked reconstruction and next-slot prediction, adapted via parameter-efficient fine-tuning to spectrum tasks including anomaly detection.",
+    "novel": "著者は、CNNとマルチヘッド自己注意機構の相乗効果を活用したエンコーダ構造、大規模な同相・直交（IQ）信号データに対するマスク再構成（masked reconstruction）と次スロット信号予測（next-slot signal prediction）という2つの新規自己教師あり事前学習タスク、およびパラメータ効率的ファインチューニング戦略を組み合わせたスペクトル基盤モデルSpectrumFMを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in SpectrumFM's CNN-attention hybrid encoder, dual self-supervised pre-training tasks (masked reconstruction and next-slot prediction) on large-scale I/Q data, and parameter-efficient fine-tuning across AMC, WTC, SS, and AD.",
+    "method": "CNNとマルチヘッド自己注意機構を統合したエンコーダを構築し、大規模IQ信号データに対する「マスク再構成」および「次スロット信号予測」の2つの自己教師あり学習タスクで事前学習した上で、パラメータ効率的ファインチューニング（PEFT）戦略により自動変調分類（AMC）、無線技術分類（WTC）、スペクトルセンシング（SS）、および異常検知（AD）の各下流タスクへ適応させる。",
+    "methodEn": "SpectrumFM pairs a CNN and multi-head self-attention encoder pre-trained with masked reconstruction and next-slot signal prediction on I/Q streams, followed by parameter-efficient fine-tuning for downstream AMC, WTC, spectrum sensing, and anomaly detection.",
+    "validation": "複数ベンチマークにわたる広範な実験で、従来手法に対してAMC正解率を最大12.1%、WTC正解率を9.3%改善し、-4 dB SNRにおけるSSでAUC 0.97を達成するとともに、異常検知（AD）性能を10%以上向上させ、フューショット効率と収束速度にも優れたと報告している。",
+    "validationEn": "Across multiple benchmarks, SpectrumFM boosts AMC accuracy by up to 12.1%, WTC accuracy by 9.3%, reaches 0.97 AUC in spectrum sensing at -4 dB SNR, and improves anomaly detection performance by over 10% alongside strong few-shot efficiency.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用した無線信号・異常検知データセットの名称、異常検知タスクで想定する脅威（ジャミング・不正送信等）の種類や絶対AUC・F1数値、ならびに基盤モデルのパラメータ規模・エッジ展開遅延についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark dataset names, the exact RF anomaly types or absolute AD metrics, or model parameter count and edge deployment latency.",
+    "abstractJa": "インテリジェントなスペクトル管理は、スペクトル効率を向上させ、スペクトル資源の安全な利用を達成するために極めて重要である。しかし、通常小規模なモデルに基づく既存のインテリジェント・スペクトル管理手法は、特に複雑で動的なスペクトル環境において、認識精度、収束速度、および汎化性において顕著な限界に苦しんでいる。これらの課題に対処するため、本論文はSpectrumFMと名付けた新規のスペクトル基盤モデルを提案し、スペクトル管理のための新たなパラダイムを確立する。SpectrumFMは、特徴抽出を強化し頑健な表現学習を可能にするために、畳み込みニューラルネットワーク（CNN）とマルチヘッド自己注意機構を相乗的に活用する革新的エンコーダアーキテクチャを特徴としている。本モデルは、包括的で転移可能なスペクトル表現を達成するため大規模な同相および直交（IQ）データを活用した、マスク再構成（masked reconstruction）および次スロット信号予測（next-slot signal prediction）という2つの新規自己教師あり学習タスクによって事前学習される。さらに、自動変調分類（AMC）、無線技術分類（WTC）、スペクトルセンシング（SS）、および異常検知（AD）を含む多様な下流スペクトル管理タスクへSpectrumFMを適応させるため、パラメータ効率的ファインチューニング戦略を提案する。広範な実験により、SpectrumFMは精度、頑健性、適応性、フューショット学習効率、および収束速度において優れた性能を達成し、複数ベンチマークにわたって従来手法を一貫して上回ることが実証された。具体的には、SpectrumFMはAMC正解率を最大12.1%、WTC正解率を9.3%向上させ、-4 dBの信号対雑音比（SNR）におけるSSで曲線下面積（AUC）0.97を達成し、そしてAD性能を10%以上強化している。",
+    "nextReads": [
+      {
+        "label": "Self-Supervised Learning for Wireless Spectrum Signal Representation and Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "MOMENT: A Family of Open Time-series Foundation Models (2024)",
+        "id": "2402.03885"
+      },
+      {
+        "label": "Radio Frequency Anomaly Detection Using Deep Learning: A Survey (2023)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "2410.06549v2": {
+    "titleJa": "DiffGAD：拡散モデルに基づく教師なしグラフ異常検知器",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "DiffGAD",
+    "datasets": [],
+    "what": "再構成中心の従来手法が識別的特徴を捉えにくいという課題に対し、拡散サンプリングとマルチスケール情報保持機構を潜在空間に導入した教師なしグラフ異常検知手法DiffGADを提案する。",
+    "whatEn": "This paper presents DiffGAD, a diffusion-based unsupervised graph anomaly detector that guides latent space learning with discriminative content via diffusion sampling and multi-scale content preservation.",
+    "novel": "著者らは、ラベルなしデータの潜在表現を再構成するだけの従来の教師なしグラフ異常検知に対し、拡散サンプリングによって識別的コンテンツを潜在空間へ注入しつつ異なるスケール間で有益な情報を保持する機構を導入することで、限られた時間・空間計算量で高い検知性能を実現したと主張している。",
+    "novelEn": "The authors claim that injecting discriminative content into the latent space via diffusion sampling while preserving multi-scale information overcomes the limitations of pure reconstruction-based unsupervised graph anomaly detectors at low time and space complexity.",
+    "method": "ラベルなしグラフデータの潜在空間学習において、拡散サンプリングを用いて識別的情報を潜在空間に付与するとともに、複数スケールの有益な情報を保持するコンテンツ保存機構を組み込んで異常を検知する。",
+    "methodEn": "DiffGAD employs a latent space learning paradigm that uses diffusion sampling to infuse discriminative content into latent representations and introduces a multi-scale content-preservation mechanism for anomaly detection.",
+    "validation": "6つの実世界大規模データセット上で多様な指標を用いた包括的評価を実施し、優れた性能を実証したと報告している。",
+    "validationEn": "Comprehensive evaluations across six real-world large-scale datasets using multiple metrics are reported to demonstrate exceptional performance.",
+    "discussion": "アブストラクトには使用した6つのデータセット名、比較ベースライン手法、具体的なAUROC／AUPRC数値、および拡散サンプリングに伴う計算コスト等の制約は記載されていない。",
+    "discussionEn": "The abstract does not list the six dataset names, baseline models, numerical scores, or explicit limitations such as diffusion sampling latency.",
+    "abstractJa": "グラフ異常検知（GAD）はネットワーク内の異常なエンティティを特定する上で極めて重要であり、様々な分野で大きな注目を集めている。ラベルなしデータの符号化された潜在表現を再構成に焦点を当てて復号する従来の教師なし手法は、重要な識別的コンテンツを捉え損ねることが多く、最適とは言えない異常検知につながっていた。これらの課題に対処するため、我々は拡散ベースのグラフ異常検知器（DiffGAD）を提示する。DiffGADの中核にあるのは、識別的コンテンツによって誘導することでその能力を強化するよう綿密に設計された新たな潜在空間学習パラダイムである。この革新的なアプローチは、拡散サンプリングを活用して識別的コンテンツを潜在空間に注入し、異なるスケールにわたって価値ある情報を保持するコンテンツ保存機構を導入することで、限られた時間および空間計算量で異常を識別する能力を大幅に向上させる。6つの実世界かつ大規模なデータセット上で多様な指標を用いて実施したDiffGADの包括的評価は、その優れた性能を実証した。",
+    "nextReads": [
+      {
+        "label": "CoLA: Anomaly Detection on Attributed Networks via Contrastive Self-Supervised Learning (2021)",
+        "id": "2103.00113"
+      },
+      {
+        "label": "BOND: Benchmarking Unsupervised Outlier Node Detection on Static Attributed Graphs (2022)",
+        "id": "2206.10071"
+      },
+      {
+        "label": "Denoising Diffusion Probabilistic Models (DDPM, 2020)",
+        "id": "2006.11239"
+      }
+    ]
+  },
+  "2410.06134v1": {
+    "titleJa": "分布外検知のための適応的ラベル平滑化",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "ALS",
+    "datasets": [],
+    "what": "通常のラベル平滑化（label smoothing）が最大確率やロジットを抑制して分布外検知（OOD検知）性能を悪化させる原因を分析し、正則化手法「適応的ラベル平滑化（ALS）」を提案する。",
+    "whatEn": "This paper analyzes why standard label smoothing degrades out-of-distribution (OOD) detection and proposes Adaptive Label Smoothing (ALS) to improve both ID classification and OOD separation.",
+    "novel": "著者らは、従来のラベル平滑化では目標確率が固定・制限されるため最大確率とロジットが小さくなりOOD検知が劣化することを指摘し、真でないクラス群には均等確率を課しつつ最大確率は固定・制限しないALSを提案することで、既知分類と未知識別の両立を実現したと主張している。",
+    "novelEn": "The authors claim that standard label smoothing suppresses maximal probabilities and logits due to fixed learning targets, and that ALS—pushing non-true classes to equal probabilities without capping the maximal probability—improves both known classification and unknown OOD discrimination.",
+    "method": "非正解クラスに対しては均一な確率を割り当てて抑制する一方、正解クラスの最大確率・ロジットには固定の上限を設けない正則化手法である適応的ラベル平滑化（ALS）を学習時に適用する。",
+    "methodEn": "ALS regularizes training by encouraging non-true classes to take uniform probabilities while leaving the maximal probability of the true class unconstrained.",
+    "validation": "2種類のバックボーンと6つのデータセットを用いた広範な実験により、ALSが既知サンプルの分類性能と明確なマージンでの未知サンプル識別（OOD検知）の双方に寄与することが示されたと報告している。",
+    "validationEn": "Extensive experiments across six datasets and two backbones report that ALS improves known-class classification and separates unknown OOD samples with clearer margins.",
+    "discussion": "アブストラクトには使用した6つのデータセット名やバックボーン名、具体的なAUROC／FPR95値、および制約事項の記載はない。",
+    "discussionEn": "The abstract does not name the six datasets or two backbones, report exact numerical gains, or state explicit limitations.",
+    "abstractJa": "既知クラスから未知クラスを識別することを目的とする分布外（OOD）検知は、近年ますます注目を集めている。そこでの主たる課題は学習過程において未知クラスのサンプルが利用できないことであり、有効な戦略の一つは既知クラスに対する性能を向上させることである。したがって、データ拡張やより長い学習などの有益な戦略を用いることはOOD検知を改善する手段となる。しかし、既知クラスの分類に有効な手法であるラベル平滑化（label smoothing）はOOD検知の性能を低下させ、この現象は十分に探究されていない。本論文ではまず、ラベル平滑化における制限され事前定義された学習ターゲットが、より小さな最大確率とロジットをもたらし、それがさらなるOOD検知性能の悪化につながることを分析する。この問題を緩和するため、適応的ラベル平滑化（adaptive label smoothing: ALS）と呼ぶ新たな正則化手法を提案する。その核心は、真でないクラス群を同じ確率を持つように押しやりつつ、最大確率は固定も制限もしない点にある。2つのバックボーンを用いた6つのデータセットでの広範な実験結果は、ALSが既知サンプルの分類と明確なマージンによる未知サンプルの識別の双方に寄与することを示唆している。コードは一般公開される予定である。",
+    "nextReads": [
+      {
+        "label": "When Does Label Smoothing Help? (2019)",
+        "id": "1906.02629"
+      },
+      {
+        "label": "Generalized ODIN: Detecting Out-of-distribution Image Without Learning from Out-of-distribution Data (2020)",
+        "id": "2002.11297"
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": "2210.07242"
+      }
+    ]
+  },
+  "2410.05900v2": {
+    "titleJa": "MTFL：監視映像における弱教師あり異常検知のためのマルチタイムスケール特徴学習",
+    "domain": "video",
+    "setting": "weakly_supervised",
+    "task": "異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "MTFL",
+    "datasets": [
+      "UCF-Crime",
+      "ShanghaiTech",
+      "XD-Violence",
+      "VADD"
+    ],
+    "what": "監視映像の異常イベント検知において微細な動きと長時間の文脈を同時に捉えるため、マルチタイムスケール特徴学習手法MTFLを提案し、さらに18クラス2,591本からなる拡張データセットVADDを構築する。",
+    "whatEn": "This paper proposes Multi-Timescale Feature Learning (MTFL) using a Video Swin Transformer over short, medium, and long temporal tubelets for weakly supervised surveillance video anomaly detection, and introduces the VADD dataset.",
+    "novel": "著者らは、短・中・長の複数時間スケールのtubeletからVideo Swin Transformerで時空間特徴を抽出するMTFLによりUCF-Crimeで最先端（89.78% AUC）を上回り、さらにUCF-Crimeを拡張して18クラス2,591本の現実的異常を網羅するデータセットVADDを構築したと主張している。",
+    "novelEn": "The authors claim that extracting Video Swin Transformer features over short, medium, and long temporal tubelets in MTFL outperforms prior state of the art on UCF-Crime (89.78% AUC), and they release VADD (2,591 videos across 18 classes) extending UCF-Crime.",
+    "method": "Video Swin Transformerを用い、短・中・長という可変時間スケールのtubeletから時空間映像特徴を抽出して異常特徴表現を強化するマルチタイムスケール特徴学習（MTFL）を弱教師あり設定で適用する。",
+    "methodEn": "MTFL extracts spatio-temporal video features using a Video Swin Transformer across short, medium, and long temporal tubelets to capture both fine-grained motion and multi-timescale context.",
+    "validation": "UCF-Crimeで89.78% AUC（既存最先端超え）、ShanghaiTechで95.32% AUC、XD-Violenceで84.57% APを達成したと報告している。",
+    "validationEn": "Experimental results report 89.78% AUC on UCF-Crime (surpassing prior SOTA), 95.32% AUC on ShanghaiTech, and 84.57% AP on XD-Violence.",
+    "discussion": "アブストラクトには、弱教師あり集約・MILモジュールの詳細や計算コスト（3スケールのtubelet処理による推論時間増加）、および新設VADDデータセット上での実験結果や制約事項は記載されていない。",
+    "discussionEn": "The abstract does not detail the weakly supervised MIL head, computational overhead of multi-timescale tubelets, or benchmark results on the newly constructed VADD dataset.",
+    "abstractJa": "異常イベントの検知は公共の安全に関連しており、微細な動き情報と可変の時間スケールにおける文脈的イベントとの組み合わせを必要とする。この目的のため、我々は異常特徴の表現を強化するマルチタイムスケール特徴学習（MTFL）手法を提案する。Video Swin Transformerを用いて時空間映像特徴を抽出するために、短・中・長の時間的tubelet（temporal tubelets）を採用する。実験結果は、MTFLがUCF-Crimeデータセットにおいて89.78%のAUCという異常検知性能を達成し、最先端手法を上回ることを実証している。さらに、ShanghaiTechでは95.32% AUC、XD-Violenceデータセットでは84.57% APと、最先端手法に対して補完的な性能を示す。加えて、より広範な異常の開発および評価のためにUCF-Crimeを拡張したデータセット、すなわち18クラス・2,591本の映像を含み現実的な異常を広範に網羅するVideo Anomaly Detection Dataset（VADD）を生成した。",
+    "nextReads": [
+      {
+        "label": "Real-World Anomaly Detection in Surveillance Videos (UCF-Crime, 2018)",
+        "id": "1801.04264"
+      },
+      {
+        "label": "Video Swin Transformer (2022)",
+        "id": "2106.13230"
+      },
+      {
+        "label": "Weakly-supervised Video Anomaly Detection with Robust Temporal Feature Magnitude Learning (RTFM, 2021)",
+        "id": "2101.10030"
+      }
+    ]
+  },
+  "2410.05889v1": {
+    "titleJa": "状態監視における深層学習に基づく故障識別",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Identification",
+    "proposedMethod": null,
+    "datasets": [
+      "CWRU"
+    ],
+    "what": "転がり軸受の振動ベース状態監視において、生の振動信号を2次元画像へ変換してCNNで故障の種類・サイズをリアルタイム識別し、識別精度と処理時間の関係を解析する。",
+    "whatEn": "This paper proposes a CNN-based approach for real-time rolling element bearing fault identification by encoding raw vibration signals into 2D images, analyzing the trade-off between accuracy and inference time on the CWRU dataset.",
+    "novel": "著者らは、従来の多くが精度のみを重視し故障識別時の推論時間を軽視してきた点に着目し、多様な2次元画像エンコーディング手法とCNNを組み合わせた上で、故障識別精度と処理時間の相互作用を体系的に分析したと主張している。",
+    "novelEn": "The authors focus on the often-overlooked inference latency in bearing fault identification, evaluating multiple 2D image encodings of raw vibration signals with a CNN to characterize the interplay between accuracy and processing time.",
+    "method": "生の振動信号を様々なエンコーディング手法を用いて2次元画像へと変換し、それを入力とする畳み込みニューラルネットワーク（CNN）によって複数カテゴリの軸受故障の種類およびサイズを分類する。",
+    "methodEn": "Raw vibration signals are converted into 2D images via multiple encoding techniques and fed into a CNN to classify bearing fault types and sizes while measuring processing time.",
+    "validation": "軸受故障ベンチマークCWRUデータセットを用いて学習・評価を行い、故障識別精度と処理時間の関係を分析したとしているが、アブストラクト内に具体的数値（精度・推論時間）は示されていない。",
+    "validationEn": "Trained and evaluated on the CWRU bearing failure dataset to analyze the accuracy-vs-processing-time trade-off, though exact accuracy and latency numbers are omitted from the abstract.",
+    "discussion": "アブストラクトには具体的なエンコーディング手法名・CNN構成、数値結果、およびCWRU以外の実機変動条件での汎化性に関する制約の記載はない。",
+    "discussionEn": "The abstract does not name the specific 2D encoding techniques, CNN architecture, quantitative metrics, or generalization limits beyond CWRU.",
+    "abstractJa": "振動ベースの状態監視技術は、転がり軸受の故障を特定するために一般的に用いられている。故障検知手順の精度と速度は、状態監視における重要な性能尺度である。遅延は、遠隔状態監視や時間制約の厳しい産業応用において特に重要となる。既存手法の多くが精度に焦点を当てる一方で、故障識別プロセスにおける推論時間にはほとんど注意が払われてこなかった。本論文では、転がり軸受におけるリアルタイム故障識別のための畳み込みニューラルネットワーク（CNN）ベースのアプローチを提示することでこのギャップに対処する。様々なエンコーディング手法を用いて生の振動信号を2次元画像に符号化し、これらをCNNに用いて複数カテゴリの軸受故障の種類とサイズを分類する。故障識別精度と処理時間の相互作用を分析する。学習および評価には、軸受故障データセットであるCWRUを用いる。",
+    "nextReads": [
+      {
+        "label": "Case Western Reserve University Bearing Data Center",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Machinery Fault Diagnosis Using 2D Vibration Representations",
+        "id": null
+      },
+      {
+        "label": "Exploring Sound vs Vibration for Robust Fault Detection on Rotating Machinery (2023)",
+        "id": "2312.10742v1"
+      }
+    ]
+  },
+  "2410.05687v2": {
+    "titleJa": "動的グラフにおける異常検知のための特徴量残差の極値モデリング",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "交通網の事故検知やサイバー攻撃検知に応用される動的グラフ列（temporal sequence of graphs）の異常検知において、グラフ特徴量の時系列残差を極値理論（EVT）でモデル化し偽陽性を抑制する手法を提案する。",
+    "whatEn": "This paper proposes an anomaly detection method for temporal sequences of graphs that models temporal dependencies across pertinent graph features via time series analysis and applies Extreme Value Theory to the residuals.",
+    "novel": "著者らは、高い偽陽性率やサイズ可変グラフ・非自明な時間ダイナミクスへの対応困難という既存動的グラフ異常検知の限界に対し、グラフ特徴量の時間依存性を時系列解析で除去した残差に極値理論（EVT）を適用することで、TensorSplatやLaplacian Anomaly Detectionを大幅に上回る精度と低偽陽性率を達成したと主張している。",
+    "novelEn": "The authors claim that extracting pertinent graph features, removing temporal dependencies via time series residual modeling, and classifying extremes with Extreme Value Theory handles variable-sized graphs and non-trivial dynamics while outperforming TensorSplat and Laplacian Anomaly Detection.",
+    "method": "多数の関連グラフ特徴量に対して時系列解析を行って時間的依存関係を明示的にモデル化し、残差を取ることで時間依存を除去した上で、残存する極端値を極値理論（EVT）によって頑健にモデル化・分類する。",
+    "methodEn": "Pertinent graph features are modeled over time via time series analysis to extract residuals free of temporal dependencies, and Extreme Value Theory is then applied to model and classify remaining extremes.",
+    "validation": "多様なグラフインスタンス群を用いた比較評価において、TensorSplatやLaplacian Anomaly Detectionと比較して著しく高い精度を達成したと報告している。",
+    "validationEn": "Comparative evaluations across multiple graph instances report considerably higher accuracy than TensorSplat and Laplacian Anomaly Detection.",
+    "discussion": "アブストラクトには具体的な評価データセット名、使用したグラフ特徴量・時系列モデル・極値分布の設計、具体的な数値指標や制約事項は記載されていない。",
+    "discussionEn": "The abstract does not specify dataset names, the exact graph features or time series models used, quantitative metrics, or explicit limitations.",
+    "abstractJa": "グラフの時系列における異常検知は、交通ネットワークにおける事故検知やコンピュータネットワークにおけるサイバー攻撃検知などの分野に応用できる。異常なグラフを検知する既存手法は、高い偽陽性率や、可変サイズのグラフおよび非自明な時間ダイナミクスを扱うことの難しさなど、複数の制約に直面し得る。これに対処するため、我々は多数の関連グラフ特徴量の時系列解析を通じて時間的依存性を明示的にモデル化し、続いて残差を用いてその依存性を除去する手法を提案する。その後、残存する極値を頑健にモデル化して分類するために極値理論（Extreme Value Theory）を用い、低い偽陽性率を実現することを目指す。多数のグラフインスタンスにおける比較評価により、提案アプローチがTensorSplatおよびLaplacian Anomaly Detectionよりも著しく優れた精度を得ることが示された。",
+    "nextReads": [
+      {
+        "label": "Anomaly Detection in Dynamic Graphs via Laplacian Spectrum",
+        "id": null
+      },
+      {
+        "label": "SPOT: Anomaly Detection in Streams with Extreme Value Theory (2017)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection in Dynamic Graphs: A Survey",
+        "id": null
+      }
+    ]
+  },
+  "2410.05440v3": {
+    "titleJa": "大規模言語モデルは時系列の異常を理解できるか？",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ゼロショットおよびフューショット設定において、大規模言語モデル（LLM）が時系列データの異常をどの程度理解・検知できるかを仮説検証実験によって包括的に調査する。",
+    "whatEn": "This study conducts a principled hypothesis-driven investigation into whether Large Language Models (LLMs) can understand and detect anomalies in time series data under zero-shot and few-shot settings.",
+    "novel": "著者らは時系列予測研究でのLLMに関する通説を踏まえた仮説を実験検証し、（1）LLMはテキストよりも画像として与えた方が時系列をよく理解する、（2）明示的推論プロンプトは性能を高めない、（3）理解は反復バイアスや算術能力に由来しない、（4）モデル間で挙動・性能が大きく異なる、という初の包括的知見を報告している。",
+    "novelEn": "The authors present the first comprehensive analysis of LLMs for time series anomaly detection, finding that LLMs understand time series better as images than text, explicit reasoning prompts do not improve performance, repetition bias/arithmetic do not explain capability, and performance varies widely across models.",
+    "method": "時系列予測分野の仮説を参考にLLMの時系列異常検知能力に関する主要仮説を定式化し、テキスト表現対画像表現、明示的推論プロンプトの有無、反復バイアスや算術能力の影響などをゼロショット／フューショット設定で検証する実験を設計・実施する。",
+    "methodEn": "The authors formulate hypotheses regarding LLM representations (text vs. image), explicit reasoning prompts, and repetition/arithmetic biases, evaluating multiple LLMs in zero-shot and few-shot anomaly detection experiments.",
+    "validation": "合成および実世界の異常を含む実験により、LLMは自明な時系列異常は理解できるものの、より微細な実世界の異常を理解している証拠は得られず、推論能力に基づく多くの一般的な推測が成り立たないことを示したと報告している。",
+    "validationEn": "Experiments show that while LLMs can detect trivial anomalies, there is no evidence they understand subtler real-world anomalies, refuting several common conjectures about LLM reasoning on time series.",
+    "discussion": "著者ら自身が、LLMは自明な異常にとどまり微細な実世界異常の理解には証拠がない点およびモデル間差が大きい点を明確な限界として報告している。",
+    "discussionEn": "The authors explicitly conclude that LLMs lack evidence of understanding subtle real-world time series anomalies and exhibit large variance across models.",
+    "abstractJa": "大規模言語モデル（LLM）は時系列予測において人気を集めているが、異常検知における可能性はほとんど未開拓のまま残されている。本研究は、ゼロショットおよびフューショットシナリオに焦点を当て、LLMが時系列データ内の異常を理解し検知できるかどうかを調査する。時系列予測研究におけるLLMの挙動に関する推測に着想を得て、時系列異常検知におけるLLMの能力に関する主要仮説を定式化する。それぞれの仮説を検証するため、原理に基づいた実験を設計・実施した。調査の結果、時系列に対するLLMについていくつかの驚くべき知見が明らかになった：（1）LLMは時系列をテキストとしてよりも画像としての方が良く理解する、（2）時系列解析について明示的な推論を行うよう促されてもLLMの性能は向上しない、（3）一般的な通念に反し、LLMの時系列理解は反復バイアスや算術能力に由来するものではない、（4）時系列解析におけるLLMの挙動と性能はモデルによって大きく異なる。本研究は、時系列異常検知における現代のLLMの能力に関する初の包括的分析を提供する。我々の結果は、LLMは自明な時系列異常は理解できるものの、より微細な実世界の異常を理解できるという証拠はないことを示唆している。LLMの推論能力に基づく多くの一般的な推測は成り立たない。すべての合成データセット生成器、最終プロンプト、および評価スクリプトは https://github.com/rose-stl-lab/anomllm で公開されている。",
+    "nextReads": [
+      {
+        "label": "Large Language Models Are Zero-Shot Time Series Forecasters (LLMTime, 2023)",
+        "id": "2310.07820"
+      },
+      {
+        "label": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models (2024)",
+        "id": "2310.01728"
+      },
+      {
+        "label": "Are Language Models Actually Useful for Time Series Forecasting? (2024)",
+        "id": "2406.16964"
+      }
+    ]
+  },
+  "2410.05417v1": {
+    "titleJa": "STOP! 車載IPネットワークを介したカメラスプーフィング",
+    "domain": "video",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Camera Spoofing Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "BDD"
+    ],
+    "what": "自動運転・ADASにおいてカメラと制御ロジック間のIP通信（GigE Vision）に偽画像を注入するカメラスプーフィング攻撃を実証し、受動的異常検知器の限界を示した上で能動防御（width-varying defense）を提案する。",
+    "whatEn": "This paper demonstrates camera spoofing attacks over in-vehicle IP networks (GigE Vision), evaluates passive protocol- and video-based anomaly detectors, and proposes an active width-varying defense that both detects spoofing and prevents fake patch recognition.",
+    "novel": "著者らは、CANバスより防御の弱い車載IP通信を狙った一時停止標識・赤信号注入攻撃を実装して既存の受動的プロトコル・映像異常検知器が高度な攻撃者に回避され得ることを示した上で、送信中にカメラ幅をランダム変化させ整合性を検証する能動防御（width-varying defense）により検知と認識妨害を両立したと主張している。",
+    "novelEn": "The authors demonstrate GigE Vision spoofing attacks, show that sophisticated adversaries evade passive protocol and video anomaly detectors, and propose an active width-varying camera defense that simultaneously detects tampering and distorts injected patches.",
+    "method": "受動的なプロトコルベースおよび映像ベースの異常検知器を評価した上で、映像送信中にフレーム幅などカメラパラメータをランダムに調整して受信画像が要求に整合するか検証する能動防御（width-varying defense）を導入する。",
+    "methodEn": "After evaluating passive protocol- and video-based anomaly detectors, the authors introduce an active defense that randomly varies frame width during video transmission and checks whether received images conform to the requested adjustments.",
+    "validation": "テスト車両データと公開BDDコーパス、および多様な走行条件下での広範な評価により、提案のwidth-varying defenseに対する最良の攻撃でも一時停止標識の注入持続は0.2秒・成功率0.2%にとどまり、車両停止に必要な約2.5秒を大きく下回ったと報告している。",
+    "validationEn": "Evaluated on test-vehicle recordings, the public BDD corpus, and realistic road conditions, the active defense limited the strongest attack to injecting a stop sign for 0.2s with 0.2% success probability, well below the ~2.5s needed to stop a vehicle.",
+    "discussion": "アブストラクトからはカメラ側ハードウェア／ドライバでのパラメータ動的変更対応の必要性や、多様な気象・夜間・他攻撃手法に対する制約事項の詳細は読み取れない。",
+    "discussionEn": "The abstract does not detail deployment requirements on automotive camera firmware or potential limitations across diverse weather conditions or non-image-patch attacks.",
+    "abstractJa": "自動運転および先進運転支援システム（ADAS）は、運転を制御するためにカメラに依存している。従来の多くのアプローチでは、車両を停止させようとする攻撃者は特化されより強固に防御されたCANバス上でメッセージを送信する必要があった。我々はより容易な代替手段を示唆する：すなわちカメラとADASロジック間のIPベースのネットワーク通信を操作し、映像ストリームに一時停止標識や赤信号の偽画像を注入してADASに車両を安全に停止させるというものである。我々はGigE Visionプロトコルを悪用することに成功する攻撃ツールを作成した。次に、このような攻撃を識別するための2種類の受動的異常検知器、すなわちプロトコルベース検知器と映像ベース検知器を分析した。両クラスの複数の検知器を実装し、我々のテスト車両から収集したデータおよび公開BDDコーパスからのデータで評価した。その結果、こうした検知器は素朴な攻撃者に対しては有効であるが、高度な攻撃者は検知を回避できることが示された。最後に、映像送信中にカメラパラメータをランダムに調整し、受信画像が要求された調整に従っているかを検証する新たなクラスの能動防御機構を提案する。このクラスの中で我々は特定の実装である幅可変防御（width-varying defense）に焦点を当て、すべてのフレームの幅をランダムに変更する。異常検知器としての機能に加え、この防御は特定の攻撃に対する防護策としても機能し、注入された画像パッチを歪ませることでADASロジックによる認識を阻止する。我々は理論的解析と、現実的な道路走行条件の幅広い範囲における複数種類の攻撃の広範な評価を通じて、width-varying defenseの有効性を実証する。この防御に対して攻撃が達成できた最良の結果でも、一時停止標識を0.2秒間・成功確率0.2%で注入するにとどまり、車両を停止させるのに要する約2.5秒を大きく下回った。",
+    "nextReads": [
+      {
+        "label": "BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning (2020)",
+        "id": "1805.04687"
+      },
+      {
+        "label": "Physical and Cyber Attacks on Autonomous Vehicle Camera Perception Systems",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in In-Vehicle Networks: A Survey",
+        "id": null
+      }
+    ]
+  },
+  "2410.16308v1": {
+    "titleJa": "QML-IDS：量子機械学習に基づく侵入検知システム",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "QML-IDS",
+    "datasets": [],
+    "what": "量子計算技術と古典的計算技術を統合し、量子機械学習（QML）手法によってネットワークパターンを解析・攻撃検知する侵入検知システムQML-IDSを提案する。",
+    "whatEn": "This research presents QML-IDS, an intrusion detection system combining quantum and classical computing techniques via Quantum Machine Learning (QML) to analyze network patterns and detect attacks.",
+    "novel": "著者らは、高度化するネットワーク脅威に対し量子計算と古典計算を組み合わせたQML-IDSを提案し、二値分類および多クラス分類の攻撃検知タスクにおいて古典的機械学習手法を上回る性能を示したと主張している。",
+    "novelEn": "The authors claim that QML-IDS integrates quantum and classical computing techniques for network pattern analysis and outperforms classical machine learning methods in both binary and multiclass attack classification tasks.",
+    "method": "量子機械学習（QML）と古典的機械学習手法を組み合わせたハイブリッドアーキテクチャにより、ネットワークトラフィックパターンを解析して二値および多クラスの攻撃検知を実行する。",
+    "methodEn": "QML-IDS combines quantum machine learning methodologies with classical computing techniques to analyze network traffic patterns for binary and multiclass intrusion classification.",
+    "validation": "公開データセットを用いた広範な実験テストにおいて攻撃検知の有効性を示し、二値分類・多クラス分類の双方で古典的機械学習手法を上回ったと報告している。",
+    "validationEn": "Extensive experiments on publicly available datasets report effective attack detection outperforming classical machine learning baselines on binary and multiclass tasks.",
+    "discussion": "アブストラクトには使用した公開データセット名、量子回路・シミュレータまたは実機の別、比較対象の古典手法名や具体的数値、スケーラビリティの制約などは記載されていない。",
+    "discussionEn": "The abstract does not specify dataset names, whether evaluation used simulators or quantum hardware, baseline names, numerical scores, or NISQ hardware scalability constraints.",
+    "abstractJa": "量子コンピューティングおよび関連技術の出現は、ネットワークセキュリティを強化する機会をもたらしている。量子計算能力への移行は、絶えず高度化するネットワークの完全性に対する脅威を緩和する戦略を構築する道を開く。この技術的進歩に応え、本研究は量子計算技術と古典的計算技術を組み合わせた新たな侵入検知システム（IDS）であるQML-IDSを提示する。QML-IDSは量子機械学習（QML）手法を採用してネットワークパターンを分析し、攻撃活動を検知する。公開データセットにおける広範な実験テストを通じて、QML-IDSが攻撃検知に有効であり、二値分類および多クラス分類タスクにおいて良好に機能することを示す。我々の知見は、QML-IDSが古典的な機械学習手法を上回り、量子ユーティリティ時代に向けた量子強化型サイバーセキュリティ解決策の有望性を実証していることを明らかにしている。",
+    "nextReads": [
+      {
+        "label": "Quantum Machine Learning for Network Intrusion Detection: A Survey",
+        "id": null
+      },
+      {
+        "label": "Applying Quantum Autoencoders for Time Series Anomaly Detection (2024)",
+        "id": "2410.04154v2"
+      },
+      {
+        "label": "Supervised Learning with Quantum-Enhanced Feature Spaces (2019)",
+        "id": "1804.11326"
+      }
+    ]
+  }
+}

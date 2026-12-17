@@ -1,0 +1,276 @@
+{
+  "2409.10094v3": {
+    "titleJa": "知覚距離を超えて：拡散モデルを用いた分布外検知のための深層表現上の乖離評価",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "DDR",
+    "datasets": [
+      "ImageNet-1K"
+    ],
+    "what": "拡散モデル（DM）を用いた分布外（OoD）検知において、生の画像空間での知覚距離ではなく保護対象分類器の深層特徴表現と出力ロジット空間で分布内（InD）生成画像との乖離を評価するフレームワークDDRを提案している。",
+    "whatEn": "Proposes DDR, a diffusion-model-based out-of-distribution (OoD) detection framework that measures discrepancy between an input and its InD-aligned diffusion counterpart in the protected classifier's feature and logit spaces rather than raw pixel space.",
+    "novel": "著者らは、従来のDMベースOoD検知が生画像空間の視覚的距離に依存して分布乖離とずれていた問題に対し、保護対象分類器の表現空間に基づく特徴レベルの共変量乖離とロジットレベルの概念乖離の2種を定量化し、さらに部分空間戦略でDM生成表現を洗練した点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in assessing DM-based discrepancy in a classifier-relative manner—quantifying feature-level covariate discrepancy and logit-level concept discrepancy—coupled with a subspace-based refinement strategy for DM generations.",
+    "method": "InDデータで事前学習した拡散モデルにより入力画像に対応するInD整合画像を生成した上で、保護対象分類器の深層特徴表現における特徴レベル共変量乖離と出力ロジットにおけるロジットレベル概念乖離の2種類を測定し、さらに部分空間ベース戦略でDM生成表現を精錬してInDとOoDを判別する。",
+    "methodEn": "Generates an InD-aligned counterpart via an InD-pretrained diffusion model, refines representations using a subspace strategy, and computes both deep-feature covariate discrepancy and output-logit concept discrepancy relative to the protected classifier.",
+    "validation": "大規模データセットImageNet-1Kを用いた広範な実験で、DDRがDMベース手法および非DMベース手法の両方を上回る優れたOoD検知性能を示したと報告している。",
+    "validationEn": "Extensive experiments on the large-scale ImageNet-1K dataset reportedly show that DDR achieves superior OoD detection performance over both diffusion-based and non-diffusion-based methods.",
+    "discussion": "アブストラクトには具体的な定量指標（AUROCやFPR95等）や拡散サンプリングに伴う推論コスト・制約事項に関する記載はない。",
+    "discussionEn": "The abstract does not report exact numerical metrics (such as AUROC or FPR95), sampling latency, or explicit limitations.",
+    "abstractJa": "分布外（OoD）検知は、与えられたサンプルが保護対象分類器の学習分布、すなわち分布内（InD）からのものか、あるいは未知の分布外からのものかを判定することを目的としている。近年の研究では、その強力な分布モデリング能力から、OoD検知に拡散モデル（DM）が活用されている。入力画像が与えられると、InDで事前学習されたDMは対応するInD整合画像を生成し、これが比較のための生成参照として機能する。しかし、既存のDMベース手法は通常、この背後の乖離を生の画像空間における視覚レベルの距離で評価しており、OoD検知に関連する分布的乖離と整合しない場合がある。本研究では、DMベースのOoD検知における乖離評価の基本を調査し、入力とそのDM生成画像との間の乖離をどのように定式化すべきか、どの表現空間でどの指標によって測定すべきかを問う。この目的のため、InDデータでの学習によってタスクに関連する豊かなInD知識を符号化している保護対象分類器の表現空間を活用し、分類器相対的な方法で乖離を評価することを提案する。特に、深層特徴表現における特徴レベルの共変量乖離と、出力ロジットにおけるロジットレベルの概念乖離の2種類の乖離を定量化し、InDサンプルとOoDサンプルの効果的な識別を可能にする。さらに、乖離評価を促進するためにDM生成の表現を洗練する部分空間ベースの戦略を考案する。これらの設計を統合し、我々の新しい検知フレームワークであるDDRを形成する。困難な大規模データセットであるImageNet-1Kにおける広範な実験は、DMベースおよび非DMベースの両方の手法に対するDDRの優れた検知性能を実証している。",
+    "nextReads": [
+      {
+        "label": "Diffusion Models Beat GANs on Image Synthesis (2021)",
+        "id": null
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Out-of-Distribution Detection Using Generative Models and Likelihood Ratios (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2409.10069v1": {
+    "titleJa": "多様かつ識別困難な合成異常の生成による異常検知の強化",
+    "domain": "general",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "表形式データなどドメイン固有の変換が定義しにくい領域でも機能するよう、正常サンプルから多様かつ正常に近い識別困難な合成異常を学習的に生成し識別器を訓練するドメイン非依存の異常検知手法を提案している。",
+    "whatEn": "Proposes a domain-agnostic anomaly detection method that trains conditional perturbators to synthesize diverse, hard-to-distinguish anomalies near normal samples and trains a discriminator to separate normal data from them.",
+    "novel": "著者らは、手作業のドメイン固有データ拡張に頼らず、複数の条件付き摂動生成器（perturbators）の摂動を互いに直交させつつ正常サンプル近傍に制約することで多様かつ難識別な合成異常を生成し、画像データだけでなく表形式データにも適用可能とした点を主張している。",
+    "novelEn": "The authors claim novelty in a domain-agnostic conditional perturbator-discriminator design that enforces orthogonality among perturbations and proximity to normal samples so generated synthetic anomalies are both diverse and hard to distinguish across image and tabular data.",
+    "method": "複数の条件付き摂動生成器（perturbators）が入力依存の摂動を生成して合成異常を構成し、識別器（discriminator）が正常サンプルと合成異常を区別するよう学習する。摂動同士を直交化させ、かつ正常サンプルの近傍にとどまるよう制約することで多様性と識別困難性を確保する。半教師あり設定への適応も可能である。",
+    "methodEn": "Trains conditional perturbators to produce input-dependent synthetic anomalies—enforcing mutual orthogonality among perturbations and proximity to normal data—alongside a discriminator distinguishing normal from synthetic samples, with adaptability to semi-supervised settings.",
+    "validation": "実世界データセットでの実験により、画像データのみならずドメイン固有変換が用意しにくい表形式データにおいても最先端ベンチマークを上回り、半教師あり設定で教師信号を取り込むことでさらなる性能向上を確認したと報告している。",
+    "validationEn": "Experiments on real-world datasets reportedly show superiority over state-of-the-art benchmarks on both image and tabular data, plus empirical adaptability and further gains in semi-supervised settings.",
+    "discussion": "アブストラクトには使用した具体的なデータセット名や定量数値、摂動生成器のハイパーパラメータ感度や制約事項に関する記載はない。",
+    "discussionEn": "The abstract does not name the specific benchmark datasets, report numerical scores, or discuss hyperparameter sensitivity and limitations.",
+    "abstractJa": "教師なし異常検知は、テスト時に未知の異常を特定するために学習データの正常パターンのみに依存するため、困難なタスクである。近年のアプローチでは、正常サンプルから合成異常を生成するためにドメイン固有の変換や摂動を活用することに焦点が当てられてきた。ここでの目的は、正常サンプルとこれら加工された異常とを区別することを学習することで正常パターンに関する知見を獲得することである。しかし、これらのアプローチは、表形式データのようにドメイン固有の変換が明確に定義できない場合や、それらの区別が自明になってしまう場合に限界に直面することが多い。これらの課題に対処するため、我々は複数の条件付き摂動生成器（perturbators）と識別器（discriminator）を採用する新しいドメイン非依存手法を提案する。摂動生成器は入力依存の摂動を生成するよう学習され、それが合成異常の構築に用いられ、識別器は正常サンプルとそれらを区別するよう学習される。我々は、i）摂動が互いに直交するよう誘導すること、およびii）摂動が正常サンプルの近傍にとどまるよう制約すること、という2つの主要戦略を通じて、生成される異常が多様かつ識別困難であることを保証する。実世界データセットを用いた実験を通じて、最先端ベンチマークに対する本手法の優位性を示し、それは画像データだけでなくドメイン固有の変換を容易に利用できない表形式データにおいても明確に表れている。さらに、半教師あり設定における本手法の適応性も実証的に確認し、異常検知性能をさらに向上させるために教師信号を取り込む能力を示した。",
+    "nextReads": [
+      {
+        "label": "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization (2021)",
+        "id": null
+      },
+      {
+        "label": "GOAD: Classification-Based Anomaly Detection for General Data (2020)",
+        "id": null
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09957v2": {
+    "titleJa": "深層グラフ異常検知：サーベイと新たな視点",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ノード・エッジ・部分グラフ・グラフ全体の異常を特定する深層グラフ異常検知（GAD）について、GNNバックボーン設計・プロキシタスク設計・グラフ異常尺度の3つの方法論的視点から13の細粒度カテゴリに体系化した包括的サーベイ論文である。",
+    "whatEn": "Provides a comprehensive survey of deep graph anomaly detection (GAD), systematically categorizing methods into 13 fine-grained categories across three methodological perspectives: GNN backbone design, proxy task design, and graph anomaly measures.",
+    "novel": "著者らは、タスク別整理にとどまっていた既存のGADサーベイの限界を補うため、問題の本質的複雑性を整理した上でGNNバックボーン・プロキシタスク・異常尺度の3視点と13の詳細カテゴリによる新分類体系、データセット・実証比較・未解決課題を統合的に提示した点を主張している。",
+    "novelEn": "The authors claim novelty in moving beyond task-centric surveys by analyzing GAD problem complexities and introducing a three-perspective methodology taxonomy (13 fine-grained categories), benchmark dataset summaries, empirical comparisons, and open problems.",
+    "method": "深層GAD研究を（1）GNNバックボーン設計、（2）GAD向けプロキシタスク設計、（3）グラフ異常尺度の3つの方法論的観点から体系化し、その下に13の細粒度手法カテゴリを定義して各モデル設計の技術的洞察と限界を比較分析する。",
+    "methodEn": "Organizes deep GAD literature into 13 fine-grained categories under GNN backbone design, proxy task design, and graph anomaly measures, while compiling widely used datasets, empirical benchmarks, and open challenges.",
+    "validation": "サーベイ論文として広く使われるGADデータセット群の整理と実証比較、ならびにアルゴリズムコード・データセットへの継続更新リポジトリを提供していると報告している。",
+    "validationEn": "Reports compiling benchmark GAD datasets, empirical comparisons, and a continuously updated GitHub repository linking datasets and algorithm implementations.",
+    "discussion": "アブストラクトにはサーベイ収録の検索範囲や実証比較に含めた具体的手法数・指標の詳細数値は記載されていない。",
+    "discussionEn": "The abstract does not specify the literature search period or the exact list of methods and quantitative results included in the empirical comparison.",
+    "abstractJa": "異常なグラフインスタンス（ノード、エッジ、部分グラフ、またはグラフ）を特定することを目的とするグラフ異常検知（GAD）は、幅広い応用における重要性から近年ますます注目を集めている。特にグラフニューラルネットワーク（GNN）をはじめとする深層学習アプローチは、グラフデータにおける複雑な構造やノード属性を捉える強力な能力により、GADの有望なパラダイムとして台頭している。GNNベースのGADに関して提案された手法が多数にのぼることを踏まえると、既存のGAD研究における方法論と知見を要約し、未解決のGAD問題に取り組むための効果的なモデル設計を特定することが極めて重要である。この目的のため、本研究ではGADに対する深層学習アプローチの包括的なレビューを提示することを目指す。既存のGADサーベイはタスク固有の議論に焦点を当てており、既存手法の技術的洞察やGAD特有の課題への対処における限界を理解することが困難であった。このギャップを埋めるため、我々はまずGADにおける問題の複雑性とそれに起因する課題を論じ、続いてGNNバックボーン設計、GADのためのプロキシタスク設計、およびグラフ異常尺度を含む方法論の3つの新しい視点から現在の深層GAD手法の体系的レビューを提供する。議論を深めるため、モデル設計とその能力についてより深い洞察を提供するべく、これら3つの視点の下で13の細粒度手法カテゴリからなる分類体系をさらに提案する。実験と検証を容易にするため、広く使用されているGADデータセットのコレクションと実証比較も要約する。さらに、今後のより高品質な研究を促すために複数の未解決問題について議論する。データセット、アルゴリズムコードへのリンク、および実証比較を継続的に更新するリポジトリは https://github.com/mala-lab/Awesome-Deep-Graph-Anomaly-Detection で公開されている。",
+    "nextReads": [
+      {
+        "label": "A Comprehensive Survey on Graph Anomaly Detection with Deep Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "BOND: Benchmarking Unsupervised Outlier Node Detection on Static Attributed Graphs (2022)",
+        "id": null
+      },
+      {
+        "label": "GADBench: Revisiting and Benchmarking Supervised Graph Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09953v3": {
+    "titleJa": "分布外行動検知のための不確実性誘導型外観・動き関連付けネットワーク",
+    "domain": "video",
+    "setting": "supervised",
+    "task": "分布外検知",
+    "taskEn": "OOD Action Detection",
+    "proposedMethod": "UAAN",
+    "datasets": [],
+    "what": "未編集動画から分布内（ID）行動の分類と分布外（OOD）行動の認識・時間的局在化を行うOOD行動検知（ODAD）タスクに対し、外観と動きの時空間物体間相互作用を関連付けるUAANを提案している。",
+    "whatEn": "Proposes the Uncertainty-Guided Appearance-Motion Association Network (UAAN) for Out-of-Distribution Action Detection (ODAD) in untrimmed videos, jointly classifying ID actions, recognizing OOD actions, and localizing both.",
+    "novel": "著者らは、画像データセットの外観特徴のみに頼っていた従来のOOD検知を動的マルチメディア動画のODADタスクへ拡張し、外観ブランチと動きブランチのそれぞれで時空間グラフを構築して外観・動きアテンションモジュールで融合するUAANを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in addressing the underexplored untrimmed-video ODAD task using separate appearance and motion spatial-temporal graph branches fused by an appearance-motion attention module.",
+    "method": "外観指向ブランチと動き指向ブランチを個別に設けて物体表現を抽出し、各ブランチ内で外観誘導型および動き駆動型の物体間相互作用を推論する時空間グラフを構築した上で、外観・動きアテンションモジュールによって両特徴を融合して行動の分類・OOD検知・局在化を行う。",
+    "methodEn": "Constructs separate appearance and motion branches with spatial-temporal graphs to model inter-object interactions, then fuses the representations via an appearance-motion attention module to classify ID actions and detect/localize OOD actions.",
+    "validation": "2つの困難なデータセットでの実験結果により、UAANが既存の最先端手法を大きな差で上回り有効性を示したと報告している。",
+    "validationEn": "Experimental results on two challenging datasets reportedly show UAAN outperforming state-of-the-art methods by a significant margin.",
+    "discussion": "アブストラクトには使用した2つのデータセット名や具体的な定量数値、タイトルにある「Uncertainty-Guided」の具体的数式や制約事項の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the two evaluation datasets, report numerical scores, detail the exact uncertainty-guidance formulation, or state explicit limitations.",
+    "abstractJa": "分布外（OOD）検知は、分布内（ID）データセットで学習されたモデルが信頼性の低い予測を出力するのを防ぐため、意味的シフトを伴うテストサンプルを検知して棄却することを目指している。既存研究は画像データセット上で外観特徴のみを抽出しており、多くの動き情報を含む動的なマルチメディアシナリオを扱うことができない。そこで我々は、より現実的かつ困難なOOD検知タスクであるOOD行動検知（ODAD）を対象とする。未編集動画が与えられると、ODADはまずID行動を分類するとともにOOD行動を認識し、その後IDおよびOOD行動を局在化する。この目的のため、本論文ではODADに向けて外観特徴と動きコンテキストの両方を探求し空間的・時間的な物体間相互作用を推論する、新しいUncertainty-Guided Appearance-Motion Association Network（UAAN）を提案する。第1に、対応する外観指向および動き側面の物体表現を抽出するために、独立した外観ブランチと動きブランチを設計する。各ブランチにおいて、外観誘導型および動き駆動型の物体間相互作用を推論するための時空間グラフを構築する。次に、最終的な行動検知のために外観特徴と動き特徴を融合する外観・動きアテンションモジュールを設計する。2つの困難なデータセットにおける実験結果は、UAANが最先端手法を大きな差で上回ることを示しており、その有効性を実証している。",
+    "nextReads": [
+      {
+        "label": "Open-Set Action Recognition with Debiased Prototype Learning (2022)",
+        "id": null
+      },
+      {
+        "label": "DEAR: Deep Evidential Action Recognition (2021)",
+        "id": null
+      },
+      {
+        "label": "Spatial-Temporal Graph Convolutional Networks for Skeleton-Based Action Recognition (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09944v1": {
+    "titleJa": "機械学習を用いた誘導電動機の故障解析と予知保全",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Classification",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "誘導電動機の電気的故障（過電圧、不足電圧、単相欠相、不平衡電圧、過負荷、地絡）を早期に検知・分類して保護するため、三相電圧および電流を入力とするフィードフォワード型人工ニューラルネットワークモデルを提案している。",
+    "whatEn": "Presents a feedforward artificial neural network model using three-phase voltage and current measurements to detect and classify common electrical faults in induction motors for predictive maintenance.",
+    "novel": "著者らは、モータ自体をセンサのように見立てて入力の三相電圧・電流のみを監視するモデルフリー監視方式と、過電圧・不足電圧・欠相・不平衡・過負荷・地絡の各故障と健全状態を分類し実機モータと連携して早期保護を行うシステム構成を提示している。",
+    "novelEn": "The authors present a sensorless-style monitoring setup where the motor acts as its own sensor via input three-phase voltages and currents, paired with a neural classifier wired to a real 0.33 HP induction motor for fault detection and classification.",
+    "method": "三相の電圧・電流値を入力として健全状態と各種電気的故障（過電圧、不足電圧、単相欠相、電圧不平衡、過負荷、地絡）の限界値を設定し、瞬時電圧・電流値を正常または特定故障クラスに分類する順伝播型人工ニューラルネットワークを構築して実機モータに接続する。",
+    "methodEn": "Trains a feedforward neural network on three-phase voltage and current readings to classify instantaneous measurements into healthy or specific fault conditions (overvoltage, undervoltage, single phasing, unbalanced voltage, overload, ground fault) and interfaces it with a physical motor.",
+    "validation": "0.33 HP誘導電動機からのリアルタイムデータを用いてニューラルネットワークを学習・テストし、さらに実機モータに接続して各種故障を正確に検知・分類できたと報告している（具体的な精度数値はアブストラクトには未記載）。",
+    "validationEn": "Trained and tested on real-time data from a 0.33 HP induction motor and interfaced with a real motor for fault detection and classification, though specific accuracy percentages are not reported in the abstract.",
+    "discussion": "アブストラクトには定量的分類指標、データ件数、高出力・産業用大型モータへのスケーラビリティや機械的故障（軸受損傷等）への適用限界などの記載はない。",
+    "discussionEn": "The abstract does not report quantitative accuracy metrics, dataset size, or limitations regarding scalability to larger industrial motors or mechanical faults.",
+    "abstractJa": "誘導電動機は最も重要な電気機器の1つであり、産業界の幅広い応用分野で広く使用されている。本論文では、三相電圧および電流を入力として用いることで誘導電動機の故障検出および分類を行う機械学習モデルを提示する。本研究の目的は、早期の検出と診断を通じて重要な電気部品を保護し、異常事象の進行を防ぐことである。本研究では、過電圧、不足電圧、単相欠相、不平衡電圧、過負荷、地絡などの一般的に発生する電気的故障を検出するための順伝播型人工ニューラルネットワークモデルを提示する。モータ自体がセンサのように機能し、監視される信号がモータに与えられる入力のみである別個のモデルフリー監視システムが提示される。故障状態と健全状態に対する電流値および電圧値の限界が設定され、これが分類器によって実行される。ニューラルネットワークの学習およびテストには、0.33 HP誘導電動機からのリアルタイムデータが使用される。こうして開発されたモデルは、特定の瞬間に与えられた電圧値および電流値を解析し、データを無故障または特定の故障に分類する。その後、モデルは実際のモータと接続され、さらなる必要な措置を講じることができるよう故障を正確に検出および分類する。",
+    "nextReads": [
+      {
+        "label": "A Review of Machine Learning Approaches for Induction Motor Fault Diagnosis (2020)",
+        "id": null
+      },
+      {
+        "label": "Motor Current Signature Analysis for Induction Motor Fault Detection (2018)",
+        "id": null
+      },
+      {
+        "label": "Artificial Neural Networks for Electrical Fault Classification in Induction Motors (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09892v2": {
+    "titleJa": "動的詐欺検知：強化学習のグラフニューラルネットワークへの統合",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "オンライン金融詐欺やマネーロンダリング対策に向けたグラフニューラルネットワーク（GNN）ベース不正検知における、ラベル不均衡・詐欺師の偽装行動・近傍情報と中心ノード情報のバランス・グラフエッジの動的進化という4つの主要課題を整理している。",
+    "whatEn": "Outlines key challenges in applying Graph Neural Networks (GNNs) to dynamic financial fraud detection—severe label imbalance, fraudster disguise behavior, balancing central-node versus neighbor features, and temporal edge evolution.",
+    "novel": "アブストラクト内では金融詐欺検知における既存GNN研究の4つの課題（ラベル不均衡、偽装行動、中心ノードと近傍のバランス欠如、動的エッジ進化の考慮不足）の指摘にとどまっており、タイトルにある強化学習とGNNの具体的統合手法や新規性の主張詳細はアブストラクト本文には記述されていない。",
+    "novelEn": "The provided abstract stops after framing four limitations of existing GNN fraud detection research and does not detail the specific reinforcement-learning integration or explicit novelty claims from the paper body.",
+    "method": "アブストラクトでは問題背景と既存研究の課題整理のみが述べられており、強化学習をGNNに統合する具体的なアルゴリズム構成、学習条件、およびネットワーク設計はアブストラクトからは確認できない。",
+    "methodEn": "The abstract focuses solely on problem motivation and existing challenges; the specific RL-GNN architecture, training regime, and algorithmic steps are not described in the abstract.",
+    "validation": "アブストラクトには使用データセット、ベースライン比較、および定量的な実験結果に関する記述は含まれていない。",
+    "validationEn": "The abstract contains no descriptions of datasets, baseline comparisons, or empirical validation results.",
+    "discussion": "アブストラクト自体に手法詳細・実験結果・制約事項の記載が欠落しているため、技術的詳細や有効性の評価には論文本文の確認が必要である。",
+    "discussionEn": "Because the abstract omits architectural details, experimental results, and limitations, assessing the proposed method requires consulting the paper body beyond the supplied abstract.",
+    "abstractJa": "金融詐欺とは、不正な手段によって金銭的利益を得る行為を指す。このような行為は金融市場の秩序を乱すだけでなく、経済および社会の発展を損ない、他の違法行為や犯罪行為を助長する。インターネットやオンライン決済手段の普及に伴い、生活における多くの詐欺行為やマネーロンダリング行為がオフラインからオンラインへと移行しており、規制当局にとって大きな課題となっている。これらの金融詐欺行為をいかにして効率的に検知するかは、解決すべき喫緊の課題である。グラフニューラルネットワークはグラフ構造内の相互作用関係を利用できる深層学習モデルの一種であり、不正検知分野で広く応用されてきた。しかし、依然としていくつかの課題が存在する。第1に、詐欺行為は取引送金全体のごく一部しか占めないため、不正検知において避けられないラベル不均衡問題が生じる。同時に、詐欺師はしばしば自身の行動を偽装するため、最終的な予測結果に悪影響を及ぼす可能性がある。さらに、既存研究は近傍情報と中心ノード情報のバランスをとることの重要性を看過している。例えば、中心ノードが過度に多くの近傍を持つ場合、中心ノード自体の特徴が無視されがちである。最後に、詐欺行為やパターンは時間とともに絶えず変化しているため、グラフのエッジ関係の動的進化を考慮することも極めて重要である。",
+    "nextReads": [
+      {
+        "label": "Enhancing Graph Neural Network-based Fraud Detectors against Camouflaged Fraudsters (2020)",
+        "id": null
+      },
+      {
+        "label": "Pick and Choose: A GNN-based Imbalanced Learning Approach for Fraud Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "CARE-GNN: Camouflage-Resistant Graph Neural Network for Fraud Detection (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09804v1": {
+    "titleJa": "深層埋め込みを用いた動画内の異常イベント検知",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "監視動画における教師なし異常イベント検知に向けて、深度・動き・外観特徴を融合した畳み込みオートエンコーダの事前学習と、正常埋め込みをハイパーセンタ（hypercenter）へ写像するファインチューニングを組み合わせたハイブリッド手法を提案している。",
+    "whatEn": "Proposes an unsupervised hybrid video anomaly detection approach combining a convolutional autoencoder pretrained on fused depth, motion, and appearance features with encoder fine-tuning toward a hypercenter.",
+    "novel": "著者らは、深度・動き・外観特徴の融合表現を用いた畳み込みオートエンコーダの教師なし事前学習と、そのエンコーダ埋め込みを単一のハイパーセンタ近傍に集中させて異常データを遠ざける深層ニューラルネットワーク目的と異常検知目的の同時最適化を主張している。",
+    "novelEn": "The authors claim novelty in fusing depth, motion, and appearance features in a pretrained convolutional autoencoder and jointly fine-tuning its encoder so normal embeddings cluster near a hypercenter while anomalies fall far away.",
+    "method": "第1段階で深度・動き・外観特徴を融合した入力を用いて畳み込みオートエンコーダを教師なしで事前学習する。第2段階では事前学習済みエンコーダを取り出して融合入力の埋め込みを抽出し、正常データの埋め込みがハイパーセンタ近くに集まり異常データが遠くに位置するようエンコーダを結合学習・ファインチューニングする。",
+    "methodEn": "First pretrains a convolutional autoencoder unsupervised on fused depth, motion, and appearance features; then extracts the encoder to fine-tune embeddings toward a hypercenter so normal samples lie close to the center and anomalies lie far from it.",
+    "validation": "アブストラクトには使用した監視動画ベンチマーク名やAUROC等の具体的な実験結果の記載はない。",
+    "validationEn": "The abstract does not report benchmark video dataset names or quantitative experimental results.",
+    "discussion": "アブストラクトには具体的な実験評価や計算負荷・深度情報取得の前提などの制約事項に関する記載はない。",
+    "discussionEn": "The abstract does not state experimental metrics, limitations, or requirements regarding depth modality availability in surveillance setups.",
+    "abstractJa": "監視動画における異常イベント検知または異常検知は、起こり得るイベントの多様性のため現在困難な課題となっている。学習時に異常イベントが欠如しているため、異常検知には教師なしでの学習手法の設計が求められる。本研究では、ハイブリッドアーキテクチャを用いて深層ニューラルネットワークの目的と異常検知タスクの目的を共同最適化することを目指し、動画異常検知のための教師なしアプローチを提案する。最初に、深度、動き、および外観特徴の融合を用いて畳み込みオートエンコーダを教師なしの方法で事前学習する。第2ステップでは、事前学習済みオートエンコーダのエンコーダ部分を利用して融合入力の埋め込みを抽出する。そして、埋め込みをハイパーセンタへ写像するようにエンコーダを共同学習／ファインチューニングする。これにより、正常データの埋め込みはハイパーセンタの近くに分布し、一方で異常データの埋め込みはハイパーセンタから遠く離れて分布する。",
+    "nextReads": [
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      },
+      {
+        "label": "Learning Temporal Regularity in Video Sequences (2016)",
+        "id": null
+      },
+      {
+        "label": "Future Frame Prediction for Anomaly Detection – A New Baseline (2018)",
+        "id": null
+      }
+    ]
+  },
+  "2409.09794v2": {
+    "titleJa": "敵対的環境における連合学習：サイバーセキュリティにおけるテストベッド設計とポイズニング耐性",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Federated Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "Raspberry Pi、Nvidia Jetson、およびFlowerフレームワークを用いて構築した連合学習（FL）テストベッドの設計を示し、連合侵入検知システムを事例としてモデルおよびデータ整合性に対するポイズニング攻撃への耐性を評価している。",
+    "whatEn": "Presents a hardware-software Federated Learning (FL) testbed built with Raspberry Pi, Nvidia Jetson, and Flower, evaluating poisoning resilience through a federated intrusion detection system case study.",
+    "novel": "著者らは、実機エッジデバイス（Raspberry Pi・Nvidia Jetson）上で多様なFLフレームワークの性能・スケーラビリティ・統合容易性を検証できるテストベッドを実装し、重要インフラ防護のための連合侵入検知において包括的なモデルおよびデータポイズニング試験を実施した点を主張している。",
+    "novelEn": "The authors claim contributions in designing an edge-hardware FL testbed running Flower on Raspberry Pi and Nvidia Jetson devices and systematically evaluating federated intrusion detection under both model and data poisoning attacks.",
+    "method": "Raspberry PiとNvidia Jetsonハードウェア上にFlowerフレームワークを実装した連合学習テストベッドを構築し、生ネットワークデータを外部に晒さずに異常を検知する連合侵入検知システム（FL-IDS）を対象として、データおよびモデルの完全性を狙う包括的ポイズニング試験を実施する。",
+    "methodEn": "Deploys Flower on Raspberry Pi and Nvidia Jetson hardware to run federated intrusion detection experiments without sharing raw network data, subjecting the system to comprehensive data and model poisoning tests.",
+    "validation": "連合侵入検知の事例研究を通じて機密ネットワークデータを公開せずに異常検知できるテストベッドの能力を示した一方、包括的ポイズニング試験により連合学習が依然としてポイズニング攻撃に対して脆弱であることを確認したと報告している。",
+    "validationEn": "Demonstrates via a federated IDS case study that the testbed detects anomalies without exposing raw network data, while comprehensive poisoning tests confirm that FL remains vulnerable to poisoning attacks.",
+    "discussion": "アブストラクト自体が「連合学習はポイズニング攻撃に対して依然脆弱であり、実世界応用の信頼性確保には緩和策が必要である」という制約を明記している（具体的な定量指標やデータセット名は未記載）。",
+    "discussionEn": "The abstract explicitly concludes as a key limitation that federated learning remains vulnerable to poisoning attacks, which must be mitigated for reliable real-world deployment; specific datasets and numerical scores are not reported.",
+    "abstractJa": "本論文では、サイバーセキュリティへの応用に焦点を当て、ポイズニング攻撃に対するレジリエンスを評価する連合学習（FL）テストベッドの設計と実装を提示する。連合学習により、複数のクライアントがデータを分散保持したままグローバルモデルを協調的に学習でき、特にサイバーセキュリティのような機微な分野におけるデータプライバシーとセキュリティの重要なニーズに対処できる。Flowerフレームワークを実行してRaspberry PiおよびNvidia Jetsonハードウェアを用いて構築された我々のテストベッドは、さまざまなFLフレームワークの実験を容易にし、その性能、スケーラビリティ、および統合の容易さを評価する。連合侵入検知システムに関する事例研究を通じて、機密性の高いネットワークデータを露出させることなく異常を検知し重要インフラを保護するテストベッドの能力が示される。モデルおよびデータの両方の完全性を標的とした包括的なポイズニング試験により、敵対的条件下におけるシステムのロバスト性を評価する。その結果、連合学習はデータプライバシーと分散学習を強化する一方で、ポイズニング攻撃に対して依然として脆弱であり、実世界アプリケーションにおける信頼性を確保するためには緩和策が必要であることが示された。",
+    "nextReads": [
+      {
+        "label": "Flower: A Friendly Federated Learning Research Framework (2020)",
+        "id": null
+      },
+      {
+        "label": "DÏoT: A Federated Self-learning Anomaly Detection System for IoT (2019)",
+        "id": null
+      },
+      {
+        "label": "Backdoor Attacks and Defenses in Federated Learning: A Survey (2022)",
+        "id": null
+      }
+    ]
+  }
+}

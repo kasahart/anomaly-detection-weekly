@@ -1,0 +1,210 @@
+{
+  "2501.09733v1": {
+    "titleJa": "ComplexVAD：映像における相互作用異常の検知",
+    "domain": "video",
+    "setting": null,
+    "task": "映像異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": "Spatio-Temporal Scene Graph VAD",
+    "datasets": [
+      "ComplexVAD"
+    ],
+    "what": "物体間の相互作用に起因する複雑な異常を扱う既存データセットの不足を解消するため、大規模データセットComplexVADを新たに構築し、時空間属性を持つシーングラフで物体間相互作用をモデル化する映像異常検知手法を提案した研究。",
+    "whatEn": "Introduces ComplexVAD, a large-scale video anomaly detection dataset focused on object-interaction anomalies, alongside a scene-graph method modeling interactions with spatio-temporal attributes.",
+    "novel": "著者らは、単純な異常に偏っていた従来ベンチマークの課題を克服する大規模相互作用異常データセットComplexVADの構築と、時空間属性付きシーングラフによる物体間相互作用モデリングの双方に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in releasing the large-scale ComplexVAD interaction-anomaly dataset and proposing a spatio-temporal scene-graph approach that captures complex inter-object interactions.",
+    "method": "映像内の物体間の相互作用を時空間属性を備えたシーングラフとしてモデル化し、複雑な相互作用異常を検知する。",
+    "methodEn": "Models interactions among objects in video scenes using a scene graph augmented with spatio-temporal attributes to detect interaction anomalies.",
+    "validation": "新設したComplexVADデータセット上で提案手法および2つの既存最先端映像異常検知手法を評価してベースラインスコアを取得し、提案手法が既存手法を上回ったと報告している。",
+    "validationEn": "Evaluated on the newly introduced ComplexVAD dataset alongside two existing state-of-the-art video anomaly detection baselines, demonstrating superior performance over prior works.",
+    "discussion": "アブストラクトには具体的な制約事項、評価指標（AUC等）の数値、データセットの規模（動画本数・フレーム数）、および学習時の正常データのみ使用有無の詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, quantitative metric values, dataset statistics, or whether training uses normal-only data.",
+    "abstractJa": "既存の映像異常検知データセットは、物体間の相互作用によって生じる複雑な異常を表現する上で不十分である。これまでの映像異常検知データセットに複雑な異常が存在しないことは、研究の焦点を単純な異常へと偏らせることで研究分野に影響を与えてきた。この問題に対処するため、我々は新たな大規模データセットであるComplexVADを導入する。さらに、時空間属性を備えたシーングラフを用いて物体間の相互作用をモデル化することにより、複雑な異常を検知する新たな手法を提案する。提案手法および他の2つの最先端映像異常検知手法を用いてComplexVAD上でベースラインスコアを取得し、我々の新手法が既存研究を上回ることを実証した。",
+    "nextReads": [
+      {"label": "Real-world Anomaly Detection in Surveillance Videos (UCF-Crime) (2018)", "id": "1801.04264"},
+      {"label": "A Revisiting of Video Anomaly Detection: ShanghaiTech & Avenue (2017)", "id": "1708.02411"},
+      {"label": "Scene Graph Generation for Video Understanding: A Survey (2022)", "id": null}
+    ]
+  },
+  "2501.09579v1": {
+    "titleJa": "Sequential PatchCore：合成不純物を用いた表面検査のための異常検知",
+    "domain": "image",
+    "setting": null,
+    "task": "外観検査・異常検知",
+    "taskEn": "Surface Inspection & Anomaly Detection",
+    "proposedMethod": "Sequential PatchCore + Synthetic Impurities",
+    "datasets": [],
+    "what": "外観検査における水染みや指紋などの表面不純物の影響と高解像度画像によるメモリボトルネックに対処するため、写真のようにリアルな水染みを含む合成データ生成法と、逐次コアセット構築を可能にするSequential PatchCoreを提案した研究。",
+    "whatEn": "Proposes procedural photorealistic water-stain synthesis to study surface impurities in visual inspection and introduces Sequential PatchCore to build coresets sequentially for high-resolution images on consumer-grade hardware.",
+    "novel": "著者らは、理想的な欠陥・正常例ばかりを扱っていた従来の合成データ生成に水染み等の不純物を組み込んだ点と、巨大画像でのメモリ制約を回避して異なるデータセット版間でのコアセット転移学習・実データファインチューニングを可能にするSequential PatchCoreを提案した点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in incorporating photorealistic water-stain impurities into synthetic inspection data and introducing Sequential PatchCore to overcome memory bottlenecks and enable coreset pre-training and real-data fine-tuning.",
+    "method": "実データセットに対応する形で水染み等の不純物を手続き的に合成したデータセットを生成し、コンシューマ向けハードウェアでも高解像度画像を扱えるようコアセットを逐次構築するSequential PatchCoreにより事前学習および実データでのファインチューニングを行う。",
+    "methodEn": "Procedurally generates synthetic datasets containing photorealistic water-stain impurities matching real datasets, then builds PatchCore coresets sequentially (Sequential PatchCore) to pre-train on synthetic data and fine-tune on real data.",
+    "validation": "合成データでの明示的コアセット事前学習と実データでのファインチューニングによる性能向上を示し、不純物とラベリングの曖昧さがモデル性能を低下させることを観測するとともに、産業上重要な欠陥別再現率（defect-wise recall）を報告している。",
+    "validationEn": "Demonstrates performance gains from synthetic coreset pre-training followed by real-data fine-tuning, quantifies how impurities and labeling ambiguity degrade performance, and reports defect-wise recall.",
+    "discussion": "著者らは、表面不純物やラベリングの曖昧さがモデル性能を低下させる点を課題として観測している。なお、対応させた実データセットの具体名や定量スコアの数値はアブストラクトに記載されていない。",
+    "discussionEn": "The authors explicitly observe that surface impurities and labeling ambiguity lower model performance; specific real dataset names and numerical scores are not stated in the abstract.",
+    "abstractJa": "表面の不純物（水染み、指紋、ステッカーなど）の出現は、自動外観検査システムの劣化を引き起こす要因としてしばしば言及される問題である。同時に、視覚的サーフェス検査向けの合成データ生成技術は主に完璧な正常例と欠陥例の生成に焦点を当てており、不純物を軽視してきた。本研究は、合成データを生成する際に不純物を考慮することの重要性を強調する。我々は合成データに写真のようにリアルな水染みを含める手続き的手法を導入する。合成データセットは実データセットに対応するよう生成され、さらに異常検知モデルの学習および水染みの影響調査に用いられる。表面検査に用いられる高解像度画像は、異常検知の学習中にメモリボトルネックを引き起こす。これに対処するため、コアセットを逐次的に構築し、コンシューマ向けハードウェア上で大きな画像の学習を処理可能にするSequential PatchCoreを導入する。これにより、異なるデータセットバージョンで事前学習されたコアセットを用いた転移学習を実行できるようになる。我々の結果は、明示的コアセット異常モデルの事前学習に合成データを使用することの利点と、実データを用いてコアセットをファインチューニングすることのさらなる性能向上を示している。また、不純物とラベリングの曖昧さがどのようにモデル性能を低下させるかを観測し、モデル性能に関する産業上有用な視点を提供するために欠陥別再現率（defect-wise recall）も追加で報告した。",
+    "nextReads": [
+      {"label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2022)", "id": "2106.08265"},
+      {"label": "DRAEM: A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)", "id": "2108.07610"},
+      {"label": "Synthetic Data for Industrial Visual Inspection: A Survey (2023)", "id": null}
+    ]
+  },
+  "2501.09525v2": {
+    "titleJa": "教師あり対照知識蒸留による少数故障データ下でのクラス増分故障診断",
+    "domain": "general",
+    "setting": "few_shot",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "SCLIFD (Supervised Contrastive knowledge distiLlation for class Incremental Fault Diagnosis)",
+    "datasets": [],
+    "what": "不均衡・ロングテールかつ少数の故障データしか得られない産業環境において、破滅的忘却や正常クラスへの偏りを防ぎながら新規故障クラスへ適応するクラス増分故障診断フレームワークSCLIFDを提案した研究。",
+    "whatEn": "Proposes SCLIFD, a class-incremental fault diagnosis framework for imbalanced, long-tailed, few-shot fault data using supervised contrastive knowledge distillation, prioritized exemplar replay, and a Random Forest classifier.",
+    "novel": "著者らは、特徴抽出と忘却抑制を強化する教師あり対照知識蒸留、破滅的忘却を緩和する新たな優先度付き標本選択（exemplar selection）リプレイ手法、およびクラス不均衡に対処するランダムフォレスト分類器を統合した点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in combining supervised contrastive knowledge distillation, a prioritized exemplar selection replay strategy, and a Random Forest classifier to overcome catastrophic forgetting and severe class imbalance under few-shot fault data.",
+    "method": "教師あり対照知識蒸留によって少数の故障データからも識別的表現を学習しつつ既存知識の忘却を抑え、独自の優先度付き標本選択によるサンプルリプレイで破滅的忘却を軽減し、最終的にランダムフォレスト分類器でクラス不均衡による正常クラス偏りを緩和する。",
+    "methodEn": "Uses supervised contrastive knowledge distillation for discriminative representation retention, prioritized exemplar selection for sample replay against catastrophic forgetting, and a Random Forest classifier to counter normal-class bias.",
+    "validation": "多様な不均衡比の下でのシミュレーションデータセットおよび実世界産業データセットにおける広範な実験により、既存アプローチに対するSCLIFDの優位性を実証したと報告している。",
+    "validationEn": "Extensive experiments on simulated and real-world industrial datasets across varying imbalance ratios show SCLIFD outperforms existing incremental fault diagnosis methods, though exact dataset names and numbers are omitted from the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項、使用データセットのモダリティ（振動・時系列等）や具体名、定量精度の詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, data modality details, specific dataset names, or numerical scores.",
+    "abstractJa": "クラス増分故障診断では、モデルが以前の知識を保持しながら新しい故障クラスへ適応することが求められる。しかし、不均衡でロングテールなデータに対する研究は限られている。フューショット故障データから識別的特徴を抽出することは困難であり、新しい故障クラスを追加する際にはコストのかかるモデル再学習がしばしば必要となる。さらに、既存手法の増分学習には破滅的忘却のリスクがあり、深刻なクラス不均衡はモデルの判断を正常クラスへと偏らせる可能性がある。これらの課題に取り組むため、我々はより優れた表現学習能力と忘却低減のための教師あり対照知識蒸留、破滅的忘却を緩和するための新たな優先度付き標本選択によるサンプルリプレイ手法、およびクラス不均衡に対処するためのランダムフォレスト分類器を提案するSupervised Contrastive knowledge distiLlation for class Incremental Fault Diagnosis（SCLIFD）フレームワークを導入する。様々な不均衡比にわたるシミュレーションおよび実世界産業データセットでの広範な実験により、既存アプローチに対するSCLIFDの優位性を実証した。コードはhttps://github.com/Zhang-Henry/SCLIFD_TIIにて公開されている。",
+    "nextReads": [
+      {"label": "Supervised Contrastive Learning (2020)", "id": "2004.11362"},
+      {"label": "iCaRL: Incremental Classifier and Representation Learning (2017)", "id": "1611.07725"},
+      {"label": "Class-Incremental Learning for Machinery Fault Diagnosis (2022)", "id": null}
+    ]
+  },
+  "2501.09239v1": {
+    "titleJa": "AIベースのなりすまし（アイデンティティ不正）検知：システマティックレビュー",
+    "domain": "general",
+    "setting": null,
+    "task": "不正検知（レビュー）",
+    "taskEn": "Identity Fraud Detection Review",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ディープフェイク技術によって高度化する本人確認書類・写真・動画の偽造（アイデンティティ不正）に対し、4つの主要学術データベースから選定した43本の論文を対象に防止・検知手法と課題を体系整理したシステマティック文献レビュー。",
+    "whatEn": "A systematic literature review of 43 papers across four major academic databases analyzing AI-based identity fraud prevention and detection methods against deepfake documents, photos, and videos.",
+    "novel": "著者らは、ディープフェイクによる偽造身分証・画像・動画の脅威を踏まえ、AIベースアイデンティティ不正の予防手法と検知手法の2類型、詳細な課題、洞察およびトレンドをタクソノミとして統合整理した点に貢献があると述べている。",
+    "novelEn": "The authors highlight consolidating 43 reviewed studies into a taxonomy covering two types of identity fraud prevention and detection methods, open challenges, and trends.",
+    "method": "システマティック文献レビュー手法に基づき、4つの主要学術文献データベースから厳選した43本の論文を分析して、AIベースアイデンティティ不正の予防・検知手法の分類体系（タクソノミ）と未解決課題を整理する。",
+    "methodEn": "Applies a systematic literature review protocol over 43 selected papers from four academic databases to construct a taxonomy of prevention/detection approaches and open challenges.",
+    "validation": "システマティックレビュー論文であり、新たな検知アルゴリズムのベンチマーク実験や定量スコアはアブストラクトに記載されていない。",
+    "validationEn": "As a systematic review, no new empirical model benchmarks are reported in the abstract.",
+    "discussion": "レビュー対象が43本の選定論文に限定されており、各検知手法の定量性能比較がどの範囲まで含まれるかは本編の確認を要する（推測）。",
+    "discussionEn": "The review covers a selected set of 43 papers; whether quantitative cross-method benchmarks are included requires checking the full text (inferred).",
+    "abstractJa": "デジタルサービスの急速な発展に伴い、大量の個人識別情報（PII）がオンライン上に保存され、なりすまし（アイデンティティ不正）などのサイバー攻撃の標的となっている。ごく最近では、人工知能（AI）を活用したディープフェイク技術の利用により、アイデンティティ不正の複雑さが著しく増大している。詐欺師はこれらの技術を用いて、極めて精巧な偽造個人識別書類、写真、および動画を作成し得る。こうしたアイデンティティ不正の環境変化は、アイデンティティ不正検知および社会全体にとって課題を突きつけている。アイデンティティ不正検知手法、その限界、および潜在的解決策をレビューし理解することが急務となっている。本研究は、よく知られたシステマティック文献レビュー手法を用いることでこの重要なニーズに応えることを目指す。本論文では、4つの主要学術文献データベースから選定された43本の論文をレビューした。特に、レビュー結果は2種類のアイデンティティ不正防止・検知手法、ならびに詳細かつ未解決の課題を浮き彫りにしている。また結果は、主要な洞察やトレンドを含むAIベースアイデンティティ不正検知・防止手法の分類体系（タクソノミ）へと統合された。総じて、本論文はデジタルアイデンティティ不正という重要な領域におけるさらなる研究開発のために、研究者および実務家へ基礎的な知識ベースを提供する。",
+    "nextReads": [
+      {"label": "Deepfake Detection: A Systematic Literature Review (2022)", "id": null},
+      {"label": "FaceForensics++: Learning to Detect Manipulated Facial Images (2019)", "id": "1901.08971"},
+      {"label": "Document Fraud Detection Using Machine Learning: A Survey (2021)", "id": null}
+    ]
+  },
+  "2501.09187v1": {
+    "titleJa": "教師なし視覚的欠陥検出のためのパッチ認識型ベクトル量子化コードブック学習",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "欠陥検出",
+    "taskEn": "Visual Defect Detection",
+    "proposedMethod": "Patch-aware Dynamic Code Assignment VQ-VAE",
+    "datasets": [
+      "MVTecAD",
+      "BTAD",
+      "MTSD"
+    ],
+    "what": "産業用の教師なし視覚的欠陥検出において、VQ-VAEの表現空間の表現力とコンパクトさのトレードオフ（過表現によるモード崩壊や非効率性）を解決するため、パッチ認識型の動的コード割り当てスキームを導入した研究。",
+    "whatEn": "Proposes an enhanced VQ-VAE for unsupervised visual defect detection using a patch-aware dynamic code assignment scheme to optimize spatial representation and balance expressiveness with compactness.",
+    "novel": "著者らは、文脈に応じた空間表現を最適化するパッチ認識型動的コード割り当てスキームをVQ-VAEへ導入することで、正常特徴のコンパクトな表現と正常・欠陥の識別力向上を両立させた点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in introducing a patch-aware dynamic code assignment scheme into VQ-VAE for context-sensitive spatial codebook allocation, improving normal-defect separation.",
+    "method": "拡張VQ-VAEフレームワークにパッチ認識型の動的コード割り当て機構を組み込み、各パッチの文脈に応じて最適なコードブック割り当てを行って正常データの空間表現を洗練し、推論時の欠陥検出精度を高める。",
+    "methodEn": "Enhances a VQ-VAE with a patch-aware dynamic code assignment scheme that allocates codes in a context-sensitive manner to optimize spatial normal representations.",
+    "validation": "MVTecAD、BTAD、MTSDの3つのベンチマークデータセットでの実験により、最先端性能を達成したと報告している。",
+    "validationEn": "Experiments on MVTecAD, BTAD, and MTSD datasets report state-of-the-art performance, though specific AUROC/PRO numbers are omitted from the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、コードブックサイズや動的割り当てに伴う学習安定性・推論時間、および具体的な定量数値は本編で確認する必要がある（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations; sensitivity to codebook size, training overhead, and exact numerical scores are not detailed in the abstract (inferred).",
+    "abstractJa": "教師なし視覚的欠陥検出は産業応用において極めて重要であり、正常データの特徴を捉えつつ逸脱を検知できる表現空間を必要とする。表現力とコンパクトさのバランスを達成することは困難であり、過度に表現力の高い空間は非効率性やモード崩壊を招き、検知精度を損なう。我々は、教師なし欠陥検出向けに最適化された拡張VQ-VAEフレームワークを用いた新たなアプローチを提案する。我々のモデルはパッチ認識型の動的コード割り当てスキームを導入し、空間表現を最適化するための文脈依存的なコード割り当てを可能にする。この戦略は正常と欠陥の識別を強化し、推論時の検知精度を向上させる。MVTecAD、BTAD、およびMTSDデータセットでの実験により、我々の手法が最先端性能を達成することが示された。",
+    "nextReads": [
+      {"label": "Neural Discrete Representation Learning (VQ-VAE) (2017)", "id": "1711.00937"},
+      {"label": "HVQ-Trans: A Hierarchical Vector Quantized Transformer for Multi-class Unsupervised Anomaly Detection (2023)", "id": null},
+      {"label": "MemAE: Memorizing Normality to Detect Anomaly (2019)", "id": "1904.02639"}
+    ]
+  },
+  "2501.08908v2": {
+    "titleJa": "不確実性が危険をもたらすとき：無人航空機の安全性における不確実性の役割に関する実証的洞察",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "不確実性検知・安全監視",
+    "taskEn": "Uncertainty Detection & Safety Monitoring",
+    "proposedMethod": "Superialist (Autoencoder-based Runtime Uncertainty Detector)",
+    "datasets": [
+      "PX4-Autopilot 5,000+ simulated flights dataset"
+    ],
+    "what": "自律型無人航空機（UAV）における制御信号の不規則性として表れる行動上の不確実性と飛行の安全性違反の関係を5,000回以上のPX4-Autopilotシミュレーション飛行で調査し、オートエンコーダを用いた実行時不確実性検知器Superialistを開発した研究。",
+    "whatEn": "Investigates the link between behavioral uncertainty (erratic control signal patterns) and safety violations across 5,000+ simulated PX4-Autopilot UAV flights, and develops Superialist, an autoencoder-based runtime uncertainty detector.",
+    "novel": "著者らは、UAVの安全違反状態の最大89%に顕著な意思決定不確実性が伴い、不確実な意思決定の最大74%が安全違反状態へつながることを大規模実証で初めて明らかにし、オートエンコーダで最大50秒前に危険状態を早期予測できるSuperialistを構築した点に新規性があると主張している。",
+    "novelEn": "The authors claim to be the first to empirically quantify the link between UAV control uncertainty and unsafety across 5,000+ flights (up to 89% of unsafe states show uncertainty), building Superialist to predict unsafe states up to 50s ahead.",
+    "method": "障害物回避に挑戦する5,000超のPX4-Autopilotシミュレーション飛行データセットを構築・分析した上で、異常検知手法であるオートエンコーダに基づく実行時不確実性検知器Superialistを実装し、制御信号パターンの不確実性検知および将来の安全違反予測に用いる。",
+    "methodEn": "Creates a 5,000+ flight PX4-Autopilot dataset to correlate control uncertainty with safety violations, then deploys Superialist—an autoencoder-based runtime detector—to flag uncertain behaviors and predict unsafe states.",
+    "validation": "Superialistは不確実な挙動の検知で最大適合率96%・再現率93%を達成した一方、同じ手法で安全違反自体を予測する場合は最大適合率74%・再現率87%となったが、最大50秒前の早期予測を実現したと報告している。",
+    "validationEn": "Superialist achieved up to 96% precision and 93% recall for detecting uncertain behaviors, and up to 74% precision and 87% recall for predicting unsafe states up to 50 seconds in advance.",
+    "discussion": "著者らは、不確実性検知器を直接「危険予測」に用いると性能が低下する（適合率96%→74%）点を明記している。また本研究はシミュレーション環境（PX4-Autopilot）での検証であり、実機UAV環境への転移は今後の課題と考えられる（推測）。",
+    "discussionEn": "The authors explicitly note performance degradation when transferring from uncertainty detection (up to 96% precision) to unsafety prediction (up to 74% precision); additionally, experiments are simulation-based in PX4-Autopilot (inferred).",
+    "abstractJa": "障害物回避やその他の安全機能における最近の進展にもかかわらず、自律型無人航空機（UAV）は依然として安全上の課題に直面している。これまで、本研究で一貫性のない、あるいは不規則な制御信号パターンとして特徴づけられるUAVの行動上の不確実性と、飛行の非安全性との関係を調査した研究はなかった。不確実性を定量化することで、飛行監視役（フライトスーパーバイザ）として機能する非安全性の予測器を開発することが可能となる。我々はオープンソースUAVソフトウェアプラットフォームであるPX4-Autopilotを用いて、安全違反に関する大規模な実証調査を実施した。障害物回避に挑むよう作成された5,000回以上のシミュレーション飛行からなる我々のデータセットにより、不確実なUAVの意思決定と安全違反との関係を探索することが可能となった：安全でないUAV状態の最大89%が顕著な意思決定不確実性を示し、不確実な意思決定の最大74%が安全でない状態へとつながる。これらの知見に基づき、我々は異常検知の最先端技術であるオートエンコーダに基づく実行時不確実性検知器Superialist（Supervising Autonomous Aerial Vehicles）を実装した。Superialistは不確実な挙動の検知において最大96%の適合率と93%の再現率という高い性能を達成した。同じアプローチを非安全性の予測に用いた場合には観測された性能低下（最大74%の適合率と87%の再現率）が見られたものの、Superialistは最大50秒前に安全でない状態を早期予測することを可能にした。",
+    "nextReads": [
+      {"label": "SelfOracle: Instantaneous Failure Prediction for Autonomous Driving (2020)", "id": "2002.07577"},
+      {"label": "ThirdEye: Attention Maps for Safe Autonomous Driving Systems (2022)", "id": "2209.00531"},
+      {"label": "Runtime Monitoring of Autonomous Aerial Vehicles: A Survey (2023)", "id": null}
+    ]
+  },
+  "2501.08821v1": {
+    "titleJa": "分布外検知（OOD検知）の学習可能性についての精査",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知（理論）",
+    "taskEn": "OOD Detection Theory",
+    "proposedMethod": "Non-uniform PAC Learnability Framework for OOD",
+    "datasets": [],
+    "what": "実務では有効に機能する一方、既存の理論解析では悲観的な結果が多かった分布外（OOD）検知の学習可能性に対し、PAC学習理論に基づき一様学習可能性と非一様学習可能性を区別して再検証した理論研究。",
+    "whatEn": "Re-examines the theoretical learnability of out-of-distribution (OOD) detection under PAC learning theory by distinguishing uniform from non-uniform learnability and providing sample-complexity analyses.",
+    "novel": "著者らは、OOD検知に対して一様学習可能性（uniform learnability）と非一様学習可能性（non-uniform learnability）の区別を導入し、複数のケースにおいて非一様学習可能性の下では従来の否定的な理論結果が肯定的な学習可能性結果へ転じることを示した点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in distinguishing uniform vs. non-uniform learnability for OOD detection, proving that several prior impossibility results become learnable under non-uniform learnability with concrete algorithms and sample-complexity bounds.",
+    "method": "PAC学習理論の枠組みでOOD検知の一様学習可能性および非一様学習可能性が成立する条件を特徴づけ、学習可能なすべてのケースについて具体的な学習アルゴリズムとサンプル複雑度解析を提供する。",
+    "methodEn": "Characterizes exact conditions under which OOD detection is uniformly and non-uniformly PAC learnable, deriving concrete learning algorithms and sample-complexity bounds for every learnable regime.",
+    "validation": "純粋な学習理論研究であるため実験ベンチマーク数値は含まれず、数学的証明により学習可能条件とサンプル複雑度の上界・特徴づけを導出している。",
+    "validationEn": "As a theoretical learning-theory paper, validation is provided via formal characterizations, concrete algorithms, and sample-complexity proofs rather than empirical benchmarks.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、非一様学習可能性の理論条件と深層ニューラルネットワークを用いた実用的OOD検知アルゴリズムとの間のギャップは本編で確認する必要がある（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations; how closely the theoretical conditions align with practical deep OOD detection settings requires checking the full paper (inferred).",
+    "abstractJa": "機械学習アルゴリズムは展開時に異なるデータ、すなわち「分布外（OOD）」データにしばしば遭遇し、これらの例を検知するためにOOD検知が頻繁に用いられる。OOD検知は実際には相応に良好に機能する一方で、OOD検知に関する既存の理論的結果は極めて悲観的である。本研究では、この問題をより詳しく検証し、PAC学習理論に従って一様学習可能性（uniform learnability）と非一様学習可能性（non-uniform learnability）を区別する。どのような条件下でOOD検知が一様学習可能および非一様学習可能であるかを特徴づけ、いくつかのケースにおいては、非一様学習可能性が数多くの否定的な結果を肯定的なものへと転じることを示す。OOD検知が学習可能であるすべてのケースについて、具体的な学習アルゴリズムとサンプル複雑度解析を提供する。",
+    "nextReads": [
+      {"label": "Towards Principled Out-of-Distribution Detection: On the Learnability of OOD Detection (Fang et al., 2022)", "id": "2210.14707"},
+      {"label": "Understanding Deep Learning Generalization via Non-Uniform Learnability (2021)", "id": null},
+      {"label": "Provable Out-of-Distribution Detection (2023)", "id": null}
+    ]
+  },
+  "2501.08628v2": {
+    "titleJa": "Transformerに基づく多変量時系列異常の局在化",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知・異常局在化",
+    "taskEn": "Anomaly Detection & Localization",
+    "proposedMethod": "STAS (Space-Time Anomaly Score) + SFAS (Statistical Feature Anomaly Score)",
+    "datasets": [],
+    "what": "CPSやIoTセンサーの多変量時系列（MTS）における異常検知だけでなく「どこで・どの系列が異常か」の局在化（localization）に焦点を当て、Transformer自己注意の正常・異常時挙動解析に基づく新スコアSTASとSFASを提案した研究。",
+    "whatEn": "Proposes a transformer-based unsupervised multivariate time series (MTS) anomaly diagnosis and localization method introducing Space-Time Anomaly Score (STAS) and Statistical Feature Anomaly Score (SFAS).",
+    "novel": "著者らは、正常・異常条件下での自己注意機構の学習挙動を解析し、時系列異常局在化を時点・ウィンドウ・セグメントの3段階として定式化した上で、Transformer潜在表現と時空間統計モデルの結びつきから導いたSTASと補完的なSFASを開発した点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in formulating MTS localization as a three-stage (time-step, window, segment) problem and deriving STAS from connections between transformer latent representations and space-time statistical models, complemented by SFAS.",
+    "method": "自己注意機構の挙動分析に基づき異常局在化を時点・ウィンドウ・セグメントの3段階で定式化し、個別異常挙動と系列間依存関係を捉える時空間異常スコア（STAS）と、異常周辺の統計特徴を解析して誤報を抑える統計特徴異常スコア（SFAS）を組み合わせて教師なし異常診断を行う。",
+    "methodEn": "Formulates localization across time-step, window, and segment stages, combining STAS (capturing per-series behavior and inter-series dependencies from transformer latent space-time models) with SFAS (analyzing local statistics to reduce false alarms).",
+    "validation": "実世界および合成データセットでの実験により、異常検知および異常局在化の双方のタスクにおいて最先端手法に対する優位性を示したと報告しているが、具体的なデータセット名や数値スコアはアブストラクトに記載されていない。",
+    "validationEn": "Experiments on real-world and synthetic datasets demonstrate superiority over state-of-the-art methods in both detection and localization, though specific dataset names and metric numbers are omitted in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、Transformerモデルの計算量と長系列時系列へのスケーラビリティ、および使用ベンチマークの詳細は本編で確認する必要がある（推測）。",
+    "discussionEn": "The abstract does not explicitly state limitations; quadratic attention complexity on very long series and exact dataset names/scores require checking the full paper (inferred).",
+    "abstractJa": "サイバーフィジカルシステム（CPS）の複雑化の進展およびモノのインターネット（IoT）の統合に伴い、オンライン監視のためのセンサー利用は大量の多変量時系列（MTS）データを生成している。したがって、システムの信頼性と安全性を維持するために、MTSにおける堅牢な異常診断の必要性が極めて重要となっている。異常検知においては大きな進歩がなされてきた一方で、知的意思決定に不可欠であるにもかかわらず、局在化（ローカライゼーション）は依然として十分に探求されていない領域である。本論文では、正常条件および異常条件の双方における自己注意機構の学習挙動の詳細な分析を通じて、局在化性能の向上に焦点を当てたMTSにおける教師なし異常診断のための新たなTransformerベースモデルを導入する。我々は異常局在化問題を時間ステップベース、ウィンドウベース、セグメントベースの3段階プロセスとして定式化する。これが、Transformerの潜在表現と時空間統計モデルの間の結びつきに着想を得た新たな指標であるSpace-Time Anomaly Score（STAS）の開発へとつながる。STASは個々の異常挙動および系列間の依存関係を捉えるよう設計されており、強化された局在化性能を提供する。さらに、Statistical Feature Anomaly Score（SFAS）が異常周辺の統計的特徴を分析することでSTASを補完し、両者の組み合わせが誤報（false alarms）の削減に寄与する。実世界および合成データセットでの実験は、検知タスクおよび局在化タスクの双方において最先端手法に対する本モデルの優位性を示している。",
+    "nextReads": [
+      {"label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)", "id": "2110.02642"},
+      {"label": "TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data (2022)", "id": "2201.07284"},
+      {"label": "Multivariate Time-Series Anomaly Detection via Graph Attention Network (MTAD-GAT) (2020)", "id": "2009.02040"}
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "2502.17912v2": {
+    "titleJa": "ヘテロフィリーグラフ上のノード分布外検知のための分離型グラフエネルギーベースモデル",
+    "domain": "structured",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "DeGEM",
+    "datasets": [],
+    "what": "ホモフィリー（同質結合）仮定とMCMCサンプリングの難しさによりヘテロフィリー（異質結合）グラフで性能が劣化する従来グラフOOD検知手法（GNNSafe等）を克服するため、グラフエンコーダと潜在空間エネルギーヘッドを分離したノードOOD検知モデルDeGEMを提案している。",
+    "whatEn": "This paper proposes DeGEM (Decoupled Graph Energy-based Model), which decouples a topology-aware graph encoder from a latent-space energy head trained via MLE to overcome homophily-propagation failures and MCMC challenges in heterophilic graph node OOD detection.",
+    "novel": "著者は、分類ロジットからノードエネルギーを導出しホモフィリー前提のエネルギー伝播に依存するGNNSafeの2つの欠陥に対し、MLE学習によるデータ分布モデリングの強化とエネルギー伝播の排除を図りつつ、MCMCの困難さを回避するためトポロジ利用エンコーダと潜在空間エネルギーヘッドへ学習を分離した点を主張している。",
+    "novelEn": "The authors claim novelty in replacing logit-derived energy and homophilic propagation with MLE-trained energy modeling in latent space, decoupling the graph encoder from the energy head to make MLE training tractable on heterophilic graphs.",
+    "method": "トポロジ情報を活用してノード表現を抽出するグラフエンコーダと、その潜在空間上で動作しMLEにより学習されるエネルギーヘッド（energy head）の2部へ学習プロセスを分離したDeGEMを構築し、エネルギー伝播なしでホモフィリー・ヘテロフィリー双方のグラフのOODノードを検知する。",
+    "methodEn": "DeGEM decouples learning into a graph encoder capturing network topology and a latent-space energy head trained via maximum likelihood estimation without energy propagation across neighbors.",
+    "validation": "広範な実験により、学習時のOOD露出（OOD exposure）なしで従来最先端手法を上回り、ホモフィリーグラフで平均AUROC +6.71%、ヘテロフィリーグラフで+20.29%の改善を達成し、OOD露出ありで学習した手法すら凌駕したと報告している（コード公開）。",
+    "validationEn": "Without OOD exposure during training, DeGEM improves average AUROC by 6.71% on homophilic graphs and 20.29% on heterophilic graphs over SOTA baselines, even surpassing methods trained with OOD exposure, with code on GitHub.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用したグラフデータセットの名称、分類精度やFPR95等の数値、および潜在空間上でのMCMCサンプリングコストについての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark graph dataset names, in-distribution node classification accuracy or FPR95 metrics, or latent-space MCMC sampling overhead.",
+    "abstractJa": "画像上のOOD検知に焦点を当てた広範な研究努力にもかかわらず、グラフ学習におけるノード上のOOD検知は依然として十分に探求されていない。グラフノード間の依存関係は、ヘテロフィリー問題などグラフ固有の多くの特徴や課題が考慮されないため、入力が独立同分布（i.i.d.）にサンプリングされると仮定する画像上の既存アプローチの自明な適応を妨げている。近年、ノード依存関係を考慮したGNNSafeがエネルギーベース検知をグラフ領域に適応させて最先端性能を達成したが、次の2つの深刻な問題を抱えている。1）データ分布のモデル化に特化した学習を行わずに分類ロジットからノードエネルギーを導出しているため、OODデータの認識効果が低いこと、2）ホモフィリー仮定に基づくエネルギー伝播に強く依存しているため、ノードが近傍と異なる分布を持つ傾向があるヘテロフィリーグラフにおいて大幅な性能低下を引き起こすこと、である。上記の問題に対処するため、我々はデータ分布のモデリングを強化すべくMLEによってEBMを学習させ、ヘテロフィリー問題を克服するためにエネルギー伝播を排除することを提案する。しかし、MLEを介してEBMを学習するにはノード特徴量とノード近傍の双方でMCMCサンプリングを実行する必要があり、ノードの相互依存性と離散グラフ・トポロジのために困難である。このサンプリングの課題に取り組むため、学習プロセスを2つの部分に分解するDeGEMを導入する。すなわち、ノード表現のためにトポロジ情報を活用するグラフエンコーダと、潜在空間で動作するエネルギーヘッドである。広範な実験により、DeGEMは学習時のOOD露出なしで従来の最先端手法を凌駕し、ホモフィリーグラフで平均AUROCが6.71%、ヘテロフィリーグラフで20.29%向上し、OOD露出ありで学習された手法さえも上回ることが検証されている。コードは https://github.com/draym28/DeGEM で公開されている。",
+    "nextReads": [
+      {
+        "label": "Energy-based Out-of-Distribution Detection for Graph Neural Networks (GNNSafe) (2023)",
+        "id": "2302.02914"
+      },
+      {
+        "label": "Energy-based Out-of-distribution Detection (2020)",
+        "id": "2010.03759"
+      },
+      {
+        "label": "Structural Alignment Improves Graph Test-Time Adaptation (2025)",
+        "id": "2502.18334"
+      }
+    ]
+  },
+  "2503.00036v1": {
+    "titleJa": "無線センサネットワークにおける時間・周波数領域特徴融合と動的グラフニューラルネットワークに基づく新規時空間相関異常検知手法",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MFDGCN",
+    "datasets": [],
+    "what": "無線センサネットワーク（WSN）の多ノード時系列における長期依存性把握の信頼性不足や計算負荷・時空間相関抽出不足を解消するため、離散ウェーブレット変換・周波数領域アテンション・動的GCNを自己符号化再構成枠組みへ統合した手法MFDGCNを提案している。",
+    "whatEn": "This paper proposes MFDGCN within an autoencoder reconstruction framework for Wireless Sensor Network (WSN) anomaly detection, combining discrete wavelet decomposition, frequency-domain attention, and multimodal fusion dynamic graph convolution.",
+    "novel": "著者は、Transformer系手法の高計算複雑性と長期依存性・多ノード空間相関の抽出不足に対し、離散ウェーブレット変換によるトレンド・季節成分分解、周波数領域の正常／異常振幅分布差を活用する周波数注意機構、および動的GCNであるMFDGCNを再構成枠組みで統合した点を主張している。",
+    "novelEn": "The authors claim novelty in uniting discrete wavelet trend/seasonal decomposition, frequency-domain attention exploiting normal-vs-anomalous amplitude differences, and a Multimodal Fusion Dynamic GCN (MFDGCN) inside an autoencoder reconstruction framework.",
+    "method": "自己符号化器再構成フレームワークのもとで、（1）離散ウェーブレット変換（DWT）で時系列のトレンドと季節成分を分解し、（2）周波数領域の正常・異常データの振幅分布差を活用する周波数アテンション機構を適用した上で、（3）アテンションとGCNを融合したMFDGCNにより空間相関特徴を適応抽出して異常を検知する。",
+    "methodEn": "Within an autoencoder framework, discrete wavelet transforms decompose trend and seasonal series, a frequency-domain attention module exploits amplitude distribution differences, and MFDGCN fuses attention with GCN layers to capture spatial correlations.",
+    "validation": "公開データセット上での一連の実験により、既存手法よりも優れた適合率と再現率を示し、F1スコア93.5%を達成して既存モデル比で2.9%の改善を得た報告している。",
+    "validationEn": "Experiments on public datasets demonstrate superior precision and recall over existing models, reaching a 93.5% F1-score—a 2.9% improvement over prior baselines.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した公開WSNデータセットの名称、アブレーション検証や計算複雑度・遅延の定量比較、ならびに異常閾値の設定方法についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific public WSN dataset names, ablation scores, or runtime comparisons against Transformer baselines.",
+    "abstractJa": "アテンションベースのTransformerは、長期依存関係を捉える能力により、無線センサネットワーク（WSN）の時系列異常検知において重要な役割を果たしてきた。しかし、長期依存関係を捉える能力が完全に信頼できるわけではないこと、計算複雑性の水準が高いこと、および多ノードWSN時系列データの相関異常を検知するためのWSN時系列データの時空間特徴が十分に抽出されていないことなど、対処すべきいくつかの問題が存在する。これらの限界に対処するため、本論文では設計された自己符号化器再構成フレームワークの下で周波数領域特徴と動的グラフニューラルネットワーク（GNN）を統合するWSN異常検知手法を提案する。第1に、離散ウェーブレット変換が時系列のトレンド成分と季節成分を効果的に分解し、Transformerの長期信頼性の低さを解決する。第2に、周波数領域における正常データと異常データの振幅分布の違いを最大限に活用するため、周波数領域アテンション機構を設計する。最後に、空間相関特徴を適応的に抽出するため、アテンション機構とグラフ畳み込みネットワーク（GCN）を組み合わせたマルチモーダル融合ベース動的グラフ畳み込みネットワーク（MFDGCN）を設計する。公開データセット上で実施された一連の実験とその結果は、本論文で設計された異常検知手法が既存手法よりも優れた適合率および再現率を示し、F1スコア93.5%を達成して既存モデルに対し2.9%の改善をもたらすことを実証している。",
+    "nextReads": [
+      {
+        "label": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (GDN) (2021)",
+        "id": "2106.06947"
+      },
+      {
+        "label": "Frequency-Domain Attention and Wavelet Decomposition for Time Series Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Dynamic Graph Convolutional Networks for Sensor Network Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.17812v2": {
+    "titleJa": "マルチモーダルLLMは時系列異常検知を実行できるか？",
+    "domain": "timeseries",
+    "setting": "zero_shot",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TSAD-Agents",
+    "datasets": [
+      "VisualTimeAnomaly"
+    ],
+    "what": "視覚言語モデルを含むマルチモーダル大規模言語モデル（MLLM）がゼロショットで多様な時系列異常検知（点・区間・変数間異常や不規則サンプリング）を実行できるかを包括検証するベンチマークVisualTimeAnomalyと、テキスト・画像モダリティを動的に切り替えるマルチエージェント枠組みTSAD-Agentsを提案している。",
+    "whatEn": "This paper builds the VisualTimeAnomaly benchmark to test zero-shot capabilities of Multimodal LLMs (MLLMs) across point-, range-, variate-wise, and irregular time-series anomalies, and proposes TSAD-Agents, a four-agent collaborative framework switching between text and image modalities.",
+    "novel": "著者は、点異常と区間異常を過度に単純化しがちだった既存研究のギャップに対し、不規則サンプリングまで含め点・区間・多変量異常を段階的に評価するVisualTimeAnomalyを構築した点、および走査・計画・検知・検証の4エージェントが従来手法やMLLM・テキスト／画像モダリティを適応切替するTSAD-Agentsを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in creating VisualTimeAnomaly to systematically benchmark zero-shot MLLMs on multi-granular and irregular anomalies, and introducing TSAD-Agents (scanning, planning, detection, checking agents) that adaptively invoke tools and switch between text and image modalities.",
+    "method": "VisualTimeAnomalyベンチマーク上でゼロショットMLLMの特性を分析した知見に基づき、走査（scanning）・計画（planning）・検知（detection）・検証（checking）の4エージェントが協調して推論・計画・自己省察を行い、従来手法やMLLMなどのツールを呼び出しつつテキストと画像（可視化）モダリティを動的に切り替えて自動時系列異常検知を実行するTSAD-Agentsを構築する。",
+    "methodEn": "TSAD-Agents orchestrates scanning, planning, detection, and checking agents that reason, plan, self-reflect, invoke traditional detectors or MLLMs, and dynamically switch between textual and visual time-series representations.",
+    "validation": "VisualTimeAnomalyベンチマークを通じたMLLMのゼロショット時系列異常検知の調査により複数の重要知見を明らかにし、それに基づくTSAD-Agentsを構築したと報告している。",
+    "validationEn": "Comprehensive investigation on VisualTimeAnomaly reveals key zero-shot MLLM behaviors across anomaly granularities and motivates the design of TSAD-Agents.",
+    "discussion": "アブストラクトには具体的な制約事項、評価対象とした個別MLLMモデル名（GPT-4o等）やVisualTimeAnomalyの詳細規模、TSAD-Agentsの具体的な定量精度数値、およびマルチエージェント呼び出しに伴うAPIコスト・推論遅延についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific MLLMs evaluated, dataset size of VisualTimeAnomaly, quantitative detection scores for TSAD-Agents, or multi-agent latency and API costs.",
+    "abstractJa": "時系列異常検知（TSAD）は、サービス信頼性監視、システム故障診断、性能最適化など、Webスケールシステムおよびオンラインインフラにおける長年の柱となる問題である。大規模言語モデル（LLM）は時系列解析において前例のない能力を示しているが、マルチモーダルLLM（MLLM）、とりわけ視覚言語モデルのTSADにおける可能性は依然としてほとんど未開拓である。人間が時系列の異常を検知する自然な方法の1つは、可視化およびテキスト記述を通じたものである。これが我々の研究上の問い「マルチモーダルLLMは時系列異常検知を実行できるか？」を動機付けている。既存研究は、点ベース異常を区間ベース異常の特殊ケースとして扱ったり、点異常を集約して区間ベースのシナリオを近似したりすることで問題を過度に単純化しがちである。これらは、多粒度の異常や不規則時系列といった現実的なシナリオに対する我々の理解を制限している。このギャップに対処するため、点ベース、区間ベース、変数間（variate-wise）の異常へと段階的に進み、さらに不規則サンプリング条件へと拡張してTSADにおけるMLLMのゼロショット能力を包括的に調査するVisualTimeAnomalyベンチマークを構築した。我々の研究は、TSADのためのマルチモーダルMLLMにおけるいくつかの重要な知見を明らかにした。これらの知見に基づき、自動TSADを達成するためのMLLMベース・マルチエージェントフレームワークであるTSAD-Agentsを提案する。我々のフレームワークは、走査、計画、検知、および確認（checking）の各エージェントから構成され、それらが相乗的に協調して推論、計画、および自己省察を行い、自動TSADを可能にする。これらのエージェントは従来手法やMLLMなどのツールを適応的に呼び出し、検知性能を最適化するためにテキストモダリティと画像モダリティの間を動的に切り替える。",
+    "nextReads": [
+      {
+        "label": "Can Large Language Models Understand Time Series Anomalies? (2024)",
+        "id": null
+      },
+      {
+        "label": "Time-MQA: Time Series Multi-Task Question Answering with Context Enhancement (2025)",
+        "id": "2503.01875"
+      },
+      {
+        "label": "VUS: Effective and Efficient Accuracy Measures for Time-Series Anomaly Detection (2025)",
+        "id": "2502.13318"
+      }
+    ]
+  },
+  "2502.17762v1": {
+    "titleJa": "パーキンソン病パターンを分類するための深層異常検知スキームを用いたデジタル注視バイオマーカー",
+    "domain": "video",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "パーキンソン病（PD）の早期（前駆期を含む）検出に向けたデジタルバイオマーカーとして、大量の均衡した学習データを要する従来の識別モデルに代わり、PDの眼球注視運動表現のみを1クラス学習して他クラスを異常として識別する映像解析スキームを提案している。",
+    "whatEn": "This paper introduces a one-class deep anomaly detection video analysis scheme for Parkinsonian ocular fixation patterns, modeling only Parkinson's disease representations to classify other subjects as anomalies without requiring large balanced datasets.",
+    "novel": "著者は、大規模データとクラス均衡を前提とする従来の深層識別モデルに対し、パーキンソン病患者の注視表現のみに焦点を当てて他のクラスを分布上の異常とみなす1クラス異常検知アプローチを映像ベースの眼球運動解析に導入した点を主張している。",
+    "novelEn": "The authors claim novelty in shifting Parkinson's eye-fixation video analysis from data-hungry discriminative classifiers to one-class anomaly detection trained exclusively on Parkinsonian representations.",
+    "method": "映像解析によって複雑な眼球運動の隠れた運動学的関係（注視パターン）を捉える深層異常検知スキームにおいて、異なるクラス間の識別境界を学習する代わりにパーキンソン病の表現のみに焦点を当てた1クラス学習を行い、それ以外のクラスサンプルを分布の異常とみなす。",
+    "methodEn": "A deep video anomaly scheme applies one-class learning solely to Parkinsonian eye-fixation patterns, treating non-Parkinsonian control samples as distributional anomalies.",
+    "validation": "異なる病期の患者13名および健常対照被験者13名（計26名）での眼球注視タスク評価において、平均感度0.97・特異度0.63・AUC-ROC 0.95を達成し、統計的検定でも予測クラス間に有意差（p < 0.05）を確認したと報告している。",
+    "validationEn": "Evaluated on an ocular fixation task with 13 PD patients across stages and 13 control subjects, the biomarker achieves 0.97 average sensitivity, 0.63 specificity, and 0.95 AUC-ROC, with statistically significant discrimination (p < 0.05).",
+    "discussion": "アブストラクト自身が被験者数が計26名（患者13名・対照13名）の小規模コホートである点および特異度が0.63にとどまる点を示しており、大規模コホートでの外部検証や他の神経変性疾患との鑑別能力は確認されていない。",
+    "discussionEn": "The abstract reports a small cohort of 26 subjects (13 patients, 13 controls) and moderate specificity (0.63); external validation on larger cohorts and differential diagnosis against other disorders are not reported.",
+    "abstractJa": "眼球運動の変化は、前駆期（prodromal stage）においてさえパーキンソン病（PD）を検知し特徴付けるための有望なバイオマーカーとなる。現在、眼球運動機能の複雑で隠れた運動学的関係を近似するためには、大域的で簡略化された眼球運動軌跡のみが用いられている。機械学習および映像解析の近年の進展は、PDを定量化するための眼球運動パターンの新規特徴付けを後押ししてきた。これらのスキームは主にPDに関連する時空間セグメントの特定を可能にするが、大規模な学習データセットを必要とし均衡の取れたクラス分布に依存する識別モデルに頼っている。本研究は、異常検知フレームワークを用いてパーキンソン病の眼球注視（eye fixation）パターンを定量化する新規の映像解析スキームを導入する。ラベル付きクラス間の差異を学習する古典的な深層識別スキームとは対照的に、提案アプローチは1クラス学習に焦点を当てており、大量のデータの必要性を回避する。提案アプローチはパーキンソン病の表現のみに焦点を当て、他のあらゆるクラスサンプルを分布の異常とみなす。本アプローチは、異なる病期の患者13名および対照被験者13名の計26名における眼球注視タスクで評価された。提案されたデジタルバイオマーカーは平均感度0.97および平均特異度0.63を達成し、AUC-ROCは0.95となった。統計的検定は予測クラス間に有意差（p < 0.05）を示し、患者と対照被験者との間の識別を裏付けている。",
+    "nextReads": [
+      {
+        "label": "Deep One-Class Classification (Deep SVDD) (2018)",
+        "id": null
+      },
+      {
+        "label": "Oculomotor Biomarkers for Parkinson's Disease Detection Using Video Analysis (2023)",
+        "id": null
+      },
+      {
+        "label": "Machine Learning for Early Parkinson's Disease Screening from Eye Movements (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2502.17123v3": {
+    "titleJa": "2レベル最適化によるスパース・ハイパーパラメータ付き板倉・齋藤非負値行列因子分解",
+    "domain": "acoustic",
+    "setting": "unsupervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "SHINBO",
+    "datasets": [],
+    "what": "雑音に埋もれた高周波数サブバンドから転がり軸受故障などのスパース周期信号を抽出するため、板倉・齋藤（Itakura-Saito）ダイバージェンスに基づくNMFの行依存スパース性ペナルティ・ハイパーパラメータを2レベル最適化で自動適応調整するアルゴリズムSHINBOを提案している。",
+    "whatEn": "This paper proposes SHINBO, a bi-level optimization algorithm that automatically tunes row-dependent sparsity penalty hyperparameters in Itakura-Saito Nonnegative Matrix Factorization (IS-NMF) to extract sparse periodic fault signals from noisy bearing spectrograms.",
+    "novel": "著者は、再構成精度とスパース制約遵守のトレードオフを左右するNMFペナルティ・ハイパーパラメータの手動設定の難しさに対し、低スペクトル密度成分の抽出に優れる板倉・齋藤NMFにおいて行依存ハイパーパラメータを2レベル最適化フレームワークで自動・適応調整するSHINBOを提案した点を主張している。",
+    "novelEn": "The authors claim novelty in formulating a bi-level optimization framework (SHINBO) to automatically and adaptively tune row-dependent sparsity hyperparameters in Itakura-Saito NMF for extracting sparse periodic signals obscured by broadband noise.",
+    "method": "混合信号のスペクトログラムから低スペクトル密度成分を抽出するのに有効な板倉・齋藤（IS）ダイバージェンスに基づくスパース制約付きNMFに対し、2レベル最適化（bi-level optimization）フレームワークを導入して行依存のペナルティ・ハイパーパラメータを自動的に適応チューニングする。",
+    "methodEn": "SHINBO wraps sparse Itakura-Saito divergence NMF in a bi-level optimization framework that automatically adjusts row-dependent sparsity penalty hyperparameters on noisy vibration spectrograms.",
+    "validation": "合成データおよび実世界応用（転がり軸受における非侵襲的振動ベース故障検知）の双方で実験を行い、正確なスペクトル分解を達成し、複雑で雑音支配的な環境での信号回復において最先端手法を上回る性能を示したと報告している。",
+    "validationEn": "Experiments on synthetic data and real-world noninvasive vibration-based rolling bearing fault detection demonstrate accurate spectral decompositions and superior signal recovery in noise-dominated environments.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用した軸受データセットの名称、2レベル最適化の反復に伴う計算時間・収束コスト、および信号回復や故障検知の定量評価数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark bearing dataset names, bi-level optimization runtime overhead, or quantitative fault-detection metrics.",
+    "abstractJa": "ペナルティ・ハイパーパラメータの選択は、これらの値が再構成精度と望ましい制約の遵守との間のトレードオフを制御するため、非負値行列因子分解（NMF）において極めて重要な側面である。本研究では、混合信号のスペクトログラムから低スペクトル密度成分を抽出する上で特に有効であり、スパース性制約の導入から恩恵を受ける板倉・齋藤（Itakura-Saito: IS）ダイバージェンスを含むNMF問題に焦点を当てる。我々はSHINBOと呼ばれる新しいアルゴリズムを提案し、行依存のペナルティ・ハイパーパラメータを自動的かつ適応的に調整する2レベル最適化（bi-level optimization）フレームワークを導入することで、雑音の多い環境においてスパースで周期的な信号を分離するIS-NMFの能力を強化する。実験結果は、SHINBOが正確なスペクトル分解を達成し、合成応用および実世界応用の双方において優れた性能を示すことを実証している。後者の場合、SHINBOは転がり軸受における非侵襲的な振動ベース故障検知に特に有用であり、そこでは所望の信号成分が多くの場合高周波数サブバンドに存在しつつ、より強くスペクトル的に広い雑音によって覆い隠されている。ハイパーパラメータ選択という重要課題に対処することにより、SHINBOは複雑で雑音支配的な環境における信号回復の最先端技術を向上させる。",
+    "nextReads": [
+      {
+        "label": "Nonnegative Matrix Factorization with the Itakura-Saito Divergence: With Application to Music Analysis (2009)",
+        "id": null
+      },
+      {
+        "label": "Non-negative tensor factorization-based dependence map analysis for local damage detection (2025)",
+        "id": "2502.11212"
+      },
+      {
+        "label": "Bi-Level Optimization for Hyperparameter Tuning in Signal Decomposition (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2502.17119v2": {
+    "titleJa": "表形式データのための拡散モデルおよびフローマッチングモデル：サーベイ",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "数値・カテゴリ混合属性や欠損値・複雑な依存関係を持つ表形式データに対して、表形式合成・欠損補完・信頼できるデータ生成・異常検知へ応用される拡散モデルおよびフローマッチングモデルに関する初の体系的サーベイ論文である。",
+    "whatEn": "This is the first dedicated survey on diffusion and flow matching models for tabular data—covering tabular synthesis, imputation, trustworthy generation, and anomaly detection—across data-engineering challenges, tasks, architectures, and evaluation dimensions.",
+    "novel": "著者は、GANやVAEの不安定性やモード崩壊を克服しつつ表形式データの合成・補完・異常検知へ広がりながら比較が困難だった拡散モデルとフローマッチングモデルについて、2015年6月〜2026年5月の研究をデータ工学課題・タスク・設計選択・評価軸に沿って体系化した初の専用サーベイである点を主張している。",
+    "novelEn": "The authors claim novelty in presenting the first dedicated survey covering diffusion and flow matching models for tabular data (June 2015–May 2026), structured by data-engineering challenges, tasks (including anomaly detection), design choices, and open problems.",
+    "method": "2015年6月から2026年5月までの関連文献を対象に、表形式データの課題（数値・カテゴリ混在、欠損、制約）、適用タスク（データ合成、欠損値補完、異常検知等）、設計選択、および評価次元に沿って既存手法を体系的に整理し、GitHubリポジトリで継続更新している。",
+    "methodEn": "Reviewing works from June 2015 to May 2026, the survey organizes tabular diffusion and flow matching literature around data-engineering challenges, tasks, architectural/representation choices, evaluation protocols, and open problems, maintained on GitHub.",
+    "validation": "サーベイ論文であるため新規アルゴリズムの実験比較は報告されていないが、スケーラビリティ・特徴依存関係モデリング・プライバシー・公平性・ベンチマーク・制約認識生成における未解決課題を網羅的に整理している。",
+    "validationEn": "As a survey, it synthesizes open problems in scalability, feature dependency modeling, privacy, fairness, benchmarking, and constraint-aware generation rather than running new benchmarks.",
+    "discussion": "アブストラクト自身が、既存研究はターゲットタスク・表現・目的関数・評価プロトコル・ドメイン仮定が異なるため相互比較が困難であるという現状の課題を指摘している。",
+    "discussionEn": "The abstract explicitly points out that existing tabular diffusion and flow matching studies remain hard to compare because they vary widely in tasks, representations, objectives, and evaluation protocols.",
+    "abstractJa": "深層生成モデルは画像、テキスト、音響、および映像の生成において急速な進歩を遂げており、構造化レコードへの応用もますます増えている。しかし、表形式データ（tabular data）においては、データセットが数値属性やカテゴリ属性、欠損値、機密フィールド、不均衡なカテゴリ、複雑な特徴間依存関係、およびドメイン制約を含み得るため、生成モデリングは依然として困難である。GANやVAEに基づく従来の表形式データモデリング手法は有用な結果を達成してきたものの、学習の不安定性、モード崩壊、多峰性分布のモデリングの弱さ、および混合型特徴量の脆弱な扱いに苦しむことがある。そのため拡散モデルは、ノイズ付加とノイズ除去の定式化によって複雑なデータ分布を柔軟かつ安定してモデル化できることから関心を集めており、表形式合成、欠損値補完、信頼できるデータ生成、および異常検知に適応されてきた。フローマッチングは、確率パスに沿った輸送ベクトル場を学習する密接に関連した経路を提供し、パス設計やサンプリング効率をより直接的に制御できることが多い。こうした進展にもかかわらず、表形式データ向けの拡散モデルおよびフローマッチングモデルに関する文献は、手法ごとに異なるタスクを対象とし、異なる表現、目的関数、評価プロトコル、およびドメイン仮定に依存しているため、比較が困難なままである。我々の知る限り、これは表形式データのための拡散モデルおよびフローマッチングモデルに特化した初のサーベイである。我々は2015年6月から2026年5月までの研究をレビューし、データエンジニアリングの課題、タスク、設計選択、および評価次元の観点から整理するとともに、スケーラビリティ、特徴間依存関係のモデリング、プライバシー、公平性、ベンチマーク整備、および制約認識生成における未解決問題を議論する。最新情報はGitHubリポジトリにて維持・更新している。",
+    "nextReads": [
+      {
+        "label": "TabDDPM: Modelling Tabular Data with Diffusion Models (2022)",
+        "id": "2209.15421"
+      },
+      {
+        "label": "Diffusion Models for Tabular Data Anomaly Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": "2206.09426"
+      }
+    ]
+  },
+  "2502.16947v1": {
+    "titleJa": "機械学習を用いたチェワ語における詐欺SMSの検知",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "英語データセットに偏っていたSMS詐欺検知において、アフリカの主要言語であるチェワ語（Chichewa）向けの初となるSMS詐欺データセットと機械翻訳・人手翻訳版データセットを構築し、言語特化型モデルの有効性と英語依存前処理の課題を検証している。",
+    "whatEn": "This paper introduces the first Chichewa SMS fraud detection dataset alongside human- and machine-translated English counterparts, demonstrating that Random Forest and Logistic Regression achieve over 96% accuracy on native Chichewa text while translated versions degrade.",
+    "novel": "著者は、チェワ語のSMS詐欺検知用データセットを初めて構築してラベル保存型テキスト変換で拡張した点に加え、人手翻訳および機械翻訳した英語版と元のチェワ語版を比較することで、翻訳による性能低下と言語特化型詐欺検知モデルおよび多言語前処理の重要性を示した点を主張している。",
+    "novelEn": "The authors claim novelty in creating the first Chichewa SMS fraud dataset with label-preserving augmentation and empirically showing accuracy drops when translating to English, underscoring the need for language-specific fraud models.",
+    "method": "若年層を対象とした一次調査で収集したチェワ語SMSデータにラベル保存型テキスト変換を適用して拡張し、さらに人手翻訳および機械翻訳による英語版を加えて3つのデータセットを構築した上で、Random ForestおよびLogistic Regressionによる詐欺／非詐欺分類を行う。",
+    "methodEn": "A collected Chichewa SMS dataset is expanded via label-preserving text transformations and translated into English via human and machine translation; Random Forest and Logistic Regression classifiers are trained to classify fraud versus non-fraud.",
+    "validation": "チェワ語データセット上でRandom ForestとLogistic Regressionの双方が96%超の高い正解率を達成した一方、チェワ語から翻訳版データセットへ移行すると性能が低下することを確認したと報告している。",
+    "validationEn": "Both Random Forest and Logistic Regression exceed 96% accuracy on the Chichewa dataset, whereas performance drops when moving to the human- and machine-translated English datasets.",
+    "discussion": "アブストラクト自身が、英語向けのテキスト前処理ツールへの依存が非英語圏（チェワ語）の不正検知に課題を及ぼすこと、および機械翻訳テキストに頼った学習の限界を示唆している（具体的な元データ件数・クラス比率・F1スコアの数値は未記載）。",
+    "discussionEn": "The abstract notes the pitfall of relying on machine-translated text or English-centric preprocessing tools; exact sample counts, class imbalance ratios, and precision/recall/F1 numbers are not reported.",
+    "abstractJa": "SMSを介した詐欺は世界的に大きな懸念事項となっている。SMS詐欺のための機械学習に基づく分類器を構築するには、モデルの学習および検証に適したデータセットの使用が必要である。ほとんどの研究は英語のSMSデータセットの使用に集中している。本論文は、アフリカの主要言語であるチェワ語（Chichewa）におけるSMS詐欺検知のための初のデータセットを導入し、チェワ語のSMSを詐欺または非詐欺として分類するための機械学習アルゴリズムに関する実験を報告する。我々は、チェワ語SMS向けの機械学習分類モデルの開発がどの程度実現可能かというより広範な研究上の問いに答える。そのために3つのデータセットを作成した。まず若年層の一部から一次調査を通じて少数のチェワ語SMSデータセットを収集し、ラベルを保持するテキスト変換を適用してそのサイズを拡大した。拡大されたデータセットは、人手翻訳および機械翻訳の2つのアプローチを用いて英語に翻訳された。チェワ語データセットおよび翻訳データセットは、ランダムフォレストおよびロジスティック回帰を用いた機械分類にかけられた。我々の知見は、両モデルがチェワ語データセット上で96%以上の有望な正解率を達成したことを示している。チェワ語から翻訳データセットへ移行すると性能の低下が見られた。このことは、特に多言語または言語横断NLPタスクにおけるデータ前処理の重要性を浮き彫りにするとともに、機械学習モデルの学習に機械翻訳されたテキストへ依存することの課題を示している。我々の結果は、精度と性能を最適化するためにSMS詐欺検知向けの言語特化型モデルを開発する重要性を強調している。ほとんどの機械学習モデルはデータ前処理を必要とするため、データ前処理において英語特化ツールに依存することの影響を調査することが不可欠である。",
+    "nextReads": [
+      {
+        "label": "SMS Spam Collection Dataset and Benchmarks (2011)",
+        "id": null
+      },
+      {
+        "label": "Multilingual SMS Phishing and Smishing Detection Using Machine Learning (2023)",
+        "id": null
+      },
+      {
+        "label": "Low-Resource African Language NLP for Fraud and Spam Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.16943v3": {
+    "titleJa": "MAD-AD：教師なし脳異常検知のためのマスク付き拡散モデル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MAD-AD",
+    "datasets": [],
+    "what": "ラベル付き異常データが乏しく正常構造の個体差も大きい脳MRI画像の教師なし異常検知・局在化に向け、潜在空間でのパッチマスキング拡散と二重目的学習によって正常脳解剖学を捉え異常部位の正常対照画像を再構成するMAD-ADを提案している。",
+    "whatEn": "This paper proposes MAD-AD, an unsupervised brain MRI anomaly detection and localization method that performs latent-space patch-masked forward diffusion on normal scans with a dual objective to identify anomalous patches as noise and reconstruct healthy counterparts.",
+    "novel": "著者は、拡散モデルにマスキングを組み込み、学習時に正常脳MRIスキャンのみを用いて潜在空間内でランダム選択パッチの特徴にノイズを加える順拡散過程と、どのパッチがノイズかを識別しつつ元特徴を回復する二重目的を導入することで、潜在空間上で潜在的異常をノイズとして分離する点を主張している。",
+    "novelEn": "The authors claim novelty in integrating patch masking into latent diffusion via a dual training objective—detecting noisy patches while recovering their clean features on normal brain scans—to isolate anomalies as noise and synthesize normal counterparts.",
+    "method": "学習時には正常な脳MRIスキャンのみを処理し、潜在空間内でランダム選択されたパッチ特徴にノイズを付加する順拡散プロセスを実行し、ノイズのあるパッチの識別と元の正常特徴の回復という二重目的で学習する。推論時には異常に対応するノイズパッチを特定し、逆拡散プロセスで正常な対応パッチを生成して異常を局在化する。",
+    "methodEn": "Trained solely on normal brain MRI scans, MAD-AD adds forward diffusion noise to random latent patches and learns both to detect noisy patches and restore clean features; at inference, reverse diffusion replaces anomalous noisy patches with healthy reconstructions.",
+    "validation": "実験により、正確な正常対照画像の生成と異常箇所の局在化において既存の教師なし異常検知技術を上回る優れた性能を示したと報告している（GitHubでコード公開）。",
+    "validationEn": "Experimental results demonstrate that MAD-AD surpasses existing unsupervised anomaly detection methods in generating accurate normal counterparts and localizing brain anomalies, with code released on GitHub.",
+    "discussion": "アブストラクトには具体的な制約事項、評価に使用した脳MRIデータセット名（BraTS等）、具体的なAUROC・Diceスコア等の定量数値、ならびに異常領域サイズに応じたマスク・パッチサイズの感度についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific brain MRI dataset names evaluated, quantitative AUROC or Dice scores, or sensitivity to latent patch size.",
+    "abstractJa": "脳画像における教師なし異常検知は、ラベルにアクセスすることなく損傷や病変を特定する上で極めて重要である。しかし、脳構造の固有の複雑性と多様性、およびアノテーション済み異常データの乏しさにより、医用画像における異常の正確な局在化は依然として困難である。この課題に対処するため、我々は拡散モデル内にマスキングを組み込み、その生成能力を活用して正常な脳解剖学の頑健な表現を学習する新規アプローチを提案する。学習中、我々のモデルは正常な脳MRIスキャンのみを処理し、潜在空間においてランダムに選択されたパッチの特徴量にノイズを加える順拡散プロセスを実行する。二重の目的関数に従い、モデルはどのパッチにノイズが加わっているかを識別し、元の特徴量を回復することを学習する。この戦略により、潜在空間内のノイズとして潜在的な異常を分離しながら、正常な脳構造の複雑なパターンを確実に捉えることができる。推論時には、モデルは異常に対応するノイズパッチを特定し、逆拡散プロセスを適用することでこれらのパッチの正常な対応物を生成する。我々の手法は既存の教師なし異常検知技術を凌駕し、正確な正常対応物の生成および異常の局在化において優れた性能を実証している。コードは https://github.com/farzad-bz/MAD-AD で公開されている。",
+    "nextReads": [
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models Using Simplex Noise (2022)",
+        "id": "2204.10035"
+      },
+      {
+        "label": "Unsupervised Anomaly Detection in Brain MRI Using Diffusion Models (2023)",
+        "id": null
+      },
+      {
+        "label": "Masked Diffusion Models for Medical Image Anomaly Localization (2024)",
+        "id": null
+      }
+    ]
+  }
+}

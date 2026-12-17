@@ -1,0 +1,280 @@
+{
+  "2503.14910v1": {
+    "titleJa": "分布シフト下での産業用異常検知のための頑健な分布整列",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "照明変化やセンサードリフトなどの未知ドメインシフト下で性能が劣化しやすい産業用異常検知において、メモリバンクベース手法を基盤に限られたターゲット学習データ上で頑健なSinkhorn距離を最適化し、2D・3D双方の異常検知で未知ターゲットドメインへの汎化性能を高めている。",
+    "whatEn": "Builds on memory-bank-based industrial anomaly detection by optimizing a robust Sinkhorn distance on limited target training data to generalize under unseen distribution shifts across 2D and 3D benchmarks.",
+    "novel": "著者らは、ターゲット分布の事前知識への依存や他モダリティ向けバックボーンへの転用困難さを抱えていた従来法に対し、メモリバンク型異常検知を基盤として少量のターゲット学習データ上で頑健なSinkhorn距離を最適化するだけで2D・3D双方のモダリティに汎用適用できる点を主張している。",
+    "novelEn": "The authors claim novelty in building on memory-bank AD and optimizing a robust Sinkhorn distance over limited target data, avoiding strong target priors while generalizing across both 2D and 3D backbones.",
+    "method": "メモリバンクベースの教師なし異常検知手法を基盤とし、限られた量のターゲットドメイン学習データ上で頑健なSinkhorn距離（optimal transport系分布間距離）を最適化することで、照明変動やセンサードリフト等の分布シフト下でも特徴分布を整列させ未知ターゲットドメインへの汎化性を向上させる。",
+    "methodEn": "Extends memory-bank anomaly detection by optimizing a robust Sinkhorn distance over limited target-domain training data to align feature distributions across lighting variations and sensor drift.",
+    "validation": "シミュレートされた分布シフトを伴う2Dおよび3D異常検知ベンチマーク双方で評価し、最先端の異常検知手法およびドメイン適応手法と比較して優れた結果を示したと報告している。",
+    "validationEn": "Evaluated on both 2D and 3D anomaly detection benchmarks with simulated distribution shifts, reportedly outperforming state-of-the-art anomaly detection and domain adaptation methods.",
+    "discussion": "アブストラクトには使用した2D/3Dベンチマーク名（MVTec ADやMVTec 3D-AD等）、ターゲットサンプル数の具体値、AUROC・PROの定量数値、および実世界の非シミュレートシフトに対する評価やSinkhorn最適化コストに関する記載はない。",
+    "discussionEn": "The abstract does not name the 2D/3D benchmarks, specify target sample counts or numerical AUROC/PRO scores, or discuss Sinkhorn computation overhead and non-simulated shifts.",
+    "abstractJa": "異常検知は産業応用における品質管理で極めて重要な役割を果たしている。しかし、照明変動やセンサードリフトなどの未知のドメインシフト下での頑健性を確保することは依然として大きな課題である。既存手法は汎化可能なモデルを学習することでドメインシフトに対処しようとしているが、ターゲット分布に関する事前知識に依存することが多く、他のデータモダリティ向けに設計されたバックボーンへ汎化させることが困難である。これらの限界を克服するため、我々はメモリバンクベースの異常検知手法を基盤とし、限られたターゲット学習データ上で頑健なSinkhorn距離を最適化することで、未知のターゲットドメインへの汎化を強化する。シミュレートされた分布シフトを伴う2Dおよび3D異常検知ベンチマークの双方で有効性を評価した。提案手法は、最先端の異常検知手法およびドメイン適応手法と比較して優れた結果を実証している。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2022)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "Sinkhorn Distances: Lightspeed Computation of Optimal Transport (2013)",
+        "id": "1306.0895"
+      },
+      {
+        "label": "MVTec 3D-AD: A Comprehensive Real-World Dataset for 3D Anomaly Detection (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2503.14906v1": {
+    "titleJa": "FetalFlex：胎児超音波画像合成の柔軟な制御のための解剖構造誘導型拡散モデル",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常画像合成",
+    "taskEn": "Anomaly Image Synthesis",
+    "proposedMethod": "FetalFlex",
+    "datasets": [],
+    "what": "希少疾患や多様な亜型ゆえに多断面注釈付きデータ収集が困難な胎児超音波検査において、異常データを一切必要とせず解剖構造とマルチモーダル情報を活用して分布内正常画像と分布外異常画像の双方を柔軟に制御生成できる拡散フレームワークFetalFlexを提案している。",
+    "whatEn": "Introduces FetalFlex, an anatomy-guided multimodal diffusion framework that controllably synthesizes multi-plane fetal ultrasound images—generating both ID normal and OOD abnormal scans without requiring abnormal training data.",
+    "novel": "著者らは、事前整列モジュール・テクスチャ一貫性を保つ再描画戦略・粗密2段階適応サンプリングを統合することで、異常データを一切使わずに分布内正常画像と分布外異常画像の双方を生成できる初の手法（FetalFlex）であり、画素レベルの反事実データ・異常シミュレーションを可能にした点を主張している。",
+    "novelEn": "The authors claim FetalFlex is the first framework able to generate both ID normal and OOD abnormal fetal ultrasound images without abnormal data, combining a pre-alignment module, repaint strategy, and two-stage adaptive sampling.",
+    "method": "解剖学的構造とマルチモーダル情報を活用し、制御性を高める事前整列モジュール（pre-alignment module）、一貫したテクスチャ・外観を保証する再描画戦略（repaint strategy）、および粗い水準から細かい水準へ画質を段階的に精緻化する2段階適応サンプリング戦略を統合した拡散モデルを用いる。",
+    "methodEn": "Integrates anatomical structures and multimodal conditioning in a diffusion model equipped with a pre-alignment module, a texture-consistent repaint strategy, and a two-stage coarse-to-fine adaptive sampling scheme.",
+    "validation": "多施設データセット上で複数の画質指標において最先端性能を達成し、読影者研究（reader study）でも専門家の視覚評価と高い一致を示したほか、FetalFlexの合成画像により代表的な6つの深層モデルの下流分類および異常検知性能が大幅に向上したと報告している。",
+    "validationEn": "Achieved SOTA image quality on multi-center datasets, strong alignment with expert reader assessments, and significantly boosted downstream classification and anomaly detection across six deep models.",
+    "discussion": "アブストラクトには使用した多施設データセット名・症例数、画質指標や下流異常検知6モデルの定量数値、および臨床診断への直接使用における安全性・ドメイン制約に関する記載はない。",
+    "discussionEn": "The abstract does not name the multi-center datasets, report numerical quality or downstream anomaly-detection gains, or discuss clinical deployment safeguards.",
+    "abstractJa": "胎児超音波（US）検査では、胎児の発育を評価し先天性異常をスクリーニングするために、それぞれが固有の診断情報を提供する複数の断面を取得する必要がある。しかし、発生率の低さと多数の亜型のため、特に希少または複雑な異常について包括的な多断面注釈付き胎児USデータセットを取得することは依然として困難である。このことは、初心者放射線科医の教育および特に異常胎児を検知するための頑健なAIモデル開発に困難をもたらす。本研究では、これらの課題に対処するため、解剖学的構造とマルチモーダル情報を活用して多様な断面にわたる胎児US画像の制御可能な合成を可能にする柔軟な胎児US画像生成フレームワーク（FetalFlex）を導入する。具体的には、FetalFlexは制御性を高めるための事前整列モジュール（pre-alignment module）を組み込み、一貫したテクスチャと外観を保証する再描画戦略（repaint strategy）を導入する。さらに、粗いレベルから細かいレベルへと画質を段階的に精緻化する2段階適応サンプリング戦略を開発した。我々は、FetalFlexが異常データを一切必要とせずに、分布内（in-distribution）の正常胎児US画像と分布外（out-of-distribution）の異常胎児US画像の双方を生成できる初の手法であると考えている。多施設データセットでの実験は、FetalFlexが複数の画質指標にわたって最先端の性能を達成したことを実証している。さらに読影者研究（reader study）により、生成結果が専門家の視覚的評価と密接に一致することが確認された。加えて、FetalFlexによる合成画像は下流の分類および異常検知タスクにおいて6つの代表的な深層モデルの性能を大幅に向上させた。最後に、FetalFlexの解剖レベルで制御可能な生成は、画素レベルでの異常シミュレーションおよびペアデータ・反事実データの作成に独自の利点を提供する。デモは https://dyf1023.github.io/FetalFlex/ で公開されている。",
+    "nextReads": [
+      {
+        "label": "High-Resolution Image Synthesis with Latent Diffusion Models (2022)",
+        "id": "2112.10752"
+      },
+      {
+        "label": "Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet) (2023)",
+        "id": "2302.05543"
+      },
+      {
+        "label": "Diffusion Models for Medical Anomaly Detection (2022)",
+        "id": "2203.04306"
+      }
+    ]
+  },
+  "2503.15563v2": {
+    "titleJa": "DPFAGA-動的潮流解析と故障特性：グラフアテンションニューラルネットワーク",
+    "domain": "timeseries",
+    "setting": "semi_supervised",
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": "DPFAGA",
+    "datasets": [],
+    "what": "スマートグリッドの動的潮流解析と故障診断において十分なラベル付きデータの不足と新規計測器・非互換スマートデバイス由来の未知データへ低計算負荷で対応するため、適応近傍クラスタリング（CAN）、マルコフ確率場（MRF）、およびグラフアテンションネットワーク（GAT）を統合した半教師あり枠組みを提案している。",
+    "whatEn": "Proposes DPFAGA, a semi-supervised smart-grid dynamic power flow and fault diagnosis framework integrating Clustering with Adaptive Neighbors (CAN) graph construction, a Markov Random Field graphical model, and Graph Attention Networks (GAT).",
+    "novel": "著者らは、十分な学習ラベルが揃わない実スマートグリッド環境と計算効率重視の要件に対し、生計測信号からのCANグラフ構築とマルコフ確率場（MRF）に基づくラベル依存性モデリングをグラフアテンションネットワーク（GAT）へ統合して半教師あり故障診断を実現した点を提示している。",
+    "novelEn": "The authors propose uniting CAN-based graph construction from raw signals, Markov Random Field label-dependency modeling, and Graph Attention Networks to achieve computationally efficient semi-supervised smart-grid fault diagnosis.",
+    "method": "取得された生信号から適応近傍クラスタリング（Clustering with Adaptive Neighbors：CAN）を用いてグラフを構築し、ラベル間の結合依存性を捉えるマルコフ確率場（MRF）の確率的グラフィカルモデルで表現した上で、グラフアテンションニューラルネットワーク（GAT）によって半教師あり故障診断を実行する。",
+    "methodEn": "Constructs graphs from raw grid signals using Clustering with Adaptive Neighbors (CAN), models joint label dependencies via a Markov Random Field, and applies a Graph Attention Network (GAT) for semi-supervised fault diagnosis.",
+    "validation": "スマートグリッドのユースケースに適用し、既存手法との公正な比較評価を行ったと述べられているが、具体的な系統ベンチマーク名（IEEE 39-bus等）や精度・計算時間の定量数値はアブストラクトに記載されていない。",
+    "validationEn": "Evaluated in a smart-grid use case against existing methods, though specific IEEE bus testbeds and numerical accuracy or runtime metrics are not reported in the abstract.",
+    "discussion": "アブストラクトには使用したスマートグリッドデータ・テスト系統名、半教師ありのラベル割合、定量比較数値、ならびに系統トポロジの急変に対する制約事項の記載はない。",
+    "discussionEn": "The abstract omits benchmark grid names, labeled-sample ratios, quantitative accuracy/efficiency comparisons, and limitations under rapid grid topology changes.",
+    "abstractJa": "我々は、動的潮流解析および故障特性評価のための、グラフアテンションニューラルネットワーク（GAT）、適応近傍クラスタリング（CAN）、および確率的グラフィカルモデルの統合を提案する。実際、許容水準の性能精度を確保しつつ計算効率を向上させることが主要な焦点となっている。機械学習（ML）ベースの方式は学習時に十分なラベル付きデータを必要とするが、これは実用アプリケーションでは容易に満たされない点に留意すべきである。また、複雑なスマートグリッドシステムにおける新規到着計測値や非互換スマートデバイスに起因する未知データも存在する。これらの問題は、ネットワークデータ間のラベル依存性をモデル化し、半教師あり故障診断を達成できるようにオブジェクト表現を学習する我々のGATベース枠組みによって解決される。結合ラベル依存性を作成するため、CANを用いて取得された生信号からのグラフ構築を開発する。次に、GATベース枠組みを支えるグラフ表現のためにマルコフ確率場の確率的グラフィカルモデルを開発する。その後、スマートグリッドにおけるユースケース応用で提案枠組みを評価し、既存手法との公正な比較を行う。",
+    "nextReads": [
+      {
+        "label": "Graph Attention Networks (2018)",
+        "id": "1710.10903"
+      },
+      {
+        "label": "The Constrained Laplacian Rank Algorithm for Graph-Based Clustering (CAN) (2016)",
+        "id": null
+      },
+      {
+        "label": "Graph Neural Networks for Power Grid Fault Diagnosis: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2503.14851v1": {
+    "titleJa": "センシングおよびデジタル化のための設計（DSD）：工学設計への現代的アプローチ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "予知保全（設計論）",
+    "taskEn": "Engineering Design (PdM)",
+    "proposedMethod": "DSD",
+    "datasets": [],
+    "what": "センシングを後付けで扱ってきた従来工学設計を刷新し、設計の最初期段階からセンサー統合・信号経路最適化・リアルタイムデータ活用を中核設計原則に据えてデジタルツインやデータ駆動型予知保全を可能にする新工学設計パラダイムDSDを提案している。",
+    "whatEn": "Introduces Design for Sensing and Digitalisation (DSD), an engineering design paradigm embedding sensor integration, signal-path optimization, and real-time data utilization from the earliest design stage to enable digital twins and data-driven predictive maintenance.",
+    "novel": "著者らは、センシングやデータ取得を設計完了後の後付けとして扱う従来設計手法に対し、設計初期段階からデジタル化（digitisation）とデジタル変革（digitalisation）を見据えたセンサー配置・信号経路最適化・リアルタイムデータ活用を中核原則とする新パラダイムDSDおよび工学教育での重要性を提唱している。",
+    "novelEn": "The authors propose DSD as a conceptual shift from treating sensing as an engineering afterthought to prioritizing sensor integration, signal-path optimization, and real-time data flow from inception to support digital twins and predictive maintenance.",
+    "method": "設計の初期段階からセンサー技術、信号経路の最適化、およびリアルタイムデータの利活用を中核的設計原則として組み込み、デジタルツイン構築、継続的設計反復、運用最適化、およびデータ駆動型予知保全を実現する工学設計方法論を展開する。",
+    "methodEn": "Articulates core engineering design principles integrating sensor selection, signal-path optimization, and real-time data utilization early in product development to enable digital twins and predictive maintenance.",
+    "validation": "概念・設計パラダイム提案論文であり、アブストラクトには特定の実験ケーススタディや定量的な予知保全性能評価の記載はない。",
+    "validationEn": "As a conceptual engineering-design paradigm paper, the abstract does not report empirical case studies or quantitative predictive-maintenance benchmarks.",
+    "discussion": "アブストラクトには具体的な産業実証事例、予知保全アルゴリズムとの定量的連携指標、およびセンサー初期統合に伴う製造コストや信頼性トレードオフの記載はない。",
+    "discussionEn": "The abstract does not include empirical industrial case studies, quantitative maintenance metrics, or hardware cost-reliability trade-offs.",
+    "abstractJa": "本論文では、設計プロセスの最初期段階からデジタル化（digitisation）およびデジタル活用（digitalisation）のためのセンサー技術を統合する新しい工学設計パラダイムであるDesign for Sensing and Digitalisation（DSD）を導入する。センシングを後付けとして扱う従来の方法論とは異なり、DSDはセンサー統合、信号経路最適化、およびリアルタイムデータ活用を中核的な設計原則として強調している。本論文ではDSDの主要原則を概説し、デジタルツイン技術の実現におけるその役割を議論するとともに、現代の工学教育における重要性を主張する。DSDを採用することで、エンジニアは継続的な設計反復、運用最適化、およびデータ駆動型予知保全のためにリアルタイムデータを活用する、より知的で適応性の高いシステムを構築できるようになる。",
+    "nextReads": [
+      {
+        "label": "Digital Twin in Manufacturing: A Categorical Literature Review (2018)",
+        "id": null
+      },
+      {
+        "label": "Design for X (DfX) Methodologies in Industry 4.0 (2020)",
+        "id": null
+      },
+      {
+        "label": "Machine Learning for Predictive Maintenance: A Survey (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2503.14849v1": {
+    "titleJa": "LogLLaMA：LLaMAを用いたTransformerベースのログ異常検知",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "LogLLaMA",
+    "datasets": [
+      "BGL",
+      "Thunderbird",
+      "HDFS"
+    ],
+    "what": "複雑で長い言語パターンを含むシステムログから異常ログメッセージを識別するため、LLaMA2を正常ログ系列の次メッセージ生成でファインチューニングした後、強化学習（RL）によって異常ログ識別へとさらに学習させるフレームワークLogLLaMAを提案している。",
+    "whatEn": "Proposes LogLLaMA, a LLaMA2-based log anomaly detection framework first fine-tuned on normal log messages to generate successive logs and then further trained with reinforcement learning (RL) to detect anomalous log messages.",
+    "novel": "著者らは、複雑な長期言語パターンを捉えるLLaMA2を3つの大規模ログデータセットの正常メッセージでファインチューニングして次ログ生成能力を獲得させた上で、さらに強化学習（RL）を用いて異常ログメッセージ識別へ最適化する2段階学習枠組みLogLLaMAを主張している。",
+    "novelEn": "The authors claim novelty in pairing LLaMA2 fine-tuning on normal log sequences (next-log generation) with subsequent reinforcement learning optimization to identify anomalous log messages.",
+    "method": "大規模言語モデルLLaMA2をまず3つの大規模ログデータセット（BGL、Thunderbird、HDFS）の正常ログメッセージでファインチューニングして先行ログから後続ログメッセージを生成する正常パターンを学習させ、その後、生成モデルを強化学習（RL）によって異常ログメッセージを特定できるよう追加学習する。",
+    "methodEn": "Fine-tunes LLaMA2 on normal log messages to predict successive logs, then applies reinforcement learning to further train the generative model for anomalous log detection.",
+    "validation": "BGL、Thunderbird、およびHDFSの3つの大規模公開ログベンチマークデータセットにおいて、従来の最先端手法を上回る異常検知性能を達成したと報告している。",
+    "validationEn": "Experimental results reportedly show LogLLaMA outperforms state-of-the-art log anomaly detection approaches on the BGL, Thunderbird, and HDFS datasets.",
+    "discussion": "アブストラクトにはBGL・Thunderbird・HDFSでの具体的なF1・AUROC数値、強化学習段階での報酬設計・異常ラベル使用有無、ならびにLLaMA2の学習・推論レイテンシや計算資源コストに関する記載はない。",
+    "discussionEn": "The abstract does not report numerical F1/AUROC scores on BGL, Thunderbird, or HDFS, specify RL reward/label assumptions, or discuss LLaMA2 inference latency and GPU cost.",
+    "abstractJa": "ログ異常検知とは、異常なログメッセージを正常なログメッセージと識別するタスクを指す。Transformerベースの大規模言語モデル（LLM）は、複雑で長い言語パターンを理解する優れた能力を備えているため、ログ異常検知で人気を集めている。本論文では、LLaMA2を活用する新しいフレームワークLogLLaMAを提案する。LogLLaMAはまず、そのパターンを学習するために3つの大規模データセットからの正常ログメッセージでファインチューニングされる。ファインチューニング後、モデルは先行するログメッセージを与えられると後続のログメッセージを生成できるようになる。我々の生成モデルはさらに、強化学習（RL）を用いて異常なログメッセージを特定するよう学習される。実験結果は、LogLLaMAがBGL、Thunderbird、およびHDFSデータセットにおける異常検知で最先端アプローチを上回ることを示している。",
+    "nextReads": [
+      {
+        "label": "LogBERT: Log Anomaly Detection via BERT (2021)",
+        "id": "2103.04475"
+      },
+      {
+        "label": "LLaMA 2: Open Foundation and Fine-Tuned Chat Models (2023)",
+        "id": "2307.09288"
+      },
+      {
+        "label": "Log-based Anomaly Detection with Deep Learning: How Far Are We? (2022)",
+        "id": "2202.04301"
+      }
+    ]
+  },
+  "2503.14832v1": {
+    "titleJa": "H2ST：継続的分布外検知のための階層型二標本検定",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Continual OOD Detection",
+    "proposedMethod": "H2ST",
+    "datasets": [],
+    "what": "非定常データストリームから増分学習するタスク増分学習（TIL）において未知のOODサンプルが到来するオープンワールド設定に対し、閾値選択を不要にしつつモデル出力依存を抑えタスクレベル識別まで行う階層型二標本検定（H2ST）を提案している。",
+    "whatEn": "Proposes Hierarchical Two-sample Tests (H2ST) for continual out-of-distribution detection in open-world Task Incremental Learning, using feature-map hypothesis testing to remove threshold tuning and enable task-level identification with lower overhead.",
+    "novel": "著者らは、従来の継続的OOD検知がモデル出力への過度な依存・困難な閾値選択・二値ID/OOD判定によるタスク単位識別の欠如という3課題を解決するため、閾値不要の仮説検定と特徴マップの活用、および非階層的分類器二標本検定より低負荷でタスクレベル検知を実現する階層構造H2STを主張している。",
+    "novelEn": "The authors claim novelty in eliminating manual thresholds via hypothesis testing over feature maps and introducing a hierarchical two-sample test structure that supports task-level identification at lower overhead than flat classifier two-sample tests.",
+    "method": "タスク増分学習（TIL）モデルの出力確率ではなく特徴マップ（feature maps）を用いて階層型二標本検定（Hierarchical Two-sample Tests：H2ST）を実行し、閾値設定を不要にした上でデータストリームから分布内・分布外判定およびタスクレベルの識別を行う。",
+    "methodEn": "Performs hierarchical hypothesis testing (two-sample tests) over intermediate feature maps rather than final model outputs, eliminating threshold selection and providing task-level continual OOD detection.",
+    "validation": "オープンワールドTILシナリオでの広範な実験および解析により、H2STの有効性と非階層的分類器二標本検定および既存手法に対する優位性・低オーバーヘッドを検証したと報告している。",
+    "validationEn": "Extensive experiments and analysis in open-world Task Incremental Learning scenarios reportedly validate H2ST's effectiveness, superior detection performance, and lower overhead compared with existing methods and non-hierarchical tests.",
+    "discussion": "アブストラクトには評価に使用した継続学習ベンチマーク（Split CIFAR等）や定量的AUROC・FPR・計算負荷の数値、ならびに少数バッチや単一サンプル到来時の検定検出力に関する制約の記載はない。",
+    "discussionEn": "The abstract does not name the continual-learning benchmarks, report numerical AUROC/runtime metrics, or discuss test power on very small test batches or single-sample streams.",
+    "abstractJa": "タスク増分学習（TIL）は、モデルが非定常データストリームから増分的に学習する継続学習（CL）の特殊な形態である。既存のTIL手法は閉世界仮定の下で動作し、入力データが分布内（ID）に留まると想定している。しかし、オープンワールド設定では、入力サンプルは分布外（OOD）のデータ源から生じる可能性があり、それらのタスク識別子も本質的に未知である。OODサンプルを継続的に検知することは、現行のOOD検知手法にいくつかの課題を突きつける：モデル出力への依存はモデル性能への過度な依存を招き、適切な閾値の選択は困難で実世界への展開を妨げ、また二値のID/OOD分類はタスクレベルの識別を提供できない。これらの問題に対処するため、我々は階層型二標本検定（Hierarchical Two-sample Tests：H2ST）と呼ばれる新しい継続的OOD検知手法を提案する。H2STは仮説検定を通じて閾値選択の必要性を排除し、特徴マップを活用することでモデル性能に過度に依存せずにモデル能力をより良く引き出す。提案する階層型アーキテクチャは、非階層的な分類器二標本検定と比較して優れた性能とより低いオーバーヘッドでタスクレベルの検知を可能にする。広範な実験と解析により、オープンワールドTILシナリオにおけるH2STの有効性と既存手法に対する優位性が検証された。コードは https://github.com/YuhangLiuu/H2ST で公開されている。",
+    "nextReads": [
+      {
+        "label": "Revisiting Classifier Two-Sample Tests (2017)",
+        "id": "1610.06545"
+      },
+      {
+        "label": "Continual Learning with Out-of-Distribution Detection / Open-World TIL (2022)",
+        "id": null
+      },
+      {
+        "label": "A Kernel Two-Sample Test (MMD) (2012)",
+        "id": null
+      }
+    ]
+  },
+  "2503.14799v1": {
+    "titleJa": "電気自動車充電インフラにおける異常検知のための機械学習モデルの枝刈りベースTinyML最適化",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CICEVSE2024"
+    ],
+    "what": "計算資源が限られた電気自動車充電インフラ（EVCI）エッジIoT環境でのリアルタイム異常検知に向け、CICEVSE2024データセット上でMLP・LSTM・XGBoostをOptuna調整・SHAP特徴選択・非構造化枝刈りで最適化するTinyML手法を検証している。",
+    "whatEn": "Investigates TinyML optimization via Optuna tuning, SHAP-based feature selection, and unstructured pruning on MLP, LSTM, and XGBoost models for real-time anomaly detection in Electric Vehicle Charging Infrastructure using CICEVSE2024.",
+    "novel": "著者らは、EV充電インフラ（EVCI）という制約環境を対象に、Optunaによるハイパーパラメータ調整・SHAPに基づく特徴選択・非構造化枝刈りを組み合わせてMLP・LSTM・XGBoostを軽量化し、わずかな性能影響のみでモデルサイズと推論時間を大幅削減できる点を示している。",
+    "novelEn": "The authors show that combining Optuna hyperparameter tuning, SHAP feature selection, and unstructured pruning in EVCI anomaly detection yields substantial model-size and latency reductions with only marginal accuracy impact.",
+    "method": "CICEVSE2024データセットを用いてMLP、LSTM、およびXGBoostの3モデルをOptunaでハイパーパラメータ最適化して学習した後、SHAP（SHapley Additive exPlanations）に基づく特徴選択（FS）と非構造化枝刈り（unstructured pruning）技術を適用してモデルを軽量化する。",
+    "methodEn": "Trains MLP, LSTM, and XGBoost models tuned via Optuna on CICEVSE2024, then compresses them using SHAP-guided feature selection and unstructured weight pruning for TinyML deployment.",
+    "validation": "最適化されたモデルは異常検知能力を維持したままモデルサイズおよび推論時間の大幅な削減とわずかな性能影響にとどまる両立を達成したと報告している。",
+    "validationEn": "Reports that the pruned and feature-selected models achieved major reductions in model size and inference latency on CICEVSE2024 with only marginal performance impact.",
+    "discussion": "アブストラクトには削減されたモデルサイズ（KB/MB）・推論時間（ms）・F1/精度の具体数値、学習時のラベル条件、および実マイクロコントローラ実機上での計測結果に関する記載はない。",
+    "discussionEn": "The abstract does not report exact parameter/size reductions, millisecond latencies, numerical F1/accuracy metrics, training-label details, or physical microcontroller measurements.",
+    "abstractJa": "IoTデバイス上でのリアルタイム処理に対する需要の高まりに伴い、機械学習（ML）モデルのサイズ、レイテンシ、および計算効率を最適化することが不可欠となっている。本論文では、特に電気自動車充電インフラ（EVCI）を対象として、リソース制約環境における異常検知のための枝刈り（pruning）手法を調査する。CICEVSE2024データセットを用いて、Optunaによるハイパーパラメータチューニングを通じて多層パーセプトロン（MLP）、Long Short-Term Memory（LSTM）、およびXGBoostの3モデルを学習・最適化し、さらにSHapley Additive exPlanations（SHAP）に基づく特徴選択（FS）および非構造化枝刈り技術を用いてそれらを精緻化した。最適化されたモデルは、性能への影響をごくわずかに抑えつつ、モデルサイズと推論時間の大幅な削減を達成した。特筆すべきことに、我々の知見は、EVCIの文脈において枝刈りと特徴選択が重要な異常検知能力を維持しながら計算効率を向上させ得ることを示している。",
+    "nextReads": [
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (SHAP) (2017)",
+        "id": "1705.07874"
+      },
+      {
+        "label": "TinyML: Machine Learning with TensorFlow Lite on Arduino and Ultra-Low-Power Microcontrollers (2019)",
+        "id": null
+      },
+      {
+        "label": "Federated Detection of Open Charge Point Protocol 1.6 Cyberattacks (2025)",
+        "id": "2502.01569v2"
+      }
+    ]
+  },
+  "2503.14784v1": {
+    "titleJa": "ファンアウトウェハレベルパッケージングにおけるチップレット間配線の欠陥解析および組み込み自己テスト",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "欠陥解析・診断",
+    "taskEn": "Defect Analysis and BIST",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ファンアウトウェハレベルパッケージング（FOWLP）の熱機械応力やCTE不一致等で生じるチップレット間配線の製造欠陥に対し、Ansys Q3Dによる等価電気回路モデル化・故障シミュレーションと、縮退故障・ブリッジ故障の検出・位置特定を行う組み込み自己テスト（BIST）アーキテクチャを提案している。",
+    "whatEn": "Proposes an Ansys Q3D-based equivalent-circuit defect simulation workflow and a Built-In Self-Test (BIST) architecture to detect and localize stuck-at and bridging faults in fan-out wafer-level packaging (FOWLP) chiplet interconnects.",
+    "novel": "著者らは、CTE不一致・反り・ダイシフト等によるRDL形成時の接合欠陥をAnsys Q3Dで等価電気回路モデルへマッピングする欠陥解析枠組みと、縮退故障（stuck-at）およびブリッジ故障（bridging）の種別・位置を正確に診断しつつテスト容易化挿入コストとのバランスを図るBIST設計を提示している。",
+    "novelEn": "The authors present an integrated FOWLP defect-analysis and BIST framework mapping physical RDL defects via Ansys Q3D to circuit fault models and diagnosing stuck-at and bridging fault types and locations.",
+    "method": "機械学習を用いないハードウェア設計・テスト手法として、Ansys Q3Dを用いてFOWLP配線の物理欠陥を等価電気回路モデルに写像して故障シミュレーションを行い、さらに縮退故障やブリッジ故障の検出および故障種別・位置の正確な診断を行う組み込み自己テスト（BIST）アーキテクチャを構成する。",
+    "methodEn": "Maps physical FOWLP interconnect defects to equivalent electrical circuit models using Ansys Q3D for fault simulation, paired with a hardware Built-In Self-Test (BIST) architecture that detects and localizes stuck-at and bridging faults without ML training.",
+    "validation": "シミュレーション結果により提案BISTソリューションの有効性が実証され、パッケージにおける故障検出・診断能力とテスト容易化回路挿入コストとのバランスを最適化する設計上の洞察が得られたと報告している。",
+    "validationEn": "Simulation results demonstrate the efficacy of the proposed BIST architecture and clarify trade-offs between fault detection/diagnosis coverage and testability insertion overhead.",
+    "discussion": "検証がシミュレーションベースであり、実チップレットFOWLPパッケージ試作によるシリコン実測結果や具体的な面積・消費電力オーバーヘッドの定量数値はアブストラクトに記載されていない（推測含む）。",
+    "discussionEn": "Validation is simulation-based; silicon measurements on fabricated FOWLP packages and exact area/power overhead figures are not reported in the abstract (partly inferred).",
+    "abstractJa": "ファンアウトウェハレベルパッケージング（FOWLP）は、小型フォームファクタ、信号完全性の向上、および性能強化を提供することで、より高い配線密度への要求に応えている。しかし、FOWLPは熱膨張係数（CTE）の不一致、反り、ダイシフト、モールド後突起などの製造上の課題に直面しており、再配線層（RDL）形成時に位置ずれや接合問題を引き起こす。さらに、パッケージの有機材料という性質上、製造時および動作時に過酷な熱機械的応力にさらされる。これらの課題に対処するため、我々はFOWLP配線向けの包括的な欠陥解析およびテストフレームワークを提案する。Ansys Q3Dを用いて欠陥を等価電気回路モデルにマッピングし、チップレット機能に対するこれらの欠陥の影響を調査する故障シミュレーションを実施する。加えて、故障の種類と位置を正確に診断しながら縮退故障（stuck-at faults）およびブリッジ故障（bridging faults）を検出する組み込み自己テスト（BIST）アーキテクチャを提示する。シミュレーション結果は提案BISTソリューションの有効性を実証し、故障検出・診断とテスト容易化挿入コストとのバランスをとってパッケージ設計上の意思決定を最適化するための重要な洞察を提供している。",
+    "nextReads": [
+      {
+        "label": "Testing and Design-for-Testability of 2.5D/3D Chiplet Interconnects (2022)",
+        "id": null
+      },
+      {
+        "label": "IEEE Std 1838-2019 for 3D-Stacked Integrated Circuits Test Access Architecture (2019)",
+        "id": null
+      },
+      {
+        "label": "Wafer-Level Packaging Warpage and Reliability Analysis (2021)",
+        "id": null
+      }
+    ]
+  }
+}

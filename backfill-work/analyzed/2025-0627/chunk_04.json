@@ -1,0 +1,276 @@
+{
+  "2506.19698v2": {
+    "titleJa": "データ駆動型保全最適化：予後予測学習と意思決定目的の整合",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "予知保全・保守最適化",
+    "taskEn": "Decision-Aligned Predictive Maintenance",
+    "proposedMethod": "IEO (Integrated Estimate-Optimize)",
+    "datasets": [
+      "C-MAPSS"
+    ],
+    "what": "推定誤差が下流の部品発注・交換決定を悪化させる従来の分離型Estimate-Then-Optimize（ETO）予知保全に対し、KL距離やMSE等の代理統計誤差ではなく保全コストそのものを予後予測モデルの学習目的関数とする統合型枠組みIntegrated Estimate-Optimize（IEO）を提案している。",
+    "whatEn": "Proposes Integrated Estimate-Optimize (IEO) for data-driven predictive maintenance, directly training prognostic RUL models on downstream ordering-replacement maintenance costs instead of surrogate MSE/KL accuracy metrics on C-MAPSS.",
+    "novel": "著者らは、従来のETO方式が広範な保全問題で非一貫かつ準最適な意思決定を招くことを指摘し、離散保全判断と非線形コストを扱うためにモンテカルロドロップアウト・中心差分勾配近似・ETOウォームスタートを統合したIEO学習手順と、i.i.d.およびスライディングウィンドウ過程下でのサンプル外性能保証を証明した点を主張している。",
+    "novelEn": "The authors prove out-of-sample performance guarantees for IEO under i.i.d. and sliding-window processes and develop a training scheme combining Monte Carlo dropout, central-difference gradients, and ETO warm-starts.",
+    "method": "健全度状態推定と部品発注・交換統合モデルを結合した予知保全問題において、MSEやKLダイバージェンスの代わりに実際の保守コストを学習目標とするIEO（Integrated Estimate-Optimize）を定式化し、離散的意思決定と非線形コストに対処するためモンテカルロドロップアウト、中心差分勾配近似、およびETOウォームスタートを組み合わせて学習している。",
+    "methodEn": "Trains prognostic health-estimation models directly against joint ordering-replacement maintenance costs (IEO) using Monte Carlo dropout, central-difference gradient approximation, and ETO warm-starts.",
+    "validation": "4つのCMAPSSサブセットでの実験により、標準設定下でIEOは平均保守コストをETO比14.8〜22.7%、意思決定指向ベースライン比7.2〜11.8%削減しつつ故障率とコストばらつきも低減（より高い予測誤差にもかかわらず改善し、計画外ダウンタイムコスト比が増すほどRULを控えめに予測してコスト削減と故障減が拡大）したと報告している。",
+    "validationEn": "Across four CMAPSS subsets, IEO cuts mean maintenance cost by 14.8–22.7% over ETO and 7.2–11.8% over a decision-oriented baseline while lowering failure rates and cost variance—despite higher point-prediction errors—by biasing toward conservative RUL underestimation as unplanned downtime costs rise.",
+    "discussion": "アブストラクト自体が、IEOは「より高い予測誤差（higher prediction errors）」やRULの過小推定バイアスを伴う一方で下流コストと故障率を下げるという明確なトレードオフを明記している。なお実運用プラントやCMAPSS以外のデータセットでの検証はアブストラクトには含まれていない。",
+    "discussionEn": "The authors explicitly highlight that cost and failure reductions occur despite higher point-prediction errors (shifting toward conservative RUL underestimation), while validation in the abstract is limited to the four CMAPSS subsets.",
+    "abstractJa": "機械学習による予後予測（prognostic）モデルの推定誤差は、不適切な保全意思決定へと波及し得る。我々は、健全度状態の推定と発注・交換統合モデルを結合したデータ駆動型予知保全問題を研究する。従来のEstimate-Then-Optimize（ETO）アプローチが、このような問題の広範なクラスに対して非一貫で準最適な意思決定をもたらすことを示す。このギャップを埋めるため、カルバック・ライブラー（KL）ダイバージェンスや平均二乗誤差（MSE）といった代理の統計的精度指標を迂回し、保守コストそのものを予後予測学習の目的関数として直接標的とするIntegrated Estimate-Optimize（IEO）フレームワークを提案する。理論面では、i.i.d.およびスライディングウィンドウ・データ生成過程を含む特定条件下におけるIEOフレームワークのサンプル外性能保証を証明する。計算面では、離散的な保全意思決定および非線形コストを扱うため、モンテカルロドロップアウト、中心差分勾配近似、およびETOウォームスタートを組み合わせた学習手順を開発する。4つのCMAPSSサブセットでの実験は、標準設定下でIEOがETOと比較して平均保守コストを14.8〜22.7%、意思決定指向ベースラインと比較して7.2〜11.8%削減し、同時に故障率とコストばらつきをも低減することを実証している。これらの改善は予測誤差が高いにもかかわらず得られている。計画外ダウンタイムコストの計画ダウンタイムコストに対する比率を増加させると、このトレードオフはより顕著になり、IEOはより大きなコスト削減とより少ない故障を伴って予測をRUL過小推定の方向へとさらにシフトさせる。これらの知見は、不完全な予測が高コストな計画外ダウンタイムを伴う意思決定を導かなければならない場合において、予後予測学習を保全目的に整合させることを支持している。",
+    "nextReads": [
+      {
+        "label": "Smart 'Predict, then Optimize' (SPO) (2017)",
+        "id": "1710.08005"
+      },
+      {
+        "label": "On the Tunability of Random Survival Forests Model for Predictive Maintenance (2025)",
+        "id": "2504.14744"
+      },
+      {
+        "label": "A Sensor-Driven Optimization Framework for Asset Management in Energy Systems (2025)",
+        "id": "2504.15483"
+      }
+    ]
+  },
+  "2506.19694v2": {
+    "titleJa": "UltraAD：フューショットCLIP適応による細粒度な超音波画像異常分類",
+    "domain": "image",
+    "setting": "few_shot",
+    "task": "医用超音波異常分類・局在化",
+    "taskEn": "Few-Shot Ultrasound Anomaly Classification",
+    "proposedMethod": "UltraAD",
+    "datasets": [],
+    "what": "正常データ学習型手法では良性・悪性腫瘍等の細粒度識別ができず、撮像装置やパラメータ差によるドメインギャップも大きい超音波（US）医用画像に対し、フューショットUS事例を用いたCLIP適応による汎化異常局在化・細粒度分類手法UltraADを提案している。",
+    "whatEn": "Proposes UltraAD, a few-shot CLIP adaptation framework for ultrasound (US) medical images that fuses query visual prototypes with text embeddings and builds a multimodal few-shot memory bank for generalized lesion localization and benign-vs-malignant classification.",
+    "novel": "著者らは、クエリ視覚プロトタイプの画像レベルトークンを学習可能テキスト埋め込みと融合した後にパッチレベルトークンへ統合して局在化精度を高めるとともに、解剖学的・異常固有特徴を捉えるフューショット画像・テキスト記述メモリバンク（テキスト埋め込み固定・画像特徴適応）で細粒度医用分類を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in fusing query image-level tokens with learnable text embeddings and patch tokens for localization, plus a frozen-text, image-adapted few-shot memory bank for fine-grained ultrasound classification.",
+    "method": "（1）局在化のため、クエリ視覚プロトタイプの画像レベルトークンを学習可能テキスト埋め込みと融合し、この画像情報付きプロンプト特徴をパッチレベルトークンへ統合して局所表現を洗練する。（2）細粒度分類のため、解剖学的・異常固有特徴を捉えたフューショット画像サンプルと対応テキスト記述からメモリバンクを構築し、テキスト埋め込みを凍結したまま画像特徴を医療データへ適応させる。",
+    "methodEn": "Fuses query prototype image tokens with learnable text embeddings and patch tokens to refine localization, and constructs a few-shot image-text memory bank where text embeddings stay frozen while image features adapt to medical ultrasound data.",
+    "validation": "3つの乳房超音波（US）データセット上で広範に評価した結果、病変の局在化および細粒度医用分類の双方において最先端手法を上回ったと報告している（具体的データセット名・ショット数・AUROC数値は記載なし）。",
+    "validationEn": "Extensively evaluated across three breast ultrasound datasets, outperforming state-of-the-art methods in both lesion localization and fine-grained medical classification (specific dataset names, shot counts, and numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した3つの乳房USデータセット名やショット数（1/4/8-shot等）、異なる超音波装置間でのクロスデバイス性能内訳、および定量的なAUC・Dice数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the three breast US dataset names, shot counts, cross-device domain-gap breakdowns, or numerical AUC/localization metrics.",
+    "abstractJa": "医用画像における精密な異常検知は臨床的意思決定にとって極めて重要である。大規模な正常データ上で学習された近年の教師なしまたは半教師あり異常検知手法は有望な結果を示しているものの、良性腫瘍と悪性腫瘍の識別といった細粒度な区別（fine-grained differentiation）を欠いている。さらに、超音波（US）イメージングは装置や撮像パラメータの変動に極めて敏感であり、結果として得られるUS画像に大きなドメインギャップを生じさせる。これらの課題に対処するため、我々は汎化された異常局在化および細粒度分類のためにフューショットUS事例を活用する視覚言語モデル（VLM）ベースのアプローチ、UltraADを提案する。局在化性能を高めるため、クエリ視覚プロトタイプの画像レベルトークンがまず学習可能なテキスト埋め込みと融合される。この画像情報を伴うプロンプト特徴はその後さらにパッチレベルトークンと統合され、精度向上のために局所表現を洗練する。細粒度分類に向けては、解剖学的特徴および異常固有の特徴を捉えたフューショット画像サンプルおよび対応テキスト記述からメモリバンクを構築する。学習中、保存されたテキスト埋め込みは凍結されたまま維持され、一方で画像特徴は医療データにより良く整合するよう適応される。UltraADは3つの乳房USデータセット上で広範に評価され、病変局在化および細粒度医用分類の双方で最先端手法を上回った。コードは採択時に公開予定である。",
+    "nextReads": [
+      {
+        "label": "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation (2023)",
+        "id": "2303.14814"
+      },
+      {
+        "label": "MVFA: Multi-level Visual Feature Adaptation for Medical Anomaly Detection (2024)",
+        "id": "2403.12570"
+      },
+      {
+        "label": "Clinician-Friendly Foundation Models for Ophthalmic Image Diagnostics (GlobeReady) (2025)",
+        "id": "2504.15928"
+      }
+    ]
+  },
+  "2506.21627v1": {
+    "titleJa": "FrankenBot：視覚言語モデルを用いたロボット操作のための脳形態的モジュール統合",
+    "domain": "general",
+    "setting": "training_free",
+    "task": "ロボット制御・異常監視",
+    "taskEn": "Brain-Morphic Robotic Anomaly Handling",
+    "proposedMethod": "FrankenBot",
+    "datasets": [],
+    "what": "複雑な非構造環境での汎用ロボット操作に向け、タスク計画・方策生成・異常監視と対処・長期記憶を一つの高効率アーキテクチャへ統合するため、人間の脳領域分担に着想を得て頻繁なVLM呼び出しから一部機能を分離した脳形態的枠組みFrankenBotを提案している。",
+    "whatEn": "Proposes FrankenBot, a brain-morphic VLM-driven robotic manipulation framework mapping planning, policy, memory, and low-level control to cortex, cerebellum, hippocampus, and brainstem to provide efficient anomaly monitoring/handling without fine-tuning.",
+    "novel": "著者らは、単一機能に偏っていた従来のVLMベースロボット研究に対し、タスク計画・方策生成・記憶管理・低レベル接続をそれぞれ大脳皮質・小脳・側頭葉海馬複合体・脳幹に割り当て、主要機能を頻繁なVLM呼び出しから切り離しつつ協調させる脳形態的アーキテクチャによって、ファインチューニングや再学習なしに異常検知・対処と高効率運用を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in decoupling core functions from frequent VLM calls via a cortex-cerebellum-hippocampus-brainstem modular architecture, achieving anomaly detection/handling and long-term memory without fine-tuning or retraining.",
+    "method": "分割統治戦略と人間の脳構造に着想を得て、タスク計画（大脳皮質）、方策生成（小脳）、記憶管理（側頭葉-海馬複合体）、および低レベルインターフェース（脳幹）の各モジュールを協調機構で接続し、一部機能を頻繁なVLM呼び出しから分離することでファインチューニング・再学習なしに異常監視・対処を実行する。",
+    "methodEn": "Maps task planning, policy generation, memory management, and low-level interfacing to brain-inspired modules coordinated around pretrained VLMs, offloading routine execution from frequent VLM calls with zero fine-tuning.",
+    "validation": "シミュレーションおよび実世界ロボット環境の双方における包括的実験により、ファインチューニングや再学習を一切必要とせずに、異常検知と対処、長期記憶、運用効率、および安定性において大きな優位性を示したと報告している（具体的ベンチマーク名・成功率数値は記載なし）。",
+    "validationEn": "Comprehensive simulation and real-world robotic experiments report substantial gains in anomaly detection/handling, long-term memory, operational efficiency, and stability without any fine-tuning or retraining (specific task counts and success rates omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用したベースVLMモデル名、実機ロボットタスクの内訳・成功率、および異常監視モジュールの具体的検知指標（再現率・誤検知率等）についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the underlying VLM backbone, concrete task-success percentages, or standalone anomaly detection precision/recall metrics.",
+    "abstractJa": "複雑で動的かつ非構造的な実世界環境において幅広いタスクを遂行できる汎用ロボット操作システムの開発は、長年にわたり困難な課題であった。人間並みの効率と頑健性を持つ操作を実現するには、ロボットの頭脳がタスク計画、方策生成、異常監視と対処（anomaly monitoring and handling）、および長期記憶といった包括的な機能群を統合し、すべての機能にわたって高効率な動作を達成する必要があることが広く認識されている。大規模マルチモーダルデータで事前学習された視覚言語モデル（VLM）は豊富な世界知識を獲得し、卓越したシーン理解およびマルチモーダル推論能力を示している。しかし、既存手法はロボット頭脳内の単一機能または一部機能の実現のみに焦点を当てており、それらを統一的な認知アーキテクチャへ統合していないことが多い。分割統治戦略および人間の脳の構造に着想を得て、我々は機能的完全性とシステム効率の双方を達成するVLM駆動型の脳形態的（brain-morphic）ロボット操作フレームワーク、FrankenBotを提案する。本フレームワークは一連のコンポーネントを含み、主要機能の一部を頻繁なVLM呼び出しから切り離すことで、機能的完全性とシステム効率の間の最適なバランスを実現している。具体的には、タスク計画、方策生成、記憶管理、および低レベルインターフェースをそれぞれ大脳皮質、小脳、側頭葉-海馬複合体、および脳幹に対応づけ、モジュール間の効率的な協調機構を設計している。シミュレーションおよび実世界ロボット環境の双方で包括的な実験を実施した結果、本手法がファインチューニングや再学習を一切必要とせずに、異常検知と対処、長期記憶、運用効率、および安定性において顕著な利点を提供することが実証された。",
+    "nextReads": [
+      {
+        "label": "Shake-VLA: Vision-Language-Action Model-Based System for Bimanual Robotic Manipulations (2025)",
+        "id": "2501.06919"
+      },
+      {
+        "label": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control (2023)",
+        "id": "2307.15818"
+      },
+      {
+        "label": "REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction (2023)",
+        "id": "2306.15724"
+      }
+    ]
+  },
+  "2506.19533v1": {
+    "titleJa": "バックドア化された顔認識ネットワークに対する物理的に実現可能なトリガの特定",
+    "domain": "image",
+    "setting": null,
+    "task": "バックドアトリガ検知・特定",
+    "taskEn": "Physical Backdoor Trigger Identification",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "緑のサングラスや赤い帽子など自然な物理オブジェクトをトリガとして顔認識（FR）ネットワークに異常挙動を起こさせる物理的バックドア攻撃に対し、（1）FRネットワークが自然・物理的トリガで侵害されているかの検知と（2）侵害済みネットワークからのトリガ特定の2段階手法を提案している。",
+    "whatEn": "Proposes a technique to (1) detect whether a face recognition (FR) network is compromised by natural, physically realizable backdoor triggers (e.g., sunglasses or hats) and (2) identify the trigger, achieving 74% vs. 56% top-5 accuracy.",
+    "novel": "著者らは、パッチ状デジタル模様ではなく「特定のサングラス」などの自然で物理的に実現可能なオブジェクトをトリガとするバックドア顔認識ネットワークを対象に、侵害の有無を検知した上で侵害モデルから具体的な物理トリガ自体を特定できる新手法を提示した点を主張している。",
+    "novelEn": "The authors claim novelty in both detecting compromise and recovering natural, physically realizable triggers (such as green sunglasses or red hats) from backdoored face recognition networks.",
+    "method": "（1）顔認識（FR）ネットワークが自然かつ物理的に実現可能なトリガによって侵害されているか否かを検知し、（2）侵害が確認されたネットワークが与えられた条件下でどの物理トリガ（特定のサングラスや帽子など）に反応するかを特定する2段階解析を実行している。",
+    "methodEn": "Operates in two stages: detecting whether a target FR network contains a natural physical backdoor trigger, and recovering the specific trigger object from the compromised network.",
+    "validation": "侵害されたFRネットワークを用いた検証実験において、緑のサングラスや赤い帽子などの物理トリガの特定でTop-5正解率74%を達成し、単純な総当たり（ブルートフォース）ベースラインの56%を大きく上回ったと報告している。",
+    "validationEn": "Demonstrates 74% top-5 accuracy in identifying physical triggers (e.g., green sunglasses or red hat) on a compromised FR network, outperforming a naive brute-force baseline at 56%.",
+    "discussion": "アブストラクトには具体的な制約事項、対象としたFRネットワーク構造や顔画像データセット名、バックドア検知（ステップ1）のAUROC/F1数値、および新規・未想定の自然トリガ候補空間への探索依存性についての詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, face recognition backbones/datasets tested, standalone detection (step 1) accuracy, or reliance on a predefined catalog of candidate physical objects.",
+    "abstractJa": "バックドア攻撃は深層ニューラルネットワークに隠された機能を埋め込み、公開テストデータ上では良好に振る舞う一方で、入力トリガ内の所定パターンによって起動された際にネットワークが異常な挙動を示すように仕向ける。近年の研究は、バックドア化された顔認識（FR）システムが特定のサングラスのような自然な外観のトリガに反応し得ることを示している。このような攻撃は、高セキュリティ用途におけるFRシステムの適用可能性に対して深刻な脅威をもたらす。我々は、（1）FRネットワークが自然で物理的に実現可能なトリガによって侵害されているかどうかを検知する、および（2）侵害されたネットワークが与えられたときにそのようなトリガを特定する、という新たな技術を提案する。侵害されたFRネットワークを用いた実験により本手法の有効性を実証し、単純なブルートフォース（総当たり）ベースラインが56%の正解率にとどまるのに対し、我々の手法は74%のTop-5正解率でトリガ（例：緑のサングラスや赤い帽子）を特定できることを示した。",
+    "nextReads": [
+      {
+        "label": "Neural Cleanse: Identifying and Mitigating Backdoor Attacks in Neural Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "SABRE-FL: Selective and Accurate Backdoor Rejection for Federated Prompt Learning (2025)",
+        "id": "2506.22506"
+      },
+      {
+        "label": "Physical Backdoor Attacks Against Face Recognition Systems (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2506.19491v1": {
+    "titleJa": "小型UAVベース応用に向けたニューラル3D再構成の実験的評価",
+    "domain": "image",
+    "setting": null,
+    "task": "UAV 3D再構成・異常検知基盤",
+    "taskEn": "UAV Neural 3D Reconstruction",
+    "proposedMethod": "N3DR Pipeline (Instant-ngp / Nerfacto / Splatfacto)",
+    "datasets": [],
+    "what": "飛行安定性や電力制約が厳しい小型無人航空機（UAV）群を用いて屋内や狭隘環境での高精度3Dマッピングと異常検知を実現するため、Instant-ngp・Nerfacto・Splatfactoを活用したニューラル3D再構成（N3DR）パイプラインを構築し、従来SfMと比較評価している。",
+    "whatEn": "Designs and evaluates a Neural 3D Reconstruction (N3DR) pipeline using Instant-ngp, Nerfacto, and Splatfacto over images captured by small UAVs, outperforming Structure from Motion (SfM) to enable 3D mapping and anomaly detection in constrained spaces.",
+    "novel": "著者らは、小型UAVの飛行制約下における高精度デジタル3D再構成という課題に対し、Instant-ngp・Nerfacto・Splatfactoを組み込んだN3DRパイプラインを設計・実装し、画像および点群の複数指標でStructure from Motion（SfM）を上回る再構成品質を実証した点を提示している。",
+    "novelEn": "The authors implement and benchmark Instant-ngp, Nerfacto, and Splatfacto in a small-UAV N3DR pipeline against SfM across image and point-cloud metrics to support precision 3D mapping and anomaly detection.",
+    "method": "小型UAVフリートで撮影した静止小物体の画像群を入力とし、Instant-ngp、Nerfacto、およびSplatfactoといった先進的ニューラル3D再構成（N3DR）モデルを用いて3Dデジタル再構成を行うパイプラインを実装し、従来のStructure from Motion（SfM）アルゴリズムと画像・点群指標で比較している。",
+    "methodEn": "Processes imagery from a fleet of small UAVs using Instant-ngp, Nerfacto, and Splatfacto in an N3DR pipeline, benchmarking output quality against Structure from Motion (SfM) via image and point-cloud metrics.",
+    "validation": "実験結果により、N3DR強化パイプラインが従来のSfMアルゴリズムと比較して3D再構成品質を大幅に向上させ、制約環境下での高精度3Dマッピングおよび異常検知を小型UAVで実現可能にすることを示したと報告している（モデル別具体数値は記載なし）。",
+    "validationEn": "Experimental results show the N3DR pipeline substantially improves 3D reconstruction quality over SfM, making high-precision 3D mapping and anomaly detection feasible for small UAVs (numerical scores omitted in the abstract).",
+    "discussion": "本論文は異常検知の前段となる小型UAV向けニューラル3D再構成品質の評価研究であり、再構成後の具体的な3D異常検知アルゴリズムの適用・数値評価や機上/エッジ計算遅延についてはアブストラクトに記載されていない。",
+    "discussionEn": "This paper evaluates 3D reconstruction quality (Instant-ngp, Nerfacto, Splatfacto vs. SfM) as an enabler for anomaly detection rather than reporting standalone anomaly detection metrics or onboard latency.",
+    "abstractJa": "無人航空機（UAV）の小型化の進展により、屋内や到達困難な領域への展開可能性が広がっている。しかしこの傾向は、とりわけ飛行ダイナミクスおよび消費電力の観点から特有の課題をもたらし、UAVの自律性とミッション能力を制限している。本論文では、小型静的物体の細粒度な3次元（3D）デジタル再構成のためにニューラル3D再構成（Neural 3D Reconstruction: N3DR）を小型UAVシステムと統合することで、これらの制約を克服する新たなアプローチを提示する。具体的には、小型UAVのフリートによって撮影された物体の画像を用いて3D再構成の品質を向上させるため、Instant-ngp、Nerfacto、およびSplatfactoといった先進モデルを活用するN3DRベース・パイプラインを設計・実装・評価する。従来のStructure from Motion（SfM）アルゴリズムと比較しながら、さまざまな画像指標および点群指標を用いて対象モデルの性能を評価する。実験結果は、N3DR強化パイプラインが再構成品質を大幅に向上させ、小型UAVが制約環境下で高精度な3Dマッピングおよび異常検知を支援できるようにすることを実証している。より一般的には、我々の成果は小型化UAVシステムの能力を前進させる上でのN3DRの潜在力を強調している。",
+    "nextReads": [
+      {
+        "label": "Instant Neural Graphics Primitives with a Multiresolution Hash Encoding (Instant-NGP) (2022)",
+        "id": "2201.05989"
+      },
+      {
+        "label": "3D Gaussian Splatting for Real-Time Radiance Field Rendering (2023)",
+        "id": "2308.04079"
+      },
+      {
+        "label": "Joint attitude estimation and 3D neural reconstruction of non-cooperative space objects (2025)",
+        "id": "2506.20638"
+      }
+    ]
+  },
+  "2506.19480v1": {
+    "titleJa": "PhishingHook：EVMオペコードを活用したEthereumフィッシング・スマートコントラクトの捕捉",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "スマートコントラクト・フィッシング検知",
+    "taskEn": "Ethereum Smart Contract Phishing Detection",
+    "proposedMethod": "PhishingHook",
+    "datasets": [],
+    "what": "機密情報露出を伴うオンライントランザクション再生に頼らず展開前・対話前にフィッシングスマートコントラクトを検知するため、EVMバイトコードと構成オペコードを直接機械学習で解析する枠組みPhishingHookを提案し、7,000件の実マルウェアコントラクトで4カテゴリ16手法を比較している。",
+    "whatEn": "Proposes PhishingHook, which statically detects phishing Ethereum smart contracts from EVM bytecode and opcodes prior to deployment or interaction, comparing 16 techniques across 4 categories on 7,000 real-world malware contracts (~90% average accuracy).",
+    "novel": "著者らは、ユーザデータを晒す取引トレース再生型手法のプライバシー・セキュリティ懸念を回避し、展開・対話前のコントラクトのバイトコードとオペコード自体から悪意あるパターンや不審な関数呼び出しを静的検知するPhishingHookを構築し、4カテゴリ計16手法の体系比較とデータ・コード公開を行った点を貢献としている。",
+    "novelEn": "The authors avoid sensitive transaction-replay exposure by statically analyzing EVM bytecode and opcodes before interaction, systematically benchmarking 16 models across four categories on 7,000 real-world malware contracts and releasing code/data.",
+    "method": "Ethereum仮想マシン（EVM）スマートコントラクトのバイトコードおよび構成オペコードを直接抽出し、ヒストグラム類似度分類器、視覚モデル、言語モデル、および脆弱性検知モデルの4主要カテゴリに属する16の機械学習手法を適用して、デプロイ前や対話前の段階で悪意あるコードパターンや異常挙動を分類・検知する。",
+    "methodEn": "Analyzes EVM contract bytecode and opcodes statically using 16 ML techniques spanning Histogram Similarity Classifiers, Vision Models, Language Models, and Vulnerability Detection Models.",
+    "validation": "7,000件の実世界マルウェアスマートコントラクトを用いた実験で4カテゴリ・16手法を比較した結果、PhishingHookはすべてのモデル平均で約90%の正解率を達成し、コードおよびデータセットも公開したと報告している。",
+    "validationEn": "Experiments comparing 16 models on 7,000 real-world malware smart contracts achieve roughly 90% average accuracy across all evaluated models, with code and datasets publicly released.",
+    "discussion": "アブストラクトには具体的な制約事項、16手法個別の精度・F1スコア内訳、データセットにおける良性・フィッシングクラスの比率、およびバイトコード難読化・プロキシコントラクト（委任呼び出し）に対する耐性についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, per-model accuracy breakdowns, benign-to-phishing class balance, or robustness to obfuscated or proxy-delegated contracts.",
+    "abstractJa": "Ethereum仮想マシン（EVM）は分散型計算エンジンであり、Ethereumブロックチェーンがスマートコントラクトおよび分散型アプリケーション（dApps）を実行することを可能にしている。Ethereumの採用拡大はフィッシング活動の増加を引き起こしている。フィッシング攻撃は多くの場合、偽ウェブサイト、ウォレット詐欺、あるいは悪意あるスマートコントラクトなどの欺瞞的手段によってユーザを標的とし、機密情報や資金の窃取を狙う。したがって、EVMにおけるフィッシング活動の適時検知は、ユーザの信頼とネットワークの完全性を維持する上で極めて重要である。スマートコントラクトにおけるフィッシング検知の最先端アプローチの一部は、トランザクションおよびそのトレースのオンライン分析に依存している。しかし、トランザクションを再生（replay）することは機密性の高いユーザデータや対話を露出させることが多く、複数のセキュリティ上の懸念を伴う。本研究では、コントラクトのバイトコードおよびその構成オペコードを直接分析することによってスマートコントラクト内のフィッシング活動を検知するために機械学習技術を適用するフレームワーク、PhishingHookを提示する。コントラクトが展開または対話される前の段階で、コード自体の中の悪意あるパターン、不審な関数呼び出し、または異常な挙動を特定する上でのこれらの技術の有効性を評価する。7,000件の実世界マルウェア・スマートコントラクトを用いて、4つの主要カテゴリ（ヒストグラム類似度分類器、視覚モデル、言語モデル、および脆弱性検知モデル）に属する16の技術を実験的に比較した。我々の結果は、全モデル平均で約90%の正解率を示し、フィッシング分類システムを実行する上でのPhishingHookの効率性を実証している。我々は実験の再現性を支援し、研究コミュニティへコードおよびデータセットを公開する。",
+    "nextReads": [
+      {
+        "label": "Meta-IFD: Dual Generative and Contrastive Self-Supervised Learning for Ethereum Fraud Detection (2024)",
+        "id": "2408.00641"
+      },
+      {
+        "label": "Smart Contract Vulnerability Detection Using Graph Neural Networks (2020)",
+        "id": null
+      },
+      {
+        "label": "Ethereum Phishing Scam Detection: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2506.19302v1": {
+    "titleJa": "差動リレーにおける深層学習ベース偽データ注入検知に対する敵対的攻撃",
+    "domain": "timeseries",
+    "setting": "supervised",
+    "task": "スマートグリッドFDIA検知・敵対的防御",
+    "taskEn": "Smart Grid Adversarial FDIA Detection",
+    "proposedMethod": "FGSM Adversarial Attack & Adversarial Training for LCDR",
+    "datasets": [],
+    "what": "スマートグリッドの線路電流差動リレー（LCDR）向け深層学習ベース偽データ注入攻撃（FDIA）検知器に対し、FGSMで遠隔計測値へ微小摂動を加えてFDIAを正当な故障と誤分類させつつリレー誤動作を誘発する敵対的攻撃（成功率99.7%超）を実証し、防御策として敵対的訓練の有効性を検証している。",
+    "whatEn": "Demonstrates FGSM adversarial attacks against deep-learning False Data Injection Attack (FDIA) detectors in smart-grid Line Current Differential Relays (LCDRs)—achieving >99.7% evasion success across MLP, CNN, LSTM, and ResNet—and shows adversarial training mitigates this vulnerability without harming fault detection.",
+    "novel": "著者らは、送電線差動リレー（LCDR）のFDIA検知に用いられる複数の深層モデル（MLP・CNN・LSTM・ResNet）が微小なFGSM摂動によりFDIAを正規故障と誤認してリレー遮断を引き起こす極端な脆弱性（攻撃成功率99.7%超）を暴き、故障検知精度を損なわずに耐性を回復できる予防的防御としての敵対的訓練を実証した点を主張している。",
+    "novelEn": "The authors expose >99.7% adversarial evasion vulnerability across MLP, CNN, LSTM, and ResNet FDIA detectors in Line Current Differential Relays via FGSM perturbations and demonstrate adversarial training as an effective defense.",
+    "method": "高速勾配符号法（FGSM）を用いてLCDRの遠隔計測値に微小摂動を注入し、FDIAを正当な系統故障と誤分類させてリレーのトリップを誘発する敵対的攻撃枠組みでMLP・CNN・LSTM・ResNetを評価した上で、対抗策として敵対的訓練（adversarial training）を導入して防御性能を検証している。",
+    "methodEn": "Evaluates MLP, CNN, LSTM, and ResNet FDIA detectors under FGSM perturbations to remote LCDR measurements (inducing misclassification as legitimate faults and relay tripping), then applies adversarial training as a proactive defense.",
+    "validation": "実験の結果、通常条件下で高精度を示す深層モデル群が敵対的攻撃に対して極めて脆弱で一部モデルでは攻撃成功率が99.7%を超える一方、敵対的訓練を導入することで故障検知精度を損なわずに敵対的FDIAへの耐性を大幅に向上できたと報告している。",
+    "validationEn": "Shows clean-accurate deep models suffer adversarial attack success rates exceeding 99.7%, while adversarial training significantly restores robustness against adversarial FDIAs without degrading legitimate fault-detection accuracy.",
+    "discussion": "アブストラクトには具体的な制約事項、使用した電力系統シミュレーション条件・データセット規模、敵対的訓練後のロバスト精度数値、およびPGDやC&W・ブラックボックス攻撃などFGSM以外のより強力な攻撃への耐性についての詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, power-grid simulation specs, post-defense numerical accuracy under attacks, or robustness beyond FGSM (e.g., PGD or black-box attacks).",
+    "abstractJa": "スマートグリッドにおける偽データ注入攻撃（FDIA）を検知するための深層学習ベーススキーム（DLS）の応用が大きな注目を集めている。本論文は、慎重に作成されたFDIAである敵対的攻撃が、線路電流差動リレー（Line Current Differential Relays: LCDRs）におけるFDIA検知に使用される既存のDLSを回避し得ることを実証する。我々は、Fast Gradient Sign Method（FGSM）を利用し、LCDRの遠隔計測値に微小な摂動を導入することでDLSの脆弱性を悪用し、FDIAを正当な故障として誤分類させると同時にLCDRのトリップ（遮断動作）を誘発する新たな敵対的攻撃フレームワークを提案する。多層パーセプトロン（MLP）、畳み込みニューラルネットワーク（CNN）、長短期記憶（LSTM）ネットワーク、および残差ネットワーク（ResNet）を含む複数の深層学習モデルの頑健性を敵対的条件下で評価した。実験結果は、これらのモデルが良好に機能する一方で、敵対的攻撃に対して高い脆弱性を示すことを実証している。一部のモデルでは、敵対的攻撃の成功率が99.7%を超えている。この脅威に対処するため、我々は予防的防御機構として敵対的訓練（adversarial training）を導入し、故障検知精度を損なうことなく敵対的FDIAに耐えるモデルの能力を大幅に向上させた。我々の結果は、DLSベースのFDIA検知に対して敵対的攻撃がもたらす重大な脅威を強調し、スマートグリッドにおける頑健なサイバーセキュリティ対策の必要性を裏付け、敵対的FDIAに対するモデル頑健性を高める上での敵対的訓練の有効性を実証している。",
+    "nextReads": [
+      {
+        "label": "Explaining and Harnessing Adversarial Examples (FGSM) (2014)",
+        "id": "1412.6572"
+      },
+      {
+        "label": "Real-Time Anomaly Tracking in Cyber-Physical Systems via Dynamic Behavior Analysis (2024)",
+        "id": "2406.12438"
+      },
+      {
+        "label": "Breaking the Flow and the Bank: Stealthy Cyberattacks on Water Network Hydraulics (2025)",
+        "id": "2504.17211"
+      }
+    ]
+  },
+  "2506.19246v1": {
+    "titleJa": "連合対照学習による分散システムにおける行動異常検知",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "分散システム異常検知・連合学習",
+    "taskEn": "Federated Contrastive Behavioral Anomaly Detection",
+    "proposedMethod": "Federated Contrastive Learning Behavioral AD",
+    "datasets": [],
+    "what": "データプライバシー・ノード異質性・細粒度異常認識の課題を抱える分散システムの行動異常検知に向け、生データを露出せずローカルノード上のシステムログ・運用指標・システムコールから正負ペア対照学習と分類損失を組み合わせてグローバルモデルを協調最適化する連合対照学習手法を提案している。",
+    "whatEn": "Proposes a federated contrastive learning method for behavioral anomaly detection across distributed system logs, operational metrics, and system calls, jointly optimizing contrastive and classification losses without exposing raw node data.",
+    "novel": "著者らは、集中型アプローチが抱えていたデータプライバシー制約とノード異質性を克服するため、連合学習の分散協調モデリングに対照学習の特徴識別強化を統合し、ローカルのシステムログ・指標・システムコール埋め込み上で対照損失と分類損失を併用してグローバルモデルを最適化する点を主張している。",
+    "novelEn": "The authors combine federated learning with contrastive positive/negative pair embedding learning and classification loss over local system logs, operational metrics, and system calls without sharing raw node data.",
+    "method": "ローカルノード上のシステムログ、運用メトリクス、およびシステムコールを含むローカル行動データをエンコーダで高次元空間へ埋め込み表現し、正例・負例サンプルペアを構築して対照損失（contrastive loss）および分類損失（classification loss）の双方で学習するとともに、生データを共有せず連合集約戦略を通じてグローバルモデルを最適化する。",
+    "methodEn": "Encodes local behavioral logs, metrics, and system calls into embeddings on each node, trains with both contrastive (positive/negative pairs) and classification losses, and aggregates updates globally via federated learning.",
+    "validation": "複数の代表的攻撃タイプおよびシミュレートされたリアルタイムデータストリームシナリオで評価した結果、複数の性能指標にわたって既存アプローチを上回り、プライバシー保護と高い検知性能・適応性のバランスを達成したと報告している（具体的データセット名・定量数値は記載なし）。",
+    "validationEn": "Evaluated across multiple attack types and a simulated real-time stream scenario, outperforming existing methods across multiple metrics while balancing privacy and detection accuracy (dataset names and numerical scores omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項、使用した分散システムログ／コールデータセット名、比較ベースライン手法、および非IIDクライアント環境下での精度・通信オーバーヘッドの定量数値についての記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark log/syscall dataset names, compared baselines, or quantitative accuracy and communication-cost metrics.",
+    "abstractJa": "本論文は、分散システムにおけるますます顕著になっている異常検知の問題に取り組む。データプライバシー、ノードの異質性、および異常パターン認識の観点から従来の集中型アプローチの限界を克服するため、連合対照学習（federated contrastive learning）に基づく検知手法を提案する。提案手法は、連合学習の分散協調モデリング能力と対照学習の特徴識別強化とを組み合わせている。ローカルノード上で埋め込み表現を構築し、正例および負例のサンプルペアを構成してモデルがより識別的な特徴空間を学習するように導く。生データを露出させることなく、本手法は連合集約戦略を通じてグローバルモデルを最適化する。具体的には、システムログ、運用メトリクス、およびシステムコールを含むローカル行動データを高次元空間に表現するためにエンコーダを使用する。細粒度の異常パターンを検知する能力を向上させるため、モデルは対照損失および分類損失の双方を用いて訓練される。本手法は複数の典型的な攻撃タイプの下で評価されている。また、応答性を検証するため、シミュレートされたリアルタイム・データストリーム・シナリオでもテストされている。実験結果は、提案手法が複数の性能指標にわたって既存アプローチを上回ることを示している。強い検知精度および適応性を実証し、分散環境における複雑な異常に効果的に対処している。主要モジュールの入念な設計と学習機構の最適化を通じて、提案手法はプライバシー保護と検知性能の間のバランスを達成している。これは分散システムにおける知的セキュリティ管理のための実行可能な技術的道筋を提供するものである。",
+    "nextReads": [
+      {
+        "label": "CAShift: Benchmarking Log-Based Cloud Attack Detection under Normality Shift (2025)",
+        "id": "2504.09115"
+      },
+      {
+        "label": "Optimising Intrusion Detection Systems in Cloud-Edge Continuum with Knowledge Distillation (2025)",
+        "id": "2504.10698"
+      },
+      {
+        "label": "Supervised Contrastive Learning (2020)",
+        "id": "2004.11362"
+      }
+    ]
+  }
+}

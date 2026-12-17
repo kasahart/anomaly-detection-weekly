@@ -1,0 +1,289 @@
+{
+  "2406.00806v1": {
+    "titleJa": "大規模言語モデルによるOutlier Exposureの想起を用いた分布外検知",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Zero-Shot Out-of-Distribution Detection",
+    "proposedMethod": "EOE (Envisioning Outlier Exposure)",
+    "datasets": [
+      "ImageNet-1K"
+    ],
+    "what": "視覚言語モデルCLIPを用いたゼロショット分布外（OOD）検知において、実際のOODデータを使わずに大規模言語モデル（LLM）の専門知識と推論力で潜在的な外れ値クラスラベルを生成・活用する手法EOEを提案している。",
+    "whatEn": "Proposes EOE (Envisioning Outlier Exposure), which prompts Large Language Models (LLMs) based on visual similarity to generate potential outlier class labels for zero-shot OOD detection with CLIP without accessing real OOD data.",
+    "novel": "著者らは、閉集合の分布内（ID）ラベルのみで分類器を構成する既存ゼロショットOOD手法の制約に対し、視覚的類似性に基づくLLMプロンプトによる潜在的外れ値クラスの想起（EOE）と、潜在的外れ値ペナルティに基づく新しいスコア関数を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using visual-similarity-based LLM prompts to envision potential outlier class labels without real OOD data and introducing a potential-outlier-penalty score function to separate hard OOD samples.",
+    "method": "IDデータでの学習を一切行わないゼロショット設定において、(1) 視覚的類似性に基づくLLMプロンプトでOOD検知に特化した潜在的外れ値クラスラベルを生成し、(2) 潜在的外れ値ペナルティに基づく新スコア関数をCLIPに組み込んでFar/Near/Fine-grained OODサンプルを識別する。",
+    "methodEn": "Combines (1) visual-similarity-guided LLM prompting to generate task-specific potential outlier class labels and (2) a potential outlier penalty scoring function integrated into CLIP for zero-shot OOD detection.",
+    "validation": "多様なOOD検知タスク（Far、Near、Fine-grained OOD）で最先端性能を達成し、ImageNet-1Kデータセットへのスケーリングも有効であることを実証したと報告している（コードはGitHubで公開。具体的な数値スコアはアブストラクトに記載なし）。",
+    "validationEn": "Empirically achieves state-of-the-art performance across far, near, and fine-grained OOD tasks and scales effectively to ImageNet-1K (code publicly available on GitHub; specific numerical metrics are not listed in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。LLMが生成する外れ値クラスラベルの品質やプロンプト設計への依存性についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, prompt sensitivity, or LLM generation overhead.",
+    "abstractJa": "開世界（open-world）シナリオで機械学習モデルを展開する際、分布外（OOD）サンプルを検知することは不可欠である。CLIPのような視覚言語モデルの登場により、分布内（ID）データでの学習を必要としないゼロショットOOD検知が可能となった。既存手法は閉集合ラベルのみを用いてテキストベースの分類器を構築している。しかし、これは大規模で開かれたラベル空間からサンプルを認識するCLIPの本来の能力を大きく制限している。本論文では、実際のOODデータにアクセスすることなく、大規模言語モデル（LLM）の専門知識と推論能力を活用して潜在的なOutlier Exposureを想起するEOE（Envisioning Outlier Exposure）によりこの制約に取り組むことを提案する。開世界シナリオへのより優れた適応により、EOEはFar、Near、およびFine-grained OOD検知を含む多様なタスクに一般化できる。技術的には、(1) OOD検知に特化した潜在的外れ値クラスラベルを生成するための視覚的類似性に基づくLLMプロンプト、および (2) Hard OODサンプルを効果的に区別するための潜在的外れ値ペナルティに基づく新しいスコア関数を設計した。実証的に、EOEは様々なOODタスクにおいて最先端の性能を達成し、ImageNet-1Kデータセットへも効果的にスケールすることができる。コードは https://github.com/tmlr-group/EOE で公開されている。",
+    "nextReads": [
+      {
+        "label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (MCM) (2022)",
+        "id": "2211.13445"
+      },
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2018)",
+        "id": "1812.04606"
+      },
+      {
+        "label": "NegLabel: Negative-Label-Guided OOD Detection with CLIP (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2406.00772v3": {
+    "titleJa": "条件付き拡散モデルを用いた脳MRIにおける異常検知のための教師なし対照分析",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知・異常箇所の局在化",
+    "taskEn": "Anomaly Detection & Localization",
+    "proposedMethod": "Self-Supervised Contrastive Encoder + Conditional Diffusion Model",
+    "datasets": [
+      "NOVA"
+    ],
+    "what": "健常画像のみで学習した自己教師あり対照エンコーダの特徴を条件として拡散モデルに与えることで脳の解剖学的構造を精密に再構成し、解釈可能なピクセル単位の異常箇所の局在化を行う教師なし脳MRI異常検知フレームワークを提案している。",
+    "whatEn": "Proposes an unsupervised brain MRI anomaly detection framework that trains a self-supervised contrastive encoder on healthy images to condition a diffusion model for precise anatomical reconstruction and pixel-wise anomaly localization.",
+    "novel": "著者らは、健常・疾患双方のデータを要する従来の対照分析（CA）や解剖構造の正確な再構成が難しかった拡散モデルベースの教師なし異常検知（UAD）に対し、健常画像のみで学習した自己教師あり対照エンコーダの解剖学的特徴で拡散モデルを条件付ける点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in eliminating the need for target diseased samples in Contrastive Analysis by conditioning a diffusion model on anatomical features from a self-supervised contrastive encoder trained solely on healthy images.",
+    "method": "健常者のMRI画像のみを用いて自己教師あり対照エンコーダを学習して意味のある解剖学的特徴を抽出し、その特徴で条件付き拡散モデルをガイドして入力画像の健常時の外観を再構成した上で、元画像とのピクセル単位の比較により異常箇所を局在化する。",
+    "methodEn": "Trains a self-supervised contrastive encoder exclusively on healthy images to extract anatomical representations, conditions a diffusion model on these features to reconstruct healthy appearance, and localizes anomalies via pixel-wise comparison.",
+    "validation": "顔画像データセットでの概念実証（PoC）に加え、4つの脳MRIデータセットで有効性を検証し、NOVAベンチマークにおいて最先端の異常箇所の局在化性能を達成したと報告している（具体的な数値スコアは記載なし）。",
+    "validationEn": "Validated via a proof-of-concept on a facial image dataset and further evaluated across four brain MRI datasets, achieving state-of-the-art anomaly localization performance on the NOVA benchmark (numerical scores are not stated in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。条件付き拡散モデルの推論・再構成計算時間や、大規模な構造変形を伴う病変に対する再構成の挙動はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, sampling speed of the conditional diffusion reconstruction, or behavior on large structural brain deformations.",
+    "abstractJa": "対照分析（Contrastive Analysis：CA）は、背景グループ（例：健常被験者）のパターンからターゲットグループ（例：非健常被験者）に特有のパターンを対比することで異常を検知する。脳MRIの文脈において、既存のCAアプローチは健常データと非健常データの双方を用いる教師あり対照学習や変分オートエンコーダ（VAE）に依存しているが、臨床現場ではターゲットサンプルへのそのような依存は困難である。教師なし異常検知（UAD）は、ターゲットサンプルを必要とせずに健常な解剖学的構造の参照表現を学習することで代替手段を提供する。この参照分布からの逸脱は潜在的な異常を示唆し得る。この文脈において、拡散モデルはVAEと比較して画像生成性能が優れているためUADでますます採用されている。それにもかかわらず、脳の解剖学的構造を精密に再構成することは依然として課題である。本研究では、健常画像上で自己教師あり対照エンコーダを学習して意味のある解剖学的特徴を抽出することで再構成品質を向上させる教師なしフレームワークを提案する。これらの特徴は、与えられた画像の健常な外観を再構成するために拡散モデルを条件付けるのに使用され、ピクセル単位の比較を通じた解釈可能な異常箇所の局在化を可能にする。顔画像データセットでの概念実証を通じて本アプローチを検証し、さらに4つの脳MRIデータセットでその有効性を実証して、NOVAベンチマークにおいて最先端の異常箇所の局在化性能を達成した。",
+    "nextReads": [
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models using Simplex Noise (2022)",
+        "id": "2204.04197"
+      },
+      {
+        "label": "Contrastive Variational Autoencoder for Contrastive Analysis (2019)",
+        "id": null
+      },
+      {
+        "label": "Diffusion Models for Medical Anomaly Detection (2022)",
+        "id": "2203.04306"
+      }
+    ]
+  },
+  "2406.00734v2": {
+    "titleJa": "GLADformer：グラフレベル異常検知のための混合視点アプローチ",
+    "domain": "structured",
+    "setting": null,
+    "task": "グラフ異常検知",
+    "taskEn": "Graph-level Anomaly Detection",
+    "proposedMethod": "GLADformer",
+    "datasets": [],
+    "what": "グラフ全体の大域的特徴とスペクトル領域の特性を捉えつつ局所的な異常属性も抽出する、グラフレベル異常検知（GLAD）向けのハイブリッド検出器GLADformerを提案している。",
+    "whatEn": "Proposes GLADformer, a hybrid graph-level anomaly detector combining a spectrum-enhanced Graph Transformer for global features and a band-pass spectral GNN message-passing module for local anomaly attributes.",
+    "novel": "著者らは、受容野が狭く空間領域のみに偏りがちな既存GLAD手法に対し、大域的スペクトル強化を備えたGraph TransformerとバンドパススペクトルGNNメッセージパッシングという2つの視点（空間・スペクトル、大域・局所）を融合した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in fusing a global spectrum-enhanced Graph Transformer with a customized band-pass spectral GNN message-passing module to jointly capture global graph features, spectral characteristics, and local anomalies.",
+    "method": "大域特徴とスペクトル分布特性を融合してバランスの取れたパラメータ分布を実現する大域スペクトル強化型Graph Transformerモジュールと、局所的な異常属性を掘り起こして汎化能力を高めるバンドパススペクトルGNNメッセージパッシングモジュールの2つを統合している。",
+    "methodEn": "Combines a Graph Transformer module with global spectrum enhancement to learn balanced global/spectral representations and a band-pass spectral GNN message-passing module to uncover local anomalous attributes.",
+    "validation": "複数分野にわたる10個の実世界データセットでの包括的な実験により、GLADformerが既存の最先端モデルを上回る有効性と頑健性を示したと報告している（具体的なデータセット名や数値指標はアブストラクトに記載なし）。",
+    "validationEn": "Validated through comprehensive experiments on ten real-world datasets across multiple domains, outperforming existing state-of-the-art graph-level anomaly detection models (specific dataset names and metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。訓練時の異常ラベルの有無（教師なし/半教師あり等）や、大規模・密グラフにおける固有値分解等のスペクトル計算コストについてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, training label regime, or computational overhead of spectral operations on large graphs.",
+    "abstractJa": "グラフレベル異常検知（GLAD）は、グラフデータセット内の異常なグラフを識別することを目的としている。しかし、現在の手法は受容野によって制約されており、グラフ内の大域的特徴を学習することに苦戦している。さらに、現代の手法のほとんどは空間領域に基づいており、スペクトル特性の探求が不足している。本論文では、2つの主要モジュールから構成される多視点ハイブリッドグラフレベル異常検出器であるGLADformerを提案する。具体的には、まず大域的特徴とスペクトル分布特性を融合することでバランスの取れた弾力的なパラメータ分布を保証する、大域スペクトル強化を備えたGraph Transformerモジュールを設計する。さらに、局所的な異常属性を明らかにするため、モデルの汎化能力をさらに高めるバンドパススペクトルGNNメッセージパッシングモジュールをカスタマイズする。複数の分野にわたる10個の実世界データセットでの包括的な実験を通じて、GLADformerの有効性と頑健性を検証する。これにより、特に大域的な異常表現とスペクトル特性を効果的に捉える点において、GLADformerが現在の最先端モデルをグラフレベル異常検知で上回ることが実証された。",
+    "nextReads": [
+      {
+        "label": "OCGTL: One-Class Graph Transformation Learning for Graph-Level Anomaly Detection (2022)",
+        "id": "2206.03418"
+      },
+      {
+        "label": "GLocalKD: Graph-level Anomaly Detection via Global and Local Knowledge Distillation (2022)",
+        "id": "2201.07368"
+      },
+      {
+        "label": "Do Transformers Really Perform Badly for Graph Representation? (Graphormer) (2021)",
+        "id": "2106.05234"
+      }
+    ]
+  },
+  "2406.00625v4": {
+    "titleJa": "SAM-LAD：Segment Anything Modelとゼロショット論理異常検知の融合",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "論理異常検知・外観検査",
+    "taskEn": "Zero-Shot Logical Anomaly Detection",
+    "proposedMethod": "SAM-LAD",
+    "datasets": [
+      "MVTec Loco AD",
+      "MVTec AD",
+      "DigitAnatomy"
+    ],
+    "what": "物体間の関係性や制約に関わる高次な論理的異常（および構造的異常）を任意のシーンで対象カテゴリの学習なしに検知する、Segment Anything Model（SAM）を活用したゼロショット・プラグアンドプレイ型フレームワークSAM-LADを提案している。",
+    "whatEn": "Proposes SAM-LAD, a zero-shot, plug-and-play framework integrating the Segment Anything Model (SAM) with object matching and dynamic channel graph attention to detect both logical and structural visual anomalies.",
+    "novel": "著者らは、欠損や追加など単純な論理異常しか扱えずデータ依存で汎化性が低い既存手法に対し、SAMによる物体マスク抽出、Dynamic Channel Graph Attention（DCGA）を用いたObject Matching Model（OMM）、およびマッチング関係に基づくAnomaly Measurement Model（AMM）を組み合わせたゼロショット手法を新規性として主張している。",
+    "novelEn": "The authors claim novelty in a zero-shot, plug-and-play logical anomaly detection pipeline combining SAM object segmentation, a Dynamic Channel Graph Attention (DCGA) based Object Matching Model (OMM), and an Anomaly Measurement Model (AMM).",
+    "method": "事前学習済みバックボーンでクエリ画像と最近傍参照画像の特徴マップを取得し、SAMで抽出した物体マスクを特徴マップに掛けて物体単位の特徴を生成する。次に各物体をキーポイントとみなすDCGAを組み込んだOMMでクエリと参照間の物体マッチングを行い、そのマッチング関係からAMMが論理異常・構造異常を検知する。",
+    "methodEn": "Extracts feature maps for a query image and nearest-neighbor reference images, masks them with SAM-generated object masks, matches objects via an Object Matching Model (OMM) with Dynamic Channel Graph Attention (DCGA), and scores logical and structural anomalies with an Anomaly Measurement Model (AMM).",
+    "validation": "MVTec Loco AD、MVTec ADなどの産業データセットおよび論理異常データセットDigitAnatomyで検証し、特に論理異常の検知において既存の最先端手法を上回る性能を示したと報告している（具体的な数値スコアはアブストラクトに記載なし）。",
+    "validationEn": "Validated on industrial benchmarks (MVTec Loco AD, MVTec AD) and the logical dataset DigitAnatomy, reporting superior performance over existing state-of-the-art methods, particularly for logical anomalies (numerical metrics are not listed in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。SAMによる物体分割の粒度や品質が最終的なマッチング精度に与える影響、および推論時のSAMと最近傍検索の計算コストについてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, sensitivity to SAM segmentation granularity, or inference runtime overhead.",
+    "abstractJa": "視覚的異常検知は、工業的欠陥検出や医療診断などの実世界応用において不可欠である。しかし、既存手法の多くは局所的な構造的異常に焦点を当てており、論理的条件下におけるより高次の機能的異常を検知できない。近年の研究では論理異常検知（logical anomaly detection）が探求されているものの、欠損や追加といった単純な異常しか扱えず、強くデータ駆動であるため汎化性が低い。このギャップを埋めるため、我々はあらゆるシーンにおける論理異常検知のためのゼロショットかつプラグアンドプレイ型のフレームワークであるSAM-LADを提案する。まず、事前学習済みバックボーンを用いてクエリ画像の特徴マップを取得する。同時に、クエリ画像の最近傍探索を通じて参照画像とそれに対応する特徴マップを検索する。次に、Segment Anything Model（SAM）を導入してクエリ画像と参照画像の物体マスクを取得する。各物体マスクを画像全体の特徴マップに乗算し、物体特徴マップを得る。続いて、クエリ画像と参照画像内の物体を照合するためのObject Matching Model（OMM）を提案する。物体照合を促進するため、各物体をキーポイントとして扱いその特徴マップを特徴ベクトルに変換するDynamic Channel Graph Attention（DCGA）モジュールをさらに提案する。最後に、物体照合関係に基づき、論理異常を持つ物体を検知するAnomaly Measurement Model（AMM）を提案する。物体内の構造的異常も同様に検知可能である。提案するSAM-LADを産業データセット（MVTec Loco AD、MVTec AD）や論理データセット（DigitAnatomy）を含む様々なベンチマークで検証した。広範な実験結果から、SAM-LADは特に論理異常の検知において既存のSoTA手法を上回ることが実証された。",
+    "nextReads": [
+      {
+        "label": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization (MVTec LOCO AD) (2022)",
+        "id": null
+      },
+      {
+        "label": "Segment Anything (2023)",
+        "id": "2304.02643"
+      },
+      {
+        "label": "Compositional Anomaly Detection / Component-Aware Logical Anomaly Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2406.00578v1": {
+    "titleJa": "ContextFlow++：混合変数コンテキスト符号化を備えたジェネラリスト・スペシャリスト型フローベース生成モデル",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "密度推定・異常検知・予知保全",
+    "taskEn": "Density Estimation & Unsupervised Anomaly Detection",
+    "proposedMethod": "ContextFlow++",
+    "datasets": [
+      "MNIST-R",
+      "CIFAR-10C",
+      "ATM predictive maintenance",
+      "SMAP"
+    ],
+    "what": "正確な密度推定に用いられる正規化フローにおいて、固定された事前学習済み汎用（generalist）モデルとコンテキスト条件付き専門（specialist）モデルを明示的に分離し、離散変数も含む混合変数コンテキストを扱える生成モデルContextFlow++を提案している。",
+    "whatEn": "Proposes ContextFlow++, a normalizing flow architecture featuring additive context conditioning with generalist-specialist decoupling and surjective discrete context encoders, evaluated on out-of-distribution/corrupted image benchmarks, ATM predictive maintenance, and SMAP unsupervised anomaly detection.",
+    "novel": "著者らは、従来のベクトル連結による条件付けの限界（適用可能なフロー種別の制約や汎用・専門知識の非分離）を克服する加法的条件付けと明示的なジェネラリスト・スペシャリスト分離、および離散コンテキストを全射フロー（surjective flow）で扱う混合変数アーキテクチャを新規性として主張している。",
+    "novelEn": "The authors claim novelty in additive context conditioning that explicitly decouples a fixed generalist model from context-conditioned specialist models, together with a mixed-variable architecture using surjective flows for discrete context encoding.",
+    "method": "固定された事前学習済みジェネラリストモデルとコンテキスト条件付きスペシャリストモデルを加法的条件付けによって明示的に分離し、離散コンテキストについては全射フロー（surjective flow）からなるコンテキストエンコーダから条件付き連続変数をサンプリングして統合する。",
+    "methodEn": "Decouples pretrained generalist knowledge from specialist models via additive conditioning in bijective flows, and encodes discrete contexts using a surjective flow from which context-conditioned continuous variables are sampled.",
+    "validation": "回転MNIST-R、破損CIFAR-10C、実世界のATM予知保全、およびSMAP教師なし異常検知ベンチマークにおいて、より高速で安定した学習と高い評価指標を達成したと報告している（コードはGitHubで公開。具体的な数値はアブストラクトに記載なし）。",
+    "validationEn": "Evaluated on rotated MNIST-R, corrupted CIFAR-10C, real-world ATM predictive maintenance, and SMAP unsupervised anomaly detection benchmarks, reporting faster stable training and improved metrics (code available on GitHub; exact scores are not given in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。事前学習済みジェネラリストモデルの選択が下流の異常検知性能に及ぼす影響の詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations or sensitivity to the choice of pretrained generalist backbone.",
+    "abstractJa": "正規化フローに基づく生成モデルは、正確な密度推定が極めて重要な応用において広く用いられている。近年の研究では、その表現力を高めるために数多くの手法が提案されている。しかし、コンテキストに基づく条件付けは全単射（bijective）フロー研究において大きく見過ごされてきた領域である。ベクトル連結による従来の条件付けは、ごく一部のフロータイプにしか適用できないという制約がある。さらに重要なことに、このアプローチでは固定された事前学習済みの汎用知識（generalist）モデルを用いて一連のコンテキスト条件付き（specialist）モデルを学習するという実用的な設定をサポートできない。我々は、明示的なジェネラリスト・スペシャリスト知識の分離を伴う加法的条件付けを用いることでこれらの制約を克服するContextFlow++アプローチを提案する。さらに、提案するコンテキストエンコーダを備えた混合変数アーキテクチャによって離散コンテキストをサポートする。特に、離散変数のためのコンテキストエンコーダは全射（surjective）フローであり、そこからコンテキスト条件付きの連続変数がサンプリングされる。回転MNIST-R、破損CIFAR-10C、実世界のATM予知保全、およびSMAP教師なし異常検知ベンチマークでの実験により、提案するContextFlow++がより高速で安定した学習を提供し、より高い性能指標を達成することが示された。コードは https://github.com/gudovskiy/contextflow で公開されている。",
+    "nextReads": [
+      {
+        "label": "CFLOW-AD: Real-Time Unsupervised Anomaly Detection with Localization via Conditional Normalizing Flows (2021)",
+        "id": "2107.12571"
+      },
+      {
+        "label": "SurVAE Flows: Surjections to Bridge the Gap between VAEs and Flows (2020)",
+        "id": "2007.02731"
+      },
+      {
+        "label": "ContextFlow / Density Estimation with Normalizing Flows (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2406.00501v1": {
+    "titleJa": "表面欠陥検出における分布内データ拡張のための拡散モデルベース画像生成",
+    "domain": "image",
+    "setting": "weakly_supervised",
+    "task": "欠陥検出・データ拡張",
+    "taskEn": "Surface Defect Detection & Data Augmentation",
+    "proposedMethod": "In&Out",
+    "datasets": [
+      "Kolektor Surface-Defect Dataset 2"
+    ],
+    "what": "工業表面欠陥検出において、従来の人工的な合成欠陥（分布外データ）と拡散モデルによって生成した写実的な分布内欠陥データを組み合わせ、ゼロショット・フューショット・フルショットの各設定に対応するデータ拡張手法In&Outを提案している。",
+    "whatEn": "Proposes In&Out, a data augmentation approach for industrial surface defect detection that combines out-of-distribution artifact overlays with realistic in-distribution defects generated by diffusion models across zero-shot, few-shot, and full-shot setups.",
+    "novel": "著者らは、正常画像へ人工的なアーティファクトを重畳する従来の拡張手法が分布外データしか作れず欠陥の本来の外観を学習できない問題に対し、拡散モデルで生成した分布内欠陥と分布外サンプルを混合するIn&Out、およびゼロショットからフルショットまで対応可能な拡張枠組みを新規性として主張している。",
+    "novelEn": "The authors claim novelty in the In&Out augmentation strategy that mixes diffusion-generated in-distribution defects with out-of-distribution synthetic samples, supporting zero-shot, few-shot, and full-shot defect availability.",
+    "method": "拡散モデルを用いて正常サンプルに対して写実的な分布内（in-distribution）の欠陥画像を生成し、従来の分布外（out-of-distribution）合成欠陥サンプルと混合して欠陥検出分類器を学習する（欠陥サンプル無しのゼロショット、少数のフューショット、多数のフルショットの双方に対応）。",
+    "methodEn": "Uses diffusion models to synthesize realistic in-distribution surface defects and mixes them with out-of-distribution augmented samples to train defect detection classifiers under zero-shot, few-shot, or full-shot defect settings.",
+    "validation": "最も挑戦的なベンチマークであるKolektor Surface-Defect Dataset 2に焦点を当てて実験を行い、弱教師あり設定下で分類APスコア0.782という新たな最先端性能を達成したと報告している（コードはGitHubで公開）。",
+    "validationEn": "Evaluated on Kolektor Surface-Defect Dataset 2, establishing a new state-of-the-art classification AP score of 0.782 under weak supervision (code available on GitHub).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。他の表面欠陥データセットでの汎化性能や、拡散モデルによる画像生成・学習の計算コストについてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, diffusion generation compute cost, or validation results on datasets other than Kolektor Surface-Defect Dataset 2.",
+    "abstractJa": "本研究では、表面欠陥検出の文脈において、データ拡張手順を改善するために産業シナリオで拡散モデルを活用できることを示す。一般に、欠陥検出分類器は正常サンプル（負例データ）と欠陥を含むサンプル（正例データ）から構成される正解データで学習されるが、後者は一貫して正常サンプルよりも少ない。こうした理由から、最先端のデータ拡張手順では正常サンプルにアーティファクトを重畳することで合成欠陥データを追加する。これは分布外（out-of-distribution）の拡張データをもたらすため、分類システムは正常サンプルでないものは学習するものの、欠陥が実際にどのようなものかを学習できない。我々は、拡散モデルがこの状況を克服し、モデルが欠陥の本来の外観を学習できるように、より写実的な分布内（in-distribution）の欠陥を提供できることを示す。我々は、分布外サンプルと分布内サンプルを混合する新しいデータ拡張アプローチであるIn&Outを提案する。このアプローチは、i) 欠陥が利用できない場合（ゼロショットデータ拡張）、および ii) 欠陥が利用可能でそれが少数（フューショット）または多数（フルショット）である場合、という2つのデータ拡張設定に対応できる。実験パートでは最先端において最も困難なベンチマークであるKolektor Surface-Defect Dataset 2に焦点を当て、弱教師ありの下で新たな最先端の分類APスコア.782を達成した。コードは https://github.com/intelligolabs/in_and_out で公開されている。",
+    "nextReads": [
+      {
+        "label": "Mixed Supervision for Surface-Defect Detection: From Weakly to Fully Supervised Learning (KolektorSDD2) (2021)",
+        "id": null
+      },
+      {
+        "label": "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization (2021)",
+        "id": "2104.04015"
+      },
+      {
+        "label": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model (2023)",
+        "id": "2312.05767"
+      }
+    ]
+  },
+  "2406.00452v1": {
+    "titleJa": "クラスタリングに基づく異常検知の統一的フレームワークに向けて",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Unsupervised Anomaly Detection",
+    "proposedMethod": "Anomaly-aware Probabilistic Mixture Model",
+    "datasets": [],
+    "what": "教師なし異常検知（UAD）において、従来は別個に扱われがちだった表現学習・クラスタリング・異常検知の3者を統一的に結び付ける新しい確率的混合モデルと、物理学の重力解析に着想を得た異常スコアを提案している。",
+    "whatEn": "Proposes a unified probabilistic mixture model connecting representation learning, clustering, and unsupervised anomaly detection (UAD), together with a physics-inspired gravitational anomaly score.",
+    "novel": "著者らは、表現学習・クラスタリング・異常検知の間の理論的接続を確率的混合モデルと新しい異常考慮データ対数尤度（anomaly-aware data likelihood）によって確立した点、および重力解析に着想を得た改良異常スコアを新規性として主張している。",
+    "novelEn": "The authors claim novelty in establishing a unified theoretical bridge among representation learning, clustering, and anomaly detection via an anomaly-aware probabilistic mixture model and deriving an enhanced gravitational-analysis-inspired anomaly score.",
+    "method": "新しい異常考慮データ尤度を最大化する確率的混合モデルを構築することで異常データの悪影響を抑えながら表現学習とクラスタリングを協調させ、この枠組みから自然に導出される理論的異常スコアに加えて重力解析に着想を得た異常スコアを算出する。",
+    "methodEn": "Maximizes an anomaly-aware data likelihood under a probabilistic mixture model so representation learning and clustering mitigate anomaly contamination jointly, and computes a gravitational-analysis-inspired anomaly score.",
+    "validation": "30の多様なデータセットにわたる17のベースライン手法との広範な比較実験により、提案手法の有効性と汎化能力を検証し、最先端手法を上回ったと報告している（具体的なデータセット名や数値は記載なし）。",
+    "validationEn": "Validated across 30 diverse datasets against 17 baseline methods, demonstrating superior effectiveness and generalization over state-of-the-art approaches (specific dataset names and metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。確率的混合モデルの学習における計算複雑度やハイパーパラメータ（クラスタ数など）に対する感度についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, computational complexity, or sensitivity to hyperparameters such as the number of clusters.",
+    "abstractJa": "教師なし異常検知（UAD）は、ラベル付き事例なしにデータ内の異常パターンを特定する上で重要な役割を果たしており、様々な領域で大きな実用的意義を持っている。表現学習およびクラスタリングの異常検知に対する個々の貢献は十分に確立されているものの、統一的な理論的フレームワークが存在しないため、それらの相互依存性は十分に探求されていない。その結果、異常検知性能を高めるためのそれらの集合的な潜在能力はほとんど未開拓のままである。このギャップを埋めるため、本論文では表現学習、クラスタリング、および異常検知の間の理論的接続を確立する、異常検知のための新しい確率的混合モデルを提案する。新しい異常考慮データ尤度（anomaly-aware data likelihood）を最大化することにより、表現学習とクラスタリングは異常データの悪影響を効果的に低減し、異常検知に協調的に寄与することができる。同時に、このフレームワークから理論的に根拠づけられた異常スコアが自然に導出される。最後に、物理学における重力解析から着想を得て、表現学習とクラスタリングの統合力をより効果的に活用する改良された異常スコアを考案した。30の多様なデータセットにわたる17のベースライン手法を含む広範な実験により、提案手法の有効性と汎化能力が検証され、最先端手法を上回ることが示された。",
+    "nextReads": [
+      {
+        "label": "Deep Autoencoding Gaussian Mixture Model for Unsupervised Anomaly Detection (DAGMM) (2018)",
+        "id": null
+      },
+      {
+        "label": "Deep One-Class Classification (Deep SVDD) (2018)",
+        "id": null
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": "2206.09426"
+      }
+    ]
+  },
+  "2406.00383v1": {
+    "titleJa": "SpikeMM：高速微小運動のフレキシブルな増幅",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "微細運動増幅・故障検知支援",
+    "taskEn": "High-Speed Micro-Motion Magnification",
+    "proposedMethod": "SpikeMM",
+    "datasets": [],
+    "what": "高速な産業現場での故障検知や医療処置の精度向上に応用可能な高速微小運動増幅において、従来カメラの低フレームレートやモーションブラーの限界を克服するため、スパイクカメラのスパイクストリームを用いた自己教師あり運動増幅手法SpikeMMを提案している。",
+    "whatEn": "Introduces SpikeMM, a self-supervised spike-camera-based algorithm for magnifying high-speed micro-motions—applicable to industrial fault detection and medical procedures—by overcoming low sampling rates and blur in conventional cameras.",
+    "novel": "著者らは、網膜を模倣して画素ごとの光子変化を非同期スパイクストリームで捉えるスパイクカメラ向けに、多階層情報抽出・空間超解像（アップサンプリング）・運動増幅を統合した初の自己教師あり高速運動増幅アルゴリズムを新規性として主張している。",
+    "novelEn": "The authors claim novelty in proposing SpikeMM, a pioneering self-supervised spike-based motion magnification algorithm integrating multi-level extraction, spatial upsampling, and motion magnification modules.",
+    "method": "スパイクカメラが記録する高時間分解能の非同期スパイクストリームを入力とし、多階層情報抽出モジュール、空間アップサンプリングモジュール、および運動増幅モジュールを自己教師あり学習によって統合し、既存の高性能超解像や運動増幅手法ともシームレスに連携させる。",
+    "methodEn": "Integrates multi-level information extraction, spatial upsampling, and motion magnification modules trained in a self-supervised manner on spike camera streams, allowing seamless integration with super-resolution and magnification algorithms.",
+    "validation": "スパイクカメラで実際に撮影されたシーンを用いた検証により、実世界の高周波環境下における微小運動の増幅能力を確認したと報告している（具体的なデータセット名や定量評価指標はアブストラクトに記載なし）。",
+    "validationEn": "Validated on real-world scenes captured by spike cameras, demonstrating the ability to magnify micro-motions in high-frequency settings (specific dataset names and quantitative metrics are not provided in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。専用のスパイクカメラハードウェアを要する点や、下流の故障検知タスク自体における直接的な検知精度評価はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, hardware availability constraints of spike cameras, or direct downstream fault detection accuracy metrics.",
+    "abstractJa": "高速な微小運動の増幅は大きな将来性を秘めており、高速な産業環境における故障検知から医療処置の精度向上に至るまで幅広い応用が期待されている。しかし、従来の運動増幅アルゴリズムは、低いサンプリングレートやモーションブラーのために高速シナリオにおいて課題に直面することが多い。近年、時間周波数領域および空間周波数領域を卓越した忠実度で捉える独自の能力により、スパイクカメラがこのような環境での視覚タスクにおける優れた代替手段として台頭している。固定された低周波数で動作する従来型カメラとは異なり、スパイクカメラは網膜の機能を模倣し、スパイクストリームを用いて各画素位置での光子変化を非同期に捕捉する。この革新的なアプローチは時間的および空間的な視覚情報を包括的に記録するため、高速微小運動の増幅に特に適している。本論文では、高速運動増幅に特化した先駆的なスパイクベースアルゴリズムであるSpikeMMを導入する。SpikeMMは、多階層情報抽出、空間アップサンプリング、および運動増幅の各モジュールを統合し、幅広いシナリオに適応可能な自己教師ありアプローチを提供する。特に、SpikeMMは高性能な超解像アルゴリズムおよび運動増幅アルゴリズムとのシームレスな統合を容易にする。スパイクカメラによって撮影されたシーンを用いた厳密な検証によりSpikeMMの有効性を実証し、実世界の高周波環境下で運動を増幅する能力を示した。",
+    "nextReads": [
+      {
+        "label": "Eulerian Video Magnification for Revealing Subtle Changes in the World (2012)",
+        "id": null
+      },
+      {
+        "label": "Learning-based Video Motion Magnification (2018)",
+        "id": "1804.02684"
+      },
+      {
+        "label": "Spike-based High-Speed Visual Reconstruction / Spike Camera Survey (2022)",
+        "id": null
+      }
+    ]
+  }
+}

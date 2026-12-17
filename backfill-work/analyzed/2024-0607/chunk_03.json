@@ -1,0 +1,277 @@
+{
+  "2406.02745v2": {
+    "titleJa": "ボルツマン影響関数による確率的データ複雑性の計測",
+    "domain": "general",
+    "setting": null,
+    "task": "不確実性推定・分布外検知",
+    "taskEn": "Uncertainty Calibration & OOD Detection",
+    "proposedMethod": "IF-COMP",
+    "datasets": [],
+    "what": "分布シフト下での信頼性と較正を確保するため、予測正規化最尤（pNML）分布を温度スケーリング付きボルツマン影響関数で線形化・近似するスケーラブルな手法IF-COMPを提案している。",
+    "whatEn": "Proposes IF-COMP, a scalable approximation of the predictive normalized maximum likelihood (pNML) distribution using a temperature-scaled Boltzmann influence function for uncertainty calibration, mislabel detection, and OOD detection.",
+    "novel": "著者らは、計算コストの高いpNML分布を温度スケーリング付きボルツマン影響関数による線形化で効率的に近似し、ラベルあり・ラベルなしの両設定でテスト点の予測較正と複雑性計測を可能にした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in scaling pNML uncertainty estimation via model linearization with a temperature-scaled Boltzmann influence function, enabling calibrated predictions and complexity measurement in both labeled and unlabeled settings.",
+    "method": "最小記述長原理に基づくpNML分布を温度スケーリング付きボルツマン影響関数によって線形近似するIF-COMPにより、他のラベルが学習データと整合する場合の信頼度低下を反映した予測較正と複雑性スコアを算出する。",
+    "methodEn": "Approximates the minimum-description-length pNML distribution by linearizing the model with a temperature-scaled Boltzmann influence function, yielding calibrated predictive confidence and data complexity scores.",
+    "validation": "不確実性較正、誤ラベル検出（mislabel detection）、および分布外検知（OOD検知）タスクで実験的に検証し、強力なベースライン手法と一貫して同等以上の性能を達成したと報告している（具体的なデータセット名や数値は記載なし）。",
+    "validationEn": "Experimentally validated on uncertainty calibration, mislabel detection, and OOD detection tasks, consistently matching or outperforming strong baseline methods (specific datasets and numerical metrics are not detailed in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。線形化近似が非線形性の強いモデルや大規模モデルでどの程度の近似誤差や計算コストを伴うかはアブストラクトからは判断できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, approximation errors on highly non-linear architectures, or specific runtime/memory benchmarks.",
+    "abstractJa": "テスト点に対するモデルの予測の不確実性を推定することは、分布シフト下での信頼性と較正を確保する上で極めて重要である。この問題に対する最小記述長（MDL）アプローチでは予測正規化最尤（pNML）分布が用いられるが、これはデータ点に対するすべての可能なラベルを考慮し、他のラベルもモデルおよび学習データと整合する場合には予測の信頼度を低下させるものである。本研究では、温度スケーリングされたボルツマン影響関数を用いてモデルを線形化することにより、pNML分布をスケーラブルかつ効率的に近似するIF-COMPを提案する。IF-COMPは、ラベルあり設定およびラベルなし設定の双方において、テスト点に対する十分に較正された予測の生成と複雑性の計測に利用できる。不確実性較正、誤ラベル検出、および分布外検知（OOD検知）タスクにおいてIF-COMPを実験的に検証した結果、強力なベースライン手法と一貫して同等以上の性能を示すことが確認された。",
+    "nextReads": [
+      {
+        "label": "Understanding Black-box Predictions via Influence Functions (2017)",
+        "id": "1703.04730"
+      },
+      {
+        "label": "pNML: Predictive Normalized Maximum Likelihood for Out-of-Distribution Detection / Uncertainty (2020)",
+        "id": null
+      },
+      {
+        "label": "On Calibration of Modern Neural Networks (2017)",
+        "id": "1706.04599"
+      }
+    ]
+  },
+  "2406.02653v1": {
+    "titleJa": "デノイジング拡散モデルを用いたCT画像における異常検知としての膵臓腫瘍セグメンテーション",
+    "domain": "image",
+    "setting": "weakly_supervised",
+    "task": "医療画像異常セグメンテーション",
+    "taskEn": "Medical Anomaly Segmentation",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "ピクセル単位のアノテーションが不要な画像レベルラベルのみの弱教師あり異常検知として、デノイジング拡散モデルを用いたCT画像からの膵臓腫瘍検出・セグメンテーション手法を提案している。",
+    "whatEn": "Proposes a weakly supervised anomaly detection approach using denoising diffusion models with classifier guidance to segment pancreatic tumors in CT images using only image-level annotations.",
+    "novel": "著者らは、学習が複雑で微細な画像詳細の保持が困難な従来のGANやオートエンコーダに代わり、決定論的なノイズ付加・除去プロセスと分類器ガイダンスを組み合わせた拡散モデルで疾患画像と健常画像間を変換し、詳細な異常マップを生成する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in replacing GANs and autoencoders with denoising diffusion models using a deterministic iterative noising/denoising process and classifier guidance to translate between diseased and healthy CT images and produce fine-grained anomaly maps without segmentation masks.",
+    "method": "画像レベルのアノテーションのみを用いる弱教師あり設定で、決定論的な反復ノイズ付加・除去プロセスと分類器ガイダンス（classifier guidance）を備えたデノイジング拡散モデルにより疾患画像から健常相当画像を生成し、詳細な異常マップから腫瘍領域を特定する。",
+    "methodEn": "Uses denoising diffusion models with a deterministic iterative noising/denoising procedure and classifier guidance under image-level weak supervision to translate between diseased and healthy appearances and derive detailed anomaly maps.",
+    "validation": "アブストラクトでは伝統的なGAN等に対する拡散モデルの利点と膵臓腫瘍検出への貢献が述べられているが、実験に用いたCTデータセット名、症例数、DiceスコアやAUROCなどの定量結果はアブストラクトに記載されていない。",
+    "validationEn": "Discusses the advantages of diffusion models over GANs and autoencoders for pancreatic tumor detection, though specific CT dataset names, sample sizes, and quantitative segmentation metrics are not reported in the abstract.",
+    "discussion": "アブストラクトには提案手法の具体的な制約事項の記載はないが、一般的な弱教師あり・教師あり手法の背景としてピクセルアノテーション取得コストの高さや膵臓がんの多様性・診断遅延の難しさを挙げている。定量検証の詳細はアブストラクトに記載されていない。",
+    "discussionEn": "The abstract does not explicitly state technical limitations of the proposed diffusion method or report quantitative validation benchmarks.",
+    "abstractJa": "医学の進歩にもかかわらず、がんは依然として手強い課題であり続けている。特に多様性と診断の遅れを特徴とする膵臓腫瘍においては、早期発見が効果的な治療に不可欠な重大な課題となっている。深層学習技術、とりわけ教師ありアルゴリズムの進歩は、医療分野における膵臓腫瘍検出を大きく前進させてきた。しかし、教師あり深層学習アプローチは学習のために大量のラベル付き医療画像を必要とするが、そのようなアノテーションの取得は限られており高コストである。これに対し、画像レベルのアノテーションのみを必要とする弱教師あり異常検知手法が注目を集めている。既存の手法は主に敵対的生成ネットワーク（GAN）やオートエンコーダモデルに依拠しており、これらは学習の複雑さを伴う可能性があり、また微細な画像詳細を正確に保持することに困難を抱える場合がある。本研究では、デノイジング拡散アルゴリズムを通じた弱教師あり異常検知を採用し、膵臓腫瘍検出のための新しいアプローチを提示する。決定論的な反復ノイズ付加・除去プロセスを分類器ガイダンス（classifier guidance）とともに組み込むことで、本手法は疾患被験者と健常被験者の間で画像をシームレスに変換し、複雑な学習プロトコルやセグメンテーションマスクを必要とせずに詳細な異常マップを生成する。本研究は、GANなどの従来の生成モデルに対する近年の進歩としてデノイジング拡散モデルを探求し、膵臓腫瘍検出の分野に貢献するものである。膵臓がんの低い生存率を認識し、本研究は医療セグメンテーションタスクにおける拡散モデルの効率性を活用するための継続的な研究の必要性を強調している。",
+    "nextReads": [
+      {
+        "label": "Diffusion Models for Medical Anomaly Detection (2022)",
+        "id": "2203.04306"
+      },
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models using Simplex Noise (2022)",
+        "id": "2204.04197"
+      },
+      {
+        "label": "Classifier-Guided Diffusion Models Beat GANs on Image Synthesis (2021)",
+        "id": "2105.05233"
+      }
+    ]
+  },
+  "2406.02422v2": {
+    "titleJa": "IterMask2：MRI脳病変のための空間・周波数マスキングによる反復的教師なし異常セグメンテーション",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": "IterMask2",
+    "datasets": [],
+    "what": "MRI脳病変の教師なし異常セグメンテーションにおいて、従来の「破壊して再構成する」パラダイムで生じる正常領域の誤検知を抑えるため、空間マスクを反復的に洗練し高周波成分を補助入力として用いる手法IterMask2を提案している。",
+    "whatEn": "Proposes IterMask2, an iterative spatial mask-refining and high-frequency-assisted unsupervised anomaly segmentation method for brain lesions in MRI that reduces false positives in normal tissue.",
+    "novel": "著者らは、再構成誤差に基づいて確実に正常な領域を段階的にマスクから除外・確定し周辺領域の再構成を手引きする反復空間マスキング戦略と、正常・異常領域間の再構成誤差コントラストを高める高周波画像成分の補助入力を新規性として主張している。",
+    "novelEn": "The authors claim novelty in an iterative spatial mask-refining strategy that progressively incorporates confidently normal regions to guide nearby reconstruction, combined with high-frequency image content as auxiliary structural input.",
+    "method": "画像を反復的にマスキングして再構成し、再構成誤差に基づき確実に正常と判断される領域を逐次追加してマスクを更新することで正常組織の再構成精度を高めつつ、さらに高周波画像情報を補助入力として与えて正常領域と異常病変領域のコントラストを強調しセグメンテーションを行う。",
+    "methodEn": "Iteratively masks and reconstructs image regions while updating the mask from reconstruction errors to expand confidently normal context, and injects high-frequency image content as an auxiliary input to improve structural reconstruction of normal tissue over anomalous lesions.",
+    "validation": "複数の脳病変MRIデータセットで実験を行い、提案手法の有効性を実証したと報告している（コードはGitHubで公開。具体的なデータセット名や数値スコアはアブストラクトに記載なし）。",
+    "validationEn": "Demonstrates effectiveness through experiments on several brain lesion MRI datasets, with code released on GitHub (specific dataset names and numerical metrics are omitted in the abstract).",
+    "discussion": "アブストラクトには提案手法の具体的な制約事項の記載はないが、従来の「corrupt-and-reconstruct」型手法が正常領域の再構成劣化により偽陽性を招く課題を指摘している。反復回数による推論時間への影響等はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations of IterMask2 itself, while noting that standard corrupt-and-reconstruct methods suffer from false positives in normal regions; iterative inference runtime is not discussed.",
+    "abstractJa": "病理セグメンテーションに対する教師なし異常セグメンテーションのアプローチでは、健常被験者の画像を「正常」データ分布として定義しモデルを学習する。推論時には、新しい画像内の病理領域が「正常」学習データから逸脱したパターンを示すことから、それらを「異常」としてセグメンテーションすることを目指す。主流の手法は「破壊して再構成する（corrupt-and-reconstruct）」パラダイムに従っている。すなわち、入力画像を意図的に破壊し、学習された「正常」分布に従うように再構成した上で、再構成誤差に基づいて異常をセグメンテーションする。しかし、入力画像を破壊することは正常領域であっても必然的に次善の再構成を招き、偽陽性（false positives）を引き起こす。これを緩和するため、我々は新しい反復的空間マスク洗練戦略であるIterMask2を提案する。画像の領域を反復的にマスキングして再構成し、再構成誤差に基づいてマスクを更新する。この反復プロセスにより、モデルが確実に正常と判断した領域に関する情報が段階的に追加される。増加したコンテキスト情報が近傍のマスク領域の再構成を導き、それらの領域下の正常組織の再構成を改善して偽陽性を低減する。また、マスク領域に対する追加の構造情報を提供するため、補助入力として高周波画像成分を利用する。これにより正常領域と異常領域の再構成誤差の差がさらに改善され、後者のセグメンテーションが容易になる。複数の脳病変データセットで実験を行い、提案手法の有効性を実証した。コードは https://github.com/ZiyunLiang/IterMask2 で公開されている。",
+    "nextReads": [
+      {
+        "label": "Unsupervised Anomaly Detection in Brain MRI: A Comparative Study (2021)",
+        "id": null
+      },
+      {
+        "label": "Masked Image Modeling for Anomaly Detection / MAE-based AD (2022)",
+        "id": null
+      },
+      {
+        "label": "AnoDDPM: Anomaly Detection with Denoising Diffusion Probabilistic Models using Simplex Noise (2022)",
+        "id": "2204.04197"
+      }
+    ]
+  },
+  "2406.02327v2": {
+    "titleJa": "教師なし分布外検知のための反復的デプロイメント曝露",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Unsupervised Out-of-Distribution Detection",
+    "proposedMethod": "IDE (Iterative Deployment Exposure) / CSO",
+    "datasets": [],
+    "what": "運用中のモデルが時間とともにタスク固有のOODサンプルを受動的に蓄積する現実的な設定「反復的デプロイメント曝露（IDE）」を導入し、未知OOD分布に依存しない検出器を運用時のラベルなしデータで段階的に洗練する手法CSOを提案している。",
+    "whatEn": "Introduces Iterative Deployment Exposure (IDE), a realistic unsupervised OOD (U-OOD) setting where deployed models accumulate task-specific OOD samples over time, and proposes CSO to iteratively refine an OOD detector using unlabeled deployment data.",
+    "novel": "著者らは、従来の教師なしOOD検知が見落としていた運用時のOOD蓄積過程を反映した新しい設定IDEの定式化と、マハラノビス距離と最近傍法を融合した新しいU-OODスコアおよび信頼度スケーリング付き少数ショットOOD検出器を組み合わせたCSOを新規性として主張している。",
+    "novelEn": "The authors claim novelty in defining the Iterative Deployment Exposure (IDE) problem setting and proposing CSO, which combines a Mahalanobis-plus-nearest-neighbor U-OOD scoring function with a confidence-scaled few-shot OOD detector.",
+    "method": "OOD分布に依存しない初期U-OOD検出器（マハラノビス距離と最近傍法を組み合わせた新スコア関数を使用）から出発し、デプロイ中に観測されるラベルなしデータから確信度でスケーリングした少数ショットOOD検出器を用いて反復的に検出器を洗練する。",
+    "methodEn": "Starts with an OOD-agnostic U-OOD detector using a combined Mahalanobis distance and nearest-neighbor scoring function, and iteratively refines it during deployment via a confidence-scaled few-shot OOD detector trained on observed unlabeled samples.",
+    "validation": "専用ベンチマーク上で検証し、3つの医療画像モダリティにおいて強力なベースラインを大きく上回る性能改善を達成したと報告している（具体的なモダリティ名や数値指標はアブストラクトに記載なし）。",
+    "validationEn": "Validated on a dedicated benchmark across three medical imaging modalities, showing substantial improvements over strong baselines (specific modality names and numerical metrics are not detailed in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。ただし推測として、運用中のラベルなしデータに対する擬似的なOOD選別の誤りが反復学習に蓄積するリスクへの感度についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; by inference, sensitivity to potential error accumulation when selecting unlabeled deployment samples for iterative refinement is not detailed in the abstract.",
+    "abstractJa": "深層学習モデルは、分布外（OOD）画像に遭遇すると性能が劣化する脆弱性があり、誤診や患者ケアの質の低下につながる可能性がある。こうした欠点から、OOD検知の分野に大きな関心が寄せられている。既存の教師なしOOD（U-OOD）検知手法は、通常、OODサンプルが学習分布を補完する非集中型分布から生じると仮定しており、デプロイされたモデルが時間とともにタスク固有のOODサンプルを受動的に蓄積していくという現実を見落としている。この実世界のシナリオをより良く反映するため、我々はU-OOD検知のための新しくより現実的な設定である反復的デプロイメント曝露（Iterative Deployment Exposure：IDE）を導入する。我々はIDE向けの手法であるCSOを提案する。CSOはOOD分布に依存しないU-OOD検出器から出発し、デプロイ中に観測されるラベルなしデータを用いて段階的に検出器を洗練する。CSOは、マハラノビス距離と最近傍アプローチを組み合わせた新しいU-OODスコア関数と、限られたOOD事例から効果的に学習するための新しい信頼度スケーリング付きフューショットOOD検出器を使用している。専用ベンチマーク上でアプローチを検証した結果、本手法が3つの医療画像モダリティにおいて強力なベースラインを大きく上回ることが示された。",
+    "nextReads": [
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": "1807.03888"
+      },
+      {
+        "label": "Out-of-Distribution Detection with Deep Nearest Neighbors (2022)",
+        "id": "2204.06507"
+      },
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2018)",
+        "id": "1812.04606"
+      }
+    ]
+  },
+  "2406.02318v2": {
+    "titleJa": "PeFAD：時系列異常検知のためのパラメータ効率的連合学習フレームワーク",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "時系列異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "PeFAD (Parameter-efficient Federated Anomaly Detection)",
+    "datasets": [],
+    "what": "エッジデバイス等に分散収集されプライバシー懸念のある時系列データに対し、事前学習済み言語モデル（PLM）をローカルモデルの主体として活用するパラメータ効率的連合学習異常検知フレームワークPeFADを提案している。",
+    "whatEn": "Proposes PeFAD, a parameter-efficient federated learning framework for decentralized time series anomaly detection that uses a pre-trained language model (PLM) as the client model backbone while preserving privacy.",
+    "novel": "著者らは、連合時系列異常検知に初めてPLMのクロスモダリティ知識転移を導入した点、小規模パラメータのみを更新・通信するパラメータ効率的連合学習、学習中の見落とされた異常の影響を抑える異常駆動マスク選択戦略、および共有合成データ上での知識蒸留によるデータ異質性対策を新規性として主張している。",
+    "novelEn": "The authors claim novelty in being the first to employ a PLM backbone in federated time series anomaly detection, alongside parameter-efficient client tuning, an anomaly-driven mask selection strategy, and knowledge distillation over a shared privacy-preserving synthetic dataset.",
+    "method": "各クライアントのローカルモデル主体にPLMを配置して少数のパラメータのみを微調整・サーバー集約し、さらに学習データに混入した異常の影響を緩和する異常駆動マスク選択戦略と、クライアント間異質性を解消するための共有合成データによる知識蒸留を組み合わせる。",
+    "methodEn": "Uses a PLM as each client's local model backbone while fine-tuning and transmitting only small-scale parameters, mitigates unlabelled training anomalies via an anomaly-driven mask selection strategy, and addresses client data heterogeneity via knowledge distillation on a shared privacy-preserving synthetic dataset.",
+    "validation": "4つの実データセットを用いた広範な評価において、既存の最先端ベースラインを最大28.74%上回る性能を示したと報告している（具体的なデータセット名はアブストラクトに記載なし）。",
+    "validationEn": "Conducts extensive evaluations on four real-world datasets, reporting up to a 28.74% improvement over existing state-of-the-art baselines (specific dataset names are not stated in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。PLMをエッジデバイスに搭載する際のメモリ・推論負荷や、共有合成データの生成方法の詳細はアブストラクトからは不明である。",
+    "discussionEn": "The abstract does not explicitly state limitations, edge-device memory footprint of hosting a PLM backbone, or how the shared synthetic dataset is constructed.",
+    "abstractJa": "モバイルセンシング技術の普及に伴い、様々な分野で膨大な量の時系列データが生成・蓄積されており、多くの実世界応用を支えている。この状況において、時系列異常検知は実用上重要であり、時系列データ内の正常サンプル分布から逸脱するサンプルを特定することを目指している。既存のアプローチは一般に、すべての時系列データが中央の1か所で利用可能であることを前提としている。しかし、多様なエッジデバイスの展開により、時系列データの分散収集が進んでいる。分散した時系列データと集中型の異常検知アルゴリズムのギャップを埋め、高まるプライバシー懸念に対応するため、我々はPeFAD（Parameter-efficient Federated Anomaly Detection）というパラメータ効率的連合異常検知フレームワークを提案する。PeFADは、クロスモダリティ知識転移能力の恩恵を受けるために、初めて事前学習済み言語モデル（PLM）をクライアントのローカルモデルの主体として採用する。通信オーバーヘッドとローカルモデルの適応コストを削減するため、クライアントが小規模なパラメータのみを微調整して更新のためにサーバーへ送信するパラメータ効率的連合学習モジュールを提案する。PeFADはまた、学習中に見落とされた異常の影響を緩和するため、新しい異常駆動マスク選択戦略を利用する。さらに、クライアント間のデータ異質性問題に対処するため、全クライアントで共有されるプライバシー保護型の合成データセット上での知識蒸留操作も提案している。4つの実データセットで広範な評価を実施した結果、PeFADは既存の最先端ベースラインを最大28.74%上回った。",
+    "nextReads": [
+      {
+        "label": "One Fits All: Power General Time Series Analysis by Pretrained LM (2023)",
+        "id": "2302.11939"
+      },
+      {
+        "label": "FedAnomaly / Federated Learning for Time Series Anomaly Detection: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2021)",
+        "id": "2110.02642"
+      }
+    ]
+  },
+  "2406.02263v1": {
+    "titleJa": "M3DM-NR：マルチモーダルデノイジングによるRGB-3D耐ノイズ工業異常検知",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "外観検査・異常セグメンテーション",
+    "taskEn": "Industrial Anomaly Detection & Segmentation",
+    "proposedMethod": "M3DM-NR",
+    "datasets": [],
+    "what": "学習データに異常ノイズが混入し得る実環境を想定し、CLIPの強力なマルチモーダル識別能力を活用してRGB画像と3D点群の双方からノイズを除去しつつ異常検知・セグメンテーションを行う3段階フレームワークM3DM-NRを提案している。",
+    "whatEn": "Proposes M3DM-NR, a three-stage framework leveraging CLIP for noise-resistant RGB-3D multimodal industrial anomaly detection and segmentation when training datasets are contaminated with noisy samples.",
+    "novel": "著者らは、これまで十分に扱われてこなかった「ノイズを含むRGB-3Dマルチモーダル異常検知」に初めて本格的に取り組み、疑わしい参照領域の抽出、画像・点群・テキストを用いたモーダル内比較とマルチスケール集約によるデノイジング、および耐ノイズ型コアセット選択を統合した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in addressing noisy RGB-3D multimodal industrial anomaly detection by combining suspected reference selection, multimodal (image, point cloud, text) denoising via intra-modal comparison and multi-scale aggregation, and noise-discriminative coreset selection.",
+    "method": "Stage-Iでマルチモーダル特徴から正常参照サンプルと疑わしい異常マップを抽出し、Stage-IIで画像・点群・テキスト情報を用いたモーダル内比較とマルチスケール集約により学習サンプルをデノイジングし、Stage-IIIで点特徴整列・教師なし特徴融合・耐ノイズコアセット選択・決定層融合により異常検知とセグメンテーションを行う。",
+    "methodEn": "Stage-I filters normal references and computes suspected anomaly maps; Stage-II denoises training samples using image, point cloud, and text via intra-modal comparison and multi-scale aggregation; Stage-III performs point feature alignment, unsupervised feature fusion, noise-discriminative coreset selection, and decision layer fusion.",
+    "validation": "広範な実験により、3D-RGBマルチモーダル耐ノイズ異常検知においてM3DM-NRが既存の最先端手法を上回ることを実証したと報告している（具体的なデータセット名や数値指標はアブストラクトに記載なし）。",
+    "validationEn": "Reports through extensive experiments that M3DM-NR outperforms state-of-the-art methods in 3D-RGB multimodal noisy anomaly detection (specific dataset names and numerical scores are not provided in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。3段階パイプラインの計算コストや、混入ノイズ率の上限に関する検証詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, computational overhead of the three-stage pipeline, or sensitivity across different training noise ratios.",
+    "abstractJa": "既存の産業用異常検知手法は、主に損傷や汚染のない純粋なRGB画像を用いた教師なし学習に焦点を当てている。しかし、実際のシナリオではRGBデータと3Dデータの双方が異常検知にとって極めて重要であり、データセットが完全にクリーンであることは稀である。上記の課題に対処するため、本論文では初めてRGB-3Dマルチモーダル耐ノイズ異常検知を深く掘り下げ、CLIPの強力なマルチモーダル識別能力を活用した新しい耐ノイズ型M3DM-NRフレームワークを提案する。M3DM-NRは3つの段階で構成される。Stage-Iでは、初期特徴抽出（Initial Feature Extraction）によって抽出されたマルチモーダル特徴を用いて学習データセットから少数の正常サンプルを選別するSuspected References Selectionモジュールと、参照として異常領域に焦点を当てるための疑わしい異常マップを生成するSuspected Anomaly Map Computationモジュールを導入する。Stage-IIでは、参照サンプルの疑わしい異常マップを参照として用い、画像、点群、およびテキスト情報を入力として、モーダル内比較（intra-modal comparison）とマルチスケール集約演算を通じて学習サンプルのデノイジングを達成する。最後にStage-IIIでは、Point Feature Alignment、Unsupervised Feature Fusion、Noise Discriminative Coreset Selection、およびDecision Layer Fusionモジュールを提案して学習データセットのパターンを学習し、ノイズをフィルタリングしながら異常検知およびセグメンテーションを可能にする。広範な実験により、M3DM-NRが3D-RGBマルチモーダル耐ノイズ異常検知において最先端手法を上回ることが示された。",
+    "nextReads": [
+      {
+        "label": "Multimodal Industrial Anomaly Detection via Hybrid Fusion (M3DM) (2023)",
+        "id": "2303.00601"
+      },
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (PatchCore) (2021)",
+        "id": "2106.08265"
+      },
+      {
+        "label": "SoftPatch: Unsupervised Anomaly Detection with Noisy Data (2022)",
+        "id": "2210.07508"
+      }
+    ]
+  },
+  "2406.02233v2": {
+    "titleJa": "潜在特徴再構成によるボコーダ認識における分布外検知に向けて",
+    "domain": "acoustic",
+    "setting": "supervised",
+    "task": "ディープフェイク追跡・分布外検知",
+    "taskEn": "Vocoder Recognition & OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "合成音声によるなりすまし脅威に対処するディープフェイクアルゴリズム（ボコーダ）認識において、事前学習済みWavLMの音響特徴をクラス別デコーダで潜在特徴再構成することにより未知の分布外（OOD）ボコーダを検知する手法を提案している。",
+    "whatEn": "Proposes a latent feature reconstruction approach for OOD detection in vocoder recognition (deepfake algorithm attribution) by reconstructing pre-trained WavLM acoustic features with class-specific decoders.",
+    "novel": "著者らは、閾値境界付近のサンプルで精度が低下しやすい確率スコアやクラス間距離に基づく既存OOD手法に対し、既知ボコーダクラス固有のデコーダによる再構成可否、および対照学習と補助分類器による再構成特徴の識別性強化を組み合わせた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in applying class-specific autoencoder reconstruction over WavLM acoustic features for vocoder OOD detection, constrained by contrastive learning and an auxiliary classifier to enhance reconstruction discriminability.",
+    "method": "事前学習済みWavLMモデルから抽出した音響特徴をオートエンコーダで圧縮し、各ボコーダクラスに対応するデコーダでのみ適切に再構成されるように学習する。さらに再構成特徴に対照学習と補助分類器を課し、どのデコーダも十分に再構成できない入力をOODサンプルとして判定する。",
+    "methodEn": "Extracts acoustic features from a pre-trained WavLM model and trains class-specific decoders under contrastive and auxiliary classification constraints so each decoder reconstructs only its assigned vocoder class; inputs poorly reconstructed by all decoders are flagged as OOD.",
+    "validation": "評価データセットにおいてベースラインシステムを相対マージンで10%上回る性能を示し、アブレーション実験により対照学習制約と補助分類器の双方の有効性を確認したと報告している（具体的なデータセット名や指標名は記載なし）。",
+    "validationEn": "Outperforms baseline systems by a relative margin of 10% on the evaluation dataset, with ablation studies confirming the contribution of both the contrastive constraint and the auxiliary classifier (dataset name and metric name are not stated in the abstract).",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、既知のボコーダクラスごとにデコーダを保持する設計であるため、認識対象クラス数の増加に伴うモデル拡張性についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; scalability of maintaining a dedicated decoder per known vocoder class as the number of ID classes grows is not discussed.",
+    "abstractJa": "合成音声の進歩はなりすましの脅威を増大させており、ディープフェイクアルゴリズム認識の開発が極めて重要になっている。その重要な側面の1つが分布外（OOD）検知であり、ディープフェイクアルゴリズム認識における重要な役割から注目を集めている。しかし、ディープフェイクアルゴリズム認識におけるOOD検知の現行アプローチの多くは確率スコアや分類距離に依存しており、閾値の境界付近にあるサンプルの精度に限界をもたらす可能性がある。本研究では、事前学習済みWavLMモデルから抽出された音響特徴を圧縮・再構成するためにオートエンコーダアーキテクチャを採用した、再構成ベースの検知アプローチを提案する。特定のボコーダクラスに属する各音響特徴は、対応するデコーダによってのみ適切に再構成される。いずれのデコーダも特徴を十分に再構成できない場合、そのサンプルはOODサンプルとして分類される。各デコーダによって再構成される特徴の識別性を高めるため、対照学習と補助分類器を組み込んで再構成特徴をさらに制約する。実験により、提案アプローチが評価データセットにおいてベースラインシステムを相対マージンで10%上回ることが実証された。アブレーション研究により、提案アプローチにおける対照制約と補助分類器の双方の有効性がさらに検証された。",
+    "nextReads": [
+      {
+        "label": "WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing (2021)",
+        "id": "2110.13900"
+      },
+      {
+        "label": "Vocoder Identification / Source Tracing for Audio Deepfakes (2023)",
+        "id": null
+      },
+      {
+        "label": "Reconstruction-Based Out-of-Distribution Detection with Autoencoders (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2406.02636v1": {
+    "titleJa": "自己教師あり学習とフューショット学習によるIoT環境におけるネットワーク侵入検知の強化",
+    "domain": "structured",
+    "setting": "few_shot",
+    "task": "ネットワーク侵入検知",
+    "taskEn": "Network Intrusion Detection",
+    "proposedMethod": "Deep Infomax + Prototypical Network + Random Forest",
+    "datasets": [
+      "MaleVis",
+      "WSN-DS"
+    ],
+    "what": "ラベル付きデータが乏しくクラス不均衡が激しいIoTネットワークの侵入検知において、新しい攻撃や希少な攻撃クラスを検出するため、自己教師あり学習（SSL）、フューショット学習（FSL）、およびランダムフォレスト（RF）を統合した手法を提案している。",
+    "whatEn": "Proposes an IoT network intrusion detection approach integrating self-supervised learning (Deep Infomax), few-shot learning (prototypical networks), and a Random Forest classifier to detect rare and underrepresented cyber-attack classes.",
+    "novel": "著者らは、Deep Infomaxによる自己教師あり特徴抽出、プロトティピカルネットワークによる識別的埋め込み生成、およびランダムフォレストによるマルウェア・攻撃分類を統合し、少量かつ不均衡なデータからの検知性能を高めた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining Deep Infomax self-supervised feature extraction, prototypical network embedding, and Random Forest classification to handle limited and imbalanced IoT intrusion data.",
+    "method": "まずDeep Infomaxモデルを学習してデータセットから主要特徴を抽出し、その特徴をプロトティピカルネットワーク（prototypical network）に入力して識別性の高い埋め込みを生成した上で、ランダムフォレスト（RF）分類器を用いてIoTネットワークにおける多様な攻撃やマルウェアを検知・分類する。",
+    "methodEn": "Trains a Deep Infomax model to extract key features, feeds them into a prototypical network to obtain discriminative embeddings, and applies a Random Forest classifier to detect and classify malware and IoT attacks.",
+    "validation": "MaleVisおよびWSN-DSの2つのデータセットで評価し、それぞれ正解率98.60%・99.56%、Precision 98.79%・99.56%、Recall 98.60%・99.56%、F1スコア98.63%・99.56%を達成したと報告している。",
+    "validationEn": "Evaluated on MaleVis and WSN-DS datasets, achieving accuracies of 98.60% and 99.56%, precisions of 98.79% and 99.56%, recalls of 98.60% and 99.56%, and F1-scores of 98.63% and 99.56%, respectively.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。評価に用いたMaleVis（マルウェア画像系）とWSN-DSでのフューショット設定の詳細（shot数や未知クラスの分割方法）はアブストラクトには明記されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, nor does it detail the exact few-shot split or shot counts used on MaleVis and WSN-DS.",
+    "abstractJa": "モノのインターネット（IoT）は、日常の物体に知性を組み込み、それらの間で高度な接続性を可能にする画期的な技術として導入されている。IoTネットワークが成長・拡大するにつれて、サイバーセキュリティ攻撃を受けやすくなっている。現在のIoT向け侵入検知システムにおける重大な課題の1つは、特に新しく希少な種類のサイバー攻撃に対して、ラベル付きデータが乏しく不均衡なデータセットを扱うことである。既存の文献では、こうした少数派の攻撃クラスを検知できないことが多い。本論文では、これらの課題に対処するために設計された新しい侵入検知アプローチを紹介する。自己教師あり学習（SSL）、フューショット学習（FSL）、およびランダムフォレスト（RF）を統合することで、提案アプローチは限られた不均衡データからの学習に優れ、検知能力を向上させる。本アプローチはまず、データセットから主要な特徴を抽出するために学習されたDeep Infomaxモデルから始まる。次に、これらの特徴をプロトティピカルネットワーク（prototypical network）に入力して識別的な埋め込みを生成する。続いて、IoTネットワークで頻繁に観測される一連の攻撃を含む潜在的なマルウェアを検知・分類するためにRF分類器が採用される。提案アプローチはMaleVisおよびWSN-DSという2つの異なるデータセットで評価され、それぞれ正解率98.60%および99.56%、Precision 98.79%および99.56%、Recall 98.60%および99.56%、F1スコア98.63%および99.56%という優れた性能を示した。",
+    "nextReads": [
+      {
+        "label": "Learning Deep Representations by Mutual Information Estimation and Maximization (Deep InfoMax) (2018)",
+        "id": "1808.06670"
+      },
+      {
+        "label": "Prototypical Networks for Few-shot Learning (2017)",
+        "id": "1703.05175"
+      },
+      {
+        "label": "WSN-DS: A Dataset for Intrusion Detection Systems in Wireless Sensor Networks (2016)",
+        "id": null
+      }
+    ]
+  }
+}

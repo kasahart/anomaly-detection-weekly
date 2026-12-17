@@ -1,0 +1,280 @@
+{
+  "2503.00670v1": {
+    "titleJa": "映像におけるフューショット異常検知のためのTransformerベース自己文脈認識予測",
+    "domain": "video",
+    "setting": "few_shot",
+    "task": "映像異常検知",
+    "taskEn": "Video Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "映像ごとに異常の種類が異なる問題に対し、対象映像の冒頭数フレーム（少数の正常フレーム）のみを用いて入力特徴自身の自己文脈（self-context）に注意を払いつつ次フレームの正常特徴を予測する一クラス・フューショット型Transformer映像異常検知手法を提案する研究である。",
+    "whatEn": "This paper proposes a one-class few-shot Transformer approach for video anomaly detection that trains on the first few non-anomalous frames of a target video under learned self-context attention to predict subsequent normal frame features.",
+    "novel": "著者らは、別映像の大量正常データに頼らず対象映像自身の冒頭数フレームという少数の正常サンプルから、入力特徴から学習される自己文脈への注意機構を介して映像固有のTransformerを訓練し、フレーム予測誤差で異常を検知する点を貢献としている。",
+    "novelEn": "The authors frame their contribution as a video-specific one-class few-shot Transformer trained on just the first few non-anomalous frames using self-context attention learned from the input features themselves.",
+    "method": "各映像の冒頭数枚の連続正常フレームの特徴を用いて、入力特徴自体から学習した自己文脈の注意の下で次フレームの正常特徴を予測するよう映像固有のTransformerを訓練し、推論時は直前数フレームからの予測特徴と実特徴との差分から異常を判定する。",
+    "methodEn": "Features from the first few consecutive normal frames train a video-specific Transformer with self-context attention to predict the next frame's normal features; at inference, prediction discrepancies flag anomalous frames.",
+    "validation": "複数の標準データセットにおける定性的・定量的結果を通じて最先端手法に対する有効性を実証し、導入した自己文脈の正の効果も検証したと報告している。",
+    "validationEn": "Qualitative and quantitative results on standard video anomaly benchmarks are reported to demonstrate competitive effectiveness against SOTA baselines and confirm the positive effect of self-context.",
+    "discussion": "対象映像の冒頭数フレームが必ず正常であるという前提条件、具体的な使用データセット名・数値（AUC等）、および映像ごとの個別訓練に要する遅延はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "The assumption that initial frames are anomaly-free, specific dataset names and AUC figures, and per-video adaptation runtime are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "映像における異常検知は、異なる映像において異常の種類が異なるため困難なタスクである。したがって、映像異常検知への有望なアプローチの1つは、手元の映像の非異常（正常）な性質を学習することである。この目的に向けて、我々は自己文脈を認識する（self-context aware）、映像内の異常検知のためのワン・クラス・フューショット学習駆動型Transformerベースアプローチを提案する。映像内の最初の連続した数フレームの非異常フレームからの特徴量を用いて、後続フレームの非異常特徴を予測するようTransformerを訓練する。これは入力特徴自体から学習された自己文脈の注意（attention）の下で行われる。学習後、直前の数フレームが与えられると、この映像固有のTransformerを用いて予測された特徴と実際の特徴を比較することで、あるフレームが異常であるか否かを推論する。異なる標準データセット上での定性的および定量的結果を通じて、最先端手法に対する提案手法の有効性を実証している。また、我々のアプローチで用いられた自己文脈の正の効果についても調査している。",
+    "nextReads": [
+      {
+        "label": "Future Frame Prediction for Anomaly Detection -- A New Baseline (2018)",
+        "id": null
+      },
+      {
+        "label": "Few-Shot Scene-Adaptive Anomaly Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Video Anomaly Detection with Spatio-Temporal Transformers (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2503.00615v1": {
+    "titleJa": "xIDS-EnsembleGuard：説明可能なアンサンブル学習ベース侵入検知システム",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "説明可能侵入検知",
+    "taskEn": "Explainable Intrusion Detection",
+    "proposedMethod": "EnsembleGuard",
+    "datasets": [
+      "UNSW-NB15",
+      "NSL-KDD",
+      "CIC-IDS-2017"
+    ],
+    "what": "ネットワーク侵入検知における予測バイアス、説明可能性の欠如、過学習リスクを緩和するため、複数の木構造モデルとLSTM・GRU深層学習モデルの出力をモデル蒸留によって説明可能なメタモデルへ統合する侵入検知システムEnsembleGuardを提案する研究である。",
+    "whatEn": "This paper proposes EnsembleGuard, an explainable Intrusion Detection System (xIDS) that combines predictions from tree-based models (LightGBM, GBM, Bagging, XGBoost, CatBoost) and deep sequence models (LSTM, GRU) into an interpretable meta-model via model distillation.",
+    "novel": "著者らは、木構造ベースの勾配ブースティング系モデル群と深層学習モデル（LSTM、GRU）という異種モデル群の予測出力をモデル蒸留によって統合し、解釈可能かつ説明可能で信頼性の高いメタモデルを構築した点を独自性として主張している。",
+    "novelEn": "The authors claim uniqueness in fusing heterogeneous tree-based ensembles and deep learning models (LSTM, GRU) through model distillation to produce an interpretable, explainable, and balanced meta-model.",
+    "method": "LightGBM、GBM、Bagging、XGBoost、CatBoostといった木構造ベースモデルとLSTM、GRUの深層学習モデルの予測出力を集約し、モデル蒸留を通じて解釈可能・説明可能なメタモデルを構築して多様なネットワーク攻撃を検知する（EnsembleGuard）。",
+    "methodEn": "EnsembleGuard aggregates predictions from LightGBM, GBM, Bagging, XGBoost, CatBoost, LSTM, and GRU, and uses model distillation to train an interpretable and explainable meta-model.",
+    "validation": "UNSW-NB15、NSL-KDD、CIC-IDS-2017の3つの著名データセットで多様な攻撃シナリオに対する信頼性を評価し、単体の木構造モデルや他の比較手法を上回ったと報告している。",
+    "validationEn": "Evaluated on UNSW-NB15, NSL-KDD, and CIC-IDS-2017 across diverse attack scenarios, EnsembleGuard is reported to outperform standalone tree-based models and comparative baselines.",
+    "discussion": "蒸留後メタモデルの具体的な構造や説明可能性の評価手法・ユーザー評価、および定量的数値指標（精度やF1スコア）はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "The specific distilled meta-model architecture, quantitative accuracy/F1 metrics, and formal explainability evaluations are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "本論文では、高度な説明可能侵入検知システム（xIDS）を設計することにより、ネットワーク内の悪意ある攻撃を検知する課題への対処に焦点を当てる。既存の機械学習および深層学習アプローチには、予測における潜在的バイアス、解釈可能性の欠如、および訓練データへの過学習リスクといった目に見えない限界がある。これらの問題は、ステークホルダー間での有用性、透明性への疑念、および信頼の低下を招き得る。これらの課題を克服するため、我々は「EnsembleGuard」と呼ばれるアンサンブル学習技術を提案する。このアプローチは、バランスを保ち信頼できる結果を達成するために、木構造ベース手法（LightGBM、GBM、Bagging、XGBoost、CatBoost）およびLSTM（長短期記憶）やGRU（ゲート付き回帰型ユニット）などの深層学習モデルを含む複数モデルの予測出力を使用する。我々の研究は、木構造ベースモデルと深層学習モデルの双方を組み合わせて、モデル蒸留を通じて解釈可能かつ説明可能なメタモデルを設計する点で独自性がある。すべての個別モデルの予測を考慮することで、メタモデルは主要な課題に効果的に対処し、説明可能で信頼性の高い結果の双方を保証する。我々はUNSW-NB15、NSL-KDD、およびCIC-IDS-2017を含む著名なデータセットを用いてモデルを評価し、様々な種類の攻撃に対する信頼性を検証した。分析の結果、我々のモデルは異なる攻撃シナリオにおいて木構造ベースモデルおよび他の比較アプローチの双方を上回ることが判明した。",
+    "nextReads": [
+      {
+        "label": "A Comprehensive Comparative Study of Individual ML Models and Ensemble Strategies for NIDS (2024)",
+        "id": "2410.15597v1"
+      },
+      {
+        "label": "Distilling the Knowledge in a Neural Network (2015)",
+        "id": null
+      },
+      {
+        "label": "Explainable Intrusion Detection Systems: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2503.00476v1": {
+    "titleJa": "G-OSR：グラフオープンセット認識のための包括的ベンチマーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "グラフオープンセット認識ベンチマーク",
+    "taskEn": "Graph Open-Set Benchmark",
+    "proposedMethod": "G-OSR",
+    "datasets": [
+      "G-OSR"
+    ],
+    "what": "実世界のオープンセット環境で未知クラスに直面するGNNの信頼性評価に向けて、グラフ分布外検知（GOODD）、グラフオープンセット認識（GOSR）、グラフ異常検知（GAD）などの手法をノードレベル・グラフレベル双方で標準比較できる包括的ベンチマークG-OSRを構築・評価した研究である。",
+    "whatEn": "This paper introduces G-OSR, a comprehensive benchmark covering node- and graph-level tasks across multiple domains to evaluate and compare traditional, Graph OOD Detection (GOODD), Graph Open-Set Recognition (GOSR), and Graph Anomaly Detection (GAD) methods.",
+    "novel": "著者らは、これまで互いに独立に発展し標準化された比較基盤が不足していた伝統的手法・GOODD・GOSR・GADの相互関連性とGOSRへの適用可能性を、ノード・グラフ両レベルの横断的ベンチマークG-OSRとして初めて体系的に検証・公開した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as bridging previously isolated GOODD, GOSR, and GAD lines of research within G-OSR, enabling standardized node- and graph-level comparisons of effectiveness and efficiency.",
+    "method": "複数領域のデータセットを用いてノードレベルおよびグラフレベルのタスクを整備し、従来手法、グラフ分布外検知（GOODD）、グラフオープンセット認識（GOSR）、およびグラフ異常検知（GAD）手法の有効性と効率性を統一基準で比較評価する（G-OSR）。",
+    "methodEn": "G-OSR standardizes node- and graph-level evaluation across multi-domain datasets to systematically benchmark effectiveness and computational efficiency across traditional, GOODD, GOSR, and GAD approaches.",
+    "validation": "多様なアプローチの体系的解析を実施し、現行GOSR手法の汎化性および限界に関する重要な知見とコミュニティ向けベンチマーク資源を提供したと報告している。",
+    "validationEn": "Systematic evaluations across diverse approaches are reported to reveal key insights into the generalizability and limitations of current GOSR methods.",
+    "discussion": "ベンチマーク対象となった具体的な既存データセットや各アルゴリズム間の詳細な数値結果の要約はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific constituent datasets and quantitative leaderboard highlights are omitted from the abstract, which does not explicitly state limitations.",
+    "abstractJa": "グラフニューラルネットワーク（GNN）は機械学習において大きな成功を収めており、ソーシャルネットワーク、バイオインフォマティクス、知識グラフなどの分野で広く応用されている。大半の研究は理想的なクローズドセット環境を前提としている。しかし、実世界のオープンセット環境では、グラフ学習モデルは未知クラスに起因する頑健性と信頼性の課題に直面する。これは、実践的シナリオにおける効果的なGNN応用を確保するためにグラフオープンセット認識（GOSR）手法の必要性を浮き彫りにしている。GOSRの研究は初期段階にあり、多様なタスクとデータセットにまたがって手法を評価するための包括的ベンチマークが不足している。さらに、従来手法、グラフ分布外検知（GOODD）、GOSR、およびグラフ異常検知（GAD）はほとんど孤立して発展しており、それらの相互関連性やGOSRへの応用可能性の探求はほとんど行われていない。これらのギャップを埋めるため、我々は複数領域のデータセットを用いてノードレベルおよびグラフレベルの双方でGOSR手法を評価する包括的ベンチマークであるG-OSRを導入し、従来手法、GOODD、GOSR、およびGAD手法にわたる有効性と効率性の公平かつ標準化された比較を保証する。得られた結果は、現在のGOSR手法の汎化性と限界に関する重要な洞察を提供し、多様なアプローチの体系的分析を通じてこの分野の研究を推進するための貴重なリソースを提供する。",
+    "nextReads": [
+      {
+        "label": "LEGO-Learn: Label-Efficient Graph Open-Set Learning (2024)",
+        "id": "2410.16386v2"
+      },
+      {
+        "label": "GOOD: A Graph Out-of-Distribution Benchmark (2022)",
+        "id": null
+      },
+      {
+        "label": "BOND: Benchmarking Unsupervised Outlier Node Detection on Static Attributed Graphs (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2503.00358v1": {
+    "titleJa": "CRUPL：スマートグリッドにおける一貫性正則化と不確実性認識擬似ラベリングによる半教師ありサイバー攻撃検知",
+    "domain": "timeseries",
+    "setting": "semi_supervised",
+    "task": "スマートグリッド攻撃検知",
+    "taskEn": "Smart Grid Attack Detection",
+    "proposedMethod": "CRUPL",
+    "datasets": [],
+    "what": "既知の攻撃ラベルだけでは新型サイバー攻撃を捉えきれないスマートグリッドにおいて、ラベル付き・ラベルなし双方の計測データを活用し、一貫性正則化とモデル不確実性を考慮したカリキュラム擬似ラベリングで攻撃クラスと異常逸脱を検知する半教師あり手法CRUPLを提案する研究である。",
+    "whatEn": "This paper proposes CRUPL, a semi-supervised smart grid cyber-attack detection method that leverages both labeled and unlabeled measurement data using consistency regularization and uncertainty-aware curriculum pseudo-labeling.",
+    "novel": "著者らは、ラベル付き・ラベルなし計測データの併用のもとで一貫性正則化と擬似ラベリングを組み合わせ、さらにモデル不確実性を捉えるカリキュラム学習によって擬似ラベリング品質を高め未知サンプル存在下での偽陽性を抑えた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating consistency regularization with uncertainty-aware curriculum pseudo-labeling over labeled and unlabeled grid measurements to boost accuracy and reduce false positives under unknown attacks.",
+    "method": "ラベル付きおよびラベルなし計測データの双方を用い、期待される正常挙動からの逸脱と攻撃クラスを識別するための一貫性正則化、およびモデルの不確実性を捕捉しながら段階的に学習を進めるカリキュラム学習型擬似ラベリングを実装する（CRUPL）。",
+    "methodEn": "CRUPL applies consistency regularization alongside uncertainty-aware curriculum pseudo-labeling across labeled and unlabeled smart-grid measurements to detect deviations and classify attack types.",
+    "validation": "公開データセット上で実装・評価し、未知サンプルが存在する環境下で検知精度を99%まで向上させるとともに偽陽性を大幅に削減したと報告している。",
+    "validationEn": "Implemented on publicly available datasets, CRUPL is reported to achieve 99% detection accuracy in the presence of unknown samples while significantly reducing false positives.",
+    "discussion": "使用された具体的な公開スマートグリッドデータセット名やラベル比率、攻撃種別ごとの再現率、および電力系統の物理制約との整合性についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific public dataset names, labeled-to-unlabeled ratios, per-attack recall, and power-flow constraint considerations are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "現代の電力網はデジタル技術および自動化システムと統合されている。デジタル技術の導入により、スマートグリッドはサイバー攻撃に対して脆弱になっている。スマートグリッドへのサイバー攻撃はデータの完全性を損ない、電力供給の信頼性を脅かし得る。従来の侵入検知システムは、潜在的脅威の一部しか網羅しない可能性のあるラベル付き訓練データへの依存のため、新規かつ高度な攻撃を効果的に検知する上で困難を抱えている。本研究は、ラベル付きおよびラベルなしの計測データを活用することにより、スマートグリッドにおけるサイバー攻撃検知のための半教師あり手法を提案する。期待される挙動からの逸脱を特定し攻撃クラスを予測するため、一貫性正則化および擬似ラベリングを実装する。我々はモデルの不確実性を捕捉しながら擬似ラベリング性能を向上させるためにカリキュラム学習アプローチを採用する。公開データセット上に実装することで、異なる種類のサイバー攻撃を検知し偽陽性を最小化する上で提案手法が効率的であることを実証する。本手法は、未知サンプルが存在する状況で検知精度を99%へと向上させ偽陽性を大幅に削減することにより、有望な解決策を提示している。",
+    "nextReads": [
+      {
+        "label": "FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence (2020)",
+        "id": null
+      },
+      {
+        "label": "Advancing Cyber-Attack Detection in Power Systems: A Comparative Study of ML and GNN Approaches (2024)",
+        "id": "2411.02248v1"
+      },
+      {
+        "label": "Unmasking Stealthy Attacks on Nonlinear DAE Models of Power Grids (2025)",
+        "id": "2502.21146v1"
+      }
+    ]
+  },
+  "2503.00348v1": {
+    "titleJa": "SHAZAM：ハザード検知およびマッピングのための自己教師あり変化監視",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "衛星画像災害・変化検知",
+    "taskEn": "Hazard & Change Detection",
+    "proposedMethod": "SHAZAM",
+    "datasets": [],
+    "what": "高価なラベル付きデータや季節変動に悩まされがちな衛星観測による環境ハザード監視に向けて、年間任意日の期待画像を生成する軽量条件付きUNet（473Kパラメータ）と修正構造類似度および季節閾値でハザード検知・マッピングを行う自己教師あり手法SHAZAMを提案する研究である。",
+    "whatEn": "This work introduces SHAZAM, a 473K-parameter self-supervised satellite change monitoring system using a lightweight conditional UNet to synthesize seasonal expected ROI images, modified SSIM for hazard maps, and a theoretically grounded seasonal threshold.",
+    "novel": "著者らは、年内の任意日付に対する正常な季節変化画像を生成する473Kパラメータの軽量条件付きUNetと、データセット固有の閾値調整を不要にする理論的季節閾値、ならびに背景抑制と即時・漸進的双方のハザード強調を両立する修正構造類似度を新規性として主張している。",
+    "novelEn": "The authors claim novelty in modeling normal seasonal cycles directly via a 473K-parameter conditional UNet, computing pixel hazard maps with modified SSIM, and eliminating dataset-specific tuning via a theoretical seasonal threshold.",
+    "method": "年間任意日における関心領域（ROI）の期待正常画像を軽量条件付きUNetで生成して季節変動を直接モデル化し、生成画像と実衛星観測を修正構造類似度で比較して領域異常スコアと画素レベルハザードマップを算出し、理論的季節閾値で判定する（SHAZAM）。",
+    "methodEn": "SHAZAM uses a lightweight conditional UNet to generate expected seasonal images for any day of the year, compares them against real satellite observations via modified SSIM for anomaly maps, and applies a theoretical seasonal threshold.",
+    "validation": "山火事、焼損地域、異常降雪、洪水、干ばつ、藻類ブルーム、森林伐採を含む4つの多様なデータセットで評価し、473Kパラメータのみを用いながら既存手法比でF1スコアを0.066〜0.234向上させたと報告している。",
+    "validationEn": "Evaluated on four diverse datasets spanning wildfires, floods, droughts, unseasonal snow, algal blooms, and deforestation, SHAZAM achieves 0.066 to 0.234 F1 gains over existing methods using only 473K parameters.",
+    "discussion": "使用した4つの衛星データセットや衛星センサー（Sentinel-2、Landsat等）の具体名、および長期間の雲被覆により期待画像との比較機会が制限される場合の挙動についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific dataset names, satellite sensor platforms, and behavior under prolonged cloud cover are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "気候変動による環境ハザードの発生頻度増加は、効果的な監視システムの緊急の必要性を浮き彫りにしている。既存アプローチは高価なラベル付きデータセットに依存するか、季節変動に苦戦するか、あるいは確認のために複数回の観測を要する（これが検知を遅延させる）かのいずれかである。これらの課題に対処するため、本研究ではハザード検知およびマッピングのための自己教師あり変化監視手法であるSHAZAMを提示する。SHAZAMは軽量な条件付きUNetを用いて年間任意の日の関心領域（ROI）の期待画像を生成し、正常な季節変化の直接的モデリングと潜在的ハザードの識別を可能にする。修正された構造類似度尺度が生成画像と実際の衛星観測を比較して領域レベルの異常スコアとピクセルレベルのハザードマップを算出する。さらに、理論的根拠に基づく季節的閾値により、データセット固有の最適化の必要性を排除している。山火事（ブッシュファイア）、焼損地域、異常・季節外の積雪、洪水、干ばつ、藻類ブルーム、および森林伐採を含む4つの多様なデータセットで評価した結果、SHAZAMはわずか473Kパラメータしか使用しないにもかかわらず、既存手法に対してF1スコアで0.066から0.234の改善を達成した。これは主により効果的なハザード検知（高い再現率）によって達成された。SHAZAMはより高い空間解像度、および即時的ハザードと漸進的ハザードの双方を強調しつつ背景特徴を抑制する改善された能力を通じて優れたマッピング能力を実証した。SHAZAMは異なる地理的地域および多様なハザードにわたるハザード検知とマッピングのための効果的かつ汎化可能なソリューションとして確立された。Pythonコードは https://github.com/WiseGamgee/SHAZAM で公開されている。",
+    "nextReads": [
+      {
+        "label": "Multi-temporal Satellite Image Change Detection Using Deep Learning: A Survey (2022)",
+        "id": null
+      },
+      {
+        "label": "Self-Supervised Change Detection in Remote Sensing Images (2023)",
+        "id": null
+      },
+      {
+        "label": "U-Net: Convolutional Networks for Biomedical Image Segmentation (2015)",
+        "id": null
+      }
+    ]
+  },
+  "2503.00325v2": {
+    "titleJa": "CADRef：クラス認識型分離相対特徴の活用による頑健な分布外検知",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": "CADRef",
+    "datasets": [],
+    "what": "事後（post-hoc）分布外検知においてロジットベース手法が特徴自体に含まれる重要情報を見落としがちな課題に対し、クラス平均特徴との誤差に基づくCARefと、相対特徴とモデル重みの符号整合性で特徴を分離活用するCADRefを提案する研究である。",
+    "whatEn": "This paper proposes CARef and CADRef for post-hoc Out-of-Distribution (OOD) detection, leveraging errors between sample features and class-aware average features, and decoupling features according to sign alignment with model weights.",
+    "novel": "著者らは、特徴シェーピング主体の既存事後OOD手法が見過ごしていた特徴そのもののクラス別相対誤差情報（CARef）に着目し、さらに相対特徴とモデル重みの符号が一致するか否かで特徴を分離して識別力を高めるCADRefを新規性として主張している。",
+    "novelEn": "The authors claim novelty in introducing class-aware relative feature errors (CARef) and decoupling relative features based on sign alignment with corresponding model weights (CADRef) to boost post-hoc OOD separability.",
+    "method": "サンプル特徴とクラス認識平均特徴との誤差を識別基準とするCARefを定式化し、さらにその相対特徴と対応モデル重みとの符号整合性に基づいてサンプル特徴を分離して扱うことでOOD識別力を高める（CADRef）。",
+    "methodEn": "CARef scores samples using the error between sample features and class-aware mean features, and CADRef further decouples these relative features according to sign alignment with model weights.",
+    "validation": "複数データセット・複数モデルでの広範な実験において、CARefとCADRefが最先端手法比でAUROCをそれぞれ2.82%および3.27%上回り、FPR95を4.03%および6.32%改善したと報告している。",
+    "validationEn": "Across multiple datasets and backbones, CARef and CADRef are reported to outperform the best baseline by 2.82% and 3.27% in AUROC and improve FPR95 by 4.03% and 6.32%, respectively.",
+    "discussion": "評価に使用された具体的なデータセット名（ImageNetやCIFAR等）およびバックボーンモデル名、ならびに線形分類ヘッドの重みへのアクセス前提についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific benchmark datasets, model backbones, and requirements on accessing final linear layer weights and training class means are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "深層ニューラルネットワーク（DNN）は分布外（OOD）サンプルを扱う際の過信が広く批判されており、実世界環境におけるDNNの安全な展開を保証するための効果的なOOD検知の重要性が強調されている。既存の事後（post-hoc）OOD検知手法は主にサンプル特徴を再形成することでロジットベースのアプローチの識別力を強化しているが、特徴自体に内在する重要な情報を見落としがちである。本論文では、サンプルの特徴とそのクラス認識平均特徴との間の誤差を識別基準として利用するClass-Aware Relative Feature-based手法（CARef）を提案する。このアプローチをさらに洗練させるため、相対特徴と対応するモデル重みの間の符号の整合性に基づいてサンプル特徴を分離し、CARefの識別能力を高めるClass-Aware Decoupled Relative Feature-based手法（CADRef）を導入する。複数のデータセットおよびモデルにわたる広範な実験結果は、提案した両手法が最先端手法と比較してOOD検知における有効性と頑健性を示すことを実証している。具体的には、我々の2つの手法は最良のベースラインをAUROCでそれぞれ2.82%および3.27%、FPR95でそれぞれ4.03%および6.32%の改善で上回っている。",
+    "nextReads": [
+      {
+        "label": "ViM: Out-Of-Distribution with Virtual-logit Matching (2022)",
+        "id": null
+      },
+      {
+        "label": "ReAct: Out-of-distribution Detection With Rectified Activations (2021)",
+        "id": null
+      },
+      {
+        "label": "ASH: Extremely Simple Activation Shaping for Out-of-Distribution Detection (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2503.00305v1": {
+    "titleJa": "移動ホライズン推定を用いた構造的アプローチによるリチウムイオン電池パックの効率的故障診断",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "バッテリー故障診断",
+    "taskEn": "Battery Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "モデルベースのリチウムイオン電池パック故障診断における高計算負荷と多数センサー要件を解消するため、セル均一性と故障発生の疎性という構造的特性を移動ホライズン推定（MHE）へ統合し、階層的分解で効率的に解く故障診断手法を提案する研究である。",
+    "whatEn": "This paper proposes a structural Moving Horizon Estimation (MHE) fault diagnosis method for lithium-ion battery packs that exploits cell uniformity and fault sparsity via a hierarchical decomposition to estimate short-circuit and sensor faults with reduced sensors and compute.",
+    "novel": "著者らは、電池パックのセル均一性と故障の疎性をMHEフレームワークへ組み込んで内部・外部短絡や電圧・電流センサー故障を推定し、さらにパック全体のMHE問題を小さな部分問題へ分解して解く階層的解法で計算負荷とセンサー要件を同時削減した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in integrating battery-pack cell uniformity and fault sparsity into a Moving Horizon Estimation framework and solving it hierarchically to simultaneously cut computational complexity and sensor counts.",
+    "method": "セルの均一性と故障発生の疎性という電池パックの構造的特性を移動ホライズン推定（MHE）に組み込み、パック全体のMHE問題を小さな部分問題へ分割する階層的解法を用いて内部・外部短絡および電圧・電流センサーの故障信号を推定する。",
+    "methodEn": "Structural properties of cell uniformity and fault sparsity are embedded into Moving Horizon Estimation (MHE), which is partitioned into smaller subproblems via a hierarchical solver to estimate short-circuit and voltage/current sensor faults.",
+    "validation": "多様な電池パック構成および故障タイプにわたる広範なシミュレーションを実施し、提案アプローチが故障診断の計算需要とセンサー要件を同時に削減することを実証したと報告している。",
+    "validationEn": "Extensive simulations across varying battery pack configurations and fault types are reported to demonstrate simultaneous reductions in computational demand and sensor requirements.",
+    "discussion": "検証がシミュレーションベースであり実電池パックでの実験評価がアブストラクトに含まれていない点、およびセル間の経年劣化不均一性が進んだ場合のセル均一性仮定への影響については記載されていない。",
+    "discussionEn": "Validation is simulation-based rather than on physical battery packs, and robustness when cell-to-cell aging heterogeneity violates the uniformity assumption is not discussed in the abstract.",
+    "abstractJa": "リチウムイオン電池パックの安全かつ信頼性の高い運用は効果的な故障診断に依存している。しかし、モデルベースのアプローチは高い計算複雑性と膨大なセンサー要件という2つの大きな課題に直面することが多い。これらのボトルネックに対処するため、本論文はセルの均一性や故障発生の疎性（sparsity）を含む電池パックの構造的特性を活用した新規アプローチを導入する。我々はこのアプローチを移動ホライズン推定（Moving Horizon Estimation: MHE）フレームワークに統合し、内部および外部の短絡ならびに電圧および電流センサーにおける故障などの故障信号を推定する。計算需要を緩和するため、MHE問題に対する階層的解法を提案する。提案する解法はパックレベルのMHE問題をより小さな問題へと分割し、それらを効率的に解く。最後に、様々な電池パック構成および故障タイプにわたる広範なシミュレーションを実施し、提案アプローチの有効性を実証する。結果は、提案アプローチが故障診断の計算需要とセンサー要件を同時に削減することを強調している。",
+    "nextReads": [
+      {
+        "label": "Fault Diagnosis of Lithium-Ion Batteries: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "Moving Horizon Estimation for Nonlinear Systems (2003)",
+        "id": null
+      },
+      {
+        "label": "Sensor Fault Diagnosis in Battery Packs Using Structural Analysis (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2502.21286v1": {
+    "titleJa": "ゼロタッチネットワークセキュリティのためのAutoML実現：ユースケース駆動型分析",
+    "domain": "structured",
+    "setting": null,
+    "task": "ネットワークセキュリティ・IDSサーベイ",
+    "taskEn": "ZTN Security & IDS Survey",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "6G等の次世代ネットワーク運用を自動化するゼロタッチネットワーク（ZTN）のセキュリティ課題（人的専門知識への依存とAI/MLモデルへの敵対的攻撃）を包括的にレビューし、自律型侵入検知システムや敵対的ML防御におけるAutoMLの活用可能性をケーススタディを通じて論じるサーベイ論文である。",
+    "whatEn": "This survey reviews security challenges in AI-driven Zero-Touch Networks (ZTNs) for 6G—specifically human expertise bottlenecks and adversarial attacks on ML models—and explores Automated ML (AutoML) solutions including autonomous intrusion detection systems through case studies.",
+    "novel": "著者らは、ZTNのセキュリティ課題（従来脅威およびAI/ML特有の敵対的脅威）を体系的に整理した上で、最小限の人的介入で堅牢なセキュリティ機構を構築・防御するためのAutoML技術の役割と実践的ユースケースを包括的に示した点を貢献としている。",
+    "novelEn": "The authors frame their contribution as surveying ZTN security challenges and demonstrating through case studies how AutoML enables autonomous intrusion detection and adversarial ML defenses with minimal human intervention.",
+    "method": "ZTNにおける現行のセキュリティ課題を整理し、自律型侵入検知システムの開発や敵対的機械学習（AML）攻撃への対策を含むユースケース駆動型分析を通じてAutoML技術の適用手法と将来研究方向性を検討している。",
+    "methodEn": "The survey analyzes current ZTN security issues and presents use-case-driven evaluations of AutoML pipelines for building autonomous intrusion detection systems and defending against adversarial ML attacks.",
+    "validation": "サーベイおよびユースケース分析論文であり、アブストラクト内には具体的な新規ベンチマーク数値やデータセット名は記載されていない。",
+    "validationEn": "As a survey and use-case analysis paper, specific benchmark datasets and quantitative accuracy figures are not detailed in the abstract.",
+    "discussion": "AutoML探索に伴う計算資源コストや実稼働6G通信網でのリアルタイム展開上の制約についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "AutoML search compute budgets and real-time operational constraints in live 6G environments are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "ゼロタッチネットワーク（ZTN）は完全自動化・知能化されたネットワーク管理への最先端のパラダイムシフトを表しており、次世代（6G）ネットワークの複雑さ、規模、および動的な性質を管理するために必要な自動化と知能を実現する。ZTNは運用効率を高め、知的な意思決定を支援し、効果的なリソース配分を確保するために人工知能（AI）および機械学習（ML）を活用する。しかし、ZTNの実装は、その潜在能力を最大限に発揮するために解決すべきセキュリティ上の課題に直面している。特に、AI/MLベースのセキュリティ機構を開発する際の人的専門知識の必要性、およびAI/MLモデル自体を標的とする敵対的攻撃の脅威という2つの重大な課題が生じている。本サーベイ論文では、ZTNにおける現在のセキュリティ問題の包括的なレビューを提供し、最小限の人的介入しか要さずAI/MLモデル自体を保護する高度なAI/MLベースセキュリティ機構の必要性を強調する。さらに、ZTN向けの堅牢なセキュリティソリューションを開発する上での自動機械学習（AutoML）技術の可能性を探求する。ケーススタディを通じて、自律型侵入検知システムの開発および敵対的ML（AML）攻撃に対抗する戦略を含む、従来型脅威およびAI/ML特有の脅威の双方に対してZTNを保護するための実践的アプローチを例証する。本論文は、ZTNセキュリティアプローチの開発に向けた今後の研究方向性の議論で締めくくられている。",
+    "nextReads": [
+      {
+        "label": "Towards Zero Touch Networks: Cross-Layer Automated Security Solutions for 6G Wireless Networks (2025)",
+        "id": "2502.20627v1"
+      },
+      {
+        "label": "Automated Machine Learning for Network Intrusion Detection: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Adversarial Machine Learning in Network Intrusion Detection Systems: A Review (2022)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "2312.05550v1": {
+    "titleJa": "D3A-TS：時系列におけるノイズ除去駆動型データ拡張",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列データ拡張",
+    "taskEn": "Data Augmentation",
+    "proposedMethod": "D3A-TS",
+    "datasets": [],
+    "what": "故障が稀でデータ取得コストが高い予知保全などの領域を背景に、拡散確率モデルを時系列データの合成・拡張に適用し、メタ属性による条件付けも検討したデータ拡張手法D3A-TSを提案している。",
+    "whatEn": "Proposes D3A-TS, applying denoising diffusion probabilistic models with optional meta-attribute conditioning to generate synthetic time-series data for classification and regression tasks in data-scarce domains like predictive maintenance.",
+    "novel": "著者らは、コンピュータビジョンや自然言語処理に比べて注目が少なかった時系列の合成データ生成に対し、画像処理で成功した拡散確率モデルを導入するとともに、メタ属性で生成過程を条件付ける枠組みを検証した点を主張している。",
+    "novelEn": "The authors claim novelty in adapting diffusion probabilistic models to time-series data augmentation across classification and regression tasks, and investigating meta-attribute conditioning during synthesis.",
+    "method": "拡散確率モデルを用いて時系列の合成データを生成し、さらにメタ属性（meta-attributes）によってデータ拡張プロセスを条件付けることで、下流の分類モデルや回帰モデルの学習用データを生成する。",
+    "methodEn": "Uses diffusion probabilistic models—optionally conditioned on meta-attributes—to synthesize time-series samples for training downstream classification and regression models.",
+    "validation": "入力サイズや出力タイプが異なる多様な分野の6つのデータセットで評価し、分類・回帰モデル学習用の合成データ生成における高い有用性と、広範なアブレーション研究による裏付けを報告している。",
+    "validationEn": "Evaluated across six datasets from diverse domains with varying input sizes and output types alongside an ablation study, reportedly demonstrating strong utility of the synthetic data for training classification and regression models.",
+    "discussion": "アブストラクトには具体的な制約事項や6つのデータセット名・数値指標、学習ラベル条件の詳細は記載されていない。",
+    "discussionEn": "The abstract does not explicitly state limitations, dataset names, quantitative scores, or exact label assumptions for training the diffusion generator.",
+    "abstractJa": "データ駆動型機械学習手法においてデータ量が極めて重要であることは実証されている。データは常に貴重であるが、一部のタスクでは金に等しい価値を持つ。これは、故障が稀である予知保全など、データの希少性や取得コストの高さが課題となる工学分野で顕著である。このような文脈において、合成データを生成する仕組みは非常に有用となり得る。コンピュータビジョンや自然言語処理などの分野では合成データ生成が有望な結果とともに広く探求されてきた一方、時系列のような他ドメインではあまり注目されてこなかった。本研究は特に、分類問題および回帰問題に向けた時系列のデータ拡張におけるさまざまな手法の活用を研究・分析することに焦点を当てている。提案アプローチは、近年画像処理分野で優れた成果を上げている拡散確率モデルを時系列のデータ拡張に用いるものである。さらに、データ拡張プロセスを条件付けるためのメタ属性の利用についても調査する。結果は、分類モデルおよび回帰モデルを学習するための合成データ作成において本手法が高い有用性を持つことを強調している。結果を評価するために多様なドメインの6つの異なるデータセットを用い、入力サイズおよび出力タイプの面での汎用性を示した。最後に、得られた成果をさらに裏付けるための広範なアブレーション研究を実施している。",
+    "nextReads": [
+      {
+        "label": "Time-series Generative Adversarial Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Diffusion Models for Time Series Applications: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "Denoising Diffusion Probabilistic Models (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2312.05526v1": {
+    "titleJa": "教師なしグラフ異常検知のための強化学習による近傍選択",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RAND",
+    "datasets": [],
+    "what": "教師なしグラフ異常検知において異常ノードの混入による誤った近傍集約を防ぐため、強化学習によって信頼できる近傍ノードを適応的に選択・集約する手法RANDを提案している。",
+    "whatEn": "Proposes RAND, a reinforcement neighborhood selection framework for unsupervised graph anomaly detection that mitigates unreliable neighborhood aggregation caused by anomalous neighbors.",
+    "novel": "著者らは、異常に関する教師信号がない教師なし設定において、複数種類の間接近傍を含む候補プールの拡張、各近傍の信頼性と報酬を測る強化学習異常評価モジュール、および信頼できる近傍メッセージを増幅し信頼できない近傍を抑制する異常認識アグリゲータを組み合わせた点に新規性があると主張している。",
+    "novelEn": "The authors claim novelty in enriching candidate neighbor pools with indirect neighbors, introducing a tailored reinforcement anomaly evaluation module to score neighbor reliability without anomaly labels, and using an anomaly-aware aggregator to amplify reliable messages.",
+    "method": "中心ノードに対して複数タイプの間接近傍を加えて候補近傍プールを拡張し、強化学習に基づく異常評価モジュールで各近傍を考慮する際の信頼性と報酬を評価した上で、高報酬の信頼できる近傍部分集合を選択して異常認識アグリゲータで集約する。",
+    "methodEn": "Expands the candidate neighbor pool with multiple types of indirect neighbors, uses a reinforcement anomaly evaluation module to estimate neighbor reliability and rewards, selects the most reliable subset, and aggregates messages via an anomaly-aware aggregator.",
+    "validation": "3つの合成データセットおよび2つの実世界データセットを用いた広範な実験で、RANDが既存の最先端手法を上回る性能を達成したと報告している。",
+    "validationEn": "Extensive experiments on three synthetic and two real-world datasets reportedly show that RAND outperforms prior state-of-the-art unsupervised graph anomaly detection methods.",
+    "discussion": "アブストラクトには具体的な制約事項やデータセット名、強化学習による近傍選択の計算コストの詳細は記載されていない。",
+    "discussionEn": "The abstract does not state specific dataset names, explicit limitations, or the computational overhead of reinforcement-based neighbor selection.",
+    "abstractJa": "教師なしグラフ異常検知は、大多数のノードから大きく逸脱した希少なパターンを示すグラフ内の異常を特定することを目的としており、さまざまな実用的応用において極めて重要である。近年の進展では、近傍から情報を集約することで異常検知のための高品質なノード表現を学習するためにグラフニューラルネットワーク（GNN）が活用されている。しかし、異常の存在によって観測された近傍の信頼性が損なわれ、ノード表現学習において誤った情報集約を引き起こす可能性がある。適切な近傍を選択することはグラフ異常検知にとって重要である一方、異常指向の教師信号の欠如や表現学習との相互依存性により困難である。これらの課題に対処するため、我々は複雑な環境で適応的に学習できる強化学習の利点を活用し、教師なしグラフ異常検知のための強化学習近傍選択を組み込んだ新しい手法RANDを提案する。RANDはまず、与えられた中心ノードの候補近傍プールを複数種類の間接近傍で拡充することから始める。次に、RANDは与えられた近傍を考慮することの信頼性と報酬を評価するため、専用の強化学習異常評価モジュールを設計する。最後に、RANDはこれらの報酬に基づいて最も信頼できる近傍の部分集合を選択し、信頼できる近傍からのメッセージを増幅しつつ信頼できない近傍からのメッセージを減衰させる異常認識アグリゲータを導入する。3つの合成データセットおよび2つの実世界データセットにおける広範な実験により、RANDが最先端手法を上回ることが実証された。",
+    "nextReads": [
+      {
+        "label": "CoLA: Anomaly Detection on Attributed Networks via Contrastive Self-Supervised Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "Deep Anomaly Detection on Attributed Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "BOND: Benchmarking Unsupervised Outlier Node Detection on Static Attributed Graphs (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2312.05459v1": {
+    "titleJa": "FLoW3：Web3技術を活用した連合学習",
+    "domain": "general",
+    "setting": null,
+    "task": "新規性検知",
+    "taskEn": "Novelty Detection",
+    "proposedMethod": "FLoW3",
+    "datasets": [],
+    "what": "データポイズニングやモデルポイズニング、中間者攻撃から連合学習を防御するため、新規性検知・Snowballプロトコルによる更新検証とブロックチェーン・IPFS・PGP暗号を統合した分散型連合学習システムFLoW3を提案している。",
+    "whatEn": "Proposes FLoW3, a decentralized federated learning architecture integrating novelty detection, the Snowball consensus protocol, blockchain trust scoring, IPFS, and PGP encryption to defend against poisoning and man-in-the-middle attacks.",
+    "novel": "著者らは、バリデータ階層において新規性検知とSnowballプロトコルで悪意あるまたは無関係な更新をフィルタリングし、ブロックチェーンに記録された信頼スコアとコンセンサスの重み付けハイパーパラメータ、さらにIPFS・PGP暗号を組み合わせた点を主張している。",
+    "novelEn": "The authors claim novelty in combining novelty detection and the Snowball consensus protocol among validators to filter malicious model updates, backed by blockchain-recorded trust scores, IPFS, and PGP encryption.",
+    "method": "ノード連合の上位にバリデータを配置し、新規性検知（Novelty Detection）とSnowballプロトコルによる合意形成でモデル更新を検証してモデルポイズニングを防止する。バリデータの意見はブロックチェーンに記録されて信頼スコア算出に用いられ、合意が得られない場合の寄与調整や、IPFS・PGP暗号による安全な分散ストレージと通信を行う。",
+    "methodEn": "Uses a hierarchical validator layer applying novelty detection and the Snowball protocol to filter model updates, records validator opinions on a blockchain to compute trust scores (balanced via a hyperparameter when consensus lacks), and secures storage/communication with IPFS and PGP.",
+    "validation": "PythonとFoundry（スマートコントラクト）で実装し、ラベル反転によるデータポイズニングや悪意あるノードの導入に対してグローバルモデルをテストした結果、Flowerと同等の結果が得られたと報告している。",
+    "validationEn": "Implemented in Python and Foundry and tested against label-flipping data poisoning and malicious nodes, reportedly yielding results comparable to Flower.",
+    "discussion": "アブストラクトには使用したデータセットや実験指標、新規性検知アルゴリズムの具体的な学習・判定手順、ブロックチェーン・合意形成のオーバーヘッドに関する詳細や制約は記載されていない。",
+    "discussionEn": "The abstract does not report dataset names, quantitative accuracy metrics, specific training details of the novelty detector, or blockchain/consensus latency overhead.",
+    "abstractJa": "連合学習は、データポイズニング、モデルポイズニング、中間者攻撃などさまざまな種類の攻撃に対して脆弱である。我々は連合学習を階層構造、すなわちバリデータを頂点とするノードの連合として捉える。検証のプロセスは、新規性検知（Novelty Detection）およびSnowballプロトコルを用いたコンセンサスによって行われ、価値があり関連性の高い更新を特定しつつ潜在的に悪意のある更新や無関係な更新を除外し、それによってモデルポイズニング攻撃を防止する。バリデータの見解はブロックチェーンに記録され、信頼スコアが計算される。合意が得られない場合には、信頼スコアを用いてグローバルモデルに対するバリデータの影響力を決定する。コンセンサスに依拠するか信頼スコアに依拠するかを制御してモデル生成プロセスを導くため、ハイパーパラメータが導入されている。このアプローチにより集約プロセスの透明性と信頼性が確保され、グローバルモデルは最も信頼できるノードの知見から恩恵を受けることができる。学習フェーズにおいては、IPFSとPGP暗号の組み合わせにより、（a）安全で分散化されたストレージ、（b）単一障害点の軽減によるシステムの信頼性向上、および（c）中間者攻撃に対する耐性が提供される。本システムはPythonおよびスマートコントラクト開発用のFoundryを用いて実装された。グローバルモデルは、ラベル反転によるデータポイズニングおよび悪意あるノードの導入に対してテストされた。その結果はFlowerと同等であることが確認された。",
+    "nextReads": [
+      {
+        "label": "Flower: A Friendly Federated Learning Research Framework (2020)",
+        "id": null
+      },
+      {
+        "label": "Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent (2017)",
+        "id": null
+      },
+      {
+        "label": "FLTrust: Byzantine-robust Federated Learning via Trust Bootstrapping (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2312.05160v1": {
+    "titleJa": "アンサンブル深層学習による遷移金属ダイカルコゲナイドSTM画像中の原子スケール表面欠陥の検出",
+    "domain": "image",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "単結晶二セレン化タングステン（WSe2）の走査型トンネル顕微鏡（STM）画像から原子スケールの表面欠陥を自動検出・座標抽出するため、U-Net型畳み込みニューラルネットワークのアンサンブルを適用している。",
+    "whatEn": "Applies an ensemble of U-Net-like convolutional neural networks to detect atomic-scale surface defects and automatically extract defect coordinates in scanning tunneling microscopy (STM) images of single-crystal WSe2.",
+    "novel": "著者らは、U-Net型CNNアンサンブルによりSTM画像中の原子スケール欠陥検出と欠陥座標の自動抽出を実現し、さらに異なる顕微法（C-AFM）や別材料（MoSe2）への汎化を示して試料評価スループットの大幅向上を実証した点を主張している。",
+    "novelEn": "The authors claim novelty in demonstrating that a U-Net-like CNN ensemble can detect atomic-scale defects in WSe2 STM images, automatically extract defect coordinates, and generalize across imaging modes (C-AFM) and materials (MoSe2) to boost characterization throughput.",
+    "method": "U-Net型の畳み込みニューラルネットワークによるアンサンブルモデルを用いて表面画像から欠陥検出マップを出力し、その検出マップから欠陥の空間座標を自動的に抽出する。",
+    "methodEn": "Uses an ensemble of U-Net-like convolutional neural networks to generate defect detection maps from microscopy images and automatically extracts defect coordinates from the maps.",
+    "validation": "単結晶WSe2のSTM画像に対するテストで平均F1スコア0.66の検出性能を示し、さらにWSe2の伝導性原子間力顕微鏡（C-AFM）画像やMoSe2のSTM画像に対してもアンサンブルが汎化することを確認したと報告している。",
+    "validationEn": "Reportedly achieves an average F1 score of 0.66 on standard test metrics for WSe2 STM images, while demonstrating ensemble generalization to WSe2 C-AFM images and MoSe2 STM images.",
+    "discussion": "アブストラクトには学習データの枚数やアノテーション方法（教師設定の明記）、誤検出・見逃しの要因などの制約事項に関する記載はない。",
+    "discussionEn": "The abstract does not state training data size, labeling protocol, or explicit limitations such as sources of false positives or missed defects.",
+    "abstractJa": "U-Net型畳み込みニューラルネットワークのアンサンブルを用いて、単結晶WSe2の走査型トンネル顕微鏡（STM）画像における原子スケールの欠陥検出を示した。標準的な深層学習テスト指標は平均F1スコア0.66の良好な検出性能を示し、WSe2のC-AFM画像およびMoSe2のSTM画像へのアンサンブルの汎化も実証した。欠陥検出マップから欠陥座標が自動的に抽出され、機械学習によって強化されたSTM画像解析が試料特性評価のスループットを劇的に向上させるために活用できることが示された。",
+    "nextReads": [
+      {
+        "label": "U-Net: Convolutional Networks for Biomedical Image Segmentation (2015)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning Enabled Atomic-Scale Defect Identification in Scanning Transmission Electron Microscopy (2017)",
+        "id": null
+      },
+      {
+        "label": "Automated Defect Identification in Scanning Tunneling Microscopy Using Deep Learning (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2312.05100v1": {
+    "titleJa": "サブネットワーク生成と選択による表面欠陥セグメンテーションのための継続学習",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥セグメンテーション",
+    "taskEn": "Defect Segmentation",
+    "proposedMethod": "LDA-CP&S",
+    "datasets": [],
+    "what": "表面欠陥の種類が1つずつ逐次的に与えられる継続学習環境において、破局的忘却を起こさずに既知のすべての欠陥をセグメンテーションできるアルゴリズムLDA-CP&Sを提案している。",
+    "whatEn": "Proposes LDA-CP&S, a continual learning algorithm for surface defect segmentation that incrementally learns one defect type at a time without catastrophic forgetting.",
+    "novel": "著者らは、欠陥タイプごとに反復的な枝刈りで専用のサブネットワークを構築し、線形判別分析（LDA）分類器で推論時に欠陥タイプを予測して対応サブネットワークを選択する枠組みにより、既存の継続学習手法を大きく上回る性能と同時学習並みの精度を達成した点を主張している。",
+    "novelEn": "The authors claim novelty in creating per-defect-type subnetworks via iterative pruning paired with a linear discriminant analysis (LDA) task predictor, achieving double the mIoU of existing continual learning methods and matching joint training.",
+    "method": "新たな欠陥タイプが逐次到着するたびに反復的枝刈り（iterative pruning）によってその欠陥に関連するサブネットワークを作成するとともに、線形判別分析（LDA）に基づく分類器を学習する。推論時はまずLDAで欠陥タイプを予測し、選択されたサブネットワークで表面欠陥のセグメンテーションを行う。",
+    "methodEn": "Creates a dedicated subnetwork for each sequentially arriving defect type via iterative pruning while training an LDA classifier; at inference, LDA first predicts the defect type and routes the input to the corresponding subnetwork for segmentation.",
+    "validation": "2つの異なる表面欠陥セグメンテーションデータセットで他の継続学習手法と比較し、両データセットで既存手法の2倍優れたmIoU（mean Intersection over Union）を達成し、全欠陥を同時に用いる結合学習（joint training）に匹敵する結果を得たと報告している。",
+    "validationEn": "Compared against other continual learning methods on two surface defect segmentation datasets, reportedly achieving twice the mIoU of existing methods on both datasets and results comparable to joint training on all defects simultaneously.",
+    "discussion": "アブストラクトには具体的な制約事項やデータセット名は記載されていないが、推論として1枚の画像に複数の未見・既知欠陥タイプが同時混在する場合のLDAルーティングの挙動はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not name the two datasets or explicitly state limitations; by inference, how single-subnetwork LDA routing handles images containing multiple distinct defect types simultaneously is not specified.",
+    "abstractJa": "我々は、破局的忘却を起こさずにセグメンテーションタスクを実行する新しい継続（生涯）学習アルゴリズムLDA-CP&Sを提案する。本手法は、逐次的に学習される2つの異なる表面欠陥セグメンテーション問題、すなわち一度に1種類の欠陥に関するデータのみが与えられながらも以前に見たすべての欠陥を予測可能である必要がある設定に適用される。本手法では、反復的な枝刈りによって欠陥タイプごとに欠陥関連サブネットワークを作成し、線形判別分析（LDA）に基づく分類器を学習する。推論段階では、まずLDAを用いて欠陥タイプを予測し、その後、選択されたサブネットワークを用いて表面欠陥を予測する。本手法を他の継続学習手法と比較した結果、両データセットにおいて既存手法と比較して2倍優れた平均Intersection over Union（mIoU）という顕著な改善を示した。重要なことに、本アプローチはすべての学習データ（すべての欠陥）を同時に与える結合学習（joint training）に匹敵する結果を示している。",
+    "nextReads": [
+      {
+        "label": "Continual Learning with Deep Generative Replay (2017)",
+        "id": null
+      },
+      {
+        "label": "PackNet: Adding Multiple Tasks to a Single Network by Iterative Pruning (2018)",
+        "id": null
+      },
+      {
+        "label": "NEU Surface Defect Database for Hot-Rolled Steel Strip Inspection (2013)",
+        "id": null
+      }
+    ]
+  },
+  "2312.04956v5": {
+    "titleJa": "Software-Defined Vehicle Ad-hoc Networksのための説明可能なアンサンブル型侵入検知システム",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "VeReMi"
+    ],
+    "what": "コネクテッド自動運転車を含む車載アドホックネットワーク（VANETs）のサイバー脅威を検知するため、Random ForestとCatBoostの出力をロジスティック回帰で統合しSHAPで特徴重要度を説明する階層型アンサンブル侵入検知システムを提案している。",
+    "whatEn": "Proposes an explainable layered ensemble intrusion detection system for Vehicle Ad-hoc Networks (VANETs), combining Random Forest and CatBoost outputs with Logistic Regression and SHAP explanations.",
+    "novel": "著者らは、Random ForestとCatBoostを主要な分析器としロジスティック回帰で最終判定を行う多層スタッキング構成にSHAP（SHapley Additive exPlanations）による特徴重要度解析を組み合わせることで、高精度と説明可能性を両立させた点を主張している。",
+    "novelEn": "The authors claim novelty in a layered ensemble combining Random Forest and CatBoost with a Logistic Regression meta-learner alongside SHAP feature-importance analysis to deliver both high classification accuracy and explainability for VANET security.",
+    "method": "主要な分類器としてRandom ForestとCatBoostを用い、両モデルの出力を入力としてロジスティック回帰（Logistic Regression）により最終的な侵入判定を行う。さらにSHAP解析を適用し、最終判定に寄与した特徴量の重要度を可視化・説明する。",
+    "methodEn": "Uses Random Forest and CatBoost as base investigators whose outputs are reasoned over by Logistic Regression for final decision-making, augmented with SHAP analysis to explain feature contributions.",
+    "validation": "Vehicular Reference Misbehavior（VeReMi）データセットを用いた実験により、従来の先行研究と比較して分類精度が向上し誤分類が減少したと報告している。",
+    "validationEn": "Experiments on the Vehicular Reference Misbehavior (VeReMi) dataset reportedly show higher classification accuracy and fewer misclassifications compared to prior works.",
+    "discussion": "アブストラクトには具体的な制約事項や定量指標の数値、リアルタイム車載環境での推論遅延に関する記載はない。",
+    "discussionEn": "The abstract does not state explicit limitations, exact numerical accuracy metrics, or inference latency under real-time vehicular network constraints.",
+    "abstractJa": "侵入検知システム（IDS）は、外部からのネットワークセキュリティ事象を検知・緩和するために広く利用されている。車載アドホックネットワーク（VANETs）は、特にコネクテッド自動運転車（CAVs）に関する進展に伴って進化し続けている。本研究では、単一モデルに依存する場合と比較して学習モデルの性能を強化するため、アンサンブル型機械学習を通じて車載ネットワークにおけるサイバー脅威の検知を探求する。我々は、Random ForestおよびCatBoostを主要な調査器として使用し、それらの出力に基づいて最終決定を下すためにロジスティック回帰（Logistic Regression）を用いるモデルを提案する。さらに解析を支援するため、最終判定段階に対する特徴重要度を検証する目的でSHAP（SHapley Additive exPlanations）解析を用いる。実験にはVehicular Reference Misbehavior（VeReMi）データセットを用い、提案アプローチが先行研究と比較して分類精度を向上させ、誤分類を減少させることを観察した。全体として、モデル間の協調とそれらがなぜそのように動作するかの説明可能な視点を組み合わせたこの階層的意思決定アプローチは、スマート交通ネットワーク向けに、より信頼性が高く理解しやすいサイバーセキュリティソリューションの実現に貢献し得る。",
+    "nextReads": [
+      {
+        "label": "VeReMi: A Dataset for Comparable Evaluation of Misbehavior Detection in VANETs (2018)",
+        "id": null
+      },
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (2017)",
+        "id": null
+      },
+      {
+        "label": "Explainable Machine Learning for Intrusion Detection in Vehicular Networks: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2312.04758v1": {
+    "titleJa": "配電網におけるサイバー異常検知のための物理情報組み込み畳み込みオートエンコーダ",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "PIConvAE",
+    "datasets": [
+      "IEEE 13-bus",
+      "IEEE 123-bus"
+    ],
+    "what": "配電網におけるステルス型のサイバー攻撃を検知するため、キルヒホッフの法則を損失関数に組み込んだ多変量物理情報畳み込みオートエンコーダ（PIConvAE）を提案している。",
+    "whatEn": "Proposes a multivariate physics-informed convolutional autoencoder (PIConvAE) that embeds Kirchhoff's law into its loss function to detect stealth cyber-attacks in power distribution grids.",
+    "novel": "著者らは、純粋なデータ駆動型手法に欠けていたシステム物理知識・解釈性・スケーラビリティの課題に対し、キルヒホッフの法則を畳み込みオートエンコーダの損失関数へ統合することで、高精度化・収束高速化・微小なステルス攻撃の検知性能向上を同時に達成した点を主張している。",
+    "novelEn": "The authors claim novelty in integrating Kirchhoff's law into a multivariate convolutional autoencoder's loss function to overcome the lack of physical consistency, interpretability, and scalability in purely data-driven grid anomaly detectors.",
+    "method": "多変量計測データに対して畳み込みオートエンコーダ（ConvAE）を構築し、ニューラルネットワークの損失関数に電力網の物理法則であるキルヒホッフの法則を組み込むことで、物理的整合性を満たしながらサイバー異常を検知する。",
+    "methodEn": "Trains a multivariate convolutional autoencoder (PIConvAE) whose loss function incorporates Kirchhoff's law as physical constraints to identify stealthy cyber anomalies in power distribution systems.",
+    "validation": "OpenDSSソフトウェアを用いた修正IEEE 13-busおよびIEEE 123-bus系統のシミュレーションで検証し、データ駆動型ConvAEと比較して（a）より高い精度、（b）収束までの学習時間の短縮、（c）幅広い攻撃規模（特にステルス攻撃）に対する高い検知性能を確認したと報告している。",
+    "validationEn": "Simulated on modified IEEE 13-bus and 123-bus systems using OpenDSS, reportedly demonstrating higher accuracy than data-driven ConvAE, faster training convergence, and strong detection across wide attack magnitudes including stealth attacks.",
+    "discussion": "アブストラクトには具体的な制約事項や学習データのラベル条件（正常データのみか等）の明記はないが、推論として評価はOpenDSSシミュレーションに限られており、実系統の計測ノイズやトポロジ変更時の挙動はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not specify training-label conditions or explicit limitations; by inference, validation is conducted solely in OpenDSS simulations rather than live utility grid measurements.",
+    "abstractJa": "配電システムの近代化に向けた動きの高まりは、高度な計測装置の導入およびサイバー通信システムの促進を推し進めてきた。しかし、これらのインフラは依然としてステルス型サイバー攻撃に対して脆弱である。既存のデータ駆動型異常検知手法は、システムの物理に関する知識の欠如、解釈性の欠如、および実世界シナリオへの実用化を妨げるスケーラビリティの問題を抱えている。これらの懸念に対処するため、物理情報ニューラルネットワーク（PINNs）が導入されてきた。本論文では、配電網におけるステルス型サイバー攻撃を検知するための多変量物理情報畳み込みオートエンコーダ（PIConvAE）を提案する。提案モデルは、キルヒホッフの法則を適用することでニューラルネットワークの損失関数に物理原理を統合している。ステルス攻撃に対する提案モデルの有効性を検証するため、OpenDSSソフトウェアを用いて修正IEEE 13-busおよび123-bus系統上でシミュレーションを実施した。数値結果は提案するPIConvAEの3つの側面における優位な性能を示している：a）データ駆動型ConvAEモデルと比較してより正確な結果を提供すること、b）収束に必要な学習時間が短いこと、c）幅広い攻撃規模を効果的に検知でき、ステルス攻撃の検知において強力であること。",
+    "nextReads": [
+      {
+        "label": "Physics-Informed Neural Networks: A Deep Learning Framework for Solving Forward and Inverse Problems Involving Nonlinear Partial Differential Equations (2019)",
+        "id": null
+      },
+      {
+        "label": "False Data Injection Attacks in Power Distribution Grids: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Convolutional Autoencoder for Anomaly Detection in Smart Grid Telemetry (2020)",
+        "id": null
+      }
+    ]
+  }
+}

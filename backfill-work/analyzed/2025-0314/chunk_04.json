@@ -1,0 +1,278 @@
+{
+  "2503.07330v4": {
+    "titleJa": "リアルタイム物体検出における分布外検知の再検討：ベンチマークの落とし穴から新たな緩和パラダイムへ",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "物体検出OOD検知",
+    "taskEn": "Object Detection OOD Mitigation",
+    "proposedMethod": null,
+    "datasets": [
+      "BDD-100K"
+    ],
+    "what": "リアルタイム物体検出におけるOOD入力の過信ハルシネーション問題に対し、既存評価ベンチマークのOODテストセットに最大13%のIDクラス混入がある欠陥を指摘するとともに、ID物体に意味的に類似した合成OODデータで検出器のobjectnessを抑制するよう微調整する訓練時緩和パラダイムを提案する研究である。",
+    "whatEn": "This work exposes benchmark contamination (up to 13% ID objects inside OoD test sets) in object-detection OOD evaluation and proposes a training-time mitigation paradigm that fine-tunes detectors on semantically ID-resembling synthetic OoD data to suppress OoD objectness.",
+    "novel": "著者らは、既存ベンチマークにおける最大13%のクラス混入欠陥を明らかにした点と、外部OOD検知器や事後スコアリングに頼らずID物体に意味的に似た合成OODデータで物体検出器自体のobjectnessを抑制して防御的決定境界を形成する訓練時緩和パラダイムを新規性として主張している。",
+    "novelEn": "The authors claim novelty in uncovering up to 13% ID/OoD label flaws in widely used benchmarks and introducing a detector-intrinsic training-time paradigm using semantically ID-like synthetic OoD data to suppress hallucinated objectness.",
+    "method": "分布内（ID）物体に意味的に類似したOODデータセットを合成し、外部OOD検知器を追加することなく既存の物体検出器（YOLO、Faster R-CNN、RT-DETR）を微調整してOOD物体に対するobjectnessスコアを抑制することで防御的な決定境界を形成する。",
+    "methodEn": "Without adding an external OOD detector, the object detector (YOLO, Faster R-CNN, or RT-DETR) is fine-tuned on carefully synthesized OoD objects semantically resembling ID classes to suppress objectness on OOD inputs.",
+    "validation": "BDD-100K上のYOLOモデルでハルシネーション誤差を91%削減し、YOLO・Faster R-CNN・RT-DETRにわたる検出パラダイムへの汎化性およびフューショット適応性を実証したと報告している。",
+    "validationEn": "Validated across YOLO, Faster R-CNN, and RT-DETR, the method is reported to cut YOLO hallucination errors on BDD-100K by 91% and support few-shot adaptation.",
+    "discussion": "既存評価ベンチマークのOODテスト集合に最大13%のIDクラス混入（およびその逆）があり従来評価が大きく歪められていた点が明記されている一方、微調整後のID物体に対するmAP維持の詳細数値はアブストラクトに記載されていない。",
+    "discussionEn": "The abstract explicitly highlights benchmark flaws (up to 13% ID/OoD mislabeling) distorting prior evaluations, while omitting exact post-mitigation ID mAP figures.",
+    "abstractJa": "分布外（OoD）入力は深層学習モデルにとって永続的な課題であり、非標的物体に対する過信した予測を引き起こすことが多い。先行研究は主にスコアリング関数の洗練やテスト時閾値の調整に焦点を当ててきたが、そうしたアルゴリズム的改善は漸進的な利得しかもたらさない。我々は、これらのリスクを効果的に緩和するためには開発ライフサイクル全体を再考する必要があると主張する。本研究は、物体検出におけるOoD検知の見過ごされてきた2つの側面に取り組む。第1に、広く使われている評価ベンチマークにおける根本的な欠陥を明らかにする。すなわち、設計意図に反して、OoDテストセット内の物体の最大13%が実際には分布内クラスに属しており、その逆も同様である。これらの品質問題は既存手法の報告性能を著しく歪め、高い偽陽性率の一因となっている。第2に、外部OoD検知器から独立して動作する新規の訓練時緩和パラダイムを導入する。事後スコアリングのみに頼るのではなく、分布内物体に意味的に類似した慎重に合成されたOoDデータセットを用いて検出器をファインチューニングする。このプロセスはOoD物体上のobjectnessを抑制することで防御的な決定境界を形成し、BDD-100K上のYOLOモデルのハルシネーション誤差を91%削減することにつながった。我々の方法論はYOLO、Faster R-CNN、RT-DETRといった検出パラダイム全体に汎化し、フューショット適応もサポートする。総合すると、これらの貢献は物体検出器におけるOoD誘発ハルシネーションを削減するための原則的かつ効果的な方法を提供する。コードおよびデータは https://gricad-gitlab.univ-grenoble-alpes.fr/dnn-safety/m-hood で公開されている。",
+    "nextReads": [
+      {
+        "label": "VOS: Learning What You Don't Know by Virtual Outlier Synthesis (2022)",
+        "id": null
+      },
+      {
+        "label": "Siren: Shaping Representations for Detecting Out-of-Distribution Objects (2022)",
+        "id": null
+      },
+      {
+        "label": "OCCUQ: Exploring Efficient Uncertainty Quantification for 3D Occupancy Prediction (2025)",
+        "id": "2503.10605v1"
+      }
+    ]
+  },
+  "2503.07253v2": {
+    "titleJa": "AnomalyPainter：ゼロショットで現実的かつ多様な産業異常合成のための視覚・言語・拡散の相乗効果",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "ゼロショット異常画像生成",
+    "taskEn": "Zero-Shot Anomaly Synthesis",
+    "proposedMethod": "AnomalyPainter",
+    "datasets": [
+      "Tex-9K"
+    ],
+    "what": "産業異常画像の合成におけるリアリズムと多様性のトレードオフを打破するため、VLLMの異常テキスト記述生成、75カテゴリ・8,792素材の新規テクスチャライブラリTex-9K、およびTexture-Aware Latent Init付きControlNet/LDMを協調させたゼロショット枠組みAnomalyPainterを提案する研究である。",
+    "whatEn": "This paper proposes AnomalyPainter, a zero-shot industrial anomaly synthesis framework combining a VLLM, a new 8,792-asset texture library (Tex-9K), and a Latent Diffusion Model with ControlNet and Texture-Aware Latent Init.",
+    "novel": "著者らは、75カテゴリ・8,792点の専門テクスチャライブラリTex-9Kの構築に加え、VLLMで生成した異常テキストとTex-9Kのテクスチャを結び付けてControlNet経由で正常画像上に描画し、Texture-Aware Latent Initで自然画像学習済みControlNetを産業画像向けに安定化させた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in introducing the 8,792-asset Tex-9K texture library, synergizing VLLM anomaly descriptions with ControlNet-guided LDM painting, and stabilizing natural-image ControlNet on industrial surfaces via Texture-Aware Latent Init.",
+    "method": "視覚言語大規模モデル（VLLM）が各産業対象に対して妥当な異常テキスト記述を生成してTex-9Kの多様なテクスチャと照合し、Texture-Aware Latent Initで安定化されたControlNetと潜在拡散モデル（LDM）により正常画像上へ多様な異常をゼロショット描画する（AnomalyPainter）。",
+    "methodEn": "AnomalyPainter uses a VLLM to generate anomaly descriptions matched to textures in Tex-9K, which guide a Latent Diffusion Model via ControlNet stabilized with Texture-Aware Latent Init to paint diverse anomalies onto normal images.",
+    "validation": "広範な実験において、リアリズム・多様性・汎化性の点で既存異常合成手法を上回り、優れた下流異常検知・セグメンテーション性能を達成したと報告している。",
+    "validationEn": "Extensive experiments are reported to outperform prior synthesis methods in realism, diversity, generalization, and downstream anomaly detection performance.",
+    "discussion": "評価に用いた具体的な下流ベンチマークデータセット名（MVTec AD等）や定量的なFID・IS・下流AP数値、およびTex-9Kにない微細構造欠陥への適用性はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific downstream industrial benchmarks, quantitative realism/downstream AP scores, and limitations on non-textured structural defects are omitted from the abstract, which does not explicitly state limitations.",
+    "abstractJa": "既存の異常合成手法は目覚ましい進歩を遂げてきたものの、合成におけるリアリズムと多様性の双方を達成することは依然として大きな障壁となっている。この課題に対処するため、我々は視覚言語大規模モデル（VLLM）、潜在拡散モデル（LDM）、および新たに導入したテクスチャライブラリTex-9Kを相乗的に連携させることで多様性・リアリズムのトレードオフのジレンマを打破するゼロショットフレームワーク、AnomalyPainterを提案する。Tex-9Kは多様な異常合成のために作られた75カテゴリ・8,792個のテクスチャアセットを含む専門的テクスチャライブラリである。VLLMの一般知識を活用し、各産業対象物に対して妥当な異常テキスト記述を生成してTex-9Kから関連する多様なテクスチャと照合する。これらのテクスチャは続いてControlNetを介してLDMを誘導し、正常画像上に描画を行う。さらに、自然画像で訓練されたControlNetを産業画像向けに安定化させるため、Texture-Aware Latent Initを導入する。広範な実験は、AnomalyPainterがリアリズム、多様性、および汎化性において既存手法を上回り、優れた下流性能を達成することを示している。",
+    "nextReads": [
+      {
+        "label": "SeaS: Few-shot Industrial Anomaly Image Generation with Separation and Sharing Fine-tuning (2024)",
+        "id": "2410.14987v3"
+      },
+      {
+        "label": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model (2024)",
+        "id": null
+      },
+      {
+        "label": "Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet) (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2503.07682v1": {
+    "titleJa": "大規模言語モデル、事前学習済み時系列モデル、および知識グラフを統合する時系列マルチタスクフレームワーク",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "時系列マルチタスク・異常検知",
+    "taskEn": "Time Series Multitask AD",
+    "proposedMethod": "LTM",
+    "datasets": [],
+    "what": "時間特徴のみに依存する従来時系列モデルの限界を補うため、事前学習済み時系列モデル、凍結された大規模言語モデル（LLM）、および知識グラフ（KG）で強化したテキストプロンプトを融合し、少ない学習可能パラメータで予測・補完・異常検知を解くマルチタスク枠組みLTMを提案する研究である。",
+    "whatEn": "This paper introduces LTM, a parameter-efficient multitask time-series framework integrating a pre-trained time-series model, a frozen LLM, and Knowledge Graph-enriched textual prompts for forecasting, imputation, and anomaly detection.",
+    "novel": "著者らは、知識グラフでユーザープロンプトを拡張して時系列パッチ符号化へ埋め込み凍結LLM・特徴強化・時間デコーダで処理する構成に加え、ファインチューニング時にプロンプトと時間パッチ間のコサイン類似度を損失関数へ統合した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in enriching user prompts via knowledge graphs, fusing them into time-series patch encodings for a frozen LLM, and incorporating prompt-patch cosine similarity into the fine-tuning loss.",
+    "method": "時系列をパッチ符号化しつつユーザープロンプトを知識グラフで拡張し、新規特徴融合法でパッチ符号化へ埋め込んで凍結LLM、特徴強化モジュール、時間デコーダで処理する。微調整時にはプロンプトと時間パッチ間のコサイン類似度を損失関数に組み込む（LTM）。",
+    "methodEn": "LTM encodes time series into patches, enriches prompts via knowledge graphs, fuses them into patch encodings passed through a frozen LLM and temporal decoder, and includes prompt-patch cosine similarity in the fine-tuning loss.",
+    "validation": "ベンチマークデータセットでの実験により、少数の学習可能パラメータのみで予測、補完、および異常検知にわたって既存手法を大きく上回ったと報告している。",
+    "validationEn": "Experiments on benchmark datasets are reported to significantly outperform existing baselines across forecasting, imputation, and anomaly detection with few trainable parameters.",
+    "discussion": "使用したベンチマークデータセット名や異常検知タスク単体の定量結果、および知識グラフが存在しない領域での適用性についてはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific benchmark names, standalone anomaly detection scores, and behavior when domain knowledge graphs are unavailable are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "時系列解析は金融、交通、産業などの分野で極めて重要である。しかし、従来のモデルは時間的特徴のみに焦点を当てることが多く、潜在的な背景情報を捉える能力が制限されている。本論文では、時間的特徴とテキスト記述を統合して分析および予測能力を高める、LTMと呼ばれる新規の時系列マルチタスクフレームワークを提案する。LTMは、事前学習済み時系列モデル、大規模言語モデル（LLM）、および知識グラフを組み合わせて、予測、補完、および異常検知を含む時系列タスクに取り組む。LTMは少数の学習可能パラメータで改善された性能を達成し、非常に効率的かつ実用的である。LTMは時系列データをパッチへと符号化し、知識グラフを用いてユーザー提供のプロンプトを豊かにして強化されたプロンプトを生成する。新規の特徴融合手法が各パッチ符号化にプロンプトを埋め込み、それが凍結されたLLMによって処理され、続いて特徴強化モジュールおよび時間デコーダモジュールが処理を行う。ファインチューニング段階では、性能を向上させるためにプロンプトと時間パッチ間のコサイン類似度が損失関数に統合される。ベンチマークデータセットでの実験は、LTMが既存手法を大幅に上回ることを示している。これは時系列タスクのための頑健かつ汎用的なソリューションを提供する。",
+    "nextReads": [
+      {
+        "label": "LLM-TS Integrator: Integrating LLM for Enhanced Time Series Modeling (2024)",
+        "id": "2410.16489v1"
+      },
+      {
+        "label": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "RAAD-LLM: Adaptive Anomaly Detection Using LLMs and RAG Integration (2025)",
+        "id": "2503.02800v3"
+      }
+    ]
+  },
+  "2503.07119v1": {
+    "titleJa": "混同行列の推定によるディープアンサンブルの改善",
+    "domain": "general",
+    "setting": null,
+    "task": "アンサンブル較正・OOD検知",
+    "taskEn": "Ensemble Calibration & OOD Detection",
+    "proposedMethod": "soft Dawid Skene",
+    "datasets": [],
+    "what": "全メンバーを均等平均する従来のディープアンサンブル集約に対し、クラウドソーシングのアノテータ信頼度推定に着想を得て各アンサンブルメンバーの混同行列を推定し推論性能に応じてソフトラベルを重み付け集約する手法soft Dawid Skeneを提案する研究である。",
+    "whatEn": "This paper proposes soft Dawid-Skene, a deep ensemble aggregation method inspired by crowdsourcing that estimates each member's confusion matrix to weight soft predictions by inferred reliability, improving accuracy, calibration, and OOD detection.",
+    "novel": "著者らは、ハードラベル用の古典的Dawid-Skeneモデルをディープアンサンブルのソフト確率出力（soft labels）へ拡張し、均等重み平均を置き換えることで正解率・較正・OOD検知のすべてを向上させた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in adapting crowdsourcing Dawid-Skene confusion-matrix estimation to soft ensemble outputs, weighting deep ensemble members by inferred competence rather than uniform averaging.",
+    "method": "アンサンブル内の各ニューラルネットワークをクラウドソーシングの作業者と見なしてそれぞれの混同行列を推定し、推定された信頼性に従って各ネットワークのソフト予測確率を重み付け集約する（soft Dawid Skene）。",
+    "methodEn": "Soft Dawid-Skene estimates per-member confusion matrices from soft predictions and weights ensemble members according to their inferred performance instead of uniform averaging.",
+    "validation": "広範な実験において、従来のアンサンブル平均と比較して予測正解率、確信度較正、および分布外（OOD）検知のすべてで優位性を示したと報告している。",
+    "validationEn": "Extensive experiments are reported to demonstrate superior accuracy, calibration, and out-of-distribution detection compared to standard ensemble averaging.",
+    "discussion": "評価に使用したデータセットやベースネットワーク構成、EM様推定に伴う計算コスト・収束挙動、および具体的なOOD数値指標はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific datasets, model architectures, estimation overhead, and numerical OOD metrics are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "深層学習におけるアンサンブル化は、単一ネットワークと比較して正解率と較正（キャリブレーション）を向上させる。従来の集約アプローチであるアンサンブル平均は、各出力を平均化することで個々のネットワークをすべて均等に扱う。クラウドソーシングに着想を得て、我々はアンサンブルメンバーの混同行列を推定し、推定された性能に応じてそれらを重み付けする、ディープアンサンブル向けのsoft Dawid Skeneと呼ばれる集約手法を提案する。Soft Dawid Skeneは、クラウドソーシングでよく用いられるハードラベルとは対照的にソフトラベルを集約する。広範な実験において、アンサンブル平均と比較したsoft Dawid Skeneの正解率、較正、および分布外（OOD）検知における優位性を実証的に示している。",
+    "nextReads": [
+      {
+        "label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles (2017)",
+        "id": null
+      },
+      {
+        "label": "Maximum Likelihood Estimation of Observer Error-Rates Using the EM Algorithm (Dawid-Skene) (1979)",
+        "id": null
+      },
+      {
+        "label": "DSDE: Using Proportion Estimation to Improve Model Selection for Out-of-Distribution Detection (2024)",
+        "id": "2411.01487v1"
+      }
+    ]
+  },
+  "2503.06985v1": {
+    "titleJa": "償却構造推論としての決定木学習",
+    "domain": "structured",
+    "setting": null,
+    "task": "表形式異常検知・決定木",
+    "taskEn": "Tabular Decision Tree AD",
+    "proposedMethod": "DT-GFN",
+    "datasets": [],
+    "what": "表形式データにおける貪欲ヒューリスティックの限界を克服しスケーリング則と分布外頑健性を獲得するため、決定木構築を逐次計画問題として定式化してGFlowNetでベイズ事後分布から決定木をサンプリング・アンサンブル化する手法DT-GFNを提案する研究である。",
+    "whatEn": "This paper proposes DT-GFN, an amortized structure inference approach that formulates decision tree construction as sequential planning solved with a GFlowNet policy to sample trees from the Bayesian posterior, excelling in tabular classification, distribution shift, and anomaly detection.",
+    "novel": "著者らは、決定木探索をGFlowNet（深層強化学習）を用いた償却構造推論によるベイズ事後サンプリングとして定式化し、より短い記述長と高い解釈性を保ちながらアンサンブルサイズに応じた一貫した性能スケーリングと分布シフト・異常検知での優位性を達成した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in framing decision tree learning as amortized Bayesian posterior sampling via GFlowNets (DT-GFN), producing shorter, interpretable trees whose random-forest ensembles scale consistently in performance.",
+    "method": "決定木の構築プロセスを逐次計画問題として定式化し、深層強化学習（GFlowNet）方策を訓練してデータのベイズ事後分布から決定木をサンプリングし、さらにそれらを集約してランダムフォレスト様アンサンブルを形成する（DT-GFN）。",
+    "methodEn": "DT-GFN treats decision tree construction as a sequential planning problem trained via a GFlowNet policy to sample decision trees from the Bayesian posterior, which can be ensembled into a random forest.",
+    "validation": "実データ由来の標準分類ベンチマーク、分布シフトへの頑健性、および異常検知タスクにおいて最先端の決定木・深層学習手法を上回り、より短い記述長で解釈可能なモデルとアンサンブル規模に応じた一貫した性能向上を示したと報告している。",
+    "validationEn": "DT-GFN is reported to outperform SOTA decision-tree and deep-learning methods on tabular classification benchmarks, distribution-shift robustness, and anomaly detection while yielding shorter, interpretable trees.",
+    "discussion": "異常検知に用いた具体的な表形式データセット名や設定（教師あり/教師なし）、および高次元・連続値特徴を多く含む表データでのGFlowNet訓練コストはアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific tabular anomaly detection benchmarks, supervision protocols, and GFlowNet training costs on high-dimensional continuous tables are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "表形式データに対する予測モデルの構築は、特に一貫したスケーリング（すなわちより多くの計算資源がより高い性能につながること）と訓練データ分布を超えた体系的汎化において根本的な課題を呈している。極めて巨大な探索空間を考慮すると決定木モデルの設計はとりわけ困難であり、既存手法の大半は貪欲なヒューリスティックに依存している一方、深層学習の帰納バイアスは表形式データには自然に存在しない時間的または空間的構造を期待している。我々は、データから予測的決定木アンサンブルを学習するためのハイブリッドな償却構造推論（amortized structure inference）アプローチを提案し、決定木構築を逐次計画問題として定式化する。この問題を解くために深層強化学習（GFlowNet）方策を訓練し、ベイズ事後分布から決定木をサンプリングする生成モデルを得る。我々のアプローチDT-GFNは、実世界データに由来する標準分類ベンチマーク、分布シフトへの頑健性、および異常検知において最先端の決定木手法および深層学習手法を上回り、しかもより短い記述長を持つ解釈可能なモデルを生成することを示す。訓練済みDT-GFNモデルからのサンプルをアンサンブル化してランダムフォレストを構築でき、さらにアンサンブルサイズに対して性能が一貫してスケールし、体系的に汎化し続ける予測器アンサンブルが得られることを示している。",
+    "nextReads": [
+      {
+        "label": "GFlowNet Foundations (2023)",
+        "id": null
+      },
+      {
+        "label": "Trees vs. Neural Networks on Tabular Data: Why Do Tree-Based Models Still Outperform Deep Learning? (2022)",
+        "id": null
+      },
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2503.06771v1": {
+    "titleJa": "生成AIと意味通信によるネットワーク化ロボティクスのためのタスク指向型接続性",
+    "domain": "general",
+    "setting": null,
+    "task": "マルチロボット異常検知・意味通信",
+    "taskEn": "Multi-Robot Anomaly Detection",
+    "proposedMethod": "SemCom / GenAI-agent",
+    "datasets": [],
+    "what": "産業環境における自律型マルチロボット協調に向けて、意味ある情報のみを優先伝送する目標指向型意味通信（SemCom）と、指示解釈・資源配分・環境変化適応を担う生成AI（GenAI）エージェントを統合し、マルチロボット異常検知ユースケースで検証した研究である。",
+    "whatEn": "This paper integrates goal-oriented semantic communication (SemCom) with a Generative AI agent for networked robotics, validated via a multi-robot anomaly detection simulation where robots detect, compress, and transmit task-critical semantics.",
+    "novel": "著者らは、ネットワーク・ロボット環境の動的変化へ適応するGenAIエージェントと通信量・遅延を抑える意味通信（SemCom）を統合し、最小限の人的介入で複雑な協調タスクと異常検知情報伝送を実現する枠組みを提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in coupling semantic communications (SemCom) with a GenAI-agent under a semantic-aware network to coordinate networked robots and compress anomaly-relevant features with reduced traffic.",
+    "method": "ロボットとネットワーク間で重要な意味情報のみを抽出・圧縮伝送する目標指向型意味通信（SemCom）と、高レベルタスク指示の解釈・通信資源配分・環境変化への動的適応を行うGenAIエージェントを協調動作させる。",
+    "methodEn": "SemCom compresses and prioritizes task-critical semantic features for transmission while a GenAI-agent interprets instructions, allocates communication resources, and coordinates multi-robot adaptation.",
+    "validation": "ロボットが分類用情報を検出・圧縮・伝送するマルチロボット異常検知ユースケースのシミュレーションで検証し、重要な意味的詳細を保持したままデータトラフィックを大幅に削減し、タスク協調とネットワーク適応を実現したと報告している。",
+    "validationEn": "Validated in a multi-robot anomaly detection simulation, SemCom is reported to substantially reduce data traffic while preserving key semantic details alongside GenAI-agent task coordination.",
+    "discussion": "検証がシミュレーションベースにとどまる点、異常検知器自体のモデル構造・検知精度・トラフィック削減率の具体数値、およびGenAIエージェントの計算遅延がアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Validation is simulation-only, and specific anomaly detector architectures, numerical classification metrics, traffic reduction percentages, and GenAI latency overhead are omitted from the abstract.",
+    "abstractJa": "ロボティクス、高度な通信ネットワーク、および人工知能（AI）の融合は、完全に自動化・知能化された運用を通じて産業を変革する可能性を秘めている。本研究では、意味認識型ネットワークの下で目標指向型意味通信（SemCom）と生成AI（GenAI）エージェントを統合する、ロボット向けの新規協働フレームワークを導入する。SemComはロボットとネットワーク間で有意義な情報の交換を優先し、それによってオーバーヘッドと遅延を削減する。一方、GenAIエージェントは生成AIモデルを活用して高レベルのタスク指示を解釈し、リソースを配分し、ネットワーク環境およびロボット環境双方における動的変化に適応する。このエージェント駆動型パラダイムは新たなレベルの自律性と知能をもたらし、最小限の人的介入でネットワーク化ロボットの複雑なタスクを遂行可能にする。我々はマルチロボット異常検知ユースケースのシミュレーションを通じて提案アプローチを検証し、そこではロボットが分類のために関連情報を検出・圧縮・伝送する。シミュレーション結果は、SemComが重要な意味的詳細を保持しつつデータトラフィックを大幅に削減すること、そしてGenAIエージェントがタスク協調とネットワーク適応を保証することを確認している。この相乗効果は、現代の産業環境に向けた堅牢で効率的かつスケーラブルなソリューションを提供する。",
+    "nextReads": [
+      {
+        "label": "Semantic Communications: Principles and Challenges (2022)",
+        "id": null
+      },
+      {
+        "label": "Large Language Models for Multi-Robot Systems: A Survey (2024)",
+        "id": null
+      },
+      {
+        "label": "An Open-RAN Testbed for Detecting and Mitigating Radio-Access Anomalies (2025)",
+        "id": "2503.10255v1"
+      }
+    ]
+  },
+  "2503.06661v1": {
+    "titleJa": "AA-CLIP：異常認識CLIPによるゼロショット異常検知の強化",
+    "domain": "image",
+    "setting": "zero_shot",
+    "task": "ゼロショット異常検知",
+    "taskEn": "Zero-Shot Anomaly Detection",
+    "proposedMethod": "AA-CLIP",
+    "datasets": [],
+    "what": "強い汎化性を持つ一方で「異常非認識（Anomaly-Unawareness）」により正常・異常特徴の識別力が限定されていたCLIPに対し、異常認識テキストアンカー構築とパッチレベル視覚特徴整列の2段階で残差アダプタを用いて段階適応させるゼロショット異常検知手法AA-CLIPを提案する研究である。",
+    "whatEn": "This paper proposes Anomaly-Aware CLIP (AA-CLIP) for zero-shot anomaly detection, using residual adapters in a two-stage strategy that first learns anomaly-aware text anchors and then aligns patch-level visual features to those anchors.",
+    "novel": "著者らは、CLIPのクラス知識を保持したままテキスト空間と視覚空間の双方で異常識別力を高めるため、異常認識テキストアンカーの生成とパッチレベル視覚特徴整列を残差アダプタにより制御された形で段階適用する2段階手法AA-CLIPを新規性として主張している。",
+    "novelEn": "The authors claim novelty in addressing CLIP's anomaly-unawareness via a two-stage residual-adapter adaptation—creating anomaly-aware text anchors before aligning patch-level visual features—preserving base class knowledge.",
+    "method": "第1段階で正常意味と異常意味を明確に区別する異常認識テキストアンカーを構築し、第2段階で残差アダプタを用いてパッチレベルの視覚特徴をこれらのアンカーへ制御された形で段階的に整列させ、精密なゼロショット異常局在化を行う（AA-CLIP）。",
+    "methodEn": "AA-CLIP first establishes anomaly-aware text anchors separating normal and abnormal semantics, then gradually adapts patch-level visual features to these anchors via residual adapters for precise localization.",
+    "validation": "広範な実験によりゼロショット異常検知（AD）タスクにおける資源効率の良いソリューションであることを検証し、産業および医用応用で最先端の結果を達成したと報告している。",
+    "validationEn": "Extensive experiments are reported to validate AA-CLIP as a resource-efficient zero-shot AD solution achieving state-of-the-art results across industrial and medical applications.",
+    "discussion": "使用された産業・医用ベンチマークデータセット名や補助訓練データの構成、および具体的なAUROC・PRO数値はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific industrial and medical dataset names, auxiliary tuning data details, and numerical AUROC/PRO results are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "異常検知（AD）は欠陥検出や病変検出のような応用のために外れ値を特定する。CLIPはその強力な汎化能力によりゼロショットADタスクで有望性を示すものの、本質的な異常非認識性（Anomaly-Unawareness）のために正常特徴と異常特徴の間の識別が限定的になっている。この問題を解決するため、我々はCLIPの汎化能力を保持したままテキスト空間と視覚空間の双方においてCLIPの異常識別能力を高めるAnomaly-Aware CLIP（AA-CLIP）を提案する。AA-CLIPは簡潔かつ効果的な2段階アプローチによって実現される。すなわち、まず正常と異常の意味を明確に区別する異常認識テキストアンカーを作成し、次に精密な異常局在化のためにパッチレベルの視覚特徴をこれらのアンカーと整列させる。この2段階戦略は残差アダプタの助けを借りて制御された方法でCLIPを段階的に適応させ、CLIPのクラス知識を維持しながら効果的なADを達成する。広範な実験により、AA-CLIPがゼロショットADタスクのためのリソース効率の高いソリューションであることが検証され、産業および医用応用において最先端の結果を達成した。コードは https://github.com/Mwxinnn/AA-CLIP で公開されている。",
+    "nextReads": [
+      {
+        "label": "AnomalyCLIP: Object-Agnostic Prompt Learning for Zero-shot Anomaly Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "Bayesian Prompt Flow Learning for Zero-Shot Anomaly Detection (2025)",
+        "id": "2503.10080v3"
+      },
+      {
+        "label": "PA-CLIP: Enhancing Zero-Shot Anomaly Detection through Pseudo-Anomaly Awareness (2025)",
+        "id": "2503.01292v1"
+      }
+    ]
+  },
+  "2503.06442v2": {
+    "titleJa": "OT-DETECTOR：ゼロショット分布外検知のための最適輸送の探求",
+    "domain": "general",
+    "setting": "zero_shot",
+    "task": "ゼロショット分布外検知",
+    "taskEn": "Zero-Shot OOD Detection",
+    "proposedMethod": "OT-DETECTOR",
+    "datasets": [],
+    "what": "分布内（ID）データでの学習を要さないCLIP等を用いたゼロショット分布外（OOD）検知において、意味的マッチングのみに頼り分布的差異を見落とす従来法の限界を克服するため、最適輸送（OT）の輸送質量・輸送コストをOODスコアとして活用するOT-DETECTORを提案する研究である。",
+    "whatEn": "This paper proposes OT-DETECTOR, a zero-shot OOD detection framework using Optimal Transport (OT) cross-modal transport mass and transport cost as semantic and distributional OOD scores, enhanced by a Semantic-aware Content Refinement (SaCR) module.",
+    "novel": "著者らは、クロスモーダル間の意味的乖離を捉える輸送質量（transport mass）と分布的乖離を捉える輸送コスト（transport cost）の双方を最適輸送（OT）で統合した点、およびIDラベルの意味手がかりから困難なOODとの分布差を増幅するSaCRモジュールを新規性として主張している。",
+    "novelEn": "The authors claim novelty in quantifying both semantic and distributional discrepancies via Optimal Transport mass and cost, alongside a Semantic-aware Content Refinement (SaCR) module amplifying separation on hard OODs.",
+    "method": "テストサンプルと分布内（ID）ラベル間のクロスモーダル最適輸送（OT）を解き、意味的指標としての輸送質量と分布的指標としての輸送コストを統合してOODスコアを算出するとともに、IDラベルの意味手がかりで特徴を洗練するSaCRモジュールでIDと困難なOODの差異を増幅する（OT-DETECTOR）。",
+    "methodEn": "OT-DETECTOR computes cross-modal Optimal Transport between test samples and ID labels, using transport mass and cost as semantic and distributional OOD scores, paired with SaCR to amplify ID vs. hard-OOD discrepancy.",
+    "validation": "複数のベンチマークでの広範な実験において、多様なOOD検知タスク、特に困難なhard-OODシナリオで最先端性能を達成したと報告している。",
+    "validationEn": "Extensive experiments across several benchmarks are reported to achieve state-of-the-art performance on OOD detection, particularly in challenging hard-OOD scenarios.",
+    "discussion": "使用された具体的なOODベンチマークデータセット名（ImageNetやOpenOOD等）、最適輸送計算に伴う推論計算コスト、および定量的数値指標はアブストラクトに記載されておらず、具体的な制約事項の記載はない。",
+    "discussionEn": "Specific benchmark names, numerical AUROC/FPR95 results, and Optimal Transport computational overhead are omitted, and the abstract does not explicitly state limitations.",
+    "abstractJa": "分布外（OOD）検知は、実世界応用における機械学習モデルの信頼性と安全性を確保するために極めて重要である。分布内（ID）データでの訓練を必要としないゼロショットOOD検知はCLIPのような視覚言語モデルの登場によって実現可能になったものの、既存手法は主に意味的マッチングに焦点を当てており分布的差異を十分に捉えられていない。これらの制限に対処するため、我々はテストサンプルとIDラベルの間の意味的および分布的差異の双方を定量化するべく最適輸送（OT）を採用した新規フレームワーク、OT-DETECTORを提案する。具体的には、それぞれ意味単位および分布単位のOODスコアとしてクロスモーダル輸送質量（transport mass）および輸送コスト（transport cost）を導入し、OODサンプルのより頑健な検知を可能にする。さらに、IDラベルからの意味的手がかりを利用してIDサンプルと困難な（hard）OODサンプル間の分布的差異を増幅する、Semantic-aware Content Refinement（SaCR）モジュールを提示する。複数のベンチマークでの広範な実験は、OT-DETECTORが様々なOOD検知タスク、特に困難なhard-OODシナリオにおいて最先端の性能を達成することを実証している。",
+    "nextReads": [
+      {
+        "label": "Maximum Concept Matching for Zero-Shot Out-of-Distribution Detection (MCM) (2022)",
+        "id": null
+      },
+      {
+        "label": "NegLabel: Negative-Label-Guided Zero-Shot OOD Detection (2024)",
+        "id": null
+      },
+      {
+        "label": "Reflexive Guidance: Improving OoDD in Vision-Language Models via Self-Guided Image-Adaptive Concept Generation (2024)",
+        "id": "2410.14975v2"
+      }
+    ]
+  }
+}

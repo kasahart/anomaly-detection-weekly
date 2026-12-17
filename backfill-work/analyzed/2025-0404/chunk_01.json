@@ -1,0 +1,276 @@
+{
+  "2504.02775v2": {
+    "titleJa": "TailedCore：教師なしロングテール・ノイズ混入異常検知のための少数ショットサンプリング",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TailedCore",
+    "datasets": [],
+    "what": "正常データセットに欠陥領域（ノイズ）が混入し、かつ製品クラス分布が未知のロングテールである実践的な教師なし異常検知に向け、テールクラスとノイズを独立に扱うメモリベース異常検知手法TailedCoreを提案した研究。",
+    "whatEn": "This paper proposes TailedCore and TailSampler for unsupervised anomaly detection when normal training data is both contaminated with noisy defect regions and drawn from an unknown long-tailed product class distribution.",
+    "novel": "著者らは、ピクセルノイズへの頑健性を高めるとテールクラス性能が落ちるという「テール対ノイズのトレードオフ」を指摘し、埋め込み類似度の対称性仮定からクラスサイズを推定するTailSamplerでテールクラスを排他的にサンプリングして分離処理する点を新規性としている。",
+    "novelEn": "The authors claim novelty in identifying the tail-versus-noise trade-off and designing TailSampler, which estimates class cardinality from symmetric embedding similarity assumptions to sample and handle tail-class examples separately.",
+    "method": "クラスごとの埋め込み類似度分布に関する対称性仮定に基づきサンプルのクラス規模を推定するクラスサイズ予測器TailSamplerを用いてテールクラスサンプルのみを抽出し、ノイズと独立して扱うことでテール情報を保持しつつノイズ耐性を備えたメモリバンク型モデルTailedCoreを構築する。",
+    "methodEn": "TailSampler predicts class sizes via a symmetric embedding-similarity assumption to isolate tail-class samples from noise, enabling the TailedCore memory bank to preserve tail representations while remaining noise-robust.",
+    "validation": "教師なしロングテール・ノイズ混入異常検知設定における広範な実験で、ほとんどの実験設定において既存の最先端手法を上回ったと報告している。",
+    "validationEn": "Extensive validation under the unsupervised long-tail noisy anomaly detection setting shows TailedCore outperforming state-of-the-art baselines in most configurations.",
+    "discussion": "アブストラクトには評価に用いた具体的データセット名（MVTec AD等の改変設定か否か）、AUROC・PROの定量値、およびメモリ構築の計算負荷や対称性仮定が崩れる場合の挙動は記載されていない。",
+    "discussionEn": "The abstract does not name the evaluation datasets, report quantitative AUROC/PRO metrics, or analyze failure cases when the symmetric similarity distribution assumption breaks.",
+    "abstractJa": "我々は、正常データセットが欠陥領域で汚染されており、かつその製品クラス分布が未知のロングテールであるという実用的で困難な環境において、教師なし異常検知を解決することを目指す。既存モデルは、ピクセルノイズに対してロバストにするとテールクラス（少数派クラス）のサンプルに対する性能が劣化し、その逆もまた然りという「テール対ノイズのトレードオフ」に悩まされていることを観察した。この問題を緩和するため、我々はテールクラスのサンプルとノイズサンプルを独立に扱う。この目的のため、埋め込み類似度のクラスごとの分布に関する対称性仮定に基づいてサンプルのクラス規模（cardinality）を推定する新規クラスサイズ予測器TailSamplerを提案する。TailSamplerはテールクラスのサンプルを排他的にサンプリングするために利用でき、それらを別個に扱うことを可能にする。これらの側面に基づき、テールクラス情報を良好に捉えつつノイズに対してもロバストなメモリを備えたメモリベース異常検知モデルTailedCoreを構築した。教師なしロングテール・ノイズ混入異常検知設定においてTailedCoreの有効性を広範に検証し、ほとんどの設定においてTailedCoreが最先端手法を上回ることを示した。",
+    "nextReads": [
+      {
+        "label": "Towards Total Recall in Industrial Anomaly Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "SoftPatch: Unsupervised Anomaly Detection with Noisy Data (2022)",
+        "id": null
+      },
+      {
+        "label": "InReaCh: Improving Industrial Anomaly Detection under Long-Tailed and Noisy Settings (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2504.02737v3": {
+    "titleJa": "RBT4DNN：ニューラルネットワークの要求ベーステスト",
+    "domain": "general",
+    "setting": null,
+    "task": "欠陥検出",
+    "taskEn": "Fault Detection",
+    "proposedMethod": "RBT4DNN",
+    "datasets": [],
+    "what": "形式仕様化が困難な深層ニューラルネットワーク（DNN）に対し、自然言語の機能要求文と用語集から意味的特徴空間を定義し、事前条件を満たすテスト入力を生成モデルで生成してDNNの欠陥検出や汎化検証を行う要求ベーステスト手法RBT4DNNを提案した研究。",
+    "whatEn": "This paper proposes RBT4DNN, a requirements-based testing method that formalizes natural-language functional requirements in a semantic feature space and fine-tunes a generative model to synthesize precondition-satisfying test inputs for DNN fault detection.",
+    "novel": "著者らは、自然言語要求文の事前条件を意味特徴の論理結合として形式化し、該当する訓練データでファインチューニングした生成モデルから現実的かつ多様なテスト入力を生成して事後条件と照合する要求駆動型テスト枠組みを新規性としている。",
+    "novelEn": "The authors claim novelty in translating natural-language requirement preconditions into logical combinations of semantic features and fine-tuning a generative model to synthesize realistic test inputs for verifying requirement postconditions.",
+    "method": "自然言語の機能要求文と用語集から意味的特徴空間を定義し、要求の事前条件をそれら意味特徴の論理結合として形式化する。特徴組み合わせに合致する訓練データで生成モデルをファインチューニングして事前条件を満たすテスト入力を生成し、対象DNNを実行して期待される事後条件と出力を比較する。",
+    "methodEn": "RBT4DNN defines a semantic feature space from a requirements glossary, formalizes preconditions as logical combinations of features, fine-tunes a generative model on matching training examples, and checks DNN outputs against expected postconditions.",
+    "validation": "RBT4DNNで生成されたテストが現実的で多様かつ要求の事前条件に整合しており、モデル挙動の標的解析と効果的な欠陥検出を可能にすることを評価で確認したと報告している。",
+    "validationEn": "Evaluation shows RBT4DNN-generated tests are realistic, diverse, and aligned with requirement preconditions, enabling targeted behavior analysis and effective fault detection.",
+    "discussion": "アブストラクトには評価対象としたDNNタスクやデータセット名、使用した生成モデルのアーキテクチャ、および検出された欠陥数や生成コストの定量詳細は記載されていない。",
+    "discussionEn": "The abstract does not specify the target DNN tasks, datasets, underlying generative model architecture, or quantitative fault-detection rates.",
+    "abstractJa": "テストにより、開発者はシステムが期待通りに機能しているかを判定できる。しかし、そのようなシステムに深層ニューラルネットワーク（DNN）が含まれる場合、機能要求の形式化が困難な関数をDNNが近似するため、テストは困難になる。これにより、十分に発展した要求ベーステストのアプローチをDNNへ適用することが妨げられている。この課題に対処するため、自然言語の要求文を用いる要求ベーステスト手法（RBT4DNN）を提案する。これらの要求文は、テスト入力生成に活用できる意味的特徴空間を定義するために用語集を使用する。RBT4DNNは機能要求の事前条件をそれら意味特徴の論理結合として形式化する。これらの特徴組み合わせに一致する訓練データを用いて生成モデルをファインチューニングすることで、事前条件を満たすテスト入力を確実に生成できる。訓練済みDNN上でこれらのテストを実行することで、その出力を期待される要求の事後条件の振る舞いと比較することが可能となる。RBT4DNNについて2つのユースケースを提案する：(1) DNNの正当性特性を定義する要求が与えられた場合、RBT4DNNは欠陥を検出するための新規アプローチを構成する、(2) 開発中に要求誘導型でモデル挙動を探索することで、開発者にモデルの汎化性能に関するフィードバックを提供できる。さらなる評価により、RBT4DNNが生成したテストは現実的で多様かつ要求の事前条件に整合しており、モデル挙動の的を絞った解析と効果的な欠陥検出を可能にすることが示された。",
+    "nextReads": [
+      {
+        "label": "DeepXplore: Automated Whitebox Testing of Deep Learning Systems (2017)",
+        "id": null
+      },
+      {
+        "label": "Semantic-Based Testing of Deep Neural Networks (2022)",
+        "id": null
+      },
+      {
+        "label": "Requirements-Driven Testing for Autonomous Perception Systems (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2504.02685v1": {
+    "titleJa": "STOOD-X手法：説明可能性を強化した大規模データセット向け統計的ノンパラメトリック検定による分布外検知",
+    "domain": "general",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "STOOD-X",
+    "datasets": [],
+    "what": "分布仮定への依存、スケーラビリティの制約、解釈可能性の欠如という既存OOD検知の課題を克服するため、Wilcoxon-Mann-Whitneyノンパラメトリック検定とBLUE XAI準拠の概念ベース視覚説明を統合した2段階手法STOOD-Xを提案した研究。",
+    "whatEn": "This paper proposes STOOD-X, a two-stage OOD detection methodology pairing feature-space distances and a Wilcoxon-Mann-Whitney nonparametric test with BLUE XAI concept-based visual explanations.",
+    "novel": "著者らは、特徴空間の特定の分布仮定を置かないWilcoxon-Mann-Whitney検定による大規模・高次元対応のOOD検知と、判断根拠となる特徴を示すBLUE XAIパラダイム準拠の概念ベース視覚説明を統合した2段階設計を新規性としている。",
+    "novelEn": "The authors claim novelty in combining distribution-free Wilcoxon-Mann-Whitney nonparametric testing on feature distances with BLUE XAI concept-based visual explanations for scalable, interpretable post-hoc OOD detection.",
+    "method": "第1段階で特徴空間距離とWilcoxon-Mann-Whitney検定を用いて特定の分布を仮定せずにOODサンプルを識別し、第2段階でBLUE XAIパラダイムに沿ったユーザフレンドリーな概念ベースの視覚的説明を生成して各判定を駆動する特徴を明らかにする。",
+    "methodEn": "In stage one, STOOD-X applies feature-space distances and a Wilcoxon-Mann-Whitney test without distributional assumptions to flag OOD inputs; in stage two, it produces concept-based visual explanations aligned with the BLUE XAI paradigm.",
+    "validation": "ベンチマークデータセットと複数アーキテクチャにわたる広範な実験により、特に高次元で複雑な設定において既存の最先端事後適用（post-hoc）OOD検知器に対して競争力のある性能を示し、人間の監視・バイアス検出・デバッグを支援すると報告している。",
+    "validationEn": "Extensive experiments across benchmark datasets and architectures report competitive performance against state-of-the-art post-hoc OOD detectors, particularly in high-dimensional complex settings.",
+    "discussion": "アブストラクトには使用したベンチマークデータセット名やAUROC・FPR95等の定量数値、およびノンパラメトリック検定の参照サンプル数や推論計算コストの詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the specific benchmark datasets, report quantitative AUROC/FPR95 scores, or detail computational cost of the pairwise nonparametric test at inference time.",
+    "abstractJa": "分布外（OOD）検知は機械学習における重要なタスクであり、特にモデルの失敗が深刻な結果を招き得る安全性重視のアプリケーションでは極めて重要である。しかし、現在のOOD検知手法は制限的な分布仮定、限定されたスケーラビリティ、および解釈可能性の欠如に悩まされることが多い。これらの課題に対処するため、統計的ノンパラメトリック検定によるOOD検知と説明可能性（eXplainability）の強化を組み合わせた2段階の手法であるSTOOD-Xを提案する。第1段階では、STOOD-Xは特定の特徴分布を仮定することなくOODサンプルを識別するため、特徴空間距離とWilcoxon-Mann-Whitney検定を使用する。第2段階では、BLUE XAIパラダイムに沿って各判断を駆動する特徴を明らかにする、ユーザフレンドリーで概念ベースの視覚的説明を生成する。ベンチマークデータセットと複数のアーキテクチャにわたる広範な実験を通じて、STOOD-Xは特に高次元で複雑な設定において最先端の事後適用（post hoc）OOD検知器に対して競争力のある性能を達成している。さらに、その説明可能性フレームワークは人間の監視、バイアス検出、およびモデルデバッグを可能にし、人間とAIシステム間の信頼と協調を育む。したがって、STOOD-X手法は実世界のOOD検知タスクに対するロバストで説明可能かつスケーラブルなソリューションを提供する。",
+    "nextReads": [
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": null
+      },
+      {
+        "label": "Out-of-Distribution Detection with Deep Nearest Neighbors (2022)",
+        "id": null
+      },
+      {
+        "label": "Concept Bottleneck Models (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2504.02511v1": {
+    "titleJa": "機械学習による多様体の解析的発見",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "多様体学習",
+    "taskEn": "Manifold Learning",
+    "proposedMethod": "GAMLA",
+    "datasets": [],
+    "what": "高次元データに内在する滑らかな低次元多様体の大域的座標と明示的解析表現を2段階のオートエンコーダ学習で獲得し、曲率・法線ベクトルの導出や異常検知・分類に活用する枠組みGAMLAを提案した研究。",
+    "whatEn": "This paper introduces GAMLA (Global Analytical Manifold Learning using Auto-encoding), a two-round autoencoding framework deriving character and complementary latent representations to analytically describe smooth manifolds and support anomaly detection.",
+    "novel": "著者らは、大域的見識や解析的記述を欠く従来の多様体学習に対し、多様体を展開する大域座標（character representation）と近似的陽表現（complementary representation）の2表現で潜在空間全体を分解し、曲率・法線ベクトルを解析導出できる点を新規性としている。",
+    "novelEn": "The authors claim novelty in a two-round autoencoding process producing complementary representations that unfold global manifold coordinates and analytically yield geometric properties such as curvature and normal vectors.",
+    "method": "オートエンコーディング枠組み内で2ラウンドの訓練を行い、多様体を展開して大域座標を与えるcharacter表現と多様体の近似的な明示記述を与えるcomplementary表現を導出する。両表現により潜在空間全体を分解して多様体周囲の局所空間構造を特徴付け、異常検知やカテゴリ分類へ応用する。",
+    "methodEn": "GAMLA performs two-round autoencoding to obtain a character representation (global manifold coordinates) and a complementary representation (explicit manifold description), decomposing the latent space to characterize surrounding structure for anomaly detection.",
+    "validation": "ベンチマークデータセットと実世界応用にわたる広範な実験により、GAMLAが計算効率と解釈可能性を達成しつつ正確な幾何学的・構造的洞察を提供することを示したと報告している。",
+    "validationEn": "Extensive experiments on benchmark datasets and real-world applications demonstrate GAMLA's computational efficiency, interpretability, and geometric insights including effectiveness in anomaly detection and categorization.",
+    "discussion": "アブストラクトには使用したベンチマークデータセット名、異常検知タスク単体での定量スコア（AUC等）、および非滑らか・トポロジー的に複雑な多様体に対する制約の詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the benchmark datasets, report standalone quantitative anomaly detection scores, or discuss limitations on non-smooth or disconnected manifolds.",
+    "abstractJa": "高次元データ内の低次元構造を理解することは、複雑なデータセットにおける可視化、解釈、およびノイズ除去にとって極めて重要である。多様体学習技術の進歩にもかかわらず、限定的な大域的洞察や解釈可能な解析的記述の欠如といった主要な課題が未解決のままである。本研究では、新規フレームワークGAMLA（Global Analytical Manifold Learning using Auto-encoding）を導入する。GAMLAは、オートエンコーディングフレームワーク内で2ラウンドの訓練プロセスを採用し、基礎となる多様体に対するcharacter表現とcomplementary表現の双方を導出する。character表現では多様体を展開して大域座標を提供するパラメトリック関数によって多様体が表現される一方、complementary表現では近似的な陽的多様体記述が開発され、高次元データセットの根底にある滑らかな多様体の大域的かつ解析的な表現を提供する。これにより、曲率や法線ベクトルといった幾何学的特性の解析的導出が可能になる。さらに、2つの表現が一体となって潜在空間全体を分解するため、多様体周囲の局所的空間構造を特徴付けることができ、異常検知やカテゴリ分類において特に有効であることが分かった。ベンチマークデータセットおよび実世界アプリケーションにわたる広範な実験を通じて、GAMLAは正確な幾何学的・構造的洞察を提供しながら計算効率と解釈可能性を達成する能力を実証した。本フレームワークはデータ駆動型多様体学習と解析幾何学のギャップを埋め、複雑なデータセットの本質的特性を探求するための汎用ツールを提示するものである。",
+    "nextReads": [
+      {
+        "label": "Isomap: A Global Geometric Framework for Nonlinear Dimensionality Reduction (2000)",
+        "id": null
+      },
+      {
+        "label": "Contractive Auto-Encoders: Explicit Invariance During Feature Extraction (2011)",
+        "id": null
+      },
+      {
+        "label": "Manifold Learning and Out-of-Distribution Detection with Autoencoders (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2504.02507v1": {
+    "titleJa": "ZClip：LLM事前学習のための適応的スパイク緩和",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "ZClip",
+    "datasets": [],
+    "what": "大規模言語モデル（LLM）の事前学習における勾配不安定性と損失スパイクを未然に防ぐため、勾配ノルムの時系列統計量に基づくZスコア異常検知でクリッピング閾値を動的調整する適応的勾配クリッピング手法ZClipを提案した研究。",
+    "whatEn": "This paper proposes ZClip, an adaptive gradient clipping algorithm that uses z-score-based anomaly detection over the temporal statistics of gradient norms to dynamically adjust clipping thresholds and prevent loss spikes during LLM pre-training.",
+    "novel": "著者らは、固定閾値やヒューリスティックに頼る従来の事後対処的勾配クリッピングと異なり、勾配ノルムのスケールや時間変化に関する事前仮定を置かずにZスコア異常検知で過大な勾配スパイクを先制検出・緩和し、通常の収束を妨げない点を新規性としている。",
+    "novelEn": "The authors claim novelty in a proactive adaptive clipping scheme that makes no prior assumptions on gradient-norm scale or evolution, using z-score anomaly detection to suppress large gradient spikes without impeding normal convergence.",
+    "method": "LLM事前学習中の各ステップにおける勾配ノルムの時系列統計特性を追跡し、Zスコアに基づく異常検知によって異常な勾配スパイクを特定した上でクリッピング閾値を動的に調整する。",
+    "methodEn": "ZClip tracks running statistical properties of gradient norms over training steps and applies z-score anomaly detection to dynamically adapt clipping thresholds whenever abnormal gradient spikes occur.",
+    "validation": "アブストラクトでは、悪性の損失スパイクを防止しつつ通常の収束を阻害しないアルゴリズムとオープンソースコードの提供が述べられているが、具体的なLLM規模・モデル名や訓練実験の定量結果は記載されていない。",
+    "validationEn": "The abstract states that ZClip prevents malignant loss spikes without interfering with convergence and provides public code, though specific LLM architectures, training scales, and quantitative benchmark runs are not detailed.",
+    "discussion": "アブストラクトには評価対象としたLLMパラメータ規模・トークン数、ベースライン（定数クリッピング等）との損失推移比較、およびウィンドウ・Zスコア閾値ハイパーパラメータの感度に関する記載はない。",
+    "discussionEn": "The abstract does not report model sizes, training benchmarks, quantitative convergence comparisons against fixed clipping, or hyperparameter sensitivity.",
+    "abstractJa": "大規模言語モデル（LLM）の訓練には、勾配の不安定性や損失スパイクを含む数多くの課題が伴う。これらの現象は破滅的な発散を引き起こし、コストのかかるチェックポイント復元やデータバッチのスキップを余儀なくさせることがある。定数クリッピングやノルムベース手法のような従来の勾配クリッピング技術は、固定された閾値やヒューリスティックに依存するためこれらの問題に効果的に対処できず、非効率な学習や頻繁な手動介入を必要としていた。本研究では、時間経過に伴う勾配ノルムの統計的特性に基づいてクリッピング閾値を動的に調整する適応的勾配クリッピングアルゴリズムZClipを提案する。従来の事後反応的（reactive）な戦略とは異なり、ZClipは勾配ノルムのスケールや時間的推移に関する事前仮定を一切置くことなく、訓練動態へ先制的に（proactively）適応する。その中核において、ZClipはZスコアに基づく異常検知を活用して大きな勾配スパイクを特定・緩和し、悪性の損失スパイクを防ぎつつ、それ以外の場面では収束を妨げない。コードは https://github.com/bluorion-com/ZClip で公開されている。",
+    "nextReads": [
+      {
+        "label": "PaLM: Scaling Language Modeling with Pathways (2022)",
+        "id": null
+      },
+      {
+        "label": "Small-scale Proxies for Large-scale Transformer Training Instabilities (2023)",
+        "id": null
+      },
+      {
+        "label": "Adaptive Gradient Clipping for Robust Training (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2504.02498v1": {
+    "titleJa": "VISTA：時系列異常検知のための教師なし2D時間依存表現",
+    "domain": "timeseries",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "VISTA",
+    "datasets": [],
+    "what": "ラベルなし時系列データのノイズや1D表現の限界を克服するため、STL分解、2D時間相関行列への変換、および事前学習済み特徴抽出器による多変量時間集約を統合した訓練不要・教師なし時系列異常検知アルゴリズムVISTAを提案した研究。",
+    "whatEn": "This paper introduces VISTA, a training-free unsupervised time series anomaly detection algorithm combining STL decomposition, 2D temporal correlation matrices via self-attention, and pretrained multivariate temporal aggregation.",
+    "novel": "著者らは、対象データでの学習を一切要さず迅速な展開と容易なハイパーパラメータ調整を可能にしつつ、1D時系列を2D時間相関行列へ変換して豊かな依存関係をモデル化する訓練不要アプローチを新規性としている。",
+    "novelEn": "The authors claim novelty in a training-free TSAD pipeline integrating STL decomposition, 1D-to-2D temporal self-attention correlation matrices, and pretrained multivariate feature aggregation for rapid industrial deployment.",
+    "method": "1) Loessを用いた季節-トレンド分解（STL）によりノイズを含む時系列をトレンド・季節・残差成分へ分解し、2) Temporal Self-Attentionにより1D時系列を2D時間相関行列へ変換して依存関係と異常を捉え、3) 事前学習済み特徴抽出器を用いる多変量時間集約で変数横断情報を統合する。",
+    "methodEn": "VISTA comprises (1) STL decomposition into trend, seasonal, and residual components, (2) Temporal Self-Attention transforming 1D series into 2D temporal correlation matrices, and (3) Multivariate Temporal Aggregation using a pretrained feature extractor.",
+    "validation": "5つの多変量時系列異常検知（TSAD）ベンチマークにおいて最先端性能を達成したと報告している。",
+    "validationEn": "Experiments report state-of-the-art performance across five multivariate time series anomaly detection benchmarks.",
+    "discussion": "アブストラクトには使用した5つのTSADベンチマーク名（SMDやMSL等）、F1スコア・VUS-PR等の定量数値、使用した事前学習済み特徴抽出器の名称、および2D相関行列生成に伴う系列長依存のメモリ・計算コストは記載されていない。",
+    "discussionEn": "The abstract does not name the five TSAD benchmarks, report quantitative metrics, identify the pretrained feature extractor, or analyze quadratic memory scaling of 2D temporal matrices.",
+    "abstractJa": "時系列異常検知（TSAD）は、ラベルなし時系列データから稀で潜在的に有害な事象を発見するために不可欠である。既存の手法はクリーンで高品質な入力に大きく依存しており、ノイズや実世界の不完全性に対して脆弱である。さらに、時系列データ内の複雑な時間的関係は従来の1D表現では十分に捉えられず、依存関係のモデリングが最適とは言えないものになっている。我々は、これらの課題を克服するよう設計された訓練不要（training-free）かつ教師なしのTSADアルゴリズムVISTAを導入する。VISTAは3つのコアモジュールを備えている：1) Loessを用いた季節-トレンド分解（STL）により、ノイズを含む時系列をトレンド成分、季節成分、残差成分に分解する時系列分解、2) より豊かな依存関係モデリングと異常検知のために1D時系列を2D時間相関行列に変換する時間自己注意（Temporal Self-Attention）、および 3) 事前学習済み特徴抽出器を用いて変数横断情報を統一されたメモリ効率的な表現へ統合する多変量時間集約（Multivariate Temporal Aggregation）。VISTAの訓練不要なアプローチは迅速な展開と容易なハイパーパラメータ調整を可能にし、産業用途に適している。本手法は5つの多変量TSADベンチマークで最先端の性能を達成している。",
+    "nextReads": [
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": null
+      },
+      {
+        "label": "TIMESNET: Temporal 2D-Variation Modeling for General Time Series Analysis (2023)",
+        "id": null
+      },
+      {
+        "label": "DADA: Deep Time-Series Anomaly Detection via Pretrained Foundation Models (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2504.02494v1": {
+    "titleJa": "小型Vision Transformerを用いた半導体ウェハマップ欠陥分類",
+    "domain": "image",
+    "setting": "supervised",
+    "task": "欠陥分類",
+    "taskEn": "Defect Classification",
+    "proposedMethod": "ViT-Tiny",
+    "datasets": [
+      "WM-38k"
+    ],
+    "what": "半導体ウェハマップにおけるクラス不均衡や複合重複欠陥の分類精度を高めるため、パッチサイズ16に最適化した軽量Vision TransformerフレームワークViT-TinyをWM-38kデータセットに適用した研究。",
+    "whatEn": "This paper applies a lightweight Vision Transformer (ViT-Tiny) with an optimal patch size of 16 to classify overlapping and imbalanced semiconductor wafer map defects on the WM-38k dataset.",
+    "novel": "著者らは、従来CNNや大規模ViT-Base・MSF-Transに対し、パッチサイズ16の軽量ViT-Tinyが限られたラベル付きデータ環境でも高い計算効率と優れた複合欠陥分類性能を発揮する点を示している。",
+    "novelEn": "The authors show that a compact ViT-Tiny architecture (patch size 16) outperforms larger ViT-Base and MSF-Trans baselines on overlapping wafer defects while maintaining robustness under limited labeled data.",
+    "method": "WM-38k半導体ウェハマップデータセット上でパッチサイズ16を用いた軽量Vision Transformer（ViT-Tiny）を訓練し、単一・2種・3種・4種複合欠陥の分類性能をアブレーション実験を通じて最適化する。",
+    "methodEn": "A lightweight ViT-Tiny model with patch size 16 is trained on the WM-38k wafer map dataset to classify single and multi-overlapping wafer defect patterns.",
+    "validation": "WM-38kデータセットでF1スコア98.4%を達成し、4欠陥分類でMSF-Transを2.94%、2欠陥分類の再現率で2.86%、3欠陥分類の適合率で3.13%上回り、限られたラベルデータ下でも高いロバスト性を示したと報告している。",
+    "validationEn": "Trained on WM-38k, ViT-Tiny achieves a 98.4% F1-score, surpassing MSF-Trans by 2.94% in four-defect classification, +2.86% recall in two-defect classification, and +3.13% precision in three-defect classification.",
+    "discussion": "アブストラクトにはWM-38k以外のウェハ製造ラインデータでのクロスファブ汎化検証や、推論時間（ms）およびパラメータ数・FLOPsの具体的数値は記載されていない。",
+    "discussionEn": "The abstract does not evaluate cross-fab generalization beyond WM-38k or report concrete parameter counts, FLOPs, and inference latency measurements.",
+    "abstractJa": "半導体ウェハの欠陥分類は、製造における高い精度と歩留まりを確保するために極めて重要である。従来のCNNベースモデルは、クラス不均衡およびウェハマップ上の複数の重複欠陥タイプの認識に苦戦することが多い。これらの課題に対処するため、ウェハ欠陥分類向けに最適化された軽量Vision Transformer（ViT）フレームワークであるViT-Tinyを提案する。WM-38kデータセットで訓練されたViT-Tinyは、上位版のViT-BaseやMSF-TransおよびCNNベースアーキテクチャなどの最先端（SOTA）モデルを上回った。広範なアブレーション研究を通じて、パッチサイズ16が最適な性能を提供することを決定した。ViT-Tinyは98.4%のF1スコアを達成し、4欠陥分類ではMSF-Transを2.94%上回り、2欠陥分類では再現率を2.86%向上させ、3欠陥分類では適合率を3.13%増加させた。さらに、限られたラベル付きデータ条件下でのロバスト性の向上も実証しており、実世界の半導体欠陥検出にとって計算効率が高く信頼できるソリューションとなっている。",
+    "nextReads": [
+      {
+        "label": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (2021)",
+        "id": null
+      },
+      {
+        "label": "Mixed-Type Wafer Defect Pattern Recognition Using Multi-Scale Spatial Fusion Transformer (2023)",
+        "id": null
+      },
+      {
+        "label": "WM-811K and Mixed-Type Wafer Map Defect Classification: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2504.02432v1": {
+    "titleJa": "行単位の外れ値検出を伴うロバストなランダム化低ランク近似",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "行単位の敵対的破損を含むデータ行列から低ランク構造を復元するため、Johnson-Lindenstrauss射影と中央値・MADによるロバスト外れ値行除去を組み合わせた1パス・非反復のランダム化アルゴリズムを提案した研究。",
+    "whatEn": "This paper proposes a single-pass, non-iterative randomized algorithm for robust low-rank matrix approximation under row-wise adversarial corruption using Johnson-Lindenstrauss projections and median/MAD outlier row thresholding.",
+    "novel": "著者らは、反復最適化を要さず観測数に対して線形スケールする1パス手法でありながら、JL射影による幾何保持と中央値・中央値絶対偏差（MAD）によるノルム閾値処理で準最適な誤差上界を保証できる点を新規性としている。",
+    "novelEn": "The authors claim novelty in a single-pass, linearly scaling algorithm combining Johnson-Lindenstrauss sketching with median/MAD norm thresholding to achieve near-optimal rank-k approximation bounds despite row-wise adversarial corruption.",
+    "method": "まずJohnson-Lindenstrauss射影によって清浄な行の幾何構造を保ちつつ次元を大幅に圧縮し、射影後ノルムに対して中央値および中央値絶対偏差（MAD）に基づくロバスト統計手法を適用して異常に大きいノルムの外れ値行を検出・除去した上で、ランクk近似を計算する。",
+    "methodEn": "Data is compressed via a Johnson-Lindenstrauss projection preserving clean-row geometry, outlier rows with abnormally large projected norms are filtered using median and median absolute deviation (MAD) thresholds, and a rank-k approximation is computed.",
+    "validation": "数値実験により、破損行の割合が大きい場合でもランダムスケッチとロバスト統計の組み合わせが高効率かつ高精度な分解をもたらすことを確認したと報告している。",
+    "validationEn": "Empirical results confirm that combining random sketches with robust statistics yields efficient and accurate low-rank decompositions even under large fractions of corrupted rows.",
+    "discussion": "アブストラクトには破損行割合の上限（breakdown point）の具体値、実験に用いたデータセットや行列サイズ、および外れ値行のノルムが正常行と同程度になる悪意ある破損（small-norm corruption）に対する限界の記載はない。",
+    "discussionEn": "The abstract does not specify the exact breakdown point, benchmark matrix dimensions/datasets, or susceptibility to low-norm adversarial row corruptions.",
+    "abstractJa": "行単位の敵対的破損の下でのロバストな低ランク近似は、射影ノルムを閾値処理することで外れ値行を検出・除去する1パス・ランダム化手順によって達成できる。我々は、行単位の敵対的破損の存在下において根底にある低ランク構造を効率的に復元する、スケーラブルで非反復的なアルゴリズムを提案する。まずJohnson-Lindenstrauss射影でデータを圧縮することにより、本アプローチは次元を劇的に削減しながら清浄な行の幾何構造を保持する。次に、中央値および中央値絶対偏差（MAD）に基づくロバスト統計手法により、異常に高いノルムを持つ外れ値行の正確な特定と除去が可能となる。その後のランクk近似は、観測数に対して線形でスケールする1パス手順によって準最適な誤差限界を達成する。実証結果は、ランダムスケッチとロバスト統計の組み合わせが、破損行の割合が大きい場合でも効率的かつ正確な分解をもたらすことを裏付けている。",
+    "nextReads": [
+      {
+        "label": "Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions (2011)",
+        "id": null
+      },
+      {
+        "label": "Robust PCA via Outlier Pursuit (2012)",
+        "id": null
+      },
+      {
+        "label": "Randomized Algorithms for Low-Rank Approximation with Outliers (2020)",
+        "id": null
+      }
+    ]
+  }
+}

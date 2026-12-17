@@ -1,0 +1,276 @@
+{
+  "2401.11030v1": {
+    "titleJa": "車載CANにおける侵入検知のための高度量子化ニューラルネットワークの探求",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "CQMLP",
+    "datasets": [],
+    "what": "複数の攻撃ベクトルを単一モデルで効率よく検知するため、共同設計空間探索により導出した2ビット精度のカスタム量子化多層パーセプトロン（CQMLP）による車載CAN向け多クラス侵入検知モデルを提案している。",
+    "whatEn": "This paper proposes a 2-bit custom-quantized multi-layer perceptron (CQMLP) compiled via Brevitas and AMD/Xilinx FINN as a single multi-class IDS model for automotive CAN networks.",
+    "novel": "著者らは、攻撃ベクトルごとに複数モデルを並べる従来方式の面積・エネルギー負担を避けるため、量子化とネットワーク構造の共同設計空間探索によって2ビットn層MLPを導出し、データフロー型ハードウェアとして単一モデルで複数攻撃をラインレート検知する点を主張している。",
+    "novelEn": "The authors claim novelty in joint design-space exploration of quantization precision and MLP depth to realize a single 2-bit CQMLP dataflow hardware model detecting multiple CAN attacks at line rate.",
+    "method": "量子化精度とニューラルアーキテクチャの共同設計空間探索により2ビット精度・n層MLP構成を決定し、Brevitasで学習した上でAMD/XilinxのFINNツールフローによりXCZU7EVデバイス向けデータフローハードウェアモデルとして最適化する。",
+    "methodEn": "Joint design-space exploration selects a 2-bit n-layer MLP trained in Brevitas and compiled into a dataflow hardware accelerator on an XCZU7EV FPGA using FINN.",
+    "validation": "DoS、ファジング、およびスプーフィング攻撃に対して99.9%の精度を達成し、メッセージ受信から0.11 msの遅延・推論当たり0.23 mJの消費エネルギーでラインレート検知が可能と報告されている。",
+    "validationEn": "The 2-bit CQMLP is reported to achieve 99.9% accuracy across DoS, fuzzing, and spoofing attacks at 0.11 ms latency and 0.23 mJ per inference.",
+    "discussion": "アブストラクトには具体的な制約事項や公開ベンチマークデータセット名の記載はないが、教師あり多クラス分類モデルであるため未知のゼロデイ攻撃への対応についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations or dataset names; as a supervised multi-class classifier, generalization to unseen zero-day attacks is not reported.",
+    "abstractJa": "今日の車両は運転体験を向上させるためにコネクテッド自動運転や先進運転支援システム（ADAS）のような知能システムを備えており、それはインフラへの接続性向上と異なるセンシングモダリティからの情報融合によって実現されている。しかし、接続性の高まりと車両内のレガシーなネットワークアーキテクチャの組み合わせは、重要な車両システムに対する能動的および受動的攻撃の開始に悪用され、乗客の安全に直接影響を及ぼす可能性がある。機械学習ベースの侵入検知モデルは、近年の文献で複数の標的攻撃ベクトルを首尾よく検知することが示されており、低消費電力プラットフォームをターゲットとした量子化ニューラルネットワークによって展開が可能となっている。複数の攻撃ベクトルを同時に検知するために複数モデルが必要になることが多く、面積（リソース）、コスト、およびエネルギー消費を増大させている。本論文では、コントローラ・エリア・ネットワーク（CAN）メッセージの正常フローから複数の攻撃を検知可能な多クラス分類モデルとして、カスタム量子化MLP（CQMLP）を利用する事例を提示する。具体的な量子化とニューラルアーキテクチャは共同設計空間探索によって決定され、2ビット精度およびn層MLPの選択に至った。この2ビット版はBrevitasを用いて学習され、XCZU7EVデバイスをターゲットとしてAMD/XilinxのFINNツールフローを通じたデータフローハードウェアモデルとして最適化される。IDSとして統合された2ビットCQMLPモデルは、悪意ある攻撃メッセージ（DoS、ファジング、およびスプーフィング攻撃）を99.9%という極めて高い精度で検知でき、文献における最先端手法と同等であることを示す。さらに、このデータフローモデルはメッセージ受信から0.11 msの遅延で0.23 mJ/推論の消費エネルギーにてラインレート検知を実行でき、重要なCANネットワークにおけるECUとの統合に理想的に適している。",
+    "nextReads": [
+      {
+        "label": "Quantised Neural Network Accelerators for Low-Power IDS in Automotive Networks (2024)",
+        "id": "2401.12240v1"
+      },
+      {
+        "label": "Real-Time Zero-Day Intrusion Detection System for Automotive Controller Area Network on FPGAs (2024)",
+        "id": "2401.10724v1"
+      },
+      {
+        "label": "Brevitas: Neural Network Quantization in PyTorch (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2401.10765v2": {
+    "titleJa": "Starlit：金融不正検知を強化するためのプライバシー保護型連合学習",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Fraud Detection",
+    "proposedMethod": "Starlit",
+    "datasets": [],
+    "what": "金融取引の不正検知などに用いられる既存のプライバシー保護型連合学習（FL）の形式的安全性欠如・スケーラビリティ制約・クライアント離脱耐性の弱さを解消する、新しいスケーラブルなプライバシー保護FL機構Starlitを提案している。",
+    "whatEn": "This paper introduces Starlit, a scalable privacy-preserving Federated Learning mechanism for financial fraud detection that addresses formal security proofs, scalability, identity alignment, and client dropout resilience.",
+    "novel": "著者らは、形式的安全性の定義と証明、事前口座凍結の仮定排除、O(n^2)べき乗計算や非効率な完全準同型暗号の回避、ID整合フェーズの包含、およびクライアント離脱への耐性という5つの既存限界を克服する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in overcoming five limitations of existing FL fraud solutions: formal security guarantees, eliminating prior account-freezing assumptions, avoiding O(n^2) or FHE bottlenecks, incorporating identity alignment, and tolerating client dropouts.",
+    "method": "形式的な安全性保証のもとでスケーラブルに協調学習を行い、ID整合フェーズも含めてクライアントの途中離脱に耐性を持つプライバシー保護型連合学習プロトコルStarlitを構成する。",
+    "methodEn": "Starlit implements a scalable privacy-preserving FL protocol incorporating identity alignment and dropout resilience without relying on expensive O(n^2) modular exponentiation or fully homomorphic encryption.",
+    "validation": "国際的金融取引の主要プレイヤーによる合成データを用いてStarlitを実装・性能解析し、スケーラビリティ、効率性、および精度が示されたと報告されている。",
+    "validationEn": "Performance analysis on synthetic data from a major global financial transaction provider is reported to demonstrate Starlit's scalability, efficiency, and accuracy.",
+    "discussion": "アブストラクトには具体的な制約事項や実金融取引データでの公開検証結果・定量的数値指標の記載はなく、基盤となる検知モデルの学習設定詳細もアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, quantitative accuracy/runtime numbers, or real-world deployment metrics beyond synthetic financial data.",
+    "abstractJa": "連合学習（FL）は、直接的なデータ交換を避けながらローカルデータを持つ多様なクライアント間で協調的なモデル学習を可能にするデータ最小化アプローチである。しかし、不正な金融取引を特定するための最先端FLソリューションは、以下の限界の一部を示している。すなわち、（1）形式的な安全性定義と証明を欠いている、（2）金融機関による疑わしい顧客口座の事前凍結を前提としている（ソリューションの普及を制限する）、（3）スケーラビリティに乏しく、O(n^2)（nは金融機関の総数）の計算コストが高いべき剰余演算または極めて非効率な完全準同型暗号（FHE）のいずれかを伴う、（4）参加者がすでにID整合（identity alignment）フェーズを完了していると仮定し、実装・性能評価・安全性解析から除外している、（5）クライアントの離脱（dropout）に対する耐性に苦慮している。本研究では、これらの限界を克服する新しいスケーラブルなプライバシー保護FL機構Starlitを導入する。Starlitは、金融不正検知の強化、テロ対策の緩和、デジタルヘルスの強化など様々な応用を持つ。我々はStarlitを実装し、世界の金融取引における主要プレイヤーからの合成データを用いて徹底的な性能分析を実施した。評価結果はStarlitのスケーラビリティ、効率性、および精度を示している。",
+    "nextReads": [
+      {
+        "label": "Distributed Monitoring for Data Distribution Shifts in Edge-ML Fraud Detection (2024)",
+        "id": "2401.05219v1"
+      },
+      {
+        "label": "Practical Secure Aggregation for Privacy-Preserving Machine Learning (2017)",
+        "id": null
+      },
+      {
+        "label": "Federated Learning for Financial Fraud Detection (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2401.10724v1": {
+    "titleJa": "FPGA上の車載コントローラ・エリア・ネットワーク向けリアルタイム・ゼロデイ侵入検知システム",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "既知攻撃しか検知できない教師あり車載IDSの限界を克服するため、正常（攻撃なし）のCANメッセージのみで学習する教師なし畳み込みオートエンコーダを量子化してZynq Ultrascale FPGAに実装したリアルタイム・ゼロデイIDSを提案している。",
+    "whatEn": "This paper presents an unsupervised convolutional autoencoder trained solely on benign CAN messages and quantized via Vitis-AI onto a Zynq Ultrascale FPGA for real-time zero-day automotive CAN intrusion detection.",
+    "novel": "著者らは、正常CANメッセージのみで学習する教師なし畳み込みオートエンコーダをVitis-AIで量子化してIDS-ECUシステム化し、CANメッセージウィンドウの受信とIDS演算を巧みにオーバーラップさせることでラインレート（0.43 ms）かつ低消費電力でのゼロデイ攻撃検知を実現した点を主張している。",
+    "novelEn": "The authors claim novelty in deploying a benign-only unsupervised convolutional autoencoder quantized with Vitis-AI on FPGA and overlapping IDS computation with CAN message reception to achieve 0.43 ms line-rate zero-day detection.",
+    "method": "攻撃を含まない正常CANメッセージのみを用いて教師なし畳み込みオートエンコーダを学習し、AMD/Xilinx Vitis-AIツールで量子化してZynq Ultrascaleプラットフォームへ統合した上で、メッセージウィンドウ受信と推論処理をオーバーラップさせて実行する。",
+    "methodEn": "Trained exclusively on attack-free CAN messages, a convolutional autoencoder is quantized using AMD/Xilinx Vitis-AI for a Zynq Ultrascale FPGA and overlapped with message window reception for line-rate execution.",
+    "validation": "公開攻撃データセット上の未知のDoS、ファジング、およびスプーフィング攻撃に対して99.5%超の分類精度を達成し、ウィンドウ当たり0.43 msのラインレート検知と低消費電力を示したと報告されている。",
+    "validationEn": "Evaluated on unseen DoS, fuzzing, and spoofing attacks from a public dataset, the model is reported to achieve >99.5% accuracy and 0.43 ms per-window line-rate latency.",
+    "discussion": "アブストラクトには具体的な制約事項や公開データセット名の明記はないが、ウィンドウ単位処理に伴う微小異常の局在化粒度や誤検知率（FPR）の数値詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific public dataset name, or false-positive rate metrics.",
+    "abstractJa": "外部世界との接続性向上によって実現された車両の自動化の進展により、コントローラ・エリア・ネットワーク（CAN）のような以前は閉鎖的であった車載ネットワークの脆弱性が露呈している。導入コストを低減していた電子制御ユニット（ECU）間のブロードキャストベース通信などのCANの属性は、現在、サービス拒否（DoS）、ファジング、およびスプーフィング攻撃のような能動的インジェクション攻撃を実行するために悪用されている。研究文献ではこうした悪意ある活動を検知するために侵入検知システム（IDS）として展開される複数の教師あり機械学習モデルが提案されているが、これらは主に既知の攻撃ベクトルの識別に限定されている。能動的インジェクション攻撃の複雑さが絶えず増大する中で、拡散を防ぐためにこれらのネットワークにおけるゼロデイ（未知）攻撃をリアルタイムに検知することが特に重要な問題となっている。本論文では、正常な（攻撃のない）CANメッセージのみで学習される、ゼロデイ攻撃検知のための教師なし学習ベース畳み込みオートエンコーダ・アーキテクチャを提示する。我々は統合用IDS-ECUシステムとしてリソース制約のあるZynq Ultrascaleプラットフォームをターゲットとし、AMD/XilinxのVitis-AIツールを用いてモデルを量子化する。提案モデルは、公開されている攻撃データセットにおける未知のDoS、ファジング、およびスプーフィング攻撃に対して、最先端の教師なし学習ベースIDSと比較して同等以上の分類精度（>99.5%）を首尾よく達成している。さらに、CANメッセージウィンドウ上でIDS動作を受信処理と巧みにオーバーラップさせることにより、本モデルは高速CANのラインレート検知（ウィンドウ当たり0.43 ms）を満たすことができ、推論当たりの低いエネルギー消費と相まって、このアーキテクチャは重要なCANネットワーク上のゼロデイ攻撃の検知に理想的に適している。",
+    "nextReads": [
+      {
+        "label": "Exploring Highly Quantised Neural Networks for Intrusion Detection in Automotive CAN (2024)",
+        "id": "2401.11030v1"
+      },
+      {
+        "label": "Quantised Neural Network Accelerators for Low-Power IDS in Automotive Networks (2024)",
+        "id": "2401.12240v1"
+      },
+      {
+        "label": "Improving Intrusion Detection with Domain-Invariant Representation Learning in Latent Space (2023)",
+        "id": "2312.17300v5"
+      }
+    ]
+  },
+  "2401.12234v1": {
+    "titleJa": "車載CANのための軽量FPGAベースIDS-ECUアーキテクチャ",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "車載CANの侵入検知導入によるECU増加と計算負荷の課題に対し、市販ハイブリッドFPGA上で従来ECU機能へのオーバーヘッドほぼゼロで統合動作する軽量IDS-ECUアーキテクチャを提案している。",
+    "whatEn": "This paper proposes a consolidated FPGA-based ECU architecture running two quantized MLPs (QMLPs) via Xilinx DPU IP for automotive CAN intrusion detection with near-zero overhead to ECU tasks.",
+    "novel": "著者らは、2つの量子化多層パーセプトロン（QMLP）をXilinx製オフザシェルフDPU IPブロックで加速し、ECU上のソフトウェアに対して完全に透過的かつ独立したIDSとして統合することで、GPUや既存組込みIDSを大きく凌ぐ低消費電力・低遅延を達成した点を主張している。",
+    "novelEn": "The authors claim novelty in transparently integrating two QMLP-based IDS engines accelerated by Xilinx DPU IP alongside legacy ECU software on a single hybrid FPGA, cutting power 15x vs. GPUs.",
+    "method": "市販のハイブリッドFPGAデバイス上に従来ECU機能とIDSを統合し、DoS・ファジング・スプーフィング等を検知する2つの独立した量子化多層パーセプトロン（QMLP）をXilinxのDPU IPブロックでハードウェア加速する。",
+    "methodEn": "Two isolated QMLPs detecting DoS, fuzzing, and spoofing attacks are accelerated using Xilinx DPU IP blocks on an off-the-shelf hybrid FPGA alongside standard ECU software.",
+    "validation": "全攻撃で最先端の分類精度を達成しつつ、Nvidiaライブラリで量子化した同一モデルのGPU実装比で消費電力15倍削減、CANメッセージ到達から0.24 msで処理する2.3倍の高速化、既存組込み／GPU型IDS比で推論電力2.6倍削減を達成したと報告されている。",
+    "validationEn": "Evaluations report state-of-the-art accuracy, 15x lower power than quantized GPU implementations, 2.3x faster per-message latency (0.24 ms), and 2.6x lower inference power than embedded/GPU IDS baselines.",
+    "discussion": "アブストラクトには具体的な制約事項や使用攻撃データセット名の明記はないが、推論として教師ありQMLPであるため未知攻撃（ゼロデイ攻撃）への対応範囲はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations or dataset names; as supervised QMLPs, detection of unseen zero-day attacks is not reported.",
+    "abstractJa": "近年、車両における複雑なソフトウェア駆動機能の指数関数的な増加により、電子制御ユニット（ECU）、ネットワーク機能、およびインターフェースの数が増加している。これらの拡張された機能は新たな脆弱性の面ももたらし、侵入検知と管理を極めて重要な機能としているが、高い計算オーバーヘッドのためにさらなるECUやネットワーク要素の追加につながることが多い。本論文では、市販のハイブリッドFPGAデバイス上に従来のECU機能とともに車載コントローラ・エリア・ネットワーク（CAN）のための侵入検知システム（IDS）を組み込み、ECU機能に対するオーバーヘッドをほぼゼロに抑えた統合ECUアーキテクチャを提示する。我々は、サービス拒否（DoS）、ファジング、およびスプーフィングを含む一連の攻撃ベクトルを検知するための独立したIDSとして2つの量子化多層パーセプトロン（QMLP）を提案し、ECU上のソフトウェアに対して完全に透過的に動作するXilinx製の市販ディープラーニング処理ユニット（DPU）IPブロックを用いてこれらを高速化する。提案モデルはすべての攻撃において最先端の分類精度を達成するとともに、Nvidiaライブラリを用いて量子化された同一モデルのGPUベース実装と比較して消費電力の15倍の削減が観察された。また、重要なCANノードにおける厳格なエンドツーエンド遅延を満たすためにメッセージ当たり処理遅延の2.3倍の高速化（CANメッセージ到着から0.24 ms）を達成し、文献で議論されている組込みIDSおよび疎結合IDSアクセラレータ（GPU）上の最先端IDSモデルと比較して推論時消費電力の2.6倍の削減を達成した。",
+    "nextReads": [
+      {
+        "label": "A Lightweight Multi-Attack CAN Intrusion Detection System on Hybrid FPGAs (2024)",
+        "id": "2401.10689v1"
+      },
+      {
+        "label": "Real-Time Zero-Day Intrusion Detection System for Automotive Controller Area Network on FPGAs (2024)",
+        "id": "2401.10724v1"
+      },
+      {
+        "label": "Exploring Highly Quantised Neural Networks for Intrusion Detection in Automotive CAN (2024)",
+        "id": "2401.11030v1"
+      }
+    ]
+  },
+  "2401.10691v1": {
+    "titleJa": "機械学習ベースネットワーク侵入検知器に対する説明可能かつ転移可能な敵対的攻撃",
+    "domain": "structured",
+    "setting": null,
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": "ETA",
+    "datasets": [],
+    "what": "ネットワーク侵入検知システム（NIDS）に用いられる機械学習モデルの脆弱性を解析するため、モデル構造を跨いで高い攻撃成功率と説明性を両立するブラックボックス敵対的攻撃フレームワークETAを提案している。",
+    "whatEn": "This paper introduces ETA, an explainable transfer-based black-box adversarial attack framework targeting ML-based network intrusion detection systems (NIDSs) across heterogeneous model families.",
+    "novel": "著者らは、非現実的なホワイトボックス仮定や異種モデル間（NNと決定木等）での転移性不足、および理由の説明欠如という既存攻撃の課題を解消するため、協力ゲーム理論と摂動解釈に基づく重要感度特徴選択（ISFS）を導入した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in using cooperative game theory and perturbation interpretations to explain adversarial transferability and guide traffic-constrained adversarial search via Important-Sensitive Feature Selection (ISFS).",
+    "method": "ML空間全体へ適用可能な汎用転移ベース敵対的攻撃手法を構築した上で、協力ゲーム理論と摂動解釈によって敵対的事例の存在と転移性を説明し、その知見に基づくImportant-Sensitive Feature Selection（ISFS）でトラフィック空間制約を満たしながら敵対的探索を誘導する。",
+    "methodEn": "ETA combines a general transfer-based adversarial attack across ML models with cooperative game theory explanations and Important-Sensitive Feature Selection (ISFS) to respect traffic-space constraints.",
+    "validation": "アブストラクトでは様々なMLモデルへ適用可能な転移的敵対的攻撃と説明的洞察を提供すると述べられているが、具体的な評価データセット名や攻撃成功率などの定量的数値は記載されていない。",
+    "validationEn": "The abstract outlines ETA's mechanism and goals, though specific NIDS benchmark names and quantitative attack success rates are not listed in the abstract.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、攻撃手法の有効性を裏付ける定量数値や防御側（頑健化NIDS）の評価実験の詳細はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, quantitative evaluation metrics, or countermeasure experiments against robustified NIDS models.",
+    "abstractJa": "ネットワーク侵入検知システム（NIDS）で広く使用されているにもかかわらず、機械学習（ML）は敵対的攻撃に対して非常に脆弱であることが証明されている。NIDSに対するホワイトボックスおよびブラックボックス敵対的攻撃はいくつかの研究で探求されてきた。しかし、ホワイトボックス攻撃は攻撃者が標的NIDSの完全な知識を持っていると非現実的に仮定している。一方、既存のブラックボックス攻撃は、モデル間（例えばニューラルネットワークと木構造モデルの間）の敵対的転移性が弱いため高い攻撃成功率を達成できない。さらに、どちらもなぜ敵対的事例が存在し、なぜモデル間で転移し得るのかを説明していない。これらの課題に対処するため、本論文は説明可能な転移ベース・ブラックボックス敵対的攻撃フレームワークETAを導入する。ETAは2つの主要目標の達成を目指す：1）多様なMLモデルに適用可能な転移的敵対的事例を作成すること、および2）NIDS内における敵対的事例の存在とその転移性に関する洞察を提供することである。具体的には、まずML空間全体に適用可能な汎用的な転移ベース敵対的攻撃手法を提供する。続いて、敵対的事例と敵対的転移性を説明するために協力ゲーム理論および摂動解釈に基づく独自の洞察を活用する。これに基づき、トラフィック空間の制約を保証しつつより強い転移性を達成するため、敵対的事例の探索を導くImportant-Sensitive Feature Selection（ISFS）手法を提案する。",
+    "nextReads": [
+      {
+        "label": "A Survey of Adversarial Attacks and Defenses on Network Intrusion Detection Systems (2022)",
+        "id": null
+      },
+      {
+        "label": "Transferability in Machine Learning: from Phenomena to Black-Box Attacks using Adversarial Samples (2016)",
+        "id": null
+      },
+      {
+        "label": "Eclectic Rule Extraction for Explainability of Deep Neural Network based Intrusion Detection Systems (2024)",
+        "id": "2401.10207v1"
+      }
+    ]
+  },
+  "2401.10689v1": {
+    "titleJa": "ハイブリッドFPGA上の軽量マルチアタックCAN侵入検知システム",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "CAN Intrusion Detection"
+    ],
+    "what": "高消費電力なGPUを必要とせず車載CAN上で複数攻撃をリアルタイム検知するため、Zynq Ultrascale+（XCZU3EG）ハイブリッドFPGAのDPU IPを用いて実装した軽量マルチアタック量子化機械学習IDSを提案している。",
+    "whatEn": "This paper presents a lightweight multi-attack quantized ML intrusion detection system deployed via Xilinx DPU IP on a Zynq Ultrascale+ (XCZU3EG) FPGA for real-time in-vehicle CAN protection.",
+    "novel": "著者らは、ECU上のソフトウェアタスクと最小限の変更で共存しながらわずか2.0 Wの消費電力でラインレート検知を実現し、既存実装比でメッセージ当たり処理遅延を25%削減したハイブリッドFPGA展開を主張している。",
+    "novelEn": "The authors highlight deploying a quantized multi-attack ML IDS alongside ECU tasks on a Zynq Ultrascale+ FPGA consuming only 2.0 W while cutting per-message latency by 25% over prior implementations.",
+    "method": "公開CAN Intrusion Detectionデータセットで学習・検証されたマルチアタック量子化機械学習モデルを、Zynq Ultrascale+（XCZU3EG）FPGA上のXilinx Deep Learning Processing Unit（DPU）IPを用いて実装・実行する。",
+    "methodEn": "A quantized multi-attack ML model trained on the public CAN Intrusion Detection dataset is deployed using Xilinx DPU IP on a Zynq Ultrascale+ (XCZU3EG) FPGA.",
+    "validation": "DoSおよびファジング攻撃を99%超の精度かつ偽陽性率0.07%で検知し、ECUタスク稼働下で消費電力2.0 W、メッセージ当たり処理遅延を従来比25%削減したと報告されている。",
+    "validationEn": "The model is reported to detect DoS and fuzzing attacks with >99% accuracy and a 0.07% false positive rate at 2.0 W total power and 25% lower per-message latency.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、評価報告されているのはDoSとファジングの既知攻撃であり、スプーフィングや未知攻撃への対応についてはアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations; reported results cover DoS and fuzzing attacks, leaving unseen zero-day attack performance unspecified.",
+    "abstractJa": "車両における接続性の高まりは、次世代車両の安全性と信頼性を向上させるためのコネクテッド自動運転や先進運転支援システム（ADAS）のような新しい機能を可能にしている。この車載機能へのアクセス増加は、固有のセキュリティや認証機構を持たないコントローラ・エリア・ネットワーク（CAN）のようなレガシー車載ネットワークを使用する重要機能を危険に晒す。特に機械学習モデルを用いた侵入検知・緩和アプローチは、新しいベクトルへの汎化能力を通じてCANにおける複数の攻撃ベクトルを検知する上で有望な結果を示している。しかし、ほとんどの展開形態ではラインレート検知を実行するためにGPUのような専用計算ユニットが必要となり、はるかに多くの電力を消費する。本論文では、公開されているCAN Intrusion Detectionデータセットを用いて学習・検証された、Zynq Ultrascale+（XCZU3EG）FPGA上のXilinx製Deep Learning Processing Unit IPを用いて展開される軽量なマルチアタック量子化機械学習モデルを提示する。この量子化モデルは、文献における最先端技術と同等である99%超の精度と0.07%の偽陽性率でサービス拒否（DoS）およびファジング攻撃を検知する。侵入検知システム（IDS）の実行はECU上でソフトウェアタスクが稼働する状態でわずか2.0 Wしか消費せず、最先端実装と比較してメッセージ当たり処理遅延の25%削減を達成している。この展開形態は、タスクへの最小限の変更でECU機能とIDSの共存を可能にし、車載システムにおけるリアルタイムIDSにとって理想的である。",
+    "nextReads": [
+      {
+        "label": "A Lightweight FPGA-based IDS-ECU Architecture for Automotive CAN (2024)",
+        "id": "2401.12234v1"
+      },
+      {
+        "label": "Deep Learning-based Embedded Intrusion Detection System for Automotive CAN (2024)",
+        "id": "2401.10674v1"
+      },
+      {
+        "label": "Real-Time Zero-Day Intrusion Detection System for Automotive Controller Area Network on FPGAs (2024)",
+        "id": "2401.10724v1"
+      }
+    ]
+  },
+  "2401.10674v1": {
+    "titleJa": "車載CANのための深層学習ベース組込み侵入検知システム",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "高消費電力な高性能CPUやGPUに頼らずラインレートに近いCAN侵入検知を行うため、深層CNN侵入検知モデルを市販ハードウェアアクセラレータで実装・統合したハイブリッドFPGAベースECUアプローチを提案している。",
+    "whatEn": "This paper proposes a hybrid FPGA-based ECU architecture integrating a deep-CNN intrusion detection model via an off-the-shelf hardware accelerator for low-energy, low-latency automotive CAN protection.",
+    "novel": "著者らは、専用の市販ハードウェアアクセラレータ上で深層CNN侵入検知モデルを動かすことで、ECU機能に対して透過的にIDS機能を統合し、GPUベースのIDS実装と比べて大幅な省電力化と高速化を実現した点を主張している。",
+    "novelEn": "The authors demonstrate transparently integrating a deep-CNN IDS on a hybrid FPGA ECU via an off-the-shelf hardware accelerator, cutting energy by 94% and per-message latency by 51.8% compared to GPU implementations.",
+    "method": "ハイブリッドFPGAベースのECUにおいて、深層CNN（deep-CNN）侵入検知モデルを実装した専用の市販ハードウェアアクセラレータを介してIDS機能を透過的に統合する。",
+    "methodEn": "A deep-CNN intrusion detection model is implemented on a dedicated off-the-shelf hardware accelerator inside a hybrid FPGA-based ECU.",
+    "validation": "複数の攻撃データセットにわたり平均99%超の精度と0.64%の誤検知率を達成しつつ、GPU上のIDS実装と比較して消費エネルギー94%削減およびメッセージ当たり処理遅延51.8%削減を達成したと報告されている。",
+    "validationEn": "Across multiple attack datasets, the approach is reported to achieve >99% average accuracy, 0.64% false detection rate, 94% lower energy, and 51.8% lower per-message latency than GPU IDS baselines.",
+    "discussion": "アブストラクトには具体的な制約事項や攻撃データセット名の記載はなく、推論として教師ありdeep-CNNであるため学習に含まれない未知のゼロデイ攻撃への一般化は別途検証が必要となる。",
+    "discussionEn": "The abstract does not explicitly state limitations or individual dataset names; generalization of the supervised deep-CNN to unseen zero-day attacks is not reported.",
+    "abstractJa": "車載エレクトロニクスの複雑化は、自動運転やアクティブセーフティなどの新しい機能を可能にしている。しかし、自動化の進展はセキュリティ脅威のリスクも増大させ、CANのようなレガシーネットワークにおける内蔵セキュリティ対策の欠如がそれを悪化させており、攻撃者がそのようなブロードキャストネットワーク上で共有される情報を盗聴、改ざん、変更することを許している。こうした脅威を検知・対処するために様々な侵入検知アプローチが提案されており、機械学習モデルが高い有効性を示している。しかし、機械学習モデルを展開するにはラインレートに近い処理を実行するためにハイエンドプロセッサやGPUによる高い処理能力が必要となる。本論文では、深層CNN侵入検知モデルを実装する専用の市販ハードウェアアクセラレータを通じてIDS機能を透過的に統合できる、ハイブリッドFPGAベースECUアプローチを提案する。我々の結果は、提案アプローチが複数の攻撃データセットにわたって平均99%超の精度と0.64%の誤検知率を提供するとともに、GPU上のIDS実装と比較して消費エネルギーを94%削減し、メッセージ当たり処理遅延の51.8%削減を達成することを示している。",
+    "nextReads": [
+      {
+        "label": "A Lightweight Multi-Attack CAN Intrusion Detection System on Hybrid FPGAs (2024)",
+        "id": "2401.10689v1"
+      },
+      {
+        "label": "A Lightweight FPGA-based IDS-ECU Architecture for Automotive CAN (2024)",
+        "id": "2401.12234v1"
+      },
+      {
+        "label": "Real-Time Zero-Day Intrusion Detection System for Automotive Controller Area Network on FPGAs (2024)",
+        "id": "2401.10724v1"
+      }
+    ]
+  },
+  "2401.10637v1": {
+    "titleJa": "医用画像における汎用的な教師なし異常検知に向けて",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RA",
+    "datasets": [],
+    "what": "脳スキャンの特定病変タイプ等に用途が限られがちだった従来の医用画像異常検知を超え、多様な撮像モダリティで幅広い未知病変を検出できる汎用的な教師なし手法Reversed Auto-Encoders（RA）を提案している。",
+    "whatEn": "This paper introduces Reversed Auto-Encoders (RA), an unsupervised medical imaging anomaly detection method that generates realistic pseudo-healthy reconstructions across diverse modalities and lesion types.",
+    "novel": "著者らは、従来の異常検知手法が特定の脳病変などに限定されていた課題に対し、現実的な擬似健常（pseudo-healthy）再構成を生成する新しい教師なし手法Reversed Auto-Encoders（RA）により、脳MRIやX線を含む複数モダリティで未知病変を汎用的に検知できる点を主張している。",
+    "novelEn": "The authors claim novelty in Reversed Auto-Encoders (RA), producing realistic pseudo-healthy reconstructions capable of detecting a broader range of unknown pathologies across brain MRI and X-ray modalities.",
+    "method": "多様な病変をカバーする現実的な擬似健常（pseudo-healthy）再構成画像を生成するように設計された教師なし手法Reversed Auto-Encoders（RA）を用いて異常検知を行う。",
+    "methodEn": "RA uses a reversed auto-encoder architecture trained unsupervisedly to synthesize realistic pseudo-healthy reconstructions for detecting deviations across medical imaging modalities.",
+    "validation": "脳磁気共鳴画像（MRI）、小児手首X線、および胸部X線を含む多様な撮像モダリティで評価し、既存の最先端手法を上回る異常検知性能を示したと報告されており、コードも公開されている。",
+    "validationEn": "Evaluations across brain MRI, pediatric wrist X-ray, and chest X-ray are reported to outperform existing state-of-the-art anomaly detection methods, with code available on GitHub.",
+    "discussion": "アブストラクトには具体的な制約事項や個別ベンチマーク名・定量的数値の記載はなく、RAの具体的な逆転構造の仕組みや3Dボリュームデータへの拡張性はアブストラクトからは確認できない。",
+    "discussionEn": "The abstract does not explicitly state limitations, benchmark names, or quantitative scores; architectural details of RA and extension to 3D volumetric scans are not detailed.",
+    "abstractJa": "医用画像データの複雑さが増すにつれ、多様な病理を自動的に特定するための高度な異常検知手法の必要性が浮き彫りになっている。現行の手法は幅広いスペクトルの異常を捉える上で課題に直面しており、多くの場合その利用が脳スキャンにおける特定の病変タイプに限定されている。この課題に対処するため、我々はReversed Auto-Encoders（RA）と名付けた新しい教師なしアプローチを導入する。これは現実的な擬似健常（pseudo-healthy）再構成を作成し、より広範な病理の検知を可能にするよう設計されている。提案手法を脳の磁気共鳴画像（MRI）、小児の手首X線、および胸部X線を含む様々な撮像モダリティにわたって評価し、既存の最先端手法と比較して異常検知において優れた性能を示すことを実証した。我々の教師なし異常検知アプローチは、より広範囲の未知の病理を特定することで医用画像における診断精度を高める可能性がある。コードは https://github.com/ci-ber/RA で公開されている。",
+    "nextReads": [
+      {
+        "label": "MAEDiff: Masked Autoencoder-enhanced Diffusion Models for Unsupervised Anomaly Detection in Brain Images (2024)",
+        "id": "2401.10561v1"
+      },
+      {
+        "label": "ReSynthDetect: A Fundus Anomaly Detection Network with Reconstruction and Synthetic Features (2023)",
+        "id": "2312.16470v1"
+      },
+      {
+        "label": "Unsupervised Anomaly Detection in Brain MRI: A Comparative Study (2021)",
+        "id": null
+      }
+    ]
+  }
+}

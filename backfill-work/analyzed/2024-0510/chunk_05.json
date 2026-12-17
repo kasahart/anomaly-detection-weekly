@@ -1,0 +1,52 @@
+{
+  "2405.01691v1": {
+    "titleJa": "自動運転における分布外検知のための言語強化潜在表現",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "自動運転の視覚的異常検知において、CLIPで符号化した画像とテキストの表現のコサイン類似度を新たな潜在表現として用い、言語で定義できる分布外検知を行う。",
+    "whatEn": "For visual anomaly detection in autonomous driving, the paper uses the cosine similarity of CLIP image and text representations as a new latent representation, enabling language-defined OOD detection.",
+    "novel": "著者らは、人間の言語を潜在表現として用いることで、潜在エンコーディングの透明性と制御可能性を高める点を主張している。",
+    "novelEn": "The authors claim that using human language as the latent representation improves the transparency and controllability of latent encodings.",
+    "method": "マルチモーダルモデルCLIPで符号化した画像・テキスト表現のコサイン類似度を表現として用い、標準的な表現と組み合わせることも検討する。",
+    "methodEn": "The cosine similarity between image and text representations from the multimodal model CLIP is used as the representation, and its combination with standard representations is also examined.",
+    "validation": "実際の運転データでの実験で、言語ベースの潜在表現が従来のビジョンエンコーダ表現より良い性能を示し、標準表現と併用すると検知性能が向上したと報告している。",
+    "validationEn": "Experiments on realistic driving data are reported to show the language-based latent representation outperforming the traditional vision-encoder representation, and improving detection when combined with standard representations.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。言語プロンプトの設計への依存は推測であり、確認が必要である。",
+    "discussionEn": "The abstract does not explicitly state limitations. Dependence on language prompt design is an inference that would need checking.",
+    "abstractJa": "分布外 (OOD) 検知は、学習ベースのコンポーネントが想定外の入力に遭遇した時点を判断するため、自動運転において不可欠である。従来の検出器は通常、固定設定のエンコーダモデルを用いるため、人間との効果的な対話能力に欠ける。大規模な基盤モデルの台頭により、マルチモーダル入力は人間の言語を潜在表現として利用する可能性を提供し、言語で定義されるOOD検知を可能にする。本論文では、マルチモーダルモデルCLIPで符号化された画像とテキストの表現のコサイン類似度を新しい表現として用い、視覚的異常検知に使用される潜在エンコーディングの透明性と制御可能性を向上させる。ユーザの観点からは意味のない潜在表現しか生成できない既存の事前学習済みエンコーダと、我々のアプローチを比較する。実際の運転データでの実験により、言語ベースの潜在表現はビジョンエンコーダの従来の表現より良い性能を示し、標準的な表現と組み合わせると検知性能の向上に役立つことを示す。",
+    "nextReads": [
+      {"label": "Learning Transferable Visual Models From Natural Language Supervision (2021)", "id": "2103.00020"},
+      {"label": "Zero-Shot Out-of-Distribution Detection Based on the Pre-trained Model CLIP (2021)", "id": "2109.02748"},
+      {"label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (2022)", "id": null}
+    ]
+  },
+  "2405.01662v1": {
+    "titleJa": "最終畳み込み層が出力する高次元特徴の部分空間射影に基づく分布外検知",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "ProjOOD",
+    "datasets": [],
+    "what": "最終畳み込み層の高次元特徴を2つの特徴部分空間に射影し、射影角のコサインと特徴ノルムから分布内 (ID) とOODを識別する分布外検知手法を提案している。",
+    "whatEn": "The paper proposes an OOD detection method that projects high-dimensional features of the final convolutional layer into two feature subspaces and uses projection-angle cosines and feature norms to separate ID and OOD data.",
+    "novel": "著者らは、PEDCC-Lossで学習した線形層の次元削減能力を利用した射影と、BNおよびReLU層の改変によりIDとOODの特徴分布の差を広げる点を主張している。入力前処理や特定のOODデータでの調整が不要とされる。",
+    "novelEn": "The authors claim projection that leverages dimensionality reduction by linear layers trained with PEDCC-Loss, and modified BN and ReLU layers that widen the ID/OOD feature gap. No input pre-processing or OOD-specific tuning is stated to be required.",
+    "method": "3つの射影角のコサインと特徴ノルムを計算してID/OOD固有の情報を捉え、全結合層前のバッチ正規化とReLUを改変して出力特徴分布への影響を抑える。分類ネットワークの学習のみで済む。",
+    "methodEn": "It computes cosines of three projection angles and feature norms to capture ID/OOD-distinctive information, and modifies the batch normalization and ReLU before the fully connected layer to reduce their impact on output feature distributions. Only the classification network needs training.",
+    "validation": "複数のベンチマークデータセットでの広範な実験により、最先端の性能を示したと報告している。データセット名はアブストラクトにない。コードも公開されている。",
+    "validationEn": "Extensive experiments on several benchmark datasets are reported to show state-of-the-art performance. Dataset names are not in the abstract; code is stated to be available.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はない。PEDCC-Lossによる分類器学習が前提となる点は、アブストラクトからの推測である。",
+    "discussionEn": "The abstract does not explicitly state limitations. That the approach presupposes classifier training with PEDCC-Loss is an inference from the abstract.",
+    "abstractJa": "分布外 (OOD) 検知は、信頼性の高いパターン分類に不可欠であり、サンプルが学習分布の外から来たものかを識別する。本論文は、豊富な画像特徴を含む最終畳み込み層が出力する高次元特徴に着目する。我々の主要なアイデアは、Predefined Evenly-Distribution Class Centroids (PEDCC)-Lossで学習したネットワークの線形層の次元削減能力を活用して、これらの高次元特徴を2つの特定の特徴部分空間に射影することである。これには3つの射影角のコサインと特徴のノルム値の計算が含まれ、分布内 (ID) データとOODデータに特有の情報を特定してOOD検知を助ける。これに基づき、全結合層の前のバッチ正規化 (BN) とReLU層を改変し、出力特徴分布への影響を減らすことで、IDとOODデータの特徴間の分布ギャップを広げた。本手法は分類ネットワークモデルの学習のみを必要とし、入力の前処理や特定のOODデータでの事前調整を一切必要としない。いくつかのベンチマークデータセットでの広範な実験により、本アプローチが最先端の性能を実現することを示す。コードは https://github.com/Hewell0/ProjOOD で公開されている。",
+    "nextReads": [
+      {"label": "ReAct: Out-of-distribution Detection With Rectified Activations (2021)", "id": "2111.12797"},
+      {"label": "Energy-based Out-of-distribution Detection (2020)", "id": "2010.03759"},
+      {"label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)", "id": "1807.03888"}
+    ]
+  }
+}

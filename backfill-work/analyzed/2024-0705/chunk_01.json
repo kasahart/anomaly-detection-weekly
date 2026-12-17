@@ -1,0 +1,279 @@
+{
+  "2407.04092v3": {
+    "titleJa": "異常をピンポイントで特定するためのTransformer模倣学習",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "MVTec AD",
+      "VisA"
+    ],
+    "what": "高解像度画像の微小な欠陥を高速に特定するため、凍結されたVision Transformer（Teacher）の自己注意層が誘導するパッチ埋め込み間マッピングを、正常画像のみで2つの浅いMLP（Student）に模倣させるTeacher-Student型異常検知手法を提案する研究。",
+    "whatEn": "This paper proposes a Teacher-Student anomaly detection method where two shallow MLP students trained on nominal images mimic the self-attention patch-embedding mappings of a frozen Vision Transformer teacher to efficiently localize tiny defects in high-resolution images.",
+    "novel": "著者らは、低解像度へのダウンサンプリングによる微小欠陥の見落としを防ぐため、凍結ViTのパッチ間アテンション写像の模倣という難度の高いプレテキストタスクを浅いMLPに課すことで、高解像度処理と高速推論を両立した点、および欠陥サイズに対する頑健性を測る新評価指標を提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in training lightweight MLP students to mimic self-attention patch mappings of a frozen ViT on high-resolution images—forming a pretext task that small models struggle to replicate on anomalies—and in proposing new evaluation metrics for defect-size localization robustness.",
+    "method": "事前学習済みの凍結Vision Transformerを教師とし、正常画像のみを用いて2つの浅い多層パーセプトロン（生徒）に自己注意層が生成するパッチ埋め込み間の写像関係を模倣学習させることで、分布外である異常画像上で生じる再現誤差から高速かつ高解像度な異常検知・異常領域セグメンテーションを行う。",
+    "methodEn": "Two shallow MLPs (Students) are trained on nominal images to replicate the mappings between patch embeddings induced by the self-attention layers of a frozen Vision Transformer (Teacher), spotting anomalies on high-resolution inputs without downsampling.",
+    "validation": "MVTec ADで最先端性能、VisAで最良のセグメンテーション結果を達成し、競合手法より大幅に高速に動作するとともに、提案した欠陥サイズ頑健性指標においても優れた局在化性能を示したと報告している。",
+    "validationEn": "Evaluations are reported to achieve state-of-the-art performance on MVTec AD and the best segmentation results on VisA while running faster than competitors and excelling on newly proposed defect-size robustness metrics.",
+    "discussion": "アブストラクトには具体的なAUROC/PRO/FPS数値、使用した事前学習済みViTのモデル種別や解像度、および学習・推論メモリの詳細が明記されていない。",
+    "discussionEn": "The abstract does not report exact AUROC, PRO, or runtime numbers, nor does it specify the frozen ViT backbone variant or maximum input resolution tested.",
+    "abstractJa": "強力な事前学習済み特徴抽出器を効率的に展開するため、近年の産業用異常検知・セグメンテーション（IADS）手法は元の入力画像をダウンサンプリングして得られる低解像度画像（例：224×224ピクセル）を処理している。しかし、多くの産業応用では大きな欠陥と微小な欠陥の双方を識別することが求められるため、入力画像を低解像度にダウンサンプリングすると微小な異常をピンポイントで特定する能力が損なわれる可能性がある。我々は、高解像度の入力画像を極めて効率的に処理しながら強力な事前学習済み特徴を活用する新しいTeacher-Studentパラダイムを提案する。中核となるアイデアは、凍結されたVision Transformer（Teacher）の自己注意層によって誘導されるパッチ埋め込み間のマッピングを模倣するように、正常画像を用いて2つの浅いMLP（Student）を学習させることである。実際、これらのマッピングを学習することは、小容量モデルが異常画像のような分布外データ上では達成困難な難度の高いプレテキストタスクとなる。提案手法は高解像度画像から異常を特定でき、競合手法よりもはるかに高速に動作し、MVTec ADで最先端性能を、VisAで最良のセグメンテーション結果を達成した。また、大きな異常から微小な異常まで良好な局在化を維持する能力、すなわち欠陥サイズに対する頑健性を捉える新しい評価指標も提案する。これらの指標による評価でも、提案手法の明確に優れた性能が明らかとなった。",
+    "nextReads": [
+      {
+        "label": "Student-Teacher Feature Pyramid Matching for Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies (2024)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection via Reverse Distillation from One-Class Embedding (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2407.04022v1": {
+    "titleJa": "教師なし分布外検知のための非線形不変量の学習",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "教師なし分布外検知（U-OOD）における既存のアフィン不変量ベース定式化の表現力制約を克服するため、正規化フロー型アーキテクチャを用いて非線形不変量を学習する理論指向のフレームワークを提案する研究。",
+    "whatEn": "This paper generalizes affine-invariant formulations for unsupervised out-of-distribution (U-OOD) detection by introducing a normalizing flow-like framework that learns non-linear data invariants.",
+    "novel": "著者らは、アフィン不変量に限定されていたデータ不変量に基づくU-OOD定式化を非線形不変量へと拡張し、表現力を高めつつアフィン手法の望ましい性質を維持する正規化フロー風アーキテクチャを提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in extending data-invariant U-OOD detection from restrictive affine invariants to expressive non-linear invariants via a normalizing flow-like architecture while preserving the theoretical properties of affine methods.",
+    "method": "正規化フロー様のアーキテクチャを用いてデータ分布の非線形不変量を教師なしで学習し、学習済み表現から逸脱する分布外サンプルを検知する。",
+    "methodEn": "A normalizing flow-like architecture is trained in an unsupervised manner to learn non-linear data invariants for identifying out-of-distribution samples across modalities.",
+    "validation": "大規模なU-OODベンチマークで最先端性能を達成し、さらに表形式データへの適用可能性も実証したと報告しているが、具体的なベンチマーク名や数値は記載されていない。",
+    "validationEn": "Evaluations are reported to achieve state-of-the-art results on an extensive U-OOD benchmark and demonstrate applicability to tabular data, though specific dataset names and scores are omitted from the abstract.",
+    "discussion": "アブストラクトには使用したベンチマークデータセットの具体名、評価指標（AUROC等）の数値、および非線形変換に伴う学習安定性や計算コストの記載がない。",
+    "discussionEn": "The abstract does not name the specific benchmarks, report numerical metrics, or discuss optimization stability and computational overhead relative to affine-invariant baselines.",
+    "abstractJa": "深層学習モデルが未知の分布から抽出されたデータを扱えないという問題から、信頼性の高い深層学習モデルにとって不可欠な教師なし分布外（U-OOD）検知に大きな関心が集まっている。多大な注目が集まっているにもかかわらず、理論的動機付けのあるアプローチは極めて少なく、ほとんどの手法は何らかのヒューリスティックの上に構築されている。近年、U-OODがデータ不変量の文脈で定式化され、U-OODを特徴づける方法のより明確な理解が可能となり、アフィン不変量を活用した手法が大規模ベンチマークで最先端の結果を達成している。それにもかかわらず、アフィン不変量への制限はアプローチの表現力を妨げている。本研究では、アフィン不変量の定式化をより一般的なケースへと拡張し、非線形不変量を学習可能な正規化フロー様のアーキテクチャからなるフレームワークを提案する。この新しいアプローチは広範なU-OODベンチマークで最先端の結果を達成し、さらに表形式データへの適用可能性も実証する。最後に、我々の手法がアフィン不変量に基づく手法と同じ望ましい性質を備えていることを示す。",
+    "nextReads": [
+      {
+        "label": "Typicality and Information Theory in Out-of-Distribution Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "Understanding Anomaly Detection with Deep Invertible Networks through Hierarchies of Distributions (2020)",
+        "id": null
+      },
+      {
+        "label": "Do Deep Generative Models Know What They Don't Know? (2019)",
+        "id": null
+      }
+    ]
+  },
+  "2407.04009v1": {
+    "titleJa": "侵入検知のための解釈可能・説明可能機械学習の批判的評価",
+    "domain": "structured",
+    "setting": "supervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "サイバーセキュリティの侵入検知における解釈可能・説明可能ML（XAI）研究の抱える問題点（過度に不透明な深層モデルの使用、不均衡・相関特徴の軽視、説明手法間の一貫性欠如など）を実証分析し、実践的改善策を提示する研究。",
+    "whatEn": "This paper critically evaluates explainable ML studies in cybersecurity intrusion detection, exposing issues such as overly complex opaque models, class imbalance neglect, and inconsistent feature explanations across methods.",
+    "novel": "著者らは、既存の侵入検知データセットが決定木のような解釈可能モデルで十分分類可能であるにもかかわらず複雑なDNNが多用されている問題、異なる説明手法間の不一致を測る「クロス説明（cross explanations）」の概念導入、およびMCC指標の推奨を新規性として主張している。",
+    "novelEn": "The authors claim novelty in empirically diagnosing neglected flaws in XAI for intrusion detection, introducing 'cross explanations' to quantify inconsistency across explainers, and advocating interpretable Decision Trees and Matthews Correlation Coefficient (MCC) over opaque DNNs.",
+    "method": "侵入検知ベンチマークにおける特徴量ベース説明を検証し、不均衡データに適したMCC指標の採用、DNNではなく決定木等の本質的に解釈可能なモデルの利用、および複数説明手法間やハイパーパラメータ・最適化手順による影響特徴量の不一致（クロス説明）分析を行う。",
+    "methodEn": "Analyzing feature-based model explanations in intrusion detection, the authors evaluate interpretable models like Decision Trees against DNNs, advocate Matthews Correlation Coefficient for imbalanced binary classification, and introduce cross-explanation comparisons across explainers and training configurations.",
+    "validation": "実験分析により、異なる説明手法間や強相関特徴・ハイパーパラメータ設定間で重要特徴が一貫しないことを実証し、実用的な説明の限界と改善指針を提示したと報告している。",
+    "validationEn": "Empirical analyses are reported to demonstrate widespread inconsistency in influential features across explanation methods, correlated features, and learning hyperparameters.",
+    "discussion": "アブストラクトには検証に使用した具体的な侵入検知データセット名や定量数値が明記されておらず、既存ベンチマークが平易であるという主張が現代のより複雑なネットワーク環境にも当てはまるかは慎重な解釈が必要である。",
+    "discussionEn": "The abstract does not name the specific intrusion detection datasets or report numerical scores, and the claim that existing datasets are easily solved by Decision Trees may not generalize to more complex modern traffic benchmarks.",
+    "abstractJa": "サイバーセキュリティ、とりわけ侵入検知のための解釈可能および説明可能ML（XAI）に関しては多数の研究が存在する。これらの研究の多くは、重複し繰り返された評価や分析を相当量含んでいる。同時に、これらの研究はモデル、データ、学習プロセス、および有用性に関連する重要な問題を見落としており、多くの場合完全に無視している。これらの問題には、過度に複雑で不透明なMLモデルの使用、考慮されていないデータ不均衡と相関特徴量、異なる説明手法間での影響特徴量の不一致、学習プロセスの構成要素に起因する不一致、および説明の非現実的な有用性が含まれる。本研究では、特徴量ベースのモデル説明の文脈でこれらの問題を実証的に示し、分析し、実践的な解決策を提案する。具体的には、利用可能な侵入データセットは決定木などの解釈可能モデルが成功裏に分類するのに困難ではないため、ディープニューラルネットワークのような複雑で不透明なモデルを避け、代わりに決定木などの解釈可能MLモデルを使用することを助言する。次に、不均衡データセットに適したマシューズ相関係数（MCC）などの二値分類指標に注意を促す。さらに、特徴量ベースのモデル説明は異なる設定間でほとんどの場合一貫していないことを発見した。この点に関し、不一致の程度をさらに測るために「クロス説明（cross explanations）」の概念を導入し、ある説明手法で影響力があると判定された特徴量が別の手法によるものとはほとんどの場合異なることを裏付ける。さらに、強く相関したデータ特徴量や、ハイパーパラメータや最適化ルーチンなどの学習プロセスの構成要素が、一貫性のない説明のさらなる原因となることを示す。最後に、特徴量ベースの説明の有用性について議論する。",
+    "nextReads": [
+      {
+        "label": "A Unified Approach to Interpreting Model Predictions (SHAP) (2017)",
+        "id": null
+      },
+      {
+        "label": "Stop Explaining Black Box Machine Learning Models for High Stakes Decisions (2019)",
+        "id": null
+      },
+      {
+        "label": "Explainable Artificial Intelligence for Intrusion Detection Systems: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2407.03961v2": {
+    "titleJa": "表面欠陥検出のための潜在拡散モデルを活用した学習不要な分布内データ拡張",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "欠陥検出",
+    "taskEn": "Defect Detection",
+    "proposedMethod": "DIAG",
+    "datasets": [
+      "KSDD2"
+    ],
+    "what": "表面欠陥検出における正例（欠陥）不足を解消するため、テキスト記述と領域指定による専門家ガイドのもとで分布内欠陥画像をゼロショット・学習不要で合成する潜在拡散パイプラインDIAGを提案する研究。",
+    "whatEn": "This paper introduces DIAG, a training-free, zero-shot Diffusion-based In-distribution Anomaly Generation pipeline that uses domain-expert multimodal guidance (text and region masks) to synthesize realistic surface defects for data augmentation.",
+    "novel": "著者らは、従来のアーティファクト重畳型拡張が分布外画像を生成してしまう問題に対し、ファインチューニング不要・ゼロショットで動作しつつ、領域専門家からのテキストと領域指定のフィードバックループ（Human-in-the-loop）により分布内欠陥を生成できるDIAGを新規性として主張している。",
+    "novelEn": "The authors claim novelty in avoiding out-of-distribution synthetic artifacts and costly fine-tuning through a training-free, zero-shot latent diffusion augmentation pipeline guided interactively by experts' text descriptions and region localizations.",
+    "method": "潜在拡散モデルを用いた学習不要・ゼロショットパイプラインDIAGにおいて、領域専門家がテキスト記述と異常候補領域の局在化によるマルチモーダルなガイダンスを与え、対話的フィードバックループを通じて分布内の欠陥画像を生成して欠陥分類器の学習データを拡張する。",
+    "methodEn": "In DIAG, domain experts provide text descriptions and region localizations to guide a frozen latent diffusion model in a training-free, zero-shot human-in-the-loop pipeline, generating in-distribution defect samples to augment defect classifiers.",
+    "validation": "難度の高いKSDD2データセットにおける評価で、最先端データ拡張手法と比較して正例ありの場合でAP約18%向上、正例なし（欠如）の場合でAP約28%向上を達成したと報告している。",
+    "validationEn": "Evaluations on the KSDD2 dataset are reported to improve Average Precision (AP) by approximately 18% when positive samples are available and 28% when they are absent, outperforming state-of-the-art data augmentation baselines.",
+    "discussion": "アブストラクトからは絶対値のAPスコアや合成に要する計算時間・専門家の対話的介入コスト、およびKSDD2以外の多様な製造検査データセットへの汎化性は確認できない。",
+    "discussionEn": "The abstract does not report absolute AP figures, generation latency, expert annotation effort in the human-in-the-loop workflow, or validation on datasets beyond KSDD2.",
+    "abstractJa": "欠陥検出とは、生産サンプル中の欠陥を識別するタスクである。通常、欠陥検出分類器は正常サンプル（負例データ）と欠陥を含むサンプル（正例データ）からなる正解データで学習され、後者は正常サンプルより一貫して数が少ない。最先端のデータ拡張手順では、不均衡な学習データに関連する問題を緩和するために正常サンプルへアーティファクトを重畳して合成欠陥データを追加する。これらの技術はしばしば分布外（OOD）画像を生成し、その結果システムは「正常サンプルでないもの」は学習できても「欠陥がどのように見えるか」を正確に識別できなくなる。本研究では、データ拡張のための学習不要な拡散ベース分布内異常生成パイプライン「DIAG」を提案する。従来の画像生成技術とは異なり、領域専門家が異常の可能性がある領域のテキスト記述と領域局在化を通じてモデルにマルチモーダルなガイダンスを提供するHuman-in-the-loopパイプラインを実装している。この戦略的転換により結果の解釈可能性が高まり、より堅牢な人間フィードバックループが育成され、生成出力の反復的改善が促進される。特筆すべきことに、提案アプローチは時間のかかるファインチューニング手順を回避しつつゼロショット方式で動作し、優れた性能を達成する。難度の高いKSDD2データセットにおける最先端データ拡張アプローチに対するDIAGの有効性と汎用性を実証し、正例サンプルが利用可能な場合はAPで約18%、正例サンプルが欠如している場合は約28%の改善を示した。ソースコードは https://github.com/intelligolabs/DIAG で公開されている。",
+    "nextReads": [
+      {
+        "label": "DRAEM - A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection (2021)",
+        "id": null
+      },
+      {
+        "label": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model (2024)",
+        "id": null
+      },
+      {
+        "label": "Kolektor Surface-Defect Dataset 2 (KSDD2) (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2407.03920v1": {
+    "titleJa": "連合学習におけるサポートベクタに基づく異常検知",
+    "domain": "general",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "Ensemble SVDD",
+    "datasets": [],
+    "what": "データプライバシーを保護しながら分散環境で異常検知を行うため、ニューラルネットワークに代えてサポートベクタマシン（SVDD）を連合学習へ適用する2つの手法（Ensemble SVDDとSupport Vector Election）を提案する研究。",
+    "whatEn": "This work introduces two SVM-based algorithms—Ensemble SVDD and Support Vector Election—for privacy-preserving anomaly detection in federated learning, offering lightweight alternatives to neural networks.",
+    "novel": "著者らは、連合学習で主流のニューラルネットワークに比べて小規模データセットで有効に機能し計算コストも低い、サポートベクタに基づく2つの新規連合異常検知アルゴリズム（Ensemble SVDDとSupport Vector Election）を提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in designing Ensemble SVDD and Support Vector Election for federated anomaly detection, enabling effective learning on small local datasets with lower computational costs than neural network-based federated approaches.",
+    "method": "サポートベクタデータ記述（SVDD）およびサポートベクタマシンに基づく2つの分散学習アルゴリズム（Ensemble SVDDとSupport Vector Election）を構築し、中央集約なしで複数クライアントから異常検知モデルを学習する。",
+    "methodEn": "Two decentralized algorithms—Ensemble SVDD and Support Vector Election—adapt Support Vector Machines and SVDD to federated learning across distributed nodes without centralizing raw data.",
+    "validation": "多様な分散システム構成においてテストされ有望な初期結果が得られたと報告しているが、具体的なデータセット名・定量評価値・ベースライン比較はアブストラクト内に記載されていない。",
+    "validationEn": "Initial experiments across various distributed system configurations are reported to yield promising results, though specific datasets, baseline comparisons, and numerical metrics are absent from the abstract.",
+    "discussion": "アブストラクトには2手法の具体的な集約アルゴリズム、学習時の正常・異常ラベル条件、通信コストやビザンチン耐性、および定量的な検知性能指標が記載されていない。",
+    "discussionEn": "The abstract does not detail the aggregation mechanics of either algorithm, explicit training label assumptions, communication overhead, or quantitative detection metrics.",
+    "abstractJa": "異常検知は、サイバーセキュリティから産業システムに至るさまざまな領域で重要な役割を果たしている。しかし、従来の中央集権型アプローチはしばしばデータプライバシーに関連する課題に直面する。この文脈において、連合学習（Federated Learning）は有望な解決策として浮上している。本研究では、連合学習環境における異常検知のためにサポートベクタマシンを活用する2つの革新的なアルゴリズム――Ensemble SVDDおよびSupport Vector Election――を導入する。連合学習内で通常使用されるニューラルネットワークと比較して、これらの新しいアルゴリズムは小規模なデータセットでも効果的に機能し計算コストを低く抑えられるため、有力な代替手段として浮上する。これら新規アルゴリズムはさまざまな分散システム構成でテストされ、さらなる探求への道を開く有望な初期結果が得られた。",
+    "nextReads": [
+      {
+        "label": "Support Vector Data Description (SVDD) (2004)",
+        "id": null
+      },
+      {
+        "label": "Deep One-Class Classification (Deep SVDD) (2018)",
+        "id": null
+      },
+      {
+        "label": "Federated Learning for Anomaly Detection: A Survey (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2407.03863v1": {
+    "titleJa": "3D変形オートエンコーダを用いたアルツハイマー病シグネチャの教師なし解析",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "MORPHADE",
+    "datasets": [],
+    "what": "3D T1強調脳MRI画像におけるアルツハイマー病（AD）の構造的萎縮を検知・局在化・重症度評価するため、変形場を用いた深層教師なし学習アプローチMORPHADEを提案する研究。",
+    "whatEn": "This paper presents MORPHADE (Morphological Autoencoders for Alzheimer's Disease Detection), an unsupervised deep learning approach using 3D deformations on T1-weighted brain MRIs to detect, localize, and assess AD atrophy severity.",
+    "novel": "著者らは、深層教師なし学習と変形場（deformations）を初めて組み合わせ、3D脳MRI画像上でアルツハイマー病による脳構造変化の検知だけでなく局在化と重症度評価（臨床的内側側頭葉萎縮スコアとの視覚的相関）まで実現した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty as the first work combining 3D deformations with deep unsupervised learning not only to detect Alzheimer's disease in T1-weighted brain MRIs, but also to localize atrophy and assess severity correlating with clinical medial temporal lobe atrophy scores.",
+    "method": "形態学的変形を組み込んだ3D変形オートエンコーダ（MORPHADE）を教師なしで学習し、健常対照群からの構造的逸脱として算出される異常スコアと異常マップにより、臨床的に重要な脳領域の萎縮を検出・局在化する。",
+    "methodEn": "MORPHADE trains a 3D morphological deformable autoencoder in an unsupervised manner to compute anomaly scores and spatial anomaly maps highlighting structural brain atrophy relative to healthy controls.",
+    "validation": "臨床的に重要な脳領域で健常対照群に比べAD患者の異常スコアが顕著に上昇し、内側側頭葉萎縮の臨床評価スコアとの視覚的相関を示すとともに、AD検知においてAUROC 0.80を達成して複数の教師あり・教師なしベースラインを上回ったと報告している。",
+    "validationEn": "Experiments report markedly higher anomaly scores in AD patients than healthy controls, visual correlation between anomaly maps and clinical medial temporal lobe atrophy scores, and an AD detection AUROC of 0.80 outperforming several supervised and unsupervised baselines.",
+    "discussion": "アブストラクトには使用したMRIデータセット名（ADNI等）や被験者数、年齢・スキャナ補正の方法、および健常者のみでの学習か混合データでの教師なし学習かの詳細が明記されていない。",
+    "discussionEn": "The abstract does not name the brain MRI cohort, report sample sizes, or clarify whether training used strictly healthy controls or unlabeled mixed cohorts.",
+    "abstractJa": "アルツハイマー病（AD）などの神経変性疾患の罹患率上昇に伴い、疾患の検知およびモニタリングを強化するさらなる研究が求められている。我々は、3D T1強調脳画像の解析を可能にするために変形（deformations）を用いた新しい教師なし学習アプローチ「MORPHADE（Morphological Autoencoders for Alzheimer's Disease Detection）」を提示する。我々の知る限り、これは深層教師なし学習と変形を組み合わせて、ADによる脳内の構造変化を検知するだけでなく局在化し重症度まで評価した最初の研究である。健常対照群と比較してAD患者の臨床的に重要な脳領域において著しく高い異常スコアが得られ、本手法がAD関連の萎縮を効果的に特定できることを示している。さらに、異常マップで強調表示された萎縮の重症度と、臨床専門家によって評価された内側側頭葉萎縮スコアとの間に視覚的相関が観察された。最終的に、本手法はAD検知において0.80のAUROCを達成し、複数の教師ありおよび教師なしベースラインを上回った。本フレームワークはADの理解、モニタリング、および検知を向上させるツールとして有望であると考える。さらなる研究と応用を支援するため、コードを github.com/ci-ber/MORPHADE で公開している。",
+    "nextReads": [
+      {
+        "label": "Unsupervised Anomaly Detection and Localization in Brain MRI: A Comparative Study (2021)",
+        "id": null
+      },
+      {
+        "label": "VoxelMorph: A Learning Framework for Deformable Medical Image Registration (2019)",
+        "id": null
+      },
+      {
+        "label": "Deep Learning for Alzheimer's Disease Diagnosis Using Structural MRI: A Survey (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2407.03821v2": {
+    "titleJa": "時系列向け汎用モデルを活用したストレスレベルのシームレスなモニタリング",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "UniTS",
+    "datasets": [],
+    "what": "神経変性疾患患者のストレス管理に向けて、リストバンド等の軽量ウェアラブル機器から得られる心拍変動（HRV）データを対象に、汎用時系列モデルUniTSをファインチューニングして説明可能な異常検知としてストレス検出を行う研究。",
+    "whatEn": "This paper fine-tunes UniTS, a universal time-series model, with explainability features to detect stress as anomaly detection from non-invasive wristband heart rate variability (HRV) measurements.",
+    "novel": "著者らは、個人差への適応と臨床医の予測制御性を高めるためストレス検出を分類ではなく異常検知として定式化し、汎用時系列モデルUniTSをファインチューニングすることで心電図等の侵襲的機器と同等の性能を軽量リストバンド信号で達成した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in framing stress monitoring as anomaly detection rather than classification for personalized adaptation and clinician control, and fine-tuning the universal time-series model UniTS to match invasive ECG-level performance using lightweight wristband signals.",
+    "method": "時系列向け汎用モデルUniTSをウェアラブル由来の低品質・非侵襲HRV信号等に対してファインチューニングし、説明可能性機能を付与した上で異常検知問題として個人のストレス状態を検出する。",
+    "methodEn": "The universal time-series model UniTS is fine-tuned on wristband HRV signals and equipped with explainability features to formulate personalized stress monitoring as an anomaly detection task.",
+    "validation": "3つのベンチマークデータセットにおいて12のトップ性能手法を大幅に上回り、さらに侵襲的計測デバイスと軽量デバイスの双方の信号で同等の性能を示したと報告している。",
+    "validationEn": "Evaluations on three benchmark datasets are reported to substantially surpass 12 top-performing methods while achieving comparable performance across both invasive and lightweight wearable signals.",
+    "discussion": "アブストラクトには使用した3つのベンチマークデータセット名、ファインチューニング時の正常・ストレスラベルの使用条件、説明可能性手法の詳細、および定量スコアの数値が記載されていない。",
+    "discussionEn": "The abstract does not identify the three benchmark datasets, clarify label supervision during fine-tuning, describe the explainability mechanism, or report numerical evaluation metrics.",
+    "abstractJa": "神経変性疾患患者のストレスレベルをモニタリングすることは、症状の管理、患者の生活の質の向上、および疾患進行に関する知見の提供に役立つ。文献において、ECG、アクチグラフィ、発話、音声、および顔解析が患者の感情を検知する上で有効であることが示されている。一方で、これらのツールは侵襲的であり、患者の日常生活に円滑に溶け込まない。心拍変動（HRV）もまた、特に他の信号と組み合わせることでストレス状態を効果的に示すことが証明されている。しかし、リストバンドやスマートウォッチのようなECGよりも非侵襲的なデバイスからHRVを取得する場合、計測品質は著しく低下する。本論文では、時系列向けの汎用モデルであるUniTSをタスク向けにファインチューニングし説明可能性機能を備えた、リストバンドからのストレス検知手法を提示する。個々の患者へのモデル適応を容易にし、臨床医がシステムの予測に対するより高い制御性を維持できるよう、この問題を分類ではなく異常検知として定式化した。提案モデルが3つのベンチマークデータセットにおいて12のトップ性能手法を大幅に上回ることを実証する。さらに、他の最先端システムとは異なり、UniTSは侵襲的デバイスからの信号と軽量デバイスからの信号のいずれを使用した場合でも同等の性能を示し、シームレスなモニタリングを可能にする。",
+    "nextReads": [
+      {
+        "label": "UniTS: A Unified Multi-Task Time Series Model (2024)",
+        "id": null
+      },
+      {
+        "label": "WESAD (Wearable Stress and Affect Detection) Dataset (2018)",
+        "id": null
+      },
+      {
+        "label": "Personalized Stress Detection Using Anomaly Detection on Wearable Sensors (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2407.03764v1": {
+    "titleJa": "惑星探査ローバー向け健全性監視システムの設計",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "故障検知",
+    "taskEn": "Fault Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "自律型惑星探査ローバーの安全な運用に向けて、4つの「ローバーバイタル」指標から算出した健全性推定値を用いて残差信号の閾値を適応的に調整する健全性監視・故障検知システムを提案する研究。",
+    "whatEn": "This paper investigates a health monitoring and fault detection methodology for autonomous planetary exploration rovers that uses four 'rover vitals' metrics to inform adaptive thresholds on heading and velocity observer residuals.",
+    "novel": "著者らは、4種の「ローバーバイタル」指標を統合してローバー全体の健全性を推定し、正常観測器（non-faulty observer）との比較から得る方位角・速度の残差信号に対し、推定健全性に応じた適応的閾値を適用して故障検知精度を高める枠組みを新規性として主張している。",
+    "novelEn": "The authors claim novelty in combining four 'rover vitals' degradation metrics into an overall health estimate that dynamically adjusts adaptive thresholds on heading and velocity residuals generated against a non-faulty observer.",
+    "method": "実システムと非故障観測器（non-faulty observer）の挙動を比較して方位角および速度の残差を生成する一方、4つの「ローバーバイタル」指標からローバーの健全性を推定し、その健全性に基づいて残差の適応的閾値を設定してセンサおよびアクチュエータの故障を検知する。",
+    "methodEn": "Residuals in heading and velocity are computed by comparing actual rover behavior with a non-faulty observer, while four 'rover vitals' metrics estimate overall health to set adaptive detection thresholds on those residuals.",
+    "validation": "MATLABを用いたシミュレーション実験により、ローバーのセンサおよびアクチュエータにおける高リスク故障を検知できることを示したと報告している。",
+    "validationEn": "MATLAB simulation experiments are reported to show that the proposed methodology detects high-risk faults in both rover sensors and actuators.",
+    "discussion": "アブストラクトには4つの「ローバーバイタル」の具体名、検証した故障シナリオ数や誤報率・検知遅延の定量値、および実機ローバー試験や未知地形での外乱に対する検証の記述がない。",
+    "discussionEn": "The abstract does not define the four 'rover vitals' metrics, report quantitative detection rates or false alarm rates, or evaluate on physical rover hardware under real terrain disturbances.",
+    "abstractJa": "信頼性の高い自律型惑星探査ローバーは、その環境内で安全かつ効果的に動作できなければならないと一般に考えられている。信頼性の高い運用の中心となるのは、ローバーが運用中に異常な振る舞いを認識し診断する能力である。故障した振る舞いの診断に失敗すると、性能の低下や予期せぬ運用停止につながる可能性がある。本研究では、惑星探査ローバーの故障検知システムの能力を向上させるために使用できる健全性監視手法を調査する。「ローバーバイタル（rover vitals）」と名付けられた4つの指標群が、ローバー性能の劣化指標として評価される。これらのバイタルは統合され、ローバーの「健全性（health）」の全体的な推定値を与える。故障した実システムの挙動を非故障観測器（non-faulty observer）と比較することにより、方位角（heading）および速度（velocity）という2つの高レベル指標に関して残差が生成される。故障挙動の検知を可能にするため残差に適応的閾値が適用され、その適応的閾値はローバーの知覚された健全性によって決定される。MATLABで実施されたシミュレーション実験により、提案した健全性監視および故障検知手法がローバーのセンサおよびアクチュエータの双方における高リスク故障を検知できることが示された。",
+    "nextReads": [
+      {
+        "label": "Model-Based Fault Diagnosis Techniques for Autonomous Rovers (2020)",
+        "id": null
+      },
+      {
+        "label": "Autonomous Fault Detection and Recovery for Planetary Rovers (2018)",
+        "id": null
+      },
+      {
+        "label": "Observer-Based Residual Generation for Fault Detection in Mobile Robots (2019)",
+        "id": null
+      }
+    ]
+  }
+}

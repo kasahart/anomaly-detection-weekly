@@ -1,0 +1,108 @@
+{
+  "2411.15239v3": {
+    "titleJa": "角度の保持による特徴蒸留の改善",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "CosPress",
+    "datasets": [
+      "ImageNet"
+    ],
+    "what": "コンピュータビジョン基盤モデルの頑健性や分布外検知（OOD検知）性能を軽量な生徒ネットワークへ忠実に継承するため、画像埋め込み間のコサイン類似度を保持して潜在空間を圧縮する特徴蒸留手法CosPressを提案している。",
+    "whatEn": "This paper proposes Cosine-similarity Preserving Compression (CosPress), a feature distillation technique that compresses a vision foundation model's latent space into a smaller student space while preserving cosine similarities between image embeddings to transfer robustness and OOD detection performance.",
+    "novel": "著者は、出力特徴をそのまま複製する従来の特徴蒸留では基盤モデルの頑健性やOOD検知性能を十分に再現できない課題に対し、画像埋め込み間のコサイン類似度を保持する写像を学習して教師の潜在空間を生徒のより小さな潜在空間へ圧縮し、生徒ネットワークの直接最適化を可能にした点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in addressing the failure of standard feature distillation to transfer robustness and OOD detection properties by learning a mapping that preserves pairwise cosine similarities between embeddings when compressing the teacher's latent space into a smaller student space.",
+    "method": "教師モデルの潜在空間をより次元の小さい生徒モデルの潜在空間へ圧縮する写像を、画像埋め込み間のコサイン類似度を保持するように学習するCosPressを用い、生徒ネットワークを直接最適化する。",
+    "methodEn": "CosPress learns a compression mapping from the teacher model's latent space to the student's smaller latent space by preserving cosine similarities between image embeddings, enabling direct optimization of the student network.",
+    "validation": "ImageNetを含む多様なデータセットでの蒸留実験により、汎化性能・頑健性・OOD検知ベンチマークでより高い精度と性能を持つ軽量モデルを生成でき、小規模データセット上での高性能な軽量モデル学習にも競争力のある道筋を示すと報告している（コード公開）。",
+    "validationEn": "Distillation experiments across datasets including ImageNet show that CosPress produces more accurate lightweight models with improved generalizability, robustness, and OOD detection benchmark performance, even on small datasets, with code released on GitHub.",
+    "discussion": "アブストラクトには具体的な制約事項、対象とした教師・生徒基盤モデルのアーキテクチャ名、使用したOODベンチマーク名、およびAUROC・FPR95等の定量評価数値の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, the specific teacher/student architectures, the exact OOD benchmark datasets beyond ImageNet, or numerical evaluation metrics.",
+    "abstractJa": "知識蒸留手法は、高品質な教師モデルの分類出力を用いて生徒ネットワークを学習させることでモデルを圧縮するが、コンピュータビジョン基盤モデルの特性を教師から生徒へ効果的に転移できないことがある。近年、教師モデルの出力特徴を代わりに複製する特徴蒸留によって、数多くの下流タスクにおいて基盤モデルの性能を再現できることが示されているものの、頑健性や分布外検知（OOD検知）性能といった重要な特性の一致においては不十分である。本論文は、画像埋め込み間のコサイン類似度を保持することによって教師モデルの潜在空間を生徒のより小さな潜在空間へと圧縮する写像を学習する特徴蒸留技術、Cosine-similarity Preserving Compression（CosPress）を導入することで、この欠点を克服する。これにより生徒ネットワークの直接的な最適化が可能となり、教師の特性をより忠実に再現できる。ImageNetを含む多様なデータセットにおけるCosPressを用いた蒸留は、汎化性、頑健性、およびOOD検知ベンチマークにおいてより高い性能を持つ、より高精度なモデルを生み出すことが示されており、またこの技術は小規模なデータセット上で高性能な軽量モデルを学習するための競争力のある経路を提供する。コードは github.com/emannix/cospress で公開されている。",
+    "nextReads": [
+      {
+        "label": "Distilling the Knowledge in a Neural Network (2015)",
+        "id": null
+      },
+      {
+        "label": "FitNets: Hints for Thin Deep Nets (2014)",
+        "id": null
+      },
+      {
+        "label": "DINOv2: Learning Robust Visual Features without Supervision (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2411.14565v2": {
+    "titleJa": "プライバシー保護型映像異常検知：サーベイ",
+    "domain": "video",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "監視カメラ等の映像異常検知（VAD）における個人情報漏洩や外観バイアス、透明性欠如といったプライバシー・倫理上の課題に対処するプライバシー保護型映像異常検知（P2VAD）の研究動向を体系的に整理した初のサーベイ論文である。",
+    "whatEn": "This survey provides a systematic review of Privacy-Preserving Video Anomaly Detection (P2VAD), defining its scope, taxonomy, learning frameworks, open resources, and deployment challenges to address privacy leakage and appearance bias in video surveillance.",
+    "novel": "著者は、断片化していたP2VAD研究およびRGB映像中心でプライバシー漏洩や外観バイアスを見落としがちだった従来レビューのギャップを埋めるため、データ・特徴・システムなどの観点からP2VADの進歩を初めて体系的に総括し、範囲定義と直感的な分類体系（taxonomy）を提示した点を主張している。",
+    "novelEn": "The authors claim novelty in conducting the first systematic review specifically targeting P2VAD across data, feature, and system perspectives—addressing the RGB-centric gap in prior reviews—while defining its scope and providing a structured taxonomy.",
+    "method": "データ・特徴・システム等の観点に基づくP2VADの分類体系を提示し、各アプローチの基本仮定、学習フレームワーク、最適化目的、長所・短所および相互関係を分析するとともに、ベンチマークデータセットや公開コードなどの研究リソースを整理している。",
+    "methodEn": "The article defines the scope and taxonomy of P2VAD, analyzes assumptions, learning frameworks, optimization objectives, strengths, weaknesses, and correlations across approaches, and catalogs benchmark datasets and open-source code resources.",
+    "validation": "サーベイ論文であるため新規アルゴリズムの実験評価は報告されていないが、既存のベンチマークデータセットおよび利用可能なコードへのオープンアクセス情報を整理して提供している。",
+    "validationEn": "As a survey paper, it does not report new experimental evaluations, instead compiling open-access benchmark datasets, available code repositories, and comparative analyses of existing methods.",
+    "discussion": "アブストラクト自身が現在のP2VAD研究の断片化を指摘しており、AI開発と実環境展開の両面における主要課題と今後の機会を論じているが、具体的なデータセット名や定量的比較数値はアブストラクト上には記載されていない。",
+    "discussionEn": "The abstract highlights fragmentation in current P2VAD research and notes key challenges for AI development and real-world deployment, without listing specific dataset names or quantitative benchmark scores.",
+    "abstractJa": "映像異常検知（VAD）は、闘争、窃盗、自動車事故などの危害を引き起こし得る異常イベントを検知するため、開空間から収集された監視映像における時空間パターンを自動的に解析することを目的としている。しかし、閉回路テレビ（CCTV）などのビジョンベース監視システムは、個人を特定可能な情報（PII）を撮影してしまうことが多い。映像の伝送および利用における透明性と解釈可能性の欠如は、プライバシーおよび倫理に関する公衆の懸念を引き起こし、VADの実世界応用を制限している。近年、研究者らはデータ、特徴、システムなど多様な観点から体系的な研究を行うことでVADにおけるプライバシー懸念に注目しており、プライバシー保護型映像異常検知（P2VAD）をAIコミュニティにおけるホットスポットとしている。しかし、現在のP2VAD研究は断片化しており、これまでのレビューは主にRGB系列を用いる手法に焦点を当てており、プライバシー漏洩や外観バイアスへの配慮を見落としていた。このギャップを埋めるため、本論文はP2VADの進展を初めて体系的にレビューし、その範囲を定義するとともに直感的な分類体系（taxonomy）を提供する。我々はさまざまなアプローチの基本仮定、学習フレームワーク、および最適化目的を概説し、それらの長所、短所、および潜在的な相関関係を分析する。さらに、ベンチマークデータセットや利用可能なコードなどの研究リソースへのオープンアクセスを提供する。最後に、この分野における今後の研究を導くことを目指し、AI開発およびP2VAD展開の観点から主要な課題と将来の機会を議論する。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Video Anomaly Detection: A Review (2021)",
+        "id": null
+      },
+      {
+        "label": "Real-World Anomaly Detection in Surveillance Videos (UCF-Crime) (2018)",
+        "id": null
+      },
+      {
+        "label": "Skeleton-Based Video Anomaly Detection: Privacy-Preserving Spatio-Temporal Modeling (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2411.14550v2": {
+    "titleJa": "データトラフィックにおける新たな侵入種別を検知するためのクラスタリングモデルの重要性",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "侵入検知",
+    "taskEn": "Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "Intrusion Detection in Internet of Things Network"
+    ],
+    "what": "ラベル付けされていない大量のサイバートラフィックデータから未知の新たな攻撃種別を発見・識別するため、K-meansクラスタリングとXGBoostによる集約・分類を組み合わせたネットワーク侵入検知手法を検討している。",
+    "whatEn": "This study investigates using K-means clustering alongside XGBoost on unclassified cyber traffic data to group traffic patterns, count distinct attacks, and identify emerging intrusion types without prior labeled attack data.",
+    "novel": "著者は、脅威の動的な変化により未知攻撃のラベル付きデータが存在しない状況に対し、類似度計算に基づくK-meansクラスタリングを用いて既知攻撃とは異なる新たな攻撃種別を識別・計数し、その特徴に基づいて番号付け・ラベリングできる点を主張している。",
+    "novelEn": "The authors claim that K-means clustering on unlabeled traffic assists in discovering and counting new attack types distinct from known attacks when labeled data for emerging threats does not yet exist.",
+    "method": "K-meansアルゴリズムによる集約後にXGBoostアルゴリズムを用いてデータを処理するとともに、Kali Linux環境・cicflowmeterトラフィック・Puttyソフトウェアツールで収集した多様な簡易攻撃データおよびIoT侵入検知データセットに対してK-meansクラスタリングを適用し、攻撃を計数して番号を割り当てる。",
+    "methodEn": "The authors apply K-means clustering for traffic aggregation alongside XGBoost on traffic captured via Kali Linux, cicflowmeter, and Putty, as well as an IoT network intrusion dataset, counting and numbering detected attack clusters.",
+    "validation": "独自収集した攻撃トラフィックデータおよびKaggleリポジトリの「Intrusion Detection in Internet of Things Network」データセットで評価し、クラスタリングモデルが良好に機能して攻撃数を正しく検出したと報告している。",
+    "validationEn": "Evaluated on both custom-captured attack traffic and Kaggle's 'Intrusion Detection in Internet of Things Network' dataset, the clustering model is reported to work well and correctly detect the number of attacks.",
+    "discussion": "アブストラクトには具体的な制約事項、K-meansのクラスタ数Kの決定手順、および適合率・再現率・シルエット係数等の定量的な評価数値の記載はない。",
+    "discussionEn": "The abstract does not explicitly state limitations, how the cluster count K is selected, or quantitative clustering and detection metrics such as precision, recall, or silhouette score.",
+    "abstractJa": "現代のデジタル時代において、さまざまなサイバー活動によって生成されるデータの量は膨大であり、絶えず増加している。これらのデータにはサイバーセキュリティ対策を改善するために活用できる貴重な知見が含まれ得る。しかし、このデータの多くは未分類かつ定性的であり、従来の分析手法に大きな課題を突きつけている。クラスタリングは、類似したデータ点をグループ化することでデータ内の隠れたパターンや構造の特定を容易にし、脅威の識別と対処をより簡潔にする。クラスタリングは、データセットを複数のカテゴリに分割するために類似度計算を用いるデータマイニング（DM）アプローチとして定義できる。階層型、密度ベース型、および分割型クラスタリングアルゴリズムが代表的である。本研究では、一般的なクラスタリング手法であるK-meansアルゴリズムを使用する。K-meansアルゴリズムを用いて、我々は2種類の異なるデータを扱った。第1に、K-meansアルゴリズムによる集約を完了した後にXGBoostアルゴリズムを用いてデータを収集した。データはKali Linux環境、cicflowmeterトラフィック、およびPuttyソフトウェアツールを利用し、多様で単純な攻撃を用いて収集された。サイバー脅威の動的な性質上、ラベル付きデータがまだ存在しない新たな攻撃種別がしばしば出現するため、この概念は既知の攻撃とは異なる新たな攻撃種別を識別し、それらが示す特徴に基づいてラベル付けする上で役立つ可能性がある。モデルは攻撃数を計数し、それぞれに番号を割り当てた。第2に、我々は（Intrusion Detection in Internet of Things Network）と呼ばれるKaggleリポジトリ内の既存データに対して同じ手法を試し、結果の節に示されるとおりクラスタリングモデルは良好に機能し、攻撃数を正しく検出した。",
+    "nextReads": [
+      {
+        "label": "A Survey of Network Anomaly Detection Techniques (2014)",
+        "id": null
+      },
+      {
+        "label": "Clustering-Based Network Intrusion Detection Systems: A Review (2022)",
+        "id": null
+      },
+      {
+        "label": "Unsupervised Anomaly Detection in IoT Networks Using K-Means and Ensemble Learning (2023)",
+        "id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "2404.03495v2": {
+    "titleJa": "深層トランスダクティブ外れ値検出",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "Doust",
+    "datasets": [
+      "ADBench"
+    ],
+    "what": "学習時にラベルなしテストデータを明示的に活用するトランスダクティブな深層外れ値検出手法Doustを提案する研究である。",
+    "whatEn": "This paper proposes Doust, a transductive deep outlier detection method that explicitly leverages unlabeled test data during training.",
+    "novel": "著者らは、現代の外れ値検出において未開拓であったトランスダクティブ学習を導入し、初のエンドツーエンドなトランスダクティブ深層外れ値検出アルゴリズムを実現したと主張している。",
+    "novelEn": "The authors claim to present the first end-to-end transductive deep learning algorithm for outlier detection, exploring transductive learning that has been largely overlooked in modern OD.",
+    "method": "テストデータ（ラベルなし）を学習過程に明示的に組み込むエンドツーエンドの深層学習アルゴリズムDoustを構築し、外れ値検出精度を向上させる。",
+    "methodEn": "Doust builds an end-to-end deep learning algorithm that explicitly incorporates unlabeled test data during training to improve outlier detection accuracy.",
+    "validation": "ADBenchベンチマークを用いた評価において、Doustは平均ROC-AUC 89%を達成し、21の比較手法を約10%上回ったと報告している。",
+    "validationEn": "On the ADBench benchmark, Doust is reported to achieve an average ROC-AUC of 89%, outperforming all 21 competing methods by roughly 10%.",
+    "discussion": "著者らの分析によると、外れ値混入率が非常に低い場合にはデータセットが十分に大きくないと精度向上が妨げられる制約がある。なお、具体的なモデル構造や計算コストの詳細はアブストラクトに記載がない。",
+    "discussionEn": "According to the authors' analysis, very low contamination rates can hinder improvements unless the dataset is sufficiently large. Specific architectural details and computational costs are not described in the abstract.",
+    "abstractJa": "外れ値検出（OD）は機械学習における中核的な課題の1つである。学習時にテストデータを活用するトランスダクティブ学習は関連する機械学習タスクで有望性を示してきたが、現代のODではほとんど未開拓のままである。本稿では、ラベルなしテストデータを明示的に活用して精度を高める、初のエンドツーエンドのトランスダクティブ深層学習外れ値検出アルゴリズムであるDoustを提案する。包括的なADBenchベンチマークにおいて、Doustは平均ROC-AUC 89%を達成し、21の競合手法すべてをおよそ10%上回った。我々の分析により、トランスダクティブODの可能性と限界の双方が明らかになった。すなわち、好条件の下では大幅な性能向上が得られる一方、データセットが十分に大きくない限り、極めて低い混入率が改善を妨げる可能性がある。",
+    "nextReads": [
+      {
+        "label": "ADBench: Anomaly Detection Benchmark (2022)",
+        "id": "2206.09426"
+      },
+      {
+        "label": "Deep One-Class Classification (2018)",
+        "id": null
+      },
+      {
+        "label": "Deep Anomaly Detection with Deviation Networks (2019)",
+        "id": "1911.08623"
+      }
+    ]
+  },
+  "2404.03248v1": {
+    "titleJa": "分布外検知のための転移可能なネガティブプロンプトの学習",
+    "domain": "image",
+    "setting": "unsupervised",
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": "NegPrompt",
+    "datasets": [
+      "ImageNet"
+    ],
+    "what": "各クラスラベルの否定的な意味合いを表すネガティブプロンプトを学習し、分布内（ID）画像と分布外（OOD）画像の境界を明確化する手法NegPromptを提案する研究である。",
+    "whatEn": "This paper proposes NegPrompt, an out-of-distribution (OOD) detection method that learns negative prompts representing negative connotations of class labels to delineate boundaries between ID and OOD images.",
+    "novel": "著者らは、外部の外れ値データに一切依存せずIDデータのみから学習でき、かつ推論時に未知のIDクラスが現れるオープンボキャブラリー学習環境にも転移可能なネガティブプロンプトを提案したと主張している。",
+    "novelEn": "The authors claim that NegPrompt learns negative prompts using only ID data without external outlier data and can transfer to novel class labels in open-vocabulary scenarios.",
+    "method": "対象とする各クラスラベルに対して否定的な意味合いを持つネガティブプロンプト群をIDデータのみで学習し、IDクラスとOODサンプルの間の分離境界を形成する。",
+    "methodEn": "It learns a set of negative prompts, each capturing a negative connotation of a given class label, solely from ID data to separate ID and OOD images.",
+    "validation": "各種ImageNetベンチマークでの実験により、NegPromptはクローズドおよびオープンボキャブラリーの分類シナリオにおける困難なOOD検知で既存の最先端プロンプト学習手法を上回る性能を示したと報告している。",
+    "validationEn": "Experiments on various ImageNet benchmarks reportedly show that NegPrompt outperforms state-of-the-art prompt-learning-based OOD detection methods in hard OOD detection under both closed- and open-vocabulary scenarios.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、事前学習済みの視覚言語モデルやクラスラベル表現の品質に性能が依存する可能性が推察される。",
+    "discussionEn": "The abstract does not explicitly state limitations, though performance may depend on the underlying pre-trained vision-language model and class label representations (inferred).",
+    "abstractJa": "既存のプロンプト学習手法は分布外（OOD）検知において一定の能力を示してきたが、学習時に対象データセット内のOOD画像が欠如しているため、OOD画像と分布内（ID）カテゴリとの間でミスマッチが生じ、高い偽陽性率につながる可能性がある。この課題に対処するため、本稿では「NegPrompt」と名付けた新たなOOD検知手法を提案し、ID画像とOOD画像の境界を画定するために、与えられたクラスラベルの否定的な意味合いをそれぞれ表す一連のネガティブプロンプトを学習する。この手法は外部の外れ値データに一切依存せず、IDデータのみを用いてネガティブプロンプトを学習する。さらに、既存手法はすべてのIDクラスのサンプルが利用可能であることを前提としており、推論段階に学習時に存在しない新規のIDクラスが含まれ得るオープンボキャブラリー学習シナリオでは機能しない。これに対し、我々が学習したネガティブプロンプトは新規のクラスラベルへ転移可能である。各種ImageNetベンチマークにおける実験により、NegPromptは最先端のプロンプト学習ベースOOD検知手法を上回り、クローズドボキャブラリーおよびオープンボキャブラリー分類シナリオの双方における困難なOOD検知で一貫した優位性を維持することが示された。コードは https://github.com/mala-lab/negprompt で公開されている。",
+    "nextReads": [
+      {
+        "label": "Learning to Prompt for Vision-Language Models (2022)",
+        "id": "2109.01134"
+      },
+      {
+        "label": "Delving into Out-of-Distribution Detection with Vision-Language Representations (2022)",
+        "id": "2211.13445"
+      },
+      {
+        "label": "Negative Label Guided OOD Detection with Pretrained Vision-Language Models (2024)",
+        "id": "2403.20078"
+      }
+    ]
+  },
+  "2404.03011v1": {
+    "titleJa": "風力タービンにおける異常検知のための転移学習の応用",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "風力タービンの正常挙動モデルに基づく異常検知において、他タービンから学習済みオートエンコーダを転移学習で適用する方法を検証した研究である。",
+    "whatEn": "This study investigates cross-turbine transfer learning for autoencoder-based anomaly detection using normal behavior models in wind turbines.",
+    "novel": "著者らは、データの限られた風力タービンや計算資源が制約された環境において、事前学習済みオートエンコーダの全体・デコーダのみ・しきい値のみという3種類のファインチューニング手法の効果を比較検証した点を特徴として挙げている。",
+    "novelEn": "The authors examine and compare three fine-tuning strategies—adjusting the entire autoencoder, only the decoder, or only the threshold—for cross-turbine transfer learning under limited target data or compute.",
+    "method": "1基または複数の学習元風力タービンの1年分の正常データでオートエンコーダを学習し、対象タービンの少量データでモデル全体・デコーダのみ・異常判定しきい値のみのいずれかを微調整して再構成誤差により異常検知を行う。",
+    "methodEn": "Autoencoders with constant reconstruction error thresholds are pre-trained on one year of data from source turbine(s) and fine-tuned on smaller data from a target turbine by updating the full autoencoder, decoder only, or threshold only.",
+    "validation": "対象タービンの1年分データで学習したベースラインとの比較試験により、複数タービンでの事前学習は単一タービンより性能を改善しない一方、しきい値調整のみでも同等以上の性能が得られ、デコーダや全体の微調整でさらに向上することが示された。",
+    "validationEn": "Comparisons against baselines trained on one year of target-turbine data indicate that multi-turbine source training does not outperform single-turbine source training, while threshold tuning achieves comparable or better results and decoder or full fine-tuning improves performance further.",
+    "discussion": "複数タービンのデータをまとめて学習元にしても異常検知能力が向上しない点が実験で示されている。なお、使用されたタービン台数やデータセットの具体名はアブストラクトに記載がない。",
+    "discussionEn": "Experiments indicate that combining data from multiple source wind turbines does not improve anomaly detection over a single source turbine; specific dataset names and exact turbine counts are not stated in the abstract.",
+    "abstractJa": "風力タービンにおける異常検知では通常、故障を早期に検出するために正常挙動モデルが用いられる。しかし、各タービンごとにオートエンコーダモデルを学習することは時間と計算資源を要する。そのため、データが限られた風力タービンや計算資源が限られた応用先において転移学習が不可欠となる。本研究では、オートエンコーダに基づく異常検知に対してタービン間の転移学習をどのように適用できるかを検証する。ここでは、入力データに異常が含まれるかを判定するため、オートエンコーダと再構成誤差に対する一定のしきい値を組み合わせる。モデルはまず、1基または複数の学習元風力タービンの1年分のデータを用いて学習される。その後、別のタービンから得られたより少量のデータを用いてファインチューニングされる。ファインチューニング手法として、オートエンコーダ全体の調整、デコーダのみの調整、モデルのしきい値のみの調整の3種類を調査した。転移学習モデルの性能は、対象風力タービンの1年分のデータで学習したベースラインモデルと比較された。本研究で実施した試験の結果、複数の風力タービンのデータで学習したモデルは、1基の学習元風力タービンのデータで学習したモデルと比較して異常検知能力を向上させないことが示された。さらに、モデルのしきい値を変更するだけでもベースラインと同等またはそれを上回る性能が得られる場合があり、デコーダまたはオートエンコーダ全体をファインチューニングすることでモデルの性能がさらに向上することが明らかになった。",
+    "nextReads": [
+      {
+        "label": "Autoencoder-based anomaly detection in wind turbines (2021)",
+        "id": null
+      },
+      {
+        "label": "SCADA Data-Based Wind Turbine Fault Detection: A Review (2020)",
+        "id": null
+      },
+      {
+        "label": "Transfer Learning for Anomaly Detection in Industrial Machinery (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2404.02865v3": {
+    "titleJa": "エンドツーエンド自己調整型自己教師あり時系列異常検知",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "TSAP",
+    "datasets": [],
+    "what": "ラベルなし時系列異常検知において、データ拡張の種類とハイパーパラメータをエンドツーエンドで自動調整する自己教師あり学習フレームワークTSAPを提案する研究である。",
+    "whatEn": "This paper proposes TSAP, a self-supervised framework for time series anomaly detection that automatically tunes data augmentation types and hyperparameters end-to-end without labels.",
+    "novel": "著者らは、ラベルなし時系列異常検知においてこれまで未着手であったデータ拡張の自動チューニング問題に対し、微分可能な拡張アーキテクチャと教師なし検証損失を組み合わせた初の解決策を提示したと主張している。",
+    "novelEn": "The authors claim to fill a gap in the literature by introducing the first approach for label-free data augmentation tuning in self-supervised TSAD via a differentiable augmentation architecture and an unsupervised validation loss.",
+    "method": "擬似異常を生成するデータ拡張を微分可能なアーキテクチャとして定式化し、拡張タイプと異常タイプの整合性を評価する教師なし検証損失を用いて、離散的な拡張種別と連続的なハイパーパラメータをエンドツーエンドで自己調整する。",
+    "methodEn": "TSAP combines a differentiable augmentation architecture with an unsupervised validation loss that assesses alignment between augmentation types and anomaly types to jointly select discrete augmentation types and continuous hyperparameters.",
+    "validation": "異なる異常タイプを含む多様な時系列異常検知タスクのケーススタディにおいて、TSAPが拡張種別とハイパーパラメータを効果的に選択し、最先端の自己教師ありモデルを含む既存ベースラインを上回ることが示されたと報告している。",
+    "validationEn": "Case studies across diverse TSAD tasks with different anomaly types reportedly show that TSAP effectively selects augmentation types and hyperparameters and outperforms established baselines including SOTA self-supervised models.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、候補となるデータ拡張群の設計に検出可能な異常パターンの範囲が依存する可能性が推察される。",
+    "discussionEn": "The abstract does not explicitly state limitations, though the range of detectable anomalies may depend on the predefined candidate augmentation space (inferred).",
+    "abstractJa": "時系列異常検知（TSAD）は、環境センサー、産業用KPI、患者の生体マーカーの監視など多くの応用分野を持つ。TSADにおける二重の課題は、ラベル付きデータを一切用いずに多様な種類の時系列異常（スパイク、不連続点、トレンド変化など）を検知できる汎用的かつ教師なしのモデルを構築することである。近年のニューラルネットワークは複雑な時系列をモデル化する優れた能力を持っている。特に自己教師ありモデルは、学習用の擬似異常を生成するために様々なデータ拡張を通じて入力を変換することで教師なしTSADに取り組んでいる。しかし、その性能はデータ拡張の選択に敏感であり、実用上適切な拡張を選ぶことは困難である一方、ラベルなしでのTSADにおけるデータ拡張チューニングに関する研究はこれまで存在しなかった。本研究はこのギャップを埋めることを目指す。我々は、拡張ハイパーパラメータをエンドツーエンドで（自己）調整できるTSA \"on autoPilot\" であるTSAPを提案する。本手法は、微分可能な拡張アーキテクチャと、拡張タイプと異常タイプの整合性を効果的に評価する教師なし検証損失という2つの主要コンポーネントに基づいている。ケーススタディにより、TSAPが（離散的な）拡張タイプとそれに付随する（連続的な）ハイパーパラメータを効果的に選択できることが示された。結果として、異なる異常タイプを呈する多様なTSADタスクにおいて、最先端の自己教師ありモデルを含む確立されたベースラインを上回る性能を達成した。",
+    "nextReads": [
+      {
+        "label": "Self-Supervised Learning for Time Series: Contrastive, Generative, or Predictive (2023)",
+        "id": "2305.18874"
+      },
+      {
+        "label": "Neural Transformation Learning for Deep Anomaly Detection Beyond Images (2021)",
+        "id": "2103.16440"
+      },
+      {
+        "label": "A Deep Neural Network for Unsupervised Anomaly Detection and Diagnosis in Multivariate Time Series Data (2019)",
+        "id": "1811.08055"
+      }
+    ]
+  },
+  "2404.02944v2": {
+    "titleJa": "構造ヘルスモニタリングのための基盤モデル",
+    "domain": "acoustic",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "橋梁や高架橋の振動監視に基づく構造ヘルスモニタリング（SHM）において、Masked Auto-Encoder構造のTransformerを基盤モデルとして適用し、異常検知と交通荷重推定を行う研究である。",
+    "whatEn": "This paper applies Transformer networks with a Masked Auto-Encoder architecture as foundation models for vibration-based Structural Health Monitoring (SHM), addressing anomaly detection and traffic load estimation.",
+    "novel": "著者らは、SHM分野においてMasked Auto-Encoder型Transformerを基盤モデルとして初めて導入し、複数大規模データでの自己教師あり事前学習と知識蒸留によるエッジ実装の両立を実現したと主張している。",
+    "novelEn": "The authors claim to propose for the first time the use of Masked Auto-Encoder Transformers as foundation models for SHM, combining multi-dataset self-supervised pre-training with knowledge distillation for edge deployment.",
+    "method": "複数の大規模振動データセットを用いた自己教師あり事前学習で汎用表現を獲得した後、異常検知や交通荷重推定向けにファインチューニングし、さらに知識蒸留（KD）によってSHMエッジノードへ搭載可能な小型Transformerへ圧縮する。",
+    "methodEn": "It performs self-supervised pre-training on multiple large vibration datasets using a Masked Auto-Encoder Transformer, followed by task-specific fine-tuning and knowledge distillation into smaller Transformers suitable for SHM edge nodes.",
+    "validation": "実稼働中の3つの高架橋データを用いた評価で、異常検知においてわずか15ウィンドウの監視期間で精度99.9%を達成し（PCAベース手法は120ウィンドウで95.03%）、2つの交通荷重推定ベンチマークでもR2スコア等でRandom ForestやLSTMを上回ったと報告している。",
+    "validationEn": "Evaluated on data from three operational viaducts, the approach reportedly achieves 99.9% anomaly detection accuracy using only 15 windows (versus 95.03% with PCA using 120 windows) and outperforms Random Forest and LSTM baselines on two traffic load estimation benchmarks.",
+    "discussion": "モデルサイズと精度のトレードオフが存在するため小型エッジノード向けの知識蒸留を必要としている点が記述されている。なお、評価対象とした3つの高架橋データの具体的な公開データセット名は記載がない。",
+    "discussionEn": "The authors note model size versus accuracy trade-offs motivating knowledge distillation for edge nodes; specific public names for the three viaduct datasets are not stated.",
+    "abstractJa": "構造ヘルスモニタリング（SHM）は社会インフラの安全性と信頼性を確保するための重要なタスクであり、通常は橋梁や高架橋において振動監視によって実現される。本稿では、SHMのための基盤モデルとしてMasked Auto-Encoderアーキテクチャを備えたTransformerニューラルネットワークを用いることを初めて提案する。我々は、自己教師あり事前学習を通じて複数の大規模データセットから汎化可能な表現を学習し、タスク固有のファインチューニングと組み合わせることで、異常検知（AD）や交通荷重推定（TLE）を含む多様なタスクにおいて従来の最先端手法を上回る性能を発揮できることを実証する。続いて、モデルサイズと精度のトレードオフを広範に検証し、より小型のTransformerの性能を向上させてSHMエッジノードへ直接組み込むことを可能にするため、知識蒸留（KD）の実験を行う。実稼働中の3つの高架橋のデータを用いて我々の基盤モデルの有効性を示す。ADにおいては、わずか15ウィンドウの監視期間で99.9%というほぼ完璧な精度を達成した。対照的に、主成分分析（PCA）に基づく最先端手法は120ウィンドウを考慮して初めて良好な結果（精度95.03%）を得ている。2つの異なるTLEタスクにおいては、複数の評価指標（R^2スコア、MAE%、MSE%）で最先端の性能を達成した。第1のベンチマークでは、小型車および大型車の交通に対してそれぞれ0.97および0.90のR^2スコアを達成した一方、従来の最良手法（ランダムフォレスト）は0.91および0.84にとどまった。第2のベンチマークでは、最良の競合手法であるLSTM（Long-Short Term Memory）ネットワークの0.51に対し、0.54のR^2スコアを達成した。",
+    "nextReads": [
+      {
+        "label": "Masked Autoencoders Are Scalable Vision Learners (2021)",
+        "id": "2111.06377"
+      },
+      {
+        "label": "AudioMAE: Masked Autoencoders that Listen (2022)",
+        "id": "2207.06405"
+      },
+      {
+        "label": "A review of deep learning applications in structural health monitoring (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2404.02595v5": {
+    "titleJa": "QFNN-FFD：金融不正検知のための量子連合ニューラルネットワーク",
+    "domain": "structured",
+    "setting": null,
+    "task": "不正検知",
+    "taskEn": "Financial Fraud Detection",
+    "proposedMethod": "QFNN-FFD",
+    "datasets": [],
+    "what": "量子機械学習（QML）と連合学習（FL）を融合し、データプライバシーを保護しつつ金融不正取引を検出するフレームワークQFNN-FFDを提案する研究である。",
+    "whatEn": "This study proposes QFNN-FFD, a framework that merges Quantum Machine Learning (QML) and Federated Learning (FL) to detect financial fraud while preserving data privacy.",
+    "novel": "著者らは、量子計算能力と連合学習のプライバシー保護を組み合わせた分散クライアント間の2段階学習モデルにより、安全性・高精度・ノイズ耐性を兼ね備えた金融不正検知の新たなベンチマークを確立したと主張している。",
+    "novelEn": "The authors claim that QFNN-FFD establishes a new benchmark for privacy-focused fraud detection by combining quantum ML, federated learning, and a dual-phase training model across distributed clients.",
+    "method": "分散クライアント間でデータプライバシーを保持する連合学習の枠組みに量子ニューラルネットワークを組み込み、2段階学習モデルを用いて金融取引データの不正検知を行う。",
+    "methodEn": "It integrates quantum neural networks into a federated learning setup across distributed clients using a dual-phase training model to identify fraudulent financial transactions.",
+    "validation": "実験において95%以上の一貫した適合率（precision）および80%の精度（accuracy）を維持し、ノイズに対する頑健性を示したと報告されているが、具体的なデータセット名や比較ベースラインの記載はない。",
+    "validationEn": "The abstract reports precision consistently above 95% and 80% accuracy demonstrating resilience against noise, though specific dataset names and comparison baselines are not reported.",
+    "discussion": "アブストラクトには使用データセット・比較対象・量子ハードウェアまたはシミュレータ条件・学習ラベル設定に関する具体的記載がなく、実機での計算制約やスケーラビリティの検証範囲は不明である。",
+    "discussionEn": "The abstract omits details on datasets, baselines, quantum hardware versus simulation setup, and training label supervision, leaving scalability and hardware constraints unspecified.",
+    "abstractJa": "本研究では、金融不正検知のために量子機械学習（QML）および量子コンピューティングと連合学習（FL）を融合した最先端フレームワークである、金融不正検知用量子連合ニューラルネットワーク（QFNN-FFD）を提案する。量子技術が持つ計算能力とFLが提供する堅牢なデータプライバシー保護を活用することで、QFNN-FFDは金融セクター内の不正取引を特定するための安全かつ効率的な手法として位置づけられる。分散クライアント間で2段階学習モデルを実装することによりデータの完全性が高まり、優れた性能指標を実現し、95%を一貫して上回る適合率を達成した。さらに、QFNN-FFDは80%という高い正解率を維持することで卓越した耐性を示し、実世界の応用に向けた堅牢性と即応性を際立たせている。高い性能、安全性、そしてノイズに対する堅牢性を兼ね備えたQFNN-FFDは、金融技術ソリューションにおける革新的な進展として位置づけられ、プライバシー重視の不正検知システムにおける新たなベンチマークを確立するものである。本フレームワークは、安全で量子技術により強化された金融サービスの広範な導入を促進するとともに、高い機密性と精度が求められる他の分野における複雑な課題へQMLを応用する将来の革新を刺激するものである。",
+    "nextReads": [
+      {
+        "label": "Federated Quantum Machine Learning (2021)",
+        "id": null
+      },
+      {
+        "label": "Quantum Machine Learning for Fraud Detection (2023)",
+        "id": null
+      },
+      {
+        "label": "Credit Card Fraud Detection Using Federated Learning (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2404.02574v3": {
+    "titleJa": "異常検知のために残差信号を開示するLearning With Errorsに基づく動的制御器向け暗号化スキーム",
+    "domain": "timeseries",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "暗号化制御システムにおいて、秘密鍵なしで異常検知を行えるよう制御信号の機密性を保ったまま残差信号のみを開示する準同型暗号スキームを提案する研究である。",
+    "whatEn": "This paper proposes a homomorphic encryption scheme for dynamic controllers that discloses only the residue signal for anomaly detection while keeping all other signals private without needing the secret key.",
+    "novel": "著者らは、整数有限体上の暗号化動的システムのゼロダイナミクスを特徴づけてLearning With Errors（LWE）ベースの暗号へ組み込み、非整数状態行列を持つ動的制御器でも再暗号化なしに残差信号を活用できる手法を提案したと主張している。",
+    "novelEn": "The authors claim novelty in characterizing zero-dynamics over a finite field of integers within an LWE-based scheme and utilizing the disclosed residue signal for dynamic controllers with non-integer state matrices without re-encryption.",
+    "method": "整数有限体上の動的システムのゼロダイナミクスを定式化してLWEに基づく準同型暗号スキームに組み込み、他信号を秘匿したまま残差信号を自動開示するとともに、その残差信号を用いて再暗号化不要の動的制御器を実装する。",
+    "methodEn": "It characterizes the zero-dynamics of an encrypted dynamic system over a finite field of integers, integrates it into an LWE-based homomorphic encryption scheme to disclose the residue signal, and uses that signal to run dynamic controllers without re-encryption.",
+    "validation": "アブストラクトには理論的構成の提示のみが述べられており、数値シミュレーションや実験評価の詳細な結果は記載されていない。",
+    "validationEn": "The abstract describes the theoretical construction and method, without reporting specific simulation or experimental evaluation metrics.",
+    "discussion": "残差信号を開示する設計上、残差自体からシステム情報や攻撃情報が漏洩しないかの評価や実システムでの計算オーバーヘッドについてはアブストラクトに記載がない。",
+    "discussionEn": "The abstract does not discuss potential information leakage through the disclosed residue signal or computational overhead in practical implementations.",
+    "abstractJa": "暗号化制御システムはプライベートデータの機密性を保証するものの、すべての信号が暗号化されたままであるため、秘密鍵なしに異常を検知することは困難である。この課題に対処するため、本稿では、他のすべての信号を秘匿したまま異常検知用の残差信号を自動的に開示する動的制御器向けの準同型暗号スキームを提案する。この目的のため、整数有限体上の暗号化動的システムのゼロダイナミクスを特徴づけ、それをLearning With Errors（LWE）に基づくスキームに組み込む。さらに、開示された残差信号を暗号化データ上で動的制御器を実装するために活用する手法を提示し、この手法は非整数の状態行列を持つ場合でも再暗号化を伴わない。",
+    "nextReads": [
+      {
+        "label": "Encrypted Control Systems: Theory and Applications (2021)",
+        "id": null
+      },
+      {
+        "label": "Anomaly Detection in Encrypted Control Systems (2022)",
+        "id": null
+      },
+      {
+        "label": "Dynamic Control Over Encrypted Data Using Learning With Errors (2020)",
+        "id": null
+      }
+    ]
+  },
+  "2404.01775v1": {
+    "titleJa": "見過ごされがちなノイズの問題：あなたの分布外検知器はラベルノイズに対して頑健か？",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知（OOD検知）",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "画像分類器の学習データに含まれるクラスラベルノイズが、事後型（post-hoc）分布外検知（OOD検知）手法の性能に与える影響を体系的に調査した実証研究である。",
+    "whatEn": "This empirical study investigates how class label noise in training data affects the performance of post-hoc out-of-distribution (OOD) detection methods in image classification.",
+    "novel": "著者らは、既存のOOD検知研究がクリーンなデータセットでの学習を暗黙に前提としてきた点に着目し、現実的なラベルノイズ環境下で20の最先端OOD検知手法を網羅的に検証した点を貢献として挙げている。",
+    "novelEn": "The authors highlight the overlooked assumption of clean training labels in OOD detection research and provide an extensive evaluation of 20 state-of-the-art OOD detectors under realistic label noise.",
+    "method": "クラウドソーシングやWeb収集データを想定した多様なノイズ種類・ノイズ率、ネットワーク構造、チェックポイント選択戦略の下で画像分類器を学習し、20種類の事後型OOD検知手法の振る舞いを比較分析する。",
+    "methodEn": "It trains image classifiers across varied datasets, noise types and levels, architectures, and checkpointing strategies, then evaluates and analyzes 20 post-hoc OOD detection methods.",
+    "validation": "複数のデータセット・ノイズ条件にわたる広範な実験から、誤分類された分布内（ID）サンプルとOODサンプルの分離性能の低さが、既存手法における見過ごされた重要な限界であることを明らかにしたと報告している。",
+    "validationEn": "Extensive experiments across datasets, noise types, architectures, and checkpointing strategies reportedly reveal that poor separation between misclassified ID samples and OOD samples is an overlooked limitation of existing methods.",
+    "discussion": "本研究自体が既存OOD検知手法のラベルノイズに対する脆弱性という制約を指摘する実証分析であり、具体的な新規検知アルゴリズムの提案やベンチマーク名の一覧はアブストラクトに記載されていない。",
+    "discussionEn": "This work itself diagnoses a vulnerability of existing OOD methods to label noise; specific dataset names and a new corrective detection algorithm are not detailed in the abstract.",
+    "abstractJa": "見慣れない画像や予期しない画像を検知する能力は、コンピュータビジョンシステムの安全な展開に不可欠である。分類の文脈において、モデルの学習ドメイン外の画像を検知するタスクは分布外（OOD）検知として知られている。事後型（post-hoc）OOD検知手法の開発に対する研究関心が高まっている一方で、基盤となる分類器がクリーンで注意深くキュレーションされたデータセットで学習されていない場合にこれらの手法がどのように機能するかについての議論は比較的少なかった。本研究では、基盤となる分類器の学習に用いるラベルが信頼できない（例：クラウドソーシングやWebスクレイピングによるラベル）というより現実的なシナリオにおいて、20の最先端OOD検知手法を精査する。異なるデータセット、ノイズの種類とレベル、アーキテクチャ、およびチェックポイント戦略にわたる広範な実験により、クラスラベルノイズがOOD検知に与える影響についての知見が得られ、誤分類されたIDサンプルとOODサンプルとの間の分離の悪さが、既存手法の見過ごされているものの重要な限界であることが示された。コード：https://github.com/glhr/ood-labelnoise",
+    "nextReads": [
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": "2210.07242"
+      },
+      {
+        "label": "How to Train Your Energy-Based Model for Absolute-Certainty OOD Detection (2020)",
+        "id": null
+      },
+      {
+        "label": "ViM: Out-Of-Distribution with Virtual-logit Matching (2022)",
+        "id": "2203.10807"
+      }
+    ]
+  }
+}

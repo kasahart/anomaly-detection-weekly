@@ -1,0 +1,276 @@
+{
+  "2502.08695v2": {
+    "titleJa": "分布外検知のためのマハラノビス距離に関するベイズノンパラメトリック的視点",
+    "domain": "general",
+    "setting": "unsupervised",
+    "task": "分布外検知",
+    "taskEn": "Out-of-Distribution Detection",
+    "proposedMethod": null,
+    "datasets": [
+      "OpenOOD"
+    ],
+    "what": "事前学習済みまたは学習済み埋め込み空間におけるベイズノンパラメトリック混合モデルと、分布外検知（OOD検知）で広く用いられる相対マハラノビス距離スコア（RMDS）との理論的関係を明らかにし、RMDSを一般化する手法を提案している。",
+    "whatEn": "The authors establish a formal link between Bayesian nonparametric models and the relative Mahalanobis distance score (RMDS) for out-of-distribution (OOD) detection, and propose hierarchical Bayesian nonparametric mixture models that generalize RMDS.",
+    "novel": "著者らは、距離ベース手法に取って代わられがちだったベイズノンパラメトリック法とRMDSとの形式的関係を導出し、階層的事前分布を持つ混合モデルによってクラスごとの共分散構造の違いや少サンプル状況にも対応できる一般化を提案した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in proving a formal relationship between Bayesian nonparametric models and RMDS, and introducing hierarchical priors that generalize RMDS to better handle varying class covariance structures and low-sample regimes.",
+    "method": "事前学習済みまたは学習済みデータ点埋め込みに対し、階層的事前分布を備えたベイズノンパラメトリック混合モデルを構築することで、各クラスの共分散や全体分布を考慮しながらRMDSを一般化したOODスコアを算出する。",
+    "methodEn": "Using pre-trained or learned embeddings, the method fits Bayesian nonparametric mixture models with hierarchical priors that generalize the relative Mahalanobis distance score across classes with differing covariances.",
+    "validation": "OpenOOD検知ベンチマークで評価を行い、特に訓練クラスの共分散構造が異なる領域やクラスあたりのデータ点数が比較的少ない設定において、既存のOOD検知手法を上回る性能を示したと報告している。",
+    "validationEn": "Evaluated on the OpenOOD detection benchmark, the proposed Bayesian nonparametric models are reported to improve upon existing OOD methods, particularly when training classes have differing covariance structures or relatively few samples per class.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、推論として階層ベイズモデルの計算コストや、特徴抽出器（埋め込み）の品質への依存性が考えられる。",
+    "discussionEn": "The abstract does not explicitly state limitations; inferred caveats include the computational overhead of Bayesian nonparametric modeling and dependence on the underlying embedding quality.",
+    "abstractJa": "ベイズノンパラメトリック法は、分布外（OOD）検知の問題に本質的に適している。しかし、これらの技術は、事前学習済みまたは学習済みのデータ点埋め込み間の距離に基づく、より単純な手法に押されて大部分が敬遠されてきた。本研究では、ベイズノンパラメトリックモデルと、OOD検知で一般的に用いられる手法である相対マハラノビス距離スコア（RMDS）との間の形式的な関係を示す。この関連性に基づき、我々はRMDSを一般化する階層的事前分布を持つベイズノンパラメトリック混合モデルを提案する。OpenOOD検知ベンチマークでこれらのモデルを評価した結果、特に訓練クラスの共分散構造が異なり、かつクラスあたりのデータ点数が比較的少ない領域において、ベイズノンパラメトリック法が既存のOOD手法を改善できることを示した。",
+    "nextReads": [
+      {
+        "label": "A Simple Fix to Mahalanobis Distance for Improving Near-OOD Detection (2021)",
+        "id": "2106.09022"
+      },
+      {
+        "label": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks (2018)",
+        "id": "1807.03888"
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": "2210.07242"
+      }
+    ]
+  },
+  "2502.08605v2": {
+    "titleJa": "CurvGAD：曲率を活用したグラフ異常検知の高度化",
+    "domain": "structured",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Graph Anomaly Detection",
+    "proposedMethod": "CurvGAD",
+    "datasets": [],
+    "what": "構造的・属性的異常だけでなく、従来の再構成ベース手法が見落としていたネットワークの固有曲率に基づく幾何学的異常を捉える混合曲率グラフオートエンコーダCurvGADを提案している。",
+    "whatEn": "The authors propose CurvGAD, a mixed-curvature graph autoencoder that introduces curvature-based geometric anomalies alongside structural and attribute anomalies for graph anomaly detection (GAD).",
+    "novel": "著者らは、エッジ曲率の再構成と離散Ollivier-Ricciフローによる曲率正則化の2つの並列パイプラインにより、幾何学的異常と非幾何学的（構造・属性）異常を分離して解釈性を高めた点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in defining curvature-based geometric anomalies and designing two parallel reconstruction pipelines—curvature-equivariant geometry reconstruction and curvature-invariant structure/attribute reconstruction—to improve interpretability.",
+    "method": "混合曲率リーマンエンコーダとガウスカーネルベースのデコーダを用いてエッジ曲率のみを再構成するパイプラインと、離散Ollivier-Ricciフロー下でグラフ曲率を正則化して構造・属性異常を分離するパイプラインを並列に学習する。",
+    "methodEn": "CurvGAD combines two parallel pipelines: (1) curvature-equivariant geometry reconstruction of edge curvatures via a mixed-curvature Riemannian encoder and Gaussian kernel-based decoder, and (2) curvature-invariant structure and attribute reconstruction regularized under discrete Ollivier-Ricci flow.",
+    "validation": "同類性（homophilic）および異類性（heterophilic）を含む10の実世界データセットで実験を行い、最先端のGAD手法と比較して最大6.5%の性能向上を示したと報告している。",
+    "validationEn": "Extensive experiments on 10 real-world homophilic and heterophilic datasets are reported to show improvements of up to 6.5% over state-of-the-art GAD methods.",
+    "discussion": "アブストラクトには具体的な制約事項や個別データセット名の記載はないが、推論としてOllivier-Ricci曲率や混合曲率リーマン計算に伴う大規模グラフでの計算コストが挙げられる。",
+    "discussionEn": "The abstract does not explicitly state limitations or dataset names; inferred considerations include the computational cost of computing discrete Ollivier-Ricci curvature and Riemannian operations on large-scale graphs.",
+    "abstractJa": "複雑ネットワークの固有曲率は、従来のアプローチが見落としてきたグラフ異常を明らかにする鍵を握っているだろうか。再構成ベースのグラフ異常検知（GAD）手法はそのような幾何学的外れ値を見落とし、構造レベルおよび属性レベルの異常のみに焦点を当てている。これに対処するため、我々は曲率に基づく幾何学的異常の概念を導入する混合曲率グラフオートエンコーダCurvGADを提案する。CurvGADは、異常の解釈性を高めるために2つの並列パイプラインを導入する。（1）混合曲率リーマンエンコーダおよびガウスカーネルベースのデコーダを用いてエッジ曲率の再構成のみに特化する曲率同変な幾何学的再構成、および（2）離散Ollivier-Ricciフローの下でグラフ曲率を正則化することで構造異常および属性異常を幾何学的不規則性から分離し、非幾何学的異常を孤立させる曲率不変な構造・属性再構成である。曲率を活用することで、CurvGADは既存の異常分類を洗練させ、新たな曲率駆動型の異常を特定する。10の実世界データセット（同類性および異類性の双方）にわたる広範な実験により、最先端のGAD手法に対して最大6.5%の向上が実証された。コードは https://github.com/karish-grover/curvgad で公開されている。",
+    "nextReads": [
+      {
+        "label": "BOND: Benchmarking Unsupervised Outlier Node Detection on Static Attributed Graphs (2022)",
+        "id": "2206.10071"
+      },
+      {
+        "label": "DOMINANT: Deep Anomaly Detection on Attributed Networks (2019)",
+        "id": null
+      },
+      {
+        "label": "Curvature-based Graph Neural Networks (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2502.08593v3": {
+    "titleJa": "外れ値伝播の普遍的法則に向けて",
+    "domain": "general",
+    "setting": null,
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "アルゴリズム情報理論（AIT）の観点から外れ値スコアをサンプルのランダムネス欠損として統一的に定式化し、因果ベイジアンネットワーク上での外れ値伝播および根本原因帰属に関する情報理論的法則を示している。",
+    "whatEn": "Using Algorithmic Information Theory (AIT), the authors unify outlier detection via a sample's randomness deficiency and derive information-theoretic laws governing outlier decomposition and propagation in causal Bayesian networks.",
+    "novel": "著者らは、アルゴリズム的マルコフ条件の下で結合サンプルのランダムネス欠損が各因果メカニズムのランダムネス欠損の和に分解されること、およびLevinのランダムネス保存則の拡張として弱い外れ値は強い外れ値を引き起こせないことを示した点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in proving that randomness deficiency decomposes across causal mechanisms under the algorithmic Markov condition—enabling root-cause attribution—and in extending Levin's law of randomness conservation to show that weak outliers cannot cause strong ones.",
+    "method": "アルゴリズム情報理論に基づき、因果ベイジアンネットワーク上のアルゴリズム的マルコフ条件を用いて結合分布のランダムネス欠損を各因果メカニズムへと加法分解し、既存文献の特殊化された外れ値スコアとの理論的対応関係を明らかにする。",
+    "methodEn": "Under the algorithmic Markov condition on a causal Bayesian network, the authors decompose a joint sample's randomness deficiency into a sum of mechanism-level deficiencies and connect these theoretical laws to specialized outlier scores from prior literature.",
+    "validation": "本研究は理論的枠組みと情報理論的法則の導出・解釈を中心としており、アブストラクトには実験データセットやベンチマークによる検証の記載はない。",
+    "validationEn": "This is a theoretical contribution; the abstract does not report empirical experiments or benchmark evaluations.",
+    "discussion": "アブストラクトには具体的な制約事項の記載はないが、アルゴリズム情報理論（コルモゴロフ複雑性に基づくランダムネス欠損）は計算不可能であるため、実践への適用には具体的な近似・推定器が必要となることが推論される。",
+    "discussionEn": "The abstract does not explicitly state limitations; inferred caveats include the uncomputability of AIT randomness deficiency in general, requiring tractable approximations in practical detectors, as well as reliance on the algorithmic Markov condition.",
+    "abstractJa": "多様な異常特徴がそれぞれ異なるサンプルを外れ値として検出する動機となる場合、アルゴリズム情報理論（AIT）はサンプルのランダムネス欠損という観点からそれらを統一する原理的な方法を提供する。因果ベイジアンネットワーク上のアルゴリズム的マルコフ条件の下で、結合サンプルのランダムネス欠損が各因果メカニズムにおけるランダムネス欠損の和に分解されることを示す。その結果、異常な観測値は、その根本原因すなわち異常に振る舞ったメカニズムへと帰属させることができる。Levinのランダムネス保存則の拡張として、弱い外れ値は強い外れ値を引き起こし得ないことを示す。さらに、先行文献におけるより特殊化された外れ値スコアの文脈において、これらの情報理論的法則が外れ値検出および帰属に対する理解をどのように明確にするかを示す。",
+    "nextReads": [
+      {
+        "label": "Causal Discovery and Root Cause Analysis for Anomalies in Complex Systems (2022)",
+        "id": null
+      },
+      {
+        "label": "Algorithmic Markov Condition and Causal Inference (2010)",
+        "id": null
+      },
+      {
+        "label": "Budhathoki et al.: Causal Structure-based Root Cause Analysis of Outliers (2022)",
+        "id": null
+      }
+    ]
+  },
+  "2502.08576v2": {
+    "titleJa": "ネットワーク監視・管理における生成AIの全体像の整理",
+    "domain": "structured",
+    "setting": null,
+    "task": "ネットワーク監視",
+    "taskEn": "Network Monitoring and Intrusion Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "LLM、GPT、拡散モデルなどの生成AI（GenAI）モデルをネットワーク監視および管理へ応用する研究動向について、代表的なユースケース、課題、データセット、研究の方向性を体系的に整理したサーベイ論文である。",
+    "whatEn": "This survey maps the application of Generative AI (GenAI) models—such as LLMs, GPTs, and Diffusion Models—to network monitoring and management, covering use cases, datasets, platforms, challenges, and research directions.",
+    "novel": "著者らは、ネットワークトラフィック生成・分類、ネットワーク侵入検知、ネットワークシステムログ解析、ネットワークデジタルアシスタンスといった監視・管理タスクにおける生成AIの活用状況を包括的に体系化した点を貢献としている。",
+    "novelEn": "The authors position their contribution as mapping the current landscape of GenAI across network traffic generation/classification, intrusion detection, system log analysis, and network digital assistance, along with training resources and open roadblocks.",
+    "method": "文献調査として、主要な生成AIモデル、大規模学習フェーズ向けデータセット、開発プラットフォームを概観し、侵入検知やシステムログ解析等の各タスクにおける利点と導入障壁を緩和する研究方向を整理している。",
+    "methodEn": "The survey reviews prominent GenAI architectures, large-scale training datasets, and development platforms, organizing benefits across monitoring and management tasks and outlining directions to mitigate adoption roadblocks.",
+    "validation": "サーベイ論文であるため、アブストラクトには独自のベンチマーク実験や定量比較の記載はない。",
+    "validationEn": "As a survey paper, the abstract does not report new experimental evaluations or quantitative benchmarks.",
+    "discussion": "アブストラクトには生成AI導入に向けた障壁や課題を議論すると述べられているものの、具体的な制約事項の詳細まではアブストラクト内に記述されていない。",
+    "discussionEn": "While the abstract notes that roadblocks to GenAI adoption are discussed, specific limitations and quantitative trade-offs are not detailed in the abstract.",
+    "abstractJa": "LLM、GPT、拡散モデルなどの生成人工知能（GenAI）モデルは、近年、研究コミュニティと産業界の双方から広く注目を集めている。本サーベイでは、ネットワーク監視および管理におけるそれらの応用を探求し、主要なユースケースならびに課題と機会に焦点を当てる。ネットワークトラフィックの生成および分類、ネットワーク侵入検知、ネットワーク化されたシステムのログ解析、そしてネットワークデジタルアシスタンスがGenAIモデルの活用からどのように恩恵を受け得るかを論じる。さらに、利用可能なGenAIモデル、大規模学習フェーズのためのデータセット、およびそのようなモデルを開発するためのプラットフォームの概要を提供する。最後に、ネットワーク監視および管理におけるGenAI採用の障壁を緩和し得る研究の方向性を議論する。我々の調査は、現状の全体像を整理し、ネットワーク監視・管理のためのGenAI活用における今後の研究への道を開くことを目指している。",
+    "nextReads": [
+      {
+        "label": "Large Language Models for Cybersecurity: A Survey (2024)",
+        "id": null
+      },
+      {
+        "label": "A Survey on Log Anomaly Detection with Large Language Models (2024)",
+        "id": null
+      },
+      {
+        "label": "Network Intrusion Datasets: A Survey, Limitations, and Recommendations (2025)",
+        "id": "2502.06688"
+      }
+    ]
+  },
+  "2502.08362v1": {
+    "titleJa": "ザリガニ最適化ウェーブレットフィルタとその故障診断への応用",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "低SN比や背景ノイズの影響を受けやすい振動信号から故障特徴を抽出するため、ザリガニ最適化アルゴリズム（COA）を用いてウェーブレットフィルタのパラメータを適応的に最適化する故障診断手法を提案している。",
+    "whatEn": "The authors propose an adaptive wavelet filter optimization method using the crayfish optimization algorithm (COA) to extract informative fault frequency bands from noisy industrial vibration signals.",
+    "novel": "著者らは、相関尖度（CK）を適応度関数として用いながら不正確なCK周期に関する問題を更新プロセスで対処し、COAによりウェーブレットフィルタを適応的に最適化する点を新規性として主張している。",
+    "novelEn": "The authors claim novelty in applying COA with correlated kurtosis (CK) as the fitness function—incorporating an updating process to address inaccurate CK period estimation—for adaptive wavelet filtering.",
+    "method": "相関尖度（CK）の周期不正確性を補正する更新プロセスを組み込んだCOAを用い、振動信号中の反復的な過渡成分を抽出できるようウェーブレットフィルタのパラメータを最適化して有益な周波数帯域を特定する。",
+    "methodEn": "Using correlated kurtosis (CK) as the fitness criterion with an updation step for inaccurate CK periods, COA adaptively optimizes wavelet filter parameters to isolate informative frequency bands containing repetitive fault transients.",
+    "validation": "複数の産業事例に提案手法を適用して既存手法と比較し、有益な周波数帯域の抽出において優位性を示したと報告している。",
+    "validationEn": "Applied to multiple industrial cases and compared against existing methods, the proposed methodology is reported to demonstrate superiority in extracting informative frequencies.",
+    "discussion": "アブストラクトには具体的な制約事項、使用データセット名、および定量的な評価数値の記載がなく、実時間処理における最適化計算時間や異なる機械種別への汎化性についてはアブストラクトからは不明である。",
+    "discussionEn": "The abstract does not state explicit limitations, dataset names, or quantitative metrics; optimization runtime for online monitoring is not reported.",
+    "abstractJa": "産業機械の故障診断はシステムの信頼性と機能性を保証するが、低信号対雑音比（SNR）、背景ノイズ、およびランダムな干渉のため、振動信号中の有益な周波数帯域を特定することは困難である。ウェーブレットフィルタはこの目的で一般的に用いられるが、反復的な過渡成分を抽出するために有益な周波数帯域を特定する上でそのパラメータは極めて重要である。本研究では、故障特徴を抽出するためにザリガニ最適化アルゴリズム（COA）を用いてウェーブレットフィルタを適応的に最適化する。COAは適応度関数として相関尖度（CK）を用いるとともに、更新プロセスを通じて不正確なCK周期に関連する問題に対処する。提案手法は異なる産業事例に適用され既存手法と比較されており、有益な周波数の抽出における優位性が示されている。",
+    "nextReads": [
+      {
+        "label": "Crayfish Optimization Algorithm (2023)",
+        "id": null
+      },
+      {
+        "label": "Maximum Correlated Kurtosis Deconvolution and its Application to Rolling Element Bearing Fault Detection (2012)",
+        "id": null
+      },
+      {
+        "label": "Adaptive Wavelet Transform for Machinery Fault Diagnosis (2021)",
+        "id": null
+      }
+    ]
+  },
+  "2502.08689v1": {
+    "titleJa": "機械故障診断の発展：畳み込みニューラルネットワークの詳細な検討",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Diagnosis",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "機械故障診断における畳み込みニューラルネットワーク（CNN）の理論的基盤、アーキテクチャの変遷、実用実装、および課題と今後の展望を包括的に整理したレビュー論文である。",
+    "whatEn": "This comprehensive review examines the theoretical foundations, architectural variations, practical implementations, strengths, limitations, and future directions of convolutional neural networks (CNNs) in machine fault diagnosis.",
+    "novel": "著者らは、多様な故障種別やデータ複雑性・運用環境下でのCNNベース故障診断の有効性と限界を体系的に分析するとともに、データ拡張、転移学習、ハイブリッドアーキテクチャの最新動向を網羅的に検討した点を貢献としている。",
+    "novelEn": "The authors survey CNN-based fault diagnosis across diverse fault types and operational environments, examining recent advances in data augmentation, transfer learning, and hybrid architectures.",
+    "method": "既存研究をレビューし、CNNの基本理論と各種アーキテクチャ変種、データ拡張や転移学習、他モデルとのハイブリッド化手法、および実運用環境における適用上の課題を整理・比較している。",
+    "methodEn": "The paper systematically reviews CNN architectures, theoretical foundations, data augmentation strategies, transfer learning techniques, and hybrid models applied to proactive machine fault diagnosis.",
+    "validation": "レビュー論文であるため、アブストラクトには新規の実験検証や数値ベンチマーク結果の記載はない。",
+    "validationEn": "As a review paper, the abstract does not report new experimental benchmarks or quantitative results.",
+    "discussion": "アブストラクトではCNNの長所・限界や今後の課題を分析すると述べられているが、具体的な制約条件の詳細はアブストラクト内には列挙されていない。",
+    "discussionEn": "While the abstract states that CNN strengths, limitations, and future challenges are analyzed, specific technical bottlenecks are not detailed in the abstract.",
+    "abstractJa": "機械の複雑化と運用効率および安全性への要求の高まりにより、高度な故障診断技術の開発が推進されている。中でも畳み込みニューラルネットワーク（CNN）は、頑健で正確な故障検知・分類能力を提供する強力なツールとして台頭している。本包括的レビューでは、機械故障診断におけるCNNの応用を掘り下げ、その理論的基盤、アーキテクチャの変種、および実用的な実装を網羅する。この領域におけるCNNの強みと限界を分析し、さまざまな故障タイプ、データの複雑性、および運用環境を扱う上での有効性を議論する。さらに、データ拡張、転移学習、ハイブリッドアーキテクチャにおける最新の進歩を検討し、CNNベースの故障診断の進化する全体像を探る。最後に、信頼性が高く予防的な機械故障診断のためのCNNの応用をさらに強化するための今後の研究方向性と潜在的な課題を強調する。",
+    "nextReads": [
+      {
+        "label": "Deep Learning for Machinery Fault Diagnosis: A Review (2020)",
+        "id": null
+      },
+      {
+        "label": "Transfer Learning for Machine Fault Diagnosis: A Survey (2021)",
+        "id": null
+      },
+      {
+        "label": "Physics-Informed Neural Networks for Fault Diagnosis (2023)",
+        "id": null
+      }
+    ]
+  },
+  "2502.08321v2": {
+    "titleJa": "Screener：医用CT画像における自己教師あり病変セグメンテーション",
+    "domain": "image",
+    "setting": "self_supervised",
+    "task": "異常領域セグメンテーション",
+    "taskEn": "Anomaly Segmentation",
+    "proposedMethod": "Screener",
+    "datasets": [],
+    "what": "アノテーション済み病変クラスに限定されない3次元医用CT画像の病変検出を実現するため、大規模なラベルなしCT画像で事前学習する完全自己教師ありの教師なし視覚異常セグメンテーション（UVAS）モデルScreenerを提案している。",
+    "whatEn": "The authors propose Screener, a fully self-supervised model for unsupervised visual anomaly segmentation (UVAS) in 3D medical CT images, overcoming the class-limited nature of supervised pathology detectors.",
+    "novel": "著者らは、既存の密度ベースUVAS枠組みに対し、（1）教師あり事前学習を不要にする密な自己教師あり表現学習と、（2）手作業の位置エンコーディングに代わるマスク不変の学習済み密特徴を条件付け変数として用いる2つの革新を主張している。",
+    "novelEn": "The authors claim novelty in enhancing density-based UVAS with dense self-supervised feature learning (removing supervised pretraining) and learned, masking-invariant dense conditioning features instead of hand-crafted positional encodings.",
+    "method": "3万件以上のラベルなし3次元CTボリュームを用いて密な自己教師あり学習を行い、健康パターンに対する病変パターンの希少性を利用した密度ベース異常セグメンテーションの条件付け変数としてマスク不変な密特徴を獲得する。",
+    "methodEn": "Trained on over 30,000 unlabeled 3D CT volumes, Screener uses dense self-supervised learning to extract features and learns masking-invariant dense features as conditioning variables for density-based anomaly segmentation.",
+    "validation": "多様な病変を含む計1,820スキャンの4つの大規模テストデータセットにおいて既存のUVAS手法を上回り、さらに教師ありファインチューニング設定でも既存の自己教師あり事前学習手法を上回ったと報告している。",
+    "validationEn": "Evaluated on four large-scale test datasets totaling 1,820 scans with diverse pathologies, Screener is reported to outperform existing UVAS methods and surpass prior self-supervised pretraining baselines under supervised fine-tuning.",
+    "discussion": "アブストラクトには具体的な制約事項や個別データセット名の記載はないが、推論として3万件規模の3次元CTボリュームを用いる事前学習の計算資源要件や、極めて希少・微細な正常変異との識別限界が考えられる。",
+    "discussionEn": "The abstract does not explicitly state limitations or specific dataset names; inferred caveats include the substantial compute required for pretraining on 30,000+ 3D CT volumes and potential false positives on rare anatomical variants.",
+    "abstractJa": "教師ありモデルは既存データセットでアノテーションされた少数の病変クラスしか検出できないため、3次元医用画像におけるあらゆる病変所見の正確な検出は依然として大きな課題である。この問題に対処するため、我々は健康なパターンと比較した病変パターンの本質的な希少性を活用し、病変検出を教師なし視覚異常セグメンテーション（UVAS）問題として定式化する。既存の密度ベースUVASフレームワークを2つの主要な革新によって強化する。（1）教師あり事前学習を不要にする特徴抽出のための密な自己教師あり学習、および（2）手作業の位置エンコーディングを置き換える条件付け変数としての、学習されたマスク不変な密特徴である。30,000件以上のラベルなし3次元CTボリュームで学習された我々の完全自己教師ありモデルScreenerは、多様な病変を含む1,820スキャンから成る4つの大規模テストデータセットにおいて既存のUVAS手法を上回る性能を示す。さらに、教師ありファインチューニング設定においても、Screenerは既存の自己教師あり事前学習手法を上回り、病変セグメンテーションのための最先端の基盤を確立している。コードおよび事前学習済みモデルは公開予定である。",
+    "nextReads": [
+      {
+        "label": "Unsupervised Anomaly Detection in Medical Imaging: A Survey (2023)",
+        "id": null
+      },
+      {
+        "label": "3D Medical Image Self-Supervised Learning via Masked Autoencoders (2022)",
+        "id": null
+      },
+      {
+        "label": "Density-based Unsupervised Visual Anomaly Segmentation in CT (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2502.08262v2": {
+    "titleJa": "GenIAS：時系列における異常生成のためのジェネレータ",
+    "domain": "timeseries",
+    "setting": "self_supervised",
+    "task": "異常検知",
+    "taskEn": "Time Series Anomaly Detection",
+    "proposedMethod": "GenIAS",
+    "datasets": [],
+    "what": "多変量時系列異常検知（TSAD）において、生データへのアドホックな加工ではなく変分オートエンコーダの潜在空間で学習可能な摂動を行うことで、現実的で多様な合成異常を生成する手法GenIASを提案している。",
+    "whatEn": "The authors propose GenIAS (Generator for Instantiating Anomalies in Time Series), a synthetic anomaly generation method that applies learnable perturbations in a VAE latent space to generate realistic and diverse anomalies for TSAD.",
+    "novel": "著者らは、従来の手作業による生データへの異常注入が多変量時系列の複雑な異常を捉えきれないのに対し、調整可能な事前分布と摂動スケールを同時学習して正常パターンに沿いつつ識別可能な異常を生成する点およびその理論解析を新規性として主張している。",
+    "novelEn": "The authors claim novelty in jointly learning perturbation scales and compact latent representations via a tunable prior—supported by theoretical analysis—to instantiate diverse, realistic anomalies across temporal segments rather than relying on hand-crafted raw-space injections.",
+    "method": "変分オートエンコーダ（VAE）の潜在空間において、変分再パラメータ化に基づき異なる時間セグメントへ様々なスケールで異常パターンを注入する学習可能な摂動を導入し、調整可能な事前分布のもとで摂動スケールとコンパクトな潜在表現を共同学習して検知モデルの学習用異常を生成する。",
+    "methodEn": "GenIAS injects abnormal patterns into different temporal segments at varying scales via learnable perturbations in a VAE latent space using variational reparameterization, jointly optimizing the perturbation scale and compact latent representations with a tunable prior.",
+    "validation": "9つの主要なTSADベンチマークで17のベースライン手法と比較実験を行い、GenIASがより多様で現実的な異常を生成し、それを用いて学習した検知モデルが全ベースラインを上回ったと報告している。",
+    "validationEn": "Extensive experiments on 9 TSAD benchmarks against 17 baselines are reported to show that GenIAS produces more diverse and realistic anomalies and that detectors trained on them outperform all 17 baselines.",
+    "discussion": "アブストラクトには具体的な制約事項や個別ベンチマーク名の記載はないが、推論としてVAEモデルが正常多様体を十分に表現できることが前提となる点や、実異常のドメイン特有の物理的制約との乖離可能性が考えられる。",
+    "discussionEn": "The abstract does not explicitly state limitations or individual benchmark names; inferred cautions include reliance on the VAE accurately capturing normal manifolds and potential gaps with domain-specific physical anomalies.",
+    "abstractJa": "合成異常注入は時系列異常検知（TSAD）における最近の有望なアプローチであるが、既存手法は生の時系列に適用されるアドホックで手作業の戦略に依存しており、特に多変量設定において多様で複雑な異常パターンを捉えることができない。我々は、変分オートエンコーダの潜在空間における新しい学習可能な摂動を通じて現実的で多様な異常を生成する合成異常生成手法、Generator for Instantiating Anomalies in Time Series（GenIAS）を提案する。これにより、変分再パラメータ化に基づいて異なる時間セグメントにさまざまなスケールで異常パターンを注入することが可能となる。正常パターンと整合しつつも識別可能な異常を生成するため、調整可能な事前分布を通じて摂動スケールとコンパクトな潜在表現を共同学習する学習戦略を導入し、理論解析によって裏付けられた通り生成異常の識別性を向上させている。広範な実験により、GenIASがより多様で現実的な異常を生成すること、およびこれらの異常を用いて学習された検知モデルが9つの主要なTSADベンチマークにおいて17のベースライン手法を上回ることが示された。",
+    "nextReads": [
+      {
+        "label": "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization (2021)",
+        "id": "2104.04015"
+      },
+      {
+        "label": "CARLA: Self-supervised Contrastive Representation Learning for Time Series Anomaly Detection (2023)",
+        "id": "2308.09296"
+      },
+      {
+        "label": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy (2022)",
+        "id": "2110.02642"
+      }
+    ]
+  }
+}

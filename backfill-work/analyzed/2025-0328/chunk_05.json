@@ -1,0 +1,274 @@
+{
+  "2503.18599v2": {
+    "titleJa": "Oaken：オンライン・オフラインハイブリッドKVキャッシュ量子化による高速・高効率LLMサービング",
+    "domain": "general",
+    "setting": null,
+    "task": "KVキャッシュ量子化",
+    "taskEn": "KV Cache Quantization",
+    "proposedMethod": "Oaken",
+    "datasets": [],
+    "what": "長文脈LLMサービングで問題となるKVキャッシュのメモリ容量・帯域幅ボトルネックとオンライン外れ値検出の計算コストを解消するため、オフラインで外れ値閾値を決定しオンラインで量子化スケールを定めるハイブリッド手法と専用ハードウェア量子化エンジンを組み合わせたOakenを提案している。",
+    "whatEn": "Proposes Oaken, an algorithm-hardware co-design for LLM KV cache quantization that sets outlier thresholds offline and quantization scales online alongside custom quantization engines and memory management units.",
+    "novel": "著者らは、大部分の値を低ビット幅にしつつ外れ値のみ高ビット幅とする既存KVキャッシュ量子化において過大だったオンライン外れ値検出コストを、外れ値閾値設定（オフライン）と量子化スケール決定（オンライン）のハイブリッド分離および専用ハードウェア演算器・MMUの協調設計で解消し、精度劣化0.54%でスループット1.58倍を達成した点を主張している。",
+    "novelEn": "The authors claim novelty in eliminating expensive online outlier detection in KV cache quantization via an offline-threshold/online-scaling hybrid design co-engineered with custom quantization hardware on an LPU accelerator.",
+    "method": "オフライン段階で外れ値閾値（outlier thresholds）を設定し、推論時のオンライン段階ではその閾値を用いて量子化スケールを高速決定するオンライン・オフラインハイブリッドKVキャッシュ量子化アルゴリズムを、任意のLLMアクセラレータに統合可能な専用量子化エンジンおよびメモリ管理ユニットとともに実装する。",
+    "methodEn": "Sets outlier thresholds offline and computes quantization scales online in a hybrid KV cache quantization algorithm paired with custom hardware quantization engines and memory management units built atop an LPU.",
+    "validation": "LPU上に構築したOakenアクセラレータの包括的評価において、バッチサイズ256でNVIDIA A100 GPU比最大1.58倍のスループット向上を達成しつつ、最先端KVキャッシュ量子化技術に対する精度損失を平均わずか0.54%に抑えたと報告している。",
+    "validationEn": "Evaluated on an LPU-based Oaken accelerator at batch size 256, reportedly achieving up to 1.58x throughput over an NVIDIA A100 GPU with only 0.54% average accuracy loss versus SOTA KV cache quantization.",
+    "discussion": "本論文は異常検知アルゴリズムではなくLLM推論高速化のためのKVキャッシュ量子化における活性化値外れ値処理を扱う研究であり、評価対象となったLLMモデルやベンチマークタスク名の詳細はアブストラクトに未記載である。",
+    "discussionEn": "Note that outlier detection here targets KV cache quantization in LLM inference rather than anomaly detection; specific evaluated LLMs and benchmarks are omitted from the abstract.",
+    "abstractJa": "現代の大規模言語モデル（LLM）サービングシステムは高スループットを達成するために複数リクエストをバッチ処理するが、アテンション演算のバッチ処理は困難でありメモリ帯域幅が重大なボトルネックとなっている。コミュニティは複数の高帯域幅メモリチャネルを備えたハイエンドGPUに依存している。残念ながら、HBMの高帯域幅は限られたメモリ容量を犠牲にすることが多く、コア利用率を低下させコストを増大させる。LLMでより長いコンテキストを可能にする最近の進展はキー・バリュー（KV）キャッシュサイズを大幅に増大させ、メモリ容量への圧力をさらに強めている。文献ではKVキャッシュ量子化技術が探究されており、通常は大部分の値に低ビット幅を用い、外れ値に対して選択的に高ビット幅を使用する。このアプローチは高精度と低ビット幅の同時達成に役立つものの、オンライン外れ値検出のコストが過度に高く利点を打ち消してしまうという限界がある。我々は、アルゴリズムとハードウェアの協調設計を通じて高精度と高性能を同時に達成するアクセラレーションソリューションであるOakenを提案する。KVキャッシュ量子化の精度-性能トレードオフ空間で最適なバランス点（スイートスポット）を効果的に見つけるため、Oakenはオフラインで外れ値閾値を設定し、それを用いてオンラインで量子化スケールを決定するオンライン・オフラインハイブリッドアプローチを採用している。提案するアルゴリズム技術を具体的な性能向上へと結び付けるため、Oakenは任意のLLMアクセラレータに統合可能な専用の量子化エンジンおよびメモリ管理ユニットも備えている。LLMアクセラレータであるLPU上にOakenアクセラレータを構築し、包括的な評価を実施した。実験の結果、バッチサイズ256において、Oakenは最先端KVキャッシュ量子化技術と比較して平均わずか0.54%の最小限の精度損失にとどめながら、NVIDIA A100 GPUに対して最大1.58倍のスループット向上を達成した。",
+    "nextReads": [
+      {
+        "label": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models (2022)",
+        "id": "2211.10438"
+      },
+      {
+        "label": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache (2024)",
+        "id": "2402.02750"
+      },
+      {
+        "label": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration (2023)",
+        "id": "2306.00978"
+      }
+    ]
+  },
+  "2503.18548v1": {
+    "titleJa": "食品認識における事後的未知カテゴリ検出のベンチマーキング",
+    "domain": "image",
+    "setting": null,
+    "task": "分布外検知",
+    "taskEn": "OOD Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "自動食事評価システムなどの実世界応用で未知食品の誤分類が後続エラーを招く問題に対し、細粒度食品認識における各種事後的（post-hoc）OOD検知手法を初の実証比較し、ロジットと特徴空間表現を組み合わせたViMの優位性・ID精度との相関・Transformerの優位性を明らかにしている。",
+    "whatEn": "Conducts the first empirical benchmark of post-hoc out-of-distribution (OOD) detection methods in fine-grained food recognition, finding that Virtual Logit Matching (ViM) performs best overall and that higher ID accuracy and Transformer backbones yield stronger OOD detection.",
+    "novel": "著者らは、実世界設定の食品認識においてこれまで未検討だった未知カテゴリ（OOD）検知の体系的ベンチマークを初めて実施し、ViMの総合的優位性、ID精度が高いモデルほどOOD検知でも優れる傾向、および多様な手法全体でTransformer構造がCNNを一貫して上回る知見を提示している。",
+    "novelEn": "The authors provide the first empirical study of post-hoc OOD detection in fine-grained food recognition, demonstrating ViM's overall lead, positive ID-to-OOD accuracy correlation, and Transformer superiority over CNNs.",
+    "method": "細粒度食品認識モデル群（CNNおよびTransformerベースアーキテクチャ）を対象に、Virtual Logit Matching（ViM）をはじめとする複数の事後的（post-hoc）分布外検知手法を適用し、未知カテゴリ検出性能を実証比較する。",
+    "methodEn": "Evaluates multiple post-hoc OOD detection methods—including Virtual Logit Matching (ViM)—across CNN and Transformer architectures trained for fine-grained food recognition.",
+    "validation": "実験分析の結果、ロジットと特徴空間表現を組み合わせるViMが総合最良であり、ID精度が高いモデルほどOOD検知性能が高く、さらに手法を問わずTransformer型アーキテクチャが畳み込み型モデルを一貫して上回ったと報告している。",
+    "validationEn": "Shows Virtual Logit Matching (ViM) leads overall, higher ID accuracy correlates with stronger OOD detection, and Transformers consistently outperform CNNs across post-hoc methods.",
+    "discussion": "アブストラクトには評価に使用した具体的な食品データセット名（Food-101等）、比較した全事後的OOD手法リスト、ならびにAUROC・FPR95の定量的数値に関する記載はない。",
+    "discussionEn": "The abstract does not name the food benchmarks, list all evaluated post-hoc OOD methods, or report numerical AUROC and FPR95 scores.",
+    "abstractJa": "食品認識モデルは既知サンプルと未知サンプルを区別することに苦戦することが多く、未知カテゴリのサンプルに分布内（ID）ラベルを割り当てて誤分類してしまう。この誤分類は、特に自動食事評価システムのような実世界応用においてモデルを展開する際に重大な課題を引き起こし、誤ったラベルがシステム全体での連鎖的なエラーにつながり得る。理想的には、未知サンプルに遭遇した際にユーザーが是正措置をとれるよう促すべきである。実世界設定における食品認識を探究した先行研究が存在しないことから、本研究では細粒度食品認識のための様々な事後的（post-hoc）分布外（OOD）検知手法の実証分析を実施する。我々の知見は、ロジットと特徴空間表現を組み合わせているためとみられるが、仮想ロジットマッチング（ViM）が総合的に最良の性能を示したことを示している。さらに本研究は、ID精度がより高いモデルが評価したOOD検知手法全体でより優れた性能を示すという、OOD分野における従来の知見を裏付けている。加えて、Transformerベースのアーキテクチャは多様な手法にわたりOODサンプルの検知において畳み込みベースモデルを一貫して上回った。",
+    "nextReads": [
+      {
+        "label": "ViM: Out-Of-Distribution with Virtual-logit Matching (2022)",
+        "id": "2203.10807"
+      },
+      {
+        "label": "OpenOOD: Benchmarking Generalized Out-of-Distribution Detection (2022)",
+        "id": "2210.07242"
+      },
+      {
+        "label": "Food-101 – Mining Discriminative Components with Random Forests (2014)",
+        "id": null
+      }
+    ]
+  },
+  "2503.18385v1": {
+    "titleJa": "RoCA：汚染データを含む頑健な対照的一クラス時系列異常検知",
+    "domain": "timeseries",
+    "setting": "unsupervised",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "RoCA",
+    "datasets": [],
+    "what": "正常性仮定の限界と「学習データに異常が混入していない」という非現実的仮定に対処するため、一クラス分類と対照学習の仮定を単一学習プロセスへ融合しつつ学習中の異常スコア監視で潜在的汚染異常を特定し外れ値露出のように決定境界を定義するRoCAを提案している。",
+    "whatEn": "Proposes RoCA for robust time-series anomaly detection under contaminated training data, fusing one-class classification and contrastive learning in a single process while dynamically scoring latent training anomalies to refine boundaries like outlier exposure.",
+    "novel": "著者らは、正常性仮定の単一性・AD原則違反・非汚染データ前提という3つの制約を同時に解消する初の手法として、一クラス分類と対照学習の単一プロセス統合および学習途中の異常スコア算出による潜在異常（汚染サンプル）を用いた分類境界定義を主張している。",
+    "novelEn": "The authors claim RoCA is the first framework to simultaneously resolve all three normality-assumption limitations—fusing one-class and contrastive objectives while dynamically identifying latent training anomalies for outlier-exposure-style boundary refinement.",
+    "method": "一クラス分類と対照学習という別個の仮定を単一の学習プロセスに統合してより完全な正常性を表現すると同時に、学習プロセス全体を通じて学習データを監視し精密設計された異常スコアを計算することで潜在的な混入異常を特定し、外れ値露出（outlier exposure）の概念に着想を得て分類境界を規定する。",
+    "methodEn": "Fuses one-class classification and contrastive learning into a unified training objective while computing dynamic anomaly scores over the training set to identify latent contaminations and sharpen the classification boundary.",
+    "validation": "AIOpsデータセットでは汚染非考慮手法（COCA）比で性能を6%改善し、2つの大規模・高次元多変量データセットでは5%〜10%向上させ、単変量および多変量データセット双方で最高の平均性能を達成したと報告している。",
+    "validationEn": "Improves performance on AIOps datasets by 6% over uncontaminated COCA and by 5%-10% on two large high-dimensional multivariate datasets, achieving top average performance across univariate and multivariate benchmarks.",
+    "discussion": "アブストラクトには使用した単変量・多変量ベンチマークの具体名、具体的なF1・AUROC数値、ならびに学習セット内の異常汚染率が極めて高い場合の潜在異常誤認リスクに関する制約は記載されていない。",
+    "discussionEn": "The abstract does not list the specific univariate/multivariate datasets, report absolute F1/AUROC scores, or evaluate breakdown limits under extreme contamination ratios.",
+    "abstractJa": "時系列信号の蓄積とラベルの欠如により、時系列異常検知（AD）は深層学習の自己教師ありタスクとなっている。正常性仮定に基づく手法は3つの限界に直面している：(1) 単一の仮定では正常性全体を特徴づけることが難しく、何らかの逸脱を招く。(2) 一部の仮定はADの原則に反する場合がある。(3) 学習データが非汚染（異常を含まない）であるという基本仮定は現実的ではなく、ロバスト性の低下を招く。本論文は、我々の知る限り上記3つの課題すべてに初めて対処する新しい頑健なアプローチRoCAを提案する。これは一クラス分類（one-class classification）と対照学習（contrastive learning）の分離した仮定を単一の学習プロセスに融合させ、いわゆる正常性をより完全に特徴づける。さらに、学習データを監視して学習プロセス全体を通じて慎重に設計された異常スコアを計算する。このスコアは潜在的な異常の特定に役立ち、外れ値露出（outlier exposure）の概念に着想を得て分類境界を定義するために用いられる。AIOpsデータセットにおける性能は、汚染を考慮しなかった場合（COCA）と比較して6%向上した。2つの大規模かつ高次元の多変量データセットでは、性能が5%から10%向上した。RoCAは単変量および多変量データセットの双方で最高の平均性能を達成している。ソースコードは https://github.com/ruiking04/RoCA で公開されている。",
+    "nextReads": [
+      {
+        "label": "Deep Contrastive One-Class Time Series Anomaly Detection (COCA) (2023)",
+        "id": null
+      },
+      {
+        "label": "Deep Anomaly Detection with Outlier Exposure (2018)",
+        "id": "1812.04606"
+      },
+      {
+        "label": "Deep Learning for Anomaly Detection in Time Series: A Survey (2022)",
+        "id": "2211.05244"
+      }
+    ]
+  },
+  "2503.18341v1": {
+    "titleJa": "PS-EIP：イベント間隔プロファイルに基づく頑健な照度差ステレオ",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "外れ値検出",
+    "taskEn": "Outlier Detection",
+    "proposedMethod": "PS-EIP",
+    "datasets": [],
+    "what": "イベントカメラを用いる省エネ照度差ステレオ（EventPS）が各イベント間隔を独立扱いするため影や鏡面反射・ノイズに弱い課題に対し、イベント間隔の時系列プロファイルの連続性とプロファイル形状に基づく外れ値検出を導入して深層学習なしで頑健な画素単位表面法線復元を行うPS-EIPを提案している。",
+    "whatEn": "Proposes Photometric Stereo based on Event Interval Profile (PS-EIP), a deep-learning-free method recovering pixelwise surface normals from event-camera interval profiles by exploiting temporal continuity and profile-shape outlier detection against shadows and specularities.",
+    "novel": "著者らは、各イベント間隔を独立処理していた従来EventPSに対し、イベント間隔の時系列プロファイル全体の連続性を活用し、プロファイル形状に基づく外れ値検出（outlier detection）を導入することで、深層学習に頼ることなく影や非ランバート鏡面反射由来の外れ値耐性を高めた点を主張している。",
+    "novelEn": "The authors claim novelty in modeling continuous time-series event-interval profiles and introducing a profile-shape-based outlier detector, surpassing deep-learning EventPS-FCN in outlier robustness without neural training.",
+    "method": "深層学習に依存しない物理・信号処理ベース手法として、移動点光源下の対数ランバート反射変化によって生じるイベント間隔の時系列プロファイルの連続性を活用するとともに、プロファイル形状に基づく外れ値検出手法を組み込んで影や鏡面反射による異常イベントを排除し、画素単位の表面法線を復元する。",
+    "methodEn": "Recovers pixelwise surface normals from continuous time-series event-interval profiles without deep learning, suppressing shadow and specular-reflection outliers via profile-shape outlier detection.",
+    "validation": "3Dプリント物体の実イベントデータを用いた実験により、EventPSの深層学習変種であるEventPS-FCNと比較して外れ値に対する頑健性が大幅に向上したことを実証したと報告している。",
+    "validationEn": "Experiments on real event data from 3D-printed objects reportedly show PS-EIP substantially improves outlier robustness over the deep-learning baseline EventPS-FCN.",
+    "discussion": "本論文は異常検知自体ではなく照度差ステレオによる3D表面法線復元における外れ値除去を主目的としており、アブストラクトには法線推定の平均角度誤差（MAE）等の定量数値や動的シーンへの制約は未記載である。",
+    "discussionEn": "Note that outlier detection serves here to filter shadows and specularities in 3D photometric stereo rather than defect/anomaly detection; mean angular error metrics are omitted from the abstract.",
+    "abstractJa": "近年、移動する指向性光源下での対数ランバート反射の変化によって引き起こされるイベントから表面法線を復元する、イベントカメラを用いた省エネルギーな照度差ステレオ手法が提案されている。しかし、EventPSは各イベント間隔を独立して扱うため、ノイズ、影、および非ランバート反射に対して敏感である。本論文は、イベント間隔の時系列プロファイルから画素単位の表面法線を復元する頑健な手法であるPhotometric Stereo based on Event Interval Profile（PS-EIP）を提案する。プロファイルの連続性を活用し、プロファイル形状に基づく外れ値検出（outlier detection）手法を導入することで、本アプローチは影や鏡面反射に由来する外れ値に対するロバスト性を高める。3Dプリントされた物体からの実イベントデータを用いた実験により、PS-EIPが深層学習に依存することなくEventPSの深層学習変種であるEventPS-FCNと比較して外れ値へのロバスト性を大幅に向上させることが実証されている。",
+    "nextReads": [
+      {
+        "label": "EventPS: Real-Time Photometric Stereo Using an Event Camera (2023)",
+        "id": null
+      },
+      {
+        "label": "Event-Based Vision: A Survey (2020)",
+        "id": "1904.08405"
+      },
+      {
+        "label": "Robust Photometric Stereo via Low-Rank Matrix Completion (2012)",
+        "id": null
+      }
+    ]
+  },
+  "2503.18325v1": {
+    "titleJa": "視覚および言語基盤モデルを用いた学習不要な異常検知に向けて",
+    "domain": "image",
+    "setting": "training_free",
+    "task": "異常検知",
+    "taskEn": "Anomaly Detection",
+    "proposedMethod": "LogSAD",
+    "datasets": [],
+    "what": "局所的構造異常だけでなく論理制約を伴う構成的（論理）異常も追加学習なしで同時検知するため、GPT-4Vによるマッチング思考（match-of-thought）提案・視覚言語基盤モデルによる多粒度検知（パッチ・関心集合・構成マッチング）・スコア較正統合を一体化した学習不要マルチモーダル枠組みLogSADを提案している。",
+    "whatEn": "Introduces LogSAD, a training-free multi-modal framework unifying Logical and Structural Anomaly Detection via GPT-4V match-of-thought proposal generation, multi-granularity vision-language foundation matching, and score calibration.",
+    "novel": "著者らは、構造異常に偏り構成的論理異常を見落としがちな従来手法に対し、GPT-4Vで関心領域と思考ルールを生成するmatch-of-thoughtアーキテクチャ、パッチ・関心集合・構成マッチングの多粒度異常検知、および異種検出器スコアを整合させる較正・統合モジュールにより、学習不要でありながら教師あり手法と比較しても最先端性能を達成した点を主張している。",
+    "novelEn": "The authors claim novelty in unifying logical and structural anomaly detection training-free via GPT-4V match-of-thought rules, multi-granularity foundation-model matching (patches, interest sets, compositions), and cross-detector score calibration.",
+    "method": "（1）GPT-4V等の高度LMMを用いて異常検知用の関心対象および構成的思考ルールとマッチング提案を生成するmatch-of-thoughtアーキテクチャ、（2）パッチトークン・関心集合・構成マッチングからなり視覚・言語基盤モデルを用いる多粒度異常検知、（3）異なる検出器の異常スコアを整列・統合する較正モジュールの3段階を学習不要で統合する。",
+    "methodEn": "Combines GPT-4V match-of-thought rule generation, multi-granularity matching (patch tokens, sets of interests, composition matching) with vision-language foundation models, and a score calibration/integration module without training.",
+    "validation": "実験の結果、学習を一切必要とせずに論理異常検知および構造異常検知の双方を単一フレームワークで解決し、教師あり手法と比較した場合でも最先端（SOTA）の結果を達成したと報告している。",
+    "validationEn": "Reports achieving state-of-the-art performance across both logical and structural anomaly detection without training—even when compared against supervised approaches.",
+    "discussion": "アブストラクトには評価に使用したデータセット名（MVTec LOCO AD、MVTec AD等）、AUROC・F1・PRO数値、ならびにGPT-4V呼び出しに伴うAPIコストや推論レイテンシ、フューショット参照の有無に関する詳細は記載されていない。",
+    "discussionEn": "The abstract does not name the evaluation benchmarks, report numerical AUROC/F1 scores, clarify reference-image usage, or discuss GPT-4V API latency and cost.",
+    "abstractJa": "異常検知は産業品質検査などの実世界応用において価値が高い。しかし、ほとんどのアプローチは局所的な構造異常（structural anomalies）の検知に焦点を当てており、論理制約を組み込んだ構成的異常（compositional anomalies）を見落としている。本論文では、論理異常検知（Logical Anomaly Detection）および構造異常検知（Structural Anomaly Detection）の双方に対して学習を必要としない新しいマルチモーダルフレームワークLogSADを導入する。第1に、高度な大規模マルチモーダルモデル（すなわちGPT-4V）を採用してマッチング提案を生成し、異常検知のための関心対象および構成的な思考ルールを定式化するmatch-of-thoughtアーキテクチャを提案する。第2に、視覚および言語の基盤モデルを用いたパッチトークン、関心集合、および構成マッチングからなる多粒度異常検知を詳述する。続いて、異なる検出器からの異常スコアを整列させる較正モジュールと、最終判定のための統合戦略を提示する。結果として、我々のアプローチは単一のフレームワーク内で論理異常検知と構造異常検知の双方に対処し、教師ありアプローチと比較した場合でも学習を必要とせずに最先端の結果を達成しており、そのロバスト性と有効性を浮き彫りにしている。コードは https://github.com/zhang0jhon/LogSAD で公開されている。",
+    "nextReads": [
+      {
+        "label": "LogicQA: Logical Anomaly Detection with Vision Language Model Generated Questions (2025)",
+        "id": "2503.20252v2"
+      },
+      {
+        "label": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization (2022)",
+        "id": null
+      },
+      {
+        "label": "Segment Anything (2023)",
+        "id": "2304.02643"
+      }
+    ]
+  },
+  "2503.18316v2": {
+    "titleJa": "LLMから来歴解析への知識転移：APT検知のための意味拡張手法",
+    "domain": "structured",
+    "setting": null,
+    "task": "異常検知",
+    "taskEn": "APT Detection",
+    "proposedMethod": null,
+    "datasets": [],
+    "what": "巧妙かつ隠密化する高度持続的標的型攻撃（APT）をシステム来歴データから検知するため、システムコール・ソフトウェア識別・アプリ実行文脈に関する大規模言語モデル（LLM）の知識と文脈化埋め込みを活用してイベント記述の意味論を捉え、教師あり・半教師あり検知モデル双方の精度を高めている。",
+    "whatEn": "Transfers LLM knowledge of system calls, software identities, and execution context via contextualized embeddings of provenance event descriptions, attaining 99.0% precision in supervised threat detection and 96.9% precision in semi-supervised anomaly detection on real-world data.",
+    "novel": "著者らは、未知の悪性イベントを来歴解析から特定する上でLLMが内包するシステムコールや実行文脈の知識および文脈化埋め込みを積極活用する戦略を提案し、埋め込み品質の包括的検証とともに教師あり脅威検知と半教師あり異常検知の双方で実データ上の高い適合率を実証した点を示している。",
+    "novelEn": "The authors propose harnessing LLMs' implicit knowledge of system calls and application context to generate semantically enriched contextualized embeddings of provenance events, auditing embedding quality and validating both supervised and semi-supervised detectors.",
+    "method": "システムコール、ソフトウェア識別情報、およびアプリケーション実行文脈に関する高度な理解を持つ最先端の大規模言語モデル（LLM）を用いて来歴イベント記述を文脈化埋め込み（contextualized embeddings）へと変換・拡張し、その埋め込み特徴量上で教師あり脅威検知器および半教師あり異常検知器を学習する。",
+    "methodEn": "Uses a state-of-the-art LLM's knowledge of system calls, software identities, and execution context to produce contextualized semantic embeddings of provenance event descriptions, feeding downstream supervised and semi-supervised detectors.",
+    "validation": "実世界データでの評価において、構築した機械学習モデルが教師あり脅威検知で適合率（precision）99.0%、半教師あり異常検知で適合率96.9%という優れた性能を達成したと報告している。",
+    "validationEn": "Evaluated on real-world provenance data, reportedly achieving 99.0% precision for supervised threat detection and 96.9% precision for semi-supervised anomaly detection.",
+    "discussion": "アブストラクトには使用した実世界来歴データセット名・規模、LLMの種類、適合率以外の再現率・F1・誤報率数値、およびストリーミング来歴ログに対するLLM埋め込み生成の計算レイテンシに関する記載はない。",
+    "discussionEn": "The abstract does not name the real-world provenance dataset or LLM backbone, report recall/F1 or false-alarm rates, or discuss LLM embedding throughput on high-volume provenance streams.",
+    "abstractJa": "高度持続的標的型攻撃（APT）は、機密データの窃取やシステム完全性への損害を含め、幅広いセクターで甚大な損失を引き起こしてきた。攻撃技術がますます洗練され隠密化するにつれ、サイバー防御側と攻撃側の軍拡競争は激化の一途をたどっている。大規模言語モデル（LLM）の革新的なインパクトは、サイバーセキュリティを含む様々な分野で数多くの機会を切り開いている。ここで興味深い問いが生じる：LLMに埋め込まれた広範な知識を来歴解析（provenance analysis）に活用し、これまで未知の悪性イベントを特定する上で前向きな役割を果たすことができるだろうか。この問題のより深い理解を求め、我々は来歴ベースの脅威検知においてLLMを活用するための新しい戦略を提案する。我々の設計では、システムコール、ソフトウェア識別、およびアプリケーション実行文脈に関する高度な理解という知識を活用して、最先端LLMが来歴データ解釈における追加の詳細を提供する。さらに、イベント記述の豊かな意味論を捉えるために高度な文脈化埋め込み（contextualized embedding）能力を利用する。得られた埋め込みの品質を包括的に検証した結果、有望な道筋を提供することが判明した。続いて、これらの埋め込み上に構築された機械学習モデルは実世界データで卓越した性能を実証した。我々の評価では、教師あり脅威検知が99.0%の適合率（precision）を達成し、半教師あり異常検知が96.9%の適合率を達成した。",
+    "nextReads": [
+      {
+        "label": "SHIELD: APT Detection and Intelligent Explanation Using LLM (2025)",
+        "id": "2502.02342v1"
+      },
+      {
+        "label": "Unicorn: Runtime Provenance-Based Detector for Advanced Persistent Threats (2020)",
+        "id": "2001.01525"
+      },
+      {
+        "label": "Kairos: Practical Intrusion Detection and Investigation using Whole-system Provenance (2024)",
+        "id": null
+      }
+    ]
+  },
+  "2503.18263v1": {
+    "titleJa": "PNN：小規模データセット制約下での回転機械における故障分類のための新規Progressive Neural Network",
+    "domain": "acoustic",
+    "setting": null,
+    "task": "故障診断",
+    "taskEn": "Fault Classification",
+    "proposedMethod": "PNN",
+    "datasets": [],
+    "what": "センサー配置や機械構成が異なり大量均質データを集めにくい回転機械の故障検出・分類において、既推定特徴のすべてを参照しながら固定サイズの洗練された高次特徴を逐次推定・追加してモデル複雑度を制御するProgressive Neural Network（PNN）枠組みを提案している。",
+    "whatEn": "Proposes a Progressive Neural Network (PNN) framework for rotating machinery fault classification under small and heterogeneous dataset constraints, sequentially estimating and appending fixed-size refined higher-order features to control complexity.",
+    "novel": "著者らは、従来の深層学習だけでなく転移学習やフューショット学習でも大量の故障データセットを要しがちだった小規模・異種機械データに対し、既知の全特徴を参照しつつ各層で固定サイズの高次洗練特徴を順次推定・追加してネットワーク複雑度を抑制し小データ学習に適応させたPNNアーキテクチャを主張している。",
+    "novelEn": "The authors claim novelty in a Progressive Neural Network (PNN) that sequentially refines and appends fixed-size higher-order features conditioned on all prior features, controlling complexity for small, heterogeneous machinery fault datasets.",
+    "method": "各層においてそれまでに推定されたすべての特徴量の助けを借りて固定サイズ（fixed-size）の高次洗練特徴を逐次的に推定し特徴セットへ追加するProgressive Neural Network（PNN）アーキテクチャにより、各層の出力サイズを固定化して複雑度を制御しつつ小規模データからの効果的な特徴学習を実現する。",
+    "methodEn": "Sequentially estimates fixed-size higher-order refined features conditioned on all previously estimated features and appends them to the feature set, capping per-layer complexity for small-sample learning.",
+    "validation": "6つのオープンソースデータセット、1つの独自故障シミュレータデータ、および1つの実世界産業データセットの計8データセットで検証し、多様なデータサイズと機械種別にわたり最先端の故障検出・分類性能と優れた汎化性を実証したと報告している。",
+    "validationEn": "Validated across eight datasets (six open-source, one in-house simulator, and one real-world industrial dataset), reportedly achieving SOTA fault detection and generalization across machinery types and dataset sizes.",
+    "discussion": "アブストラクトには使用した8データセットの名称（CWRU等）やサンプル数、精度・F1スコアの定量数値、学習時のラベル構成、および層数増加に伴う累積特徴次元と推論コストに関する記載はない。",
+    "discussionEn": "The abstract does not name the eight datasets, specify sample counts or numerical accuracy/F1 scores, state training-label details, or discuss cumulative feature-size growth across layers.",
+    "abstractJa": "回転機械における故障検出は、特に小規模かつ異種混在なデータセットのシナリオにおいて複雑なタスクである。センサー配置、機械構成、および構造的差異におけるばらつきが問題の複雑性をさらに増大させている。従来の深層学習アプローチは大量かつ均質なデータセットを必要とすることが多く、データが乏しい産業環境での適用性を制限している。転移学習やフューショット学習が可能性を示しているものの、依然として広範な故障データセットの必要性によって制約されることが多い。本研究は、これらの課題に対処するよう設計された新しいProgressive Neural Network（PNN）アーキテクチャを活用する統一フレームワークを導入する。PNNは、それまでに推定されたすべての特徴の助けを借りて高次の固定サイズ洗練特徴を逐次的に推定し、それらを特徴セットに追加する。各層におけるこの固定サイズ特徴出力がPNNの複雑度を制御し、小規模データセットからの効果的な学習に適したものとしている。本フレームワークの有効性は、6つのオープンソースデータセット、1つの独自故障シミュレータ、および1つの実世界産業データセットを含む8つのデータセットで検証された。PNNは多様なデータセットサイズと機械タイプにわたり故障検出において最先端の性能を達成し、優れた汎化能力と分類能力を浮き彫りにしている。",
+    "nextReads": [
+      {
+        "label": "Deep Learning-Based Fault Diagnosis of Rotating Machinery: A Survey (2020)",
+        "id": null
+      },
+      {
+        "label": "Progressive Neural Networks (2016)",
+        "id": "1606.04671"
+      },
+      {
+        "label": "UBMF: Uncertainty-Aware Bayesian Meta-Learning Framework for Fault Diagnosis with Imbalanced Industrial Data (2025)",
+        "id": "2503.11774v1"
+      }
+    ]
+  },
+  "2503.18235v1": {
+    "titleJa": "敵対的較正学習を介した信頼できる確信度推定によるGNNの強化",
+    "domain": "structured",
+    "setting": null,
+    "task": "信頼度較正",
+    "taskEn": "GNN Calibration",
+    "proposedMethod": "AdvCali",
+    "datasets": [],
+    "what": "不正検知やリスク評価などの高リスク領域で使われるグラフニューラルネットワーク（GNN）が全体較正は改善しても次数・クラス・局所構造の異なるノード群間で確信度較正に失敗する課題に対し、敵対的学習で誤較正ノード群を自動特定し微分可能Group ECE損失で較正するAdvCaliを提案している。",
+    "whatEn": "Proposes AdvCali, an adversarial calibration framework for GNNs used in high-stakes tasks like fraud detection, using adversarial training to discover miscalibrated node subgroups without prior group labels and optimizing a differentiable Group Expected Calibration Error (ECE) loss.",
+    "novel": "著者らは、従来のGNN較正手法が全体較正のみを見て次数・クラス・局所構造ごとのノード群間較正に失敗（時に未較正GNNより悪化）する問題を指摘し、データセット固有の誤較正サブグループ事前知識なしに敵対的学習で誤較正ノード群を自動発見し微分可能Group ECE損失で動的較正するAdvCaliを主張している。",
+    "novelEn": "The authors reveal that global GNN calibration methods can worsen subgroup calibration across degrees, classes, and local structures, and claim novelty in AdvCali's adversarial discovery of miscalibrated groups combined with a differentiable Group ECE loss.",
+    "method": "データセット固有の事前知識に頼らず、敵対的学習を用いて確信度が誤較正されているノード群（次数・特徴類似度・トポロジ・連結性に基づく群）を自動的に特定し、それらの群内部の確信度推定を微分可能なGroup Expected Calibration Error（ECE）損失項を最適化して動的に洗練・較正する。",
+    "methodEn": "Uses adversarial training to automatically identify miscalibrated node subgroups without dataset-specific prior subgroup definitions, optimizing a differentiable Group Expected Calibration Error (ECE) loss to refine confidence scores dynamically.",
+    "validation": "実世界データセットでの広範な実験により、全体的な較正（global calibration）を改善するだけでなく、特徴類似度・トポロジ・連結性で定義されるグループ内の較正も大幅に強化して従来手法を上回ったと報告している。",
+    "validationEn": "Extensive experiments on real-world datasets reportedly show AdvCali improves global calibration while significantly outperforming prior calibrators across feature-, topology-, and connectivity-defined node groups.",
+    "discussion": "アブストラクトには評価に使用した実データセット名、ECE・Group ECEや不正検知タスクでの具体的数値改善幅、ならびに敵対的較正最適化に伴う計算オーバーヘッドに関する記載はない。",
+    "discussionEn": "The abstract does not name the real-world graph datasets, report numerical ECE or downstream fraud-detection metrics, or discuss adversarial calibration training overhead.",
+    "abstractJa": "印象的な予測性能にもかかわらず、GNNはしばしば不十分な確信度較正（confidence calibration）を示す、すなわち予測された確信度スコアが真の正答確率を正確に反映しない。この問題は、十分に較正された予測が意思決定に不可欠である不正検知およびリスク評価などの高リスク領域におけるGNNの信頼性に対する懸念を生じさせる。信頼できる予測を保証するためにいくつかのGNN較正手法が提案されている。それらは大域的較正を改善できるものの、我々の実験により、異なる次数レベル、クラス、および局所構造を持つノードグループ間で汎化に失敗することが多く、グループ内の不正確な確信度につながることが明らかになった。場合によっては、元の未較正GNNと比較して較正を悪化させることさえある。この課題に対処するため、我々は異なるノードグループ全体で適応的に較正を強化する新しいAdvCaliフレームワークを提案する。本手法は敵対的学習を活用して誤較正されたノードグループを自動的に特定し、微分可能なGroup Expected Calibration Error（ECE）損失項を適用してこれらのグループ内の確信度推定を洗練する。これにより、誤較正サブグループに関するデータセット固有の事前知識に頼ることなく、モデルが較正戦略を動的に調整できるようになる。実世界データセットでの広範な実験は、本アプローチが大域的較正を改善するだけでなく、特徴類似度、トポロジ、および連結性によって定義されるグループ内の較正をも大幅に向上させ、従来手法を上回って実用シナリオでの有効性を実証することを示している。",
+    "nextReads": [
+      {
+        "label": "On Calibration of Modern Neural Networks (2017)",
+        "id": "1706.04599"
+      },
+      {
+        "label": "To Trust or Not to Trust: Calibration of Graph Neural Networks / CaGCN (2021)",
+        "id": "2106.03497"
+      },
+      {
+        "label": "Graph Neural Networks for Financial Fraud Detection: A Review (2022)",
+        "id": null
+      }
+    ]
+  }
+}
