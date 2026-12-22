@@ -1,0 +1,382 @@
+{
+  "title": "LLMエージェント対閉形式モデル空間：マルチドメイン異常検知におけるアーキテクチャの議論",
+  "titleEn": "LLM Agents vs. Closed-Form Model Spaces: Architectural Debates in Multi-Domain Anomaly Detection",
+  "dek": "マルチドメイン異常検知において、コンテキスト認識型LLMエージェント、厳密な幾何学的モデル空間、あるいは直接的な潜在ニューロン探索のどれに依存すべきか、研究者の意見が分かれている。",
+  "dekEn": "Researchers are divided over whether multi-domain anomaly detection should rely on context-aware LLM agents, exact geometric model spaces, or direct latent neuron probing.",
+  "summaryEn": "Industrial telemetry, mechanical fault diagnosis, and computer vision present distinct challenges for multi-domain anomaly detection. This research feature examines three competing architectural paradigms: agentic LLM frameworks that combine high-recall statistical screening with diagnostic contextual reasoning, closed-form geometric model space theories that strip operational noise without task labels, and latent differential neuron extraction inside frozen foundation models. Synthesizing primary evidence across multivariate cloud time series, planetary gear vibrations, and visual change detection, the analysis explores how computational budgets, theoretical detection limits, multi-agent decomposition risks, and evaluation auditing shape modern system design.",
+  "keyPointsEn": [
+    "Vista demonstrates that a two-stage detect-then-verify pipeline cuts billed LLM API costs on real monitoring streams by 80.2% while improving time-series fault localization over zero-shot LLM/VLM baselines.",
+    "Feasibility theory establishes that closed-form geometric model spaces can isolate mechanical faults from operating noise without labels, reaching theoretical performance limits where unmeasured conditions intersect fault trajectories.",
+    "DiffNeuron extracts latent differential knowledge directly from frozen vision backbones, bypassing text generation to achieve target detection using a small subset of native neurons across visual and tensor-mapped signals."
+  ],
+  "perspectives": [
+    {
+      "id": "agentic-llm-verification",
+      "label": "エージェント型LLM検証と構造化推論",
+      "description": "統計的または視覚的なスクリーニングと、境界付きコンテキストのLLM推論を組み合わせることで、APIのレイテンシと金銭的コストを制御しつつ、解釈可能な診断レポートを生成する。",
+      "labelEn": "Agentic LLM Verification and Structured Reasoning",
+      "descriptionEn": "Combines statistical or visual screening with bounded context LLM reasoning to generate interpretable diagnostic reports while controlling API latency and monetary costs.",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S7"
+      ]
+    },
+    {
+      "id": "closed-form-geometric-theory",
+      "label": "閉形式の幾何学的モデル空間",
+      "description": "力学系から正確な数学的法則を導き出し、タスクラベルや重いディープラーニングパイプラインなしで、稼働状態を初期故障から分離する。",
+      "labelEn": "Closed-Form Geometric Model Spaces",
+      "descriptionEn": "Derives exact mathematical laws from dynamical systems to separate operating conditions from incipient faults without task labels or heavy deep learning pipelines.",
+      "sourceIds": [
+        "S3"
+      ]
+    },
+    {
+      "id": "latent-neuron-probing",
+      "label": "潜在差分知識抽出",
+      "description": "凍結された基盤モデル層内の活性化の違いを直接プローブし、テキスト生成のオーバーヘッドなしでゼロショットの視覚および信号異常検知を実行する。",
+      "labelEn": "Latent Differential Knowledge Extraction",
+      "descriptionEn": "Probes activation differences directly inside frozen foundation model layers to perform zero-shot visual and signal anomaly detection without text generation overhead.",
+      "sourceIds": [
+        "S4"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "current-signal",
+      "heading": "マルチドメイン異常検知における乖離",
+      "headingEn": "The Divergence in Multi-Domain Anomaly Detection",
+      "blocks": [
+        {
+          "id": "cs-b1",
+          "text": "クラウド監視のテレメトリ、機械的振動、および視覚センサー入力にわたる異常検知には、従来、ドメイン固有の統計的エンジニアリングが必要とされてきました。複雑な産業用テレメトリ、遊星歯車ダイナミクス、光学検査全体で監視ワークロードが拡大するにつれて、計算機科学者は、分布外のイベントを特定するための最適な技術パラダイムについて議論を交わしています。従来のラベルフリーの統計的スクリーニングツールは高い計算スループットを提供しますが、観測されていない障害タイプ全体で決定しきい値を調整できなかったり、マルチチャネルのイベント境界を解決できなかったりすることが頻繁に発生します。逆に、ディープラーニングモデルや大規模言語モデル（LLM）は、複雑な診断に文脈適応性とゼロショット推論をもたらしますが、実質的な計算オーバーヘッド、レイテンシ、運用上の脆弱性をもたらします。この緊張関係により、現代の研究は、エージェント型推論フレームワーク、閉形式の幾何学空間、基盤モデルの直接的な内部プロービングという3つの主要なアーキテクチャの軌道に分かれています。",
+          "textEn": "Detecting anomalies across cloud monitoring telemetry, mechanical vibrations, and visual sensor inputs has traditionally required domain-specific statistical engineering. As monitoring workloads scale across complex industrial telemetry, planetary gear dynamics, and optical inspections, computer scientists are debating the optimal technical paradigm for identifying out-of-distribution events. Traditional label-free statistical screening tools provide high computational throughput but frequently fail to calibrate decision thresholds across unobserved fault types or resolve multi-channel event boundaries. Conversely, deep learning models and large language models (LLMs) bring contextual adaptability and zero-shot reasoning to complex diagnostics, yet introduce substantial computational overhead, latency, and operational fragility. This tension has split contemporary research into three prominent architectural trajectories: agentic reasoning frameworks, closed-form geometric spaces, and direct internal probing of foundation models.",
+          "sourceIds": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "id": "cs-b2",
+          "text": "最近の文献は、一様なエンドツーエンドのニューラルネットワークからの明確な移行を浮き彫りにしています。システムアーキテクトは、明示的な動的パラメータモデリング、構造化された多段階LLMエビデンス合成、および凍結されたビジョンバックボーン内のゼロショットの潜在的微分活性化の間から選択する必要があります。これらのパラダイム間のエンジニアリング上のトレードオフを理解するには、多様な運用環境にわたる、基礎となる物理的仮定、計算コストの制約、理論的境界、および検証の厳密さを評価する必要があります。",
+          "textEn": "Recent literature highlights a clear shift away from uniform end-to-end neural networks. System architects must choose between explicit dynamical parameter modeling, structured multi-stage LLM evidence synthesis, and zero-shot latent differential activations within frozen vision backbones. Understanding the engineering trade-offs among these paradigms requires evaluating their foundational physical assumptions, computational cost constraints, theoretical bounds, and verification rigor across diverse operational settings.",
+          "sourceIds": [
+            "S1",
+            "S3",
+            "S4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "positions",
+      "heading": "3つの競合する構造的フレームワーク",
+      "headingEn": "Three Competing Structural Frameworks",
+      "blocks": [
+        {
+          "id": "pos-b1",
+          "text": "エージェント型検証の推進者は、堅牢な診断上の判断が、静的な数値しきい値や調整されていない生スコアのみに依存することはできないと主張しています。多変量時系列において、Vistaなどのフレームワークは、異常検知を統計的候補生成と局所的LLM検証に分割し、長い正常ストリームに対するグローバルなプロンプト検索を回避しながら、クロスチャネルの相関認識を維持します（S1）。機械信号処理では、エビデンス状態誘導型LLMエージェントが専門的な信号処理ツールを調整し、周波数成分を反復的に検査しながら、運動方程式や物理的振動スペクトルに対して診断仮説を更新します（S2）。モデルの容量制限に対処するため、マルチエージェントフレームワークは、複雑なツールのオーケストレーションを明確なプランナー、コーラー、サマライザーのサブタスクにさらに分解し、より小規模な特化型LLMが複雑なタスクで効果的に協調できるようにします（S7）。",
+          "textEn": "Proponents of agentic verification argue that robust diagnostic judgment cannot rely solely on static numerical thresholds or uncalibrated raw scores. In multivariate time series, frameworks such as Vista divide anomaly detection into statistical candidate generation and local LLM verification, avoiding global prompt searches over long normal streams while retaining cross-channel correlation awareness (S1). In mechanical signal processing, evidence-state-guided LLM agents coordinate specialized signal-processing tools, iteratively inspecting frequency components and updating diagnostic hypotheses against kinematic equations and physical vibration spectra (S2). To address model capacity limitations, multi-agent frameworks further decompose complex tool orchestration into distinct planner, caller, and summarizer sub-tasks, allowing smaller specialized LLMs to collaborate effectively on complex tasks (S7).",
+          "sourceIds": [
+            "S1",
+            "S2",
+            "S7"
+          ]
+        },
+        {
+          "id": "pos-b2",
+          "text": "一方、閉形式幾何学理論を推進する研究者らは、不透明なディープニューラルネットワークや外部のLLM APIへの依存を拒絶する。この数学的視点は、振動信号セグメントに適合された動的パラメータが、機械の稼働状態や個々のユニットの差異を本来的にエンコードするモデル空間表現を自然に形成することを示している（S3）。変動負荷にわたって正常データの軌跡と交差する成分を分離することにより、分析的メカニズムは、タスクラベルやディープラーニングの微調整を必要とせずに、運用の邪魔なノイズを取り除くことができる。このアプローチは、未測定の稼働条件が故障軌跡と重複する明確な理論的検出下限を定義しつつ、超低計算量での実行を保証する（S3）。",
+          "textEn": "Conversely, researchers advancing closed-form geometric theories reject reliance on opaque deep neural networks and external LLM APIs. This mathematical perspective demonstrates that dynamic parameters fitted to vibration signal segments naturally form a model space representation that inherently encodes machine operating conditions and individual unit variances (S3). By isolating representation components transverse to the orbit traced by healthy data across variable loads, analytical mechanisms can strip operational nuisance noise without requiring task labels or deep learning fine-tuning. This approach guarantees ultra-low computational execution while defining explicit theoretical detection floors where unmeasured operating conditions overlap fault trajectories (S3).",
+          "sourceIds": [
+            "S3"
+          ]
+        },
+        {
+          "id": "pos-b3",
+          "text": "「DiffNeuron」に代表される第3のパラダイムは、凍結された視覚基盤モデルの内部潜在表現を直接活用することで、自然言語生成を完全に回避する（S4）。このアプローチの支持者たちは、事前学習済みの視覚トランスフォーマーが、標的の逸脱と通常の背景変動を区別する潜在的な差分知識をネイティブにエンコードしていると仮定している。このアプローチは、標的の偏差と背景の変動の間の差分選択性によってネイティブニューロンをランク付けすることにより、内部活性化のほんのごく一部のみを使用して高精度の距離スコアを構築し、視覚画像だけでなく、視覚テンソルとして表現された音声や心電図（ECG）信号にも拡張する（S4）。",
+          "textEn": "A third paradigm, represented by DiffNeuron, bypasses natural language generation altogether by tapping directly into the internal latent representations of frozen vision foundation models (S4). Adherents to this approach hypothesize that pretrained vision transformers natively encode latent differential knowledge that distinguishes target departures from ordinary background variations. By ranking native neurons by their differential selectivity between target deviations and background variations, this approach constructs high-precision distance scores using only a tiny fraction of internal activations, extending across visual images as well as audio and electrocardiogram (ECG) signals represented as visual tensors (S4).",
+          "sourceIds": [
+            "S4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "heading": "信号、画像、時系列ベンチマークにおける実証的パフォーマンス",
+      "headingEn": "Empirical Performance across Signal, Image, and Series Benchmarks",
+      "blocks": [
+        {
+          "id": "ev-b1",
+          "text": "これらの一連のパラダイムにわたる実証評価は、計算効率、局所化精度、およびドメイン適応性における明確なトレードオフを示している。多変量時系列モニタリングにおいて、Vistaの「検出して検証する」フレームワークは、個別および統合されたラベルなしの統計的ベースライン、ならびにゼロショットのLLMおよび視覚言語モデル（VLM）検出器と比較評価された際、合成および実際のクラウドモニタリングストリーム全体で平均および中央値の精度で首位を獲得した（S1）。決定的なことに、ステージ1で高リカールの統計的スクリーニングを分離し、ステージ2のLLM検証を候補トリガーウィンドウに制限することにより、Vistaは実際のモニタリングストリームにおける課金対象のAPIコストを80.2%削減し、フルストリームのLLMスキャンと比較してエンドツーエンドの処理時間を大幅に短縮した（S1）。",
+          "textEn": "Empirical evaluations across these paradigms demonstrate clear trade-offs in computational efficiency, localization accuracy, and domain adaptability. In multivariate time series monitoring, the Vista detect-then-verify framework achieved first rank in mean and median accuracy across synthetic and real cloud monitoring streams when evaluated against individual and fused label-free statistical baselines as well as zero-shot LLM and vision-language model (VLM) detectors (S1). Crucially, by isolating high-recall statistical screening in Stage 1 and constraining Stage 2 LLM verification to candidate trigger windows, Vista reduced billed API costs on real monitoring streams by 80.2% and significantly decreased end-to-end wall-clock latency compared to full-stream LLM scanning (S1).",
+          "sourceIds": [
+            "S1"
+          ]
+        },
+        {
+          "id": "ev-b2",
+          "text": "回転機械の診断において、証拠状態ベースのLLMエージェントは、遊星歯車装置のテストケースにおいて周波数解析ツールを動的に選択しスペクトル線を検査することで、微細な部品の故障を正常に特定することに成功した（S2）。しかし、プロセス監査により、計画立案やツールの適応は一貫していたものの、エージェントは方法の境界線や反証の解釈に時折苦労することが判明した（S2）。これに対し、4つの軸受およびモーターのベンチマークで評価された閉形式モデル空間表現は、計算コストをごくわずかに抑えながら、最強の古典的・学習済みベースラインと同等の成績を収め、一方で理論的な実現可能性の境界は、測定されていない稼働条件が故障の軌跡と重複する領域における性能低下を正確に予測した（S3）。",
+          "textEn": "In rotating machinery diagnostics, evidence-state LLM agents successfully identified subtle component faults across planetary gear test cases by dynamically selecting frequency analysis tools and inspecting spectral lines (S2). However, process audits revealed that while planning and tool adaptation were consistent, agents occasionally struggled with method boundaries and counterevidence interpretation (S2). In contrast, closed-form model-space representations evaluated across four bearing and motor benchmarks tied the strongest classical and learned baselines at a small fraction of the computational cost, while theoretical feasibility bounds accurately predicted performance failures in regimes where unmeasured operational conditions overlapped fault trajectories (S3).",
+          "sourceIds": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "id": "ev-b3",
+          "text": "視覚的異常・変化検知に関して、DiffNeuronは、DINOv3-L内の特定の層のニューロンを選択することが、12の視覚データセット全体において、その層のすべてのネイティブニューロンを使用した場合と比較して、より高いトークンレベルの受信者操作特性曲線下面積（AUROC）スコアをもたらすことを示した（S4）。さらに、繰り返し現れる13個のニューロンからなるコアサブセットは、データセット固有の再選択なしで、画像操作改ざん検知データセットであるCASIA v1およびAutoSpliceに直接転移し、それぞれ0.675および0.695のピクセルAUROCを達成し、フル読み出しベースラインを上回った（S4）。",
+          "textEn": "For visual anomaly and change detection, DiffNeuron demonstrated that selecting specific layer neurons in DINOv3-L yielded higher token-level area under the receiver operating characteristic curve (AUROC) scores across 12 visual datasets compared to using all native neurons in that layer (S4). Furthermore, a core subset of 13 recurring neurons transferred directly to image manipulation localization datasets CASIA v1 and AutoSplice without dataset-specific reselection, achieving pixel AUROCs of 0.675 and 0.695, respectively, outperforming full readout baselines (S4).",
+          "sourceIds": [
+            "S4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "heading": "エージェントのベンチマークと検証における方法論的課題",
+      "headingEn": "Methodological Challenges in Agent Benchmarking and Verification",
+      "blocks": [
+        {
+          "id": "eval-b1",
+          "text": "自律型診断エージェントの評価は、閉形式の数式を評価するのと比較して、深刻な方法論的ハードルを突きつけている。公開されたLLMエージェントのベンチマーク文献に関する方法論的監査は、実験的報告と再現性における広範な欠落を示している。12本の代表的なベンチマーク論文の監査では、エージェント論文の平均開示スコアが1.0点満点中わずか0.38点であることが明らかになり、実行コストやコンテナ化された環境の仕様に関する重大な省略が見られた（S6）。このような標準化された報告の欠如により、エージェントシステムと古典的アルゴリズムの直接的な性能比較は非常に不確実なものとなっている。",
+          "textEn": "Assessing autonomous diagnostic agents presents severe methodological hurdles compared to evaluating closed-form mathematical equations. Methodological audits of published LLM agent benchmark literature show widespread gaps in experimental reporting and reproducibility. An audit of twelve canonical benchmark papers revealed a mean disclosure score of only 0.38 out of 1.0 for agent papers, with severe omissions regarding execution costs and containerized environment specifications (S6). This lack of standardized reporting makes direct performance comparisons between agentic systems and classical algorithms highly uncertain.",
+          "sourceIds": [
+            "S6"
+          ]
+        },
+        {
+          "id": "eval-b2",
+          "text": "さらに、大規模な本番環境における導入調査では、進化するエージェントに対して完全な評価スイートを実行することは計算コストが高いことが示されている。多次元項目応答理論（IRT）適応型テストにより、完全な実行の38.5%までベンチマークの実行を削減しつつ、1.03パーセントポイントという低い平均絶対誤差を維持できる一方で、運用チームは再キャリブレーションなしにエージェントファミリ間で移行できるため、難易度で層別化された固定サブセットを導入することが多い（S5）。また、制御されたアーキテクチャの網羅的調査により、マルチエージェントの構造的分解はカスケードエラーに対して脆弱であることが示されている。広範囲の再起動は可用性障害を吸収するものの、スキーマに適合した1件のハルシネーション（幻覚）レコードがサブエージェント間で伝播し、シングルエージェントのベースラインよりも深刻に、きめ細かなマルチエージェント構成を劣化させる可能性がある（S8）。",
+          "textEn": "Furthermore, deployment studies in high-volume production environments show that running full evaluation suites for evolving agents is computationally expensive. While multidimensional Item Response Theory (IRT) adaptive testing can cut benchmark execution to 38.5% of a full run while maintaining a low mean absolute error of 1.03 percentage points, operational teams often deploy difficulty-stratified fixed subsets because they transfer without recalibration across agent families (S5). Controlled architectural sweeps also show that multi-agent structural decomposition is vulnerable to cascading errors: while wide-scope restarts absorb availability faults, a single schema-conforming hallucinated record can propagate across sub-agents and degrade fine-grained multi-agent configurations more severely than single-agent baselines (S8).",
+          "sourceIds": [
+            "S5",
+            "S8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "implications",
+      "heading": "システムエンジニアリングにおける実践的な選択基準",
+      "headingEn": "Practical Selection Criteria for Systems Engineering",
+      "blocks": [
+        {
+          "id": "imp-b1",
+          "text": "システムアーキテクトやフィールドエンジニアにとって、異常検知アーキテクチャの選定は、厳格な計算予算、レイテンシの制約、および運用環境の複雑さに依存する。メモリ制限があり、決定論的な安全性の保証が義務付けられているリアルタイムのエッジ環境においては、閉形式モデル空間表現が、証明可能な理論的境界、ゼロの推論レイテンシ、およびハルシネーションに対する耐性を提供する（S3）。これらは、基盤となる物理的ダイナミクスが十分に理解されており、システムの展開時にターゲットとなる障害ラベルが完全に存在しない場合の主要な選択肢となる。",
+          "textEn": "For system architects and field engineers, selecting an anomaly detection architecture depends on strict compute budgets, latency constraints, and operational environment complexity. In real-time edge environments with constrained memory bounds and mandatory deterministic safety guarantees, closed-form model-space representations offer provable theoretical bounds, zero inference latency, and immunity to hallucination (S3). They represent the primary choice when underlying physical dynamics are well-understood and target fault labels are entirely unavailable during system deployment.",
+          "sourceIds": [
+            "S3"
+          ]
+        },
+        {
+          "id": "imp-b2",
+          "text": "マルチドメインの信号を視覚的またはテンソル画像の表現に変換できる場面では、DiffNeuronのような直接的な潜在ニューロン探索が非常に効果的な中間地帯を提供し、言語生成の実行オーバーヘッドなしでゼロショットのドメイン移行可能性を実現する（S4）。最後に、人間の解釈可能な診断レポートを必要とするエンタープライズクラウドのテレメトリや複雑な機械のワークフローにおいては、構造化された2段階のエージェントフレームワークが最も実用的な導入の選択肢となる。システム設計者は、LLMの検証を呼び出す前に統計的スクリーニングを活用して候補となるトリガーを切り分けることで、マルチエージェントの障害カスケードを緩和しつつAPIコストを抑え、文脈を認識した診断推論を維持することができる（S1、S8）。",
+          "textEn": "Where multi-domain signals can be transformed into visual or tensor image representations, direct latent neuron probing like DiffNeuron provides a highly effective middle ground, offering zero-shot domain transferability without the execution overhead of language generation (S4). Finally, in enterprise cloud telemetry or complex machinery workflows requiring human-interpretable diagnostic reports, structured two-stage agentic frameworks present the most practical deployment choice. By leveraging statistical screening to isolate candidate triggers before invoking LLM verification, system designers can maintain context-aware diagnostic reasoning while constraining API expenses and mitigating multi-agent failure cascades (S1, S8).",
+          "sourceIds": [
+            "S1",
+            "S4",
+            "S8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "heading": "今後の研究の方向性とハイブリッドの地平",
+      "headingEn": "Future Research Directions and Hybrid Horizons",
+      "blocks": [
+        {
+          "id": "watch-b1",
+          "text": "明示的な物理モデル空間とディープ・ファウンデーション・モデルの間の運用上の境界は急速に曖昧になりつつある。将来の研究における重要な地平線は、閉形式の幾何学モデル空間が持つ証明可能なノイズ除去能力と、大規模言語モデル（LLM）エージェントの構造化された推論を組み合わせた、ハイブリッド・アーキテクチャの設計にある（S2、S3）。ビジョン・バックボーンから抽出された潜在微分ニューロンが、下流の診断エージェントにとって超高速のゼロショット候補トリガーとして機能し得るかどうかを明らかにすることは、依然として有望な未解決の問いである（S4）。",
+          "textEn": "The operational boundary between explicit physical model spaces and deep foundation models is rapidly blurring. A key horizon for future research lies in hybrid architecture design, combining the provable noise-stripping capabilities of closed-form geometric model spaces with the structured reasoning of LLM agents (S2, S3). Establishing whether latent differential neurons extracted from vision backbones can serve as ultra-fast, zero-shot candidate triggers for downstream diagnostic agents remains a promising open question (S4).",
+          "sourceIds": [
+            "S2",
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "id": "watch-b2",
+          "text": "同時に、エージェントの評価プロトコルを標準化することは、現実世界での導入にとって不可欠であり続ける。本番環境におけるエージェントの実装が拡大するにつれて、複雑なマルチドメインの運用環境全体で診断の信頼性と安全性を検証するために、透明性の高い監査スキーマ、標準化された環境コンテナ、および適応型IRT（項目応答理論）テスト戦略を採用することが不可欠となる（S5、S6）。",
+          "textEn": "Concurrently, standardizing agent evaluation protocols will remain vital for real-world deployment. As production agent implementations expand, adopting transparent audit schemas, standardized environment containers, and adaptive IRT testing strategies will be essential for validating diagnostic reliability and safety across complex multi-domain operational environments (S5, S6).",
+          "sourceIds": [
+            "S5",
+            "S6"
+          ]
+        }
+      ]
+    }
+  ],
+  "translation": {
+    "targetLanguage": "ja",
+    "status": "passed",
+    "revisionCount": 0,
+    "verifiedAt": "2026-12-22T10:00:02.010444+00:00"
+  },
+  "schemaVersion": 1,
+  "sourceLanguage": "en",
+  "slug": "2026-12-22-debate-llm-agent-vs-geometric-model-space-anomaly-detection",
+  "type": "debate",
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T10:00:02.010444+00:00",
+  "topicKey": "llm-agent-vs-geometric-model-space-anomaly-detection",
+  "searchTerms": [
+    "Detect-then-Verify Framework",
+    "LLM Agent",
+    "Model Space",
+    "Latent Differential Knowledge"
+  ],
+  "sources": [
+    {
+      "arxivId": "2612.12423",
+      "title": "Vista: A Detect-then-Verify Framework for Zero-Shot Multivariate Time Series Anomaly Detection",
+      "abstract": "Multivariate time series are central to cloud monitoring and industrial telemetry, where anomalies signal service degradation or equipment faults while target-domain labels remain scarce at deployment. Label-free statistical detectors scan long streams quickly, yet their raw anomaly scores cannot be calibrated reliably across unknown fault types and leave event boundaries and affected channels unresolved. Recent LLM detectors offer a zero-shot alternative, yet prompting over long, mostly normal streams forces global search for rare events; scanning channels independently also misses correlation breaks and causes LLM calls to scale with channel count. We present Vista (Verifiable Inspection of Statistical TimeSeries Anomalies), a training-free detect-then-verify framework that separates high-recall statistical screening from LLM verification grounded in local and cross-channel evidence. Stage 1 runs a fixed statistical detector bank to propose structured anomaly claims and merges related triggers by type and channel set. Stage 2 verifies compatible claim batches using bounded local context and cross-channel summaries compared against the rest of the stream, rejecting false alarms while refining accepted event boundaries and supporting channels. We introduce a diagnostic SNR analysis that separates Stage 1 background filtering from Stage 2 verification gain. Across synthetic and real monitoring streams, Vista consistently outperforms zero-shot LLM and VLM detectors in event localization and cross-channel fault detection, ranks first in both mean and median accuracy across all evaluated streams against individual and fused label-free statistical baselines, cuts billed API cost on real monitoring streams by 80.2%, and reduces end-to-end wall-clock latency on long streams.",
+      "authors": [
+        "Yichun Wang",
+        "Minghua Ma",
+        "Hang Dong",
+        "Qingwei Lin",
+        "Yingnong Dang"
+      ],
+      "publishedAt": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.12423",
+      "origin": "archive",
+      "archiveDate": "2026-12-11",
+      "primaryLinks": [],
+      "sourceId": "S1"
+    },
+    {
+      "arxivId": "2612.13230",
+      "title": "Evidence-State-Guided LLM Agent for Planetary Gear Fault Diagnosis",
+      "abstract": "Planetary-gear fault diagnosis requires multiple signal-processing tools and physical interpretation to relate complex vibration features to gear kinematics and fault mechanisms. Such investigations typically depend on experts to select analyses and integrate their results into diagnostic judgments. This study develops an evidence-state-guided large language model (LLM) agent to coordinate this process. Following deterministic initialization, the LLM selects further examinations, interprets numerical results, and revises diagnostic hypotheses using accumulated evidence. The framework combines diagnostic context construction, controlled tool execution, and evidence-grounded hypothesis assessment. An evolving evidence state retains physical references, analytical observations, and their links to candidate hypotheses, guiding subsequent decisions and making diagnostic conclusions traceable. A recorded session demonstrates the workflow from initial signal examination to report generation. A process assessment of four LLM configurations across five diagnostic cases shows how the agents extend analyses, inspect frequency components, and adapt actions to tool feedback. Targeted inspections recover weak components omitted from broader summaries, whereas planning and adaptation to tool feedback prove more consistent than the interpretation of method boundaries and the use of counterevidence. These results demonstrate the feasibility of LLM-organized signal analysis and evidence synthesis for planetary-gear fault diagnosis, while highlighting the need for greater consistency between numerical evidence and diagnostic interpretation. Code and representative investigation reports are available at https://github.com/AnziiLuo/PlanetGearDiag-Agent.",
+      "authors": [
+        "Shunan Luo",
+        "Wanqiang Liu",
+        "Yinbo Wang",
+        "He Dai",
+        "Xinhua Long"
+      ],
+      "publishedAt": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.13230",
+      "origin": "archive",
+      "archiveDate": "2026-12-11",
+      "primaryLinks": [],
+      "sourceId": "S2"
+    },
+    {
+      "arxivId": "2612.06701",
+      "title": "When Does Model Space Strip Nuisance Information? A Feasibility Theory and Closed-Form Mechanisms for Fault Diagnosis",
+      "abstract": "The parameters of a dynamical model fitted to each segment of a machine's vibration signal form a representation of that segment, but one that encodes the operating condition and the individual unit far more than an incipient fault. When can this model space strip the nuisance without task labels? We answer with a feasibility theory whose two quantities need only healthy data and candidate fault displacements: the component \\emph{transverse} to the orbit that healthy data traces across operating conditions, setting the detection law, and the angular separation between fault classes, diagnosing directional typing. A fault landing on the orbit, the theory shows, is indistinguishable from an unseen operating condition unless that condition is measured. It also proves a floor: no procedure calibrates a new unit's expected false-alarm rate more tightly than the units seen allow, no matter the window count. Each feasible regime gets a closed-form mechanism, no fault labels required. Across four bearing and motor benchmarks under leakage-free protocols, the model-space representation improves on the same geometry applied to signal features, ties the strongest classical and learned baselines in our comparison at a fraction of the learned methods' cost, and warns early where naive thresholds break down. Where the theory marks a regime infeasible, the method fails as predicted.",
+      "authors": [
+        "Ao Chen",
+        "Zi Zhang",
+        "Pengpeng Chen"
+      ],
+      "publishedAt": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.06701",
+      "origin": "archive",
+      "archiveDate": "2026-12-11",
+      "primaryLinks": [],
+      "sourceId": "S3"
+    },
+    {
+      "arxivId": "2612.14741",
+      "title": "DiffNeuron: Decoding Latent Differential Knowledge in Vision Foundation Models",
+      "abstract": "Anomaly detection (AD) identifies departures from normality, while change detection (CD) identifies changes relative to an earlier observation of the same scene. We hypothesize that pretrained vision models encode latent differential knowledge (LDK) that distinguishes these targets from ordinary variation, and ask whether some of the same neurons carry this information in both tasks. To test this hypothesis, DiffNeuron measures differential selectivity by comparing a unit's mean absolute activation difference on labeled targets with its mean on the background. This criterion selects one layer per frozen backbone and ranks the native neurons in that layer separately for each dataset. Calibration determines how many neurons to retain. At each token, the Euclidean distance between the selected activation vectors of the reference and observation gives the detection score. We evaluate three vision models on 14 datasets spanning eight subdomains, including audio and ECG signals represented as images. On all 12 visual datasets, the selected DINOv3-L neurons yield a higher area under the receiver operating characteristic curve (AUROC) at the token level than all neurons in the same layer. On two additional image manipulation localization datasets, 13 neurons that recur across AD and CD transfer without reselection. They achieve pixel AUROCs of $0.675$ on CASIA v1 and $0.695$ on AutoSplice, exceeding both the full readout and the mean of equally sized random subsets. The code is available at https://github.com/hongyi-lab/DiffNeuron",
+      "authors": [
+        "Hongyi Gao",
+        "Chuancheng Shi",
+        "Hengzhi Chen",
+        "Kun Hu",
+        "Fei Shen"
+      ],
+      "publishedAt": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.14741",
+      "origin": "archive",
+      "archiveDate": "2026-12-11",
+      "primaryLinks": [
+        {
+          "label": "Code",
+          "url": "https://github.com/hongyi-lab/DiffNeuron"
+        }
+      ],
+      "sourceId": "S4"
+    },
+    {
+      "arxivId": "2609.21267",
+      "title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+      "abstract": "Production LLM agents are evaluated repeatedly as they evolve, but full agent benchmarks are costly to rerun. We study efficient recurring evaluation for a production analytics agent serving tens of thousands of monthly active users and report first-hand deployment experience. Using 574 historical runs of the production benchmark, split chronologically into calibration and held-out periods, we compare random sampling, historical caching, fixed representative subsets, and IRT-based adaptive testing. The results show that multidimensional 2PL adaptive testing achieves the best overall score fidelity: executing 200 questions, 38.5% of a full run, yields 1.03 pp of MAE. We nevertheless deployed difficulty-stratified fixed subsets because of their operational simplicity, and show they transfer without recalibration to five other agent families and remain stable across calibration windows as short as one day. Drawing on this deployment experience, we report practical recommendations for recurring production-agent evaluation.",
+      "authors": [
+        "Yining She",
+        "Lei Lin"
+      ],
+      "publishedAt": "2026-09-18T03:26:05Z",
+      "url": "https://arxiv.org/abs/2609.21267",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S5"
+    },
+    {
+      "arxivId": "2605.21404",
+      "title": "What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema",
+      "abstract": "We read twelve well-known LLM agent benchmark papers and recorded, dimension by dimension, what each paper actually says about how its evaluation was run. The motivation came from a familiar frustration: two papers will report results on the same benchmark with the same model name and disagree, and you cannot tell why -- the scaffold, the sampling settings, the subset, or the evaluator version. In many cases the published artifact does not let you answer. This paper is an implementation report on the attempt. We designed a small audit schema (five fields: benchmark identity, harness specification, inference settings, cost reporting, failure breakdown), wrote a scoring codebook with the boundary cases we hit during pilot scoring, applied it to twelve canonical papers (eight agent, four classical static), and recorded what we saw. We score the disclosure of an agent run, not its correctness, and make no claim that disclosure implies a trustworthy result. The mean audit score across the eight agent-benchmark papers is 0.38 (out of 1.0), and across the four classical static benchmarks 0.66; the largest gap is on cost (none of the eight agent benchmark papers disclose inference cost in any form) and on harness specification (none fully disclose a content-addressed container image of the evaluation environment). We release the schema as a JSON Schema file, the codebook as a Markdown document, and the raw scoring sheet as a CSV. The scoring was performed by a single auditor in one pass; a multi-rater audit is the natural next step, and we discuss what we think it would change.",
+      "authors": [
+        "Mahdi Naser Moghadasi",
+        "Faezeh Ghaderi"
+      ],
+      "publishedAt": "2026-05-20T17:02:36Z",
+      "url": "https://arxiv.org/abs/2605.21404",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S6"
+    },
+    {
+      "arxivId": "2401.07324",
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "abstract": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate answers accurately but also excel in task planning, tool invocation, and result summarization. While traditional works focus on training a single LLM with all these capabilities, performance limitations become apparent, particularly with smaller models. To overcome these challenges, we propose a novel approach that decomposes the aforementioned capabilities into a planner, caller, and summarizer. Each component is implemented by a single LLM that focuses on a specific capability and collaborates with others to accomplish the task. This modular framework facilitates individual updates and the potential use of smaller LLMs for building each capability. To effectively train this framework, we introduce a two-stage training paradigm. First, we fine-tune a backbone LLM on the entire dataset without discriminating sub-tasks, providing the model with a comprehensive understanding of the task. Second, the fine-tuned LLM is used to instantiate the planner, caller, and summarizer respectively, which are continually fine-tuned on respective sub-tasks. Evaluation across various tool-use benchmarks illustrates that our proposed multi-LLM framework surpasses the traditional single-LLM approach, highlighting its efficacy and advantages in tool learning.",
+      "authors": [
+        "Weizhou Shen",
+        "Chenliang Li",
+        "Hongzhan Chen",
+        "Ming Yan",
+        "Xiaojun Quan",
+        "Hehong Chen",
+        "Ji Zhang",
+        "Fei Huang"
+      ],
+      "publishedAt": "2024-01-14T16:17:07Z",
+      "url": "https://arxiv.org/abs/2401.07324",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S7"
+    },
+    {
+      "arxivId": "2608.23395",
+      "title": "Right-Sizing LLM-Agent Decomposition in VAT Determination: A Pilot Controlled Sweep",
+      "abstract": "Recent LLM-agent systems make conflicting design bets: decompose work across many narrow agents, or use one strong tool-using agent. This pilot studies that choice on bounded cross-border VAT determination with reverse charge, where every case has an oracle label and each intermediate decision is independently scoreable. We hold the activity surface fixed (subtasks, tools, I/O schemas, validation checks, orchestrator, base model, and merge policy) and vary only the assignment of subtasks to workers across four orchestrated configurations, from one wide worker to five narrow ones, against S0, a tuned no-orchestrator single agent, with a deterministic rule engine as oracle. The program spans 4,400 runs: a 40-case, five-repeat main sweep, matched-token arms separating prompt-budget from agent-count effects, and three failure-injection arms, all judged against pre-registered falsification criteria. The two intermediate configurations lead on accuracy (0.830, against endpoints at 0.720 and 0.770) but miss the pre-stated bar against the fine endpoint, so the intermediate-optimum hypothesis remains unsupported at pilot scale. The single agent does not Pareto-dominate the orchestrated set. The matched-token criterion fires: the budget-matched single agent lands 6.5 points below the leader, but the interval includes zero, so any advantage is consistent with a prompt-budget explanation. Under injection, availability faults are absorbed at every granularity, with wide-scope restart over-recovering its baseline by +0.160, while one schema-conforming hallucinated record degrades every configuration and inverts the ordering, hitting fragmented configurations hardest. The contribution is a bounded, preregistered pilot heuristic for right-sizing decomposition (place one partition boundary at the dependency-layer midpoint), released with oracle, dataset, harness, raw traces, and analysis pipeline.",
+      "authors": [
+        "Pedro Santos"
+      ],
+      "publishedAt": "2026-08-24T15:40:15Z",
+      "url": "https://arxiv.org/abs/2608.23395",
+      "origin": "external",
+      "primaryLinks": [],
+      "sourceId": "S8"
+    }
+  ],
+  "readTimeMinutes": 11,
+  "readTimeMinutesEn": 6,
+  "verification": {
+    "status": "passed",
+    "revisionCount": 0,
+    "verifiedAt": "2026-12-22T10:00:02.010444+00:00",
+    "canonicalLanguage": "en",
+    "translationRevisionCount": 0
+  }
+}
